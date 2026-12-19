@@ -1,0 +1,963 @@
+{
+"specs": {
+"Parallelism of lines: Equivalence relation (assuming a line is parallel to itself).": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+1,
+2
+]
+],
+"point": [
+0,
+0
+],
+"caption": "Parallel lines y=x and y=x+2"
+},
+"The identity relation I_A = {(a, a) : a in A} is the smallest reflexive relation.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+3,
+3
+]
+],
+"caption": "Identity relation I_A on set {1, 2, 3}"
+},
+"Inverse of relation R: R⁻¹ = {(b, a) : (a, b) is in R}.": {
+"family": "mapping",
+"A": [
+"a",
+"b"
+],
+"B": [
+1,
+2
+],
+"pairs": [
+[
+"a",
+1
+],
+[
+"b",
+2
+]
+],
+"caption": "Inverse relation R⁻¹ swapping domain and range"
+},
+"Anti-symmetric Relation: If (a, b) and (b, a) are in R, then a must equal b.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+1,
+2
+],
+"pairs": [
+[
+1,
+2
+]
+],
+"caption": "Anti-symmetric: (1,2) is in R, but (2,1) is not"
+},
+"Function requirement: Every domain element has exactly one image in the codomain.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Function: every domain element has exactly one image"
+},
+"Injective (One-One): Distinct domain elements must have distinct images.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Injective: distinct domain elements have distinct images"
+},
+"Horizontal Line Test: Function is one-one if every horizontal line hits graph at most once.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": -8,
+"max": 8
+},
+"curves": [
+{
+"fn": "x**3",
+"label": "f(x)=x³"
+}
+],
+"caption": "Horizontal line test on f(x)=x³ (Injective)"
+},
+"Many-One Function: At least two distinct domain elements share the same image.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"a"
+]
+],
+"caption": "Many-One function: 1 and 2 map to the same image a"
+},
+"Surjective (Onto): Every element in the codomain is an image of some domain element.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"b"
+]
+],
+"caption": "Surjective: every codomain element is an image"
+},
+"Range vs Codomain: A function is onto if and only if Range = Codomain.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Onto function: Range {a,b} equals Codomain {a,b}"
+},
+"Into Function: Codomain contains elements that are not part of the function's range.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Into function: codomain element 'c' is not in range"
+},
+"Bijective: A function that is both injective (one-one) and surjective (onto).": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+],
+"caption": "Bijective function: both injective and surjective"
+},
+"Strictly monotonic functions (strictly increasing or decreasing) on N or R are injective.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+1,
+0
+],
+"caption": "Strictly increasing f(x)=x³+x is injective"
+},
+"Greatest Integer Function [x] from R to R is many-one and not onto.": {
+"family": "piecewise",
+"left": "0",
+"right": "1",
+"a": 1,
+"at": 1,
+"caption": "Greatest integer function [x] is many-one and not onto"
+},
+"Signum function is neither one-one (for inputs > 0) nor onto (on R).": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": 0,
+"caption": "Signum function is neither one-one nor onto"
+},
+"Inverse function f⁻¹ exists such that f⁻¹of = I_domain and fof⁻¹ = I_codomain.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+1,
+2
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+2
+]
+],
+"caption": "f⁻¹∘f = I_domain: identity function mapping"
+},
+"Inverse of a bijective function is also bijective.": {
+"family": "mapping",
+"A": [
+"a",
+"b"
+],
+"B": [
+1,
+2
+],
+"pairs": [
+[
+"a",
+1
+],
+[
+"b",
+2
+]
+],
+"caption": "Inverse of a bijective function is also bijective"
+},
+"Composition of f with its inverse f⁻¹ yields the identity function.": {
+"family": "mapping",
+"A": [
+"a",
+"b"
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+"a",
+"a"
+],
+[
+"b",
+"b"
+]
+],
+"caption": "Composition f∘f⁻¹ results in the identity function"
+},
+"For piecewise functions, find the inverse of each piece within its specific range.": {
+"family": "piecewise",
+"left": "2*x+1",
+"right": "x+1",
+"a": 0,
+"at": 1,
+"caption": "Piecewise function f(x) with different rules for x<0, x>=0"
+},
+"Non-bijective functions do not have a unique inverse function over their whole domain.": {
+"family": "mapping",
+"A": [
+1,
+-1
+],
+"B": [
+1
+],
+"pairs": [
+[
+1,
+1
+],
+[
+-1,
+1
+]
+],
+"caption": "Non-bijective f(x)=x² has no unique inverse on R"
+},
+"Periodic functions are never injective over their entire domain (R).": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodic sin(x) is not injective over R"
+},
+"Polynomials of even degree on R to R are never one-one or onto.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+]
+},
+"Polynomials of odd degree from R to R are always onto.": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+]
+},
+"Number of one-one functions from A(m) to B(n): nPm if n >= m, else 0.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+]
+},
+"For finite sets, f: X -> X being one-one implies it must be onto.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+3
+],
+[
+3,
+1
+]
+]
+},
+"For finite sets, f: X -> X being onto implies it must be one-one.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+3,
+3
+]
+]
+},
+"Modulus function |x| from R to R is many-one and into.": {
+"family": "fplot",
+"f": "abs(x)",
+"x": [
+-5,
+5
+]
+},
+"Number of onto functions from set of m elements to 2 elements: 2^m - 2.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"a"
+]
+]
+},
+"Identity function I: X -> X defined by I(x) = x is always bijective.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+3,
+3
+]
+]
+},
+"Constant function f(x) = c is many-one if domain has more than one element.": {
+"family": "fplot",
+"f": "3",
+"x": [
+-5,
+5
+]
+},
+"The graph of f⁻¹ is the reflection of the graph of f in line y = x.": {
+"family": "fplot",
+"f": [
+"exp(x)",
+"log(x)",
+"x"
+],
+"x": [
+0.1,
+3
+]
+},
+"Linear function f(x) = ax + b (a != 0) inverse is f⁻¹(x) = (x - b)/a.": {
+"family": "fplot",
+"f": [
+"2*x + 3",
+"(x-3)/2"
+],
+"x": [
+-5,
+5
+]
+},
+"If f(x) = x, then f is its own inverse (Self-inverse).": {
+"family": "fplot",
+"f": "x",
+"x": [
+-5,
+5
+]
+},
+"Function x² is invertible only if domain is restricted to [0, inf) or (-inf, 0].": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≥ 0"
+},
+"Solving f(x) = f⁻¹(x) is equivalent to solving f(x) = x for monotonic functions.": {
+"family": "fplot",
+"f": [
+"x**3",
+"x"
+],
+"x": [
+-1.5,
+1.5
+]
+},
+"Congruency of triangles in a plane is an equivalence relation.": {
+"family": "mapping",
+"A": [
+"T1",
+"T2"
+],
+"B": [
+"T1",
+"T2"
+],
+"pairs": [
+[
+"T1",
+"T1"
+],
+[
+"T2",
+"T2"
+],
+[
+"T1",
+"T2"
+],
+[
+"T2",
+"T1"
+]
+]
+},
+"Perpendicularity of lines: Symmetric, but neither reflexive nor transitive in 2D.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+-1,
+2
+]
+]
+},
+"Equivalence classes partition set A into mutually disjoint subsets.": {
+"family": "venn2",
+"op": "union",
+"nA": 15,
+"nB": 15,
+"nAB": 0,
+"nU": 30
+},
+"An invertible function must be both one-one and onto (bijective).": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+]
+}
+},
+"report": {
+"template_planned": 49,
+"spec_written": 49,
+"code_ok": 42,
+"judged_ok": 39,
+"ideas": 92,
+"template_coverage_after": 0.424,
+"memo_reused": 0,
+"second_pass_added": 18,
+"memo_skipped_failed": 0
+},
+"why": {
+"Relation from A to B is any subset of the Cartesian product A × B.": "Caption talks about functions instead of relations.",
+"A relation R 'in a set A' refers to a subset of A × A.": "Caption talks about functions instead of relations.",
+"Reflexive Relation: (a, a) must belong to R for every a in A.": "Reflexive relation diagram misses loops or self-pairing.",
+"Symmetric Relation: If (a1, a2) is in R, then (a2, a1) must also be in R.": "Symmetric relation diagram shows matrix determinant instead of symmetry.",
+"Transitive Relation: If (a, b) and (b, c) are in R, then (a, c) must be in R.": "Caption incorrectly states 'f: A -> B is not a function'",
+"Perpendicularity of lines: Symmetric, but neither reflexive nor transitive in 2D.": "Caption text overlaps and cuts off at the bottom",
+"Equivalence classes partition set A into mutually disjoint subsets.": "Venn diagram shows cardinality instead of equivalence classes partition",
+"The union of all distinct equivalence classes of a relation R equals set A.": "Venn diagram shows cardinality instead of equivalence classes union",
+"For finite sets, f: X -> X being one-one implies it must be onto.": "Subtitle incorrectly says bijection instead of one-one implies onto.",
+"For finite sets, f: X -> X being onto implies it must be one-one.": "Subtitle incorrectly says bijection instead of onto implies one-one.",
+"Composition of two one-one functions results in a one-one function.": "Incorrect label text describing bijection instead of one-one composition",
+"Composition of two onto functions results in an onto function.": "Incorrect label text describing bijection instead of onto composition",
+"If gof is one-one, then the inner function f must be one-one.": "Incorrect label text regarding onto",
+"If gof is onto, then the outer function g must be onto.": "Incorrect label text regarding many-one",
+"An invertible function must be both one-one and onto (bijective).": "Sets show 3 elements to 3, but label says bijection",
+"The empty relation (phi) is the smallest possible relation in any set A.": "Empty relation diagram shows elements instead of being empty.",
+"The universal relation (A × A) relates every element to every element.": "Universal relation diagram shows arrows incorrectly.",
+"Equivalence Relation: A relation that is simultaneously reflexive, symmetric, and transitive.": "Caption incorrectly states 'f: A -> B is not a function'",
+"Divisibility on Z: (a, b) where 2 divides (a - b) is an equivalence relation.": "Caption incorrectly states 'f: A -> B is not a function'",
+"In Z, 'a related to b if a-b is divisible by n' has n equivalence classes.": "Shows set union Venn diagram instead of equivalence classes modulo n.",
+"Smallest equivalence relation containing (1, 2) in {1, 2, 3} must include (1, 1), (2, 2), (3, 3), (2, 1).": "Shows multiple arrows from element 1, incorrectly labeled 'not a function'.",
+"To find f⁻¹, write y = f(x), solve for x in terms of y, then swap.": "Plot shows incorrect curves and unrelated root text.",
+"If f is an odd function and invertible, then f⁻¹ is also an odd function.": "Caption incorrectly states bijection instead of odd function property.",
+"Composition of an even function f with any function g(x) is even.": "Diagram shows many-one function, not composition of even functions.",
+"Relation (x, y)R(u, v) iff xv = yu on positive integers is an equivalence relation.": "Irrelevant text about bijection instead of equivalence relation property.",
+"Number of symmetric relations on a set with n elements is 2^(n(n+1)/2).": "Irrelevant text about determinant area instead of symmetric relations formula.",
+"Reflexive closure: Adding minimum required (a, a) pairs to a relation.": "Irrelevant text about function instead of reflexive closure concept.",
+"Domain of relation R: Set of all first elements in the ordered pairs.": "Irrelevant text about function instead of relation domain definition.",
+"Range of relation R: Set of all second elements in the ordered pairs.": "Irrelevant text about function instead of relation range definition.",
+"A relation is reflexive if its matrix representation has all 1s on the diagonal.": "Irrelevant text about determinant area instead of reflexive relation matrix.",
+"Symmetry in a relation matrix means the matrix is symmetric across the diagonal.": "Shows a coordinate geometry plot, not a relation matrix symmetry.",
+"In infinite sets, one-one does not imply onto (e.g., f(n)=2n on natural numbers).": "Shows mapping for finite sets instead of infinite set N.",
+"Composition (gof)(x) is defined as g(f(x)) for all x in domain of f.": "Shows a mapping diagram but incorrect label about bijection.",
+"For gof to exist, the range of f must be a subset of the domain of g.": "Shows Venn diagram for intersection instead of range subset condition.",
+"Double inverse property: (f⁻¹)⁻¹ = f.": "Diagram simply repeats bijection label instead of double inverse.",
+"If f is strictly increasing, its inverse f⁻¹ is also strictly increasing.": "Label mentions f'(x)=0 and colors, not strictly increasing inverse.",
+"Rational function f(x) = (ax+b)/(cx+d) inverse involves swapping a and d with signs flipped.": "Shows rational function plot but wrong title/formula caption."
+},
+"figplan": {
+"Relation from A to B is any subset of the Cartesian product A × B.": "concept",
+"Total number of relations from set A (m elements) to B (n elements) is 2^(mn).": "concept",
+"A relation R 'in a set A' refers to a subset of A × A.": "web:https://commons.wikimedia.org/wiki/File:Illustration_of_a_binary_relationship_R.svg",
+"The empty relation (phi) is the smallest possible relation in any set A.": "concept",
+"The universal relation (A × A) relates every element to every element.": "web:https://commons.wikimedia.org/wiki/File:Illustration_of_a_binary_relationship_R.svg",
+"Empty and universal relations are collectively called trivial relations.": "concept",
+"Reflexive Relation: (a, a) must belong to R for every a in A.": "concept",
+"Symmetric Relation: If (a1, a2) is in R, then (a2, a1) must also be in R.": "concept",
+"Transitive Relation: If (a, b) and (b, c) are in R, then (a, c) must be in R.": "web:https://commons.wikimedia.org/wiki/File:Transitive.PNG",
+"Transitivity is vacuously true if no pairs (a, b) and (b, c) exist in R.": "concept",
+"Equivalence Relation: A relation that is simultaneously reflexive, symmetric, and transitive.": "concept",
+"Congruency of triangles in a plane is an equivalence relation.": "mapping",
+"Perpendicularity of lines: Symmetric, but neither reflexive nor transitive in 2D.": "line2d",
+"Parallelism of lines: Equivalence relation (assuming a line is parallel to itself).": "line2d",
+"Divisibility on Z: (a, b) where 2 divides (a - b) is an equivalence relation.": "concept",
+"Equivalence Class [a]: Set of all elements x in A related to a.": "web:https://commons.wikimedia.org/wiki/File:Equivalentie.svg",
+"Equivalence classes partition set A into mutually disjoint subsets.": "venn2",
+"The union of all distinct equivalence classes of a relation R equals set A.": "concept",
+"Any two equivalence classes are either identical or completely disjoint.": "concept",
+"The identity relation I_A = {(a, a) : a in A} is the smallest reflexive relation.": "mapping",
+"Inverse of relation R: R⁻¹ = {(b, a) : (a, b) is in R}.": "mapping",
+"If R is an equivalence relation, its inverse R⁻¹ is also an equivalence relation.": "concept",
+"Intersection of two equivalence relations R1 and R2 is always an equivalence relation.": "concept",
+"Union of two equivalence relations is not necessarily transitive; hence not always equivalence.": "concept",
+"Anti-symmetric Relation: If (a, b) and (b, a) are in R, then a must equal b.": "mapping",
+"Partial Order Relation: A relation that is reflexive, anti-symmetric, and transitive.": "concept",
+"Relation (x, y)R(u, v) iff xv = yu on positive integers is an equivalence relation.": "concept",
+"Number of reflexive relations on a set with n elements is 2^(n²-n).": "concept",
+"Number of symmetric relations on a set with n elements is 2^(n(n+1)/2).": "concept",
+"Reflexive closure: Adding minimum required (a, a) pairs to a relation.": "concept",
+"Domain of relation R: Set of all first elements in the ordered pairs.": "concept",
+"Range of relation R: Set of all second elements in the ordered pairs.": "concept",
+"A relation is reflexive if its matrix representation has all 1s on the diagonal.": "concept",
+"Symmetry in a relation matrix means the matrix is symmetric across the diagonal.": "concept",
+"Transitivity in directed graphs: If path a->b and b->c exist, direct edge a->c must exist.": "concept",
+"In Z, 'a related to b if a-b is divisible by n' has n equivalence classes.": "concept",
+"Smallest equivalence relation containing (1, 2) in {1, 2, 3} must include (1, 1), (2, 2), (3, 3), (2, 1).": "concept",
+"Equivalence relations represent a way to group 'similar' objects into single categories.": "concept",
+"Function requirement: Every domain element has exactly one image in the codomain.": "mapping",
+"Injective (One-One): Distinct domain elements must have distinct images.": "mapping",
+"Algebraic test for injectivity: Assume f(x1) = f(x2) and prove x1 = x2.": "concept",
+"Horizontal Line Test: Function is one-one if every horizontal line hits graph at most once.": "graph",
+"Many-One Function: At least two distinct domain elements share the same image.": "mapping",
+"Surjective (Onto): Every element in the codomain is an image of some domain element.": "mapping",
+"Range vs Codomain: A function is onto if and only if Range = Codomain.": "mapping",
+"Into Function: Codomain contains elements that are not part of the function's range.": "mapping",
+"Bijective: A function that is both injective (one-one) and surjective (onto).": "mapping",
+"Strictly monotonic functions (strictly increasing or decreasing) on N or R are injective.": "extrema",
+"Polynomials of even degree on R to R are never one-one or onto.": "fplot",
+"Polynomials of odd degree from R to R are always onto.": "fplot",
+"Number of one-one functions from A(m) to B(n): nPm if n >= m, else 0.": "mapping",
+"For finite sets, f: X -> X being one-one implies it must be onto.": "mapping",
+"For finite sets, f: X -> X being onto implies it must be one-one.": "mapping",
+"In infinite sets, one-one does not imply onto (e.g., f(n)=2n on natural numbers).": "concept",
+"Greatest Integer Function [x] from R to R is many-one and not onto.": "piecewise",
+"Modulus function |x| from R to R is many-one and into.": "fplot",
+"Signum function is neither one-one (for inputs > 0) nor onto (on R).": "piecewise",
+"Number of onto functions from set of m elements to 2 elements: 2^m - 2.": "mapping",
+"Identity function I: X -> X defined by I(x) = x is always bijective.": "mapping",
+"Constant function f(x) = c is many-one if domain has more than one element.": "fplot",
+"Composition (gof)(x) is defined as g(f(x)) for all x in domain of f.": "concept",
+"For gof to exist, the range of f must be a subset of the domain of g.": "concept",
+"Function composition is generally not commutative: fog != gof.": "concept",
+"Function composition is associative: (f o g) o h = f o (g o h).": "concept",
+"Composition of two one-one functions results in a one-one function.": "concept",
+"Composition of two onto functions results in an onto function.": "concept",
+"If gof is one-one, then the inner function f must be one-one.": "concept",
+"If gof is onto, then the outer function g must be onto.": "concept",
+"An invertible function must be both one-one and onto (bijective).": "mapping",
+"Inverse function f⁻¹ exists such that f⁻¹of = I_domain and fof⁻¹ = I_codomain.": "mapping",
+"To find f⁻¹, write y = f(x), solve for x in terms of y, then swap.": "concept",
+"The graph of f⁻¹ is the reflection of the graph of f in line y = x.": "fplot",
+"Inverse of a bijective function is also bijective.": "mapping",
+"Shoes-Socks Property: (gof)⁻¹ = f⁻¹ o g⁻¹.": "concept",
+"Double inverse property: (f⁻¹)⁻¹ = f.": "concept",
+"Composition of f with its inverse f⁻¹ yields the identity function.": "mapping",
+"If f is strictly increasing, its inverse f⁻¹ is also strictly increasing.": "concept",
+"Linear function f(x) = ax + b (a != 0) inverse is f⁻¹(x) = (x - b)/a.": "fplot",
+"If f(x) = x, then f is its own inverse (Self-inverse).": "fplot",
+"Rational function f(x) = (ax+b)/(cx+d) inverse involves swapping a and d with signs flipped.": "concept",
+"For piecewise functions, find the inverse of each piece within its specific range.": "piecewise",
+"Function x² is invertible only if domain is restricted to [0, inf) or (-inf, 0].": "numline",
+"The derivative of an inverse function: (f⁻¹)'(y) = 1 / f'(x) where y = f(x).": "concept",
+"If f: A -> B and g: B -> C are bijections, then gof: A -> C is bijection.": "concept",
+"Composition with identity: f o I = f and I o f = f.": "concept",
+"Solving f(x) = f⁻¹(x) is equivalent to solving f(x) = x for monotonic functions.": "fplot",
+"If f is an odd function and invertible, then f⁻¹ is also an odd function.": "concept",
+"Non-bijective functions do not have a unique inverse function over their whole domain.": "mapping",
+"Composition of an even function f with any function g(x) is even.": "concept",
+"Periodic functions are never injective over their entire domain (R).": "trigplot",
+"The number of bijections from a set of n elements to itself is n!.": "concept",
+"Inverse of temperature conversion C = 5/9(F-32) is F = 9/5C + 32.": "concept"
+},
+"sp_tried": {
+"Relation from A to B is any subset of the Cartesian product A × B.": "b8686be4ed",
+"Total number of relations from set A (m elements) to B (n elements) is 2^(mn).": "b8686be4ed",
+"A relation R 'in a set A' refers to a subset of A × A.": "b8686be4ed",
+"The empty relation (phi) is the smallest possible relation in any set A.": "b8686be4ed",
+"The universal relation (A × A) relates every element to every element.": "b8686be4ed",
+"Empty and universal relations are collectively called trivial relations.": "b8686be4ed",
+"Reflexive Relation: (a, a) must belong to R for every a in A.": "b8686be4ed",
+"Symmetric Relation: If (a1, a2) is in R, then (a2, a1) must also be in R.": "b8686be4ed",
+"Transitive Relation: If (a, b) and (b, c) are in R, then (a, c) must be in R.": "b8686be4ed",
+"Transitivity is vacuously true if no pairs (a, b) and (b, c) exist in R.": "b8686be4ed",
+"Equivalence Relation: A relation that is simultaneously reflexive, symmetric, and transitive.": "b8686be4ed",
+"Divisibility on Z: (a, b) where 2 divides (a - b) is an equivalence relation.": "b8686be4ed",
+"Equivalence Class [a]: Set of all elements x in A related to a.": "b8686be4ed",
+"The union of all distinct equivalence classes of a relation R equals set A.": "b8686be4ed",
+"Any two equivalence classes are either identical or completely disjoint.": "b8686be4ed",
+"If R is an equivalence relation, its inverse R⁻¹ is also an equivalence relation.": "b8686be4ed",
+"Intersection of two equivalence relations R1 and R2 is always an equivalence relation.": "b8686be4ed",
+"Union of two equivalence relations is not necessarily transitive; hence not always equivalence.": "b8686be4ed",
+"Partial Order Relation: A relation that is reflexive, anti-symmetric, and transitive.": "b8686be4ed",
+"Relation (x, y)R(u, v) iff xv = yu on positive integers is an equivalence relation.": "b8686be4ed",
+"Number of reflexive relations on a set with n elements is 2^(n²-n).": "b8686be4ed",
+"Number of symmetric relations on a set with n elements is 2^(n(n+1)/2).": "b8686be4ed",
+"Reflexive closure: Adding minimum required (a, a) pairs to a relation.": "b8686be4ed",
+"Domain of relation R: Set of all first elements in the ordered pairs.": "b8686be4ed",
+"Range of relation R: Set of all second elements in the ordered pairs.": "b8686be4ed",
+"A relation is reflexive if its matrix representation has all 1s on the diagonal.": "b8686be4ed",
+"Symmetry in a relation matrix means the matrix is symmetric across the diagonal.": "b8686be4ed",
+"Transitivity in directed graphs: If path a->b and b->c exist, direct edge a->c must exist.": "b8686be4ed",
+"In Z, 'a related to b if a-b is divisible by n' has n equivalence classes.": "b8686be4ed",
+"Smallest equivalence relation containing (1, 2) in {1, 2, 3} must include (1, 1), (2, 2), (3, 3), (2, 1).": "b8686be4ed",
+"Equivalence relations represent a way to group 'similar' objects into single categories.": "b8686be4ed",
+"Algebraic test for injectivity: Assume f(x1) = f(x2) and prove x1 = x2.": "b8686be4ed",
+"In infinite sets, one-one does not imply onto (e.g., f(n)=2n on natural numbers).": "b8686be4ed",
+"Composition (gof)(x) is defined as g(f(x)) for all x in domain of f.": "b8686be4ed",
+"For gof to exist, the range of f must be a subset of the domain of g.": "b8686be4ed",
+"Function composition is generally not commutative: fog != gof.": "b8686be4ed",
+"Function composition is associative: (f o g) o h = f o (g o h).": "b8686be4ed",
+"Composition of two one-one functions results in a one-one function.": "b8686be4ed",
+"Composition of two onto functions results in an onto function.": "b8686be4ed",
+"If gof is one-one, then the inner function f must be one-one.": "b8686be4ed",
+"If gof is onto, then the outer function g must be onto.": "b8686be4ed",
+"To find f⁻¹, write y = f(x), solve for x in terms of y, then swap.": "b8686be4ed",
+"Shoes-Socks Property: (gof)⁻¹ = f⁻¹ o g⁻¹.": "b8686be4ed",
+"Double inverse property: (f⁻¹)⁻¹ = f.": "b8686be4ed",
+"If f is strictly increasing, its inverse f⁻¹ is also strictly increasing.": "b8686be4ed",
+"Rational function f(x) = (ax+b)/(cx+d) inverse involves swapping a and d with signs flipped.": "b8686be4ed",
+"The derivative of an inverse function: (f⁻¹)'(y) = 1 / f'(x) where y = f(x).": "b8686be4ed",
+"If f: A -> B and g: B -> C are bijections, then gof: A -> C is bijection.": "b8686be4ed",
+"Composition with identity: f o I = f and I o f = f.": "b8686be4ed",
+"If f is an odd function and invertible, then f⁻¹ is also an odd function.": "b8686be4ed",
+"Composition of an even function f with any function g(x) is even.": "b8686be4ed",
+"The number of bijections from a set of n elements to itself is n!.": "b8686be4ed",
+"Inverse of temperature conversion C = 5/9(F-32) is F = 9/5C + 32.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Relation from A to B is any subset of the Cartesian product A × B.": null,
+"Total number of relations from set A (m elements) to B (n elements) is 2^(mn).": null,
+"A relation R 'in a set A' refers to a subset of A × A.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Illustration_of_a_binary_relationship_R.svg",
+"licence": "CC BY-SA 4.0",
+"author": "MathThrowaway",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Illustration_of_a_binary_relationship_R.svg/330px-Illustration_of_a_binary_relationship_R.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Illustration_of_a_binary_relationship_R.svg/960px-Illustration_of_a_binary_relationship_R.svg.png",
+"title": "Binary relation: Illustration_of_a_binary_relationship_R.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The empty relation (phi) is the smallest possible relation in any set A.": null,
+"The universal relation (A × A) relates every element to every element.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Illustration_of_a_binary_relationship_R.svg",
+"licence": "CC BY-SA 4.0",
+"author": "MathThrowaway",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Illustration_of_a_binary_relationship_R.svg/330px-Illustration_of_a_binary_relationship_R.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Illustration_of_a_binary_relationship_R.svg/960px-Illustration_of_a_binary_relationship_R.svg.png",
+"title": "Binary relation: Illustration_of_a_binary_relationship_R.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Empty and universal relations are collectively called trivial relations.": null,
+"Reflexive Relation: (a, a) must belong to R for every a in A.": null,
+"Symmetric Relation: If (a1, a2) is in R, then (a2, a1) must also be in R.": null,
+"Transitive Relation: If (a, b) and (b, c) are in R, then (a, c) must be in R.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Transitive.PNG",
+"licence": "Public domain",
+"author": "Thuluviel",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Transitive.PNG/330px-Transitive.PNG",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Transitive.PNG",
+"title": "Transitive.PNG",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Transitivity is vacuously true if no pairs (a, b) and (b, c) exist in R.": null,
+"Equivalence Relation: A relation that is simultaneously reflexive, symmetric, and transitive.": null,
+"Divisibility on Z: (a, b) where 2 divides (a - b) is an equivalence relation.": null,
+"Equivalence Class [a]: Set of all elements x in A related to a.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Equivalentie.svg",
+"licence": "Public domain",
+"author": "Rinke 80",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Equivalentie.svg/330px-Equivalentie.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Equivalentie.svg/960px-Equivalentie.svg.png",
+"title": "Equivalence class: Equivalentie.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+}
+}
+}

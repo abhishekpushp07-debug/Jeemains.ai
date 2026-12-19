@@ -1,0 +1,325 @@
+{
+ "plan": {
+  "s10": [
+   "A and B, adiabatic-separated, each reach thermal equilibrium with C through conducting walls.",
+   "Fig 11.2(a): Systems A and B are mutually adiabatic while contacting C via conducting walls.",
+   "Not all variables must change to reach thermal equilibrium; adjustments depend on specific system constraints.",
+   "If gas volume is constrained, only pressure changes to reach thermal equilibrium with another system."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s10",
+   "ideas": 4,
+   "cards": 4
+  }
+ ],
+ "dropped": [],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: hydro: rho = 1000 is not the card's number",
+  "figure: hydro: depth = 0.1 is not the card's number",
+  "figure: hydro: P0 = 101325 is not the card's number"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 4,
+  "agreed": 4,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "The Zeroth Law: Basis of Thermal Equilibrium"
+ ],
+ "retagged": [
+  [
+   "Thermal Isolation vs. Contact: Adiabatic Walls",
+   "11.3",
+   "11.2"
+  ]
+ ],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
+   "key": "kit/e9f8c2fd66de60c2.webp",
+   "pass": false,
+   "why": "The diagram should show systems A and B with an adiabatic or conducting wall, not text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Variables in Thermal Equilibrium",
+   "key": "kit/ee4ccdcbbf63f6b3.webp",
+   "pass": false,
+   "why": "Diagram shows kinetic theory pressure formula, not thermal equilibrium variables and constraints.",
+   "round": 1
+  },
+  {
+   "title": "Equilibrium in Rigid Containers: Pressure Variation",
+   "key": "kit/4165af4027f2a7ea.webp",
+   "pass": true,
+   "why": "Correctly shows P-T linear relationship for constant volume process matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
+   "key": "kit/be33d5c453fbc81c.webp",
+   "pass": true,
+   "why": "Clearly contrasts adiabatic and conducting walls with correct properties and examples.",
+   "round": 2
+  },
+  {
+   "title": "Variables in Thermal Equilibrium",
+   "key": "kit/10f73e81d4142cce.webp",
+   "pass": true,
+   "why": "Accurately compares rigid tank and flexible balloon constraints with exact card values.",
+   "round": 2
+  }
+ ],
+ "first_pass": {
+  "cards": 3,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 0
+ },
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 0,
+  "sent_to_respec": 1
+ },
+ "figure_unresolved": [],
+ "concept_figures": 2,
+ "import": {
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-t-v3-074",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s10",
+   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
+   "gist": "Adiabatic walls prevent heat exchange while conducting walls allow systems to reach a common thermal state.",
+   "core": "In thermodynamics, the nature of the boundary determines if systems can reach thermal equilibrium. An adiabatic wall is an ideal insulator that prevents any exchange of heat energy between systems, keeping their macroscopic variables (like pressure and volume) independent. Conversely, a conducting (diathermic) wall allows heat flow, driving the systems toward a state where their temperatures are equal. Figure 11.2(a) shows systems A and B separated by an adiabatic wall, meaning they cannot interact directly. However, because both are in contact with system C through conducting walls, they both eventually match the thermal state of C. The equilibrium state is reached when macroscopic variables stop changing over time.",
+   "example": "Two containers of gas, A and B, are separated by a thick slab of fiberglass (adiabatic). No matter how hot A is, B's pressure won't change. If the slab is replaced by a thin copper plate (conducting), heat flows until A and B reach the same temperature. \nCheck: Final state dP/dt = 0 and dV/dt = 0.",
+   "shortcut": "Adiabatic = No heat flow (isolation). Diathermic/Conducting = Heat flow allowed (equilibrium seeker).",
+   "insight": "Real-world adiabatic walls are approximations, like the silvered double walls of a thermos flask that minimize heat conduction and radiation.",
+   "trap": "Thinking an adiabatic wall prevents all changes; work can still be done on the system, changing its state, even if heat exchange is zero.",
+   "ncert": "NCERT Physics XI, 11.2 Thermal equilibrium",
+   "figure": {
+    "key": "kit/be33d5c453fbc81c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Adiabatic Wall",
+      "Conducting Wall"
+     ],
+     "rows": [
+      [
+       "Fiberglass Slab (Thick)",
+       "Copper Plate (Thin)"
+      ],
+      [
+       "No heat flow (dQ = 0)",
+       "Heat flow (dQ ≠ 0)"
+      ],
+      [
+       "P_B remains constant",
+       "T_A = T_B reached"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-075",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s10",
+   "title": "Variables in Thermal Equilibrium",
+   "gist": "Attaining thermal equilibrium involves the adjustment of macroscopic variables governed by system constraints.",
+   "core": "When two systems are placed in thermal contact, their macroscopic variables—such as pressure (P), volume (V), and temperature (T)—undergo changes until a steady state is reached. However, it is a misconception that all these variables must change. The specific variables that fluctuate depend entirely on the external constraints imposed on the system. For instance, if a gas is held in a rigid, fixed-volume container, the volume remains constant while the pressure and temperature adjust. The equilibrium state is characterized by the cessation of change in these macroscopic properties. This adjustment process continues until the thermodynamic state variables satisfy the equation of state for the combined systems.",
+   "example": "A rigid tank of 0.5 m³ (fixed volume) at 200 kPa is put in a large water bath. The volume stays 0.5 m³, but the pressure drops as the gas cools to the bath temperature. If the container was a flexible balloon, both pressure and volume would have changed. \nCheck: Rigid constraint means ΔV = 0.",
+   "shortcut": "Constraints dictate the 'path' to equilibrium. Fixed walls mean V is constant; movable walls mean P usually changes.",
+   "insight": "Thermal equilibrium is a macroscopic concept; at the microscopic level, molecules are still moving, but their average statistical properties remain constant.",
+   "trap": "Assuming all state variables (P, V, T) must change to reach equilibrium; constraints like rigid walls can keep one or more variables fixed.",
+   "ncert": "NCERT Physics XI, 11.3 Zeroth Law of Thermodynamics",
+   "figure": {
+    "key": "kit/10f73e81d4142cce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Rigid Tank (dV=0)",
+      "Flexible Balloon"
+     ],
+     "rows": [
+      [
+       "V = 0.5 m³ (Fixed)",
+       "V decreases as T drops"
+      ],
+      [
+       "P drops (200 kPa → P_f)",
+       "P approx constant (atm)"
+      ],
+      [
+       "ΔV = 0 constraint",
+       "No volume constraint"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-076",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s10",
+   "title": "Equilibrium in Rigid Containers: Pressure Variation",
+   "gist": "In fixed-volume systems, pressure is the primary macroscopic variable that adjusts to achieve thermal equilibrium.",
+   "core": "Consider a gas confined in a container with rigid walls, which fixes the volume (V). When this system is brought into thermal contact with another system at a different temperature, heat exchange occurs. Since the volume cannot change, the internal energy and temperature of the gas will shift. According to the Ideal Gas Law (PV = nRT), if V is constant, the pressure (P) is directly proportional to the temperature (T). Therefore, the pressure will increase or decrease to reflect the new thermal state. Thermal equilibrium is reached when the pressure of the gas stabilizes, indicating that the temperature has become equal to that of the surrounding system. This remains valid as long as the container does not deform.",
+   "formula": "P \\propto T \\text{ (for constant V)}",
+   "example": "A steel cylinder contains gas at 300 K and 10 atm. It is placed in a furnace at 600 K. The volume is fixed. The pressure increases: P₂ = P₁ (T₂/T₁) = 10 × (600/300) = 20 atm. The pressure stops rising once it hits 20 atm. \nCheck: 20 atm / 600 K = 10 atm / 300 K (P/T = constant).",
+   "shortcut": "For a constant volume (isochoric) process, pressure change is the 'indicator' that thermal equilibrium is being approached or reached.",
+   "insight": "Pressure is essentially a measure of the average force exerted by molecular collisions; higher temperature means faster molecules and thus higher pressure in a fixed space.",
+   "trap": "Using P₁V₁ = P₂V₂ for this case; that only applies if temperature is constant (Boyle's Law), not when reaching thermal equilibrium from different temperatures.",
+   "ncert": "NCERT Physics XI, 11.3 Zeroth Law of Thermodynamics",
+   "figure": {
+    "key": "kit/4165af4027f2a7ea.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "T (K)",
+      "min": 0,
+      "max": 500
+     },
+     "y": {
+      "label": "P (Pa)",
+      "min": 0,
+      "max": 1000
+     },
+     "curves": [
+      {
+       "fn": "2*x",
+       "label": "Constant V line"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-t-v3-074": {
+   "family": "compare",
+   "cols": [
+    "Adiabatic Wall",
+    "Conducting Wall"
+   ],
+   "rows": [
+    [
+     "Fiberglass Slab (Thick)",
+     "Copper Plate (Thin)"
+    ],
+    [
+     "No heat flow (dQ = 0)",
+     "Heat flow (dQ ≠ 0)"
+    ],
+    [
+     "P_B remains constant",
+     "T_A = T_B reached"
+    ]
+   ]
+  },
+  "wc-phy11-t-v3-075": {
+   "family": "compare",
+   "cols": [
+    "Rigid Tank (dV=0)",
+    "Flexible Balloon"
+   ],
+   "rows": [
+    [
+     "V = 0.5 m³ (Fixed)",
+     "V decreases as T drops"
+    ],
+    [
+     "P drops (200 kPa → P_f)",
+     "P approx constant (atm)"
+    ],
+    [
+     "ΔV = 0 constraint",
+     "No volume constraint"
+    ]
+   ]
+  },
+  "wc-phy11-t-v3-076": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 500
+   },
+   "y": {
+    "label": "P (Pa)",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "Constant V line"
+    }
+   ]
+  }
+ }
+}

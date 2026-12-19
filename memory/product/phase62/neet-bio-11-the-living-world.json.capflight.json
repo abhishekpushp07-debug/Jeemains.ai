@@ -1,0 +1,587 @@
+{
+"specs": {
+"As you move from species to kingdom, the number of common characteristics decreases.": {
+"family": "graph",
+"x": {
+"label": "Rank (1:Sp to 7:Ki)",
+"min": 1,
+"max": 7
+},
+"y": {
+"label": "Common Chars",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100/x",
+"label": "Common Characteristics"
+}
+],
+"caption": "Decrease in common characters from species to kingdom"
+},
+"Lower taxa members share a greater number of characteristics than members of higher taxa.": {
+"family": "graph",
+"x": {
+"label": "Taxonomic Level",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "Similarities",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10-x",
+"label": "Similarity level"
+}
+],
+"caption": "Greater similarities in lower taxonomic members"
+},
+"In plants, growth by cell division occurs continuously throughout their entire life.": {
+"family": "mitosis",
+"stage": "telophase",
+"caption": "Continuous cell division in plant meristems"
+},
+"In animals, growth by cell division is only seen up to a certain age.": {
+"family": "graph",
+"x": {
+"label": "Age (years)",
+"min": 0,
+"max": 25
+},
+"y": {
+"label": "Height (cm)",
+"min": 0,
+"max": 200
+},
+"curves": [
+{
+"fn": "180*(1-exp(-0.3*x))",
+"label": "Animal Growth"
+}
+],
+"caption": "Animal growth limited to a certain age"
+},
+"Photoperiod affects reproduction in seasonal breeders, including both plants and animals.": {
+"family": "graph",
+"x": {
+"label": "Photoperiod (h)",
+"min": 8,
+"max": 16
+},
+"y": {
+"label": "Reproduction",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10*sin(pi*(x-8)/8)",
+"label": "Activity"
+}
+],
+"caption": "Photoperiod effect on seasonal reproduction"
+},
+"All living organisms—past, present, and future—are linked by sharing common genetic material.": {
+"family": "dnapair",
+"seq": "ATCGATCG",
+"caption": "Common genetic material linking all living organisms"
+},
+"Metabolism: The sum total of all chemical reactions occurring in a living body.": {
+"family": "glycolysis"
+},
+"Cellular organization of the body is a defining feature of all life forms.": {
+"family": "bcell",
+"kind": "animal"
+},
+"All organisms, from prokaryotes to complex eukaryotes, respond to environmental cues.": {
+"family": "procyte"
+},
+"Taxonomic category: A specific rank within the overall taxonomic hierarchy.": {
+"family": "tree",
+"root": "Hierarchy",
+"children": [
+"Taxonomic Category (Rank)"
+],
+"caption": "Conceptualizing a single taxonomic category as a rank"
+},
+"Species is the lowest/basic category in the taxonomic hierarchy.": {
+"family": "tree",
+"root": "Taxonomic Hierarchy",
+"children": [
+{
+"label": "Higher Categories",
+"children": [
+"Species (Basic Unit)"
+]
+}
+],
+"caption": "Species: The basic and lowest taxonomic category"
+},
+"Kingdom is the highest category in the taxonomic hierarchy.": {
+"family": "tree",
+"root": "Kingdom (Highest)",
+"children": [
+"Lower Categories"
+],
+"caption": "Kingdom: The highest taxonomic category"
+},
+"Genus comprises a group of related species with more common characters than other genera.": {
+"family": "tree",
+"root": "Genus",
+"children": [
+"Species A",
+"Species B",
+"Species C"
+],
+"caption": "Genus: A group of related species"
+},
+"Family: A group of related genera with fewer similarities than genus or species.": {
+"family": "tree",
+"root": "Family",
+"children": [
+"Genus A",
+"Genus B"
+],
+"caption": "Family: A group of related genera"
+},
+"Order: A higher category representing an assemblage of related families.": {
+"family": "tree",
+"root": "Order",
+"children": [
+"Family A",
+"Family B"
+],
+"caption": "Order: An assemblage of related families"
+},
+"Class: A category that groups together related orders.": {
+"family": "tree",
+"root": "Class",
+"children": [
+"Order A",
+"Order B"
+],
+"caption": "Class: A group of related orders"
+},
+"Taxonomists use sub-categories to facilitate more sound and scientific placement of taxa.": {
+"family": "tree",
+"root": "Family",
+"children": [
+{
+"label": "Sub-family",
+"children": [
+"Genus"
+]
+}
+],
+"caption": "Sub-categories for precise scientific placement"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 24,
+"code_ok": 18,
+"judged_ok": 9,
+"ideas": 92,
+"template_coverage_after": 0.098,
+"memo_reused": 0,
+"second_pass_added": 3,
+"memo_skipped_failed": 0
+},
+"why": {
+"'Plants', 'Wheat', 'Animals', 'Mammals', and 'Dogs' are all distinct taxa at different levels.": "Incorrectly uses ecological energy flow and Joule values for taxonomy.",
+"Division: The taxonomic category used for plants, equivalent to the Phylum rank in animals.": "Incorrect hierarchy: Division is above Class, not below Plant Kingdom directly without Division.",
+"Range of known and described species on Earth is 1.7-1.8 million.": "Shows generic count bar instead of species diversity range 1.7-1.8M.",
+"Classification involves a hierarchy of steps where each step represents a rank.": "Incorrectly uses ecological energy flow and Joule values for taxonomy.",
+"Standard categories: Kingdom, Phylum/Division, Class, Order, Family, Genus, and Species.": "Incorrectly uses ecological energy flow and Joule values for taxonomy.",
+"Species is the lowest/basic category in the taxonomic hierarchy.": "Incorrectly uses ecological energy flow and Joule values for taxonomy.",
+"Kingdom is the highest category in the taxonomic hierarchy.": "Incorrectly uses ecological energy flow and Joule values for taxonomy.",
+"Consciousness: Ability to sense surroundings and respond to environmental stimuli.": "Duplicates the stimulus-response flowchart of tile 15.",
+"Environmental stimuli can be physical, chemical, or biological factors.": "Duplicates the stimulus-response flowchart of tile 14.",
+"Human beings are the only organisms that possess self-consciousness (awareness of self).": "Diagram shows brain capacity graph, not self-consciousness."
+},
+"figplan": {
+"Range of known and described species on Earth is 1.7-1.8 million.": "concept",
+"Biodiversity refers to the number and types of organisms present on Earth.": "concept",
+"Exploring new or even old geographic areas continuously identifies new organisms.": "concept",
+"Local names vary by place and language, necessitating a standardized naming system.": "concept",
+"Nomenclature is the process of standardizing names so one organism has one global name.": "concept",
+"Identification involves describing an organism correctly to determine which name applies to it.": "concept",
+"ICBN (International Code for Botanical Nomenclature) provides principles for naming plants.": "concept",
+"ICZN (International Code of Zoological Nomenclature) provides principles for naming animals.": "concept",
+"Scientific names ensure each organism has only one name, unused for any other.": "concept",
+"Binomial nomenclature: A system where each scientific name consists of two components.": "concept",
+"The two components of a binomial name are the generic name and specific epithet.": "concept",
+"Carolus Linnaeus developed the two-word binomial nomenclature system used worldwide.": "web:https://commons.wikimedia.org/wiki/File:Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg",
+"Biological names are generally in Latin or Latinised, regardless of their origin.": "concept",
+"Scientific names are printed in italics to indicate their Latin origin.": "concept",
+"The first word in a biological name represents the Genus.": "concept",
+"The second word in a biological name represents the specific epithet.": "concept",
+"When handwritten, both words of a biological name are separately underlined.": "concept",
+"The Genus name starts with a capital letter; the specific epithet starts lowercase.": "concept",
+"In 'Mangifera indica', 'Mangifera' is the genus and 'indica' is the specific epithet.": "concept",
+"Author citation: The name of the person who described the species follows the epithet.": "concept",
+"'Mangifera indica Linn.' indicates that Linnaeus first described this specific species.": "concept",
+"Classification groups organisms into convenient categories based on easily observable characters.": "concept",
+"Taxa: The scientific term for categories used at different levels of classification.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"'Plants', 'Wheat', 'Animals', 'Mammals', and 'Dogs' are all distinct taxa at different levels.": "concept",
+"Taxonomy is the process of classifying all living organisms into different taxa.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"Modern taxonomy considers cell structure, development, and ecological information as essential bases.": "concept",
+"Modern taxonomic studies require both external and internal structural analysis of organisms.": "concept",
+"Characterisation: The first basic process in the sequence of formal taxonomy.": "concept",
+"Identification: The second basic process in the sequence of formal taxonomy.": "concept",
+"Classification: The third basic process in the sequence of formal taxonomy.": "concept",
+"Nomenclature: The final basic process in the sequence of formal taxonomy.": "concept",
+"Classification involves a hierarchy of steps where each step represents a rank.": "web:https://commons.wikimedia.org/wiki/File:Containment_Hierarchy_example.png",
+"Taxonomic category: A specific rank within the overall taxonomic hierarchy.": "tree",
+"Taxon: The concrete unit of classification representing a real biological group.": "concept",
+"Insects are a taxon sharing features like three pairs of jointed legs.": "photo:insect legs",
+"Taxonomic groups are distinct biological entities, not merely morphological aggregates.": "concept",
+"Standard categories: Kingdom, Phylum/Division, Class, Order, Family, Genus, and Species.": "concept",
+"Species is the lowest/basic category in the taxonomic hierarchy.": "tree",
+"Kingdom is the highest category in the taxonomic hierarchy.": "tree",
+"Knowledge of characters is essential to identify similarities for placing organisms in categories.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"Species: A group of individual organisms with fundamental similarities.": "concept",
+"Species are distinguished from closely related ones by distinct morphological differences.": "web:https://commons.wikimedia.org/wiki/File:Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+"Panthera tigris and Solanum nigrum represent specific epithets within their respective genera.": "web:https://commons.wikimedia.org/wiki/File:Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg",
+"Genus comprises a group of related species with more common characters than other genera.": "tree",
+"Potato (Solanum tuberosum) and brinjal (Solanum melongena) belong to the same genus.": "concept",
+"Panthera includes lion (P. leo), leopard (P. pardus), and tiger (P. tigris).": "concept",
+"Genus Panthera is distinct from genus Felis, which includes cats.": "concept",
+"Family: A group of related genera with fewer similarities than genus or species.": "tree",
+"Plant families are characterized by both vegetative and reproductive features.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66596/index.cnxml",
+"Solanaceae includes three different plant genera: Solanum, Petunia, and Datura.": "web:https://commons.wikimedia.org/wiki/File:Diagramme_floral_Solanum_tuberosum-tag.svg",
+"Felidae includes both genus Panthera (large cats) and genus Felis (small cats).": "concept",
+"Canidae is the family for dogs, distinct from the family Felidae.": "concept",
+"Order: A higher category representing an assemblage of related families.": "tree",
+"Polymoniales order includes families Convolvulaceae and Solanaceae based on floral characters.": "concept",
+"Carnivora order includes the animal families Felidae (cats) and Canidae (dogs).": "concept",
+"Class: A category that groups together related orders.": "tree",
+"Mammalia class includes orders Primata (monkeys/gorillas) and Carnivora (tigers/dogs).": "concept",
+"Phylum: A category for animals sharing features like notochord and hollow neural system.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66588/index.cnxml",
+"Division: The taxonomic category used for plants, equivalent to the Phylum rank in animals.": "concept",
+"Taxonomists use sub-categories to facilitate more sound and scientific placement of taxa.": "tree",
+"As you move from species to kingdom, the number of common characteristics decreases.": "graph",
+"Lower taxa members share a greater number of characteristics than members of higher taxa.": "graph",
+"Twin characteristics of growth: Increase in mass and increase in number of individuals.": "concept",
+"In plants, growth by cell division occurs continuously throughout their entire life.": "mitosis",
+"In animals, growth by cell division is only seen up to a certain age.": "graph",
+"Growth and reproduction are mutually inclusive events in unicellular organisms.": "concept",
+"Non-living objects grow by accumulation of material on their external surface.": "concept",
+"Living organisms grow from the inside (intrinsic growth).": "photo:growing plant",
+"Growth is not a defining property of life because non-living things also increase in mass.": "concept",
+"Reproduction: Production of progeny with features more or less similar to parents.": "concept",
+"Fungi multiply and spread easily through millions of asexual spores.": "concept",
+"Yeast and Hydra reproduce by the process of budding.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66668/index.cnxml",
+"Planaria (flatworms) exhibit true regeneration of lost body parts.": "concept",
+"Fungi, filamentous algae, and moss protonema all multiply by fragmentation.": "concept",
+"Mules, worker bees, and infertile human couples are living but do not reproduce.": "concept",
+"Reproduction is not a defining property of life due to the existence of sterile organisms.": "concept",
+"Metabolism: The sum total of all chemical reactions occurring in a living body.": "glycolysis",
+"No non-living object exhibits metabolism.": "concept",
+"Isolated metabolic reactions in vitro are living reactions but not living organisms.": "concept",
+"Metabolism is a defining feature of all living organisms without exception.": "concept",
+"Cellular organization of the body is a defining feature of all life forms.": "bcell",
+"Consciousness: Ability to sense surroundings and respond to environmental stimuli.": "concept",
+"Environmental stimuli can be physical, chemical, or biological factors.": "concept",
+"Photoperiod affects reproduction in seasonal breeders, including both plants and animals.": "graph",
+"All organisms, from prokaryotes to complex eukaryotes, respond to environmental cues.": "procyte",
+"Human beings are the only organisms that possess self-consciousness (awareness of self).": "concept",
+"Consciousness is a defining property of living organisms.": "concept",
+"Properties of tissues emerge from interactions of constituent cells, not from cells alone.": "photo:tissue layer",
+"Properties of organelles arise from molecular interactions among their constituent components.": "concept",
+"Biology is the story of life and evolution of organisms on Earth.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"Living organisms are self-replicating, evolving, and self-regulating interactive systems.": "concept",
+"All living organisms—past, present, and future—are linked by sharing common genetic material.": "dnapair"
+},
+"sp_tried": {
+"Range of known and described species on Earth is 1.7-1.8 million.": "ccb673b694",
+"Biodiversity refers to the number and types of organisms present on Earth.": "ccb673b694",
+"Exploring new or even old geographic areas continuously identifies new organisms.": "ccb673b694",
+"Local names vary by place and language, necessitating a standardized naming system.": "ccb673b694",
+"Nomenclature is the process of standardizing names so one organism has one global name.": "ccb673b694",
+"Identification involves describing an organism correctly to determine which name applies to it.": "ccb673b694",
+"ICBN (International Code for Botanical Nomenclature) provides principles for naming plants.": "ccb673b694",
+"ICZN (International Code of Zoological Nomenclature) provides principles for naming animals.": "ccb673b694",
+"Scientific names ensure each organism has only one name, unused for any other.": "ccb673b694",
+"Binomial nomenclature: A system where each scientific name consists of two components.": "ccb673b694",
+"The two components of a binomial name are the generic name and specific epithet.": "ccb673b694",
+"Carolus Linnaeus developed the two-word binomial nomenclature system used worldwide.": "ccb673b694",
+"Biological names are generally in Latin or Latinised, regardless of their origin.": "ccb673b694",
+"Scientific names are printed in italics to indicate their Latin origin.": "ccb673b694",
+"The first word in a biological name represents the Genus.": "ccb673b694",
+"The second word in a biological name represents the specific epithet.": "ccb673b694",
+"When handwritten, both words of a biological name are separately underlined.": "ccb673b694",
+"The Genus name starts with a capital letter; the specific epithet starts lowercase.": "ccb673b694",
+"In 'Mangifera indica', 'Mangifera' is the genus and 'indica' is the specific epithet.": "ccb673b694",
+"Author citation: The name of the person who described the species follows the epithet.": "ccb673b694",
+"'Mangifera indica Linn.' indicates that Linnaeus first described this specific species.": "ccb673b694",
+"Classification groups organisms into convenient categories based on easily observable characters.": "ccb673b694",
+"Taxa: The scientific term for categories used at different levels of classification.": "ccb673b694",
+"'Plants', 'Wheat', 'Animals', 'Mammals', and 'Dogs' are all distinct taxa at different levels.": "ccb673b694",
+"Taxonomy is the process of classifying all living organisms into different taxa.": "ccb673b694",
+"Modern taxonomy considers cell structure, development, and ecological information as essential bases.": "ccb673b694",
+"Modern taxonomic studies require both external and internal structural analysis of organisms.": "ccb673b694",
+"Characterisation: The first basic process in the sequence of formal taxonomy.": "ccb673b694",
+"Identification: The second basic process in the sequence of formal taxonomy.": "ccb673b694",
+"Classification: The third basic process in the sequence of formal taxonomy.": "ccb673b694",
+"Nomenclature: The final basic process in the sequence of formal taxonomy.": "ccb673b694",
+"Classification involves a hierarchy of steps where each step represents a rank.": "ccb673b694",
+"Taxon: The concrete unit of classification representing a real biological group.": "ccb673b694",
+"Insects are a taxon sharing features like three pairs of jointed legs.": "ccb673b694",
+"Taxonomic groups are distinct biological entities, not merely morphological aggregates.": "ccb673b694",
+"Standard categories: Kingdom, Phylum/Division, Class, Order, Family, Genus, and Species.": "ccb673b694",
+"Knowledge of characters is essential to identify similarities for placing organisms in categories.": "ccb673b694",
+"Species: A group of individual organisms with fundamental similarities.": "ccb673b694",
+"Species are distinguished from closely related ones by distinct morphological differences.": "ccb673b694",
+"Panthera tigris and Solanum nigrum represent specific epithets within their respective genera.": "ccb673b694",
+"Potato (Solanum tuberosum) and brinjal (Solanum melongena) belong to the same genus.": "ccb673b694",
+"Panthera includes lion (P. leo), leopard (P. pardus), and tiger (P. tigris).": "ccb673b694",
+"Genus Panthera is distinct from genus Felis, which includes cats.": "ccb673b694",
+"Plant families are characterized by both vegetative and reproductive features.": "ccb673b694",
+"Solanaceae includes three different plant genera: Solanum, Petunia, and Datura.": "ccb673b694",
+"Felidae includes both genus Panthera (large cats) and genus Felis (small cats).": "ccb673b694",
+"Canidae is the family for dogs, distinct from the family Felidae.": "ccb673b694",
+"Polymoniales order includes families Convolvulaceae and Solanaceae based on floral characters.": "ccb673b694",
+"Carnivora order includes the animal families Felidae (cats) and Canidae (dogs).": "ccb673b694",
+"Mammalia class includes orders Primata (monkeys/gorillas) and Carnivora (tigers/dogs).": "ccb673b694",
+"Phylum: A category for animals sharing features like notochord and hollow neural system.": "ccb673b694",
+"Division: The taxonomic category used for plants, equivalent to the Phylum rank in animals.": "ccb673b694",
+"Twin characteristics of growth: Increase in mass and increase in number of individuals.": "ccb673b694",
+"Growth and reproduction are mutually inclusive events in unicellular organisms.": "ccb673b694",
+"Non-living objects grow by accumulation of material on their external surface.": "ccb673b694",
+"Living organisms grow from the inside (intrinsic growth).": "ccb673b694",
+"Growth is not a defining property of life because non-living things also increase in mass.": "ccb673b694",
+"Reproduction: Production of progeny with features more or less similar to parents.": "ccb673b694",
+"Fungi multiply and spread easily through millions of asexual spores.": "ccb673b694",
+"Yeast and Hydra reproduce by the process of budding.": "ccb673b694",
+"Planaria (flatworms) exhibit true regeneration of lost body parts.": "ccb673b694",
+"Fungi, filamentous algae, and moss protonema all multiply by fragmentation.": "ccb673b694",
+"Mules, worker bees, and infertile human couples are living but do not reproduce.": "ccb673b694",
+"Reproduction is not a defining property of life due to the existence of sterile organisms.": "ccb673b694",
+"No non-living object exhibits metabolism.": "ccb673b694",
+"Isolated metabolic reactions in vitro are living reactions but not living organisms.": "ccb673b694",
+"Metabolism is a defining feature of all living organisms without exception.": "ccb673b694",
+"Consciousness: Ability to sense surroundings and respond to environmental stimuli.": "ccb673b694",
+"Environmental stimuli can be physical, chemical, or biological factors.": "ccb673b694",
+"Human beings are the only organisms that possess self-consciousness (awareness of self).": "ccb673b694",
+"Consciousness is a defining property of living organisms.": "ccb673b694",
+"Properties of tissues emerge from interactions of constituent cells, not from cells alone.": "ccb673b694",
+"Properties of organelles arise from molecular interactions among their constituent components.": "ccb673b694",
+"Biology is the story of life and evolution of organisms on Earth.": "ccb673b694",
+"Living organisms are self-replicating, evolving, and self-regulating interactive systems.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Range of known and described species on Earth is 1.7-1.8 million.": null,
+"Biodiversity refers to the number and types of organisms present on Earth.": null,
+"Exploring new or even old geographic areas continuously identifies new organisms.": null,
+"Local names vary by place and language, necessitating a standardized naming system.": null,
+"Nomenclature is the process of standardizing names so one organism has one global name.": null,
+"Identification involves describing an organism correctly to determine which name applies to it.": null,
+"ICBN (International Code for Botanical Nomenclature) provides principles for naming plants.": null,
+"ICZN (International Code of Zoological Nomenclature) provides principles for naming animals.": null,
+"Scientific names ensure each organism has only one name, unused for any other.": null,
+"Binomial nomenclature: A system where each scientific name consists of two components.": null,
+"The two components of a binomial name are the generic name and specific epithet.": null,
+"Carolus Linnaeus developed the two-word binomial nomenclature system used worldwide.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg",
+"licence": "Public domain",
+"author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg/330px-Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg",
+"title": "Carolus_Linnaeus_by_Hendrik_Hollander_1853-2.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Biological names are generally in Latin or Latinised, regardless of their origin.": null,
+"When handwritten, both words of a biological name are separately underlined.": null,
+"Classification groups organisms into convenient categories based on easily observable characters.": null,
+"Taxa: The scientific term for categories used at different levels of classification.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_20_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_20_01_02.jpg",
+"title": "Organizing Life on Earth. A phylogenetic tree's root indicates that an ancestral lineage gave rise to all organisms on the tree. A branch point indicates where ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"'Plants', 'Wheat', 'Animals', 'Mammals', and 'Dogs' are all distinct taxa at different levels.": null,
+"Taxonomy is the process of classifying all living organisms into different taxa.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_20_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_20_01_02.jpg",
+"title": "Organizing Life on Earth. A phylogenetic tree's root indicates that an ancestral lineage gave rise to all organisms on the tree. A branch point indicates where ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Modern taxonomy considers cell structure, development, and ecological information as essential bases.": null,
+"Modern taxonomic studies require both external and internal structural analysis of organisms.": null,
+"Characterisation: The first basic process in the sequence of formal taxonomy.": null,
+"Identification: The second basic process in the sequence of formal taxonomy.": null,
+"Classification: The third basic process in the sequence of formal taxonomy.": null,
+"Nomenclature: The final basic process in the sequence of formal taxonomy.": null,
+"Classification involves a hierarchy of steps where each step represents a rank.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Containment_Hierarchy_example.png",
+"licence": "CC BY-SA 4.0",
+"author": "Epachamo",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Containment_Hierarchy_example.png/330px-Containment_Hierarchy_example.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Containment_Hierarchy_example.png",
+"title": "Hierarchy: Containment_Hierarchy_example.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Taxon: The concrete unit of classification representing a real biological group.": null,
+"Standard categories: Kingdom, Phylum/Division, Class, Order, Family, Genus, and Species.": null,
+"Knowledge of characters is essential to identify similarities for placing organisms in categories.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66530/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B20_01_05.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B20_01_05.jpg",
+"title": "Organizing Life on Earth. An organism that lacked a vertebral column roots this ladder-like phylogenetic tree of vertebrates. At each branch point, scientists p",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Species: A group of individual organisms with fundamental similarities.": null,
+"Species are distinguished from closely related ones by distinct morphological differences.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+"licence": "CC0",
+"author": "Ajay Kumar Chaurasiya",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_%28SDA%29.jpg/330px-Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+"title": "Comparative_Colony_Morphology_of_Various_Aspergillus_Species_on_a_Quad-Plate_of_Sabouraud_dextrose_agar_(SDA).jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Panthera tigris and Solanum nigrum represent specific epithets within their respective genera.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg",
+"licence": "CC BY-SA 4.0",
+"author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg/330px-Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/97/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg",
+"title": "Bengal_tiger_(Panthera_tigris_tigris)_female_3.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Genus comprises a group of related species with more common characters than other genera.": null,
+"Potato (Solanum tuberosum) and brinjal (Solanum melongena) belong to the same genus.": null,
+"Family: A group of related genera with fewer similarities than genus or species.": null,
+"Plant families are characterized by both vegetative and reproductive features.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66596/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_01_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_01_01.jpg",
+"title": "The Plant Body. The shoot system of a plant consists of leaves, stems, flowers, and fruits. The root system anchors the plant while absorbing water and minerals",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Solanaceae includes three different plant genera: Solanum, Petunia, and Datura.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Diagramme_floral_Solanum_tuberosum-tag.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Diagramme_floral_Solanum_tuberosum.svg : Spedona derivative work: M0tty",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Diagramme_floral_Solanum_tuberosum-tag.svg/330px-Diagramme_floral_Solanum_tuberosum-tag.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Diagramme_floral_Solanum_tuberosum-tag.svg/960px-Diagramme_floral_Solanum_tuberosum-tag.svg.png",
+"title": "Solanaceae: Diagramme_floral_Solanum_tuberosum-tag.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Phylum: A category for animals sharing features like notochord and hollow neural system.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66588/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_29_01_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_29_01_02.png",
+"title": "Chordates. Chordate features. In chordates, four common features appear at some point during development: a notochord, a dorsal hollow nerve cord, pharyngeal sl",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Division: The taxonomic category used for plants, equivalent to the Phylum rank in animals.": null,
+"Growth and reproduction are mutually inclusive events in unicellular organisms.": null,
+"Non-living objects grow by accumulation of material on their external surface.": null,
+"Reproduction: Production of progeny with features more or less similar to parents.": null,
+"Yeast and Hydra reproduce by the process of budding.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66668/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_43_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_43_01_02.jpg",
+"title": "Reproduction Methods. Hydra reproduce asexually through budding. Illustration shows a hydra, which has a stalk-like body with tentacles growing out the top. A s",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Planaria (flatworms) exhibit true regeneration of lost body parts.": null,
+"Reproduction is not a defining property of life due to the existence of sterile organisms.": null,
+"Isolated metabolic reactions in vitro are living reactions but not living organisms.": null,
+"Metabolism is a defining feature of all living organisms without exception.": null,
+"Human beings are the only organisms that possess self-consciousness (awareness of self).": null,
+"Consciousness is a defining property of living organisms.": null,
+"Properties of organelles arise from molecular interactions among their constituent components.": null,
+"Biology is the story of life and evolution of organisms on Earth.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_22_02_03-8ae1.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_22_02_03-8ae1.jpg",
+"title": "Structure of Prokaryotes: Bacteria and Archaea. The three domains of living organisms. Bacteria and Archaea are both prokaryotes but differ enough to be placed ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Living organisms are self-replicating, evolving, and self-regulating interactive systems.": null
+}
+}

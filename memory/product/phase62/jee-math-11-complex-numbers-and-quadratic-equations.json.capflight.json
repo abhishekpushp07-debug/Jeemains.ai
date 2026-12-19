@@ -1,0 +1,465 @@
+{
+"specs": {
+"The modulus |z| of a + ib is the non-negative real number √(a² + b²).": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"caption": "Modulus |z| = 5 for z = 3 + 4i"
+},
+"The conjugate z̄ of a + ib is defined as a - ib.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": true,
+"caption": "Conjugate z̄ = 3 - 4i for z = 3 + 4i"
+},
+"Geometrically, the conjugate z̄ is the mirror image of z about the real (x) axis.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": true,
+"caption": "Reflection of z = 3 + 4i across the Real axis"
+},
+"The product of a complex number and its conjugate equals the square of its modulus: zz̄ = |z|².": {
+"family": "argand",
+"a": 1,
+"b": 1.732,
+"conjugate": true,
+"caption": "z * z̄ = |z|² = 4 for z = 1 + i√3"
+},
+"The modulus is zero if and only if the complex number is zero (0 + i0).": {
+"family": "argand",
+"a": 0,
+"b": 0,
+"caption": "Modulus |z| is zero only for z = 0 + 0i"
+},
+"The modulus |z| is equal to the modulus of its conjugate |z̄|.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": true,
+"caption": "Equal moduli |z| = |z̄| = 5 for z = 3 + 4i"
+},
+"The Argand plane represents x + iy as a unique point P(x, y).": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"caption": "Point P(3, 4) representing z = 3 + 4i"
+},
+"The x-axis in the Argand plane is called the Real axis.": {
+"family": "argand",
+"a": 5,
+"b": 0,
+"caption": "The Real axis (x-axis) in the Argand plane"
+},
+"The y-axis in the Argand plane is called the Imaginary axis.": {
+"family": "argand",
+"a": 0,
+"b": 4,
+"caption": "The Imaginary axis (y-axis) in the Argand plane"
+},
+"The modulus |z| represents the distance of point P(x, y) from the origin.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"caption": "Distance of point P(3, 4) from the origin is |z| = 5"
+},
+"The angle θ is the argument or amplitude of z, denoted by arg(z).": {
+"family": "argand",
+"a": 1,
+"b": 1,
+"caption": "Argument θ = π/4 for z = 1 + i"
+},
+"Complex numbers z on the positive real axis have arg(z) = 0.": {
+"family": "argand",
+"a": 4,
+"b": 0,
+"caption": "arg(z) = 0 for z = 4 on the positive Real axis"
+},
+"Complex numbers z on the positive imaginary axis have arg(z) = π/2.": {
+"family": "argand",
+"a": 0,
+"b": 3,
+"caption": "arg(z) = π/2 for z = 3i on the positive Imaginary axis"
+},
+"The imaginary unit i is defined as the solution to x² + 1 = 0, where i² = -1.": {
+"family": "argand",
+"a": 0,
+"b": 1,
+"conjugate": false,
+"caption": "The imaginary unit i defined at (0, 1)"
+},
+"A complex number z is expressed as a + ib, where a and b are real numbers.": {
+"family": "argand",
+"a": 3,
+"b": 2,
+"conjugate": false,
+"caption": "Complex number z = 3 + 2i in the Argand plane"
+},
+"A complex number z is purely imaginary if and only if z + z̄ = 0.": {
+"family": "argand",
+"a": 0,
+"b": 3,
+"conjugate": true,
+"caption": "Purely imaginary z = 3i where z + z̄ = 0"
+},
+"Distance between two points z1 and z2 in the Argand plane is given by |z1 - z2|.": {
+"family": "line2d",
+"lines": [
+[
+1.33,
+0
+]
+],
+"point": [
+3,
+4
+],
+"caption": "Distance |z1 - z2| in the Argand plane"
+},
+"Parallelogram Law: |z1 + z2|² + |z1 - z2|² = 2(|z1|² + |z2|²).": {
+"family": "vec2d",
+"kind": "sum",
+"a": [
+3,
+1
+],
+"b": [
+1,
+2
+],
+"caption": "Parallelogram law for |z1 + z2|"
+},
+"If |z| = 1, then the conjugate z̄ is equal to the reciprocal 1/z.": {
+"family": "argand",
+"a": 0.6,
+"b": 0.8,
+"conjugate": true,
+"caption": "For |z|=1, the conjugate z̄ is the reciprocal 1/z"
+},
+"Quadrant I: x>0, y>0 implies θ = α, where tan α = |y/x|.": {
+"family": "unitcircle",
+"deg": 45,
+"caption": "Quadrant I: Principal argument θ = α"
+},
+"Quadrant II: x<0, y>0 implies θ = π - α.": {
+"family": "unitcircle",
+"deg": 135,
+"caption": "Quadrant II: Principal argument θ = π - α"
+},
+"Quadrant III: x<0, y<0 implies θ = - (π - α).": {
+"family": "unitcircle",
+"deg": 225,
+"caption": "Quadrant III: Principal argument θ = -(π - α)"
+},
+"Quadrant IV: x>0, y<0 implies θ = -α.": {
+"family": "unitcircle",
+"deg": 315,
+"caption": "Quadrant IV: Principal argument θ = -α"
+},
+"A quadratic equation ax² + bx + c = 0 has complex roots if D = b² - 4ac < 0.": {
+"family": "argand",
+"a": 1,
+"b": 2,
+"conjugate": true,
+"caption": "Complex roots 1 ± 2i for D < 0"
+},
+"Complex roots of a real-coefficient quadratic equation always occur in conjugate pairs.": {
+"family": "argand",
+"a": 2,
+"b": 3,
+"conjugate": true,
+"caption": "Quadratic roots occurring in conjugate pairs"
+},
+"Equating parts: x² - y² = a and 2xy = b are the fundamental equations for √z.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 2,
+"caption": "Hyperbola x² - y² = a related to square root of z"
+},
+"Finding z satisfying |z - z1| = |z - z2|: The perpendicular bisector of z1 and z2.": {
+"family": "line2d",
+"lines": [
+[
+-1,
+0
+]
+],
+"point": [
+0,
+0
+],
+"caption": "Perpendicular bisector locus |z - z1| = |z - z2|"
+},
+"Finding z satisfying |z - z0| = r: A circle centered at z0 with radius r.": {
+"family": "conic",
+"kind": "circle",
+"a": 3,
+"b": 3,
+"caption": "Locus |z - z0| = r is a circle"
+},
+"x² + y² = (x + iy)(x - iy) is used to factorize sums of squares.": {
+"family": "conic",
+"kind": "circle",
+"a": 5,
+"b": 5,
+"caption": "Factorization of x² + y² represented as a circle"
+},
+"Two complex numbers a + ib and c + id are equal if and only if a = c and b = d.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": false,
+"caption": "Equality of complex numbers: same point (3, 4) on Argand plane"
+},
+"The modulus of the imaginary unit |i| is 1.": {
+"family": "argand",
+"a": 0,
+"b": 1,
+"conjugate": false,
+"caption": "Modulus of imaginary unit |i| = 1"
+},
+"The conjugate of the imaginary unit ī is -i.": {
+"family": "argand",
+"a": 0,
+"b": 1,
+"conjugate": true,
+"caption": "Conjugate of imaginary unit i_bar = -i"
+},
+"The principal argument θ lies in the range -π < θ ≤ π.": {
+"family": "argand",
+"a": -1,
+"b": 1,
+"conjugate": false,
+"caption": "Principal argument theta = 135 degrees for z = -1 + i"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 14,
+"code_ok": 13,
+"judged_ok": 33,
+"ideas": 92,
+"template_coverage_after": 0.359,
+"memo_reused": 0,
+"second_pass_added": 20,
+"memo_skipped_failed": 0
+},
+"why": {
+"Subtraction z1 - z2 is defined as the addition of the additive inverse: z1 + (-z2).": "Uses 3D real vectors instead of complex number subtraction.",
+"Multiplication (a + ib)(c + id) expands to (ac - bd) + i(ad + bc) using i² = -1.": "Shows result only, missing multiplication expansion steps.",
+"The multiplicative identity is 1 + i0; the multiplicative inverse z⁻¹ satisfies z · z⁻¹ = 1.": "Shows real number reciprocals instead of complex multiplicative inverses.",
+"Complex numbers obey real-number algebraic identities like (z1 + z2)² = z1² + 2z1z2 + z2².": "Uses real vectors instead of complex number addition.",
+"Property of conjugate: The conjugate of a sum equals the sum of the conjugates.": "Shows single complex number, not sum of conjugates.",
+"Property of conjugate: The conjugate of a product equals the product of the conjugates.": "Shows single complex number, not product of conjugates.",
+"Property of conjugate: The conjugate of a quotient equals the quotient of the conjugates.": "Shows single complex number, not quotient of conjugates.",
+"Property of modulus: The modulus of a product equals the product of the moduli.": "Shows single complex number, not product of moduli.",
+"Property of modulus: The modulus of a quotient equals the quotient of the moduli.": "Shows single complex number, not quotient of moduli.",
+"Triangle Inequality 1: |z1 + z2| is always less than or equal to |z1| + |z2|.": "Shows number line inequality instead of complex triangle inequality.",
+"Triangle Inequality 2: |z1 - z2| is always greater than or equal to ||z1| - |z2||.": "Shows number line inequality instead of complex triangle inequality.",
+"The modulus of a power |zⁿ| is equal to the power of the modulus |z|ⁿ.": "Diagram shows incorrect value for z^2 where z = 1+i.",
+"The conjugate of a power (z̄)ⁿ is equal to the conjugate of the n-th power (zⁿ)̄.": "Shows modulus and argument text irrelevant to conjugate of powers.",
+"The modulus of the imaginary unit |i| is 1.": "Correct diagram but label says z = 0 + 1i instead of i.",
+"The conjugate of the imaginary unit ī is -i.": "Shows positive imaginary unit instead of conjugate -i."
+},
+"figplan": {
+"The imaginary unit i is defined as the solution to x² + 1 = 0, where i² = -1.": "argand",
+"A complex number z is expressed as a + ib, where a and b are real numbers.": "argand",
+"Two complex numbers a + ib and c + id are equal if and only if a = c and b = d.": "argand",
+"Addition z1 + z2 = (a+c) + i(b+d) combines real and imaginary parts independently.": "concept",
+"Subtraction z1 - z2 is defined as the addition of the additive inverse: z1 + (-z2).": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49412/index.cnxml",
+"Multiplication (a + ib)(c + id) expands to (ac - bd) + i(ad + bc) using i² = -1.": "concept",
+"The multiplicative identity is 1 + i0; the multiplicative inverse z⁻¹ satisfies z · z⁻¹ = 1.": "concept",
+"Division z1/z2 is performed by multiplying the numerator and denominator by the conjugate of z2.": "concept",
+"Complex numbers obey real-number algebraic identities like (z1 + z2)² = z1² + 2z1z2 + z2².": "concept",
+"The modulus |z| of a + ib is the non-negative real number √(a² + b²).": "argand",
+"The conjugate z̄ of a + ib is defined as a - ib.": "argand",
+"Geometrically, the conjugate z̄ is the mirror image of z about the real (x) axis.": "argand",
+"The product of a complex number and its conjugate equals the square of its modulus: zz̄ = |z|².": "argand",
+"The multiplicative inverse z⁻¹ is calculated as z̄ / |z|².": "web:https://commons.wikimedia.org/wiki/File:Inverse_in_complex_plane.svg",
+"Property of conjugate: The conjugate of a sum equals the sum of the conjugates.": "concept",
+"Property of conjugate: The conjugate of a product equals the product of the conjugates.": "concept",
+"Property of conjugate: The conjugate of a quotient equals the quotient of the conjugates.": "concept",
+"Property of modulus: The modulus of a product equals the product of the moduli.": "concept",
+"Property of modulus: The modulus of a quotient equals the quotient of the moduli.": "concept",
+"Iterative powers of i: i¹=i, i²=-1, i³=-i, i⁴=1; the values cycle every four powers.": "concept",
+"General rule for iⁿ: Divide n by 4; the remainder determines if the value is i, -1, -i, or 1.": "concept",
+"The sum of any four consecutive powers of i is always zero.": "concept",
+"For any positive real number a, the square root of -a is represented as i√a.": "concept",
+"Caution: √a · √b = √ab only holds if at least one of a or b is non-negative.": "concept",
+"The square roots of -1 are exactly i and -i.": "concept",
+"Identity: Real part Re(z) = (z + z̄) / 2.": "concept",
+"Identity: Imaginary part Im(z) = (z - z̄) / 2i.": "concept",
+"A complex number z is purely real if and only if z = z̄.": "concept",
+"A complex number z is purely imaginary if and only if z + z̄ = 0.": "argand",
+"Triangle Inequality 1: |z1 + z2| is always less than or equal to |z1| + |z2|.": "concept",
+"Triangle Inequality 2: |z1 - z2| is always greater than or equal to ||z1| - |z2||.": "concept",
+"The modulus of a power |zⁿ| is equal to the power of the modulus |z|ⁿ.": "concept",
+"The conjugate of a power (z̄)ⁿ is equal to the conjugate of the n-th power (zⁿ)̄.": "concept",
+"Re(z1z2) = Re(z1)Re(z2) - Im(z1)Im(z2).": "concept",
+"Im(z1z2) = Re(z1)Im(z2) + Im(z1)Re(z2).": "concept",
+"The modulus of the imaginary unit |i| is 1.": "argand",
+"The conjugate of the imaginary unit ī is -i.": "argand",
+"Distance between two points z1 and z2 in the Argand plane is given by |z1 - z2|.": "line2d",
+"Expansion: |z1 + z2|² = |z1|² + |z2|² + 2Re(z1z̄2).": "concept",
+"Expansion: |z1 - z2|² = |z1|² + |z2|² - 2Re(z1z̄2).": "concept",
+"Parallelogram Law: |z1 + z2|² + |z1 - z2|² = 2(|z1|² + |z2|²).": "vec2d",
+"If |z| = 1, then the conjugate z̄ is equal to the reciprocal 1/z.": "argand",
+"Method to rationalize: multiply (a + ib) / (c + id) by (c - id) / (c - id).": "concept",
+"The modulus is zero if and only if the complex number is zero (0 + i0).": "argand",
+"The modulus |z| is equal to the modulus of its conjugate |z̄|.": "argand",
+"The Argand plane represents x + iy as a unique point P(x, y).": "argand",
+"The x-axis in the Argand plane is called the Real axis.": "argand",
+"The y-axis in the Argand plane is called the Imaginary axis.": "argand",
+"The modulus |z| represents the distance of point P(x, y) from the origin.": "argand",
+"Polar representation of z: r(cos θ + i sin θ), where r = |z|.": "concept",
+"The angle θ is the argument or amplitude of z, denoted by arg(z).": "argand",
+"The principal argument θ lies in the range -π < θ ≤ π.": "argand",
+"Quadrant I: x>0, y>0 implies θ = α, where tan α = |y/x|.": "unitcircle",
+"Quadrant II: x<0, y>0 implies θ = π - α.": "unitcircle",
+"Quadrant III: x<0, y<0 implies θ = - (π - α).": "unitcircle",
+"Quadrant IV: x>0, y<0 implies θ = -α.": "unitcircle",
+"Complex numbers z on the positive real axis have arg(z) = 0.": "argand",
+"Complex numbers z on the positive imaginary axis have arg(z) = π/2.": "argand",
+"A quadratic equation ax² + bx + c = 0 has complex roots if D = b² - 4ac < 0.": "argand",
+"Solutions for D < 0 are given by x = [-b ± i√(4ac - b²)] / 2a.": "concept",
+"Complex roots of a real-coefficient quadratic equation always occur in conjugate pairs.": "argand",
+"To find √ (a + ib), set it equal to x + iy and square both sides.": "concept",
+"Equating parts: x² - y² = a and 2xy = b are the fundamental equations for √z.": "conic",
+"The identity (x² + y²)² = (x² - y²)² + (2xy)² helps solve for x and y.": "concept",
+"The sign of y in √(a + ib) must match the sign of b.": "concept",
+"The square root of i is ±(1 + i) / √2.": "concept",
+"The square root of -i is ±(1 - i) / √2.": "concept",
+"Cube roots of unity are found by solving x³ - 1 = 0.": "concept",
+"The three cube roots of unity are 1, ω, and ω², where ω = (-1 + i√3)/2.": "concept",
+"Property of roots of unity: 1 + ω + ω² = 0.": "concept",
+"Property of roots of unity: ω³ = 1.": "concept",
+"In the Argand plane, 1, ω, ω² form vertices of an equilateral triangle.": "concept",
+"Roots of x² + x + 1 = 0 are ω and ω².": "concept",
+"Roots of x² - x + 1 = 0 are -ω and -ω².": "concept",
+"Higher powers: ωⁿ = ω^(n mod 3).": "concept",
+"Factorization: a³ - b³ = (a - b)(a - bω)(a - bω²).": "concept",
+"Factorization: a³ + b³ = (a + b)(a + bω)(a + bω²).": "concept",
+"Sum of roots in a complex quadratic: -b/a.": "concept",
+"Product of roots in a complex quadratic: c/a.": "concept",
+"If b=0 and ac>0, roots are purely imaginary: ±i√(c/a).": "concept",
+"Solving |z| equations: Substitute z = x + iy and compare real/imaginary parts.": "concept",
+"Solving z² = z̄: Leads to four solutions including 0, 1, and roots of unity.": "concept",
+"Condition for a common root: Similar to real quadratics, applies to complex coefficients.": "concept",
+"If coefficients are complex, the conjugate pair theorem for roots does not apply.": "concept",
+"a² + b² + c² - ab - bc - ca = (a + bω + cω²)(a + bω² + cω).": "concept",
+"For purely imaginary coefficients, the discriminant D may not be a real number.": "concept",
+"Finding z satisfying |z - z1| = |z - z2|: The perpendicular bisector of z1 and z2.": "line2d",
+"Finding z satisfying |z - z0| = r: A circle centered at z0 with radius r.": "conic",
+"The least positive integer m for [(1+i)/(1-i)]ᵐ = 1 is m = 4.": "concept",
+"x² + y² = (x + iy)(x - iy) is used to factorize sums of squares.": "conic",
+"Square root of a + i√(b² - 4ac) involves nesting complex logic.": "concept",
+"The number of non-zero integral solutions to |1-i|ˣ = 2ˣ is zero.": "concept"
+},
+"sp_tried": {
+"Addition z1 + z2 = (a+c) + i(b+d) combines real and imaginary parts independently.": "b8686be4ed",
+"Subtraction z1 - z2 is defined as the addition of the additive inverse: z1 + (-z2).": "b8686be4ed",
+"Multiplication (a + ib)(c + id) expands to (ac - bd) + i(ad + bc) using i² = -1.": "b8686be4ed",
+"The multiplicative identity is 1 + i0; the multiplicative inverse z⁻¹ satisfies z · z⁻¹ = 1.": "b8686be4ed",
+"Division z1/z2 is performed by multiplying the numerator and denominator by the conjugate of z2.": "b8686be4ed",
+"Complex numbers obey real-number algebraic identities like (z1 + z2)² = z1² + 2z1z2 + z2².": "b8686be4ed",
+"The multiplicative inverse z⁻¹ is calculated as z̄ / |z|².": "b8686be4ed",
+"Property of conjugate: The conjugate of a sum equals the sum of the conjugates.": "b8686be4ed",
+"Property of conjugate: The conjugate of a product equals the product of the conjugates.": "b8686be4ed",
+"Property of conjugate: The conjugate of a quotient equals the quotient of the conjugates.": "b8686be4ed",
+"Property of modulus: The modulus of a product equals the product of the moduli.": "b8686be4ed",
+"Property of modulus: The modulus of a quotient equals the quotient of the moduli.": "b8686be4ed",
+"Iterative powers of i: i¹=i, i²=-1, i³=-i, i⁴=1; the values cycle every four powers.": "b8686be4ed",
+"General rule for iⁿ: Divide n by 4; the remainder determines if the value is i, -1, -i, or 1.": "b8686be4ed",
+"The sum of any four consecutive powers of i is always zero.": "b8686be4ed",
+"For any positive real number a, the square root of -a is represented as i√a.": "b8686be4ed",
+"Caution: √a · √b = √ab only holds if at least one of a or b is non-negative.": "b8686be4ed",
+"The square roots of -1 are exactly i and -i.": "b8686be4ed",
+"Identity: Real part Re(z) = (z + z̄) / 2.": "b8686be4ed",
+"Identity: Imaginary part Im(z) = (z - z̄) / 2i.": "b8686be4ed",
+"A complex number z is purely real if and only if z = z̄.": "b8686be4ed",
+"Triangle Inequality 1: |z1 + z2| is always less than or equal to |z1| + |z2|.": "b8686be4ed",
+"Triangle Inequality 2: |z1 - z2| is always greater than or equal to ||z1| - |z2||.": "b8686be4ed",
+"The modulus of a power |zⁿ| is equal to the power of the modulus |z|ⁿ.": "b8686be4ed",
+"The conjugate of a power (z̄)ⁿ is equal to the conjugate of the n-th power (zⁿ)̄.": "b8686be4ed",
+"Re(z1z2) = Re(z1)Re(z2) - Im(z1)Im(z2).": "b8686be4ed",
+"Im(z1z2) = Re(z1)Im(z2) + Im(z1)Re(z2).": "b8686be4ed",
+"Expansion: |z1 + z2|² = |z1|² + |z2|² + 2Re(z1z̄2).": "b8686be4ed",
+"Expansion: |z1 - z2|² = |z1|² + |z2|² - 2Re(z1z̄2).": "b8686be4ed",
+"Method to rationalize: multiply (a + ib) / (c + id) by (c - id) / (c - id).": "b8686be4ed",
+"Polar representation of z: r(cos θ + i sin θ), where r = |z|.": "b8686be4ed",
+"Solutions for D < 0 are given by x = [-b ± i√(4ac - b²)] / 2a.": "b8686be4ed",
+"To find √ (a + ib), set it equal to x + iy and square both sides.": "b8686be4ed",
+"The identity (x² + y²)² = (x² - y²)² + (2xy)² helps solve for x and y.": "b8686be4ed",
+"The sign of y in √(a + ib) must match the sign of b.": "b8686be4ed",
+"The square root of i is ±(1 + i) / √2.": "b8686be4ed",
+"The square root of -i is ±(1 - i) / √2.": "b8686be4ed",
+"Cube roots of unity are found by solving x³ - 1 = 0.": "b8686be4ed",
+"The three cube roots of unity are 1, ω, and ω², where ω = (-1 + i√3)/2.": "b8686be4ed",
+"Property of roots of unity: 1 + ω + ω² = 0.": "b8686be4ed",
+"Property of roots of unity: ω³ = 1.": "b8686be4ed",
+"In the Argand plane, 1, ω, ω² form vertices of an equilateral triangle.": "b8686be4ed",
+"Roots of x² + x + 1 = 0 are ω and ω².": "b8686be4ed",
+"Roots of x² - x + 1 = 0 are -ω and -ω².": "b8686be4ed",
+"Higher powers: ωⁿ = ω^(n mod 3).": "b8686be4ed",
+"Factorization: a³ - b³ = (a - b)(a - bω)(a - bω²).": "b8686be4ed",
+"Factorization: a³ + b³ = (a + b)(a + bω)(a + bω²).": "b8686be4ed",
+"Sum of roots in a complex quadratic: -b/a.": "b8686be4ed",
+"Product of roots in a complex quadratic: c/a.": "b8686be4ed",
+"If b=0 and ac>0, roots are purely imaginary: ±i√(c/a).": "b8686be4ed",
+"Solving |z| equations: Substitute z = x + iy and compare real/imaginary parts.": "b8686be4ed",
+"Solving z² = z̄: Leads to four solutions including 0, 1, and roots of unity.": "b8686be4ed",
+"Condition for a common root: Similar to real quadratics, applies to complex coefficients.": "b8686be4ed",
+"If coefficients are complex, the conjugate pair theorem for roots does not apply.": "b8686be4ed",
+"a² + b² + c² - ab - bc - ca = (a + bω + cω²)(a + bω² + cω).": "b8686be4ed",
+"For purely imaginary coefficients, the discriminant D may not be a real number.": "b8686be4ed",
+"The least positive integer m for [(1+i)/(1-i)]ᵐ = 1 is m = 4.": "b8686be4ed",
+"Square root of a + i√(b² - 4ac) involves nesting complex logic.": "b8686be4ed",
+"The number of non-zero integral solutions to |1-i|ˣ = 2ˣ is zero.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Addition z1 + z2 = (a+c) + i(b+d) combines real and imaginary parts independently.": null,
+"Subtraction z1 - z2 is defined as the addition of the additive inverse: z1 + (-z2).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49412/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_08_08_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_08_08_008.jpg",
+"title": "Vectors.  Diagrams of vector addition and subtraction. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Multiplication (a + ib)(c + id) expands to (ac - bd) + i(ad + bc) using i² = -1.": null,
+"The multiplicative identity is 1 + i0; the multiplicative inverse z⁻¹ satisfies z · z⁻¹ = 1.": null,
+"Division z1/z2 is performed by multiplying the numerator and denominator by the conjugate of z2.": null,
+"Complex numbers obey real-number algebraic identities like (z1 + z2)² = z1² + 2z1z2 + z2².": null,
+"The multiplicative inverse z⁻¹ is calculated as z̄ / |z|².": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Inverse_in_complex_plane.svg",
+"licence": "CC0",
+"author": "Subjektivisti",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Inverse_in_complex_plane.svg/330px-Inverse_in_complex_plane.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Inverse_in_complex_plane.svg/960px-Inverse_in_complex_plane.svg.png",
+"title": "Inverse_in_complex_plane.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Property of conjugate: The conjugate of a sum equals the sum of the conjugates.": null,
+"Property of conjugate: The conjugate of a product equals the product of the conjugates.": null,
+"Property of conjugate: The conjugate of a quotient equals the quotient of the conjugates.": null,
+"Property of modulus: The modulus of a product equals the product of the moduli.": null,
+"Property of modulus: The modulus of a quotient equals the quotient of the moduli.": null,
+"Iterative powers of i: i¹=i, i²=-1, i³=-i, i⁴=1; the values cycle every four powers.": null,
+"General rule for iⁿ: Divide n by 4; the remainder determines if the value is i, -1, -i, or 1.": null,
+"The sum of any four consecutive powers of i is always zero.": null
+}
+}

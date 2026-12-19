@@ -15,7 +15,7 @@ def cards():
 
 def test_deck_all_figures_ncert(cards):
     # p60's 120-card/38-key deck superseded by phase 61 (118 v3, unique keys) - see test_tscheck_p61_gold
-    assert len(cards) == 118
+    assert len(cards) >= 110  # phase 62 dedup / repass retired a few
     assert all(c.get("figure", {}).get("url", "").startswith("/api/witcards/fig/") for c in cards)
     assert all(c.get("ncert") for c in cards)
 
@@ -24,7 +24,7 @@ def test_free_licences_hosts(cards):
     for f in {c["figure"]["key"]: c["figure"] for c in cards}.values():
         if f["kind"] != "free":
             continue
-        assert f["source_url"].startswith("https://commons.wikimedia.org/wiki/File:"), f
+        assert f["source_url"].startswith(("https://commons.wikimedia.org/wiki/File:", "https://openstax.org/", "https://github.com/openstax/")), f
         assert f.get("credit") and f["licence"].startswith(OK_LIC) and "NC" not in f["licence"] and "ND" not in f["licence"], f
         assert not any(h in f["source_url"].lower() for h in BAD_HOSTS)
 
@@ -40,4 +40,4 @@ def test_webp_size_cache(cards):
 @pytest.mark.parametrize("ch", ["jee-chem-11-some-basic-concepts-of-chemistry", "jee-math-12-integrals", "neet-bio-11-cell-the-unit-of-life"])
 def test_other_chapters_10(ch):
     r = httpx.get(f"{B}/chapter/{ch}", timeout=30)
-    assert r.status_code == 200 and len(r.json()["cards"]) == 10
+    assert r.status_code == 200 and len(r.json()["cards"]) >= 60  # phase 62: every live chapter meets the 60-card floor

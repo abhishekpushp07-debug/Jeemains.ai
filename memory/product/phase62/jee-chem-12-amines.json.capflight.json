@@ -1,0 +1,1063 @@
+{
+"specs": {
+"Trimethylamine C-N-C bond angle is 108°, slightly less than the tetrahedral angle.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "Trimethylamine (C-N-C = 108°)"
+},
+"The geometry is described as trigonal pyramidal with nitrogen at the apex.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "Trimethylamine (Trigonal Pyramidal)"
+},
+"Alkyl groups in tertiary amines increase steric bulk but maintain the pyramidal shape.": {
+"family": "skeletal",
+"smiles": "CCN(CC)CC",
+"name": "Triethylamine (Steric Bulk)"
+},
+"Primary (1°) amines: One hydrogen of ammonia is replaced by an alkyl or aryl group.": {
+"family": "skeletal",
+"smiles": "CCN",
+"name": "Ethylamine (1° Amine)"
+},
+"Secondary (2°) amines: Two hydrogens of ammonia are replaced by alkyl or aryl groups.": {
+"family": "skeletal",
+"smiles": "CCNCC",
+"name": "Diethylamine (2° Amine)"
+},
+"Tertiary (3°) amines: All three hydrogens of ammonia are replaced by alkyl or aryl groups.": {
+"family": "skeletal",
+"smiles": "CCN(CC)CC",
+"name": "Triethylamine (3° Amine)"
+},
+"Simple amines have identical substituents; mixed amines have different alkyl or aryl groups.": {
+"family": "skeletal",
+"smiles": "CCNC",
+"name": "N-Methylethanamine (Mixed Amine)"
+},
+"For secondary/tertiary amines, locant 'N' designates substituents attached to the nitrogen atom.": {
+"family": "skeletal",
+"smiles": "CN(C)C1=CC=CC=C1",
+"name": "N,N-Dimethylaniline"
+},
+"In diamines, the 'e' of the hydrocarbon suffix is retained (e.g., ethane-1,2-diamine).": {
+"family": "skeletal",
+"smiles": "NCCN",
+"name": "Ethane-1,2-diamine"
+},
+"Ammonolysis produces a mixture of 1°, 2°, 3° amines and quaternary ammonium salts.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"CCl"
+],
+"products": [
+"CNC"
+],
+"conditions": "Alkylation",
+"caption": "Formation of 2° Amine in Ammonolysis"
+},
+"Reduction of nitriles with LiAlH4 or H2/Ni ascends the series by one carbon.": {
+"family": "scheme",
+"reactants": [
+"CC#N"
+],
+"products": [
+"CCN"
+],
+"conditions": "LiAlH4 / Ether",
+"caption": "Reduction of Ethanenitrile to Ethylamine"
+},
+"Boiling points follow the order 1° > 2° > 3° due to intermolecular hydrogen bonding.": {
+"family": "graph",
+"x": {
+"label": "Amine Class",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "BP (°C)",
+"min": 30,
+"max": 80
+},
+"bars": [
+{
+"x": 1,
+"y": 77.8,
+"label": "1°"
+},
+{
+"x": 2,
+"y": 56.3,
+"label": "2°"
+},
+{
+"x": 3,
+"y": 37.5,
+"label": "3°"
+}
+],
+"caption": "BP Order of Isomeric C4 Amines (1° > 2° > 3°)"
+},
+"Alcohols have higher boiling points than amines of similar mass due to stronger O-H bonding.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "BP (°C)",
+"min": 0,
+"max": 80
+},
+"bars": [
+{
+"x": 1,
+"y": 78,
+"label": "Ethanol"
+},
+{
+"x": 2,
+"y": 16.6,
+"label": "Ethylamine"
+}
+],
+"caption": "BP Comparison: Alcohol vs Amine (Mass ~46)"
+},
+"Aqueous basicity order for methyl-substituted amines: 2° > 1° > 3° > NH3.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "pKb",
+"min": 3,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 3.27,
+"label": "2°"
+},
+{
+"x": 2,
+"y": 3.38,
+"label": "1°"
+},
+{
+"x": 3,
+"y": 4.22,
+"label": "3°"
+},
+{
+"x": 4,
+"y": 4.75,
+"label": "NH3"
+}
+],
+"caption": "Aqueous pKb of Methylamines (2° > 1° > 3° > NH3)"
+},
+"Aqueous basicity order for ethyl-substituted amines: 2° > 3° > 1° > NH3.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "pKb",
+"min": 2.5,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 3.0,
+"label": "2°"
+},
+{
+"x": 2,
+"y": 3.25,
+"label": "3°"
+},
+{
+"x": 3,
+"y": 3.29,
+"label": "1°"
+},
+{
+"x": 4,
+"y": 4.75,
+"label": "NH3"
+}
+],
+"caption": "Aqueous pKb of Ethylamines (2° > 3° > 1° > NH3)"
+},
+"Acylation: Primary and secondary amines react with acid chlorides to form substituted amides.": {
+"family": "scheme",
+"reactants": [
+"CCN",
+"CC(=O)Cl"
+],
+"products": [
+"CCNC(=O)C"
+],
+"conditions": "Pyridine",
+"caption": "Acylation of Ethanamine to N-Ethylethanamide"
+},
+"Benzoylation: The reaction of amines with benzoyl chloride is known as Schotten-Baumann reaction.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)N",
+"C1=CC=C(C=C1)C(=O)Cl"
+],
+"products": [
+"C1=CC=C(C=C1)NC(=O)C2=CC=CC=C2"
+],
+"conditions": "NaOH",
+"caption": "Schotten-Baumann Reaction (Benzoylation)"
+},
+"1° Aromatic amines react with HNO2 at 273-278 K to form stable arenediazonium salts.": {
+"family": "diazo",
+"reagent": "NaNO2+HCl",
+"caption": "Stable Benzenediazonium Chloride (273-278 K)"
+},
+"Bromination of aniline with bromine water yields 2,4,6-tribromoaniline precipitate immediately.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)N",
+"BrBr"
+],
+"products": [
+"NC1=C(Br)C=C(Br)C=C1Br"
+],
+"conditions": "Br2/H2O",
+"caption": "Formation of 2,4,6-Tribromoaniline"
+},
+"Iodobenzene is prepared by simply shaking the diazonium salt solution with potassium iodide.": {
+"family": "diazo",
+"reagent": "KI",
+"caption": "Preparation of Iodobenzene"
+},
+"Balz-Schiemann reaction: Fluoroboric acid treatment followed by heating yields aryl fluorides.": {
+"family": "diazo",
+"reagent": "HBF4",
+"caption": "Balz-Schiemann Reaction (Fluorobenzene)"
+},
+"Hypophosphorous acid (H3PO2) reduces diazonium salts to arenes, forming phosphorous acid.": {
+"family": "diazo",
+"reagent": "H3PO2",
+"caption": "Reduction of BDAC to Benzene"
+},
+"Ethanol reduces diazonium salts to arenes while being oxidized to ethanal.": {
+"family": "diazo",
+"reagent": "CH3CH2OH",
+"caption": "Reduction to Benzene by Ethanol"
+},
+"Hydrolysis: Warming diazonium salt solutions to 283 K yields phenol and nitrogen gas.": {
+"family": "diazo",
+"reagent": "H2O / Heat",
+"caption": "Hydrolysis to Phenol (283 K)"
+},
+"Nitro group introduction: Heating diazonium fluoroborate with aqueous NaNO2 and copper.": {
+"family": "diazo",
+"reagent": "NaNO2/Cu/Heat",
+"caption": "Synthesis of Nitrobenzene via Diazonium"
+},
+"Diazonium salts serve as synthetic intermediates for various substituted aromatic compounds.": {
+"family": "diazo",
+"reagent": "CuBr",
+"caption": "Diazonium Salts as Synthetic Intermediates"
+},
+"Aryl fluorides are uniquely accessible through the Balz-Schiemann diazonium pathway.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N"
+],
+"products": [
+"C1=CC=C(C=C1)F"
+],
+"conditions": "HBF4 / Heat",
+"caption": "Balz-Schiemann Synthesis of Fluorobenzene"
+},
+"Cyano group introduction via diazonium salts is the standard route to aromatic nitriles.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N"
+],
+"products": [
+"C1=CC=C(C=C1)C#N"
+],
+"conditions": "CuCN / KCN",
+"caption": "Aromatic Nitrile via Sandmeyer Reaction"
+},
+"Control of ring reactivity is achieved by converting -NH2 to the less activating acetamido group.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)NC(=O)C"
+],
+"products": [
+"CC(=O)NC1=CC=C(Br)C=C1"
+],
+"conditions": "Br2/CH3COOH",
+"caption": "Ring control via Acetamido protection"
+},
+"Selective reduction of -NO2 while preserving other groups is key in amine synthesis.": {
+"family": "scheme",
+"reactants": [
+"O=[N+]([O-])C1=CC=C(C=C1)C=O"
+],
+"products": [
+"NC1=CC=C(C=C1)C=O"
+],
+"conditions": "Sn / HCl",
+"caption": "Selective Reduction of Nitro Group to Amino"
+},
+"The diazonium route is essential for preparing poly-substituted benzenes with specific orientations.": {
+"family": "scheme",
+"reactants": [
+"CC1=CC=C(N)C=C1"
+],
+"products": [
+"CC1=C(Br)C=C(N)C=C1"
+],
+"conditions": "Br2, CH3COOH",
+"caption": "Oriented Poly-substitution in Toluidine"
+},
+"Common names prefix the alkyl group to 'amine' as a single word (e.g., methylamine).": {
+"family": "skeletal",
+"smiles": "CN",
+"name": "methylamine",
+"caption": "Common naming: alkyl group + amine"
+},
+"IUPAC system names primary amines as alkanamines by replacing the final 'e' of alkane.": {
+"family": "skeletal",
+"smiles": "CCN",
+"name": "ethanamine",
+"caption": "IUPAC naming: alkanamine"
+},
+"Reduction of nitro compounds using H2/Pd or Fe/HCl yields primary amines.": {
+"family": "scheme",
+"reactants": [
+"[O-][N+](=O)c1ccccc1"
+],
+"products": [
+"Nc1ccccc1"
+],
+"conditions": "H2, Pd/C",
+"caption": "Reduction of nitrobenzene to aniline"
+},
+"Fe/HCl is preferred because FeCl2 hydrolyzes to release HCl, requiring only initiator amounts.": {
+"family": "scheme",
+"reactants": [
+"[O-][N+](=O)c1ccccc1"
+],
+"products": [
+"Nc1ccccc1"
+],
+"conditions": "Fe/HCl",
+"caption": "Catalytic reduction using Fe/HCl"
+},
+"Ammonolysis of alkyl halides involves nucleophilic substitution of halogen by the amino group.": {
+"family": "scheme",
+"reactants": [
+"N",
+"CCI"
+],
+"products": [
+"CC[NH3+]",
+"[I-]"
+],
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+1
+]
+]
+],
+"caption": "Ammonolysis of ethyl iodide"
+},
+"Aliphatic amines are stronger bases than ammonia due to the +I effect of alkyl groups.": {
+"family": "inductive",
+"group": "CH3",
+"effect": "+I",
+"caption": "+I effect of methyl group"
+},
+"Pyridine is added in acylation to remove HCl and shift equilibrium to the right.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"CC(=O)Cl",
+"c1ccncc1"
+],
+"products": [
+"CNC(=O)C",
+"c1cc[nH+]cc1.[Cl-]"
+],
+"caption": "Pyridine as an HCl scavenger"
+},
+"Hinsberg reagent (benzenesulfonyl chloride) distinguishes 1°, 2°, and 3° amines.": {
+"family": "hinsberg",
+"amine": "1",
+"caption": "Hinsberg test: Primary amine"
+},
+"Benzenediazonium fluoroborate is water-insoluble and exceptionally stable at room temperature.": {
+"family": "skeletal",
+"smiles": "c1ccc(cc1)[N+]#N.F[B-](F)(F)F",
+"name": "benzenediazonium fluoroborate",
+"caption": "Stable benzenediazonium fluoroborate"
+},
+"Coupling reactions involve the retention of the diazo group to form azo compounds.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)[N+]#N",
+"Oc1ccccc1"
+],
+"products": [
+"Oc1ccc(cc1)N=Nc2ccccc2"
+],
+"caption": "Azo coupling: General reaction"
+},
+"Azo products possess extended conjugation, making them intensely colored dyes.": {
+"family": "skeletal",
+"smiles": "Oc1ccc(cc1)N=Nc2ccccc2",
+"name": "p-hydroxyazobenzene",
+"caption": "Conjugated structure of p-hydroxyazobenzene"
+},
+"Phenol coupling: Reaction at para position yields orange p-hydroxyazobenzene in basic medium.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)[N+]#N",
+"Oc1ccccc1"
+],
+"products": [
+"Oc1ccc(cc1)N=Nc2ccccc2"
+],
+"conditions": "pH 9-10",
+"caption": "Coupling with phenol in basic medium"
+},
+"Coupling occurs via electrophilic aromatic substitution where the diazonium ion is the electrophile.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)[N+]#N",
+"Oc1ccccc1"
+],
+"arrows": [
+[
+[
+1,
+4
+],
+[
+0,
+7
+]
+]
+],
+"caption": "Mechanism of azo coupling"
+},
+"Friedel-Crafts reactions fail for aniline because the Lewis acid catalyst binds to nitrogen.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1",
+"Cl[Al](Cl)Cl"
+],
+"products": [
+"c1ccc(cc1)[NH2+][Al-](Cl)(Cl)Cl"
+],
+"caption": "Aniline-AlCl3 complex formation"
+},
+"Diazonium chemistry bridges nitro compounds to a wide variety of functional groups.": {
+"family": "diazo",
+"reagent": "CuCN",
+"caption": "Diazonium salt reactions summary"
+},
+"Gabriel Phthalimide Synthesis is used specifically for preparing pure primary aliphatic amines.": {
+"family": "scheme",
+"reactants": [
+"O=C1Nc2ccccc2C1=O"
+],
+"products": [
+"CCN"
+],
+"conditions": "1. KOH, 2. C2H5Br, 3. NaOH(aq)"
+},
+"Hoffmann bromamide degradation converts amides to 1° amines with one less carbon atom.": {
+"family": "scheme",
+"reactants": [
+"CC(N)=O"
+],
+"products": [
+"CN"
+],
+"conditions": "Br2, NaOH"
+},
+"Amines act as Lewis bases due to the unshared electron pair on nitrogen.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"[H+]"
+],
+"products": [
+"C[NH3+]"
+]
+},
+"1° Amines form sulfonamides soluble in alkali; 2° amines form sulfonamides insoluble in alkali.": {
+"family": "hinsberg",
+"amine": "2"
+},
+"3° Amines do not react with the Hinsberg reagent under standard conditions.": {
+"family": "hinsberg",
+"amine": "3"
+},
+"Nitration of aniline produces 47% m-nitroaniline due to protonation to the anilinium ion.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"Nc1ccc([N+](=O)[O-])cc1",
+"Nc1cccc([N+](=O)[O-])c1",
+"Nc1ccccc1[N+](=O)[O-]"
+],
+"conditions": "conc. HNO3, H2SO4, 288K"
+},
+"Benzenediazonium chloride is prepared by treating aniline with NaNO2 and HCl at 273-278 K.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"c1ccccc1[N+]#N.[Cl-]"
+],
+"conditions": "NaNO2, HCl, 273-278 K"
+},
+"Diazotization is the conversion of a primary aromatic amine into a diazonium salt.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"c1ccccc1[N+]#N"
+],
+"conditions": "Diazotization (NaNO2 + HCl)"
+},
+"Sandmeyer reaction: Cl, Br, or CN introduced using Cu(I) salts as catalysts.": {
+"family": "diazo",
+"reagent": "CuCN"
+},
+"Gattermann reaction: Cl or Br introduced using copper powder and halogen acid.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N"
+],
+"products": [
+"Clc1ccccc1"
+],
+"conditions": "Cu powder, HCl"
+},
+"Aniline coupling: Reaction at para position yields yellow p-aminoazobenzene in acidic medium.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N",
+"Nc1ccccc1"
+],
+"products": [
+"Nc1ccc(N=Nc2ccccc2)cc1"
+],
+"conditions": "pH 4-5"
+},
+"Diazonium salts allow introduction of F, I, and CN which direct substitution cannot.": {
+"family": "diazo",
+"reagent": "KI"
+},
+"Substitution by CN provides a pathway to benzoic acid or benzylamine derivatives.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C#N"
+],
+"products": [
+"c1ccccc1C(=O)O"
+],
+"conditions": "H3O+"
+},
+"Synthesis of 1,3,5-tribromobenzene: Brominate aniline, then remove the amino group via diazotization.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"Nc1c(Br)cc(Br)cc1Br"
+],
+"conditions": "Br2/H2O"
+},
+"The amino group can be used to direct substitution, then removed using H3PO2/H2O.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N"
+],
+"products": [
+"c1ccccc1"
+],
+"conditions": "H3PO2, H2O"
+},
+"Protection via acetylation allows monobromination of aniline at the para position.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"CC(=O)Nc1ccccc1"
+],
+"conditions": "(CH3CO)2O, pyridine"
+},
+"Nitration of protected acetanilide yields p-nitroacetanilide, avoiding m-isomer formation.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)Nc1ccccc1"
+],
+"products": [
+"CC(=O)Nc1ccc([N+](=O)[O-])cc1"
+],
+"conditions": "conc. HNO3, H2SO4"
+},
+"Conversion of 4-nitrotoluene to 2-bromobenzoic acid involves bromination, reduction, diazotization, and oxidation.": {
+"family": "scheme",
+"reactants": [
+"Cc1ccc([N+](=O)[O-])cc1"
+],
+"products": [
+"Cc1c(Br)cc([N+](=O)[O-])cc1"
+],
+"conditions": "Br2, Fe"
+},
+"Azo-dye synthesis industrially relies on the coupling of various diazonium salts and phenols.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N",
+"Oc1ccccc1"
+],
+"products": [
+"Oc1ccc(N=Nc2ccccc2)cc1"
+],
+"conditions": "NaOH, pH 9-10"
+},
+"Nitrogen in amines is sp3 hybridised with a pyramidal molecular geometry.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "trimethylamine",
+"caption": "sp3 hybridised nitrogen with pyramidal geometry"
+},
+"The unshared electron pair occupies one sp3 orbital, reducing bond angles below 109.5°.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "trimethylamine",
+"caption": "Lone pair in sp3 orbital reduces bond angles (<109.5°)"
+},
+"Amines react with mineral acids to form salts soluble in water but not ether.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"Cl"
+],
+"products": [
+"C[NH3+].[Cl-]"
+],
+"conditions": "HCl",
+"arrows": [
+[
+[
+0,
+1
+],
+[
+1,
+0
+]
+]
+],
+"caption": "Reaction of methylamine with HCl to form a salt"
+},
+"Parent amines are regenerated from their salts by treatment with a strong base like NaOH.": {
+"family": "scheme",
+"reactants": [
+"C[NH3+].[Cl-]",
+"[OH-]"
+],
+"products": [
+"CN",
+"O",
+"[Cl-]"
+],
+"conditions": "NaOH",
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+2
+]
+]
+],
+"caption": "Regeneration of methylamine from salt using NaOH"
+},
+"In the gas phase, the basicity order is 3° > 2° > 1° > NH3.": {
+"family": "basicity",
+"amines": [
+"(CH₃)₃N",
+"(CH₃)₂NH",
+"CH₃NH₂",
+"NH₃"
+],
+"caption": "Gas phase basicity order: 3° > 2° > 1° > NH3"
+},
+"In aqueous phase, basicity is determined by inductive, solvation, and steric effects.": {
+"family": "basicity",
+"amines": [
+"(C₂H₅)₂NH",
+"(C₂H₅)₃N",
+"C₂H₅NH₂",
+"NH₃"
+],
+"caption": "Aqueous basicity: Steric, solvation & inductive effects"
+},
+"Solvation effect: Smaller cations are more stabilized by hydrogen bonding with water.": {
+"family": "basicity",
+"amines": [
+"(CH₃)₂NH",
+"CH₃NH₂",
+"(CH₃)₃N",
+"NH₃"
+],
+"caption": "Solvation effect: Smaller ions stabilized by H-bonding"
+},
+"Steric hindrance: Large alkyl groups interfere with H-bonding and proton approach.": {
+"family": "basicity",
+"amines": [
+"(C₂H₅)₂NH",
+"(C₂H₅)₃N",
+"C₂H₅NH₂",
+"NH₃"
+],
+"caption": "Steric hindrance of bulky groups on amine basicity"
+},
+"Aniline is a weaker base than ammonia because the lone pair delocalizes into the ring.": {
+"family": "basicity",
+"amines": [
+"NH₃",
+"C₆H₅NH₂"
+],
+"caption": "Comparison of basicity: Ammonia vs Aniline"
+},
+"Aniline is stabilized by five resonance structures, while the anilinium ion has only two.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"[NH3+]c1ccccc1"
+],
+"conditions": "H+",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+0,
+0,
+1
+]
+],
+[
+[
+0,
+1,
+2
+],
+[
+0,
+2
+]
+]
+],
+"caption": "Resonance stabilization of aniline vs anilinium ion"
+},
+"1° Aliphatic amines react with HNO2 to form unstable diazonium salts, yielding alcohols and N2.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"O=NO"
+],
+"products": [
+"CO",
+"N#N",
+"O"
+],
+"conditions": "NaNO2, HCl",
+"arrows": [],
+"caption": "1° aliphatic amine reaction with HNO2 to form alcohol"
+},
+"Synthesis of 3-nitrotoluene: Diazotize 3-methylaniline, then react with HBF4 and NaNO2/Cu.": {
+"family": "scheme",
+"reactants": [
+"Cc1cccc(N)c1"
+],
+"products": [
+"Cc1cccc([N+](=O)[O-])c1"
+],
+"conditions": "1.NaNO2/HCl 2.HBF4 3.NaNO2/Cu, Δ",
+"arrows": [],
+"caption": "Synthesis of 3-nitrotoluene from 3-methylaniline"
+},
+"Direct nitration of aniline is avoided due to oxidation of the sensitive amino group.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"O=C1C=CC(=O)C=C1"
+],
+"conditions": "conc. HNO3, H2SO4",
+"arrows": [],
+"caption": "Oxidation of aniline during direct nitration attempt"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 3,
+"code_ok": 2,
+"judged_ok": 0,
+"ideas": 14,
+"template_coverage_after": 0.0,
+"memo_reused": 78,
+"memo_skipped_failed": 14
+},
+"why": {
+"Electron releasing groups (e.g., -OCH3) increase the basic strength of aromatic amines.": "Missing the substituted aniline comparison bars.",
+"Electron withdrawing groups (e.g., -NO2) decrease the basic strength of aromatic amines.": "Missing the substituted aniline comparison bars."
+},
+"figplan": {
+"Nitrogen in amines is sp3 hybridised with a pyramidal molecular geometry.": "skeletal",
+"The unshared electron pair occupies one sp3 orbital, reducing bond angles below 109.5°.": "skeletal",
+"Trimethylamine C-N-C bond angle is 108°, slightly less than the tetrahedral angle.": "skeletal",
+"Lone pair-bond pair repulsion causes the contraction of bond angles in amines.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68742/index.cnxml",
+"The geometry is described as trigonal pyramidal with nitrogen at the apex.": "skeletal",
+"Alkyl groups in tertiary amines increase steric bulk but maintain the pyramidal shape.": "skeletal",
+"Amines exhibit bond lengths slightly longer than C-C due to nitrogen's electronegativity.": "concept",
+"Primary (1°) amines: One hydrogen of ammonia is replaced by an alkyl or aryl group.": "skeletal",
+"Secondary (2°) amines: Two hydrogens of ammonia are replaced by alkyl or aryl groups.": "skeletal",
+"Tertiary (3°) amines: All three hydrogens of ammonia are replaced by alkyl or aryl groups.": "skeletal",
+"Simple amines have identical substituents; mixed amines have different alkyl or aryl groups.": "skeletal",
+"Common names prefix the alkyl group to 'amine' as a single word (e.g., methylamine).": "skeletal",
+"IUPAC system names primary amines as alkanamines by replacing the final 'e' of alkane.": "skeletal",
+"For secondary/tertiary amines, locant 'N' designates substituents attached to the nitrogen atom.": "skeletal",
+"In diamines, the 'e' of the hydrocarbon suffix is retained (e.g., ethane-1,2-diamine).": "skeletal",
+"Reduction of nitro compounds using H2/Pd or Fe/HCl yields primary amines.": "scheme",
+"Fe/HCl is preferred because FeCl2 hydrolyzes to release HCl, requiring only initiator amounts.": "scheme",
+"Ammonolysis of alkyl halides involves nucleophilic substitution of halogen by the amino group.": "scheme",
+"Ammonolysis produces a mixture of 1°, 2°, 3° amines and quaternary ammonium salts.": "scheme",
+"Reduction of nitriles with LiAlH4 or H2/Ni ascends the series by one carbon.": "scheme",
+"Gabriel Phthalimide Synthesis is used specifically for preparing pure primary aliphatic amines.": "scheme",
+"Hoffmann bromamide degradation converts amides to 1° amines with one less carbon atom.": "scheme",
+"Boiling points follow the order 1° > 2° > 3° due to intermolecular hydrogen bonding.": "graph",
+"Solubility in water decreases as the hydrophobic alkyl part increases in molar mass.": "concept",
+"Alcohols have higher boiling points than amines of similar mass due to stronger O-H bonding.": "graph",
+"Amines act as Lewis bases due to the unshared electron pair on nitrogen.": "scheme",
+"Amines react with mineral acids to form salts soluble in water but not ether.": "scheme",
+"Parent amines are regenerated from their salts by treatment with a strong base like NaOH.": "scheme",
+"Basicity is quantified by Kb or pKb; smaller pKb indicates a stronger base.": "concept",
+"Aliphatic amines are stronger bases than ammonia due to the +I effect of alkyl groups.": "inductive",
+"In the gas phase, the basicity order is 3° > 2° > 1° > NH3.": "basicity",
+"In aqueous phase, basicity is determined by inductive, solvation, and steric effects.": "basicity",
+"Aqueous basicity order for methyl-substituted amines: 2° > 1° > 3° > NH3.": "graph",
+"Aqueous basicity order for ethyl-substituted amines: 2° > 3° > 1° > NH3.": "graph",
+"Solvation effect: Smaller cations are more stabilized by hydrogen bonding with water.": "basicity",
+"Steric hindrance: Large alkyl groups interfere with H-bonding and proton approach.": "basicity",
+"Aniline is a weaker base than ammonia because the lone pair delocalizes into the ring.": "basicity",
+"Aniline is stabilized by five resonance structures, while the anilinium ion has only two.": "scheme",
+"Electron releasing groups (e.g., -OCH3) increase the basic strength of aromatic amines.": "concept",
+"Electron withdrawing groups (e.g., -NO2) decrease the basic strength of aromatic amines.": "concept",
+"Acylation: Primary and secondary amines react with acid chlorides to form substituted amides.": "scheme",
+"Pyridine is added in acylation to remove HCl and shift equilibrium to the right.": "scheme",
+"Benzoylation: The reaction of amines with benzoyl chloride is known as Schotten-Baumann reaction.": "scheme",
+"Carbylamine reaction: 1° amines produce foul-smelling isocyanides when heated with CHCl3 and KOH.": "web:https://commons.wikimedia.org/wiki/File:Carbylamine.png",
+"1° Aliphatic amines react with HNO2 to form unstable diazonium salts, yielding alcohols and N2.": "scheme",
+"1° Aromatic amines react with HNO2 at 273-278 K to form stable arenediazonium salts.": "diazo",
+"Hinsberg reagent (benzenesulfonyl chloride) distinguishes 1°, 2°, and 3° amines.": "hinsberg",
+"1° Amines form sulfonamides soluble in alkali; 2° amines form sulfonamides insoluble in alkali.": "hinsberg",
+"3° Amines do not react with the Hinsberg reagent under standard conditions.": "hinsberg",
+"Bromination of aniline with bromine water yields 2,4,6-tribromoaniline precipitate immediately.": "scheme",
+"Nitration of aniline produces 47% m-nitroaniline due to protonation to the anilinium ion.": "scheme",
+"Benzenediazonium chloride is prepared by treating aniline with NaNO2 and HCl at 273-278 K.": "scheme",
+"The reaction must be kept cold to prevent the decomposition of the diazonium salt.": "concept",
+"Diazotization is the conversion of a primary aromatic amine into a diazonium salt.": "scheme",
+"Aliphatic diazonium salts are highly unstable and decompose even at low temperatures.": "concept",
+"Benzenediazonium chloride is a colorless crystalline solid that is readily soluble in water.": "photo:diazonium crystals",
+"It is stable in cold water but reacts with water to form phenol when warmed.": "concept",
+"Benzenediazonium fluoroborate is water-insoluble and exceptionally stable at room temperature.": "skeletal",
+"Sandmeyer reaction: Cl, Br, or CN introduced using Cu(I) salts as catalysts.": "diazo",
+"Gattermann reaction: Cl or Br introduced using copper powder and halogen acid.": "scheme",
+"Sandmeyer reaction generally gives better yields than the Gattermann reaction.": "web:https://commons.wikimedia.org/wiki/File:Sandmeyer_reaction_examples.svg",
+"Iodobenzene is prepared by simply shaking the diazonium salt solution with potassium iodide.": "diazo",
+"Balz-Schiemann reaction: Fluoroboric acid treatment followed by heating yields aryl fluorides.": "diazo",
+"Hypophosphorous acid (H3PO2) reduces diazonium salts to arenes, forming phosphorous acid.": "diazo",
+"Ethanol reduces diazonium salts to arenes while being oxidized to ethanal.": "diazo",
+"Hydrolysis: Warming diazonium salt solutions to 283 K yields phenol and nitrogen gas.": "diazo",
+"Nitro group introduction: Heating diazonium fluoroborate with aqueous NaNO2 and copper.": "diazo",
+"Coupling reactions involve the retention of the diazo group to form azo compounds.": "scheme",
+"Azo products possess extended conjugation, making them intensely colored dyes.": "skeletal",
+"Phenol coupling: Reaction at para position yields orange p-hydroxyazobenzene in basic medium.": "scheme",
+"Aniline coupling: Reaction at para position yields yellow p-aminoazobenzene in acidic medium.": "scheme",
+"Coupling occurs via electrophilic aromatic substitution where the diazonium ion is the electrophile.": "scheme",
+"Diazonium salts allow introduction of F, I, and CN which direct substitution cannot.": "diazo",
+"The nitrogen gas evolution makes the diazo group an excellent leaving group.": "concept",
+"Substitution by CN provides a pathway to benzoic acid or benzylamine derivatives.": "scheme",
+"Diazonium salts serve as synthetic intermediates for various substituted aromatic compounds.": "diazo",
+"Synthesis of 3-nitrotoluene: Diazotize 3-methylaniline, then react with HBF4 and NaNO2/Cu.": "scheme",
+"Synthesis of 1,3,5-tribromobenzene: Brominate aniline, then remove the amino group via diazotization.": "scheme",
+"The amino group can be used to direct substitution, then removed using H3PO2/H2O.": "scheme",
+"Protection via acetylation allows monobromination of aniline at the para position.": "scheme",
+"Nitration of protected acetanilide yields p-nitroacetanilide, avoiding m-isomer formation.": "scheme",
+"Friedel-Crafts reactions fail for aniline because the Lewis acid catalyst binds to nitrogen.": "scheme",
+"Direct nitration of aniline is avoided due to oxidation of the sensitive amino group.": "scheme",
+"Diazonium salts enable the placement of substituents in positions not possible by direct electrophilic substitution.": "web:https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Amines/Reactivity_of_Amines/Reactions_of_Aryl_Diazonium_Salts",
+"Conversion of 4-nitrotoluene to 2-bromobenzoic acid involves bromination, reduction, diazotization, and oxidation.": "scheme",
+"Aryl fluorides are uniquely accessible through the Balz-Schiemann diazonium pathway.": "scheme",
+"Cyano group introduction via diazonium salts is the standard route to aromatic nitriles.": "scheme",
+"Control of ring reactivity is achieved by converting -NH2 to the less activating acetamido group.": "scheme",
+"Selective reduction of -NO2 while preserving other groups is key in amine synthesis.": "scheme",
+"Azo-dye synthesis industrially relies on the coupling of various diazonium salts and phenols.": "scheme",
+"Diazonium chemistry bridges nitro compounds to a wide variety of functional groups.": "diazo",
+"The diazonium route is essential for preparing poly-substituted benzenes with specific orientations.": "scheme"
+},
+"sp_tried": {
+"Bond angles in amines are less than 109.5 degrees due to lone pair-bond pair repulsion": "5ceadb2a52",
+"The fourth orbital of the sp3 hybridised nitrogen contains the unshared pair of electrons": "5ceadb2a52",
+"Pyramidal shape allows for rapid nitrogen inversion, often called 'umbrella inversion'": "5ceadb2a52",
+"Amines act as Lewis bases due to the unshared pair of electrons on the nitrogen": "5ceadb2a52",
+"Basic strength is quantified by Kb or pKb; smaller pKb indicates a stronger base": "5ceadb2a52",
+"In the gas phase, basicity follows the inductive effect order: 3° > 2° > 1° > NH3": "5ceadb2a52",
+"In aqueous phase, basicity is determined by inductive effect, solvation, and steric hindrance": "5ceadb2a52",
+"Aqueous basicity order for methyl-substituted amines: (CH3)2NH > CH3NH2 > (CH3)3N > NH3": "5ceadb2a52",
+"Aqueous basicity order for ethyl-substituted amines: (C2H5)2NH > (C2H5)3N > C2H5NH2 > NH3": "5ceadb2a52",
+"Aromatic amines are weaker bases than ammonia because the lone pair is delocalized into the ring": "5ceadb2a52",
+"Anilinium ion is less resonance-stabilized (2 structures) than aniline (5 structures), hindering protonation": "5ceadb2a52",
+"Electron-releasing groups (e.g., -OCH3, -CH3) increase the basic strength of substituted anilines": "5ceadb2a52",
+"Diazonium salts are prepared by reacting primary aromatic amines with NaNO2 and HCl at 273-278 K": "5ceadb2a52",
+"This process of converting primary aromatic amines into diazonium salts is called diazotization": "5ceadb2a52",
+"Low temperature (0-5°C) is critical to prevent the decomposition of the diazonium salt into phenol": "5ceadb2a52",
+"Benzenediazonium chloride is a colourless crystalline solid that is readily soluble in water": "5ceadb2a52",
+"The salt is stable in the cold but reacts with water when warmed to evolve nitrogen": "5ceadb2a52",
+"Diazonium groups are excellent leaving groups, easily displaced by nucleophiles as N2 gas escapes": "5ceadb2a52",
+"Replacement by Iodide is achieved by simply shaking the diazonium salt solution with potassium iodide": "5ceadb2a52",
+"Balz-Schiemann Reaction: Heating arenediazonium fluoroborate produces aryl fluorides": "5ceadb2a52",
+"Replacement by Nitro group involves heating diazonium fluoroborate with aqueous NaNO2 and copper powder": "5ceadb2a52",
+"The pH must be controlled: slightly alkaline for phenol coupling and slightly acidic for aniline": "5ceadb2a52",
+"Azo products serve as important industrial dyes due to their stability and vivid colours": "5ceadb2a52",
+"Diazonium salts allow the introduction of -F and -I which cannot be done by direct halogenation": "5ceadb2a52",
+"Cyano groups can be introduced via diazonium salts but not by nucleophilic substitution of chlorobenzene": "5ceadb2a52",
+"Pure aryl halides are obtained without the mixtures often produced in direct electrophilic substitution": "5ceadb2a52",
+"Diazonium salts act as 'synthetic bridges' connecting nitro compounds to various aromatic derivatives": "5ceadb2a52",
+"The stability of diazonium fluoroborate allows for its isolation and subsequent safe dry-state reactions": "5ceadb2a52",
+"Coupling reactions provide a chemical test to confirm the presence of a primary aromatic amine": "5ceadb2a52",
+"Selective replacement allows for the synthesis of complex pharmaceutical intermediates": "5ceadb2a52",
+"Diazonium salts are indispensable for creating aromatic compounds unreachable by direct substitution of benzene": "5ceadb2a52",
+"Lone pair-bond pair repulsion causes the contraction of bond angles in amines.": "d042559f15",
+"Amines exhibit bond lengths slightly longer than C-C due to nitrogen's electronegativity.": "d042559f15",
+"Solubility in water decreases as the hydrophobic alkyl part increases in molar mass.": "d042559f15",
+"Basicity is quantified by Kb or pKb; smaller pKb indicates a stronger base.": "d042559f15",
+"Electron releasing groups (e.g., -OCH3) increase the basic strength of aromatic amines.": "d042559f15",
+"Electron withdrawing groups (e.g., -NO2) decrease the basic strength of aromatic amines.": "d042559f15",
+"Carbylamine reaction: 1° amines produce foul-smelling isocyanides when heated with CHCl3 and KOH.": "d042559f15",
+"The reaction must be kept cold to prevent the decomposition of the diazonium salt.": "d042559f15",
+"Aliphatic diazonium salts are highly unstable and decompose even at low temperatures.": "d042559f15",
+"Benzenediazonium chloride is a colorless crystalline solid that is readily soluble in water.": "d042559f15",
+"It is stable in cold water but reacts with water to form phenol when warmed.": "d042559f15",
+"Sandmeyer reaction generally gives better yields than the Gattermann reaction.": "d042559f15",
+"The nitrogen gas evolution makes the diazo group an excellent leaving group.": "d042559f15",
+"Diazonium salts enable the placement of substituents in positions not possible by direct electrophilic substitution.": "d042559f15"
+},
+"famkey": "d042559f15",
+"web": {
+"Lone pair-bond pair repulsion causes the contraction of bond angles in amines.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68742/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_07_06_NH3.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_07_06_NH3.jpg",
+"title": "Molecular Structure and Polarity. (a) The electron-pair geometry for the ammonia molecule is tetrahedral with one lone pair and three single bonds. (b) The trig",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Amines exhibit bond lengths slightly longer than C-C due to nitrogen's electronegativity.": null,
+"Solubility in water decreases as the hydrophobic alkyl part increases in molar mass.": null,
+"Basicity is quantified by Kb or pKb; smaller pKb indicates a stronger base.": null,
+"Electron releasing groups (e.g., -OCH3) increase the basic strength of aromatic amines.": null,
+"Electron withdrawing groups (e.g., -NO2) decrease the basic strength of aromatic amines.": null,
+"Carbylamine reaction: 1° amines produce foul-smelling isocyanides when heated with CHCl3 and KOH.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Carbylamine.png",
+"licence": "Public domain",
+"author": "Srikeit at English Wikipedia / Later versions were uploaded by Rifleman 82 , Hel",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Carbylamine.png/330px-Carbylamine.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/80/Carbylamine.png",
+"title": "Carbylamine.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"The reaction must be kept cold to prevent the decomposition of the diazonium salt.": null,
+"Aliphatic diazonium salts are highly unstable and decompose even at low temperatures.": null,
+"Benzenediazonium chloride is a colorless crystalline solid that is readily soluble in water.": null,
+"It is stable in cold water but reacts with water to form phenol when warmed.": null,
+"Sandmeyer reaction generally gives better yields than the Gattermann reaction.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sandmeyer_reaction_examples.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Whelweh",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sandmeyer_reaction_examples.svg/330px-Sandmeyer_reaction_examples.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sandmeyer_reaction_examples.svg/960px-Sandmeyer_reaction_examples.svg.png",
+"title": "Sandmeyer_reaction_examples.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The nitrogen gas evolution makes the diazo group an excellent leaving group.": null,
+"Diazonium salts enable the placement of substituents in positions not possible by direct electrophilic substitution.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Amines/Reactivity_of_Amines/Reactions_of_Aryl_Diazonium_Salts",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/1482/diazoprd.gif?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/1482/diazoprd.gif?revision=1",
+"title": "Reactions_of_Aryl_Diazonium_Salts",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/1482/diazoprd.gif?revision=1",
+"total": 8.2
+}
+}
+}

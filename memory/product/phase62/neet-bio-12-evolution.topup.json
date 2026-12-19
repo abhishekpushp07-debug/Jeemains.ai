@@ -1,0 +1,493 @@
+{
+ "plan": {
+  "s09": [
+   "Figure 6.11 compares skulls of adult modern humans, baby chimpanzees, and adult chimpanzees.",
+   "Baby chimpanzee skulls resemble adult human skulls more closely than they resemble adult chimpanzee skulls."
+  ],
+  "s08": [
+   "Dinosaurs possibly disappeared 65 mya due to climatic changes or by evolving into birds.",
+   "The evolution of man, involving language skills and self-consciousness, is considered the most successful story.",
+   "Figure 6.10 maps the representative evolutionary history of vertebrates through different geological periods."
+  ],
+  "s07": [
+   "The extent of evolutionary change is indicated by the difference between measured and expected allele frequencies.",
+   "Variations in a population may be accentuated by factors like habitat fragmentation and genetic drift."
+  ],
+  "s06": [
+   "Clarity on the mechanism of evolution was later provided by detailed studies in population genetics.",
+   "Figure 6.8 illustrates how natural selection operates on traits via stabilising, directional, and disruptive modes.",
+   "The NCERT Biology Class XII textbook content is sourced from the 2026-27 reprint edition."
+  ],
+  "s05": [
+   "Lamarck proposed that giraffes evolved long necks by stretching to forage leaves on tall trees."
+  ],
+  "s02": [
+   "Charles Darwin conducted a global sea voyage to study life on the ship H.M.S. Beagle."
+  ],
+  "s01": [
+   "Early Greek thinkers proposed that units of life called spores were transferred to different planets.",
+   "Louis Pasteur demonstrated that new organisms arose from killed yeast only in flasks open to air."
+  ],
+  "s03": [
+   "Comparative anatomy and morphology provide evidence for evolution by showing structural similarities among organisms.",
+   "The evolution of modern man appears to parallel the development of the human brain and language."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s09",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s08",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s07",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s06",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "The Sudden Exit of Dinosaurs: 65 MYA",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: span 200 to 65 mya is 135, not 165; 135/2000 is 6.75% not 8.25%."
+   ]
+  },
+  {
+   "title": "The Rise of Population Genetics in Evolutionary Theory",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section 6.7 Hardy-Weinberg Principle, not 6.6 Mechanism of Evolution."
+   ]
+  },
+  {
+   "title": "Natural Selection: Stabilising, Directional, and Disruptive",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section 6.7 Hardy-Weinberg Principle, not 6.6 Mechanism of Evolution."
+   ]
+  },
+  {
+   "title": "The Current Standard: Rationalised NCERT Biology Class XII",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT 2026-27 reprint does not exist; current rationalised edition is 2023-24."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 5 ('5') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 6,
+  "disputed": 4,
+  "card_wrong": 3,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 4,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "The Sudden Exit of Dinosaurs: 65 MYA",
+    "issues": [
+     "fact: duration 'existed' uses time 'since extinction' (65mya); actual duration ~165my is ~8.25%, not < 7%."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Stated duration <7% is wrong; 165/2000 ≈ 8.25%. Examiner correct.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: span 200 to 65 mya is 135, not 165; 135/2000 is 6.75% not 8.25%."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Rise of Population Genetics in Evolutionary Theory",
+    "issues": [
+     "fact: population genetics and frequency calculations belong to section 6.7, not 6.6.",
+     "numeric: allele frequency for 50 beetles in 1000 individuals is count/2000; 50/1000 is for 500 beetles."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Frequency denominator error (should be 2N) and NCERT section is 6.7, not 6.6.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section 6.7 Hardy-Weinberg Principle, not 6.6 Mechanism of Evolution."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Natural Selection: Stabilising, Directional, and Disruptive",
+    "issues": [
+     "fact: stabilising, directional, and disruptive selection are described in section 6.7, not 6.6."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Stabilising, directional, disruptive selection are covered in NCERT section 6.7, not 6.6.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section 6.7 Hardy-Weinberg Principle, not 6.6 Mechanism of Evolution."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Current Standard: NCERT Biology 2026-27 Reprint",
+    "issues": [
+     "fact: the 2026-27 reprint date is impossible; current standard is the 2023 rationalised edition."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card asserts a 2026-27 reprint date, an unverifiable and likely incorrect edition claim.",
+    "changed": [
+     "gist",
+     "shortcut",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT 2026-27 reprint does not exist; current rationalised edition is 2023-24."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 3
+ },
+ "dupes": [
+  "Hardy-Weinberg Principle: Genetic Equilibrium",
+  "Factors Affecting Genetic Equilibrium"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Skull Ontogeny: Baby Chimpanzees vs. Humans",
+   "key": "kit/5d59b303bc1c4218.webp",
+   "pass": false,
+   "why": "Diagram shows brain capacity across Homo species instead of baby chimpanzee and human skull ontogeny.",
+   "round": 1
+  },
+  {
+   "title": "Human Evolution: Language and Self-Consciousness",
+   "key": "kit/2c56266881552c7d.webp",
+   "pass": true,
+   "why": "Non-visual topic represented cleanly as a valid text-box flow diagram.",
+   "round": 1
+  },
+  {
+   "title": "Vertebrate Evolution Through Geological Time",
+   "key": "kit/cc143dd47c14c610.webp",
+   "pass": false,
+   "why": "Timeline labels mismatch worked example sequence and data.",
+   "round": 1
+  },
+  {
+   "title": "Darwin's Global Voyage and the H.M.S. Beagle",
+   "key": "kit/17007337613a7587.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, showing only a single title line without timeline content.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 4,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 4
+ },
+ "photos": [
+  [
+   "Skull Ontogeny: Baby Chimpanzees vs. Humans",
+   "The Evolution of Primates. Australopithicene and modern huma",
+   "OpenStax"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 3,
+ "import": {
+  "checked": 4,
+  "imported": 4,
+  "added": 4,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio12-e-v3-112",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-evolution",
+   "subtopic_id": "neet-bio-12-evolution-s09",
+   "title": "Skull Ontogeny: Baby Chimpanzees vs. Humans",
+   "gist": "A baby chimpanzee's skull morphology resembles an adult human skull much more than it resembles the skull of an adult chimpanzee.",
+   "core": "In evolutionary biology, the comparison of cranial structures provides evidence for the relationship between primates. An adult human skull maintains certain juvenile-like features through a process called neoteny. When comparing the adult human, baby chimpanzee, and adult chimpanzee, the baby chimpanzee skull shows a rounded cranium and a flatter face similar to humans. As a chimpanzee matures, its skull undergoes significant remodeling, developing prominent brow ridges and a protruding jaw (prognathism). This morphological similarity suggests that modern humans may have evolved by retaining ancestral juvenile traits into adulthood. This comparison is a key visual evidence in hominid evolutionary studies.",
+   "example": "A baby chimpanzee skull has a braincase-to-face ratio of approximately 3:1, similar to the 4:1 ratio in adult humans. In contrast, the adult chimpanzee develops a massive jaw and receding forehead, shifting the ratio significantly toward the facial bones. Check: morphological similarity = juvenile trait retention.",
+   "shortcut": "Identify human-like traits: look for a rounded cranium and lack of heavy brow ridges, which are shared by baby chimps and adult humans.",
+   "insight": "Think of it as 'evolutionary slowing down'; humans reach reproductive maturity while keeping the physical 'look' of a young primate, allowing for larger brains.",
+   "trap": "Confusing baby chimpanzee skulls with adult ones; adult chimp skulls have large canine sockets and huge sagittal crests unlike humans.",
+   "ncert": "NCERT Biology XII, 6.9 Origin and Evolution of Man",
+   "figure": {
+    "key": "evolution/7330c1dd8e480e31.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Biology 2E · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Biology 2E",
+    "source_url": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66594/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-e-v3-113",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-evolution",
+   "subtopic_id": "neet-bio-12-evolution-s08",
+   "title": "Human Evolution: Language and Self-Consciousness",
+   "gist": "The evolution of Homo sapiens is the most successful biological story, characterized by advanced communication and self-awareness.",
+   "core": "Among all life forms, the evolution of humans stands out as a unique milestone. While other species evolved physical defenses or specialized predatory traits, humans developed high-level intelligence, language skills, and self-consciousness. This allowed for the transmission of knowledge across generations, moving beyond purely genetic inheritance. Mammals, in general, showed superior intelligence by sensing and avoiding danger, but humans refined this into complex social and technological systems. Early mammals were small, shrew-like, and viviparous, protecting their young internally. When the large reptiles declined, these intelligent mammals took over the terrestrial niches, culminating in the modern human.",
+   "example": "If the first cellular life appeared 2000 mya and complex human language/consciousness is a recent 'success', it represents a tiny fraction of time. Even at 2 million years of human-like history, it is 2/2000 = 0.1% of life's history. Check: 0.001 fraction.",
+   "shortcut": "Key human traits to remember: 1. Language skills, 2. Self-consciousness, 3. High intelligence compared to other mammals.",
+   "insight": "Self-consciousness means humans are the only species that not only evolves but also understands the process of its own evolution.",
+   "trap": "Thinking humans evolved 'from' monkeys; we share common ancestors and represent a specific branch of mammalian evolution.",
+   "ncert": "NCERT Biology XII, 6.8 A Brief Account of Evolution",
+   "figure": {
+    "key": "kit/2c56266881552c7d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Human Evolution: Language and Self-Consciousness",
+      "culminating in the modern human"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-e-v3-114",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-evolution",
+   "subtopic_id": "neet-bio-12-evolution-s08",
+   "title": "Vertebrate Evolution Through Geological Time",
+   "gist": "Vertebrate history tracks the transition from jawless fish (350 mya) to amphibians, reptiles, and eventually birds and mammals.",
+   "core": "The evolutionary history of vertebrates is a sequence of transitions across geological periods. It began with jawless fish around 350 mya. Lobefins (Coelacanth) evolved into the first amphibians, capable of living on both land and water. Amphibians then gave rise to reptiles, which developed thick-shelled eggs to prevent desiccation on land. Around 200 mya, reptiles diversified into dinosaurs on land and fish-like reptiles (Ichthyosaurs) in water. Post-extinction of dinosaurs (65 mya), mammals—which were initially small, shrew-like, and viviparous—rose to dominance. This map shows how continental drift also influenced distribution, such as the survival of Australian marsupials due to isolation.",
+   "example": "Evolutionary timeline check: Invertebrates (500 mya) -> Jawless fish (350 mya) -> Sea weeds (320 mya) -> Dinosaurs extinct (65 mya). The gap between jawless fish and dinosaur extinction is 285 million years. Check: 350 - 65 = 285 mya.",
+   "shortcut": "Sequence: Fish (350 mya) -> Amphibians -> Reptiles (200 mya dominance) -> Mammals/Birds.",
+   "insight": "The transition from water to land required 'innovations' like stout fins (lobefins) and sun-resistant eggs (reptiles).",
+   "trap": "Assuming all land reptiles were dinosaurs; Ichthyosaurs were fish-like reptiles in water, not land-dwelling dinosaurs.",
+   "ncert": "NCERT Biology XII, 6.8 A Brief Account of Evolution",
+   "figure": {
+    "key": "kit/cc143dd47c14c610.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "timeline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "timeline",
+     "events": [
+      {
+       "time": "350 mya",
+       "label": "Jawless Fish"
+      },
+      {
+       "time": "320 mya",
+       "label": "Sea weeds"
+      },
+      {
+       "time": "200 mya",
+       "label": "Ichthyosaurs"
+      },
+      {
+       "time": "65 mya",
+       "label": "Mammals take over"
+      }
+     ],
+     "caption": "Vertebrate evolutionary milestones"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-e-v3-115",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-evolution",
+   "subtopic_id": "neet-bio-12-evolution-s02",
+   "title": "Darwin's Global Voyage and the H.M.S. Beagle",
+   "gist": "Charles Darwin explored global biodiversity aboard the H.M.S. Beagle, challenging the static view of life and finding links between living and extinct forms.",
+   "core": "In the 19th century, Charles Darwin undertook a worldwide sea expedition on the sail ship H.M.S. Beagle. His observations directly countered the theory of special creation, which claimed species were immutable and the earth was only 4000 years old. Darwin noted that living organisms share varying degrees of similarity with each other and with life forms that lived millions of years ago. He realized that while many species had gone extinct, new forms appeared throughout geological history. This led to the conclusion that life evolves gradually through natural selection, acting on existing population variations to favor reproductive fitness. This principle applies only to populations with heritable variation and high reproductive potential.",
+   "example": "A population of beetles has two color variations: green and brown. Over 5 generations in a forest where green beetles are easily spotted by birds, the percentage of brown beetles increases from 10% to 85% because they survive longer to reproduce. If the forest floor turns green due to heavy rain, the selection pressure flips. Check: 85% is a population frequency (dimensionless).",
+   "shortcut": "Key Voyage Facts: Ship = H.M.S. Beagle; Naturalist = Darwin; Location = Global (not just Galapagos); Contemporary = Alfred Wallace (Malay Archipelago).",
+   "insight": "Darwin's 'fitness' isn't just about physical strength; it is strictly reproductive fitness: the ability to leave more offspring in a specific environment.",
+   "trap": "Mistaking Darwin's 'fitness' for individual health or strength. In evolution, fitness is measured only by the number of progeny left behind.",
+   "ncert": "NCERT Biology XII, 6.2 Evolution of Life Forms – a Theory",
+   "figure": {
+    "key": "kit/17007337613a7587.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "timeline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "timeline",
+     "nodes": [
+      {
+       "id": "n1",
+       "label": "Special Creation: 4000 yrs old"
+      },
+      {
+       "id": "n2",
+       "label": "H.M.S. Beagle Voyage"
+      },
+      {
+       "id": "n3",
+       "label": "Natural Selection Theory"
+      },
+      {
+       "id": "n4",
+       "label": "Billions of years old"
+      }
+     ],
+     "caption": "Shift from static creation to gradual evolution timeline"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio12-e-v3-112": {
+   "family": "photo"
+  },
+  "wc-bio12-e-v3-113": {
+   "family": "flow",
+   "steps": [
+    "Human Evolution: Language and Self-Consciousness",
+    "culminating in the modern human"
+   ]
+  },
+  "wc-bio12-e-v3-114": {
+   "family": "timeline",
+   "events": [
+    {
+     "time": "350 mya",
+     "label": "Jawless Fish"
+    },
+    {
+     "time": "320 mya",
+     "label": "Sea weeds"
+    },
+    {
+     "time": "200 mya",
+     "label": "Ichthyosaurs"
+    },
+    {
+     "time": "65 mya",
+     "label": "Mammals take over"
+    }
+   ],
+   "caption": "Vertebrate evolutionary milestones"
+  },
+  "wc-bio12-e-v3-115": {
+   "family": "timeline",
+   "nodes": [
+    {
+     "id": "n1",
+     "label": "Special Creation: 4000 yrs old"
+    },
+    {
+     "id": "n2",
+     "label": "H.M.S. Beagle Voyage"
+    },
+    {
+     "id": "n3",
+     "label": "Natural Selection Theory"
+    },
+    {
+     "id": "n4",
+     "label": "Billions of years old"
+    }
+   ],
+   "caption": "Shift from static creation to gradual evolution timeline"
+  }
+ }
+}

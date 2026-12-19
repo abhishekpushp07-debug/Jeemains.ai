@@ -107,6 +107,8 @@ def test_same_deck_and_neet():
 def test_midnight_zz():
     d0 = f"2020-06-{random.randint(1, 27):02d}"
     d1 = f"2020-06-{int(d0[-2:]) + 1:02d}"
+    # QA days are reused across runs (27 random dates): clear earlier runs' plays on them so 'yesterday' is this run's board
+    M.rf_daily_plays.delete_many({"exam": "JEE", "day": {"$in": [d0, d1]}})
     clock(f"{d0}T23:59:30")
     h, _ = guest()
     t = start(h).json(); assert t["day"] == d0

@@ -10,10 +10,13 @@ const mem = new Map<string, Pack>();
 export const rememberPack = (p: Pack) => mem.set(p.chapter.id, p);
 export const peekPack = (id: string) => mem.get(id) ?? null;
 
+/** Cards outside the NMC NEET 2026 syllabus play last in their ring (stable: the rest keep the chapter's order). */
+const lastIfOff = (cs: WitCard[]) => [...cs.filter((c) => !c.not_in_neet), ...cs.filter((c) => c.not_in_neet)];
+
 export function ringsOf(chapter: Chapter, cards: WitCard[]): Ring[] {
   return chapter.subtopics.map((t, i) => {
     const key = t.id.split("-").pop() ?? "";
-    return { key, name: t.name, section: t.section, num: i + 1, cards: cards.filter((c) => c.subtopic_key === key) };
+    return { key, name: t.name, section: t.section, num: i + 1, cards: lastIfOff(cards.filter((c) => c.subtopic_key === key)) };
   });
 }
 

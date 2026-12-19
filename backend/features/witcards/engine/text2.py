@@ -134,6 +134,94 @@ GEOMETRY RULE (code-checked): every number in a spec is the card's own - a vecto
 - {"family":"oxides","oxide":"Al2O3"} : period-3 oxides basic → amphoteric → acidic | {"family":"mendeleev","element":"eka-aluminium"|"eka-silicon"} : predicted vs observed
 - {"family":"lewisdot","elements":["Li","C","N","O"]} : Lewis symbols, kernel + valence dots by code (Z ≤ 20)
 - {"family":"mooverlap"} : ψA + ψB bonding vs ψA − ψB antibonding along the axis (node midway)
+- {"family":"concunits","solute_g":10,"solute_M":58.5,"solvent_g":90,"solvent_M":18,"density":1.05} : mass %, x, molality, molarity, ppm by code
+- {"family":"vplower","p0":23.8,"x2":0.02,"w2":10,"w1":90,"M1":18} : relative lowering = x₂, M₂ by code | {"family":"vpcurves","molality":1,"Kb":0.52,"Kf":1.86,"i":1} : ΔTb, ΔTf
+- {"family":"vanthoff","kind":"dissociation"|"association","n":2,"alpha":1,"solute":"NaCl"} : van't Hoff factor i | {"family":"tonicity","kind":"hypotonic"|"isotonic"|"hypertonic"} : cells and osmosis
+- {"family":"revosmosis","pi_bar":25,"P_bar":40} : reverse osmosis (P > π)
+- {"family":"werner","metal":"Co","ligands":[{"L":"NH3","n":5},{"L":"Cl","n":1}],"counter":{"Cl":2}} : entity vs counter ions, CN, ox. state, mol AgCl, ions (code)
+- {"family":"cname","metal":"Fe","ligands":[{"L":"CN","n":6}],"counter":{"K":4}} : IUPAC name + charge balance built by code (L: NH3 H2O CO NO Cl Br F I CN OH NO2 ONO SCN NCS C2O4 en EDTA py PPh3)
+- {"family":"geometry","geometry":"octahedral"|"tetrahedral"|"square planar"|"linear","metal":"Ni","d":8,"ligand":"CN","strong_field":true} : VBT hybrid, 3d boxes, unpaired, μ
+- {"family":"isomers","kind":"cis-trans"|"fac-mer"|"optical"|"ionisation"|"linkage"|"hydrate"|"coordination","geometry":"square planar"|"octahedral","metal":"Pt","a":"NH3","b":"Cl"}
+- {"family":"spectro","ligands":["H₂O","CN⁻"]} : spectrochemical series, the card's ligands ranked | {"family":"stability","logK":[4.0,3.3,2.7]} : stepwise K vs log β
+- {"family":"synergic","metal":"Ni"} : σ donation + π back-bonding in carbonyls | {"family":"chromate"} : CrO₄²⁻ ⇌ Cr₂O₇²⁻ structures | {"family":"oxidant","agent":"KMnO4"|"K2Cr2O7"} : product and e⁻ by medium
+- {"family":"dtrend","property":"radius"|"ie1"|"atomisation"|"e0"|"e0_32"|"oxstates","highlight":["Mn"]} : 3d-series NCERT data | {"family":"dconfig","element":"Cr","charge":0} : [Ar]3dⁿ4sᵐ boxes, Cr/Cu, μ
+- {"family":"lnan"} : lanthanoid vs actinoid oxidation states
+- {"family":"curly","mech":"SN1"|"SN2"|"E1"|"E2","nu":"OH⁻","lg":"Br","groups":["H","H","CH3"]} : curly-arrow mechanism, Walden inversion, rate law | {"family":"walden"}
+- {"family":"orderbar","dataset":"dipole_ch3x"|"bond_cx"|"bondlen_cx"|"bp_ch3x"|"density_cl"|"carbocation"|"leaving"|"hx_alcohol"} : NCERT order bars | {"family":"arylres","x":"Cl"} : aryl halide resonance
+- {"family":"ratelaw","species":[["HI",2,"r"],["H₂",1,"p"],["I₂",1,"p"]],"known":"HI","value":1e-3} : rate in terms of every species
+- {"family":"initrates","rows":[[0.1,0.1,2e-3],[0.2,0.1,4e-3],[0.1,0.2,8e-3]],"a":"A","b":"B"} : orders, k, units from initial rates | {"family":"kunits","order":2}
+- {"family":"intrate","order":0|1,"k":0.05,"R0":1} : integrated plot + t½ | {"family":"ratetangent","k":0.02,"t":40,"t1":20,"t2":80} : instantaneous (tangent) vs average rate
+- {"family":"mbdist","Ea_kJ":50,"T1":298,"T2":308} : fraction above Ea | {"family":"orient"} : collision orientation, rate = P·Z·e^(−Ea/RT)
+- {"family":"imagerays","element":"convex_lens"|"concave_lens"|"concave_mirror"|"convex_mirror","f":10,"u":30,"h":2} : image for THIS object distance (cm, magnitudes); v, m, nature by code
+- {"family":"prism","A":60,"n":1.5,"i":null} : ray through a prism; δ and δm by code (omit i: minimum deviation) | {"family":"scope","kind":"microscope"|"telescope","fo":1,"fe":2.5,"L":15,"D":25,"image":"infinity"|"near"} : magnification by code
+- {"family":"sphref","n1":1,"n2":1.5,"R":20,"u":30} : refraction at a spherical surface, n₂/v − n₁/u = (n₂ − n₁)/R, v by code
+- {"family":"huygens","kind":"plane"|"spherical"|"refraction","n1":1,"n2":1.5,"i":40,"lambda_nm":600} : wavefronts + wavelets; r and λ₂ by code | {"family":"brewster","n":1.5} : i_B = tan⁻¹ n, polarised reflection
+- {"family":"lenz","pole":"N"|"S","motion":"toward"|"away"} : induced face + current sense by code | {"family":"eddy","slotted":false} : eddy currents / damping | {"family":"lrcurve","mode":"growth"|"decay","L":0.5,"R":10,"E":5} : τ = L/R, I(τ) by code
+- {"family":"hseries","series":"lyman"|"balmer"|"paschen"|"brackett"|"pfund","from":[3,4,5]} : H spectral series, ΔE (eV) and λ (nm) by code
+- {"family":"decaychain","A":238,"Z":92,"steps":["a","b-","b-","a"]} : daughters + α/β counts by code | {"family":"nzplot","mark":[[6,8,"C-14","b-"]]} : N–Z stability belt with the nuclide placed by code (4th item: its decay mode from the card)
+- {"family":"fission","kind":"fission"|"fusion"} : n + U-235 → Ba-141 + Kr-92 + 3n or H-2 + H-3 → He-4 + n; Δm and Q from atomic masses by code
+- {"family":"dirangles","dr":[2,3,6],"reverse":false} : direction cosines l, m, n and angles α, β, γ from DRs by code (reverse: opposite line) | {"family":"dr2pt","P":[1,0,1],"Q":[3,4,3]} : segment PQ in space, DRs, PQ, DCs by code
+- {"family":"vecalg","kind":"add"|"sub"|"scale"|"equal"|"collinear"|"zero"|"loop"|"magnitude","a":[2,-1,3],"b":[1,4,-2],"lambda":2,"A":[0,0,0],"B":[3,1,2],"C":[1,4,-1]} : î ĵ k̂ component table + result by code
+- {"family":"incline","kind":"slope"|"perp"|"vertical"|"horizontal","m":-1.5} or {"theta":120} : inclination θ and slope m = tan θ by code | {"family":"shiftorigin","h":2,"k":1,"P":[5,4]} : X = x − h, Y = y − k
+- {"family":"centroid","pts":[[0,0],[6,0],[3,6]]} : medians + G by code | {"family":"rates","shape":"circle"|"square"|"cube"|"sphere"|"rectangle","x":5,"dxdt":2,"y":3,"dydt":-1} : related rates by the chain rule, values by code
+- {"family":"vec2d","kind":"sum"|"components"|"dot"|"cross","a":[3,1],"b":[1,2]} | {"family":"vec3d","kind":"point"|"line"|"skew","p":[2,3,2],"a1":[0,0,1],"b1":[1,1,0],"a2":[1,0,3],"b2":[0,1,-1]}
+- {"family":"mapping","A":[1,2,3],"B":["a","b","c"],"pairs":[[1,"a"],[2,"b"],[3,"c"]]} : function type by code | {"family":"venn2","op":"union"|"intersection"|"difference"|"complement"|"symmetric","nA":20,"nB":15,"nAB":5,"nU":50}
+- {"family":"pascal","n":5,"r":2} | {"family":"piecewise","left":"x**2","right":"2*x - 1","a":1,"at":null} : continuity / differentiability | {"family":"limit","f":"(x**2 - 1)/(x - 1)","a":1}
+- {"family":"extrema","coeffs":[1,0,-3,0]} : increasing / decreasing, local max / min | {"family":"slopefield","f":"x+y"|"y"|"-x/y"|"x"|"-y"|"x*y"|"y/x","x0":0,"y0":1}
+- {"family":"invtrig","fn":"asin"|"acos"|"atan","x":0.5} : principal branch | {"family":"detarea","pts":[[1,0],[6,0],[4,3]]} : ½|det| area
+- {"family":"she"} : standard hydrogen electrode | {"family":"condcell","l_cm":1,"A_cm2":1.25,"R_ohm":1500,"c":0.01} : G* = l/A, κ, Λm by code
+- {"family":"kohlrausch","ions":[["H⁺",1],["CH₃COO⁻",1]],"lambda_m":48.15} : Λ°m from NCERT λ°, α = Λm/Λ°m | {"family":"faradaylaw","I":2,"t_s":965,"metals":[["Cu",2,63.5],["Ag",1,108]]} : Q = It, masses
+- {"family":"electrolysis","electrolyte":"NaCl(aq)"|"NaCl(l)"|"H2SO4(dil)"|"H2SO4(conc)"|"CuSO4(Cu)"|"AgNO3(Ag)"} : electrode reactions and products
+- {"family":"battery","kind":"dry cell"|"mercury cell"|"lead storage"|"fuel cell"} : anode / cathode reactions | {"family":"dgcell","n":2,"E0":1.10} : ΔrG° = −nFE°
+- {"family":"ratecurve","order":0|1|2,"R0":1,"k":0.1} : [R] vs t + its straight-line plot, t½ by code | {"family":"arrhenius","points":[[300,1e-3],[310,2e-3]]} : ln k vs 1/T, Ea by code
+- {"family":"magmoment","ion":"Fe³⁺","d":5} : unpaired d electrons, μ = √(n(n+2)) BM | {"family":"cft","d":6,"geometry":"octahedral"|"tetrahedral","strong_field":true} : splitting, filling, CFSE
+- {"family":"lanthanoid"} : Ln³⁺ radii La → Lu | {"family":"snmech","mech":"SN1"|"SN2"|"both"} : SN1 vs SN2 energy profiles
+- {"family":"fplot","f":"x**2 - 3*x + 2","x":[-2,5]} : y = f(x) (+ − * / ** sin cos tan exp log sqrt abs pi e), roots found by code; "f" may be a list of up to 3
+- {"family":"conic","kind":"parabola"|"ellipse"|"hyperbola"|"circle","a":3,"b":2} : standard conic, foci / directrix / e / latus rectum by code
+- {"family":"tangent","f":"x**3","x0":1,"normal":true} : tangent (and normal) at x₀, slope by code | {"family":"area","f":"x","g":"x**2","a":0,"b":1} : shaded area, integral by code
+- {"family":"unitcircle","deg":150} : unit circle, cos / sin / tan and quadrant signs | {"family":"trigplot","fn":"sin"|"cos"|"tan","A":2,"B":2,"C":0} : amplitude, period
+- {"family":"numline","intervals":[[-2,3,"[)"]],"inequality":"−2 ≤ x < 3"} : interval on a number line ("-inf"/"inf" allowed)
+- {"family":"ptree","first":[["A",0.4],["B",0.6]],"second":[[["D",0.1],["N",0.9]],[["D",0.2],["N",0.8]]],"event":"D"} : probability tree, total probability by code
+- {"family":"perm","n":5,"r":3} : slots, nPr and nCr by code | {"family":"matrix","M":[[2,1],[1,3]]} : 2×2 matrix maps the unit square, det = area factor
+- {"family":"argand","a":3,"b":4,"conjugate":true} : z on the Argand plane, |z| and arg z | {"family":"stats","data":[2,4,4,5,7]} : bar chart, mean / median / mode / σ
+- {"family":"seq","kind":"AP"|"GP","a":2,"d":3,"n":8} : terms, nth term and Sₙ | {"family":"line2d","lines":[[1,1],[-0.5,4]],"point":[2,0]} : lines y = mx + c, intersection, angle, distance
+- {"family":"punnett","p1":"AaBb","p2":"AaBb"} : Punnett square, genotype / phenotype ratios by code | {"family":"pedigree","gens":[[["M",0],["F",0]],[["M",1],["F",0]]]} : pedigree chart
+- {"family":"bcell","kind":"animal"|"plant","highlight":"mitochondrion"} : schematic cell with organelles | {"family":"mitosis","stage":"metaphase"} : mitosis stages
+- {"family":"dnapair","seq":"ATGCGTAC"} : complementary strand, %GC, H-bonds | {"family":"pyramid","E0":10000} : energy pyramid, 10 % law
+- {"family":"popgrowth","N0":10,"r":0.5,"K":500,"t":20} : exponential vs logistic growth | {"family":"hardy","q2":0.16} : Hardy–Weinberg p², 2pq, q²
+- {"family":"dominance","kind":"incomplete"|"codominance"} : F₂ square, 1:2:1 by code | {"family":"abo","p1":"IAi","p2":"IBi"} : ABO cross, children's groups by code | {"family":"sexdet","kind":"XY"|"XO"|"ZW"|"haplodiploid"} : sex-determination scheme, ratio by code
+- {"family":"repfork"} : replication fork, leading / lagging (Okazaki) strands | {"family":"dogma","coding":"ATGTTTGGCTAA","reverse":false} : DNA → mRNA → protein, codons read by code | {"family":"lacoperon","lactose":true|false} : lac operon on / off
+- {"family":"cellcycle","hours":{"G1":11,"S":8,"G2":4,"M":1}} : cell-cycle wheel, phase shares by code | {"family":"divstrip","division":"mitosis"|"meiosis","n2":4} : stage strip with chromosome number + C value by code
+- {"family":"foodchain","chain":["Grass","Grasshopper","Frog","Snake","Hawk"],"E0":10000} or {"kind":"number","counts":[1,2000,100,5]} : 10 % law energies / pyramid of numbers (upright / inverted) by code
+- {"family":"heart","highlight":"LV"} : 4 chambers, valves, double circulation | {"family":"ecg","hr":72} : P-QRS-T, R-R = 60/HR by code | {"family":"nephron","highlight":"pct"} : what happens at each part
+- {"family":"actionpot","rest":-70,"threshold":-55,"peak":30} : action potential, Na⁺ in / K⁺ out | {"family":"synapse"} : chemical synapse, 5 steps | {"family":"sarcomere","L":2.5,"A":1.6,"H":0.5,"Lc":2.0} : relaxed vs contracted, A / I / H by code
+- {"family":"alveolus"} : NCERT pO₂ / pCO₂, gradients by code | {"family":"o2curve","p50":32} : O₂-Hb curve + shift, saturations by code | {"family":"zscheme","kind":"noncyclic"|"cyclic"} : Z-scheme / cyclic photophosphorylation
+- {"family":"calvin","co2":6} : Calvin cycle, ATP / NADPH by code | {"family":"resp","nadh":3,"fadh":2} : respiration ATP tally per glucose by code | {"family":"menstrual","days":28} : hormones + phases, ovulation day by code
+- {"family":"embryosac","highlight":"egg"} : 7 cells 8 nuclei | {"family":"digestive","highlight":"pepsin"} : tract with the enzyme at each site | {"family":"eye","highlight":"fovea"} | {"family":"ear","highlight":"cochlea"} | {"family":"stomata"} : open / closed guard cells
+- {"family":"dblfert"} : syngamy 2n + triple fusion 3n | {"family":"ncycle","highlight":"Nitrobacter"} : nitrogen cycle with the organisms | {"family":"gel","lanes":{"Ladder":[5000,1000],"Mother":[3000],"Child":[3000,2000],"Father":[2000]}} : DNA fingerprint bands by size
+- {"family":"pcr","cycles":30,"start":1} : PCR steps, copies N₀·2ⁿ by code | {"family":"rdna","highlight":"Ligate"} : cut-ligate-transform-select | {"family":"antibody"} : H₂L₂ Y, antigen-binding sites
+- {"family":"neuron","myelinated":true,"highlight":"ranvier"} : neuron parts, saltatory | {"family":"restmem","na":3,"k":2} : resting membrane ions + Na⁺/K⁺ pump | {"family":"brain","highlight":"medulla"} : fore / mid / hind brain parts | {"family":"reflexarc"} : receptor → afferent → cord → efferent → effector
+- {"family":"resptract","highlight":"Larynx"} : airway, conducting vs exchange part | {"family":"breathmech","tv":500,"rate":12} : inspiration vs expiration, minute volume by code | {"family":"lungvol","TV":500,"IRV":2750,"ERV":1050,"RV":1150} : spirogram, capacities by code | {"family":"gastrans"} : O₂ / CO₂ transport shares + carbonic anhydrase | {"family":"diffmem"} : 3-layer diffusion membrane
+- {"family":"kidney","highlight":"cortex"} : kidney L.S. + excretory path | {"family":"countercurrent","cortex":300,"inner":1200} : Henle loop + vasa recta gradient | {"family":"raas","highlight":"Renin"} : renin-angiotensin-aldosterone, ADH, ANF | {"family":"gfr","gfr":125,"reabsorbed":99} : filtrate / urine per day by code
+- {"family":"skeleton","highlight":"axial"} : 80 + 126 = 206 by code | {"family":"joints","highlight":"Hinge"} : fibrous / cartilaginous / synovial types | {"family":"musclehier"} : muscle → fascicle → fibre → myofibril → sarcomere | {"family":"crossbridge"} : Ca²⁺-troponin, cross-bridge cycle
+- {"family":"chloroplast","highlight":"stroma"} | {"family":"c4"} : Hatch-Slack + Kranz | {"family":"photoresp"} : RuBisCO oxygenation | {"family":"chemiosmosis"} : thylakoid H⁺ gradient + ATP synthase | {"family":"spectrum"} : absorption vs action spectrum
+- {"family":"glycolysis"} : EMP steps, net ATP / NADH by code | {"family":"krebs","turns":2} : TCA, CO₂ / NADH / FADH₂ / ATP by code | {"family":"ets","nadh":10,"fadh":2} : complexes I-V, ATP by code | {"family":"rq","substrates":["carbohydrate","fat"]} : RQ by code | {"family":"ferment"} : aerobic vs alcoholic vs lactic
+- {"family":"enzyme","kind":"mm"|"temp"|"ph","km":2,"vmax":1} : Michaelis-Menten (Km at Vmax/2, competitive inhibitor) or temperature / pH optimum | {"family":"protein4","highlight":"Secondary"} : 1°-4° protein structure
+- {"family":"gameto","diploid":46} : spermatogenesis vs oogenesis, ploidy + yields by code | {"family":"malerep","highlight":"Epididymis"} | {"family":"femalerep","highlight":"ampulla"} | {"family":"sperm","highlight":"acrosome"}
+- {"family":"plasmid","site":"BamHI"} : pBR322, insertional inactivation by code | {"family":"bioreactor"} : stirred tank | {"family":"insulin"} : A 21 + B 30, disulfides | {"family":"selection","kind":"disruptive"} : stabilising / directional / disruptive
+- {"family":"fluidmosaic"} : membrane model | {"family":"axoneme"} : 9 + 2 | {"family":"procyte"} : prokaryotic vs eukaryotic cell
+- {"family":"filaments"} : actin / tropomyosin / troponin + meromyosin HMM / LMM | {"family":"ribcage"} : true 1-7, false 8-10, floating 11-12 | {"family":"muscletypes","highlight":"Cardiac"} : skeletal / visceral / cardiac + red vs white fibres
+- {"family":"belljar"} : Priestley candle / mouse ± mint | {"family":"halfleaf"} : starch tests: CO₂ (KOH half-leaf), light (black paper), chlorophyll (variegated) | {"family":"chromato"} : leaf-pigment chromatogram, Rf
+- {"family":"restriction","site":"GAATTC","cut":1,"enzyme":"EcoRI"} : palindrome, cut, sticky ends by code | {"family":"competent"} : Ca²⁺ + heat shock | {"family":"downstream"} | {"family":"bttoxin"} | {"family":"rnai"} | {"family":"genetherapy"} : ADA | {"family":"elisa"}
+- {"family":"miller"} : Miller 1953 apparatus | {"family":"homology"} : homologous vs analogous forelimbs | {"family":"melanism","dark_before":10,"dark_after":90} : peppered moth | {"family":"hominid"} : brain capacities
+- {"family":"mito"} | {"family":"endomem"} : ER → Golgi → lysosome route | {"family":"nucleus"} | {"family":"centromere","highlight":"acrocentric"} : 4 types by arm ratio | {"family":"ribosome"} : 70S / 80S subunits
+- {"family":"nitrowaste","highlight":"Urea"} : ammonia / urea / uric acid | {"family":"dialysis"} : artificial kidney | {"family":"amphibolic"} : fats / proteins entry points | {"family":"acidsol"} : TCA filtrate vs retentate | {"family":"polysacch"} : cellulose / starch / glycogen | {"family":"nucleotide"} : nucleoside vs nucleotide
+- {"family":"semtubule"} : seminiferous tubule layers, Sertoli, Leydig | {"family":"follicle","highlight":"Graafian"} : primary → Graafian → corpus luteum | {"family":"mammary"} : milk route | {"family":"fertilise"} : zona → zygote → blastocyst → implantation | {"family":"placenta"} : villi, cord, hormones | {"family":"gonadaxis"} : GnRH → LH / FSH → Leydig / Sertoli
+- {"family":"dnacontent","diploid":46} : C value + chromosome number through S / mitosis / meiosis by code | {"family":"prophase1","highlight":"Pachytene"} : 5 sub-stages | {"family":"cytokinesis"} : furrow vs cell plate
+- {"family":"basicity","amines":["(C₂H₅)₂NH","(C₂H₅)₃N","C₂H₅NH₂","NH₃","C₆H₅NH₂"]} : NCERT pKb bars, basicity order by code | {"family":"diazo","reagent":"CuCN"} : diazotisation + Sandmeyer / coupling branches | {"family":"hinsberg","amine":"1"|"2"|"3"} : Hinsberg test
+- {"family":"grouptrend","property":"radius"|"IE1"|"EN"|"egain"|"bde"|"angle"|"hbp","group":"15"|"16"|"17"|"18"} : NCERT group-trend bars, anomaly by code | {"family":"oxoacid","acid":"H₃PO₃"} : structure, basicity, O.S. by code (P, S, Cl, N oxoacids)
+- {"family":"vsepr","bp":5,"lp":1,"A":"Br","X":"F","formula":"BrF₅"} : interhalogens / xenon fluorides too (ClF₃ T-shaped, BrF₅ square pyramidal, IF₇ pentagonal bipyramidal, XeF₄ square planar)
+- {"family":"onchange","reactants":["Zn","Cu²⁺"],"products":["Zn²⁺","Cu"]} : O.N. above each species, oxidised / reduced / disproportionation / not redox by code
 - {"family":"oxnum","formula":"Cr₂O₇²⁻","charge":-2} : oxidation number of every element by the NCERT rules, arithmetic shown
 - {"family":"eseries","couples":["Zn²⁺/Zn","Cu²⁺/Cu"]} : electrochemical series (NCERT E°), cathode / anode and E°cell by code
 - {"family":"halfrxn","ox":["Zn","Zn²⁺",2],"red":["Cu²⁺","Cu",2]} : oxidation / reduction half-reactions balanced by electrons
@@ -248,19 +336,56 @@ DEPTH = """Depth rules (a senior teacher reviews every card):
 Reply with minified JSON (no indentation, no line breaks inside the JSON)."""
 
 
-def ncert_sections(run, chapter: str) -> dict[str, str]:
-    """NCERT chapter text by section (4.1 ... 4.11), from the textbook PDF fetched once (cached blob). {} when refused."""
+class _At:
+    """A heading found by name: behaves like the re.Match the splitter uses (group(1) = section number, group(2) = heading)."""
+
+    def __init__(self, k, head, a, b):
+        self._g, self._a, self._b, self.lastindex = (None, k, head), a, b, 2
+
+    def group(self, i=0):
+        return self._g[i]
+
+    def start(self):
+        return self._a
+
+    def end(self):
+        return self._b
+
+
+TOC_FIX = True
+SUBHEAD_FIX = True
+
+
+def ncert_sections(run, chapter: str, _url: str | None = None, _num: int | None = None) -> dict[str, str]:
+    """NCERT chapter text by section (4.1 ... 4.11), from the textbook PDF fetched once (cached blob). {} when refused.
+    Root (17 Dec, p-block): a chapter whose ncert has "extra" PDFs (pre-2023 XI Unit 11 for groups 13-14) merges their sections."""
     import io
 
     from pypdf import PdfReader
+    from pypdf._configuration import CURRENT_CONFIGURATION, get_configuration
+    if get_configuration().stream_parsing_work_maximum_count < 400_000_000:  # NCERT Biology pages carry very long (figure-heavy) content streams
+        import dataclasses
+        CURRENT_CONFIGURATION.set(dataclasses.replace(get_configuration(), stream_parsing_work_maximum_count=400_000_000, zlib_maximum_output_length=300_000_000,
+                                                      zlib_maximum_recovery_input_length=60_000_000, maximum_declared_stream_length=300_000_000,
+                                                      stream_decoding_work_maximum_length=2_000_000_000))
     from ..importer import chapter_index
     meta = (chapter_index().get(chapter) or {}).get("ncert") or {}
-    url = NCERT_PDF.get(chapter) or meta.get("url")  # Phase 62: any chapter's NCERT PDF from the chapter index
-    num = 4 if chapter in NCERT_PDF else int(meta.get("chapter") or 0)
+    if meta.get("lab") and not _url:  # root (iteration 99): lab-manual source mode - the JEE-listed experiments of the NCERT Lab Manual
+        from .labman import lab_sections
+        return lab_sections(chapter, meta["lab"])
+    url = _url or NCERT_PDF.get(chapter) or meta.get("url")  # Phase 62: any chapter's NCERT PDF from the chapter index
+    num = _num or (4 if chapter in NCERT_PDF else int(meta.get("chapter") or 0))
+    if not _url and meta.get("extra"):
+        merged = {}
+        for x in meta["extra"]:
+            merged.update(ncert_sections(run, chapter, x["url"], int(x["chapter"])))
+        merged.update(ncert_sections(run, chapter, url, num))
+        return merged
     raw = run.fetch(url, binary=True) if url else None
     if not raw:
         return {}
-    t = "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(raw)).pages)
+    from .pdftext import text as _pdf_text
+    t = _pdf_text(raw)  # memory-safe child process, cached once per PDF (identical pypdf text whenever pypdf fits in 2.5 GB)
     full = t
     t = t[: t.find("SUMMARY")] if "SUMMARY" in t else t
     if len(re.findall(rf"\n{num}\.\d{{1,2}}\s+[A-Z][A-Z’'\-, ]{{5,}}\n", "\n" + t)) < 3 and "SUMMARY" in full:
@@ -268,7 +393,11 @@ def ncert_sections(run, chapter: str) -> dict[str, str]:
     name = re.escape((chapter_index().get(chapter) or {}).get("name", "LAWS OF MOTION").upper())
     t = re.sub(rf"\n\s*(Rationalised \d{{4}}-\d{{2}}|PHYSICS|LAWS OF MOTION|{name}S?)\s*\n", "\n", t)
     t = "\n" + t
-    heads = list(re.finditer(rf"\n({num}\.\d{{1,2}})\s*([A-Z][A-Z’'\-, ]{{3,}})\n", t))  # "11.7THERMODYNAMIC": no space
+    # Class XII PDFs fake bold by repeating text: "1.11.11.11.1 Types ofTypes ofTypes of" -> "1.1 Types of" (3+ repeats collapse)
+    t_raw = t
+    t = re.sub(r"(\d+\.\d+)(?:\1){2,}", r"\1", t)
+    t = re.sub(r"([^\n]{3,40}?)(?:\1){2,}", r"\1", t)
+    heads = list(re.finditer(rf"\n({num}\.\d{{1,2}})\s*([A-Z][A-Z’'\-, ?]{{3,}})\n", t))  # "11.7THERMODYNAMIC": no space; "8.1 WHAT IS A CELL?"
     canon0 = [x for x in (chapter_index().get(chapter) or {}).get("subtopics") or [] if x.get("section")]
     if len(heads) < 3 or ("chem" in chapter and len({m.group(1) for m in heads}) < len(canon0)):  # Chemistry PDFs: mixed-case headings
         old_heads = heads
@@ -277,9 +406,11 @@ def ncert_sections(run, chapter: str) -> dict[str, str]:
         heads, pos = [], 0  # walk the chapter's own section numbers in order: the first "\n6.3 Letter" after the previous one
         names = {str(x["section"]): x["name"] for x in canon0}
         words = lambda z: {w[:6] for w in re.findall(r"[a-z]{4,}", z.lower())}
+        sq = lambda z: re.sub(r"[^a-z]", "", z.lower())  # "Mphase" (index) vs "M Phase" (book)
+        same = lambda a, b: bool(words(a) & words(b)) or (len(sq(b)) >= 5 and sq(b)[:8] in sq(a)) or (len(sq(a)) >= 5 and sq(a)[:8] in sq(b))
         for k in canon:  # the heading must share a word with the chapter index's name for that section (no "6.8" from a table)
             m = next((h for h in re.compile(rf"\n({re.escape(k)})\s*([A-Za-z][^\n]{{2,60}})\n").finditer(t, pos)
-                      if k not in names or k.endswith(".1") or words(h.group(2)) & words(names[k])), None)
+                      if k not in names or k.endswith(".1") or same(h.group(2), names[k])), None)
             if m:
                 heads.append(m)
                 pos = m.end()
@@ -293,6 +424,38 @@ def ncert_sections(run, chapter: str) -> dict[str, str]:
             heads.append(m)
             known.add(m.group(1))
     heads.sort(key=lambda m: m.start())
+    # 18 Dec (Biology): a section of the chapter index still missing is looked for between its neighbours, by its own name
+    # ("10.3 Significance of Mitosis" in mixed case between the bold 10.2 and 10.4)
+    idx_names = {str(x["section"]): x["name"] for x in canon0 if re.fullmatch(r"[\d.]+", str(x["section"]))}  # iteration 103: synthetic s91-s93 ("NEET PYQ") have no printed heading
+    _w = lambda z: {w[:6] for w in re.findall(r"[a-z]{4,}", z.lower())}
+    for k, nm in sorted(idx_names.items(), key=lambda kv: [int(v) if v.isdigit() else 999 for v in kv[0].split(".")]):  # iteration 103: "NEET PYQ" (s93) sorts last
+        if k in known or not k.startswith(f"{num}."):
+            continue
+        prev = max((m.start() for m in heads if [int(v) for v in m.group(1).split(".")] < [int(v) for v in k.split(".")]), default=0)
+        nxt = min((m.start() for m in heads if [int(v) for v in m.group(1).split(".")] > [int(v) for v in k.split(".")]), default=len(t))
+        m = next((h for h in re.compile(rf"\n({re.escape(k)})\s+([A-Za-z][^\n]{{2,60}})\n").finditer(t, prev + 1, nxt) if _w(h.group(2)) & _w(nm)), None)
+        if m:
+            heads.append(m)
+            known.add(k)
+    heads.sort(key=lambda m: m.start())
+    # iteration 98: a chapter-index section still missing - "3.5.  Transpose" (trailing dot), small caps read as lower case, or no
+    # printed heading at all: its first subsection "10.5.1 ..." starts it. Always between its neighbours, never from a table / figure.
+    for k, nm in sorted(idx_names.items(), key=lambda kv: [int(v) for v in kv[0].split(".")]) if SUBHEAD_FIX else []:
+        if k in known or not k.startswith(f"{num}."):
+            continue
+        kk = [int(v) for v in k.split(".")]
+        prev = max((m.end() for m in heads if [int(v) for v in m.group(1).split(".")] < kk), default=0)
+        nxt = min((m.start() for m in heads if [int(v) for v in m.group(1).split(".")] > kk), default=len(t))
+        m = next((h for h in re.compile(rf"\n({re.escape(k)})\.?\s+([A-Za-z][^\n]{{2,60}})\n").finditer(t, prev, nxt) if _w(h.group(2)) & _w(nm)), None) \
+            or re.compile(rf"\n({re.escape(k)})\.1\.?\s+([A-Z][^\n]{{2,60}})\n").search(t, prev, nxt)
+        if not m:  # the heading line is the section's own name (number drawn, not typed / small caps): case-insensitive, in order
+            nm_re = r"\s+".join(re.escape(w) for w in re.sub(r"[’']", " ", nm).split())
+            h = re.compile(rf"\n(?:{re.escape(k)}\.?\s+)?{nm_re}\s*\n", re.I).search(t, prev, nxt)
+            m = _At(k, h.group(0).strip(), h.start(), h.end()) if h else None
+        if m:
+            heads.append(m)
+            known.add(k)
+    heads.sort(key=lambda m: m.start())
     # batch 3: a last section whose heading the PDF prints in mixed case ("13.8 The Simple Pendulum"), after the last bold one
     last = heads[-1].start() if heads else 0
     for m in re.finditer(rf"\n({num}\.\d{{1,2}})\s+([A-Z][a-z][A-Za-z’'\-, ]{{4,60}})\n", t):
@@ -301,20 +464,53 @@ def ncert_sections(run, chapter: str) -> dict[str, str]:
             heads.append(m)
             known.add(m.group(1))
             last = m.start()
-    if len(heads) < 3:  # Chemistry: small-caps headings extract as mixed case ("Uncertainty in meaSUrement") -> scan in order
+    old_ed = meta.get("edition") == "pre-2023"  # root (17 Dec): the old p-block PDFs: "7.10 Group 16", "11.1 GROUP 13 ELEMENTS: THE BORON"
+    hc = r"[A-Za-z0-9’'\-,:—() ]" if old_ed else r"[A-Za-z’'\-, ]"
+    if len(heads) < 3 or old_ed:  # Chemistry: small-caps headings extract as mixed case ("Uncertainty in meaSUrement") -> scan in order
         heads, pos, k, skipped = [], 0, 1, False
         verbs = re.compile(r"(calculate|determine|what|how|which|why|explain|define|find|write|if|a |an |the following)", re.I)
         while True:
-            m = next((m for m in re.finditer(rf"\n({num}\.{k})\s*([A-Za-z][A-Za-z’'\-, ]{{3,60}})\n", t[pos:])
+            m = next((m for m in re.finditer(rf"\n({num}\.{k})\s*([A-Za-z]{hc}{{3,60}})\n", t[pos:])
                       if not verbs.match(m.group(2))), None)
             if not m and not skipped:  # a number the book skips (rationalised Chemistry 1.8 -> 1.10)
                 skipped, k = True, k + 1
                 continue
             if not m:
                 break
-            m = re.compile(rf"\n({num}\.{k})\s*([A-Za-z][A-Za-z’'\-, ]{{3,60}})\n").search(t, pos + m.start())
+            m = re.compile(rf"\n({num}\.{k})\s*([A-Za-z]{hc}{{3,60}})\n").search(t, pos + m.start())
             heads.append(m)
             pos, k = m.end() - 1, k + 1
+    if old_ed:  # old PDFs: a real heading is printed bold (number repeated: "7.57.57.5 Nitric AcidNitric Acid") or in capitals
+        # ("11.5 GROUP 14 ELEMENTS"); questions and exercises are neither. Two-column pages extract out of order: page order kept.
+        seen = {}
+        pat = rf"\n({num}\.\d{{1,2}})(?:(?:\1){{2,}}\s*([^\n]{{2,240}})|\s+([A-Z][A-Z0-9 :,\-—]{{3,60}})\n)"
+        for x in re.finditer(pat, t_raw):
+            if x.group(1) not in seen:
+                seen[x.group(1)] = x
+        hs = sorted(seen.values(), key=lambda m: m.start())
+        col = lambda z: re.sub(r"([^\n]{3,40}?)(?:\1){2,}", r"\1", re.sub(r"(\d+\.\d+)(?:\1){2,}", r"\1", z))  # noqa: E731
+        out = {}
+        for i, m in enumerate(hs):
+            end = hs[i + 1].start() if i + 1 < len(hs) else len(t_raw)
+            head = col(m.group(2) or m.group(3) or "").strip()
+            head = re.sub(r"\s+", " ", re.split(r"(?<=[a-z])(?=[A-Z][a-z])", head)[0] if m.group(2) else head)[:60].title()
+            out[m.group(1)] = head + "\n" + re.sub(r"[ \t]+", " ", col(t_raw[m.end():end])).strip()
+        return out
+    # root (iteration 98): the chapter-opening contents box ("13.1 Biodiversity\n13.2 Biodiversity Conservation", or bare "1.4\n")
+    # was taken as the real headings, so a section's text landed in its neighbour. The book prints a real section heading in capitals
+    # ("13.2 BIODIVERSITY CONSERVATION"): walking the sections in order, a head that is not in capitals takes the first capitals
+    # heading of the same number after the previous section (no capitals heading for that number -> unchanged; Chemistry small caps).
+    if TOC_FIX:
+        pos = 0
+        caps = lambda k: re.compile(rf"\n({re.escape(k)})\s+([A-Z][A-Z0-9’'\-–,:() ?]{{3,}})(?:\n|$)")  # noqa: E731
+        for i, m in enumerate(heads):
+            g2 = (m.group(2) if m.lastindex and m.lastindex >= 2 else "") or ""
+            if not (g2.strip() and g2.upper() == g2):
+                c = caps(m.group(1)).search(t, pos)
+                if c:
+                    heads[i] = m = c
+            pos = m.end()
+        heads.sort(key=lambda m: m.start())
     out = {}
     for i, m in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(t)

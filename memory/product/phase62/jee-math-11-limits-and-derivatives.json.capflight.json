@@ -1,0 +1,782 @@
+{
+"specs": {
+"Geometric view: Instantaneous velocity at a point equals the slope of the tangent at that point.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Instantaneous velocity as tangent slope at x=1"
+},
+"The limiting process involves time intervals $h$ approaching zero from either side.": {
+"family": "limit",
+"f": "((1+x)**2-1)/x",
+"a": 0,
+"caption": "Time interval h approaching 0 from both sides"
+},
+"Limit $\\lim_{x \\to a} f(x) = L$ means $f(x)$ approaches $L$ as $x$ gets arbitrarily close to $a$.": {
+"family": "limit",
+"f": "x+1",
+"a": 2,
+"caption": "Limit of f(x) as x approaches 2"
+},
+"The limit value $L$ is the value $f$ 'should' assume at $x=a$ based on nearby points.": {
+"family": "limit",
+"f": "(x**2-1)/(x-1)",
+"a": 1,
+"caption": "The value L the function 'should' take at x=1"
+},
+"A limit can exist even if $f(a)$ is undefined or differs from the limit value.": {
+"family": "limit",
+"f": "(x**2-1)/(x-1)",
+"a": 1,
+"caption": "Limit exists at x=1 though f(1) is undefined"
+},
+"Left Hand Limit (LHL): The value $f(x)$ approaches as $x$ approaches $a$ from the left ($x < a$).": {
+"family": "piecewise",
+"left": "x",
+"right": "x+1",
+"a": 1,
+"at": null,
+"caption": "Left Hand Limit (LHL) as x approaches 1"
+},
+"Right Hand Limit (RHL): The value $f(x)$ approaches as $x$ approaches $a$ from the right ($x > a$).": {
+"family": "piecewise",
+"left": "x",
+"right": "x+1",
+"a": 1,
+"at": null,
+"caption": "Right Hand Limit (RHL) as x approaches 1"
+},
+"If LHL $\\neq$ RHL, the function has a jump or break, and the limit does not exist.": {
+"family": "piecewise",
+"left": "x",
+"right": "x+2",
+"a": 1,
+"at": null,
+"caption": "Limit does not exist because LHL != RHL"
+},
+"Direct Substitution: For a polynomial $P(x)$, $\\lim_{x \\to a} P(x) = P(a)$.": {
+"family": "fplot",
+"f": "x**2 - 3*x + 2",
+"x": [
+-1,
+4
+],
+"caption": "Limit of a polynomial found by direct substitution"
+},
+"Indeterminate form $0/0$: Occurs when both numerator and denominator vanish at the limit point.": {
+"family": "limit",
+"f": "(x**2-1)/(x-1)",
+"a": 1,
+"caption": "Indeterminate form 0/0 at x=1"
+},
+"Factorization Method: Cancel common factor $(x-a)$ to resolve $0/0$ indeterminate forms in polynomials.": {
+"family": "limit",
+"f": "(x**2-3*x+2)/(x-2)",
+"a": 2,
+"caption": "Factoring out (x-2) to resolve 0/0 limit"
+},
+"Rationalization Method: Use conjugates to resolve limits involving square roots in $0/0$ forms.": {
+"family": "limit",
+"f": "(sqrt(x)-1)/(x-1)",
+"a": 1,
+"caption": "Using conjugates to resolve limit at x=1"
+},
+"Standard Limit: $\\lim_{x \\to a} \\frac{x^n - a^n}{x - a} = n a^{n-1}$ for any rational $n$.": {
+"family": "limit",
+"f": "(x**3-8)/(x-2)",
+"a": 2,
+"caption": "Standard limit (x^3-2^3)/(x-2) = 3(2^2)"
+},
+"Greatest Integer Function $[x]$ limit does not exist at integer points due to LHL/RHL mismatch.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 2,
+"at": null,
+"caption": "LHL != RHL for [x] at integer x=2"
+},
+"Signum function $\\text{sgn}(x)$ limit at $x=0$ does not exist (LHL=-1, RHL=1).": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": null,
+"caption": "Jump discontinuity of sgn(x) at x=0"
+},
+"If $f(x) = g(x)$ for all $x \\neq a$, then $\\lim_{x \\to a} f(x) = \\lim_{x \\to a} g(x)$.": {
+"family": "fplot",
+"f": [
+"(x**2-1)/(x-1)",
+"x+1"
+],
+"x": [
+-2,
+2
+],
+"caption": "Functions with same limit but different f(a)"
+},
+"Local Property: The limit of $f$ at $a$ depends only on values in the neighborhood $(a-\\delta, a+\\delta)$.": {
+"family": "limit",
+"f": "x+1",
+"a": 2,
+"caption": "Limit depends only on the local neighborhood of a"
+},
+"Piecewise Functions: Check LHL and RHL separately at the points where the function formula changes.": {
+"family": "piecewise",
+"left": "x**2",
+"right": "x",
+"a": 1,
+"at": null,
+"caption": "Checking LHL and RHL at a formula change point"
+},
+"For $\\lim_{x \\to 0} \\frac{\\sqrt{1+x}-1}{x}$, rationalization reveals the limit is $1/2$.": {
+"family": "limit",
+"f": "(sqrt(1+x)-1)/x",
+"a": 0,
+"caption": "Rationalization to find limit of (sqrt(1+x)-1)/x"
+},
+"Infinite limits: If $f(x) \\to \\infty$ as $x \\to a$, the limit does not technically exist.": {
+"family": "fplot",
+"f": "1/x**2",
+"x": [
+-2,
+2
+],
+"caption": "Function 1/x^2 approaching infinity at x=0"
+},
+"Derivative at a point $x=a$ is the instantaneous rate of change of $y$ w.r.t. $x$.": {
+"family": "rates",
+"shape": "circle",
+"x": 5,
+"dxdt": 2,
+"y": 0,
+"dydt": 0,
+"caption": "Instantaneous rate of change of circle area"
+},
+"Derivative of a constant function $f(x) = c$ is always 0.": {
+"family": "fplot",
+"f": "5",
+"x": [
+-5,
+5
+],
+"caption": "Constant function f(x)=5 has derivative 0"
+},
+"Derivative of $\\sin x$: $\\frac{d}{dx}(\\sin x) = \\cos x$ via first principle.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of y = sin(x)"
+},
+"Derivative of $\\cos x$: $\\frac{d}{dx}(\\cos x) = -\\sin x$ via first principle.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of y = cos(x)"
+},
+"Derivative of $\\tan x$: $\\frac{d}{dx}(\\tan x) = \\sec^2 x$ using quotient rule.": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of y = tan(x)"
+},
+"Non-differentiability: $f'(x)$ fails at 'corners' like $x=0$ for $f(x)=|x|$.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": null,
+"caption": "Non-differentiable corner at x=0 for f(x)=|x|"
+},
+"Equation of tangent line at $(a, f(a))$: $y - f(a) = f'(a)(x-a)$.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Equation of tangent line at x=1 for y=x^2"
+},
+"Calculus studies change in function values as domain points change; derivative quantifies this change.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false
+},
+"Average velocity over $[t_1, t_2]$ is the total displacement divided by time interval duration.": {
+"family": "numline",
+"intervals": [
+[
+1,
+4,
+"[]"
+]
+],
+"inequality": "t₁ ≤ t ≤ t₂"
+},
+"Instantaneous velocity at $t=a$ is estimated by average velocities over intervals shrinking toward $a$.": {
+"family": "numline",
+"intervals": [
+[
+2,
+2.1,
+"[]"
+]
+],
+"inequality": "t → a"
+},
+"Approaching $t=2$ from the left ($t < 2$) and right ($t > 2$) should yield a common limit.": {
+"family": "limit",
+"f": "x",
+"a": 2
+},
+"Limit existence condition: $\\lim_{x \\to a} f(x)$ exists if and only if LHL = RHL.": {
+"family": "limit",
+"f": "x**2",
+"a": 1
+},
+"Comparison Theorem: If $f(x) \\le g(x)$ near $a$, then $\\lim f(x) \\le \\lim g(x)$.": {
+"family": "fplot",
+"f": [
+"x**2",
+"x**2+2"
+],
+"x": [
+-2,
+2
+]
+},
+"Sandwich Theorem: If $f \\le g \\le h$ and $\\lim f = \\lim h = L$, then $\\lim g = L$.": {
+"family": "limit",
+"f": "x*sin(1/x)",
+"a": 0
+},
+"Area Comparison: Area $\\Delta OAC <$ Sector $OAC <$ Area $\\Delta OAB$ proves $\\sin x < x < \\tan x$.": {
+"family": "area",
+"f": "x",
+"g": "sin(x)",
+"a": 0,
+"b": 1
+},
+"Conversion to Radians: In limits, angles in degrees must be converted to radians ($1^\\circ = \\pi/180$).": {
+"family": "unitcircle",
+"deg": 180
+},
+"Identities like $1 - \\cos 2x = 2\\sin^2 x$ are vital for simplifying trigonometric $0/0$ forms.": {
+"family": "limit",
+"f": "(1-cos(2*x))/x**2",
+"a": 0
+},
+"Geometric meaning: $f'(a)$ is the slope of the tangent to the curve $y=f(x)$ at $x=a$.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1
+},
+"Linearity: $\\frac{d}{dx}[a f(x) + b g(x)] = a f'(x) + b g'(x)$.": {
+"family": "fplot",
+"f": [
+"x",
+"x**2",
+"x+x**2"
+],
+"x": [
+0,
+2
+]
+},
+"Derivative of $\\cot x$: $\\frac{d}{dx}(\\cot x) = -\\csc^2 x$.": {
+"family": "tangent",
+"f": "1/tan(x)",
+"x0": 0.7
+},
+"Derivative of $\\sec x$: $\\frac{d}{dx}(\\sec x) = \\sec x \\tan x$.": {
+"family": "tangent",
+"f": "1/cos(x)",
+"x0": 0.5
+},
+"Derivative of $\\csc x$: $\\frac{d}{dx}(\\csc x) = -\\csc x \\cot x$.": {
+"family": "tangent",
+"f": "1/sin(x)",
+"x0": 0.7
+},
+"Derivative of $\\sqrt{x}$ is $1/(2\\sqrt{x})$ via power rule ($n=1/2$).": {
+"family": "tangent",
+"f": "sqrt(x)",
+"x0": 4
+},
+"Derivative of $1/x$ is $-1/x^2$ via power rule ($n=-1$).": {
+"family": "tangent",
+"f": "1/x",
+"x0": 1
+},
+"Derivative of $1/x^n$ is $-n/x^{n+1}$.": {
+"family": "tangent",
+"f": "x**-2",
+"x0": 1
+},
+"Algebraic simplification is often required before applying the First Principle limit.": {
+"family": "limit",
+"f": "(x**2-1)/(x-1)",
+"a": 1
+},
+"Relationship: Secant slope $\\frac{f(a+h)-f(a)}{h}$ approaches tangent slope as $h \\to 0$.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1
+},
+"Derivative of $x^n$ for positive integer $n$ can be derived using the Binomial Theorem.": {
+"family": "pascal",
+"n": 4,
+"r": 2
+},
+"Differentiability implies continuity: If $f'(a)$ exists, $f$ must be continuous at $a$.": {
+"family": "piecewise",
+"left": "x**2",
+"right": "2*x-1",
+"a": 1,
+"at": 1
+},
+"Horizontal tangents occur at points where $f'(x) = 0$.": {
+"family": "tangent",
+"f": "-x**2+4",
+"x0": 0
+},
+"Limit involving $f(x)$ as $x \\to a$ can be rewritten using $f'(a)$ if $f(a)$ is known.": {
+"family": "limit",
+"f": "(sin(x)-0)/(x-0)",
+"a": 0
+},
+"Calculus heart: The derivative captures 'instantaneous change' across physics, biology, and economics.": {
+"family": "tangent",
+"f": "exp(x)",
+"x0": 1
+},
+"Physical interpretation: Instantaneous velocity is the rate of change of displacement with respect to time.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"caption": "Instantaneous velocity as the slope of s-t curve"
+},
+"If sequences of average velocities from both sides approach different values, the derivative doesn't exist.": {
+"family": "limit",
+"f": "abs(x)",
+"a": 0,
+"caption": "Non-differentiability: slopes approach different values"
+},
+"Rational Function Limit: $\\lim [P(x)/Q(x)] = P(a)/Q(a)$ if $Q(a) \\neq 0$.": {
+"family": "limit",
+"f": "(x**2+1)/(x-1)",
+"a": 2,
+"caption": "Limit of rational function P(x)/Q(x) at x=2"
+},
+"Limit of $|x-a|/(x-a)$ as $x \\to a$ never exists (it is $\\pm 1$).": {
+"family": "limit",
+"f": "abs(x-1)/(x-1)",
+"a": 1,
+"caption": "Non-existent limit for |x-1|/(x-1) at x=1"
+},
+"Oscillatory functions like $\\sin(1/x)$ have no limit as $x \\to 0$.": {
+"family": "limit",
+"f": "sin(1/x)",
+"a": 0,
+"caption": "Function sin(1/x) oscillates infinitely at x=0"
+},
+"Sandwich proof for $\\sin x/x$: Since $\\cos x < \\sin x/x < 1$, limit at 0 is 1.": {
+"family": "limit",
+"f": "sin(x)/x",
+"a": 0,
+"caption": "Sandwich Theorem: limit of sin(x)/x at 0 is 1"
+},
+"Fundamental Trig Limit: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ ($x$ must be in radians).": {
+"family": "limit",
+"f": "sin(x)/x",
+"a": 0,
+"caption": "Fundamental trig limit: lim(x->0) sin(x)/x = 1"
+},
+"Standard Cosine Limit: $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.": {
+"family": "limit",
+"f": "(1-cos(x))/x",
+"a": 0,
+"caption": "Standard cosine limit: lim(x->0) (1 - cos x)/x = 0"
+},
+"Tangent Limit: $\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$ by using $(\\sin x/x) \\cdot (1/\\cos x)$.": {
+"family": "limit",
+"f": "tan(x)/x",
+"a": 0,
+"caption": "Tangent limit: lim(x->0) tan(x)/x = 1"
+},
+"Definition 1: Derivative $f'(a)$ is the limit $\\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}$.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"caption": "Derivative definition as the limit of the secant slope"
+},
+"The domain of $f'(x)$ is the set of all $x$ where the limit exists.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+0,
+"()"
+],
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x != 0",
+"caption": "Domain of f'(x) for f(x) = |x| is x != 0"
+},
+"The derivative of $x^2 + 3x - 5$ at $x=-1$ is $-1$.": {
+"family": "tangent",
+"f": "x**2 + 3*x - 5",
+"x0": -1,
+"caption": "Derivative of x^2 + 3x - 5 at x = -1"
+},
+"Common error: Derivative of $(u/v)$ is not $u'/v'$. Always use quotient rule.": {
+"family": "tangent",
+"f": "x/(x+1)",
+"x0": 2,
+"caption": "Using Quotient Rule to find d/dx(x/(x+1))"
+},
+"Higher order derivatives: $f''(x)$ is the derivative of the derivative $f'(x)$.": {
+"family": "tangent",
+"f": "2*x",
+"x0": 1,
+"caption": "Higher order derivatives: f''(x) is d/dx[f'(x)]"
+},
+"Application: rocket science uses derivatives to compute velocity from height-time data.": {
+"family": "tangent",
+"f": "-4.9*x**2 + 50*x",
+"x0": 5,
+"caption": "Rocket flight: calculating velocity from height data"
+},
+"Application: financial institutions use derivatives to predict stock price changes.": {
+"family": "tangent",
+"f": "100*exp(0.01*x)",
+"x0": 50,
+"caption": "Finance: derivatives predict stock price changes"
+}
+},
+"report": {
+"template_planned": 43,
+"spec_written": 34,
+"code_ok": 33,
+"judged_ok": 68,
+"ideas": 92,
+"template_coverage_after": 0.739,
+"memo_reused": 0,
+"second_pass_added": 41,
+"memo_skipped_failed": 0
+},
+"why": {
+"Approaching $t=2$ from the left ($t < 2$) and right ($t > 2$) should yield a common limit.": "Unfinished code artifact in title text (\\",
+"Trigonometric Substitution: Use $x = \\pi - h$ for limits as $x \\to \\pi$ involving $\\sin x$.": "Does not show substitution limit graph for x tending to pi.",
+"Definition 1: Derivative $f'(a)$ is the limit $\\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}$.": "Wrong label text claiming f(0) undefined for sin(x).",
+"The First Principle of Derivative is finding $f'(x)$ using the general limit definition.": "First principle graph duplicates #16 with incorrect slope label.",
+"The domain of $f'(x)$ is the set of all $x$ where the limit exists.": "Shows inequality domain, not the derivative domain of a function.",
+"Limit involving $f(x)$ as $x \\to a$ can be rewritten using $f'(a)$ if $f(a)$ is known.": "Shows limit value instead of derivative limit definition.",
+"Geometric view: Average velocity represents the slope of the secant line between two points.": "Shows point and line distance instead of secant line slope.",
+"If sequences of average velocities from both sides approach different values, the derivative doesn't exist.": "Shows jump discontinuity instead of differing one-sided derivative limits.",
+"Algebra of Limits: $\\lim [f(x) \\pm g(x)] = \\lim f(x) \\pm \\lim g(x)$.": "Shows generic limit text instead of sum of two functions.",
+"Product Rule for Limits: $\\lim [f(x) \\cdot g(x)] = [\\lim f(x)] \\cdot [\\lim g(x)]$.": "Shows limit of single function instead of product rule.",
+"Quotient Rule for Limits: $\\lim [f(x)/g(x)] = [\\lim f(x)]/[\\lim g(x)]$ provided the denominator limit is non-zero.": "Shows limit of single function instead of quotient rule.",
+"Scalar Multiple Rule: $\\lim [k \\cdot f(x)] = k \\cdot \\lim f(x)$ for any constant $k$.": "Shows limit of single function instead of scalar multiple.",
+"Rational Function Limit: $\\lim [P(x)/Q(x)] = P(a)/Q(a)$ if $Q(a) \\neq 0$.": "Shows single function limit, not rational function formula.",
+"Fundamental Trig Limit: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ ($x$ must be in radians).": "Does not show sin x / x limit graph.",
+"Standard Cosine Limit: $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.": "Does not show (1 - cos x) / x limit graph.",
+"Tangent Limit: $\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$ by using $(\\sin x/x) \\cdot (1/\\cos x)$.": "Does not show tan x / x limit graph.",
+"Velocity is $ds/dt$ (derivative of displacement); acceleration is $dv/dt$ (derivative of velocity).": "Shows circle rates instead of velocity and acceleration derivatives.",
+"The derivative of $x^2 + 3x - 5$ at $x=-1$ is $-1$.": "Derivative at x=-1 is -1, but text says slope f' = 1.",
+"Common error: Derivative of $(u/v)$ is not $u'/v'$. Always use quotient rule.": "Shows a rational function plot instead of quotient rule warning.",
+"Higher order derivatives: $f''(x)$ is the derivative of the derivative $f'(x)$.": "Shows first derivative tangent line instead of higher order derivatives.",
+"Application: rocket science uses derivatives to compute velocity from height-time data.": "Shows a generic curve instead of a rocket height-time graph.",
+"Application: financial institutions use derivatives to predict stock price changes.": "Shows a generic curve instead of a financial stock price graph.",
+"Continuity intuition: A function is continuous at $a$ if its limit equals its actual value $f(a)$.": "Incorrect caption mentioning differentiability instead of simple continuity.",
+"Evaluating limits of composition: $\\lim f(g(x)) = f(\\lim g(x))$ if $f$ is continuous.": "Reuses oscillatory graph instead of a proper composition limit visualization.",
+"Solving parameters $a, b$: Equate LHL, RHL, and $f(c)$ to satisfy given limit existence conditions.": "Plots simple rational function limit instead of piecewise parameter solving."
+},
+"figplan": {
+"Calculus studies change in function values as domain points change; derivative quantifies this change.": "tangent",
+"Average velocity over $[t_1, t_2]$ is the total displacement divided by time interval duration.": "numline",
+"Instantaneous velocity at $t=a$ is estimated by average velocities over intervals shrinking toward $a$.": "numline",
+"Approaching $t=2$ from the left ($t < 2$) and right ($t > 2$) should yield a common limit.": "limit",
+"Physical interpretation: Instantaneous velocity is the rate of change of displacement with respect to time.": "tangent",
+"Geometric view: Average velocity represents the slope of the secant line between two points.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53495/index.cnxml",
+"Geometric view: Instantaneous velocity at a point equals the slope of the tangent at that point.": "tangent",
+"The limiting process involves time intervals $h$ approaching zero from either side.": "limit",
+"If sequences of average velocities from both sides approach different values, the derivative doesn't exist.": "limit",
+"The derivative of $s=4.9t^2$ at $t=2$ is the unique limit of the ratio $\\Delta s/\\Delta t$.": "concept",
+"Limit $\\lim_{x \\to a} f(x) = L$ means $f(x)$ approaches $L$ as $x$ gets arbitrarily close to $a$.": "limit",
+"The limit value $L$ is the value $f$ 'should' assume at $x=a$ based on nearby points.": "limit",
+"A limit can exist even if $f(a)$ is undefined or differs from the limit value.": "limit",
+"Left Hand Limit (LHL): The value $f(x)$ approaches as $x$ approaches $a$ from the left ($x < a$).": "piecewise",
+"Right Hand Limit (RHL): The value $f(x)$ approaches as $x$ approaches $a$ from the right ($x > a$).": "piecewise",
+"Limit existence condition: $\\lim_{x \\to a} f(x)$ exists if and only if LHL = RHL.": "limit",
+"If LHL $\\neq$ RHL, the function has a jump or break, and the limit does not exist.": "piecewise",
+"Algebra of Limits: $\\lim [f(x) \\pm g(x)] = \\lim f(x) \\pm \\lim g(x)$.": "concept",
+"Product Rule for Limits: $\\lim [f(x) \\cdot g(x)] = [\\lim f(x)] \\cdot [\\lim g(x)]$.": "concept",
+"Quotient Rule for Limits: $\\lim [f(x)/g(x)] = [\\lim f(x)]/[\\lim g(x)]$ provided the denominator limit is non-zero.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53492/index.cnxml",
+"Scalar Multiple Rule: $\\lim [k \\cdot f(x)] = k \\cdot \\lim f(x)$ for any constant $k$.": "concept",
+"Direct Substitution: For a polynomial $P(x)$, $\\lim_{x \\to a} P(x) = P(a)$.": "fplot",
+"Rational Function Limit: $\\lim [P(x)/Q(x)] = P(a)/Q(a)$ if $Q(a) \\neq 0$.": "limit",
+"Indeterminate form $0/0$: Occurs when both numerator and denominator vanish at the limit point.": "limit",
+"Factorization Method: Cancel common factor $(x-a)$ to resolve $0/0$ indeterminate forms in polynomials.": "limit",
+"Rationalization Method: Use conjugates to resolve limits involving square roots in $0/0$ forms.": "limit",
+"Standard Limit: $\\lim_{x \\to a} \\frac{x^n - a^n}{x - a} = n a^{n-1}$ for any rational $n$.": "limit",
+"Limit at infinity: $1/x^n \\to 0$ as $x \\to \\infty$ for any $n > 0$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53596/index.cnxml",
+"For $\\lim_{x \\to \\infty}$, divide numerator and denominator by the highest power of $x$ in the denominator.": "concept",
+"Greatest Integer Function $[x]$ limit does not exist at integer points due to LHL/RHL mismatch.": "piecewise",
+"Signum function $\\text{sgn}(x)$ limit at $x=0$ does not exist (LHL=-1, RHL=1).": "piecewise",
+"Substitution Method: Replace $x \\to a$ with $h \\to 0$ where $x = a + h$.": "concept",
+"If $f(x) = g(x)$ for all $x \\neq a$, then $\\lim_{x \\to a} f(x) = \\lim_{x \\to a} g(x)$.": "fplot",
+"Comparison Theorem: If $f(x) \\le g(x)$ near $a$, then $\\lim f(x) \\le \\lim g(x)$.": "fplot",
+"Sandwich Theorem: If $f \\le g \\le h$ and $\\lim f = \\lim h = L$, then $\\lim g = L$.": "limit",
+"Local Property: The limit of $f$ at $a$ depends only on values in the neighborhood $(a-\\delta, a+\\delta)$.": "limit",
+"Piecewise Functions: Check LHL and RHL separately at the points where the function formula changes.": "piecewise",
+"Limit of $|x-a|/(x-a)$ as $x \\to a$ never exists (it is $\\pm 1$).": "limit",
+"For $\\lim_{x \\to 0} \\frac{\\sqrt{1+x}-1}{x}$, rationalization reveals the limit is $1/2$.": "limit",
+"Infinite limits: If $f(x) \\to \\infty$ as $x \\to a$, the limit does not technically exist.": "fplot",
+"Oscillatory functions like $\\sin(1/x)$ have no limit as $x \\to 0$.": "limit",
+"Continuity intuition: A function is continuous at $a$ if its limit equals its actual value $f(a)$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53489/index.cnxml",
+"Evaluating limits of composition: $\\lim f(g(x)) = f(\\lim g(x))$ if $f$ is continuous.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53933/index.cnxml",
+"Solving parameters $a, b$: Equate LHL, RHL, and $f(c)$ to satisfy given limit existence conditions.": "concept",
+"Geometric Inequality: $\\sin x < x < \\tan x$ for all $x \\in (0, \\pi/2)$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53492/index.cnxml",
+"Area Comparison: Area $\\Delta OAC <$ Sector $OAC <$ Area $\\Delta OAB$ proves $\\sin x < x < \\tan x$.": "area",
+"Sandwich proof for $\\sin x/x$: Since $\\cos x < \\sin x/x < 1$, limit at 0 is 1.": "limit",
+"Fundamental Trig Limit: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ ($x$ must be in radians).": "limit",
+"Standard Cosine Limit: $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.": "limit",
+"Tangent Limit: $\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$ by using $(\\sin x/x) \\cdot (1/\\cos x)$.": "limit",
+"Scaling the Argument: $\\lim_{x \\to 0} \\frac{\\sin ax}{bx} = a/b$.": "concept",
+"Conversion to Radians: In limits, angles in degrees must be converted to radians ($1^\\circ = \\pi/180$).": "unitcircle",
+"Trigonometric Substitution: Use $x = \\pi - h$ for limits as $x \\to \\pi$ involving $\\sin x$.": "concept",
+"Identities like $1 - \\cos 2x = 2\\sin^2 x$ are vital for simplifying trigonometric $0/0$ forms.": "limit",
+"Definition 1: Derivative $f'(a)$ is the limit $\\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}$.": "tangent",
+"The First Principle of Derivative is finding $f'(x)$ using the general limit definition.": "concept",
+"Notation: $\\frac{dy}{dx}$, $f'(x)$, $D f(x)$, and $\\frac{d}{dx}f(x)$ all denote the derivative.": "concept",
+"Derivative at a point $x=a$ is the instantaneous rate of change of $y$ w.r.t. $x$.": "rates",
+"Geometric meaning: $f'(a)$ is the slope of the tangent to the curve $y=f(x)$ at $x=a$.": "tangent",
+"Derivative of a constant function $f(x) = c$ is always 0.": "fplot",
+"Power Rule: $\\frac{d}{dx}(x^n) = n x^{n-1}$ for any rational number $n$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53619/index.cnxml",
+"Linearity: $\\frac{d}{dx}[a f(x) + b g(x)] = a f'(x) + b g'(x)$.": "fplot",
+"Product Rule (Leibniz Rule): $\\frac{d}{dx}(uv) = u'v + uv'$.": "web:https://commons.wikimedia.org/wiki/File:Schema_R%C3%A8gle_produit.png",
+"Quotient Rule: $\\frac{d}{dx}(u/v) = \\frac{u'v - uv'}{v^2}$ for $v(x) \\neq 0$.": "concept",
+"Derivative of $\\sin x$: $\\frac{d}{dx}(\\sin x) = \\cos x$ via first principle.": "trigplot",
+"Derivative of $\\cos x$: $\\frac{d}{dx}(\\cos x) = -\\sin x$ via first principle.": "trigplot",
+"Derivative of $\\tan x$: $\\frac{d}{dx}(\\tan x) = \\sec^2 x$ using quotient rule.": "trigplot",
+"Derivative of $\\cot x$: $\\frac{d}{dx}(\\cot x) = -\\csc^2 x$.": "tangent",
+"Derivative of $\\sec x$: $\\frac{d}{dx}(\\sec x) = \\sec x \\tan x$.": "tangent",
+"Derivative of $\\csc x$: $\\frac{d}{dx}(\\csc x) = -\\csc x \\cot x$.": "tangent",
+"Derivative of $\\sqrt{x}$ is $1/(2\\sqrt{x})$ via power rule ($n=1/2$).": "tangent",
+"Derivative of $1/x$ is $-1/x^2$ via power rule ($n=-1$).": "tangent",
+"Derivative of $1/x^n$ is $-n/x^{n+1}$.": "tangent",
+"Algebraic simplification is often required before applying the First Principle limit.": "limit",
+"Relationship: Secant slope $\\frac{f(a+h)-f(a)}{h}$ approaches tangent slope as $h \\to 0$.": "tangent",
+"Derivative of $x^n$ for positive integer $n$ can be derived using the Binomial Theorem.": "pascal",
+"Differentiability implies continuity: If $f'(a)$ exists, $f$ must be continuous at $a$.": "piecewise",
+"Non-differentiability: $f'(x)$ fails at 'corners' like $x=0$ for $f(x)=|x|$.": "piecewise",
+"Chain Rule (Linear): $\\frac{d}{dx}f(ax+b) = a f'(ax+b)$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"The domain of $f'(x)$ is the set of all $x$ where the limit exists.": "numline",
+"Horizontal tangents occur at points where $f'(x) = 0$.": "tangent",
+"Equation of tangent line at $(a, f(a))$: $y - f(a) = f'(a)(x-a)$.": "tangent",
+"Velocity is $ds/dt$ (derivative of displacement); acceleration is $dv/dt$ (derivative of velocity).": "web:https://commons.wikimedia.org/wiki/File:Kinematics.svg",
+"Evaluating $f'(a)$ by first finding $f'(x)$ and then substituting $x=a$.": "concept",
+"The derivative of $x^2 + 3x - 5$ at $x=-1$ is $-1$.": "tangent",
+"Common error: Derivative of $(u/v)$ is not $u'/v'$. Always use quotient rule.": "tangent",
+"Higher order derivatives: $f''(x)$ is the derivative of the derivative $f'(x)$.": "tangent",
+"Application: rocket science uses derivatives to compute velocity from height-time data.": "tangent",
+"Application: financial institutions use derivatives to predict stock price changes.": "tangent",
+"Derivative of a sum is the sum of derivatives; generalizes to any finite number of functions.": "concept",
+"Limit involving $f(x)$ as $x \\to a$ can be rewritten using $f'(a)$ if $f(a)$ is known.": "limit",
+"Calculus heart: The derivative captures 'instantaneous change' across physics, biology, and economics.": "tangent"
+},
+"sp_tried": {
+"Geometric view: Average velocity represents the slope of the secant line between two points.": "b8686be4ed",
+"The derivative of $s=4.9t^2$ at $t=2$ is the unique limit of the ratio $\\Delta s/\\Delta t$.": "b8686be4ed",
+"Algebra of Limits: $\\lim [f(x) \\pm g(x)] = \\lim f(x) \\pm \\lim g(x)$.": "b8686be4ed",
+"Product Rule for Limits: $\\lim [f(x) \\cdot g(x)] = [\\lim f(x)] \\cdot [\\lim g(x)]$.": "b8686be4ed",
+"Quotient Rule for Limits: $\\lim [f(x)/g(x)] = [\\lim f(x)]/[\\lim g(x)]$ provided the denominator limit is non-zero.": "b8686be4ed",
+"Scalar Multiple Rule: $\\lim [k \\cdot f(x)] = k \\cdot \\lim f(x)$ for any constant $k$.": "b8686be4ed",
+"Limit at infinity: $1/x^n \\to 0$ as $x \\to \\infty$ for any $n > 0$.": "b8686be4ed",
+"For $\\lim_{x \\to \\infty}$, divide numerator and denominator by the highest power of $x$ in the denominator.": "b8686be4ed",
+"Substitution Method: Replace $x \\to a$ with $h \\to 0$ where $x = a + h$.": "b8686be4ed",
+"Continuity intuition: A function is continuous at $a$ if its limit equals its actual value $f(a)$.": "b8686be4ed",
+"Evaluating limits of composition: $\\lim f(g(x)) = f(\\lim g(x))$ if $f$ is continuous.": "b8686be4ed",
+"Solving parameters $a, b$: Equate LHL, RHL, and $f(c)$ to satisfy given limit existence conditions.": "b8686be4ed",
+"Geometric Inequality: $\\sin x < x < \\tan x$ for all $x \\in (0, \\pi/2)$.": "b8686be4ed",
+"Scaling the Argument: $\\lim_{x \\to 0} \\frac{\\sin ax}{bx} = a/b$.": "b8686be4ed",
+"Trigonometric Substitution: Use $x = \\pi - h$ for limits as $x \\to \\pi$ involving $\\sin x$.": "b8686be4ed",
+"The First Principle of Derivative is finding $f'(x)$ using the general limit definition.": "b8686be4ed",
+"Notation: $\\frac{dy}{dx}$, $f'(x)$, $D f(x)$, and $\\frac{d}{dx}f(x)$ all denote the derivative.": "b8686be4ed",
+"Power Rule: $\\frac{d}{dx}(x^n) = n x^{n-1}$ for any rational number $n$.": "b8686be4ed",
+"Product Rule (Leibniz Rule): $\\frac{d}{dx}(uv) = u'v + uv'$.": "b8686be4ed",
+"Quotient Rule: $\\frac{d}{dx}(u/v) = \\frac{u'v - uv'}{v^2}$ for $v(x) \\neq 0$.": "b8686be4ed",
+"Chain Rule (Linear): $\\frac{d}{dx}f(ax+b) = a f'(ax+b)$.": "b8686be4ed",
+"Velocity is $ds/dt$ (derivative of displacement); acceleration is $dv/dt$ (derivative of velocity).": "b8686be4ed",
+"Evaluating $f'(a)$ by first finding $f'(x)$ and then substituting $x=a$.": "b8686be4ed",
+"Derivative of a sum is the sum of derivatives; generalizes to any finite number of functions.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Geometric view: Average velocity represents the slope of the secant line between two points.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53495/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_01_007.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_01_007.jpg",
+"title": "Defining the Derivative. The slope of the secant line is the average velocity over the interval [ a , t ] . The slope of the tangent line is the instantaneous v",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The derivative of $s=4.9t^2$ at $t=2$ is the unique limit of the ratio $\\Delta s/\\Delta t$.": null,
+"Algebra of Limits: $\\lim [f(x) \\pm g(x)] = \\lim f(x) \\pm \\lim g(x)$.": null,
+"Product Rule for Limits: $\\lim [f(x) \\cdot g(x)] = [\\lim f(x)] \\cdot [\\lim g(x)]$.": null,
+"Quotient Rule for Limits: $\\lim [f(x)/g(x)] = [\\lim f(x)]/[\\lim g(x)]$ provided the denominator limit is non-zero.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53492/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_03_001.jpg",
+"title": "The Limit Laws. The graphs of f ( x ) and g ( x ) are identical for all x ≠ 1 . Their limits at 1 are equal. Two graphs side by side. The first is a graph of g(",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Scalar Multiple Rule: $\\lim [k \\cdot f(x)] = k \\cdot \\lim f(x)$ for any constant $k$.": null,
+"Limit at infinity: $1/x^n \\to 0$ as $x \\to \\infty$ for any $n > 0$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53596/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_06_023.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_06_023.jpg",
+"title": "Limits at Infinity and Asymptotes. For a function with a limit at infinity, for all x > N , | f ( x ) − L | < ε . The function f(x) is graphed, and it has a hor",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"For $\\lim_{x \\to \\infty}$, divide numerator and denominator by the highest power of $x$ in the denominator.": null,
+"Substitution Method: Replace $x \\to a$ with $h \\to 0$ where $x = a + h$.": null,
+"Continuity intuition: A function is continuous at $a$ if its limit equals its actual value $f(a)$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53489/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_04_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_04_001.jpg",
+"title": "Continuity. The function f ( x ) is not continuous at a because f ( a ) is undefined. A graph of an increasing linear function f(x) which crosses the x axis fro",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Evaluating limits of composition: $\\lim f(g(x)) = f(\\lim g(x))$ if $f$ is continuous.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53933/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_02_007.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_02_007.jpg",
+"title": "Limits and Continuity. The composition of two continuous functions is continuous. A shape is shown labeled the domain of g with point (x, y) inside of it. From ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Solving parameters $a, b$: Equate LHL, RHL, and $f(c)$ to satisfy given limit existence conditions.": null,
+"Geometric Inequality: $\\sin x < x < \\tan x$ for all $x \\in (0, \\pi/2)$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53492/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_03_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_02_03_008.jpg",
+"title": "The Limit Laws. The sine and tangent functions are shown as lines on the unit circle. The same diagram as the previous one. However, the triangle is expanded. T",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Scaling the Argument: $\\lim_{x \\to 0} \\frac{\\sin ax}{bx} = a/b$.": null,
+"Trigonometric Substitution: Use $x = \\pi - h$ for limits as $x \\to \\pi$ involving $\\sin x$.": null,
+"The First Principle of Derivative is finding $f'(x)$ using the general limit definition.": null,
+"Notation: $\\frac{dy}{dx}$, $f'(x)$, $D f(x)$, and $\\frac{d}{dx}f(x)$ all denote the derivative.": null,
+"Power Rule: $\\frac{d}{dx}(x^n) = n x^{n-1}$ for any rational number $n$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53619/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_08_005.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_08_005.jpg",
+"title": "L’Hôpital’s Rule. An exponential function grows at a faster rate than a power function. The functions g(x) = ex and f(x) = x2 are graphed. It is obvious that g(",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"Product Rule (Leibniz Rule): $\\frac{d}{dx}(uv) = u'v + uv'$.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Schema_R%C3%A8gle_produit.png",
+"licence": "CC BY-SA 3.0",
+"author": "ThibautLienart",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Schema_R%C3%A8gle_produit.png/330px-Schema_R%C3%A8gle_produit.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Schema_R%C3%A8gle_produit.png",
+"title": "Product rule: Schema_Règle_produit.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Quotient Rule: $\\frac{d}{dx}(u/v) = \\frac{u'v - uv'}{v^2}$ for $v(x) \\neq 0$.": null,
+"Chain Rule (Linear): $\\frac{d}{dx}f(ax+b) = a f'(ax+b)$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_001.jpg",
+"title": "The Chain Rule. Tree diagram for the case d z d t = ∂ z ∂ x · d x d t + ∂ z ∂ y · d y d t . A diagram that starts with z = f(x, y). Along the first branch, it i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Velocity is $ds/dt$ (derivative of displacement); acceleration is $dv/dt$ (derivative of velocity).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Kinematics.svg",
+"licence": "CC0",
+"author": "Maschen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Kinematics.svg/330px-Kinematics.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Kinematics.svg/960px-Kinematics.svg.png",
+"title": "Velocity: Kinematics.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Evaluating $f'(a)$ by first finding $f'(x)$ and then substituting $x=a$.": null,
+"Derivative of a sum is the sum of derivatives; generalizes to any finite number of functions.": null
+}
+}

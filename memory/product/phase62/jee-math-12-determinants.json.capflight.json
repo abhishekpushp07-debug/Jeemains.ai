@@ -1,0 +1,1223 @@
+{
+"specs": {
+"A 2x2 determinant |a b; c d| is calculated as the product ad minus bc.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+3
+]
+],
+"caption": "2x2 Determinant Calculation: ad - bc"
+},
+"Expansion along any row (R1, R2, R3) yields exactly the same determinant value.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Expansion along any Row yields the same Determinant"
+},
+"Expansion along any column (C1, C2, C3) yields exactly the same determinant value.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Expansion along any Column yields the same Determinant"
+},
+"JEE Tip: Always expand along the row or column containing the maximum number of zeros.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+1,
+3
+]
+],
+"caption": "Expanding along Column with Zeros simplifies calculation"
+},
+"Scalar multiplication: |k.A| = (k^n)|A|, where n is the order of square matrix A.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Scalar Property: |2A| = 2²|A| for n=2"
+},
+"The determinant of an identity matrix I of any order is always 1.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"caption": "Determinant of Identity Matrix I is 1"
+},
+"Transpose property: The determinant of a matrix equals the determinant of its transpose, |A| = |Aᵀ|.": {
+"family": "matrix",
+"M": [
+[
+1,
+3
+],
+[
+2,
+4
+]
+],
+"caption": "Transpose Property: |A| = |Aᵀ|"
+},
+"Determinant of a diagonal matrix is simply the product of its diagonal elements.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Diagonal Matrix: |A| = 2 × 3 = 6"
+},
+"Product Rule: The determinant of a product is the product of determinants, |AB| = |A||B|.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Product Rule: |AB| = |A||B|"
+},
+"If all elements in any row or column are zero, the determinant is zero.": {
+"family": "matrix",
+"M": [
+[
+0,
+0
+],
+[
+2,
+3
+]
+],
+"caption": "Determinant is Zero if a Row consists of Zeros"
+},
+"Geometric meaning: The determinant of a 2x2 matrix represents the area of the mapped unit square.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+1.5
+]
+],
+"caption": "Determinant as the Area of the Mapped Unit Square"
+},
+"Area of triangle with vertices (x1,y1), (x2,y2), (x3,y3) is 1/2 |det| with 1s in column 3.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+4,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Area of Triangle using Determinant Formula"
+},
+"Always use the absolute value of the determinant result since area is a positive quantity.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+0,
+3
+],
+[
+4,
+0
+]
+],
+"caption": "Absolute Value of Determinant for Positive Area"
+},
+"If area is given, solve for the unknown by taking both positive and negative determinant values.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+4,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Solving for unknown Coordinate using given Area"
+},
+"Three points are collinear if the area of the triangle formed by them is zero.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+2,
+2
+],
+[
+4,
+4
+]
+],
+"caption": "Collinear Points: Triangle Area is Zero"
+},
+"The minor of an element in a determinant of order n is a determinant of order n-1.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Minor of 2x2 Matrix is a Determinant of Order 1"
+},
+"Cofactor (Aij): The minor Mij multiplied by the sign factor (-1)^(i+j).": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Cofactor A₁₂ = (-1)¹⁺² * M₁₂ = -3"
+},
+"The value of determinant Δ is the sum of (element × corresponding cofactor) of any row.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Determinant Δ = a₁₁A₁₁ + a₁₂A₁₂"
+},
+"The value of Δ is also the sum of (element × corresponding cofactor) of any column.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Determinant Δ = a₁₁A₁₁ + a₂₁A₂₁"
+},
+"Property: Sum of products of elements of one row with cofactors of another row is zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Sum of Elements of R1 times Cofactors of R2 is Zero"
+},
+"Property: Sum of products of elements of one column with cofactors of another column is zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Sum of Elements of C1 times Cofactors of C2 is Zero"
+},
+"A11 for 2x2 matrix: If A = [a b; c d], then A11 = d.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Cofactor A₁₁ of 2x2 Matrix: Element d"
+},
+"A12 for 2x2 matrix: If A = [a b; c d], then A12 = -c.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Cofactor A₁₂ of 2x2 Matrix: Element -c"
+},
+"Verification: a11.A21 + a12.A22 + a13.A23 = 0 (row elements times second row cofactors).": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Verification: a₁₁A₂₁ + a₁₂A₂₂ = 0"
+},
+"Adjoint of A (adj A): Transpose of the matrix formed by the cofactors of elements of A.": {
+"family": "matrix",
+"M": [
+[
+4,
+-2
+],
+[
+-3,
+1
+]
+],
+"caption": "Adjoint Matrix: Transpose of Cofactor Matrix"
+},
+"Shortcut for 2x2 adjoint: Interchange diagonal elements, change signs of off-diagonal elements.": {
+"family": "matrix",
+"M": [
+[
+4,
+-2
+],
+[
+-3,
+1
+]
+],
+"caption": "2x2 Adjoint Shortcut: Interchange and Negate"
+},
+"Fundamental Theorem: A(adj A) = (adj A)A = |A|I, where I is identity matrix.": {
+"family": "matrix",
+"M": [
+[
+-2,
+0
+],
+[
+0,
+-2
+]
+],
+"caption": "Fundamental Theorem: A(adj A) = |A|I"
+},
+"Singular matrix: A square matrix A is called singular if |A| = 0.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+2,
+4
+]
+],
+"caption": "Singular Matrix: Determinant |A| = 0"
+},
+"Non-singular matrix: A square matrix A is non-singular if |A| ≠ 0.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Non-singular Matrix: Determinant |A| ≠ 0"
+},
+"Existence: If |A| = 0, the inverse A⁻¹ does not exist.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+2,
+4
+]
+],
+"caption": "Inverse A⁻¹ does not exist when |A| = 0"
+},
+"Reversal Law for Adjoints: adj(AB) = (adj B)(adj A).": {
+"family": "matrix",
+"M": [
+[
+3,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A)"
+},
+"Verification method: Use A(adj A) = |A|I to check adjoint calculations quickly in exams.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Verification: Use A(adj A) = |A|I to check Adjoint"
+},
+"Solving matrix equations: Use post-multiplying or pre-multiplying by A⁻¹ to isolate variables.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+1
+]
+],
+"caption": "Solving Matrix Equation AX = B by Pre-multiplying A⁻¹"
+},
+"Adjoint of identity matrix I is always I.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"caption": "Adjoint of the Identity Matrix I is I"
+},
+"Double Adjoint: adj(adj A) = |A|^(n-2) * A.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Double Adjoint: adj(adj A) = |A|ⁿ⁻² A"
+},
+"Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)^2).": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Determinant of adj(adj A) = |A|^{(n-1)²}"
+},
+"Matrix Form: A system of linear equations is expressed as AX = B.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+3
+]
+],
+"caption": "System of Linear Equations in Matrix Form AX = B"
+},
+"Coefficient Matrix (A): Elements are the coefficients of variables x, y, z.": {
+"family": "matrix",
+"M": [
+[
+2,
+-1
+],
+[
+3,
+4
+]
+],
+"caption": "Coefficient Matrix A from variables x and y"
+},
+"Case |A| ≠ 0: The system is non-singular and has a unique solution.": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+1,
+-1
+]
+],
+"caption": "Non-singular System (|A| ≠ 0) has a Unique Solution"
+},
+"Case |A| = 0: Calculate the product (adj A)B to determine the nature of solutions.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+2,
+4
+]
+],
+"caption": "Singular Case: Evaluating (adj A)B when |A| = 0"
+},
+"If |A| = 0 and (adj A)B ≠ O, the system is inconsistent (no solution).": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+2,
+2
+]
+],
+"caption": "Inconsistent System: No solution if (adj A)B ≠ O"
+},
+"If |A| = 0 and (adj A)B = O, the system has either infinite solutions or no solution.": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+2,
+2
+]
+],
+"caption": "Consistent Case: Infinite solutions if (adj A)B = O"
+},
+"Homogeneous system: AX = O, where B is a zero matrix; always has at least trivial solution.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Homogeneous System: AX = O always has Trivial Solution"
+},
+"Non-trivial solution condition: For AX = O to have non-zero solutions, |A| must be 0.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+2,
+4
+]
+],
+"caption": "Non-trivial solution for Homogeneous System if |A| = 0"
+},
+"Construction: Form the matrix of cofactors, then transpose it to get adj A.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Constructing Adjoint: Transposing Cofactor Matrix"
+},
+"Calculation: Multiply the matrix (adj A) by the constant column matrix B.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+1
+]
+],
+"caption": "Multiplying Adjoint A by Constant Matrix B"
+},
+"Final Step: Divide each element of the resulting column by |A| to get x, y, z.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+1
+]
+],
+"caption": "Dividing Result by |A| to find Variable Values"
+},
+"Cramer's Rule: Solving x = Δx / Δ, y = Δy / Δ, z = Δz / Δ.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+1
+]
+],
+"caption": "Cramer's Rule: x = Δx / Δ, y = Δy / Δ"
+},
+"Δx definition: Replace column 1 of Δ with the constant terms from matrix B.": {
+"family": "matrix",
+"M": [
+[
+3,
+1
+],
+[
+2,
+1
+]
+],
+"caption": "Δx Determinant: Constant terms in Column 1"
+},
+"Δy and Δz: Replace column 2 or 3 of Δ with constant terms respectively.": {
+"family": "matrix",
+"M": [
+[
+2,
+3
+],
+[
+1,
+2
+]
+],
+"caption": "Δy Determinant: Constant terms in Column 2"
+},
+"Cramer's - No solution: Δ = 0 and at least one of Δx, Δy, Δz is non-zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+2,
+2
+]
+],
+"caption": "Cramer's Rule: No solution if Δ=0 and Δx≠0"
+},
+"Cramer's - Infinite solutions: All Δ, Δx, Δy, Δz are zero (standard case).": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+2,
+2
+]
+],
+"caption": "Cramer's Rule: Infinite solutions if Δ=Δx=Δy=0"
+},
+"Shortcut: If the question gives a matrix product, one is often the inverse of the other.": {
+"family": "matrix",
+"M": [
+[
+2,
+5
+],
+[
+1,
+3
+]
+],
+"caption": "Shortcut: One Matrix is the Inverse of the Other"
+},
+"Inconsistent 2D: Parallel lines have |A| = 0 and (adj A)B ≠ O.": {
+"family": "line2d",
+"lines": [
+[
+-1,
+1
+],
+[
+-1,
+2
+]
+],
+"point": [
+0,
+0
+],
+"caption": "Parallel Lines representing an Inconsistent System"
+},
+"Numerical check: In AX=B, if B=0 and |A|≠0, then X=0 is the only solution.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Homogeneous System with Unique Trivial Solution"
+},
+"Determinant is a function mapping every square matrix to a unique real or complex number.": {
+"family": "mapping",
+"A": [
+"A",
+"B",
+"C"
+],
+"B": [
+"|A|",
+"|B|",
+"|C|"
+],
+"pairs": [
+[
+"A",
+"|A|"
+],
+[
+"B",
+"|B|"
+],
+[
+"C",
+"|C|"
+]
+],
+"caption": "Determinant maps square matrices to scalar values"
+},
+"Collinearity condition: Determinant of coordinates equals zero means points lie on a straight line.": {
+"family": "detarea",
+"pts": [
+[
+0,
+2
+],
+[
+0,
+4
+],
+[
+0,
+6
+]
+],
+"caption": "Collinear points result in a zero determinant"
+},
+"Trivial Solution: x = 0, y = 0, z = 0 in a homogeneous system.": {
+"family": "argand",
+"a": 0,
+"b": 0,
+"caption": "The trivial solution (0, 0, 0) at the origin"
+},
+"Translating constraints: 'Sum of three numbers is 6' becomes x + y + z = 6.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6-x",
+"label": "x+y=6"
+}
+],
+"caption": "Equation x + y = 6 visualized as a constraint line"
+},
+"Only square matrices have determinants; rectangular matrices do not possess this scalar value.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+3
+]
+]
+},
+"Evaluation of a 3x3 determinant involves expanding it into three 2x2 determinants (Laplace expansion).": {
+"family": "detarea",
+"pts": [
+[
+1,
+2
+],
+[
+4,
+5
+],
+[
+1,
+5
+]
+]
+},
+"The equation of a line joining two points is found by setting the determinant of (x,y,1) and vertices to 0.": {
+"family": "detarea",
+"pts": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+3,
+3
+]
+]
+},
+"System with 2 equations: Lines y = m1x+c1 and y = m2x+c2 intersection.": {
+"family": "fplot",
+"f": [
+"2*x + 1",
+"-0.5*x + 4"
+],
+"x": [
+-2,
+5
+]
+}
+},
+"report": {
+"template_planned": 70,
+"spec_written": 62,
+"code_ok": 62,
+"judged_ok": 63,
+"ideas": 92,
+"template_coverage_after": 0.685,
+"memo_reused": 0,
+"second_pass_added": 8,
+"memo_skipped_failed": 0
+},
+"why": {
+"The equation of a line joining two points is found by setting the determinant of (x,y,1) and vertices to 0.": "Title and caption mention line equation and area, but show collinear points.",
+"Collinearity condition: Determinant of coordinates equals zero means points lie on a straight line.": "Text mentions distance instead of collinearity condition",
+"Minor (Mij): Determinant obtained by deleting the i-th row and j-th column of element aij.": "Shows geometry instead of matrix minor deletion",
+"If A and B are non-singular of same order, AB and BA are also non-singular.": "Incorrect geometric representation for matrix product property.",
+"Determinant of Adjoint: |adj A| = |A|^(n-1), where n is the order of the matrix.": "Incorrect formula and geometric representation for adjoint determinant.",
+"A square matrix A is invertible if and only if A is a non-singular matrix.": "Invertible matrix card shows geometric area representation instead of matrix inverse.",
+"Inverse formula: A⁻¹ = (1/|A|) * adj A, valid for non-singular matrices.": "Incorrect graphical representation for matrix inverse formula.",
+"Notation: For matrix A, |A| denotes 'determinant of A', not the modulus of a matrix.": "Notation diagram shows geometric area instead of matrix determinant notation.",
+"Unique solution: Three planes intersecting at exactly one point.": "Shows Venn diagram instead of three intersecting planes.",
+"No solution: Three planes with no common intersection (e.g., parallel planes).": "Shows 2D parallel lines instead of three planes.",
+"Infinite solutions: Three planes intersecting along a common line or coinciding.": "Shows a single line instead of three planes.",
+"System with 2 equations: Lines y = m1x+c1 and y = m2x+c2 intersection.": "Shows incorrect intersection points and equations for roots.",
+"Consistent 2D with infinite solutions: Coincident lines have |A| = 0 and (adj A)B = O.": "Shows single line with incorrect determinant matrix."
+},
+"figplan": {
+"A 2x2 system has a unique solution if the cross-product difference a1b2 - a2b1 is non-zero.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49420/index.cnxml",
+"Determinant is a function mapping every square matrix to a unique real or complex number.": "mapping",
+"Notation: For matrix A, |A| denotes 'determinant of A', not the modulus of a matrix.": "concept",
+"Only square matrices have determinants; rectangular matrices do not possess this scalar value.": "matrix",
+"The determinant of a 1x1 matrix [a] is simply the element 'a' itself.": "concept",
+"A 2x2 determinant |a b; c d| is calculated as the product ad minus bc.": "matrix",
+"Evaluation of a 3x3 determinant involves expanding it into three 2x2 determinants (Laplace expansion).": "detarea",
+"Expanding along row 1: a11(sub-det) - a12(sub-det) + a13(sub-det).": "concept",
+"The sign of each term in the expansion is determined by the factor (-1)^(i+j).": "concept",
+"Step for sub-determinant: Delete the i-th row and j-th column where the element aij lies.": "concept",
+"The 3x3 sign pattern for expansion is a checkerboard: + - + / - + - / + - +.": "concept",
+"Expansion along any row (R1, R2, R3) yields exactly the same determinant value.": "matrix",
+"Expansion along any column (C1, C2, C3) yields exactly the same determinant value.": "matrix",
+"JEE Tip: Always expand along the row or column containing the maximum number of zeros.": "matrix",
+"Sarrus' Rule: A shortcut for 3x3 determinants using diagonal products (JEE standard method).": "web:https://commons.wikimedia.org/wiki/File:Sarrus_rule_full_step.svg",
+"Scalar multiplication: |k.A| = (k^n)|A|, where n is the order of square matrix A.": "matrix",
+"The determinant of an identity matrix I of any order is always 1.": "matrix",
+"Transpose property: The determinant of a matrix equals the determinant of its transpose, |A| = |Aᵀ|.": "matrix",
+"Determinant of a diagonal matrix is simply the product of its diagonal elements.": "matrix",
+"Product Rule: The determinant of a product is the product of determinants, |AB| = |A||B|.": "matrix",
+"If all elements in any row or column are zero, the determinant is zero.": "matrix",
+"Geometric meaning: The determinant of a 2x2 matrix represents the area of the mapped unit square.": "matrix",
+"Area of triangle with vertices (x1,y1), (x2,y2), (x3,y3) is 1/2 |det| with 1s in column 3.": "detarea",
+"Always use the absolute value of the determinant result since area is a positive quantity.": "detarea",
+"If area is given, solve for the unknown by taking both positive and negative determinant values.": "detarea",
+"Three points are collinear if the area of the triangle formed by them is zero.": "detarea",
+"The equation of a line joining two points is found by setting the determinant of (x,y,1) and vertices to 0.": "detarea",
+"Collinearity condition: Determinant of coordinates equals zero means points lie on a straight line.": "detarea",
+"Minor (Mij): Determinant obtained by deleting the i-th row and j-th column of element aij.": "concept",
+"The minor of an element in a determinant of order n is a determinant of order n-1.": "matrix",
+"Cofactor (Aij): The minor Mij multiplied by the sign factor (-1)^(i+j).": "matrix",
+"The value of determinant Δ is the sum of (element × corresponding cofactor) of any row.": "matrix",
+"The value of Δ is also the sum of (element × corresponding cofactor) of any column.": "matrix",
+"Property: Sum of products of elements of one row with cofactors of another row is zero.": "matrix",
+"Property: Sum of products of elements of one column with cofactors of another column is zero.": "matrix",
+"A11 for 2x2 matrix: If A = [a b; c d], then A11 = d.": "matrix",
+"A12 for 2x2 matrix: If A = [a b; c d], then A12 = -c.": "matrix",
+"In a 3x3 determinant, A22 is the determinant of the 4 corner elements.": "concept",
+"Verification: a11.A21 + a12.A22 + a13.A23 = 0 (row elements times second row cofactors).": "matrix",
+"Adjoint of A (adj A): Transpose of the matrix formed by the cofactors of elements of A.": "matrix",
+"Shortcut for 2x2 adjoint: Interchange diagonal elements, change signs of off-diagonal elements.": "matrix",
+"Fundamental Theorem: A(adj A) = (adj A)A = |A|I, where I is identity matrix.": "matrix",
+"Singular matrix: A square matrix A is called singular if |A| = 0.": "matrix",
+"Non-singular matrix: A square matrix A is non-singular if |A| ≠ 0.": "matrix",
+"If A and B are non-singular of same order, AB and BA are also non-singular.": "concept",
+"Determinant of Adjoint: |adj A| = |A|^(n-1), where n is the order of the matrix.": "concept",
+"A square matrix A is invertible if and only if A is a non-singular matrix.": "web:https://commons.wikimedia.org/wiki/File:Determinant_example.svg",
+"Inverse formula: A⁻¹ = (1/|A|) * adj A, valid for non-singular matrices.": "concept",
+"Existence: If |A| = 0, the inverse A⁻¹ does not exist.": "matrix",
+"Reversal Law for Inverses: (AB)⁻¹ = B⁻¹A⁻¹.": "concept",
+"Reversal Law for Adjoints: adj(AB) = (adj B)(adj A).": "matrix",
+"Verification method: Use A(adj A) = |A|I to check adjoint calculations quickly in exams.": "matrix",
+"Solving matrix equations: Use post-multiplying or pre-multiplying by A⁻¹ to isolate variables.": "matrix",
+"If A² - 4A + I = O, then A⁻¹ = 4I - A by multiplying by A⁻¹.": "concept",
+"Adjoint of identity matrix I is always I.": "matrix",
+"(A⁻¹)⁻¹ = A and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.": "concept",
+"Double Adjoint: adj(adj A) = |A|^(n-2) * A.": "matrix",
+"Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)^2).": "matrix",
+"Matrix Form: A system of linear equations is expressed as AX = B.": "matrix",
+"Coefficient Matrix (A): Elements are the coefficients of variables x, y, z.": "matrix",
+"Consistent System: A system that has at least one solution (unique or infinite).": "concept",
+"Inconsistent System: A system that has no solution.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49420/index.cnxml",
+"Case |A| ≠ 0: The system is non-singular and has a unique solution.": "matrix",
+"Unique Solution Formula: X = A⁻¹B, derived by pre-multiplying AX = B by A⁻¹.": "concept",
+"Case |A| = 0: Calculate the product (adj A)B to determine the nature of solutions.": "matrix",
+"If |A| = 0 and (adj A)B ≠ O, the system is inconsistent (no solution).": "matrix",
+"If |A| = 0 and (adj A)B = O, the system has either infinite solutions or no solution.": "matrix",
+"Homogeneous system: AX = O, where B is a zero matrix; always has at least trivial solution.": "matrix",
+"Trivial Solution: x = 0, y = 0, z = 0 in a homogeneous system.": "argand",
+"Non-trivial solution condition: For AX = O to have non-zero solutions, |A| must be 0.": "matrix",
+"Geometric Interpretation: Each linear equation in 3 variables represents a plane in 3D space.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53897/index.cnxml",
+"Unique solution: Three planes intersecting at exactly one point.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"No solution: Three planes with no common intersection (e.g., parallel planes).": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"Infinite solutions: Three planes intersecting along a common line or coinciding.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"Solving 3x3: First compute |A|; if non-zero, proceed to cofactors.": "concept",
+"Construction: Form the matrix of cofactors, then transpose it to get adj A.": "matrix",
+"Calculation: Multiply the matrix (adj A) by the constant column matrix B.": "matrix",
+"Final Step: Divide each element of the resulting column by |A| to get x, y, z.": "matrix",
+"System with 2 equations: Lines y = m1x+c1 and y = m2x+c2 intersection.": "fplot",
+"Word Problems: Define variables x, y, z for rates (e.g., cost per kg).": "concept",
+"Translating constraints: 'Sum of three numbers is 6' becomes x + y + z = 6.": "graph",
+"Cramer's Rule: Solving x = Δx / Δ, y = Δy / Δ, z = Δz / Δ.": "matrix",
+"Δx definition: Replace column 1 of Δ with the constant terms from matrix B.": "matrix",
+"Δy and Δz: Replace column 2 or 3 of Δ with constant terms respectively.": "matrix",
+"Cramer's - No solution: Δ = 0 and at least one of Δx, Δy, Δz is non-zero.": "matrix",
+"Cramer's - Infinite solutions: All Δ, Δx, Δy, Δz are zero (standard case).": "matrix",
+"Shortcut: If the question gives a matrix product, one is often the inverse of the other.": "matrix",
+"Application: Use A⁻¹ from one part of a problem to solve a related system immediately.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53584/index.cnxml",
+"Verification: Substitute found values of x, y, z back into all original equations.": "concept",
+"Inconsistent 2D: Parallel lines have |A| = 0 and (adj A)B ≠ O.": "line2d",
+"Consistent 2D with infinite solutions: Coincident lines have |A| = 0 and (adj A)B = O.": "concept",
+"Numerical check: In AX=B, if B=0 and |A|≠0, then X=0 is the only solution.": "matrix"
+},
+"sp_tried": {
+"A 2x2 system has a unique solution if the cross-product difference a1b2 - a2b1 is non-zero.": "b8686be4ed",
+"Notation: For matrix A, |A| denotes 'determinant of A', not the modulus of a matrix.": "b8686be4ed",
+"The determinant of a 1x1 matrix [a] is simply the element 'a' itself.": "b8686be4ed",
+"Expanding along row 1: a11(sub-det) - a12(sub-det) + a13(sub-det).": "b8686be4ed",
+"The sign of each term in the expansion is determined by the factor (-1)^(i+j).": "b8686be4ed",
+"Step for sub-determinant: Delete the i-th row and j-th column where the element aij lies.": "b8686be4ed",
+"The 3x3 sign pattern for expansion is a checkerboard: + - + / - + - / + - +.": "b8686be4ed",
+"Sarrus' Rule: A shortcut for 3x3 determinants using diagonal products (JEE standard method).": "b8686be4ed",
+"Minor (Mij): Determinant obtained by deleting the i-th row and j-th column of element aij.": "b8686be4ed",
+"In a 3x3 determinant, A22 is the determinant of the 4 corner elements.": "b8686be4ed",
+"If A and B are non-singular of same order, AB and BA are also non-singular.": "b8686be4ed",
+"Determinant of Adjoint: |adj A| = |A|^(n-1), where n is the order of the matrix.": "b8686be4ed",
+"A square matrix A is invertible if and only if A is a non-singular matrix.": "b8686be4ed",
+"Inverse formula: A⁻¹ = (1/|A|) * adj A, valid for non-singular matrices.": "b8686be4ed",
+"Reversal Law for Inverses: (AB)⁻¹ = B⁻¹A⁻¹.": "b8686be4ed",
+"If A² - 4A + I = O, then A⁻¹ = 4I - A by multiplying by A⁻¹.": "b8686be4ed",
+"(A⁻¹)⁻¹ = A and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.": "b8686be4ed",
+"Consistent System: A system that has at least one solution (unique or infinite).": "b8686be4ed",
+"Inconsistent System: A system that has no solution.": "b8686be4ed",
+"Unique Solution Formula: X = A⁻¹B, derived by pre-multiplying AX = B by A⁻¹.": "b8686be4ed",
+"Geometric Interpretation: Each linear equation in 3 variables represents a plane in 3D space.": "b8686be4ed",
+"Unique solution: Three planes intersecting at exactly one point.": "b8686be4ed",
+"No solution: Three planes with no common intersection (e.g., parallel planes).": "b8686be4ed",
+"Infinite solutions: Three planes intersecting along a common line or coinciding.": "b8686be4ed",
+"Solving 3x3: First compute |A|; if non-zero, proceed to cofactors.": "b8686be4ed",
+"Word Problems: Define variables x, y, z for rates (e.g., cost per kg).": "b8686be4ed",
+"Application: Use A⁻¹ from one part of a problem to solve a related system immediately.": "b8686be4ed",
+"Verification: Substitute found values of x, y, z back into all original equations.": "b8686be4ed",
+"Consistent 2D with infinite solutions: Coincident lines have |A| = 0 and (adj A)B = O.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"A 2x2 system has a unique solution if the cross-product difference a1b2 - a2b1 is non-zero.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49420/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_01_002n.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_01_002n.jpg",
+"title": "Systems of Linear Equations: Two Variables.  This image presents three graphs, each depicting a different type of linear system. The first graph on the left sho",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Notation: For matrix A, |A| denotes 'determinant of A', not the modulus of a matrix.": null,
+"The determinant of a 1x1 matrix [a] is simply the element 'a' itself.": null,
+"Expanding along row 1: a11(sub-det) - a12(sub-det) + a13(sub-det).": null,
+"The sign of each term in the expansion is determined by the factor (-1)^(i+j).": null,
+"Step for sub-determinant: Delete the i-th row and j-th column where the element aij lies.": null,
+"The 3x3 sign pattern for expansion is a checkerboard: + - + / - + - / + - +.": null,
+"Sarrus' Rule: A shortcut for 3x3 determinants using diagonal products (JEE standard method).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sarrus_rule_full_step.svg",
+"licence": "Public domain",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sarrus_rule_full_step.svg/330px-Sarrus_rule_full_step.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sarrus_rule_full_step.svg/960px-Sarrus_rule_full_step.svg.png",
+"title": "Sarrus_rule_full_step.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Minor (Mij): Determinant obtained by deleting the i-th row and j-th column of element aij.": null,
+"In a 3x3 determinant, A22 is the determinant of the 4 corner elements.": null,
+"If A and B are non-singular of same order, AB and BA are also non-singular.": null,
+"Determinant of Adjoint: |adj A| = |A|^(n-1), where n is the order of the matrix.": null,
+"A square matrix A is invertible if and only if A is a non-singular matrix.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Determinant_example.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Krishnavedala",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Determinant_example.svg/330px-Determinant_example.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Determinant_example.svg/960px-Determinant_example.svg.png",
+"title": "Square matrix: Determinant_example.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Inverse formula: A⁻¹ = (1/|A|) * adj A, valid for non-singular matrices.": null,
+"Reversal Law for Inverses: (AB)⁻¹ = B⁻¹A⁻¹.": null,
+"If A² - 4A + I = O, then A⁻¹ = 4I - A by multiplying by A⁻¹.": null,
+"(A⁻¹)⁻¹ = A and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.": null,
+"Consistent System: A system that has at least one solution (unique or infinite).": null,
+"Inconsistent System: A system that has no solution.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49420/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_01_002n.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_01_002n.jpg",
+"title": "Systems of Linear Equations: Two Variables.  This image presents three graphs, each depicting a different type of linear system. The first graph on the left sho",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Unique Solution Formula: X = A⁻¹B, derived by pre-multiplying AX = B by A⁻¹.": null,
+"Geometric Interpretation: Each linear equation in 3 variables represents a plane in 3D space.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53897/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_02_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_02_009.jpg",
+"title": "Vectors in Three Dimensions. (a) In space, the equation z = 0 describes the xy -plane. (b) All points in the xz -plane satisfy the equation y = 0 . This figure ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Unique solution: Three planes intersecting at exactly one point.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_008.jpg",
+"title": "Systems of Linear Equations: Three Variables.  An illustration of three orthogonal planes, x=1 (green), y=-2 (red), and z=2 (blue), intersecting at the labeled ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"No solution: Three planes with no common intersection (e.g., parallel planes).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_007n.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_007n.jpg",
+"title": "Systems of Linear Equations: Three Variables. All three figures represent three-by-three systems with no solution. (a) The three planes intersect with each othe",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Infinite solutions: Three planes intersecting along a common line or coinciding.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_006n.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_02_006n.jpg",
+"title": "Systems of Linear Equations: Three Variables. (a)Three planes intersect at a single point, representing a three-by-three system with a single solution. (b) Thre",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Solving 3x3: First compute |A|; if non-zero, proceed to cofactors.": null,
+"Word Problems: Define variables x, y, z for rates (e.g., cost per kg).": null,
+"Application: Use A⁻¹ from one part of a problem to solve a related system immediately.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53584/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_07_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_07_001.jpg",
+"title": "Derivatives of Inverse Functions. The tangent lines of a function and its inverse are related; so, too, are the derivatives of these functions. This graph shows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Verification: Substitute found values of x, y, z back into all original equations.": null
+}
+}

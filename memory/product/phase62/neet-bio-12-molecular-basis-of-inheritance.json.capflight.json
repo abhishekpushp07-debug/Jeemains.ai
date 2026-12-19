@@ -1,0 +1,950 @@
+{
+"specs": {
+"Central Dogma: Genetic information flows unidirectional from DNA to RNA and then to Protein.": {
+"family": "dogma",
+"coding": "ATGTTTGGCTAA",
+"reverse": false,
+"caption": "Central Dogma: DNA to RNA to Protein"
+},
+"Watson-Crick scheme: DNA replication is semiconservative; one strand is parental, one is newly synthesized.": {
+"family": "repfork",
+"caption": "Semiconservative replication: Parental and new strands"
+},
+"DNA polymerase III catalyzes polymerization in 5' to 3' direction with high speed and accuracy.": {
+"family": "repfork",
+"caption": "DNA Polymerase III: 5' to 3' polymerization"
+},
+"Deoxyribonucleoside triphosphates (dNTPs) serve dual roles: as substrates and as the high-energy source.": {
+"family": "repfork",
+"caption": "dNTPs: Building blocks and energy source (dual role)"
+},
+"Leading strand synthesis is continuous; lagging strand is discontinuous, forming fragments joined by DNA ligase.": {
+"family": "repfork",
+"caption": "Leading (continuous) and Lagging (discontinuous) strands"
+},
+"Replication originates at specific 'Ori' sites; vectors provide Ori to propagate foreign DNA pieces.": {
+"family": "repfork",
+"caption": "Origin of Replication (Ori) initiating the fork"
+},
+"Eukaryotic DNA replication occurs in S-phase; failed cytokinesis after replication leads to chromosomal polyploidy.": {
+"family": "cellcycle",
+"hours": {
+"G1": 11,
+"S": 8,
+"G2": 4,
+"M": 1
+},
+"caption": "Eukaryotic DNA replication during S-phase"
+},
+"Transcription: Copying genetic information from one DNA strand (template) into a complementary RNA strand.": {
+"family": "dogma",
+"coding": "ATGCCGTAG",
+"reverse": false,
+"caption": "Transcription: DNA template to complementary RNA"
+},
+"Charging (Aminoacylation): tRNA links to its amino acid via ATP before joining the ribosome.": {
+"family": "flow",
+"steps": [
+"Amino acid + ATP",
+"tRNA + Synthetase",
+"Aminoacyl-tRNA"
+],
+"caption": "Charging: tRNA aminoacylation before translation"
+},
+"Metabolic/environmental conditions, like lactose presence, determine if specific genes are expressed or repressed.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "Lac operon induction by metabolic conditions"
+},
+"i gene codes for a repressor protein that constitutively binds the operator, blocking transcription.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "i gene repressor binding to the operator"
+},
+"Inducer (lactose/allolactose) binds the repressor, inactivating it so RNA polymerase can access the promoter.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "Inducer inactivating the repressor protein"
+},
+"Negative regulation: The lac operon is normally 'off' due to the repressor until induced.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "Negative regulation: Operon 'off' by default"
+},
+"ESTs (Expressed Sequence Tags) identify genes expressed as RNA; Sequence Annotation sequences the entire genome.": {
+"family": "flow",
+"steps": [
+"Expressed Sequence Tags",
+"Sequence Annotation",
+"Physical Maps"
+],
+"caption": "HGP Methods: ESTs and Sequence Annotation"
+},
+"DNA fingerprinting uses repetitive DNA (satellite DNA) which shows high polymorphism between individuals.": {
+"family": "gel",
+"lanes": {
+"Satellite DNA": [
+4000,
+3000,
+2000
+]
+},
+"caption": "DNA fingerprinting using polymorphic satellite DNA"
+},
+"Alec Jeffreys developed DNA fingerprinting using VNTRs (Variable Number of Tandem Repeats) as probes.": {
+"family": "gel",
+"lanes": {
+"VNTR Ladder": [
+5000,
+2500,
+1000
+]
+},
+"caption": "Alec Jeffreys' VNTR probe method"
+},
+"VNTRs are mini-satellites; their repeat numbers vary, giving characteristic band patterns for individuals.": {
+"family": "gel",
+"lanes": {
+"Indiv A": [
+4500,
+2000
+],
+"Indiv B": [
+3800,
+2200
+]
+},
+"caption": "Individual-specific VNTR band patterns"
+},
+"PCR sensitivity allows fingerprinting from a single cell found at a crime scene.": {
+"family": "pcr",
+"cycles": 30,
+"start": 1,
+"caption": "PCR amplification from a single crime scene cell"
+},
+"Applications include forensics, paternity disputes, and studying genetic diversity in various populations.": {
+"family": "gel",
+"lanes": {
+"Crime Scene": [
+3200,
+1600
+],
+"Suspect": [
+3200,
+1600
+]
+},
+"caption": "Forensic application: Matching DNA profiles"
+},
+"DNA fingerprinting results are identical only for monozygotic twins, ensuring high forensic reliability.": {
+"family": "gel",
+"lanes": {
+"Twin 1": [
+4100,
+1900
+],
+"Twin 2": [
+4100,
+1900
+]
+},
+"caption": "Identical DNA fingerprints in monozygotic twins"
+},
+"DNA strands are complementary; if separated, they resist change through specialized repair mechanisms.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "Complementary DNA Strands with A-T and G-C H-bonds"
+},
+"Meselson-Stahl (1958) proved semiconservative replication in E. coli using heavy N-15 isotope.": {
+"family": "timeline",
+"events": [
+{
+"t": "0",
+"label": "G0: 15N Heavy DNA"
+},
+{
+"t": "20",
+"label": "G1: 15N-14N Hybrid DNA"
+},
+{
+"t": "40",
+"label": "G2: Hybrid & 14N Light DNA"
+}
+],
+"caption": "DNA Generations in Meselson-Stahl Experiment"
+},
+"Transcription unit components: Promoter (start), Structural gene (middle), and Terminator (end) in DNA.": {
+"family": "flow",
+"steps": [
+"Promoter (5' end)",
+"Structural Gene",
+"Terminator (3' end)"
+],
+"caption": "Components of a Transcription Unit"
+},
+"In bacteria, a single RNA polymerase synthesizes all three types: mRNA, tRNA, and rRNA.": {
+"family": "tree",
+"root": "Bacterial RNA Pol",
+"children": [
+{
+"label": "mRNA"
+},
+{
+"label": "tRNA"
+},
+{
+"label": "rRNA"
+}
+],
+"caption": "Single RNA Polymerase for all bacterial RNAs"
+},
+"Eukaryotic regulation occurs at transcription, splicing, mRNA transport, and the final translational stage.": {
+"family": "flow",
+"steps": [
+"Transcriptional level",
+"Processing level (Splicing)",
+"Transport of mRNA to cytoplasm",
+"Translational level"
+],
+"caption": "Levels of Gene Regulation in Eukaryotes"
+},
+"Lac Operon: Polycistronic structural genes (z, y, a) sharing a common promoter and operator.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "Lac Operon: Repressed State (No Inducer)"
+},
+"Satellite DNA is separated from bulk DNA by density gradient centrifugation, forming smaller peaks.": {
+"family": "graph",
+"x": {
+"label": "Density",
+"min": 1.6,
+"max": 1.8
+},
+"y": {
+"label": "Absorbance",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "9*exp(-(x-1.71)**2/0.001)",
+"label": "Bulk DNA"
+},
+{
+"fn": "2*exp(-(x-1.68)**2/0.0001)",
+"label": "Satellite DNA"
+}
+],
+"caption": "Satellite DNA Peaks in Density Gradient"
+},
+"Transforming Principle: A substance from dead S-cells enabled R-cells to synthesize a protective polysaccharide coat.": {
+"family": "flow",
+"steps": [
+"S-strain (Live) → Mouse Dies",
+"R-strain (Live) → Mouse Lives",
+"S-strain (Heat-killed) → Mouse Lives",
+"S (HK) + R (Live) → Mouse Dies"
+],
+"caption": "Griffith's Transforming Principle experiment"
+},
+"DNA evolved from RNA through chemical modifications like deoxygenation, increasing stability for genetic storage.": {
+"family": "flow",
+"steps": [
+"RNA World",
+"Chemical Modifications",
+"Deoxygenation of Ribose",
+"Stable DNA Evolution"
+],
+"caption": "Evolution of DNA from an RNA world"
+},
+"z gene (β-galactosidase), y gene (permease), and a gene (transacetylase) are essential for lactose metabolism.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "Lac operon active in presence of lactose"
+},
+"A basal level of permease must exist constitutively for lactose to enter the bacterial cell.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "Repressor binding in absence of lactose inducer"
+}
+},
+"report": {
+"template_planned": 43,
+"spec_written": 43,
+"code_ok": 42,
+"judged_ok": 36,
+"ideas": 92,
+"template_coverage_after": 0.391,
+"memo_reused": 0,
+"second_pass_added": 13,
+"memo_skipped_failed": 0
+},
+"why": {
+"Nucleotide components: nitrogenous base, pentose sugar, and a phosphate group linked via specific bonds.": "Incorrect text, diagram missing components, wrong labels.",
+"Nitrogenous base connects to sugar 1'C via N-glycosidic linkage to form a nucleoside.": "Incorrect text, diagram missing N-glycosidic linkage details.",
+"Phosphate group links to nucleoside 5'C via phosphoester linkage to form a complete nucleotide.": "Incorrect text, diagram missing phosphoester linkage details.",
+"Phosphodiester linkage (3'-5') joins two nucleotides; sugar-phosphate forms the backbone, bases project inward.": "Incorrect text, diagram missing phosphodiester linkage details.",
+"DNA is a right-handed helix: pitch is 3.4nm, 10bp per turn, 0.34nm between bases.": "Incorrect text, diagram missing helix structure.",
+"Helix stability is provided by H-bonds and the stacking of base pair planes over each-other.": "Incorrect text, diagram missing stacking details.",
+"RNA's 2'-OH makes it reactive and unstable; DNA is more stable for long-term storage.": "Incorrect base pairing A-T shown for RNA structure.",
+"DNA strands are complementary; if separated, they resist change through specialized repair mechanisms.": "A-T and G-C hydrogen bond count arithmetic is incorrect.",
+"Meselson-Stahl (1958) proved semiconservative replication in E. coli using heavy N-15 isotope.": "Meselson-Stahl generation labels G0, G1, G2 are incorrect.",
+"CsCl density gradient centrifugation separates DNA based on density (N-15, N-14, or hybrid N-15/N-14).": "Curve labels for 15N and hybrid densities are swapped.",
+"Transcription unit components: Promoter (start), Structural gene (middle), and Terminator (end) in DNA.": "Shows central dogma instead of transcription unit (promoter, gene, terminator).",
+"In bacteria, a single RNA polymerase synthesizes all three types: mRNA, tRNA, and rRNA.": "Generic flowchart; does not clearly show single RNA polymerase synthesizing all RNAs.",
+"Post-transcriptional processing: Capping (5'-end), Tailing (3'-end), and Splicing (removal of introns).": "Shows generic processing steps without clearly distinguishing capping, tailing, splicing details.",
+"Primary transcript (hnRNA) must be processed into mature mRNA before leaving the eukaryotic nucleus.": "Shows generic boxes instead of nuclear processing of hnRNA to mature mRNA.",
+"tRNA acts as an adapter, binding specific amino acids and matching anticodons to mRNA.": "Shows DNA base pairs instead of tRNA cloverleaf structure and anticodon-codon binding.",
+"Lac Operon: Polycistronic structural genes (z, y, a) sharing a common promoter and operator.": "Duplicate diagram of #27, does not show structural genes focus.",
+"Hershey-Chase (1952): Unequivocal proof that DNA is genetic material using radioactive P-32 and S-35.": "Missing P-32 and S-35 radioactive labels and phages.",
+"AUG is the initiator codon and also codes for the amino acid Methionine.": "mRNA codon GUG shown instead of AUG.",
+"Point mutation example: Sickle cell anemia caused by GAG to GUG (Glutamate to Valine).": "Mutant GUG shown as GAG; identical to normal."
+},
+"figplan": {
+"DNA length is the number of nucleotides or base pairs, characteristic of a specific organism.": "concept",
+"Bacteriophage φx174 has 5386 nucleotides; E. coli has 4.6 million base pairs.": "concept",
+"Haploid human DNA contains 3.3 billion base pairs; diploid content is double at 6.6 billion.": "concept",
+"Nucleotide components: nitrogenous base, pentose sugar, and a phosphate group linked via specific bonds.": "web:https://commons.wikimedia.org/wiki/File:Cyclic-adenosine-monophosphate-2D-skeletal.png",
+"Purines (Adenine, Guanine) have double rings; Pyrimidines (Cytosine, Thymine, Uracil) have single rings.": "concept",
+"Nitrogenous base connects to sugar 1'C via N-glycosidic linkage to form a nucleoside.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"Phosphate group links to nucleoside 5'C via phosphoester linkage to form a complete nucleotide.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"Phosphodiester linkage (3'-5') joins two nucleotides; sugar-phosphate forms the backbone, bases project inward.": "web:https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Phosphodiester_Bond.png",
+"RNA contains 2'-OH on ribose and Uracil (5-methyl uracil) instead of DNA's Thymine.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"Chargaff's Rule: In dsDNA, [A]=[T] and [G]=[C], making the purine-to-pyrimidine ratio exactly one.": "concept",
+"DNA is a right-handed helix: pitch is 3.4nm, 10bp per turn, 0.34nm between bases.": "concept",
+"Helix stability is provided by H-bonds and the stacking of base pair planes over each-other.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"Central Dogma: Genetic information flows unidirectional from DNA to RNA and then to Protein.": "dogma",
+"Griffith's (1928) experiment: Heat-killed S-strain bacteria transformed live R-strain into virulent S-strain.": "web:https://commons.wikimedia.org/wiki/File:Griffith_experiment.svg",
+"Transforming Principle: A substance from dead S-cells enabled R-cells to synthesize a protective polysaccharide coat.": "flow",
+"Avery, MacLeod, McCarty (1944) discovered DNA is the biochemical transforming principle, not protein or RNA.": "concept",
+"Enzymatic proof: DNase inhibited transformation, whereas Proteases and RNases had no effect on the process.": "concept",
+"Hershey-Chase (1952): Unequivocal proof that DNA is genetic material using radioactive P-32 and S-35.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66386/index.cnxml",
+"P-32 labels DNA (contains phosphorus); S-35 labels protein (contains sulfur) in T2 bacteriophages.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66386/index.cnxml",
+"Genetic material must replicate, be stable, allow slow mutations for evolution, and express Mendelian characters.": "concept",
+"RNA's 2'-OH makes it reactive and unstable; DNA is more stable for long-term storage.": "concept",
+"DNA strands are complementary; if separated, they resist change through specialized repair mechanisms.": "dnapair",
+"RNA functions as a messenger and adapter; it is the genetic material in TMV and QB.": "concept",
+"RNA mutates faster than DNA, making RNA viruses evolve at a very rapid rate.": "concept",
+"DNA is chemically less reactive than RNA, fulfilling the requirement for structural and chemical stability.": "concept",
+"RNA was the first genetic material; essential processes like metabolism and splicing evolved around it.": "concept",
+"RNA acts as both a genetic store and a catalyst (ribozyme) in biochemical reactions.": "concept",
+"DNA evolved from RNA through chemical modifications like deoxygenation, increasing stability for genetic storage.": "flow",
+"Watson-Crick scheme: DNA replication is semiconservative; one strand is parental, one is newly synthesized.": "repfork",
+"Meselson-Stahl (1958) proved semiconservative replication in E. coli using heavy N-15 isotope.": "timeline",
+"CsCl density gradient centrifugation separates DNA based on density (N-15, N-14, or hybrid N-15/N-14).": "web:https://commons.wikimedia.org/wiki/File:CsCl_density_gradient_centrifugation.jpg",
+"Taylor's (1958) experiment used radioactive thymidine in Vicia faba to prove chromosome semiconservative replication.": "concept",
+"DNA polymerase III catalyzes polymerization in 5' to 3' direction with high speed and accuracy.": "repfork",
+"Deoxyribonucleoside triphosphates (dNTPs) serve dual roles: as substrates and as the high-energy source.": "repfork",
+"Leading strand synthesis is continuous; lagging strand is discontinuous, forming fragments joined by DNA ligase.": "repfork",
+"Replication originates at specific 'Ori' sites; vectors provide Ori to propagate foreign DNA pieces.": "repfork",
+"Eukaryotic DNA replication occurs in S-phase; failed cytokinesis after replication leads to chromosomal polyploidy.": "cellcycle",
+"Transcription: Copying genetic information from one DNA strand (template) into a complementary RNA strand.": "dogma",
+"Transcribing both strands would create different proteins and double-stranded RNA, preventing translation.": "concept",
+"Transcription unit components: Promoter (start), Structural gene (middle), and Terminator (end) in DNA.": "flow",
+"Reference polarity is defined by the coding strand (5' to 3'), which has the RNA's sequence.": "concept",
+"Promoter is located at 5'-end (upstream) of coding strand; it defines the template strand orientation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66498/index.cnxml",
+"Terminator is located at 3'-end (downstream) of the coding strand, signaling transcription to end.": "concept",
+"Cistron: Segment of DNA coding for polypeptide; eukaryotic genes are monocistronic, prokaryotic are polycistronic.": "concept",
+"Eukaryotic genes are 'split': coding Exons are interrupted by non-coding Introns removed during processing.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66500/index.cnxml",
+"In bacteria, a single RNA polymerase synthesizes all three types: mRNA, tRNA, and rRNA.": "tree",
+"Sigma factor (σ) initiates transcription; Rho factor (ρ) terminates it; core enzyme handles elongation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66498/index.cnxml",
+"Eukaryotes have three RNA polymerases: Pol I (rRNA), Pol II (mRNA), and Pol III (tRNA).": "concept",
+"Post-transcriptional processing: Capping (5'-end), Tailing (3'-end), and Splicing (removal of introns).": "web:https://commons.wikimedia.org/wiki/File:Post-transcriptional_modification_of_pre-mRNA.png",
+"Primary transcript (hnRNA) must be processed into mature mRNA before leaving the eukaryotic nucleus.": "web:https://commons.wikimedia.org/wiki/File:Pre-mRNA.svg",
+"Genetic Code: Triplet system where 64 codons represent 20 amino acids during translation.": "web:https://commons.wikimedia.org/wiki/File:Genetic_code_mk.svg",
+"George Gamow proposed the triplet code to satisfy the requirement of coding 20 amino acids.": "concept",
+"Experimental breakthrough: Khorana's chemical RNA synthesis and Nirenberg's cell-free protein synthesis system.": "concept",
+"Code features: Triplet nature, 61 sense codons, and 3 stop codons (UAA, UAG, UGA).": "web:https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Codon.png",
+"Degeneracy: Most amino acids are coded by multiple codons, reducing effects of some mutations.": "concept",
+"The genetic code is nearly universal across all life, with minor exceptions in mitochondria.": "concept",
+"AUG is the initiator codon and also codes for the amino acid Methionine.": "concept",
+"Point mutation example: Sickle cell anemia caused by GAG to GUG (Glutamate to Valine).": "concept",
+"Frameshift mutations: Insertion or deletion of 1-2 bases shifts the entire subsequent reading frame.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66497/index.cnxml",
+"tRNA acts as an adapter, binding specific amino acids and matching anticodons to mRNA.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"Charging (Aminoacylation): tRNA links to its amino acid via ATP before joining the ribosome.": "flow",
+"Ribosomes provide P and A sites for peptide bond formation; 23S rRNA acts as ribozyme.": "web:https://commons.wikimedia.org/wiki/File:Protein_biosynthesis_on_80S_ribosomes.png",
+"Translation ends when a release factor binds to the stop codon, freeing the polypeptide.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66501/index.cnxml",
+"Eukaryotic regulation occurs at transcription, splicing, mRNA transport, and the final translational stage.": "flow",
+"Metabolic/environmental conditions, like lactose presence, determine if specific genes are expressed or repressed.": "lacoperon",
+"Lac Operon: Polycistronic structural genes (z, y, a) sharing a common promoter and operator.": "lacoperon",
+"i gene codes for a repressor protein that constitutively binds the operator, blocking transcription.": "lacoperon",
+"Inducer (lactose/allolactose) binds the repressor, inactivating it so RNA polymerase can access the promoter.": "lacoperon",
+"z gene (β-galactosidase), y gene (permease), and a gene (transacetylase) are essential for lactose metabolism.": "lacoperon",
+"Negative regulation: The lac operon is normally 'off' due to the repressor until induced.": "lacoperon",
+"A basal level of permease must exist constitutively for lactose to enter the bacterial cell.": "lacoperon",
+"Human Genome Project (1990–2003): Mega project to sequence 3 billion base pairs at $3/bp cost.": "concept",
+"HGP goals: Identify ~25,000 genes, store data in databases, and address ethical (ELSI) issues.": "concept",
+"ESTs (Expressed Sequence Tags) identify genes expressed as RNA; Sequence Annotation sequences the entire genome.": "flow",
+"DNA fragments are cloned in hosts like bacteria/yeast using vectors like BAC and YAC.": "concept",
+"Sequencing utilizes automated DNA sequencers based on Frederick Sanger's chain-termination principle.": "concept",
+"Chromosome 1 is the largest and was the last to be fully sequenced in 2006.": "concept",
+"Total human genome contains 3164.7 million bp; the average gene size is 3000 bases.": "concept",
+"The largest known human gene, dystrophin, spans 2.4 million bases.": "concept",
+"Less than 2% of the genome codes for proteins; 99.9% of DNA is identical in humans.": "concept",
+"Functions are unknown for over 50% of discovered genes; repetitive sequences dominate the genome.": "concept",
+"Repetitive DNA provides clues to chromosome structure, dynamics, and evolutionary history.": "web:https://commons.wikimedia.org/wiki/File:Tandem_and_interspersed_repeat_schematic.png",
+"Scientists identified 1.4 million locations of SNPs, useful for disease mapping and human history.": "concept",
+"DNA fingerprinting uses repetitive DNA (satellite DNA) which shows high polymorphism between individuals.": "gel",
+"Satellite DNA is separated from bulk DNA by density gradient centrifugation, forming smaller peaks.": "graph",
+"DNA polymorphism: Inheritable mutation occurring in a population with a frequency greater than 0.01.": "concept",
+"Alec Jeffreys developed DNA fingerprinting using VNTRs (Variable Number of Tandem Repeats) as probes.": "gel",
+"Southern Blotting: DNA isolation, digestion, electrophoresis, membrane transfer, VNTR probe hybridization, and autoradiography.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"VNTRs are mini-satellites; their repeat numbers vary, giving characteristic band patterns for individuals.": "gel",
+"PCR sensitivity allows fingerprinting from a single cell found at a crime scene.": "pcr",
+"Applications include forensics, paternity disputes, and studying genetic diversity in various populations.": "gel",
+"DNA fingerprinting results are identical only for monozygotic twins, ensuring high forensic reliability.": "gel"
+},
+"sp_tried": {
+"DNA length is defined by the total number of nucleotides or base pairs (bp) present.": "b56d60b1be",
+"Bacteriophage φ×174 has 5386 nucleotides; λ phage has 48502 base pairs.": "b56d60b1be",
+"Escherichia coli contains 4.6 × 10^6 bp; haploid human DNA contains 3.3 × 10^9 bp.": "b56d60b1be",
+"Purines (Adenine, Guanine) have two rings; Pyrimidines (Cytosine, Thymine, Uracil) have one ring.": "b56d60b1be",
+"N-glycosidic linkage joins a nitrogenous base to the 1'C of the pentose sugar.": "b56d60b1be",
+"Phosphoester linkage joins a phosphate group to the 5'C hydroxyl of a nucleoside.": "b56d60b1be",
+"3'-5' phosphodiester linkages join nucleotides to form a backbone of sugar and phosphate.": "b56d60b1be",
+"RNA contains Uracil and a 2'-OH group on ribose; DNA contains Thymine (5-methyl uracil).": "b56d60b1be",
+"Radioactive Phosphorus (32P) labels DNA; Radioactive Sulfur (35S) labels protein coats.": "b56d60b1be",
+"The 2'-OH group makes RNA reactive and labile; DNA is more stable for storage.": "b56d60b1be",
+"Thymine in DNA provides more stability than Uracil in RNA.": "b56d60b1be",
+"DNA is the preferred storage molecule, while RNA is better for transmitting genetic information.": "b56d60b1be",
+"Watson and Crick proposed semiconservative replication: each daughter DNA has one parental/one new strand.": "b56d60b1be",
+"Replication Fork: Continuous synthesis on 3'→5' template; discontinuous (Okazaki fragments) on 5'→3' template.": "b56d60b1be",
+"DNA ligase joins Okazaki fragments; replication starts at specific sequences called 'origin of replication'.": "b56d60b1be",
+"Transcription copies genetic information from one DNA strand into RNA using base complementarity (A:U).": "b56d60b1be",
+"Only one strand is transcribed; copying both would yield different proteins or double-stranded RNA.": "b56d60b1be",
+"Template Strand: Polarity 3'→5'; Coding Strand: Polarity 5'→3' (matches RNA sequence, T swapped for U).": "b56d60b1be",
+"Cistron: DNA segment coding for a polypeptide; monocistronic in eukaryotes, polycistronic in prokaryotes.": "b56d60b1be",
+"George Gamow proposed a triplet code (64 codons) to represent 20 amino acids.": "b56d60b1be",
+"Har Gobind Khorana used chemical methods to synthesize homopolymers/copolymers for deciphering the code.": "b56d60b1be",
+"Marshall Nirenberg's cell-free system and Severo Ochoa's enzyme (polynucleotide phosphorylase) finalized the code.": "b56d60b1be",
+"Genetic code is triplet: 61 codons code for amino acids; 3 are stop codons.": "b56d60b1be",
+"AUG is the start codon (Methionine); UAA, UAG, and UGA are stop codons.": "b56d60b1be",
+"Point mutation: Change in a single base pair, e.g., Glutamate to Valine in sickle-cell.": "b56d60b1be",
+"tRNA acts as an adapter with an anticodon loop and an amino acid acceptor end.": "b56d60b1be",
+"Low-level lac expression is always present so permease can let lactose enter the cell.": "b56d60b1be",
+"Negative Regulation: Transcription is blocked by a repressor; Lac operon is primarily under this control.": "b56d60b1be",
+"Glucose and Galactose cannot act as inducers for the Lac operon.": "b56d60b1be",
+"The average human gene has 3000 bases; the largest is dystrophin (2.4 million bases).": "b56d60b1be",
+"Human genome has ~30,000 genes; 99.9% of nucleotide bases are identical in all humans.": "b56d60b1be",
+"Repetitive sequences shed light on chromosome structure, dynamics, and evolution despite not coding proteins.": "b56d60b1be",
+"Single Nucleotide Polymorphisms (SNPs) occur at 1.4 million locations, helping track human history.": "b56d60b1be",
+"DNA Polymorphism: Inheritable mutation frequency > 0.01 in a population; basis of genetic mapping.": "b56d60b1be",
+"VNTR (mini-satellite) copy numbers show high polymorphism, making them unique individual identification tools.": "b56d60b1be",
+"Southern Blotting steps: digestion, electrophoresis, membrane transfer, VNTR probe hybridization, and autoradiography.": "b56d60b1be",
+"DNA from any tissue (hair, skin, bone) shows the same polymorphism pattern for an individual.": "b56d60b1be",
+"PCR increases sensitivity, allowing DNA fingerprinting from a single cell.": "b56d60b1be",
+"Length of DNA: phiX174 (5386 nt), Lambda (48502 bp), E. coli (4.6x10^6 bp), Human haploid (3.3x10^9 bp).": "100ece0667",
+"Nitrogenous Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine in DNA, Uracil in RNA).": "100ece0667",
+"N-glycosidic linkage: Connects Nitrogenous base to 1'C of pentose sugar, forming a nucleoside.": "100ece0667",
+"Phosphoester and Phosphodiester: Phosphate to 5'C (ester); 3'nd to 5'nd of adjacent nucleotides (diester).": "100ece0667",
+"Polynucleotide Polarity: 5'-end has free phosphate moiety; 3'-end has free OH group of sugar.": "100ece0667",
+"RNA differences: Additional 2'-OH group in Ribose sugar; Uracil replaces Thymine (5-methyl uracil).": "100ece0667",
+"DNA Double Helix: Antiparallel strands (5'→3' and 3'→5') with sugar-phosphate backbone and internal bases.": "100ece0667",
+"Mammalian DNA Packaging: 2.2m length in 6μm nucleus requires wrapping around basic Histone proteins.": "100ece0667",
+"Nucleosome: 200 bp DNA wrapped around Histone Octamer (pairs of H2A, H2B, H3, H4).": "100ece0667",
+"Chromatin density: Euchromatin (loosely packed, transcriptionally active) versus Heterochromatin (densely packed, inactive).": "100ece0667",
+"Radioactive labeling: 32P labels DNA (contains phosphorus); 35S labels protein (contains sulfur).": "100ece0667",
+"Blending and Centrifugation: Agitation removes viral coats; spinning separates bacterial pellet from supernatant.": "100ece0667",
+"DNA vs RNA stability: 2'-OH makes RNA labile; Thymine makes DNA more stable than Uracil.": "100ece0667",
+"RNA Catalysis: Ribozymes facilitate biochemical reactions but are reactive and chemically unstable.": "100ece0667",
+"Vicia faba experiment: Taylor used radioactive thymidine to prove semiconservative chromosome replication.": "100ece0667",
+"DNA Polymerase: DNA-dependent enzyme synthesizing only in 5'→3' direction with high speed and fidelity.": "100ece0667",
+"One-strand logic: Coding both strands would produce two different proteins or non-translatable dsRNA.": "100ece0667",
+"Cistron: DNA segment coding for polypeptide; monocistronic (eukaryotes) versus polycistronic (prokaryotes).": "100ece0667",
+"Bacterial Polymerase: A single DNA-dependent RNA polymerase catalyzes all three RNA types.": "100ece0667",
+"Genetic Code logic: George Gamow proposed triplet code (4^3=64) for 20 amino acids.": "100ece0667",
+"Degeneracy and Specificity: Most AAs have multiple codons (degenerate); each codon specifies one AA (unambiguous).": "100ece0667",
+"Reading Frame: Codons are read contiguously in mRNA without punctuations or overlapping.": "100ece0667",
+"Universality: Genetic code is nearly identical from bacteria to humans (with mitochondrial exceptions).": "100ece0667",
+"Point Mutation: Single base change, e.g., Glutamate to Valine in Sickle Cell Anemia.": "100ece0667",
+"Ribozyme: In bacteria, 23S rRNA acts as the enzyme for peptide bond formation.": "100ece0667",
+"HGP magnitude: 3 billion bp, $9 billion cost, 3300 books (1000 pages each).": "100ece0667",
+"Methodology approaches: Expressed Sequence Tags (ESTs) vs. whole-genome Sequence Annotation.": "100ece0667",
+"Vectors: BAC (Bacterial Artificial Chromosomes) and YAC (Yeast Artificial Chromosomes) used for cloning.": "100ece0667",
+"Chromosome 1: The largest human chromosome and the last to be sequenced (May 2006).": "100ece0667",
+"Genome Statistics: 3164.7 million bp; average gene has 3000 bases.": "100ece0667",
+"Gene size variations: Dystrophin is the largest (2.4 million bases); total genes ~30,000.": "100ece0667",
+"Coding vs non-coding: Less than 2% of genome codes for proteins; 50% unknown function.": "100ece0667",
+"SNPs: Single Nucleotide Polymorphisms (1.4 million locations) help map human history and disease.": "100ece0667",
+"DNA Differences: 99.9% of human DNA is identical; fingerprinting compares the 0.1% difference.": "100ece0667",
+"DNA Polymorphism: Inheritable mutation observed in population at frequency >0.01 at a locus.": "100ece0667",
+"VNTR: Variable Number of Tandem Repeats (mini-satellites); basis of Alec Jeffreys' fingerprinting technique.": "100ece0667",
+"Autoradiogram: X-ray film showing unique band patterns; identifies individuals (except identical twins).": "100ece0667",
+"DNA length is the number of nucleotides or base pairs, characteristic of a specific organism.": "0e7f84a2da",
+"Bacteriophage φx174 has 5386 nucleotides; E. coli has 4.6 million base pairs.": "0e7f84a2da",
+"Haploid human DNA contains 3.3 billion base pairs; diploid content is double at 6.6 billion.": "0e7f84a2da",
+"Nucleotide components: nitrogenous base, pentose sugar, and a phosphate group linked via specific bonds.": "0e7f84a2da",
+"Purines (Adenine, Guanine) have double rings; Pyrimidines (Cytosine, Thymine, Uracil) have single rings.": "0e7f84a2da",
+"Nitrogenous base connects to sugar 1'C via N-glycosidic linkage to form a nucleoside.": "0e7f84a2da",
+"Phosphate group links to nucleoside 5'C via phosphoester linkage to form a complete nucleotide.": "0e7f84a2da",
+"Phosphodiester linkage (3'-5') joins two nucleotides; sugar-phosphate forms the backbone, bases project inward.": "0e7f84a2da",
+"RNA contains 2'-OH on ribose and Uracil (5-methyl uracil) instead of DNA's Thymine.": "0e7f84a2da",
+"Chargaff's Rule: In dsDNA, [A]=[T] and [G]=[C], making the purine-to-pyrimidine ratio exactly one.": "0e7f84a2da",
+"DNA is a right-handed helix: pitch is 3.4nm, 10bp per turn, 0.34nm between bases.": "0e7f84a2da",
+"Helix stability is provided by H-bonds and the stacking of base pair planes over each-other.": "0e7f84a2da",
+"Avery, MacLeod, McCarty (1944) discovered DNA is the biochemical transforming principle, not protein or RNA.": "0e7f84a2da",
+"Enzymatic proof: DNase inhibited transformation, whereas Proteases and RNases had no effect on the process.": "0e7f84a2da",
+"Hershey-Chase (1952): Unequivocal proof that DNA is genetic material using radioactive P-32 and S-35.": "0e7f84a2da",
+"P-32 labels DNA (contains phosphorus); S-35 labels protein (contains sulfur) in T2 bacteriophages.": "0e7f84a2da",
+"Genetic material must replicate, be stable, allow slow mutations for evolution, and express Mendelian characters.": "0e7f84a2da",
+"RNA's 2'-OH makes it reactive and unstable; DNA is more stable for long-term storage.": "0e7f84a2da",
+"RNA functions as a messenger and adapter; it is the genetic material in TMV and QB.": "0e7f84a2da",
+"RNA mutates faster than DNA, making RNA viruses evolve at a very rapid rate.": "0e7f84a2da",
+"DNA is chemically less reactive than RNA, fulfilling the requirement for structural and chemical stability.": "0e7f84a2da",
+"RNA was the first genetic material; essential processes like metabolism and splicing evolved around it.": "0e7f84a2da",
+"RNA acts as both a genetic store and a catalyst (ribozyme) in biochemical reactions.": "0e7f84a2da",
+"CsCl density gradient centrifugation separates DNA based on density (N-15, N-14, or hybrid N-15/N-14).": "0e7f84a2da",
+"Taylor's (1958) experiment used radioactive thymidine in Vicia faba to prove chromosome semiconservative replication.": "0e7f84a2da",
+"Transcribing both strands would create different proteins and double-stranded RNA, preventing translation.": "0e7f84a2da",
+"Reference polarity is defined by the coding strand (5' to 3'), which has the RNA's sequence.": "0e7f84a2da",
+"Promoter is located at 5'-end (upstream) of coding strand; it defines the template strand orientation.": "0e7f84a2da",
+"Terminator is located at 3'-end (downstream) of the coding strand, signaling transcription to end.": "0e7f84a2da",
+"Cistron: Segment of DNA coding for polypeptide; eukaryotic genes are monocistronic, prokaryotic are polycistronic.": "0e7f84a2da",
+"Eukaryotic genes are 'split': coding Exons are interrupted by non-coding Introns removed during processing.": "0e7f84a2da",
+"Eukaryotes have three RNA polymerases: Pol I (rRNA), Pol II (mRNA), and Pol III (tRNA).": "0e7f84a2da",
+"Post-transcriptional processing: Capping (5'-end), Tailing (3'-end), and Splicing (removal of introns).": "0e7f84a2da",
+"Genetic Code: Triplet system where 64 codons represent 20 amino acids during translation.": "0e7f84a2da",
+"George Gamow proposed the triplet code to satisfy the requirement of coding 20 amino acids.": "0e7f84a2da",
+"Experimental breakthrough: Khorana's chemical RNA synthesis and Nirenberg's cell-free protein synthesis system.": "0e7f84a2da",
+"Code features: Triplet nature, 61 sense codons, and 3 stop codons (UAA, UAG, UGA).": "0e7f84a2da",
+"Degeneracy: Most amino acids are coded by multiple codons, reducing effects of some mutations.": "0e7f84a2da",
+"The genetic code is nearly universal across all life, with minor exceptions in mitochondria.": "0e7f84a2da",
+"AUG is the initiator codon and also codes for the amino acid Methionine.": "0e7f84a2da",
+"Point mutation example: Sickle cell anemia caused by GAG to GUG (Glutamate to Valine).": "0e7f84a2da",
+"Frameshift mutations: Insertion or deletion of 1-2 bases shifts the entire subsequent reading frame.": "0e7f84a2da",
+"tRNA acts as an adapter, binding specific amino acids and matching anticodons to mRNA.": "0e7f84a2da",
+"Human Genome Project (1990–2003): Mega project to sequence 3 billion base pairs at $3/bp cost.": "0e7f84a2da",
+"HGP goals: Identify ~25,000 genes, store data in databases, and address ethical (ELSI) issues.": "0e7f84a2da",
+"DNA fragments are cloned in hosts like bacteria/yeast using vectors like BAC and YAC.": "0e7f84a2da",
+"Sequencing utilizes automated DNA sequencers based on Frederick Sanger's chain-termination principle.": "0e7f84a2da",
+"Chromosome 1 is the largest and was the last to be fully sequenced in 2006.": "0e7f84a2da",
+"Total human genome contains 3164.7 million bp; the average gene size is 3000 bases.": "0e7f84a2da",
+"The largest known human gene, dystrophin, spans 2.4 million bases.": "0e7f84a2da",
+"Less than 2% of the genome codes for proteins; 99.9% of DNA is identical in humans.": "0e7f84a2da",
+"Functions are unknown for over 50% of discovered genes; repetitive sequences dominate the genome.": "0e7f84a2da",
+"Repetitive DNA provides clues to chromosome structure, dynamics, and evolutionary history.": "0e7f84a2da",
+"Scientists identified 1.4 million locations of SNPs, useful for disease mapping and human history.": "0e7f84a2da",
+"DNA polymorphism: Inheritable mutation occurring in a population with a frequency greater than 0.01.": "0e7f84a2da",
+"Southern Blotting: DNA isolation, digestion, electrophoresis, membrane transfer, VNTR probe hybridization, and autoradiography.": "0e7f84a2da"
+},
+"famkey": "0e7f84a2da",
+"web": {
+"DNA length is the number of nucleotides or base pairs, characteristic of a specific organism.": null,
+"Bacteriophage φx174 has 5386 nucleotides; E. coli has 4.6 million base pairs.": null,
+"Haploid human DNA contains 3.3 billion base pairs; diploid content is double at 6.6 billion.": null,
+"Nucleotide components: nitrogenous base, pentose sugar, and a phosphate group linked via specific bonds.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cyclic-adenosine-monophosphate-2D-skeletal.png",
+"licence": "Public domain",
+"author": "Benjah-bmm27",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Cyclic-adenosine-monophosphate-2D-skeletal.png/330px-Cyclic-adenosine-monophosphate-2D-skeletal.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Cyclic-adenosine-monophosphate-2D-skeletal.png",
+"title": "Cyclic nucleotide: Cyclic-adenosine-monophosphate-2D-skeletal.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Purines (Adenine, Guanine) have double rings; Pyrimidines (Cytosine, Thymine, Uracil) have single rings.": null,
+"Nitrogenous base connects to sugar 1'C via N-glycosidic linkage to form a nucleoside.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_01.jpg",
+"title": "DNA Structure and Sequencing. The purines have a double ring structure with a six-membered ring fused to a five-membered ring. Pyrimidines are smaller in size; ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Phosphate group links to nucleoside 5'C via phosphoester linkage to form a complete nucleotide.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"title": "Nucleic Acids. Three components comprise a nucleotide: a nitrogenous base, a pentose sugar, and one or more phosphate groups. Carbon residues in the pentose are",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Phosphodiester linkage (3'-5') joins two nucleotides; sugar-phosphate forms the backbone, bases project inward.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Phosphodiester_Bond.png",
+"licence": "CC BY 4.0",
+"author": "explorebiology",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/XBio_illustration_%E2%80%93_Phosphodiester_Bond.png/330px-XBio_illustration_%E2%80%93_Phosphodiester_Bond.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/ce/XBio_illustration_%E2%80%93_Phosphodiester_Bond.png",
+"title": "Phosphodiester bond: XBio_illustration_–_Phosphodiester_Bond.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"RNA contains 2'-OH on ribose and Uracil (5-methyl uracil) instead of DNA's Thymine.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"title": "Nucleic Acids. Three components comprise a nucleotide: a nitrogenous base, a pentose sugar, and one or more phosphate groups. Carbon residues in the pentose are",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Chargaff's Rule: In dsDNA, [A]=[T] and [G]=[C], making the purine-to-pyrimidine ratio exactly one.": null,
+"DNA is a right-handed helix: pitch is 3.4nm, 10bp per turn, 0.34nm between bases.": null,
+"Helix stability is provided by H-bonds and the stacking of base pair planes over each-other.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_03abc-c0c6.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_03abc-c0c6.jpg",
+"title": "DNA Structure and Sequencing. DNA has (a) a double helix structure and (b) phosphodiester bonds; the dotted lines between Thymine and Adenine and Guanine and Cy",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Griffith's (1928) experiment: Heat-killed S-strain bacteria transformed live R-strain into virulent S-strain.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Griffith_experiment.svg",
+"licence": "CC0",
+"author": "No machine-readable author provided. Madprime assumed (based on copyright claims",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Griffith_experiment.svg/330px-Griffith_experiment.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Griffith_experiment.svg/960px-Griffith_experiment.svg.png",
+"title": "Griffith's experiment: Griffith_experiment.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Transforming Principle: A substance from dead S-cells enabled R-cells to synthesize a protective polysaccharide coat.": null,
+"Avery, MacLeod, McCarty (1944) discovered DNA is the biochemical transforming principle, not protein or RNA.": null,
+"Enzymatic proof: DNase inhibited transformation, whereas Proteases and RNases had no effect on the process.": null,
+"Hershey-Chase (1952): Unequivocal proof that DNA is genetic material using radioactive P-32 and S-35.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66386/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_01_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_01_03.png",
+"title": "Historical Basis of Modern Understanding. In Hershey and Chase's experiments, bacteria were infected with phage radiolabeled with either 35 S, which labels prot",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"P-32 labels DNA (contains phosphorus); S-35 labels protein (contains sulfur) in T2 bacteriophages.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66386/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_01_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_01_03.png",
+"title": "Historical Basis of Modern Understanding. In Hershey and Chase's experiments, bacteria were infected with phage radiolabeled with either 35 S, which labels prot",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Genetic material must replicate, be stable, allow slow mutations for evolution, and express Mendelian characters.": null,
+"RNA's 2'-OH makes it reactive and unstable; DNA is more stable for long-term storage.": null,
+"RNA functions as a messenger and adapter; it is the genetic material in TMV and QB.": null,
+"RNA mutates faster than DNA, making RNA viruses evolve at a very rapid rate.": null,
+"DNA is chemically less reactive than RNA, fulfilling the requirement for structural and chemical stability.": null,
+"RNA was the first genetic material; essential processes like metabolism and splicing evolved around it.": null,
+"RNA acts as both a genetic store and a catalyst (ribozyme) in biochemical reactions.": null,
+"DNA evolved from RNA through chemical modifications like deoxygenation, increasing stability for genetic storage.": null,
+"Meselson-Stahl (1958) proved semiconservative replication in E. coli using heavy N-15 isotope.": null,
+"CsCl density gradient centrifugation separates DNA based on density (N-15, N-14, or hybrid N-15/N-14).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:CsCl_density_gradient_centrifugation.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Dr Graham Beards",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/CsCl_density_gradient_centrifugation.jpg/330px-CsCl_density_gradient_centrifugation.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/11/CsCl_density_gradient_centrifugation.jpg",
+"title": "CsCl_density_gradient_centrifugation.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Taylor's (1958) experiment used radioactive thymidine in Vicia faba to prove chromosome semiconservative replication.": null,
+"Transcribing both strands would create different proteins and double-stranded RNA, preventing translation.": null,
+"Transcription unit components: Promoter (start), Structural gene (middle), and Terminator (end) in DNA.": null,
+"Reference polarity is defined by the coding strand (5' to 3'), which has the RNA's sequence.": null,
+"Promoter is located at 5'-end (upstream) of coding strand; it defines the template strand orientation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66498/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_01-50f7.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_01-50f7.jpg",
+"title": "Prokaryotic Transcription. The σ subunit of prokaryotic RNA polymerase recognizes consensus sequences found in the promoter region upstream of the transcription",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Terminator is located at 3'-end (downstream) of the coding strand, signaling transcription to end.": null,
+"Cistron: Segment of DNA coding for polypeptide; eukaryotic genes are monocistronic, prokaryotic are polycistronic.": null,
+"Eukaryotic genes are 'split': coding Exons are interrupted by non-coding Introns removed during processing.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66500/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_04_02-50c1.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_04_02-50c1.png",
+"title": "RNA Processing in Eukaryotes. Pre-mRNA splicing involves the precise removal of introns from the primary RNA transcript. The splicing process is catalyzed by pr",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"In bacteria, a single RNA polymerase synthesizes all three types: mRNA, tRNA, and rRNA.": null,
+"Sigma factor (σ) initiates transcription; Rho factor (ρ) terminates it; core enzyme handles elongation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66498/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_01-50f7.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_01-50f7.jpg",
+"title": "Prokaryotic Transcription. The σ subunit of prokaryotic RNA polymerase recognizes consensus sequences found in the promoter region upstream of the transcription",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Eukaryotes have three RNA polymerases: Pol I (rRNA), Pol II (mRNA), and Pol III (tRNA).": null,
+"Post-transcriptional processing: Capping (5'-end), Tailing (3'-end), and Splicing (removal of introns).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Post-transcriptional_modification_of_pre-mRNA.png",
+"licence": "CC BY-SA 4.0",
+"author": "Kep17",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Post-transcriptional_modification_of_pre-mRNA.png/330px-Post-transcriptional_modification_of_pre-mRNA.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Post-transcriptional_modification_of_pre-mRNA.png",
+"title": "Post-transcriptional_modification_of_pre-mRNA.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Primary transcript (hnRNA) must be processed into mature mRNA before leaving the eukaryotic nucleus.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Pre-mRNA.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Nastypatty",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Pre-mRNA.svg/330px-Pre-mRNA.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Pre-mRNA.svg/960px-Pre-mRNA.svg.png",
+"title": "Primary transcript: Pre-mRNA.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Genetic Code: Triplet system where 64 codons represent 20 amino acids during translation.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Genetic_code_mk.svg",
+"licence": "CC BY-SA 2.5",
+"author": "Genetic_code.svg : Madeleine Price Ball derivative work: Bjankuloski06en",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Genetic_code_mk.svg/330px-Genetic_code_mk.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Genetic_code_mk.svg/960px-Genetic_code_mk.svg.png",
+"title": "Genetic_code_mk.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"George Gamow proposed the triplet code to satisfy the requirement of coding 20 amino acids.": null,
+"Experimental breakthrough: Khorana's chemical RNA synthesis and Nirenberg's cell-free protein synthesis system.": null,
+"Code features: Triplet nature, 61 sense codons, and 3 stop codons (UAA, UAG, UGA).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Codon.png",
+"licence": "CC BY 4.0",
+"author": "explorebiology",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/XBio_illustration_%E2%80%93_Codon.png/330px-XBio_illustration_%E2%80%93_Codon.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/eb/XBio_illustration_%E2%80%93_Codon.png",
+"title": "Genetic code: XBio_illustration_–_Codon.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Degeneracy: Most amino acids are coded by multiple codons, reducing effects of some mutations.": null,
+"The genetic code is nearly universal across all life, with minor exceptions in mitochondria.": null,
+"AUG is the initiator codon and also codes for the amino acid Methionine.": null,
+"Point mutation example: Sickle cell anemia caused by GAG to GUG (Glutamate to Valine).": null,
+"Frameshift mutations: Insertion or deletion of 1-2 bases shifts the entire subsequent reading frame.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66497/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_02_03.png",
+"title": "The Genetic Code. The deletion of two nucleotides shifts the reading frame of an mRNA and changes the entire protein message, creating a nonfunctional protein o",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"tRNA acts as an adapter, binding specific amino acids and matching anticodons to mRNA.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_04.jpg",
+"title": "Nucleic Acids. A ribosome has two parts: a large subunit and a small subunit. The mRNA sits in between the two subunits. A tRNA molecule recognizes a codon on t",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Charging (Aminoacylation): tRNA links to its amino acid via ATP before joining the ribosome.": null,
+"Ribosomes provide P and A sites for peptide bond formation; 23S rRNA acts as ribozyme.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Protein_biosynthesis_on_80S_ribosomes.png",
+"licence": "CC BY 4.0",
+"author": "Wiktoria Oczko",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Protein_biosynthesis_on_80S_ribosomes.png/330px-Protein_biosynthesis_on_80S_ribosomes.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Protein_biosynthesis_on_80S_ribosomes.png",
+"title": "Protein_biosynthesis_on_80S_ribosomes.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Translation ends when a release factor binds to the stop codon, freeing the polypeptide.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66501/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_05_02-c4f4.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_05_02-c4f4.png",
+"title": "Ribosomes and Protein Synthesis. Translation begins when an initiator tRNA anticodon recognizes a start codon on mRNA bound to a small ribosomal subunit. The la",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Eukaryotic regulation occurs at transcription, splicing, mRNA transport, and the final translational stage.": null,
+"Human Genome Project (1990–2003): Mega project to sequence 3 billion base pairs at $3/bp cost.": null,
+"HGP goals: Identify ~25,000 genes, store data in databases, and address ethical (ELSI) issues.": null,
+"ESTs (Expressed Sequence Tags) identify genes expressed as RNA; Sequence Annotation sequences the entire genome.": null,
+"DNA fragments are cloned in hosts like bacteria/yeast using vectors like BAC and YAC.": null,
+"Sequencing utilizes automated DNA sequencers based on Frederick Sanger's chain-termination principle.": null,
+"Chromosome 1 is the largest and was the last to be fully sequenced in 2006.": null,
+"Total human genome contains 3164.7 million bp; the average gene size is 3000 bases.": null,
+"The largest known human gene, dystrophin, spans 2.4 million bases.": null,
+"Less than 2% of the genome codes for proteins; 99.9% of DNA is identical in humans.": null,
+"Functions are unknown for over 50% of discovered genes; repetitive sequences dominate the genome.": null,
+"Repetitive DNA provides clues to chromosome structure, dynamics, and evolutionary history.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Tandem_and_interspersed_repeat_schematic.png",
+"licence": "CC BY-SA 4.0",
+"author": "Raspberry Neuron",
+"small": "https://upload.wikimedia.org/wikipedia/commons/d/db/Tandem_and_interspersed_repeat_schematic.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/db/Tandem_and_interspersed_repeat_schematic.png",
+"title": "Repeated sequence (DNA): Tandem_and_interspersed_repeat_schematic.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Scientists identified 1.4 million locations of SNPs, useful for disease mapping and human history.": null,
+"DNA polymorphism: Inheritable mutation occurring in a population with a frequency greater than 0.01.": null,
+"Southern Blotting: DNA isolation, digestion, electrophoresis, membrane transfer, VNTR probe hybridization, and autoradiography.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B17_01_05.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B17_01_05.jpg",
+"title": "Biotechnology. Scientists use Southern blotting to find a particular sequence in a DNA sample. Scientists separate DNA fragments on a gel, transfer them to a ny",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+}
+},
+"text_fallback": {
+"Griffith's (1928) experiment: Heat-killed S-strain bacteria transformed live R-strain into virulent S-strain.": {
+"family": "flow",
+"steps": [
+"S-strain (virulent) -> Mouse dies",
+"R-strain (non-virulent) -> Mouse lives",
+"Heat-killed S-strain -> Mouse lives",
+"S (heat-killed) + R (live) -> Mouse dies"
+],
+"caption": "Griffith's Experiment on Genetic Transformation"
+},
+"Sigma factor (σ) initiates transcription; Rho factor (ρ) terminates it; core enzyme handles elongation.": {
+"family": "flow",
+"steps": [
+"Sigma factor (initiation)",
+"Core Enzyme (elongation)",
+"Rho factor (termination)"
+],
+"caption": "Factors governing transcription phases in bacteria"
+},
+"Primary transcript (hnRNA) must be processed into mature mRNA before leaving the eukaryotic nucleus.": {
+"family": "flow",
+"steps": [
+"hnRNA (Primary transcript)",
+"Processing in Nucleus",
+"Mature mRNA",
+"Transport to Cytoplasm"
+],
+"caption": "Maturation of hnRNA to mRNA"
+},
+"Ribosomes provide P and A sites for peptide bond formation; 23S rRNA acts as ribozyme.": {
+"family": "flow",
+"steps": [
+"A site entry",
+"Peptide bond at P site",
+"Ribozyme catalysis"
+],
+"caption": "Ribosomal P and A sites in peptide synthesis"
+},
+"Translation ends when a release factor binds to the stop codon, freeing the polypeptide.": {
+"family": "flow",
+"steps": [
+"Stop Codon",
+"Release Factor binding",
+"Polypeptide release"
+],
+"caption": "Termination of translation by release factors"
+}
+}
+}

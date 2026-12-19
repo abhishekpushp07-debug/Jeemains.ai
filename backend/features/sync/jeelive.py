@@ -72,8 +72,11 @@ def rebrand(obj, path=""):
     return obj, []
 
 
+LOCAL_FIELDS = ("wc", "_id", "picture")  # picture: a Commons picture we attached (Phase 33b), not a field of the source's card
+
+
 def source_fields(doc: dict) -> dict:
-    return {k: v for k, v in doc.items() if k not in ("wc", "_id")}
+    return {k: v for k, v in doc.items() if k not in LOCAL_FIELDS}
 
 
 def chapter_key(card: dict, exam: str | None) -> tuple:

@@ -37,6 +37,7 @@ UA = "WitCardsFigureBot/1.0 (educational app; respects robots.txt; figures@witca
 FIG_PREFIX = "witcards/figures/"
 GLOBAL_FIGURE_CAP = float(os.environ.get("WC_FIGURE_CAP_USD", "100"))  # owner: $100 for all figures, all chapters
 FIGURE_KINDS = ("vision", "image")
+AI_IMAGE_SINCE, AI_IMAGE_CAP = "2026-12-17T22:00:00", 0.50  # owner (17 Dec): AI images last, hard cap $0.50 total
 # $ per token (list prices; a conservative guess where a list price is not published) and a flat $ per image
 PRICE = {
     "claude-haiku-5-5": (1.0e-6, 5.0e-6),
@@ -44,14 +45,37 @@ PRICE = {
     "gemini-2.5-flash": (0.30e-6, 2.50e-6),
 }
 IMAGE_USD = 0.04  # Nano Banana (gemini-3.1-flash-image-preview), booked per image
-PRICE.update({"claude-sonnet-5-5": (3.0e-6, 15.0e-6), "gemini-3-flash-preview": (0.50e-6, 3.0e-6)})
+PRICE.update({"gemini-2.5-flash-lite": (0.10e-6, 0.40e-6)})  # lever 4: first screening of web thumbnails only
+PRICE.update({"gemini-3.1-pro-preview": (2.0e-6, 12.0e-6), "claude-sonnet-5-5": (3.0e-6, 15.0e-6), "gemini-3-flash-preview": (0.50e-6, 3.0e-6)})
 
 # Phase 61 (Pocket D, REQ-1279 / REQ-1280): the owner's $100 for all four subjects, all Universal Key use, in buckets.
 # Every ledger row carries its bucket; rows written before Phase 61 are the pilot's.
 # rebalanced by the CTO after bake-off round 2 (iteration_85): total stays $100, reserve >= $8
 # root (after iteration_86): p61 4.00 -> 4.50 from reserve; rollout rebalance P 22 / C 16.5 / M 19.6 / B 25.1; reserve = the rest of $100
-BUCKETS = {"pilot": 4.64, "p61": 4.50, "physics": 24.35, "chemistry": 16.50, "maths": 19.60, "biology": 24.25, "reserve": 6.16}  # root (post-batch 2): up to $1.50 reserve -> physics for the 60-card floor; $1.25 + $0.25 (batch 4) = $1.50 moved, the full allowance  # root (CTO, end of Physics): $0.85 biology -> physics for Atoms
-GLOBAL_CAP = 100.00
+BUCKETS = {"pilot": 4.64, "p61": 4.50, "physics": 24.35, "chemistry": 22.84, "maths": 14.26, "biology": 20.90, "reserve": 5.16, "webimg": 6.00, "reserve→physics-kit10": 1.00}  # root (18 Dec): $1.00 of the reserve, hard cap, for the Physics Kit 10 repass  # root (post-batch 2): up to $1.50 reserve -> physics for the 60-card floor; $1.25 + $0.25 (batch 4) = $1.50 moved, the full allowance  # root (CTO, end of Physics): $0.85 biology -> physics for Atoms
+GLOBAL_CAP = 200.00  # owner (18-19 Dec): $100 + $60 (owner-topup-60) + $40 (owner-topup-40)
+# owner-topup-60: biology +28.0 (20 chapters), maths +19.5 (15 chapters incl. full Integrals XII), chemistry +5.5 (Organic basics,
+# p-Block, Biomolecules, Practical), physics +1.2 (Experimental Skills), repass 3.0 (quality repass), reserve +2.8 ($3 stop rule kept).
+# owner-topup-40: biology-depth 40.0 - only for deepening Biology toward 6,000 cards; no breadth bucket may borrow from it.
+BUCKETS.update({"biology": round(BUCKETS["biology"] + 28.0, 2), "maths": round(BUCKETS["maths"] + 19.5, 2),
+                "chemistry": round(BUCKETS["chemistry"] + 5.5, 2), "physics": round(BUCKETS["physics"] + 1.2, 2),
+                "repass": 3.0, "reserve": round(BUCKETS["reserve"] + 2.8, 2), "biology-depth": 40.0})
+# root (iteration 98): +$0.90 repass for the capped NCERT-number rewrite outside HR, taken from the reserve
+BUCKETS.update({"repass": round(BUCKETS["repass"] + 0.90, 2), "reserve": round(BUCKETS["reserve"] - 0.90, 2)})
+# root (iteration 98): NEET-plus Biology (beyond NCERT, inside the NMC NEET UG 2026 syllabus) - a $18 sub-bucket carved out of biology-depth
+BUCKETS.update({"biology-depth": round(BUCKETS["biology-depth"] - 18.0, 2), "neet-plus": 18.0})
+# root (iteration 98, budget decision (a)): "Move $10 from neet-plus to biology-depth" - depth ~$19 for the 16 remaining live chapters to 95%, neet-plus keeps ~$7.2
+BUCKETS.update({"biology-depth": round(BUCKETS["biology-depth"] + 10.0, 2), "neet-plus": round(BUCKETS["neet-plus"] - 10.0, 2)})
+# root (iteration 103, decisions 1-2): Ecosystem breadth (~$1.5, cap $1.6) from the biology breadth bucket first; then +$6.50 to
+# biology-depth from the unspent breadth buckets - biology first (what is left beyond the Ecosystem cap: $4.637), then maths ($1.863).
+# Global cap unchanged ($200), the $3 reserve untouched.
+BUCKETS.update({"biology": round(BUCKETS["biology"] - 4.637, 3), "maths": round(BUCKETS["maths"] - 1.863, 3),
+                "biology-depth": round(BUCKETS["biology-depth"] + 6.50, 2)})
+# root (iteration 104, decision 1): Maths short-chapter fill, $4.30 total = maths 2.146 + chemistry 1.204 + neet-plus 0.95 (ledger 19 Dec)
+BUCKETS.update({"maths": round(BUCKETS["maths"] - 2.146, 3), "chemistry": round(BUCKETS["chemistry"] - 1.204, 3),
+                "neet-plus": round(BUCKETS["neet-plus"] - 0.95, 3), "maths-fill": 4.30})
+NO_BORROW_FROM = ("biology", "biology-depth", "neet-plus")  # owner: nothing borrows from Biology or from biology-depth
+# root (18 Dec): the last $38.37 split by exam weight from the ledger at that moment: chemistry 16.34 + 6.50, biology 0.90 + 20.00, maths 3.39 + 10.87
 
 _db = None
 
@@ -65,23 +89,120 @@ def db():
     return _db
 
 
+LIMIT_RE = re.compile(r"daily spend limit|spend limit reached|budget (has been )?exceeded|insufficient (balance|credits|quota)|exceeded your current quota", re.I)
+PAUSE_S = 1800
+
+
+def _wait_for_key(msg: str):
+    """Root (resilience): checkpoint is implicit (every finished call is cached, every finished stage is on disk / in Mongo), so the run
+    just stops calling: one tiny probe call every 30 min until the key works again, then the caller retries the call that failed."""
+    import time
+    import json as _j
+    log = "/app/memory/product/phase62/key_pauses.jsonl"
+    open(log, "a").write(_j.dumps({"paused_at": time.strftime("%Y-%m-%d %H:%M:%S"), "why": msg[:200]}) + "\n")
+    while True:
+        time.sleep(PAUSE_S)
+        try:
+            _run(_chat("gemini", "gemini-2.5-flash", "Reply OK.", "OK?", None, {"max_tokens": 5}))
+            open(log, "a").write(_j.dumps({"resumed_at": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
+            return
+        except Exception as e:  # noqa: BLE001
+            if not LIMIT_RE.search(f"{type(e).__name__} {e}"):
+                return  # a different error: let the normal path handle it
+
+
 def _chat_backoff(provider, model, system, prompt, images, params, tries: int = 4):
     """Root (concurrency): transient proxy errors (502 / 503 / 429 / rate limit) back off and retry instead of failing the chapter."""
     import time
-    for k in range(tries):
+    k = 0
+    while k < tries:
+        k += 1
         try:
             return _run(_chat(provider, model, system, prompt, images, params))
         except concurrent.futures.TimeoutError:
             raise
         except Exception as e:  # noqa: BLE001 - the provider SDK wraps these in its own types
             msg = f"{type(e).__name__} {e}"
-            if k == tries - 1 or not re.search(r"\b(502|503|429)\b|BadGateway|ServiceUnavailable|RateLimit|rate limit|overloaded", msg, re.I):
+            if LIMIT_RE.search(msg):  # root: a provider spend limit is a PAUSE, not a crash - wait, re-probe, retry this same call
+                _wait_for_key(msg)
+                k -= 1  # a pause is not a failed try
+                continue
+            if k >= tries or not re.search(r"\b(502|503|429)\b|BadGateway|ServiceUnavailable|RateLimit|rate limit|overloaded", msg, re.I):
                 raise
-            time.sleep(5 * 3 ** k)
+            time.sleep(5 * 3 ** (k - 1))
+
+
+_MEASURED: dict = {}
+
+
+def _measured_cost(model: str) -> float:
+    """Mean of the model's last 20 paid calls (cached per process for 10 minutes); 0 when it has none."""
+    import time
+    hit = _MEASURED.get(model)
+    if hit and time.time() - hit[1] < 600:
+        return hit[0]
+    rs = [r["usd"] for r in db()["wc_spend"].find({"model": model, "kind": {"$nin": ["reservation", "owner-reservation"]}, "usd": {"$gt": 0}},
+                                                  {"usd": 1}).sort("at", -1).limit(20)]
+    v = sum(rs) / len(rs) if rs else 0.0
+    _MEASURED[model] = (v, time.time())
+    return v
+
+
+def _canary_fault(text: str, tout: int, system: str, prompt: str, params: dict | None) -> str:
+    """'' when the reply is complete and (for a JSON prompt) parses; else the reason. Root (iteration 99): a token-starved reply
+    (thinking ate max_tokens) cost a whole $0.15 pass once - a canary catches it on the first call."""
+    t = str(text or "").strip()
+    if not t:
+        return "empty reply"
+    mx = (params or {}).get("max_tokens")
+    if mx and tout and tout >= 0.97 * mx:
+        return f"output hit max_tokens ({tout}/{mx}) - truncated"
+    if "JSON" in (system or "") or re.search(r"Reply (with )?(JSON|\{|\[)", prompt or ""):
+        body = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+        try:
+            json.loads(body)
+            return ""
+        except Exception:  # noqa: BLE001
+            m = re.search(r"(\{.*\}|\[.*\])", body, re.S)
+            try:
+                json.loads(m.group(1)) if m else None
+                return "" if m else "reply is not JSON"
+            except Exception:  # noqa: BLE001
+                return "reply JSON does not parse (truncated?)"
+    return ""
 
 
 class CapReached(Exception):
     pass
+
+
+def _get_resumable(url: str, tries: int = 8):
+    """18 Dec: NCERT drops long downloads mid-file (IncompleteRead); a binary GET continues with Range requests from the bytes it has."""
+    buf, total, r = bytearray(), None, None
+    for _ in range(tries):
+        h = {"User-Agent": UA, **({"Range": f"bytes={len(buf)}-"} if buf else {})}
+        try:
+            r = requests.get(url, headers=h, timeout=60, verify=_verify(url), stream=True)
+            if r.status_code not in (200, 206):
+                return r
+            if r.status_code == 200 and buf:  # the server ignored Range: start again
+                buf = bytearray()
+            if total is None:
+                total = int(r.headers.get("Content-Length") or 0) + len(buf) or None
+            for chunk in r.iter_content(1 << 16):
+                buf.extend(chunk)
+            if not total or len(buf) >= total:
+                break
+        except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ConnectionError, requests.exceptions.ReadTimeout):
+            if total and len(buf) >= total:
+                break
+            continue
+    if r is None:  # every try failed before any response: a normal connection error the caller already handles
+        raise requests.exceptions.ConnectionError(f"no response after {tries} tries: {url[:80]}")
+    if total and len(buf) < total:
+        raise requests.exceptions.ChunkedEncodingError(f"incomplete after {tries} tries: {len(buf)}/{total}")
+    r.status_code, r._content = 200, bytes(buf)
+    return r
 
 
 class Run:
@@ -206,7 +327,7 @@ class Run:
         self._last[host] = time.time()
         self.fetches += 1
         try:
-            r = requests.get(url, headers={"User-Agent": UA}, timeout=60, verify=_verify(url))
+            r = _get_resumable(url) if binary else requests.get(url, headers={"User-Agent": UA}, timeout=60, verify=_verify(url))
         except requests.exceptions.SSLError:
             self.refuse(host, "network: TLS error")
             return None
@@ -239,17 +360,25 @@ class Run:
         if hit is not None:
             self.cached_ai += 1
             return hit
+        est = max(est, _measured_cost(model))  # iteration 95: the guard uses the model's real recent cost per call, never a low guess
+        from .supervised import require_preview
+        require_preview("paid model call")  # root (iteration 98): content spend happens only in the preview, never in production
         self.guard(kind, est)
         try:
             text, tin, tout = _chat_backoff(provider, model, system, prompt, images, params)
         except concurrent.futures.TimeoutError:  # hung call: book it at the estimate (it may still be billed) and retry once
             self.book(kind, model, 0, 0, est, "TIMEOUT " + prompt[:110])
             self.guard(kind, est)
-            text, tin, tout = _run(_chat(provider, model, system, prompt, images, params))
+            text, tin, tout = _chat_backoff(provider, model, system, prompt, images, params, tries=1)
         pin, pout = PRICE.get(model, (5e-6, 30e-6))
         usd = tin * pin + tout * pout if (tin or tout) else est
         self.ai_calls += 1
         self.book(kind, model, tin, tout, usd, prompt[:120])
+        if self.ai_calls == 1:  # root (iteration 99): the first real call of every paid pass is the canary
+            bad = _canary_fault(text, tout, system, prompt, params)
+            if bad:
+                print(f"CANARY-FAILED {self.chapter}: {bad} - stopping before any further paid call", flush=True)
+                raise SystemExit(42)  # BaseException: no 'except Exception' swallows it; the watchdog stops on 42, never loops
         self.store("ai", key, text, {"model": model, "ai_kind": kind})
         return text
 
@@ -260,6 +389,13 @@ class Run:
         if hit and hit.get("blob"):
             self.cached_ai += 1
             return get_blob(hit["blob"])
+        # owner (17 Dec): images come from the web first. AI images only after every web source failed AND no exact code drawing
+        # exists (the caller sets run.web_failed = True), under their own hard cap of $0.50 in total from now on.
+        since = db()["wc_spend"].aggregate([{"$match": {"kind": "image", "at": {"$gte": AI_IMAGE_SINCE}}}, {"$group": {"_id": 1, "usd": {"$sum": "$usd"}}}])
+        used = next(iter(since), {}).get("usd", 0.0)
+        if not getattr(self, "web_failed", False) or used + IMAGE_USD > AI_IMAGE_CAP:
+            self.rejected.append({"source": "ai-image", "why": "AI images off: web lane first" if not getattr(self, "web_failed", False) else f"AI image cap ${AI_IMAGE_CAP}"})
+            return None
         self.guard("image", IMAGE_USD)
         raw = _run(_gen_image(prompt))
         self.ai_calls += 1
@@ -279,7 +415,24 @@ async def _chat(provider, model, system, prompt, images, params=None):
         chat = chat.with_params(**params)
     r = await chat.send_message_with_tools(UserMessage(text=prompt, file_contents=[ImageContent(image_base64=i) for i in images] if images else None))
     u = r.usage
+    _probe_cache(model, u)
     return r.content or "", int(getattr(u, "input_tokens", 0) or 0), int(getattr(u, "output_tokens", 0) or 0)
+
+
+def _probe_cache(model, u):
+    """Lever 3 (root, 18 Dec): record whether the provider reports cached input tokens, so caching is kept only if it is really billed lower."""
+    try:
+        d = u.model_dump() if hasattr(u, "model_dump") else dict(getattr(u, "__dict__", {}) or {})
+        flat = str(d)
+        cached = 0
+        for k in ("cache_read_input_tokens", "cached_tokens", "cached_content_token_count", "cache_read_tokens"):
+            m = re.search(rf"'{k}': (\d+)", flat)
+            if m:
+                cached = max(cached, int(m.group(1)))
+        db()["wc_cache_probe"].insert_one({"model": model, "input": int(getattr(u, "input_tokens", 0) or 0), "cached": cached,
+                                           "fields": sorted(d.keys())[:20], "at": datetime.now(timezone.utc).isoformat()})
+    except Exception:  # noqa: BLE001  a probe never breaks a call
+        pass
 
 
 async def _gen_image(prompt: str) -> bytes | None:

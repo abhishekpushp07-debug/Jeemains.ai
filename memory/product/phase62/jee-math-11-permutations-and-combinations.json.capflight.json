@@ -1,0 +1,594 @@
+{
+"specs": {
+"Vacant Place Method: Mapping selection slots to a product of available choices per position.": {
+"family": "perm",
+"n": 10,
+"r": 3,
+"caption": "Vacant Place Method: 3 slots and 10 choices"
+},
+"Addition Principle (Disjoint Events): If events are mutually exclusive, sum the ways; 'AND' multiplies, 'OR' adds.": {
+"family": "venn2",
+"op": "union",
+"nA": 12,
+"nB": 8,
+"nAB": 0,
+"nU": 25,
+"caption": "Addition Principle: Union of disjoint events"
+},
+"Permutation Definition: An arrangement in a definite order of objects taken some or all at once.": {
+"family": "perm",
+"n": 3,
+"r": 3,
+"caption": "Arrangement of 3 distinct objects (3P3)"
+},
+"Theorem 1: Number of permutations of n distinct objects taken r at a time (no repetition).": {
+"family": "perm",
+"n": 5,
+"r": 2,
+"caption": "Theorem 1: 5 distinct objects taken 2 at a time"
+},
+"Complete Arrangement: nPn = n!, the number of ways to arrange all n distinct objects.": {
+"family": "perm",
+"n": 4,
+"r": 4,
+"caption": "Complete Arrangement: 4 objects in 4! ways"
+},
+"Symmetry Property: nCr = nC(n-r), choosing r is equivalent to rejecting (n-r).": {
+"family": "pascal",
+"n": 5,
+"r": 2,
+"caption": "Symmetry: 5C2 is equal to 5C3"
+},
+"Fundamental counting motivation: Determining number of arrangements/selections without exhaustive listing of every possible sequence.": {
+"family": "perm",
+"n": 5,
+"r": 3,
+"caption": "Permutations of 3 objects from 5"
+},
+"Alphabet Word Problems: Total 4-letter words from 'ROSE' is 4! because letters cannot repeat.": {
+"family": "perm",
+"n": 4,
+"r": 4,
+"caption": "4! permutations of letters in ROSE"
+},
+"Factorial Notation (n!): Represents the product of the first n natural numbers starting from 1.": {
+"family": "perm",
+"n": 5,
+"r": 5,
+"caption": "5! factorial: product of 1 to 5"
+},
+"nPr Formula: n(n - 1)(n - 2) ... (n - r + 1).": {
+"family": "perm",
+"n": 7,
+"r": 3,
+"caption": "nPr formula: Permutations of r from n"
+},
+"Factorial Form of nPr: n! / (n - r)! where 0 ≤ r ≤ n.": {
+"family": "perm",
+"n": 6,
+"r": 2,
+"caption": "Factorial form of 6P2 permutations"
+},
+"Word 'NUMBER' Permutations: Applying nPr where all letters are distinct and order matters.": {
+"family": "perm",
+"n": 6,
+"r": 6,
+"caption": "Permutations of distinct letters in NUMBER"
+},
+"Selection then Arrangement: Choosing r objects from n first, then arranging them in r! ways.": {
+"family": "perm",
+"n": 5,
+"r": 3,
+"caption": "Selection of 3 from 5 followed by 3! arrangements"
+},
+"Combination Definition: A selection of objects where the order of selection does not matter.": {
+"family": "perm",
+"n": 4,
+"r": 2,
+"caption": "Combinations: Unordered selection of 2 from 4"
+},
+"Selection vs Arrangement: XY and YX are two permutations but only one combination.": {
+"family": "perm",
+"n": 2,
+"r": 2,
+"caption": "Selection {X,Y} vs Arrangements XY and YX"
+},
+"Fundamental Theorem: nPr = nCr × r!, linking selection and arrangement logic.": {
+"family": "perm",
+"n": 5,
+"r": 3,
+"caption": "Relation between 5P3 and 5C3"
+},
+"Pascal's Rule: nCr + nC(r-1) = (n+1)Cr, the basis for building Pascal's triangle.": {
+"family": "pascal",
+"n": 5,
+"r": 3,
+"caption": "Pascal's Rule: nCr + nC(r-1) = (n+1)Cr"
+},
+"Circle Chords: n distinct points on a circle can form nC2 distinct chords.": {
+"family": "conic",
+"kind": "circle",
+"a": 4,
+"b": 4,
+"caption": "6C2 chords formed by 6 points on a circle"
+},
+"Card Suit Selection: Choosing 4 cards of the same suit is 4 × 13C4.": {
+"family": "perm",
+"n": 13,
+"r": 4,
+"caption": "Choosing 4 cards of the same suit (13C4)"
+},
+"Face Card Selection: Choosing cards specifically from the 12 face cards in a deck.": {
+"family": "perm",
+"n": 12,
+"r": 3,
+"caption": "Choosing 3 face cards from the deck (12C3)"
+},
+"Binomial Connection: nCr are the coefficients in the expansion of (x + y)^n.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "nCr as Binomial Coefficients in (x+y)^n"
+},
+"Restricted Selection (Included): If k specific objects must be included, select (r-k) from (n-k).": {
+"family": "perm",
+"n": 7,
+"r": 2,
+"caption": "Selection of 3 from 8 with 1 item included (7C2)"
+},
+"Restricted Selection (Excluded): If k specific objects must be excluded, select r from (n-k).": {
+"family": "perm",
+"n": 7,
+"r": 3,
+"caption": "Selection of 3 from 8 with 1 item excluded (7C3)"
+},
+"Greatest nCr Value: Occurs at r = n/2 (for even n) or r = (n±1)/2 (for odd n).": {
+"family": "pascal",
+"n": 6,
+"r": 3,
+"caption": "Central term as the largest combination in a row"
+},
+"Ratio of Consecutive Combinations: nCr / nC(r-1) = (n - r + 1) / r.": {
+"family": "perm",
+"n": 10,
+"r": 5,
+"caption": "Ratio of consecutive combinations nCr / nC(r-1)"
+},
+"Non-repetition Constraint: Available choices for each subsequent slot decrease by one (n, n-1, n-2...).": {
+"family": "graph",
+"x": {
+"label": "Slot",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Choices",
+"min": 0,
+"max": 10
+},
+"curves": [],
+"bars": [
+{
+"x": 1,
+"y": 10,
+"label": "n"
+},
+{
+"x": 2,
+"y": 9,
+"label": "n-1"
+},
+{
+"x": 3,
+"y": 8,
+"label": "n-2"
+}
+],
+"caption": "Non-repetition: n, n-1, n-2 options per slot"
+},
+"Even/Odd Number Constraints: Always fill the units place first to satisfy parity conditions.": {
+"family": "graph",
+"x": {
+"label": "Slot",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Choices",
+"min": 0,
+"max": 10
+},
+"curves": [],
+"bars": [
+{
+"x": 3,
+"y": 5,
+"label": "Unit(1st)"
+},
+{
+"x": 1,
+"y": 9,
+"label": "100s"
+},
+{
+"x": 2,
+"y": 10,
+"label": "10s"
+}
+],
+"caption": "Priority to units place for even/odd constraints"
+},
+"Constraint Priority: Fill positions with the most restrictions first before filling remaining free positions.": {
+"family": "graph",
+"x": {
+"label": "Pos",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Choices",
+"min": 0,
+"max": 10
+},
+"curves": [],
+"bars": [
+{
+"x": 1,
+"y": 2,
+"label": "Restrict"
+},
+{
+"x": 2,
+"y": 9,
+"label": "Free"
+},
+{
+"x": 3,
+"y": 8,
+"label": "Free"
+}
+],
+"caption": "Filling restricted positions before free ones"
+},
+"Factorial Recurrence: n! = n × (n - 1)! for any natural number n ≥ 1.": {
+"family": "perm",
+"n": 5,
+"r": 5,
+"caption": "Factorial Recurrence: 5! = 5 × 4!"
+},
+"Evaluating Factorial Fractions: Simplify by expanding the larger factorial until it reaches the smaller one.": {
+"family": "perm",
+"n": 12,
+"r": 2,
+"caption": "Evaluating 12!/10! by expansion"
+},
+"Identity nP0: nP0 = 1, representing the single way to arrange zero objects (leaving all).": {
+"family": "perm",
+"n": 5,
+"r": 0,
+"caption": "Identity nP0 = 1: Single way to arrange nothing"
+},
+"Vowels Together constraint: (Total objects - Vowels + 1)! × (Vowels)!.": {
+"family": "graph",
+"x": {
+"label": "Blocks",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Size",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "(Vowels)"
+},
+{
+"x": 2,
+"y": 1,
+"label": "Cons1"
+},
+{
+"x": 3,
+"y": 1,
+"label": "Cons2"
+}
+],
+"caption": "String Method: Grouping vowels into a single block"
+},
+"Position Constraints: Fixing certain objects at specific ranks (e.g., starting with 'A' or ending with 'S').": {
+"family": "graph",
+"x": {
+"label": "Pos",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Ways",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "Fixed A"
+},
+{
+"x": 2,
+"y": 4,
+"label": "Free"
+},
+{
+"x": 3,
+"y": 3,
+"label": "Free"
+},
+{
+"x": 4,
+"y": 1,
+"label": "Fixed S"
+}
+],
+"caption": "Arrangements with objects fixed at specific ranks"
+},
+"Digit constraints in numbers: Forming numbers greater than a value by fixing leading digits.": {
+"family": "graph",
+"x": {
+"label": "Slot",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Choices",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 4,
+"label": "Digit>5"
+},
+{
+"x": 2,
+"y": 10,
+"label": "Any"
+},
+{
+"x": 3,
+"y": 10,
+"label": "Any"
+}
+],
+"caption": "Forming numbers greater than a value by fixing digits"
+},
+"Limiting Case n=r: Factorial form reduces to n! / 0!, confirming why 0! must be 1.": {
+"family": "perm",
+"n": 5,
+"r": 5,
+"caption": "Limiting case n=r confirms 0! = 1"
+},
+"nCr Formula: n! / [r! (n - r)!], which represents the number of ways to select r from n.": {
+"family": "perm",
+"n": 7,
+"r": 3,
+"caption": "nCr Formula: Number of ways to select 3 from 7"
+},
+"Combinatorial Identity Check: Using the factorial definition to prove nCr + nC(r-1) algebraically.": {
+"family": "pascal",
+"n": 5,
+"r": 3,
+"caption": "Pascal's Identity: nCr + nC(r-1) = (n+1)Cr"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 12,
+"code_ok": 10,
+"judged_ok": 37,
+"ideas": 92,
+"template_coverage_after": 0.402,
+"memo_reused": 0,
+"second_pass_added": 31,
+"memo_skipped_failed": 0
+},
+"why": {
+"Theorem 2: Permutations of n distinct objects taken r at a time when repetition is allowed (n^r).": "Repetition allowed formula gives 3^2 = 9, not 3x2",
+"Zero Factorial: 0! is defined as 1 to maintain consistency in counting formulas.": "Irrelevant calculus graph instead of factorial zero definition.",
+"Identity nP0: nP0 = 1, representing the single way to arrange zero objects (leaving all).": "Shows 4P1 instead of nP0 identity.",
+"Circular Permutations (Distinct): (n - 1)! because starting position in a circle is relative.": "Shows a coordinate circle instead of circular permutation.",
+"nCr Formula: n! / [r! (n - r)!], which represents the number of ways to select r from n.": "Shows Pascal's triangle instead of nCr formula breakdown.",
+"Collinear Points Constraint: If m points are collinear, subtract mC3 from the total nC3 triangles.": "Shows coordinate geometry collinearity instead of triangle subtraction.",
+"Committee Formation: Selecting r members from a group of n without specific roles.": "Text says committee of 3, but shows arrangement logic."
+},
+"figplan": {
+"Fundamental counting motivation: Determining number of arrangements/selections without exhaustive listing of every possible sequence.": "perm",
+"Multiplication Principle: If event A has m ways and event B has n, total is m×n.": "concept",
+"Generalization: For k events in succession, the total ways are the product m₁ × m₂ × ... × mₖ.": "concept",
+"Tree Diagram Visualization: Branching out choices for each successive event to represent total outcomes visually.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"Order of execution: The principle applies regardless of the chosen sequence of events for counting.": "concept",
+"Vacant Place Method: Mapping selection slots to a product of available choices per position.": "perm",
+"Non-repetition Constraint: Available choices for each subsequent slot decrease by one (n, n-1, n-2...).": "graph",
+"Repetition Allowed Case: The number of choices remains constant (n) for every vacant slot.": "concept",
+"Alphabet Word Problems: Total 4-letter words from 'ROSE' is 4! because letters cannot repeat.": "perm",
+"Signal Generation: Calculating total signals by multiplying choices for distinct positions (e.g., two flags).": "photo:signal flags",
+"Even/Odd Number Constraints: Always fill the units place first to satisfy parity conditions.": "graph",
+"Digit formation from a set: Counting even numbers when digits can be repeated (e.g., units place restricted).": "concept",
+"Leading Zero Restriction: In n-digit numbers, the leftmost place cannot be filled by digit zero.": "concept",
+"Independence requirement: FPC applies when the choice in one event is followed by another event.": "concept",
+"Addition Principle (Disjoint Events): If events are mutually exclusive, sum the ways; 'AND' multiplies, 'OR' adds.": "venn2",
+"Constraint Priority: Fill positions with the most restrictions first before filling remaining free positions.": "graph",
+"Distinctness assumption: FPC assumes objects or choices at each stage are distinguishable from each other.": "concept",
+"Large scale counting: Using FPC to solve problems where manual listing would be physically impossible.": "concept",
+"Permutation Definition: An arrangement in a definite order of objects taken some or all at once.": "perm",
+"Factorial Notation (n!): Represents the product of the first n natural numbers starting from 1.": "perm",
+"Factorial Recurrence: n! = n × (n - 1)! for any natural number n ≥ 1.": "perm",
+"Zero Factorial: 0! is defined as 1 to maintain consistency in counting formulas.": "concept",
+"Evaluating Factorial Fractions: Simplify by expanding the larger factorial until it reaches the smaller one.": "perm",
+"Solving for Unknowns: Simplifying equations like 1/n! + 1/(n+1)! = x/(n+2)! by clearing denominators.": "concept",
+"Theorem 1: Number of permutations of n distinct objects taken r at a time (no repetition).": "perm",
+"nPr Formula: n(n - 1)(n - 2) ... (n - r + 1).": "perm",
+"Factorial Form of nPr: n! / (n - r)! where 0 ≤ r ≤ n.": "perm",
+"Complete Arrangement: nPn = n!, the number of ways to arrange all n distinct objects.": "perm",
+"Identity nP0: nP0 = 1, representing the single way to arrange zero objects (leaving all).": "perm",
+"Theorem 2: Permutations of n distinct objects taken r at a time when repetition is allowed (n^r).": "concept",
+"Identical Objects Theorem: Permutations of n objects where p are of one kind is n! / p!.": "concept",
+"General Identical Objects Rule: n! / (p₁! p₂! ... pₖ!) for multiple groups of identical objects.": "concept",
+"ROOT Example: Arranging letters with repetition requires dividing by the factorial of repeat counts.": "concept",
+"Word 'NUMBER' Permutations: Applying nPr where all letters are distinct and order matters.": "perm",
+"String Method: To keep objects together, treat them as a single block, then permute internal elements.": "concept",
+"Gap Method: To keep objects apart, place them in the 'gaps' created by other objects.": "concept",
+"Vowels Together constraint: (Total objects - Vowels + 1)! × (Vowels)!.": "graph",
+"Vowels Never Together: Calculated as (Total Permutations) - (Permutations where Vowels are all together).": "concept",
+"Position Constraints: Fixing certain objects at specific ranks (e.g., starting with 'A' or ending with 'S').": "graph",
+"Dictionary Rank Problems: Counting words alphabetically by fixing the first letter, then the second, and so on.": "concept",
+"Circular Permutations (Distinct): (n - 1)! because starting position in a circle is relative.": "concept",
+"Necklace/Bead Case: (n - 1)! / 2 when clockwise and anticlockwise arrangements are indistinguishable.": "photo:bead necklace",
+"Digit constraints in numbers: Forming numbers greater than a value by fixing leading digits.": "graph",
+"Sum of all numbers: Using permutations to find the total sum of all possible digit arrangements.": "concept",
+"Relative Order: Arrangements where certain objects must appear in a specific relative sequence.": "concept",
+"Derangements: Number of ways to arrange n items such that none are in their original positions.": "concept",
+"Selection then Arrangement: Choosing r objects from n first, then arranging them in r! ways.": "perm",
+"Divisibility property: The product of r consecutive integers is always divisible by r!.": "concept",
+"Maximum value of nPr: For a fixed n, nPr increases as r increases up to n.": "concept",
+"Case Work in Permutations: Summing permutations for r=1, r=2... when 'at most' or 'at least' is used.": "concept",
+"Limiting Case n=r: Factorial form reduces to n! / 0!, confirming why 0! must be 1.": "perm",
+"JEE Tip: Always distinguish between 'Not all together' and 'No two together' logic.": "concept",
+"Combination Definition: A selection of objects where the order of selection does not matter.": "perm",
+"Selection vs Arrangement: XY and YX are two permutations but only one combination.": "perm",
+"Fundamental Theorem: nPr = nCr × r!, linking selection and arrangement logic.": "perm",
+"nCr Formula: n! / [r! (n - r)!], which represents the number of ways to select r from n.": "perm",
+"Symmetry Property: nCr = nC(n-r), choosing r is equivalent to rejecting (n-r).": "pascal",
+"Boundary Identities: nCn = 1 and nC0 = 1.": "concept",
+"Equality Condition: nCa = nCb implies either a = b or a + b = n.": "concept",
+"Pascal's Rule: nCr + nC(r-1) = (n+1)Cr, the basis for building Pascal's triangle.": "pascal",
+"Handshake Problem: n people shaking hands results in nC2 total handshakes.": "concept",
+"Circle Chords: n distinct points on a circle can form nC2 distinct chords.": "conic",
+"Polygon Triangles: n vertices of a convex polygon can form nC3 triangles.": "concept",
+"Collinear Points Constraint: If m points are collinear, subtract mC3 from the total nC3 triangles.": "concept",
+"Polygon Diagonals: Total segments (nC2) minus the number of sides (n).": "concept",
+"Committee Formation: Selecting r members from a group of n without specific roles.": "concept",
+"Multi-group Selection: Selecting from different categories (e.g., men and women) requires multiplying individual combinations.": "concept",
+"Card Suit Selection: Choosing 4 cards of the same suit is 4 × 13C4.": "perm",
+"Face Card Selection: Choosing cards specifically from the 12 face cards in a deck.": "perm",
+"Color Constraints in Cards: Selecting red and black cards separately using 26C(r1) × 26C(r2).": "concept",
+"'At Least' Logic: Summing combinations for all cases from the minimum requirement up to n.": "concept",
+"'At Most' Logic: Summing combinations for all cases from zero up to the maximum limit.": "concept",
+"Total Combinations: The sum nC0 + nC1 + ... + nCn equals 2^n (Power Set size).": "concept",
+"Non-Empty Selections: Total ways to select at least one object from n distinct is 2^n - 1.": "concept",
+"Selection from Identical Objects: The number of ways to select r objects from n identical ones is 1.": "concept",
+"Mixed Object Selection: Selection from p identical of one kind, q of another, and r distinct.": "concept",
+"Division into Groups (Unequal): Dividing n items into groups of size a, b, c is n!/(a!b!c!).": "concept",
+"Division into Groups (Equal): n! / [(k!)^m × m!] to avoid overcounting identical group sizes.": "concept",
+"Vandermonde's Identity: Sum of [kCi × (n-k)C(r-i)] = nCr.": "concept",
+"Geometric Intersections: Maximum intersections of diagonals of a convex n-gon is nC4.": "concept",
+"Parallel Lines Parallelograms: Selecting 2 lines from m and 2 from n gives mC2 × nC2.": "concept",
+"Grid Path Problems: Number of shortest paths in an m×n grid is (m+n)Cm.": "concept",
+"Binomial Connection: nCr are the coefficients in the expansion of (x + y)^n.": "pascal",
+"Restricted Selection (Included): If k specific objects must be included, select (r-k) from (n-k).": "perm",
+"Restricted Selection (Excluded): If k specific objects must be excluded, select r from (n-k).": "perm",
+"Greatest nCr Value: Occurs at r = n/2 (for even n) or r = (n±1)/2 (for odd n).": "pascal",
+"Ratio of Consecutive Combinations: nCr / nC(r-1) = (n - r + 1) / r.": "perm",
+"Prime Power in n! (Legendre): Sum of floor(n/p^k) for prime p.": "concept",
+"Selecting k objects, no two consecutive: (n-k+1)Ck ways.": "concept",
+"Product of nCr and r!: Re-deriving nPr through the lens of selection followed by order.": "concept",
+"Practical Application: Choosing teams in sports where position order is irrelevant.": "concept",
+"Combinatorial Identity Check: Using the factorial definition to prove nCr + nC(r-1) algebraically.": "pascal"
+},
+"sp_tried": {
+"Multiplication Principle: If event A has m ways and event B has n, total is m×n.": "b8686be4ed",
+"Generalization: For k events in succession, the total ways are the product m₁ × m₂ × ... × mₖ.": "b8686be4ed",
+"Tree Diagram Visualization: Branching out choices for each successive event to represent total outcomes visually.": "b8686be4ed",
+"Order of execution: The principle applies regardless of the chosen sequence of events for counting.": "b8686be4ed",
+"Repetition Allowed Case: The number of choices remains constant (n) for every vacant slot.": "b8686be4ed",
+"Signal Generation: Calculating total signals by multiplying choices for distinct positions (e.g., two flags).": "b8686be4ed",
+"Digit formation from a set: Counting even numbers when digits can be repeated (e.g., units place restricted).": "b8686be4ed",
+"Leading Zero Restriction: In n-digit numbers, the leftmost place cannot be filled by digit zero.": "b8686be4ed",
+"Independence requirement: FPC applies when the choice in one event is followed by another event.": "b8686be4ed",
+"Distinctness assumption: FPC assumes objects or choices at each stage are distinguishable from each other.": "b8686be4ed",
+"Large scale counting: Using FPC to solve problems where manual listing would be physically impossible.": "b8686be4ed",
+"Zero Factorial: 0! is defined as 1 to maintain consistency in counting formulas.": "b8686be4ed",
+"Solving for Unknowns: Simplifying equations like 1/n! + 1/(n+1)! = x/(n+2)! by clearing denominators.": "b8686be4ed",
+"Theorem 2: Permutations of n distinct objects taken r at a time when repetition is allowed (n^r).": "b8686be4ed",
+"Identical Objects Theorem: Permutations of n objects where p are of one kind is n! / p!.": "b8686be4ed",
+"General Identical Objects Rule: n! / (p₁! p₂! ... pₖ!) for multiple groups of identical objects.": "b8686be4ed",
+"ROOT Example: Arranging letters with repetition requires dividing by the factorial of repeat counts.": "b8686be4ed",
+"String Method: To keep objects together, treat them as a single block, then permute internal elements.": "b8686be4ed",
+"Gap Method: To keep objects apart, place them in the 'gaps' created by other objects.": "b8686be4ed",
+"Vowels Never Together: Calculated as (Total Permutations) - (Permutations where Vowels are all together).": "b8686be4ed",
+"Dictionary Rank Problems: Counting words alphabetically by fixing the first letter, then the second, and so on.": "b8686be4ed",
+"Circular Permutations (Distinct): (n - 1)! because starting position in a circle is relative.": "b8686be4ed",
+"Necklace/Bead Case: (n - 1)! / 2 when clockwise and anticlockwise arrangements are indistinguishable.": "b8686be4ed",
+"Sum of all numbers: Using permutations to find the total sum of all possible digit arrangements.": "b8686be4ed",
+"Relative Order: Arrangements where certain objects must appear in a specific relative sequence.": "b8686be4ed",
+"Derangements: Number of ways to arrange n items such that none are in their original positions.": "b8686be4ed",
+"Divisibility property: The product of r consecutive integers is always divisible by r!.": "b8686be4ed",
+"Maximum value of nPr: For a fixed n, nPr increases as r increases up to n.": "b8686be4ed",
+"Case Work in Permutations: Summing permutations for r=1, r=2... when 'at most' or 'at least' is used.": "b8686be4ed",
+"JEE Tip: Always distinguish between 'Not all together' and 'No two together' logic.": "b8686be4ed",
+"Boundary Identities: nCn = 1 and nC0 = 1.": "b8686be4ed",
+"Equality Condition: nCa = nCb implies either a = b or a + b = n.": "b8686be4ed",
+"Handshake Problem: n people shaking hands results in nC2 total handshakes.": "b8686be4ed",
+"Polygon Triangles: n vertices of a convex polygon can form nC3 triangles.": "b8686be4ed",
+"Collinear Points Constraint: If m points are collinear, subtract mC3 from the total nC3 triangles.": "b8686be4ed",
+"Polygon Diagonals: Total segments (nC2) minus the number of sides (n).": "b8686be4ed",
+"Committee Formation: Selecting r members from a group of n without specific roles.": "b8686be4ed",
+"Multi-group Selection: Selecting from different categories (e.g., men and women) requires multiplying individual combinations.": "b8686be4ed",
+"Color Constraints in Cards: Selecting red and black cards separately using 26C(r1) × 26C(r2).": "b8686be4ed",
+"'At Least' Logic: Summing combinations for all cases from the minimum requirement up to n.": "b8686be4ed",
+"'At Most' Logic: Summing combinations for all cases from zero up to the maximum limit.": "b8686be4ed",
+"Total Combinations: The sum nC0 + nC1 + ... + nCn equals 2^n (Power Set size).": "b8686be4ed",
+"Non-Empty Selections: Total ways to select at least one object from n distinct is 2^n - 1.": "b8686be4ed",
+"Selection from Identical Objects: The number of ways to select r objects from n identical ones is 1.": "b8686be4ed",
+"Mixed Object Selection: Selection from p identical of one kind, q of another, and r distinct.": "b8686be4ed",
+"Division into Groups (Unequal): Dividing n items into groups of size a, b, c is n!/(a!b!c!).": "b8686be4ed",
+"Division into Groups (Equal): n! / [(k!)^m × m!] to avoid overcounting identical group sizes.": "b8686be4ed",
+"Vandermonde's Identity: Sum of [kCi × (n-k)C(r-i)] = nCr.": "b8686be4ed",
+"Geometric Intersections: Maximum intersections of diagonals of a convex n-gon is nC4.": "b8686be4ed",
+"Parallel Lines Parallelograms: Selecting 2 lines from m and 2 from n gives mC2 × nC2.": "b8686be4ed",
+"Grid Path Problems: Number of shortest paths in an m×n grid is (m+n)Cm.": "b8686be4ed",
+"Prime Power in n! (Legendre): Sum of floor(n/p^k) for prime p.": "b8686be4ed",
+"Selecting k objects, no two consecutive: (n-k+1)Ck ways.": "b8686be4ed",
+"Product of nCr and r!: Re-deriving nPr through the lens of selection followed by order.": "b8686be4ed",
+"Practical Application: Choosing teams in sports where position order is irrelevant.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Multiplication Principle: If event A has m ways and event B has n, total is m×n.": null,
+"Generalization: For k events in succession, the total ways are the product m₁ × m₂ × ... × mₖ.": null,
+"Tree Diagram Visualization: Branching out choices for each successive event to represent total outcomes visually.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_002.jpg",
+"title": "The Chain Rule. Tree diagram for ∂ z ∂ u = ∂ z ∂ x · ∂ x ∂ u + ∂ z ∂ y · ∂ y ∂ u and ∂ z ∂ v = ∂ z ∂ x · ∂ x ∂ v + ∂ z ∂ y · ∂ y ∂ v . A diagram that starts wit",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Order of execution: The principle applies regardless of the chosen sequence of events for counting.": null,
+"Repetition Allowed Case: The number of choices remains constant (n) for every vacant slot.": null,
+"Digit formation from a set: Counting even numbers when digits can be repeated (e.g., units place restricted).": null,
+"Leading Zero Restriction: In n-digit numbers, the leftmost place cannot be filled by digit zero.": null,
+"Independence requirement: FPC applies when the choice in one event is followed by another event.": null,
+"Distinctness assumption: FPC assumes objects or choices at each stage are distinguishable from each other.": null,
+"Large scale counting: Using FPC to solve problems where manual listing would be physically impossible.": null,
+"Zero Factorial: 0! is defined as 1 to maintain consistency in counting formulas.": null,
+"Solving for Unknowns: Simplifying equations like 1/n! + 1/(n+1)! = x/(n+2)! by clearing denominators.": null,
+"Theorem 2: Permutations of n distinct objects taken r at a time when repetition is allowed (n^r).": null,
+"Identical Objects Theorem: Permutations of n objects where p are of one kind is n! / p!.": null,
+"General Identical Objects Rule: n! / (p₁! p₂! ... pₖ!) for multiple groups of identical objects.": null,
+"ROOT Example: Arranging letters with repetition requires dividing by the factorial of repeat counts.": null,
+"String Method: To keep objects together, treat them as a single block, then permute internal elements.": null,
+"Gap Method: To keep objects apart, place them in the 'gaps' created by other objects.": null,
+"Vowels Never Together: Calculated as (Total Permutations) - (Permutations where Vowels are all together).": null
+}
+}

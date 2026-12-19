@@ -13,13 +13,14 @@ export type Chapter = { id: string; name: string; subject: string; group?: strin
 export type DiagramItem = Record<string, unknown> & { t: string; tone?: "ink" | "accent" | "muted" };
 export type WitCard = {
   id: string; title: string; core: string; shortcut: string; insight: string; trap?: string; ncert: string; chapter_id: string;
+  beyond_ncert?: boolean; source_line?: string; not_in_neet?: boolean; // not_in_neet: topic the NMC NEET 2026 syllabus excludes // NEET-plus: beyond NCERT, inside the NMC NEET syllabus
   subtopic_id: string; subtopic_key: string; formula_svg?: string | null; diagram?: { w: number; h: number; items: DiagramItem[] } | null;
   // Phase 59 (REQ-1249): witcard.v2, optional and backward compatible (a v1 card simply has neither)
-  figure?: CardFigure | null; example?: string | null;
+  figure?: CardFigure | null; example?: string | null; asked_in?: { qid: string; label: string }[];
   // Phase 61 (witcard.v3): a <= 160-character summary for the Important face; retired ids whose star this card carries
   gist?: string | null; aliases?: string[];
 };
-export type CardFigure = { key: string; kind: "free" | "ai" | "diagram" | "kit"; w?: number; h?: number; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
+export type CardFigure = { key: string; kind: "free" | "ai" | "diagram" | "kit" | "owned"; w?: number; h?: number; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
 /** Phase 59: one subject's saved (Important) cards, for the same viewer. */
 export async function loadImportant(exam: Exam, chapters: Chapter[], counts: Record<string, number> | null) {
   const withCards = chapters.filter((c) => (counts ?? {})[c.id]);
@@ -55,6 +56,26 @@ const learnAliases = (r: ChapterCards | null) => {
   if (grew) aliasListeners.forEach((f) => f());
   return r;
 };
+// 18 Dec: stars on ids the app has not loaded yet (renamed / retired) are resolved by the server once and the map is kept for offline use.
+const ALIAS_KEY = "witcards.aliases";
+const asked = new Set<string>();
+void storage.getItem(ALIAS_KEY, "").then((raw) => {
+  try {
+    const m = typeof raw === "string" && raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    if (Object.keys(m).some((a) => ALIAS[a] !== m[a])) { Object.assign(ALIAS, m); aliasListeners.forEach((f) => f()); }
+  } catch { /* a bad cache is ignored */ }
+});
+export async function resolveRemote(ids: string[]) {
+  const todo = ids.filter((x) => !ALIAS[x] && !asked.has(x));
+  if (!todo.length) return;
+  todo.forEach((x) => asked.add(x));
+  const r = await call<{ map: Record<string, string> }>("POST", "/witcards/resolve", { ids: todo });
+  if (!r.ok) { todo.forEach((x) => asked.delete(x)); return; } // offline: tried again next time
+  if (!Object.keys(r.data.map).length) return;
+  Object.assign(ALIAS, r.data.map);
+  void storage.setItem(ALIAS_KEY, JSON.stringify(ALIAS));
+  aliasListeners.forEach((f) => f());
+}
 /** The marked ids with every retired id replaced by the card that carries it (deduped). */
 export const resolveIds = (ids: string[]) => [...new Set(ids.map((x) => ALIAS[x] ?? x))];
 export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`).then(withFigureUrls).then(learnAliases);
@@ -169,6 +190,7 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
 
   const [aliasV, setAliasV] = useState(0);
   useEffect(() => { const f = () => setAliasV((v) => v + 1); aliasListeners.add(f); return () => { aliasListeners.delete(f); }; }, []);
+  useEffect(() => { void resolveRemote(marks.fav_cards); }, [marks.fav_cards]); // counts by subject need the current ids before any chapter loads
   const value = useMemo(() => ({ ...marks, fav_cards: resolveIds(marks.fav_cards), toggleCard, toggleChapter, markSeen, streak }),
     [marks, toggleCard, toggleChapter, markSeen, streak, aliasV]); // eslint-disable-line react-hooks/exhaustive-deps
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

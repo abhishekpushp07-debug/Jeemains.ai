@@ -18,7 +18,8 @@ export type Reward = { xp: number; coins: number; streak: number; freeze_used: b
   new_badges: { id: string; title: string; body: string }[] };
 export type Bot = { pace: number; acc: number; seed: number; gap: number };
 export const GEMS = [[3, "red"], [5, "blue"], [10, "emerald"], [15, "gold"], [20, "kohinoor"]] as const;
-export type RfCard = { formula_after?: boolean; id: string; subject: string; chapter: string; chapter_id: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string };
+export type RfCard = { formula_after?: boolean; id: string; subject: string; chapter: string; chapter_id: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string;
+  source_label?: string; picture?: { url: string; w?: number; h?: number; credit?: string; marks?: { letter: string; fx: number; fy: number }[] } };
 export type Summary = { total: number; correct: number; incorrect: number; skipped: number; timed_out: number; answered: number; score: number; accuracy: number | null; revise_topics: string[] };
 export type Row = Res & { chapter: string; topic: string };
 export type Sprint = { id: string; exam: Exam; mode: string; label: string; status: string; card_ids: string[]; picks: Pick[] | null; results: Row[]; summary: Summary | null; completed_at: string | null; cards?: RfCard[]; kept?: boolean;

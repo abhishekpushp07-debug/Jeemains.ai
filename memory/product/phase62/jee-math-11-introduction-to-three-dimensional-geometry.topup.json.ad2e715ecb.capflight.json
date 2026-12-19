@@ -1,0 +1,44 @@
+{
+"specs": {
+"In the 3D coordinate system, the segment OL represents the x-coordinate of point P.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+4,
+3,
+5
+],
+"caption": "X-coordinate segment OL for point P(4, 3, 5)"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 14,
+"template_coverage_after": 0.071
+},
+"why": {},
+"figplan": {
+"The distance between points P(1, -3, 4) and Q(-4, 1, 2) is 3√5 units.": "concept",
+"The distance PQ for points P(-2, 3, 5) and Q(1, 2, 3) is √14.": "vec3d",
+"The distance QR for points Q(1, 2, 3) and R(7, 0, -1) is 2√14.": "vec3d",
+"The distance PR for points P(-2, 3, 5) and R(7, 0, -1) is 3√14.": "vec3d",
+"For points B(10, 20, 30) and C(25, -41, 5), the value of BC^2 equals 4571.": "concept",
+"For points C(25, -41, 5) and A(3, 6, 9), the value of CA^2 equals 2709.": "cardface",
+"Points (-1, 2, 1), (1, -2, 5), (4, -7, 8), and (2, -3, 4) form a parallelogram.": "concept",
+"A quadrilateral is identified as a parallelogram if its opposite sides are equal in length.": "concept",
+"For A(1, 2, 3), B(-1, -2, -1), C(2, 3, 2), D(4, 7, 6): AB=CD=6 and BC=AD=√43.": "concept",
+"L. Euler's 3D coordinate geometry work appeared in 'Introduction to Geometry', Volume 2, Appendix Chapter 5.": "concept",
+"Geometry was extended to more than three dimensions during the middle of the nineteenth century.": "concept",
+"Einstein’s Theory of Relativity uses geometry of more than three dimensions in the Space-Time Continuum.": "concept",
+"In the 3D coordinate system, the segment OL represents the x-coordinate of point P.": "vec3d",
+"In the 3D coordinate system, the segment MP represents the z-coordinate of point P.": "vec3d",
+"ADPF, BDPE, and CEPF are three planes whose unique intersection point is P(x, y, z).": "concept",
+"In Fig 11.3, if point P is (2, 4, 5), the coordinates of point F are (2, 0, 5).": "concept",
+"NCERT published 'A Hand Book for designing Mathematics Laboratory in Schools' in 2005.": "concept",
+"Lines X′OX, Y′OY, and Z′OZ represent the x, y, and z-axes respectively.": "concept",
+"Fig 11.1 illustrates three mutually perpendicular planes intersecting at a single point O.": "concept"
+}
+}

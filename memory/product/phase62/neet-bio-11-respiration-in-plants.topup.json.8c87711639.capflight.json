@@ -1,0 +1,147 @@
+{
+"specs": {
+"The complete oxidation of glucose follows the equation: C6H12O6 + 6O2 → 6CO2 + 6H2O + Energy.": {
+"family": "rq",
+"substrates": [
+"carbohydrate"
+],
+"caption": "Balanced equation for the complete oxidation of glucose"
+},
+"The Respiratory Quotient for glucose is calculated as 6 CO2 / 6 O2, which equals 1.0.": {
+"family": "rq",
+"substrates": [
+"carbohydrate"
+],
+"caption": "Respiratory Quotient (RQ) calculation for glucose (1.0)"
+},
+"Respiration-mediated breakdown of organic molecules to CO2 and H2O involves highly interrelated metabolic pathways.": {
+"family": "amphibolic",
+"caption": "Interconnection of catabolic and anabolic pathways"
+},
+"Tripalmitin oxidation: 2(C51H98O6) + 145O2 → 102CO2 + 98H2O + energy, yielding an RQ of 0.7.": {
+"family": "rq",
+"substrates": [
+"fat"
+],
+"caption": "Respiratory Quotient (RQ) for Tripalmitin (0.7)"
+},
+"The respiratory quotient (RQ) depends specifically upon the type of respiratory substrate used during respiration.": {
+"family": "rq",
+"substrates": [
+"carbohydrate",
+"fat",
+"protein"
+],
+"caption": "Dependency of RQ on respiratory substrate type"
+},
+"Glucose is the favoured substrate for respiration in most living organisms.": {
+"family": "amphibolic",
+"caption": "Glucose as the preferred substrate in the respiratory map"
+},
+"All carbohydrates are usually first converted into glucose before being utilized for cellular respiration.": {
+"family": "amphibolic",
+"caption": "Conversion of complex carbohydrates into glucose"
+},
+"Different respiratory substrates enter the main respiratory pathway at specific, distinct points.": {
+"family": "amphibolic",
+"caption": "Entry points for fats and proteins into the TCA cycle"
+},
+"Respiration primarily utilizes glucose as the preferred substrate to initiate the breakdown process for energy.": {
+"family": "amphibolic",
+"caption": "Initial entry of glucose into the metabolic pathway"
+},
+"During aerobic respiration, the oxidation of NADH to NAD+ is a very vigorous reaction.": {
+"family": "ets",
+"nadh": 10,
+"fadh": 2,
+"caption": "Vigorous oxidation of NADH in Electron Transport System"
+},
+"Hans Krebs first elucidated the tricarboxylic acid cycle, which is commonly known as the Krebs’ cycle.": {
+"family": "krebs",
+"turns": 2,
+"caption": "The Tricarboxylic Acid (TCA) cycle for one glucose"
+},
+"ATP synthase, or Complex V, is composed of two major components: F1 and F0.": {
+"family": "chemiosmosis",
+"caption": "Structure of ATP Synthase showing F0 and F1 subunits"
+},
+"Water (H2O) is released during the enzymatic conversion of 2-phosphoglycerate to phosphoenolpyruvate.": {
+"family": "glycolysis",
+"caption": "H2O release in 2-phosphoglycerate to PEP conversion"
+},
+"Fermentation occurs in many prokaryotes, unicellular eukaryotes, and germinating seeds under anaerobic conditions.": {
+"family": "ferment",
+"type": "alcoholic",
+"caption": "Fermentation occurring in germinating seeds and yeast"
+},
+"Plants require O2 for the process of respiration and release CO2 as a byproduct.": {
+"family": "stomata",
+"state": "open",
+"caption": "Stomatal exchange of O2 and CO2 during respiration"
+},
+"Plants exchange large volumes of gases primarily during periods when photosynthesis is actively occurring.": {
+"family": "stomata",
+"state": "open",
+"caption": "Gaseous exchange during active photosynthesis"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 28,
+"code_ok": 28,
+"judged_ok": 16,
+"ideas": 33,
+"template_coverage_after": 0.485
+},
+"why": {
+"A molecule of Coenzyme A (CoA) is released during the condensation reaction that forms citric acid.": "Shows full TCA cycle instead of Coenzyme A release.",
+"One glucose molecule yields eight molecules of NADH + H+ and two of FADH2 via glycolysis and TCA.": "Shows standard TCA cycle instead of total NADH/FADH2 yield.",
+"The F1 headpiece is a peripheral membrane protein complex where ATP synthesis takes place.": "Shows full ATP synthase instead of focusing on F1 headpiece.",
+"F0 is an integral membrane protein complex that functions as a specific proton channel.": "Shows full ATP synthase instead of focusing on F0 channel.",
+"The major pathways of anaerobic respiration include both lactic acid and alcoholic fermentation processes.": "Diagram shows generic respiration pathways, not specific to lactic and alcoholic.",
+"During the anaerobic pathway, glucose is converted into the 3-carbon intermediate glyceraldehyde 3-phosphate.": "Diagram shows generic respiration pathways instead of glucose to G3P conversion.",
+"In anaerobic pathways, 3-phosphoglyceric acid is eventually converted into phosphoenol pyruvic acid.": "Diagram shows generic respiration pathways instead of 3-PGA to PEP.",
+"Sucrose, the end product of photosynthesis in plants, serves as the initial substrate for glycolysis.": "Diagram shows glycolysis steps instead of sucrose conversion to glucose/fructose.",
+"Glycolysis involves a chain of ten specific chemical reactions, each controlled by a different enzyme.": "Diagram shows partial glycolysis pathway instead of all ten enzymatic steps.",
+"Intermediates from 1,3-bisphosphoglyceric acid to pyruvic acid in glycolysis each contain three carbon atoms.": "Diagram shows general glycolysis instead of highlighting 3-carbon intermediates specifically."
+},
+"figplan": {
+"The complete oxidation of glucose follows the equation: C6H12O6 + 6O2 → 6CO2 + 6H2O + Energy.": "rq",
+"The Respiratory Quotient for glucose is calculated as 6 CO2 / 6 O2, which equals 1.0.": "rq",
+"Respiration-mediated breakdown of organic molecules to CO2 and H2O involves highly interrelated metabolic pathways.": "amphibolic",
+"Tripalmitin oxidation: 2(C51H98O6) + 145O2 → 102CO2 + 98H2O + energy, yielding an RQ of 0.7.": "rq",
+"The respiratory quotient (RQ) depends specifically upon the type of respiratory substrate used during respiration.": "rq",
+"Glucose is the favoured substrate for respiration in most living organisms.": "amphibolic",
+"All carbohydrates are usually first converted into glucose before being utilized for cellular respiration.": "amphibolic",
+"Different respiratory substrates enter the main respiratory pathway at specific, distinct points.": "amphibolic",
+"Respiration primarily utilizes glucose as the preferred substrate to initiate the breakdown process for energy.": "amphibolic",
+"In living systems, multiple regulatory mechanisms control the rates of enzymatic reactions in respiratory pathways.": "concept",
+"Aerobic respiration of one glucose molecule can result in a theoretical net gain of 38 ATP.": "cardface",
+"ATP synthesis in mitochondria involves the movement of protons to activate the ATP synthase complex.": "concept",
+"In the process of fermentation, NADH is oxidised to NAD+ at a relatively slow rate.": "concept",
+"During aerobic respiration, the oxidation of NADH to NAD+ is a very vigorous reaction.": "ets",
+"Two molecules of NADH are produced from the oxidative decarboxylation of two pyruvic acid molecules.": "mito",
+"Hans Krebs first elucidated the tricarboxylic acid cycle, which is commonly known as the Krebs’ cycle.": "krebs",
+"A molecule of Coenzyme A (CoA) is released during the condensation reaction that forms citric acid.": "concept",
+"One glucose molecule yields eight molecules of NADH + H+ and two of FADH2 via glycolysis and TCA.": "concept",
+"One glucose molecule yields exactly two molecules of ATP directly through substrate-level phosphorylation in the TCA cycle.": "krebs",
+"ATP synthase, or Complex V, is composed of two major components: F1 and F0.": "chemiosmosis",
+"The F1 headpiece is a peripheral membrane protein complex where ATP synthesis takes place.": "concept",
+"F0 is an integral membrane protein complex that functions as a specific proton channel.": "concept",
+"For each ATP molecule produced, 4H+ pass through F0 from the intermembrane space to the matrix.": "chemiosmosis",
+"Aerobic respiration is the most common form of respiration observed in higher organisms.": "concept",
+"The major pathways of anaerobic respiration include both lactic acid and alcoholic fermentation processes.": "concept",
+"During the anaerobic pathway, glucose is converted into the 3-carbon intermediate glyceraldehyde 3-phosphate.": "concept",
+"In anaerobic pathways, 3-phosphoglyceric acid is eventually converted into phosphoenol pyruvic acid.": "concept",
+"Sucrose, the end product of photosynthesis in plants, serves as the initial substrate for glycolysis.": "concept",
+"Glycolysis involves a chain of ten specific chemical reactions, each controlled by a different enzyme.": "concept",
+"Intermediates from 1,3-bisphosphoglyceric acid to pyruvic acid in glycolysis each contain three carbon atoms.": "concept",
+"Water (H2O) is released during the enzymatic conversion of 2-phosphoglycerate to phosphoenolpyruvate.": "glycolysis",
+"Fermentation occurs in many prokaryotes, unicellular eukaryotes, and germinating seeds under anaerobic conditions.": "ferment",
+"Plants require O2 for the process of respiration and release CO2 as a byproduct.": "stomata",
+"Plants exchange large volumes of gases primarily during periods when photosynthesis is actively occurring.": "stomata",
+"Most of the energy released during the complete combustion of glucose is given out as heat.": "concept",
+"The chemical equation for respiration is represented as C6H12O6 + 6O2 → 6CO2 + 6H2O + Energy.": "concept",
+"Facultative anaerobes are organisms adapted to anaerobic conditions but capable of living in oxygen.": "concept"
+}
+}

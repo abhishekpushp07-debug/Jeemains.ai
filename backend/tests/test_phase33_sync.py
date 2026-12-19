@@ -201,7 +201,7 @@ def test_github_source_is_get_only_and_listing_only_when_nothing_changed(tmp_pat
 
     def handler(req):
         calls.append((req.method, req.url.host, req.url.path, req.headers.get("user-agent"), req.headers.get("x-github-api-version")))
-        if req.url.path.endswith("/branches/App"):
+        if req.url.path.endswith(f"/branches/{sources.BRANCH}"):
             return httpx.Response(200, json={"commit": {"sha": "c" * 40, "commit": {"committer": {"date": "2026-12-11T07:07:00Z"}}}})
         prefix = req.url.path.split(":", 1)[1]
         return httpx.Response(200, json={"tree": tree[prefix], "truncated": False})

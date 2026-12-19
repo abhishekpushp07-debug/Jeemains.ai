@@ -1,0 +1,133 @@
+{
+ "jee-phy-12-experimental-skills": {
+  "checked": 24,
+  "of": 78,
+  "disagree": [
+   {
+    "i": 0,
+    "agree": false,
+    "mine": "LC is 0.01 cm. The example correctly calculates 0.1 mm, but contains a nonsensical typo.",
+    "issues": [
+     "numeric: '9 mm = 0.1 mm' at the end of the example is a nonsensical typo that contradicts the logic."
+    ],
+    "id": "wc-phy12-es-v3-001"
+   },
+   {
+    "i": 1,
+    "agree": false,
+    "mine": "LC is 0.005 cm. The example uses n=20 correctly but contains a major typo in the VSD value.",
+    "issues": [
+     "numeric: '95 mm' is incorrect; it should be '0.95 mm' to represent the length of one VSD."
+    ],
+    "id": "wc-phy12-es-v3-002"
+   },
+   {
+    "i": 2,
+    "agree": false,
+    "mine": "Total reading is 2.04 cm. The final sum calculation in the example contains a typo in the MSR term.",
+    "issues": [
+     "numeric: The breakdown '0 cm + 0.04 cm = 2.04 cm' is mathematically incorrect as it omits the 2.0 cm MSR."
+    ],
+    "id": "wc-phy12-es-v3-003"
+   },
+   {
+    "i": 3,
+    "agree": false,
+    "mine": "True diameter is 2.33 cm. The calculation line contains a typo in the observed reading value.",
+    "issues": [
+     "numeric: '35 - 0.02 = 2.33 cm' is a typo; the observed reading value was given as 2.35 cm."
+    ],
+    "id": "wc-phy12-es-v3-004"
+   },
+   {
+    "i": 7,
+    "agree": false,
+    "mine": "Pitch is 1.0 mm. The example correctly divides 5 mm by 5 rotations but ends with a typo.",
+    "issues": [
+     "numeric: '0 mm/rotation' is a typo that contradicts the calculated pitch of 1.0 mm."
+    ],
+    "id": "wc-phy12-es-v3-008"
+   },
+   {
+    "i": 1,
+    "agree": false,
+    "mine": "Reading = 3.0 + (27 * 0.01) = 3.27 mm.",
+    "issues": [
+     "numeric: The text \"27 mm.\" at the end of the example is an erroneous repetition/typo."
+    ],
+    "id": "wc-phy12-es-v3-010"
+   },
+   {
+    "i": 2,
+    "agree": false,
+    "mine": "Corrected = 3.27 - (4 * 0.01) = 3.23 mm.",
+    "issues": [
+     "numeric: The text \"23 mm.\" at the end of the example is a typo inconsistent with the calculation."
+    ],
+    "id": "wc-phy12-es-v3-011"
+   },
+   {
+    "i": 3,
+    "agree": false,
+    "mine": "Reading = 0.50 mm.",
+    "issues": [
+     "numeric: The text \"50 mm.\" at the end of the example is a typo, contradicting \"0.50 mm\"."
+    ],
+    "id": "wc-phy12-es-v3-012"
+   },
+   {
+    "i": 4,
+    "agree": false,
+    "mine": "Mean = 1.98 / 4 = 0.495 mm.",
+    "issues": [
+     "numeric: The text \"495 mm.\" at the end is a typo, 1000x larger than the calculated 0.495 mm."
+    ],
+    "id": "wc-phy12-es-v3-013"
+   },
+   {
+    "i": 4,
+    "agree": false,
+    "mine": "The thermal expansion logic is sound, but the final arithmetic calculation contains a blatant typo.",
+    "issues": [
+     "numeric: The example calculation '24 - 0.24 = 0' is incorrect and inconsistent with the stated 0.24 mm expansion."
+    ],
+    "id": "wc-phy12-es-v3-021"
+   },
+   {
+    "i": 7,
+    "agree": false,
+    "mine": "The rise calculation h=3.620 cm is correct, but the subsequent text contains a magnitude error.",
+    "issues": [
+     "numeric: The text '620 cm' is a typo that contradicts the 3.620 cm result and is physically impossible for capillary rise."
+    ],
+    "id": "wc-phy12-es-v3-024"
+   }
+  ],
+  "spent": 0.0426
+ },
+ "jee-chem-12-principles-related-to-practical-chemistry": {
+  "checked": 16,
+  "of": 79,
+  "disagree": [
+   {
+    "i": 0,
+    "agree": false,
+    "mine": "100 mg of 10% S sample yields 0.3125 mmol S and 0.0748 g PbS.",
+    "issues": [
+     "numeric: derived values (0.0003 mol, 0.072 g) deviate from the 100 mg / 10% S input by 4.0% and 3.7% respectively."
+    ],
+    "id": "wc-chem12-prtpc-v3-009"
+   },
+   {
+    "i": 2,
+    "agree": false,
+    "mine": "0.01 g Na reacting with excess CHCl3 (limiting reagent Na) releases 159 J.",
+    "issues": [
+     "numeric: the reaction of 10 mg sodium with chloroform releases approx 159 J, making the stated 100 J inaccurate by 37%."
+    ],
+    "id": "wc-chem12-prtpc-v3-011"
+   }
+  ],
+  "spent": 0.0339
+ }
+}

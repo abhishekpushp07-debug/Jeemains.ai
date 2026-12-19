@@ -3481,11 +3481,35 @@
    "caption": "Weighted average depends on abundance peaks"
   },
   "wc-phy12-n-v3-007": {
-   "family": "flow",
-   "steps": [
-    "Chlorine Case Study",
-    "M = (75.4 × 34.98 + 24.6 × 36.98)/100",
-    "Check: matching NCERT"
+   "family": "graph",
+   "x": {
+    "label": "Mass (u)",
+    "min": 34,
+    "max": 38
+   },
+   "y": {
+    "label": "Abundance (%)",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 35,
+     "y": 75.4,
+     "label": "Cl-35"
+    },
+    {
+     "x": 37,
+     "y": 24.6,
+     "label": "Cl-37"
+    }
+   ],
+   "points": [
+    {
+     "x": 35.47,
+     "y": 50,
+     "label": "Average"
+    }
    ]
   },
   "wc-phy12-n-v3-008": {
@@ -3632,11 +3656,29 @@
    ]
   },
   "wc-phy12-n-v3-026": {
-   "family": "flow",
-   "steps": [
-    "Mass-Energy Equivalence: E = mc²",
-    "E = mc²",
-    "Check: Unit is Joules (kg·m²/s²)"
+   "family": "graph",
+   "x": {
+    "label": "m (kg)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "E (J)",
+    "min": 0,
+    "max": 2e+17
+   },
+   "curves": [
+    {
+     "fn": "x * (3e8)**2",
+     "label": "E = mc²"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 9e+16,
+     "label": "1kg -> 9e16 J"
+    }
    ]
   },
   "wc-phy12-n-v3-027": {
@@ -3799,11 +3841,13 @@
    ]
   },
   "wc-phy12-n-v3-044": {
-   "family": "flow",
-   "steps": [
-    "Strong Nuclear Force",
-    "is only effective at the subatomic scale"
-   ]
+   "family": "pair",
+   "kind": "gravity",
+   "a": "p",
+   "b": "p",
+   "label_a": "230 N (Nuclear)",
+   "label_b": "230 N (Nuclear)",
+   "note": "Strong attraction"
   },
   "wc-phy12-n-v3-045": {
    "family": "flow",
@@ -3813,19 +3857,35 @@
    ]
   },
   "wc-phy12-n-v3-046": {
-   "family": "venn",
-   "sets": [
+   "family": "graph",
+   "x": {
+    "label": "Pair",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "F_nuclear",
+    "min": 0,
+    "max": 1.5
+   },
+   "bars": [
     {
+     "x": 1,
+     "y": 1,
      "label": "n-n"
     },
     {
-     "label": "p-p"
+     "x": 2,
+     "y": 1,
+     "label": "n-p"
     },
     {
-     "label": "n-p"
+     "x": 3,
+     "y": 1,
+     "label": "p-p"
     }
    ],
-   "caption": "Nuclear Force: Equal for all nucleon pairs"
+   "caption": "Charge Independence at 1 fm"
   },
   "wc-phy12-n-v3-047": {
    "family": "binding",
@@ -3871,10 +3931,10 @@
    ]
   },
   "wc-phy12-n-v3-052": {
-   "family": "flow",
-   "steps": [
-    "Estimation of Fission Energy from",
-    "higher Ebn region"
+   "family": "binding",
+   "mark": [
+    "240",
+    "120"
    ]
   },
   "wc-phy12-n-v3-053": {
@@ -3888,11 +3948,10 @@
    "family": "photo"
   },
   "wc-phy12-n-v3-055": {
-   "family": "flow",
-   "steps": [
-    "Uncontrolled Fission and the Atomic",
-    "the core principle behind atomic bombs"
-   ]
+   "family": "fission",
+   "kind": "fission",
+   "note": "Uncontrolled Fission and the Atomic Bomb",
+   "seed": 95
   },
   "wc-phy12-n-v3-056": {
    "family": "flow",
@@ -3902,25 +3961,56 @@
    ]
   },
   "wc-phy12-n-v3-057": {
-   "family": "flow",
-   "steps": [
-    "Hydrogen Burning to Deuterium",
-    "Check: Energy is in MeV per reaction"
-   ]
+   "family": "nreaction",
+   "lhs": [
+    "1/1 H",
+    "1/1 H"
+   ],
+   "rhs": [
+    "2/1 H",
+    "0/1 e",
+    "0/0 ν"
+   ],
+   "Q_MeV": 0.42,
+   "note": "Fusion: Hydrogen Burning to Deuterium",
+   "seed": 54
   },
   "wc-phy12-n-v3-058": {
-   "family": "flow",
-   "steps": [
-    "Deuteron Fusion",
-    "Check: Unit is Joules per 2 moles"
-   ]
+   "family": "nreaction",
+   "lhs": [
+    "2/1 H",
+    "2/1 H"
+   ],
+   "rhs": [
+    "3/2 He",
+    "1/0 n"
+   ],
+   "Q_MeV": 3.27
   },
   "wc-phy12-n-v3-059": {
-   "family": "flow",
-   "steps": [
-    "Coulomb Barrier in Nuclear Fusion",
-    "K = 3/2 k T ≈ 400 keV",
-    "Without this barrier"
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "E (keV)",
+    "min": 0,
+    "max": 600
+   },
+   "curves": [
+    {
+     "fn": "400/x",
+     "label": "Coulomb Barrier"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 400,
+     "label": "K ≈ 400 keV"
+    }
    ]
   },
   "wc-phy12-n-v3-060": {
@@ -3950,11 +4040,29 @@
    ]
   },
   "wc-phy12-n-v3-061": {
-   "family": "flow",
-   "steps": [
-    "Thermonuclear Fusion Temperature",
-    "Fusion persists in stars",
-    "Check: Value is ~3 billion K"
+   "family": "graph",
+   "x": {
+    "label": "E (keV)",
+    "min": 0,
+    "max": 1000
+   },
+   "y": {
+    "label": "Probability",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "exp(-x/100)",
+     "label": "Maxwell-Boltzmann"
+    }
+   ],
+   "points": [
+    {
+     "x": 400,
+     "y": 0.018,
+     "label": "400 keV (3 billion K)"
+    }
    ]
   },
   "wc-phy12-n-v3-062": {
@@ -3965,27 +4073,40 @@
    ]
   },
   "wc-phy12-n-v3-063": {
-   "family": "flow",
-   "steps": [
-    "Mass-Energy Release",
-    "E = mc² ≈ 1.02 MeV",
-    "Check: 1.02 MeV energy per pair"
-   ]
+   "family": "nreaction",
+   "lhs": [
+    "0/-1 e",
+    "0/1 e"
+   ],
+   "rhs": [
+    "2 0/0 γ"
+   ],
+   "Q_MeV": 1.02
   },
   "wc-phy12-n-v3-064": {
-   "family": "flow",
-   "steps": [
-    "Proton-Proton Cycle Step 2",
-    "A deuteron fuses with a proton to form"
-   ]
+   "family": "nreaction",
+   "lhs": [
+    "2/1 H",
+    "1/1 H"
+   ],
+   "rhs": [
+    "3/2 He",
+    "0/0 gamma"
+   ],
+   "Q_MeV": 5.49
   },
   "wc-phy12-n-v3-065": {
-   "family": "flow",
-   "steps": [
-    "The Final Step of the Proton-Proton",
-    "occurs only",
-    "Check: Units are MeV"
-   ]
+   "family": "nreaction",
+   "lhs": [
+    "3/2 He",
+    "3/2 He"
+   ],
+   "rhs": [
+    "4/2 He",
+    "1/1 H",
+    "1/1 H"
+   ],
+   "Q_MeV": 12.86
   },
   "wc-phy12-n-v3-066": {
    "family": "flow",
@@ -4179,6 +4300,91 @@
    ],
    "wc-phy12-n-v3-063": [
     "judge: Poor formatting with raw text like 'gamma' and awkward superscripts/subscripts."
+   ]
+  },
+  "stopped": null
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-n-v3-055",
+   "wc-phy12-n-v3-061"
+  ],
+  "unresolved": {
+   "wc-phy12-n-v3-002": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-003": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-005": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-008": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-010": [
+    "recoil card: the figure must show gun + bullet at rest, then moving apart in opposite directions"
+   ],
+   "wc-phy12-n-v3-011": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-013": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-014": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-017": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-019": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-021": [
+    "curve '(2*79*1.44)/x' uses 79 - not in the card's text (plot the card's own equation)",
+    "curve '(2*79*1.44)/x' uses 1.44 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-n-v3-025": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-027": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-028": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-029": [
+    "judge: The diagram uses arbitrary boxes instead of a proper conceptual or numerical flow chart."
+   ],
+   "wc-phy12-n-v3-030": [
+    "label (0.91796875, 22.560000000000002, 479.08203125, 37.44) overlaps label (143.791015625, 11.18, 336.208984375, 24.82)"
+   ],
+   "wc-phy12-n-v3-031": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-039": [
+    "figure shows 56 ('56') - not in the card's text",
+    "figure shows 238 ('238') - not in the card's text"
+   ],
+   "wc-phy12-n-v3-040": [
+    "text family again"
+   ],
+   "wc-phy12-n-v3-042": [
+    "no spec"
+   ],
+   "wc-phy12-n-v3-045": [
+    "point (0.4, 83.5) is not on its curve",
+    "curve '100*(exp(-5*(x-0.8))-2*exp(-2.5*(x-0.8)))' uses 100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-n-v3-053": [
+    "figure shows 92 ('235/92 U') - not in the card's text",
+    "figure shows 141 ('141/56 Ba') - not in the card's text"
+   ],
+   "wc-phy12-n-v3-066": [
+    "duplicate figure"
+   ],
+   "wc-phy12-n-v3-067": [
+    "text family again"
    ]
   },
   "stopped": null

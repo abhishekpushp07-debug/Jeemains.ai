@@ -1,0 +1,50 @@
+{
+"specs": {
+"Key neuronal structures include dendrites, Nissl's granules, axon, Schwann cells, nodes of Ranvier, and synaptic knobs.": {
+"family": "neuron",
+"myelinated": true,
+"highlight": "ranvier",
+"caption": "Myelinated neuron with nodes of Ranvier"
+},
+"Nerve impulses are conducted along the axon as waves of depolarisation and repolarisation.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Action potential wave of depolarisation"
+},
+"The midbrain receives and integrates various visual, tactile, and auditory inputs.": {
+"family": "brain",
+"highlight": "midbrain",
+"caption": "The midbrain: center for sensory integration"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 3,
+"ideas": 10,
+"template_coverage_after": 0.3
+},
+"why": {
+"The human brain is well protected within the bony structure of the skull.": "Missing bony skull protection layer in diagram.",
+"Inside the skull, the brain is covered by protective layers called cranial meninges.": "Missing cranial meninges layers in diagram.",
+"Figure 18.4 illustrates the structural components of the human brain in sagittal section.": "Generic brain diagram, lacks specific sagittal section details.",
+"The cerebellum integrates information received from the ear's semicircular canals and the auditory system.": "Missing semicircular canals and auditory system integration visuals."
+},
+"figplan": {
+"The human brain is well protected within the bony structure of the skull.": "concept",
+"Inside the skull, the brain is covered by protective layers called cranial meninges.": "concept",
+"The dura mater is the outer layer of the cranial meninges.": "concept",
+"The arachnoid is the very thin middle layer of the cranial meninges.": "concept",
+"The pia mater is the inner meningeal layer in contact with the brain tissue.": "concept",
+"Figure 18.4 illustrates the structural components of the human brain in sagittal section.": "concept",
+"The cerebellum integrates information received from the ear's semicircular canals and the auditory system.": "concept",
+"During conduction, current flows on the outer surface from site B to site A.": "actionpot",
+"Key neuronal structures include dendrites, Nissl's granules, axon, Schwann cells, nodes of Ranvier, and synaptic knobs.": "neuron",
+"The electrical potential difference across the resting neural membrane is called the resting potential.": "restmem",
+"Nerve impulses are conducted along the axon as waves of depolarisation and repolarisation.": "actionpot",
+"The midbrain receives and integrates various visual, tactile, and auditory inputs.": "brain"
+}
+}

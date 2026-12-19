@@ -18,7 +18,7 @@ from pathlib import Path
 import httpx
 
 REPO = "abhishekpushp07-debug/Jeemains.ai"
-BRANCH = "App"
+BRANCH = os.environ.get("JEELIVE_BRANCH", "Wit-circle")  # owner (Dec 2026): Witcircle is the source; "App" (identical cards) is the old branch
 API = "https://api.github.com"
 UA = "WitCards-Sync/1.0 (read-only; +https://github.com/" + REPO + ")"
 PREFIXES = ("backend/rapidfire/cards", "neetlive/content/cards", "backend/rank_data")

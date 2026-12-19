@@ -17,7 +17,7 @@ SOFT = "#5B6776"
 HATCH = "#9AA5B1"
 TONE = {"force": "#C0392B", "velocity": "#1E7D4F", "accel": "#B0610C", "field": "#1F5FAD", "plain": INK}
 FONT = "Geist, DejaVu Sans, sans-serif"
-FAMILIES = ("movable_pulley", "double_incline", "rope", "rolling", "axes3d", "coin_card", "rocket", "lean", "walk", "conical", "spring", "fluid", "lami", "pair", "atwood", "mechanics", "circle", "collision", "vectors", "graph", "molecule", "levels", "profile", "flow", "cycle", "compare",
+FAMILIES = ("cardface", "movable_pulley", "double_incline", "rope", "rolling", "axes3d", "coin_card", "rocket", "lean", "walk", "conical", "spring", "fluid", "lami", "pair", "atwood", "mechanics", "circle", "collision", "vectors", "graph", "molecule", "levels", "profile", "flow", "cycle", "compare",
             "tree", "timeline", "venn")
 DIRS = ("down", "up", "left", "right", "normal", "into", "up_slope", "down_slope", "string", "centre", "tangent", "tangent_back")
 
@@ -173,6 +173,13 @@ class Svg:
         r = self.measure(x, y, s, size, anchor)
         self.rects.append(r)
         self.see(r[0] - 2, r[1] - 4, r[2] + 2, r[3] + 4)
+        co = getattr(self, "callout", None)
+        if co and _cmatch(co, str(s)) and len(str(s)) <= len(co) + 24:  # whole words: "ori" must not light up "EcoRI"  # iteration 96: the card's own structure / phase called out on the shared diagram
+            self.add(f'<rect x="{r[0] - 4:.1f}" y="{r[1] - 3:.1f}" width="{r[2] - r[0] + 8:.1f}" height="{r[3] - r[1] + 6:.1f}" rx="5" '
+                     f'fill="#FDE68A" stroke="#DC2626" stroke-width="2"/>')
+            c, weight = "#B91C1C", 800
+            self.called = getattr(self, "called", 0) + 1
+            self.called_rect = r
         font = "DejaVu Sans" if re.search(r"[^\x00-\xff]", str(s)) else FONT  # Geist has no Greek, subscript or maths glyphs
         if len(runs) > 1 and anchor != "start":  # cairosvg restarts anchored runs: place mixed runs from their left edge instead
             x, anchor = r[0] + 2, "start"
@@ -736,6 +743,89 @@ def _flow(g: Svg, s: dict):
                 g.arrow(x - 24, 165, x - 4, 165, INK, 2)
 
 
+GLYPH_NAME = {"bio": "BIOLOGY", "chem": "CHEMISTRY", "phy": "PHYSICS", "math": "MATHS"}
+
+
+def _glyph(g: Svg, x: float, y: float, subj: str):
+    """A small subject glyph (leaf, flask, atom, sigma) in a 30 px disc."""
+    g.add(f'<circle cx="{x}" cy="{y}" r="15" fill="#EEF2F7" stroke="{SOFT}" stroke-width="1.2"/>')
+    if subj == "bio":
+        g.add(f'<path d="M{x - 7},{y + 6} C{x - 7},{y - 6} {x + 3},{y - 9} {x + 8},{y - 8} C{x + 8},{y + 2} {x + 1},{y + 8} {x - 7},{y + 6} Z" fill="#16A34A"/>'
+              f'<path d="M{x - 6},{y + 5} L{x + 5},{y - 5}" stroke="#FFFFFF" stroke-width="1.3"/>')
+    elif subj == "chem":
+        g.add(f'<path d="M{x - 3},{y - 9} L{x + 3},{y - 9} L{x + 3},{y - 2} L{x + 8},{y + 8} L{x - 8},{y + 8} L{x - 3},{y - 2} Z" fill="#0EA5E9" stroke="{INK}" stroke-width="1"/>')
+    elif subj == "phy":
+        g.add(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#7C3AED"/>'
+              f'<ellipse cx="{x}" cy="{y}" rx="10" ry="4" fill="none" stroke="#7C3AED" stroke-width="1.3"/>'
+              f'<ellipse cx="{x}" cy="{y}" rx="10" ry="4" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(60 {x} {y})"/>'
+              f'<ellipse cx="{x}" cy="{y}" rx="10" ry="4" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(-60 {x} {y})"/>')
+    else:
+        g.add(f'<text x="{x}" y="{y + 1}" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#DC2626" text-anchor="middle" dominant-baseline="central">Σ</text>')
+
+
+def _keyfact(g: Svg, s: dict):
+    """Root (iteration 97): ONE typographic key-fact panel - the key term large, one highlighted chip with the card's key number,
+    fact or contrast, and a small subject glyph. Never the title as a box, never a plain core sentence."""
+    term, chip, subj = str(s.get("term") or "").strip(), str(s.get("chip") or "").strip(), str(s.get("subject") or "")
+    g.add(f'<rect x="40" y="24" width="400" height="292" rx="22" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    g.see(40, 24, 440, 316)
+    _glyph(g, 76, 60, subj)
+    g.text(98, 60, GLYPH_NAME.get(subj, "KEY IDEA"), 11, SOFT, "start", 800)
+    term = re.sub(r"\(([^()]*)\)", lambda m: "(" + m.group(1).replace(" ", "") + ")", term)  # never wrap inside a bracket
+    gist = str(s.get("gist") or "").strip()
+    if not chip and gist:  # root (iteration 101): no typed chip - the key term large, the WHOLE gist below as wrapped plain text
+        size = 28
+        while True:
+            lines = _wrap(term, max(6, int(340 / (size * 0.58))))
+            if (len(lines) <= 2 and all(text_width(ln, size) <= 350 for ln in lines)) or size <= 16:
+                break
+            size -= 2
+        y0 = 112 - (len(lines) - 1) * (size + 6) / 2
+        for k, ln in enumerate(lines):
+            g.text(240, y0 + k * (size + 6), ln, size, INK, weight=800)
+        gs = 16
+        while True:
+            gl = _wrap(gist, max(10, int(350 / (gs * 0.52))))
+            if (all(text_width(ln, gs) <= 350 for ln in gl) and len(gl) * (gs + 6) <= 132) or gs <= 10:
+                break
+            gs -= 1
+        top = 176 + max(0, (132 - len(gl) * (gs + 6)) / 2)
+        for k, ln in enumerate(gl):
+            g.text(240, top + k * (gs + 6) + gs, ln, gs, INK, weight=500)
+        return
+    size = 32
+    while True:
+        lines = _wrap(term, max(6, int(340 / (size * 0.58))))
+        if (len(lines) <= (2 if size > 22 else 3) and all(text_width(ln, size) <= 350 for ln in lines)) or size <= 16:
+            break
+        size -= 2
+    y0 = 146 - (len(lines) - 1) * (size + 6) / 2
+    for k, ln in enumerate(lines):
+        g.text(240, y0 + k * (size + 6), ln, size, INK, weight=800)
+    if chip:
+        cs = 17
+        while text_width(chip, cs) > 330 and cs > 11:
+            cs -= 1
+        w = min(360, text_width(chip, cs) + 36)
+        g.add(f'<rect x="{240 - w / 2:.1f}" y="232" width="{w:.1f}" height="44" rx="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>')
+        g.text(240, 254, chip, cs, "#92400E", weight=800)
+
+
+def _cardface(g: Svg, s: dict):
+    """Root (iteration 93): the honest last resort - the card's own title in one box (plus its gist when it is a whole phrase).
+    Never empty, never cut: the box text wraps with real font metrics."""
+    if s.get("term"):
+        return _keyfact(g, s)
+    t, sub = str(s.get("title") or "").strip(), str(s.get("line") or "").strip()
+    if sub:  # root (iteration 96): ONE card face - a tinted title band over the gist, no arrow (it is not a sequence)
+        g.add(f'<rect x="50" y="30" width="380" height="286" rx="18" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+        g.see(50, 30, 430, 316)
+        _box(g, 64, 44, 352, 104, t, fill="#E8F0FA", size=17)
+        _box(g, 64, 160, 352, 142, sub, size=14)
+    else:
+        _box(g, 60, 90, 360, 160, t, size=18)
+
+
 def _cycle(g: Svg, s: dict):
     st = (s.get("steps") or [])[:6]
     n = len(st) or 1
@@ -1222,7 +1312,7 @@ def _lami(g: Svg, s: dict):
 
 
 DRAW = {"movable_pulley": _movable_pulley, "double_incline": _double_incline, "rope": _rope, "rolling": _rolling, "axes3d": _axes3d, "coin_card": _coin_card, "rocket": _rocket, "lean": _lean, "walk": _walk, "conical": _conical, "spring": _spring, "fluid": _fluid, "lami": _lami,"pair": _pair, "atwood": _atwood, "mechanics": _mechanics, "circle": _circle, "collision": _collision, "vectors": _vectors, "graph": _graph, "levels": _levels,
-        "profile": _profile, "flow": _flow, "cycle": _cycle, "compare": _compare, "tree": _tree, "timeline": _timeline, "venn": _venn}
+        "profile": _profile, "flow": _flow, "cardface": _cardface, "cycle": _cycle, "compare": _compare, "tree": _tree, "timeline": _timeline, "venn": _venn}
 
 
 EXTRA_CHECKS: list = []  # family checks registered by kit_physics
@@ -1235,6 +1325,19 @@ def collisions(g: "Svg") -> list[str]:
     hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
     out = list(getattr(g, "overflow", []))
     R = g.rects
+    # root (iteration 94): a label that sits in a drawn box (its centre inside the rect) must fit in it, by measured width
+    frames = []
+    for part in g.parts:
+        if part.startswith("<rect"):
+            v = {k: float(x) for k, x in re.findall(r'(?<![\w-])(x|y|width|height)="(-?[\d.]+)"', part)}
+            if {"x", "y", "width", "height"} <= set(v) and v["width"] <= 260 and v["height"] <= 80:  # a text box, not a shaded region / beaker / screen
+                frames.append((v["x"], v["y"], v["x"] + v["width"], v["y"] + v["height"]))
+    for r in R:
+        cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+        for f in frames:
+            if f[0] < cx < f[2] and f[1] < cy < f[3] and (r[0] + 2 < f[0] - 1 or r[2] - 2 > f[2] + 1):
+                out.append(f"label {tuple(round(v) for v in r)} is wider than its box {tuple(round(v) for v in f)}")
+                break
     for i, r in enumerate(R):
         q = (r[0] + 2, r[1] + 2, r[2] - 2, r[3] - 2)  # 2 px of tolerance at the glyph box edge
         for o in R[i + 1:]:
@@ -1279,8 +1382,8 @@ def validate(spec) -> list[str]:
                 errs.append(f"bad curve {c.get('fn')!r}: {e}")
     if fam == "flow":
         st = spec.get("steps") or []
-        if not 2 <= len(st) <= 5 or any(len(str(x)) > 40 or "…" in str(x) or "..." in str(x) for x in st):
-            errs.append("flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only")
+        if not 2 <= len(st) <= 5 or any(len(str(x)) > 60 or "…" in str(x) or "..." in str(x) for x in st):
+            errs.append("flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only")
     for lab in re.findall(r'"label":\s*"([^"]*)"', str(spec).replace("'", '"')):
         if len(lab) > 40:
             errs.append(f"label too long: {lab[:20]}…")
@@ -1344,9 +1447,58 @@ def layout(spec: dict) -> Svg:
     return g
 
 
+_NOTE: dict = {}
+
+
+def _draws_note(fam: str) -> bool:
+    if fam not in _NOTE:
+        import inspect
+        try:
+            _NOTE[fam] = '"note"' in inspect.getsource(DRAW[fam])
+        except (OSError, TypeError):
+            _NOTE[fam] = True
+    return _NOTE[fam]
+
+
+def _cmatch(co: str, s: str) -> bool:
+    """Iteration 98: a callout matches a label as whole words (a plural s/es allowed), never as a substring of another word."""
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(co.strip().lower())}(?:e?s)?(?![a-z0-9])", s.lower()))
+
+
+LEADER_MAX = 160  # px from the highlighted label to its part's anchor
+
+
+def anchor(g: "Svg", key: str, ax: float, ay: float):
+    """Iteration 98: register a labelled part's anchor for the callout gate when the label sits ON its part or at the end of the arrow
+    that points to it (that arrow is the leader); labels drawn away from their part use kit_bio5._leader instead."""
+    k = key.strip().lower()
+    g.anchors = {**(getattr(g, "anchors", {}) or {}), k: (ax, ay)}
+    g.leaders = set(getattr(g, "leaders", set())) | {k}
+LABEL_IS_PART = {"gameto", "menstrual", "fertilise"}  # labels written inside the part itself (flow boxes, phase bars): no leader needed
+
+
 def draw(g: "Svg", spec: dict):
     """Every family's drawing, plus the template-first caption (root): one short line naming THIS card's case, above the figure."""
+    g.callout = str(spec.get("callout") or "").strip() or None
     DRAW[spec["family"]](g, spec)
+    if spec.get("callout") and not getattr(g, "called", 0):
+        g.overflow = list(getattr(g, "overflow", [])) + [f"callout {spec['callout']!r} matches no label on the diagram"]
+    elif spec.get("callout") and spec["family"] not in LABEL_IS_PART:
+        # root (iteration 97): a highlighted label needs a leader line drawn to ITS part's anchor, within LEADER_MAX px
+        co = str(spec["callout"]).lower()
+        anc = {k: v for k, v in (getattr(g, "anchors", {}) or {}).items() if _cmatch(k, co) or _cmatch(co, k)}
+        led = set(getattr(g, "leaders", set()))
+        r = getattr(g, "called_rect", None)
+        ok = False
+        for k, (ax, ay) in anc.items():
+            if k in led and r:
+                cx, cy = min(max(ax, r[0]), r[2]), min(max(ay, r[1]), r[3])
+                ok = ok or math.hypot(ax - cx, ay - cy) <= LEADER_MAX
+        if not ok:
+            g.overflow = list(getattr(g, "overflow", [])) + [f"callout {spec['callout']!r}: no leader line to its part within {LEADER_MAX}px"]
+    g.callout = None
+    if spec.get("note") and not spec.get("caption") and not _draws_note(spec["family"]):  # 18 Dec: the uniqueness line, for every family
+        g.text(240, 18, str(spec["note"])[:60], 11, SOFT, weight=700)
     cap = str(spec.get("caption") or "").strip()
     if cap:
         x0, y0, x1, _ = g.box if getattr(g, "box", None) else (0, 0, 480, 320)
@@ -1387,7 +1539,7 @@ from . import kit_measure  # noqa: E402,F401  -- measurement templates (vernier,
 from . import kit_mech2  # noqa: E402,F401  -- Phase 62 mechanics / gravitation / elasticity templates
 from . import kit_chem  # noqa: E402,F401  -- Chemistry families (RDKit skeletal, schemes, energy, boxes, MO, cells, titration ...)
 from . import kit_thermo  # noqa: E402,F401  -- Phase 62 batch 3: fluids, thermal, thermodynamics, kinetic theory, oscillations
-from . import kit_p12, kit_chem2, kit_chem3, kit_chem4  # noqa: E402,F401  -- Phase 62 template-first: EMI, AC, EM waves, wave optics, atoms, nuclei, semiconductors
+from . import kit_p12, kit_chem2, kit_chem3, kit_chem4, kit_math, kit_bio, kit_chem5, kit_chem6, kit_chem7, kit_chem8, kit_chem9, kit_math2, kit_phy10, kit_math3, kit_bio2, kit_bio3, kit_chem10, kit_bio4, kit_bio5, kit_bio6  # noqa: E402,F401  -- Phase 62 template-first: EMI, AC, EM waves, wave optics, atoms, nuclei, semiconductors
 from . import figgate  # noqa: E402,F401  -- Phase 62 figure number / curve / LaTeX-leak gates
 from . import geomgate  # noqa: E402,F401  -- Phase 62 geometry gate (root iteration 89): vectors to scale, card-tied geometry
 from . import figgate2  # noqa: E402,F401  -- root iteration 90: molecule identity, repel/attract, E vs B field type, sig-fig value

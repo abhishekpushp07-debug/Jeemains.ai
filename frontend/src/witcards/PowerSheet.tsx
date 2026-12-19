@@ -39,6 +39,10 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
   const h = useHues();
   const router = useRouter();
   const y = useSharedValue(0);
+  const f = card?.figure;
+  // 18 Dec: what the line says per kind; a drawn (kit) figure shows its own credit, and no credit means no line
+  const credit = !f ? "" : f.kind === "ai" ? "AI figure" : f.kind === "owned" ? `Image: ${f.source ?? "web"}` : f.kind === "kit" ? (f.credit ?? "").trim()
+    : [f.source, f.licence].filter(Boolean).join(" · ") ? `Figure: ${[f.source, f.licence].filter(Boolean).join(" · ")}` : "";
   const { height: winH } = useWindowDimensions();
   // JRN-710: it also closes with a swipe down (past 80 pt or a flick)
   const drag = Gesture.Pan().activeOffsetY(8)
@@ -79,13 +83,16 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
         <View style={styles.tag}>
           <Icon name="book" size={13} color={ink} strokeWidth={1.5} />
           <T testID="power-ncert-head" variant="eyebrow" style={{ color: ink }}>Source</T>
+          {card.beyond_ncert ? <T testID="power-beyond-ncert" variant="eyebrow" style={{ color: colors.onBrandTertiary }}>· Beyond NCERT</T> : null}
         </View>
         <T variant="caption" style={{ color: colors.textSecondary }}>{card.ncert}</T>
+        {card.not_in_neet ? <T testID="power-not-in-neet" variant="caption" style={{ color: colors.muted }}>Not in NEET 2026 syllabus</T> : null}
+        {card.source_line ? <T testID="power-source-line" variant="caption" style={{ color: colors.textSecondary }}>{card.source_line}</T> : null}
       </View> : null}
-      {card.figure?.url ? <Pressable testID="power-figure-credits" accessibilityRole="link" accessibilityLabel="Figure credits for this chapter"
+      {card.figure?.url && credit ? <Pressable testID="power-figure-credits" accessibilityRole="link" accessibilityLabel="Figure credits for this chapter"
         onPress={() => { onClose(); router.push(`/cards/credits/${card.chapter_id}`); }} style={styles.credits}>
         <Icon name="info" size={16} color={colors.textSecondary} />
-        <T variant="caption" style={{ color: colors.textSecondary }}>{card.figure.kind === "ai" ? "AI figure · Figure credits" : `Figure: ${[card.figure.source, card.figure.licence].filter(Boolean).join(" · ")} · Figure credits`}</T>
+        <T variant="caption" numberOfLines={2} style={[styles.creditText, { color: colors.textSecondary }]}>{`${credit} · Figure credits`}</T>
       </Pressable> : null}
       <Pressable testID="power-sheet-close" onPress={onClose} accessibilityRole="button" style={[styles.close, { borderColor: colors.borderStrong }]}>
         <T variant="label" style={{ color: colors.text }}>Done</T>
@@ -100,6 +107,7 @@ const styles = StyleSheet.create({
   back: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)" }, // the scrim, same in both themes
   root: { flex: 1 },
   credits: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 },
+  creditText: { flexShrink: 1 },
   source: { gap: 4, paddingVertical: 4 },
   block: { gap: 4 },
   // the same band as WitCardView's Labelled: padding and hairline taken back by negative margins

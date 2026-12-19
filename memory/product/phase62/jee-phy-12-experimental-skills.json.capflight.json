@@ -1,0 +1,1062 @@
+{
+"specs": {
+"Least Count calculation: LC = magnitude of 1 Main Scale Division / total Vernier scale divisions.": {
+"family": "vernier",
+"reading_mm": 0.0,
+"caption": "Vernier scale showing Least Count (LC) structure"
+},
+"Condition n VSD = (n-1) MSD implies LC = (1/n) MSD; standard LC is 0.1 mm.": {
+"family": "vernier",
+"reading_mm": 0.1,
+"caption": "Standard Vernier scale with LC = 0.1 mm"
+},
+"Total Reading formula: MSR + (Vernier Coinciding Division × LC) with consistent units (usually cm).": {
+"family": "vernier",
+"reading_mm": 20.4,
+"caption": "Total reading = MSR (2.0 cm) + VCD (4) * LC"
+},
+"Positive Zero Error: Vernier zero is right of Main zero; subtract error from observed reading.": {
+"family": "vernier",
+"reading_mm": 0.2,
+"caption": "Positive Zero Error: Vernier zero right of Main zero"
+},
+"Negative Zero Error: Vernier zero is left of Main zero; add absolute error to reading.": {
+"family": "vernier",
+"reading_mm": -0.2,
+"caption": "Negative Zero Error: Vernier zero left of Main zero"
+},
+"Pitch: Linear distance the screw advances on the main scale during one full circular rotation.": {
+"family": "screw_gauge",
+"reading_mm": 1.0,
+"pitch": 1.0,
+"divisions": 100,
+"caption": "Linear distance for one full rotation (Pitch = 1.0 mm)"
+},
+"Least Count: Pitch divided by total number of divisions on the circular scale (usually 0.01mm).": {
+"family": "screw_gauge",
+"reading_mm": 0.01,
+"pitch": 1.0,
+"divisions": 100,
+"caption": "Screw gauge LC = Pitch / 100 divisions = 0.01 mm"
+},
+"Total Reading: Linear Scale Reading (LSR) + (Circular Scale Reading × LC) after checking for errors.": {
+"family": "screw_gauge",
+"reading_mm": 3.27,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Total reading = LSR (3.0 mm) + CSR (27) * LC"
+},
+"Positive Zero Error: Circular zero is below the reference line; subtract error from reading.": {
+"family": "screw_gauge",
+"reading_mm": 0.04,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Positive Zero Error: Circular zero below reference line"
+},
+"Negative Zero Error: Circular zero is above the reference line; add absolute error to reading.": {
+"family": "screw_gauge",
+"reading_mm": -0.04,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Negative Zero Error: Circular zero above reference line"
+},
+"Total energy decay: Energy E(t) = E0 exp(-λt) because amplitude A(t) = A0 exp(-λt/2).": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "E (J)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10*exp(-0.4*x)",
+"label": "E = E0 exp(-λt)"
+}
+],
+"caption": "Exponential decay of total energy in damped oscillation"
+},
+"Energy-Amplitude relation: Energy is proportional to the square of amplitude (E ∝ A²).": {
+"family": "graph",
+"x": {
+"label": "A (m)",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "E (J)",
+"min": 0,
+"max": 16
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "E ∝ A²"
+}
+],
+"caption": "Energy-Amplitude relation (Parabolic Curve)"
+},
+"Linearity check: A plot of An² versus number of oscillations n yields a decaying exponential.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "An²",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*exp(-0.2*x)",
+"label": "An² vs n"
+}
+],
+"caption": "Linearity check of amplitude decay vs oscillations"
+},
+"Damping causes: Energy is dissipated via air drag, friction at suspension, and string inelasticity.": {
+"family": "pendulum",
+"angle": 20,
+"L": 1.0,
+"g": 9.8,
+"caption": "Damped pendulum showing mg, T, and restoring force"
+},
+"Load-Extension graph: Linear slope (Δl/ΔM) used to calculate Y to minimize individual reading errors.": {
+"family": "graph",
+"x": {
+"label": "M (kg)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Δl (mm)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "2*x",
+"label": "Slope = Δl/ΔM"
+}
+],
+"caption": "Load-extension graph for Young's Modulus calculation"
+},
+"Detergent effect: Adding soap reduces surface tension, leading to a visible drop in capillary height.": {
+"family": "graph",
+"x": {
+"label": "Liquid",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "h (cm)",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 10,
+"label": "Water"
+},
+{
+"x": 2,
+"y": 6,
+"label": "Soap"
+}
+],
+"caption": "Effect of detergent on capillary height"
+},
+"Verticality error: If the tube is inclined at α, observed height increases to h/cos α.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "h"
+},
+{
+"deg": 60,
+"mag": 5.77,
+"label": "h'"
+}
+],
+"caption": "Verticality error: tube inclined at α = 30°"
+},
+"Terminal velocity: Constant speed v attained when weight, buoyancy, and viscous drag reach equilibrium.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 270,
+"mag": 10,
+"label": "mg"
+},
+{
+"deg": 90,
+"mag": 3,
+"label": "B"
+},
+{
+"deg": 90,
+"mag": 7,
+"label": "f"
+}
+],
+"caption": "Terminal velocity forces: weight, buoyancy, and drag"
+},
+"Viscosity formula: η = [2 r² (σ - ρ) g] / (9v); v is the terminal velocity.": {
+"family": "graph",
+"x": {
+"label": "r² (mm²)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "v (m/s)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "x",
+"label": "v ∝ r²"
+}
+],
+"caption": "Terminal velocity vs square of radius for viscosity"
+},
+"Wavelength and speed: λ = 2(l2 - l1); v = νλ = 2ν(l2 - l1).": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "l (m)",
+"min": 0,
+"max": 1
+},
+"points": [
+{
+"x": 1,
+"y": 0.16,
+"label": "l1 = λ/4"
+},
+{
+"x": 2,
+"y": 0.48,
+"label": "l2 = 3λ/4"
+}
+],
+"caption": "Resonance column positions for speed of sound"
+},
+"Equilibrium temperature: The final steady temperature t3 reached after continuous stirring of the mixture.": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "T (°C)",
+"min": 20,
+"max": 100
+},
+"curves": [
+{
+"fn": "25+75*exp(-0.1*x)",
+"label": "Newton's Law"
+}
+],
+"caption": "Cooling curve reaching equilibrium temperature"
+},
+"Optimal Sensitivity: Null point should be near the center (30-70 cm) to minimize measurement error.": {
+"family": "graph",
+"x": {
+"label": "l (cm)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Sensitivity",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "4*(x/100)*(1-x/100)",
+"label": "Max at 50cm"
+}
+],
+"caption": "Meter Bridge sensitivity peak at the center"
+},
+"Ohm's Law: V = IR; potential difference across a conductor is proportional to current at constant temperature.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"side": "bottom",
+"label": "E"
+},
+{
+"type": "resistor",
+"side": "top",
+"label": "R"
+},
+{
+"type": "ammeter",
+"side": "right",
+"label": "A"
+},
+{
+"type": "switch",
+"side": "left",
+"closed": true
+}
+],
+"caption": "Basic circuit for verifying Ohm's Law"
+},
+"Resistance via Graph: Slope of V vs I graph is R; V/I is constant for ohmic conductors.": {
+"family": "graph",
+"x": {
+"label": "I (A)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "V (V)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "2*x",
+"label": "Slope = R"
+}
+],
+"caption": "V vs I graph for determining Ohmic resistance"
+},
+"Figure of Merit (k): Current required for unit deflection; k = E / [(R + G)θ].": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"side": "bottom",
+"label": "E"
+},
+{
+"type": "resistor",
+"side": "top",
+"label": "R"
+},
+{
+"type": "galvanometer",
+"side": "right",
+"label": "G"
+}
+],
+"caption": "Circuit for Figure of Merit (k) measurement"
+},
+"Concave Mirror: Real images formed for u > f; f is half the radius of curvature.": {
+"family": "optics",
+"element": "concave_mirror",
+"u": 1.5,
+"h": 1.0,
+"caption": "Real image formation in concave mirror (u > f)"
+},
+"u-v Graph: Rectangular hyperbola; the point where u = v = 2f determines f.": {
+"family": "graph",
+"x": {
+"label": "u (cm)",
+"min": 10,
+"max": 60
+},
+"y": {
+"label": "v (cm)",
+"min": 0,
+"max": 60
+},
+"curves": [
+{
+"fn": "20*x/(x-20)",
+"label": "u-v curve"
+}
+],
+"caption": "u-v graph for a lens forming a rectangular hyperbola"
+},
+"1/u vs 1/v Graph: Straight line with intercepts equal to 1/f on both axes.": {
+"family": "graph",
+"x": {
+"label": "1/u (cm⁻¹)",
+"min": 0,
+"max": 0.2
+},
+"y": {
+"label": "1/v (cm⁻¹)",
+"min": 0,
+"max": 0.2
+},
+"curves": [
+{
+"fn": "0.1-x",
+"label": "Intercept = 1/f"
+}
+],
+"caption": "1/u vs 1/v graph for focal length calculation"
+},
+"Prism Deviation: δ = i + e - A; δ is the angle between incident and emergent rays.": {
+"family": "optics",
+"element": "prism",
+"i": 45.0,
+"n": 1.5,
+"caption": "Ray deviation through a prism: δ = i + e - A"
+},
+"Minimum Deviation (δm): Occurs when i = e and the ray inside is parallel to base.": {
+"family": "optics",
+"element": "prism",
+"i": 48.6,
+"n": 1.5,
+"caption": "Minimum deviation condition: ray parallel to base"
+},
+"δ-i Curve: U-shaped graph showing a single minimum point at the angle of minimum deviation.": {
+"family": "graph",
+"x": {
+"label": "i (°)",
+"min": 30,
+"max": 70
+},
+"y": {
+"label": "δ (°)",
+"min": 30,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.05*(x-48.6)**2+37",
+"label": "δ-i curve"
+}
+],
+"caption": "U-shaped δ-i curve showing minimum deviation δm"
+},
+"Threshold (Knee) Voltage: Voltage where forward current starts increasing rapidly (~0.7V for Si).": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 1.2
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.1*(exp(10*(x-0.7))-1)",
+"label": "Knee at 0.7V"
+}
+],
+"caption": "Forward characteristics showing Knee Voltage"
+},
+"I-V Characteristics: Non-linear; dynamic resistance varies as the reciprocal of the graph's slope.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 20
+},
+"curves": [
+{
+"fn": "exp(1.5*x)",
+"label": "Slope = 1/rd"
+}
+],
+"caption": "Non-linear I-V characteristics for dynamic resistance"
+},
+"Protective Resistance: Series resistor limits current to prevent exceeding the diode's power rating Pz.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"side": "bottom",
+"label": "E"
+},
+{
+"type": "resistor",
+"side": "top",
+"label": "R"
+},
+{
+"type": "battery",
+"side": "right",
+"reverse": true,
+"label": "Zener"
+}
+],
+"caption": "Protective series resistance R in Zener circuit"
+},
+"Zener Circuit: Zener is always connected in reverse bias for its specific voltage-regulating function.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"side": "bottom",
+"label": "Vin"
+},
+{
+"type": "resistor",
+"side": "top",
+"label": "R"
+},
+{
+"type": "battery",
+"side": "right",
+"reverse": true,
+"label": "Zener"
+}
+],
+"caption": "Zener connected in reverse bias for regulation"
+},
+"Diode: Two terminals; conducts in one direction only; does not emit light.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"side": "bottom",
+"label": "E"
+},
+{
+"type": "battery",
+"side": "top",
+"label": "D"
+},
+{
+"type": "bulb",
+"side": "right"
+}
+],
+"caption": "Diode conducting in a bulb circuit"
+},
+"Ratchet function: Ensures uniform pressure and prevents over-tightening by clicking when contact is established.": {
+"family": "screw_gauge",
+"reading_mm": 0.5,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Ratchet mechanism ensures uniform measurement pressure"
+},
+"Verification of v: Ensure velocity is constant by checking t2 = 2t1 for equidistant markers.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "v (m/s)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6",
+"label": "v = constant"
+}
+],
+"caption": "Checking uniform velocity: t2 = 2t1 for markers"
+},
+"Temperature correction: v_t = v_0 (1 + t/546) approx; sound speed increases with air temperature.": {
+"family": "graph",
+"x": {
+"label": "t (°C)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "v (m/s)",
+"min": 330,
+"max": 365
+},
+"curves": [
+{
+"fn": "331.5 + 0.6*x",
+"label": "v_t"
+}
+],
+"caption": "Sound speed increases linearly with air temperature"
+},
+"Resonance peak: Maximum intensity occurs when tuning fork frequency matches the column's natural frequency.": {
+"family": "graph",
+"x": {
+"label": "f (Hz)",
+"min": 400,
+"max": 600
+},
+"y": {
+"label": "I",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10/(1+(x-512)**2/100)",
+"label": "Resonance"
+}
+],
+"caption": "Maximum intensity at resonance frequency f = 512 Hz"
+},
+"Meter Bridge Principle: Operates on Wheatstone bridge balanced condition; R/S = l / (100 - l).": {
+"family": "meter_bridge",
+"R": "R",
+"S": "S",
+"l": 40,
+"caption": "Meter Bridge balance: R/S = l/(100-l)"
+},
+"Resistivity calculation: ρ = S × (πr²) / L; requires wire length L and radius r.": {
+"family": "screw_gauge",
+"reading_mm": 0.45,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Measuring wire radius r for resistivity calculation"
+},
+"End Resistance Error: Resistance at copper strip junctions; corrected by interchanging R and S.": {
+"family": "meter_bridge",
+"R": "S",
+"S": "R",
+"l": 55,
+"caption": "Interchanging R and S to correct for end resistance"
+},
+"Jockey handling: Slide gently; do not rub, as it alters wire cross-section and resistance uniformity.": {
+"family": "meter_bridge",
+"R": "R",
+"S": "S",
+"l": 50,
+"caption": "Sliding jockey gently to maintain wire uniformity"
+},
+"Heating Error: Excessive current changes resistance; keep the key open between measurements.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"side": "bottom"
+},
+{
+"type": "resistor",
+"label": "R",
+"side": "top"
+},
+{
+"type": "switch",
+"label": "K",
+"side": "right",
+"closed": false
+}
+],
+"caption": "Keeping switch K open to prevent heating errors"
+},
+"Resistance per unit length: Total resistance R divided by the length of the wire l.": {
+"family": "graph",
+"x": {
+"label": "l (cm)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "R (Ω)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "0.1*x",
+"label": "R vs l"
+}
+],
+"caption": "Linear relationship between resistance and wire length"
+},
+"Half-deflection method: Galvanometer resistance G = (R·S) / (R - S).": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "galvanometer",
+"label": "G"
+}
+],
+[
+{
+"type": "resistor",
+"label": "S"
+}
+]
+],
+"external": [
+{
+"type": "battery",
+"label": "E"
+},
+{
+"type": "resistor",
+"label": "R"
+}
+],
+"labels": [
+"Ig",
+"Is"
+],
+"caption": "Half-deflection method: G and S in parallel"
+},
+"Experimental sequence: First find θ with R; then close shunt S to get θ/2.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "galvanometer",
+"label": "G"
+}
+],
+[
+{
+"type": "resistor",
+"label": "S"
+},
+{
+"type": "switch",
+"label": "K2",
+"closed": true
+}
+]
+],
+"external": [
+{
+"type": "battery",
+"label": "E"
+},
+{
+"type": "resistor",
+"label": "R"
+}
+],
+"caption": "Closing shunt key K2 to find half-deflection point"
+},
+"High Resistance constraint: R must be much larger than G to keep current constant.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"side": "bottom"
+},
+{
+"type": "resistor",
+"label": "R=10kΩ",
+"side": "top"
+},
+{
+"type": "galvanometer",
+"label": "G",
+"side": "left"
+}
+],
+"caption": "Using High Resistance R >> G for current stability"
+},
+"Safety: Always insert high R before closing the battery key to prevent coil damage.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"side": "bottom"
+},
+{
+"type": "resistor",
+"label": "High R",
+"side": "top"
+},
+{
+"type": "switch",
+"label": "K",
+"side": "right",
+"closed": false
+}
+],
+"caption": "Safety: High R connected before closing battery key K"
+},
+"Refractive Index: n = sin[(A + δm)/2] / sin(A/2); requires δm and prism angle A.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Refractive index n determined by prism deviation"
+},
+"Ray Tracing: Use pins separated by 10cm to define incident and emergent ray directions precisely.": {
+"family": "optics",
+"element": "prism",
+"i": 30,
+"n": 1.5,
+"caption": "Tracing incident and emergent rays with pins"
+},
+"Voltage Regulation: In reverse breakdown, Zener voltage remains constant despite large current variations.": {
+"family": "graph",
+"x": {
+"label": "I (mA)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "V (V)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6.2",
+"label": "V_z"
+}
+],
+"caption": "Voltage Regulation: Constant voltage across Zener diode"
+},
+"Capacitor: Two terminals; blocks DC; shows a momentary deflection on a multimeter.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"side": "bottom"
+},
+{
+"type": "capacitor",
+"label": "C",
+"side": "top"
+},
+{
+"type": "resistor",
+"label": "R",
+"side": "left"
+},
+{
+"type": "switch",
+"side": "right",
+"closed": true
+}
+],
+"caption": "Capacitor behavior in a DC circuit"
+},
+"Unknown Resistance: S = R × (100 - l) / l where l is the balance length.": {
+"family": "circuit",
+"layout": "meter_bridge",
+"R": "R = 2 Ω",
+"S": "S",
+"l": 40,
+"caption": "Meter bridge setup to find unknown resistance S"
+},
+"Forward Bias: P-side at higher potential; current increases exponentially after the threshold voltage.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.5*(exp(7*x)-1)",
+"label": "Forward Bias"
+}
+],
+"caption": "I-V curve for a p-n junction in forward bias"
+}
+},
+"report": {
+"template_planned": 49,
+"spec_written": 49,
+"code_ok": 40,
+"judged_ok": 56,
+"ideas": 92,
+"template_coverage_after": 0.609,
+"memo_reused": 0,
+"second_pass_added": 20,
+"memo_skipped_failed": 0
+},
+"why": {
+"Balancing equation: Unknown mass M2 = (M1 × l1) / l2 where l are distances from CG.": "Plots decay curve instead of balancing masses.",
+"Parallax removal: Coincide object pin's image with search pin; no relative shift when eye moves sideways.": "Optical ray diagram incorrectly shows virtual image formation instead of parallax setup.",
+"Forward Bias: P-side at higher potential; current increases exponentially after the threshold voltage.": "Battery polarity is reversed for forward bias.",
+"Reverse Bias: N-side at higher potential; characterized by a very small reverse saturation current.": "Battery polarity is incorrect for reverse bias.",
+"Wire non-uniformity: Measure diameter at two perpendicular positions to calculate the mean cross-sectional area.": "Diagram shows screw gauge reading instead of wire cross-section non-uniformity."
+},
+"figplan": {
+"Least Count calculation: LC = magnitude of 1 Main Scale Division / total Vernier scale divisions.": "vernier",
+"Condition n VSD = (n-1) MSD implies LC = (1/n) MSD; standard LC is 0.1 mm.": "vernier",
+"Total Reading formula: MSR + (Vernier Coinciding Division × LC) with consistent units (usually cm).": "vernier",
+"Positive Zero Error: Vernier zero is right of Main zero; subtract error from observed reading.": "vernier",
+"Negative Zero Error: Vernier zero is left of Main zero; add absolute error to reading.": "vernier",
+"Jaws and Strip functions: Lower for external, upper for internal, and strip for depth measurements.": "photo:vernier calipers",
+"Density determination: Measure mass m, length l, breadth b, height h; compute ρ = m/(l·b·h).": "concept",
+"Pitch: Linear distance the screw advances on the main scale during one full circular rotation.": "screw_gauge",
+"Least Count: Pitch divided by total number of divisions on the circular scale (usually 0.01mm).": "screw_gauge",
+"Total Reading: Linear Scale Reading (LSR) + (Circular Scale Reading × LC) after checking for errors.": "screw_gauge",
+"Positive Zero Error: Circular zero is below the reference line; subtract error from reading.": "screw_gauge",
+"Negative Zero Error: Circular zero is above the reference line; add absolute error to reading.": "screw_gauge",
+"Ratchet function: Ensures uniform pressure and prevents over-tightening by clicking when contact is established.": "screw_gauge",
+"Wire non-uniformity: Measure diameter at two perpendicular positions to calculate the mean cross-sectional area.": "concept",
+"Total energy decay: Energy E(t) = E0 exp(-λt) because amplitude A(t) = A0 exp(-λt/2).": "graph",
+"Energy-Amplitude relation: Energy is proportional to the square of amplitude (E ∝ A²).": "graph",
+"Linearity check: A plot of An² versus number of oscillations n yields a decaying exponential.": "graph",
+"Damping causes: Energy is dissipated via air drag, friction at suspension, and string inelasticity.": "pendulum",
+"Principle of Moments: Clockwise torque equals anticlockwise torque about the fulcrum in equilibrium.": "photo:metre scale balance",
+"Balancing equation: Unknown mass M2 = (M1 × l1) / l2 where l are distances from CG.": "web:https://github.com/openstax/osbooks-university-physics-bundle/blob/main/modules/m58340/index.cnxml",
+"Centre of Gravity (CG): The balance point of the isolated scale; usually near 50cm mark.": "concept",
+"Torque equilibrium: Sum of gravitational moments about any point is zero for a horizontal scale.": "concept",
+"Young's Modulus formula: Y = (MgL) / (πr²l) where l is the measured extension.": "photo:Searle apparatus",
+"Load-Extension graph: Linear slope (Δl/ΔM) used to calculate Y to minimize individual reading errors.": "graph",
+"Reference wire: Parallel wire of same material compensates for thermal expansion and support yielding.": "concept",
+"Capillary rise formula: T = (r h ρ g) / (2 cos θ); for water, θ ≈ 0.": "concept",
+"Meniscus weight correction: More precise T = 1/2 ρ g r (h + r/3) for narrow tubes.": "concept",
+"Measurement protocol: Height h is measured from the lowest point of the concave meniscus.": "concept",
+"Detergent effect: Adding soap reduces surface tension, leading to a visible drop in capillary height.": "graph",
+"Verticality error: If the tube is inclined at α, observed height increases to h/cos α.": "vectors",
+"Cleanliness: Traces of grease or oil drastically lower T; tubes must be rinsed with caustic soda.": "concept",
+"Terminal velocity: Constant speed v attained when weight, buoyancy, and viscous drag reach equilibrium.": "vectors",
+"Viscosity formula: η = [2 r² (σ - ρ) g] / (9v); v is the terminal velocity.": "graph",
+"Verification of v: Ensure velocity is constant by checking t2 = 2t1 for equidistant markers.": "graph",
+"First resonance: Occurs at length l1 + e = λ/4 (Fundamental mode).": "concept",
+"Second resonance: Occurs at length l2 + e = 3λ/4 (First overtone).": "concept",
+"Wavelength and speed: λ = 2(l2 - l1); v = νλ = 2ν(l2 - l1).": "graph",
+"End correction: e ≈ 0.6r where r is the internal radius of the resonance tube.": "photo:resonance tube end",
+"Tuning fork setup: Vibrate prongs vertically 1cm above the tube to drive the air column.": "concept",
+"Temperature correction: v_t = v_0 (1 + t/546) approx; sound speed increases with air temperature.": "graph",
+"Resonance peak: Maximum intensity occurs when tuning fork frequency matches the column's natural frequency.": "graph",
+"Method of Mixtures: Heat lost by hot solid equals heat gained by liquid plus calorimeter.": "concept",
+"Equation: m3·so·(t2 - t3) = (m2 - m1)·s·(t3 - t1) + m1·s1·(t3 - t1).": "concept",
+"Water Equivalent: Mass of water having the same heat capacity as the calorimeter (m1s1/s_w).": "concept",
+"Systematic errors: Minimize radiation loss by using an insulating jacket and a polished calorimeter surface.": "concept",
+"Equilibrium temperature: The final steady temperature t3 reached after continuous stirring of the mixture.": "graph",
+"Meter Bridge Principle: Operates on Wheatstone bridge balanced condition; R/S = l / (100 - l).": "meter_bridge",
+"Unknown Resistance: S = R × (100 - l) / l where l is the balance length.": "circuit",
+"Resistivity calculation: ρ = S × (πr²) / L; requires wire length L and radius r.": "screw_gauge",
+"Optimal Sensitivity: Null point should be near the center (30-70 cm) to minimize measurement error.": "graph",
+"End Resistance Error: Resistance at copper strip junctions; corrected by interchanging R and S.": "meter_bridge",
+"Jockey handling: Slide gently; do not rub, as it alters wire cross-section and resistance uniformity.": "meter_bridge",
+"Ohm's Law: V = IR; potential difference across a conductor is proportional to current at constant temperature.": "circuit",
+"Resistance via Graph: Slope of V vs I graph is R; V/I is constant for ohmic conductors.": "graph",
+"Circuit Topology: Ammeter in series, Voltmeter in parallel; check polarities of all meters.": "concept",
+"Heating Error: Excessive current changes resistance; keep the key open between measurements.": "circuit",
+"Resistance per unit length: Total resistance R divided by the length of the wire l.": "graph",
+"Half-deflection method: Galvanometer resistance G = (R·S) / (R - S).": "circuit",
+"Figure of Merit (k): Current required for unit deflection; k = E / [(R + G)θ].": "circuit",
+"Experimental sequence: First find θ with R; then close shunt S to get θ/2.": "circuit",
+"High Resistance constraint: R must be much larger than G to keep current constant.": "circuit",
+"Safety: Always insert high R before closing the battery key to prevent coil damage.": "circuit",
+"Parallax removal: Coincide object pin's image with search pin; no relative shift when eye moves sideways.": "concept",
+"Index correction: Difference between scale distance and actual distance between pin tip and mirror/lens.": "concept",
+"Concave Mirror: Real images formed for u > f; f is half the radius of curvature.": "optics",
+"Lens Formula: 1/f = 1/v - 1/u; use Cartesian sign convention (u is negative).": "concept",
+"u-v Graph: Rectangular hyperbola; the point where u = v = 2f determines f.": "graph",
+"1/u vs 1/v Graph: Straight line with intercepts equal to 1/f on both axes.": "graph",
+"Conjugate Foci: Points where object and image positions are interchangeable for the same focal length.": "concept",
+"Prism Deviation: δ = i + e - A; δ is the angle between incident and emergent rays.": "optics",
+"Minimum Deviation (δm): Occurs when i = e and the ray inside is parallel to base.": "optics",
+"Refractive Index: n = sin[(A + δm)/2] / sin(A/2); requires δm and prism angle A.": "optics",
+"δ-i Curve: U-shaped graph showing a single minimum point at the angle of minimum deviation.": "graph",
+"Ray Tracing: Use pins separated by 10cm to define incident and emergent ray directions precisely.": "optics",
+"Refractive Index: μ = Real Thickness / Apparent Thickness = (a3 - a1) / (a3 - a2).": "photo:travelling microscope",
+"Vertical measurement: a1 = paper mark, a2 = mark through slab, a3 = lycopodium on top.": "concept",
+"Focusing limit: Microscope must be moved in one direction only to eliminate back-lash error.": "concept",
+"Forward Bias: P-side at higher potential; current increases exponentially after the threshold voltage.": "graph",
+"Reverse Bias: N-side at higher potential; characterized by a very small reverse saturation current.": "concept",
+"Threshold (Knee) Voltage: Voltage where forward current starts increasing rapidly (~0.7V for Si).": "graph",
+"I-V Characteristics: Non-linear; dynamic resistance varies as the reciprocal of the graph's slope.": "graph",
+"Zener Breakdown: High electric field across narrow depletion layer strips electrons from the valence band.": "concept",
+"Voltage Regulation: In reverse breakdown, Zener voltage remains constant despite large current variations.": "graph",
+"Protective Resistance: Series resistor limits current to prevent exceeding the diode's power rating Pz.": "circuit",
+"Zener Circuit: Zener is always connected in reverse bias for its specific voltage-regulating function.": "circuit",
+"Avalanche vs Zener: Zener happens in thin layers (<6V); Avalanche in wider layers at high voltages.": "concept",
+"Resistor: Two terminals; conducts in both directions; identified by color-coded bands.": "concept",
+"Capacitor: Two terminals; blocks DC; shows a momentary deflection on a multimeter.": "circuit",
+"Diode: Two terminals; conducts in one direction only; does not emit light.": "circuit",
+"LED: Two terminals; emits light only when forward biased; long lead is usually positive.": "concept",
+"Transistor: Three terminals; conducts between base and emitter/collector in specific bias modes.": "concept",
+"IC (Integrated Circuit): Multi-terminal black rectangular chip containing complex internal circuits.": "photo:IC chip"
+},
+"sp_tried": {
+"Jaws and Strip functions: Lower for external, upper for internal, and strip for depth measurements.": "03dcb4b057",
+"Density determination: Measure mass m, length l, breadth b, height h; compute ρ = m/(l·b·h).": "03dcb4b057",
+"Wire non-uniformity: Measure diameter at two perpendicular positions to calculate the mean cross-sectional area.": "03dcb4b057",
+"Principle of Moments: Clockwise torque equals anticlockwise torque about the fulcrum in equilibrium.": "03dcb4b057",
+"Balancing equation: Unknown mass M2 = (M1 × l1) / l2 where l are distances from CG.": "03dcb4b057",
+"Centre of Gravity (CG): The balance point of the isolated scale; usually near 50cm mark.": "03dcb4b057",
+"Torque equilibrium: Sum of gravitational moments about any point is zero for a horizontal scale.": "03dcb4b057",
+"Young's Modulus formula: Y = (MgL) / (πr²l) where l is the measured extension.": "03dcb4b057",
+"Reference wire: Parallel wire of same material compensates for thermal expansion and support yielding.": "03dcb4b057",
+"Capillary rise formula: T = (r h ρ g) / (2 cos θ); for water, θ ≈ 0.": "03dcb4b057",
+"Meniscus weight correction: More precise T = 1/2 ρ g r (h + r/3) for narrow tubes.": "03dcb4b057",
+"Measurement protocol: Height h is measured from the lowest point of the concave meniscus.": "03dcb4b057",
+"Cleanliness: Traces of grease or oil drastically lower T; tubes must be rinsed with caustic soda.": "03dcb4b057",
+"First resonance: Occurs at length l1 + e = λ/4 (Fundamental mode).": "03dcb4b057",
+"Second resonance: Occurs at length l2 + e = 3λ/4 (First overtone).": "03dcb4b057",
+"End correction: e ≈ 0.6r where r is the internal radius of the resonance tube.": "03dcb4b057",
+"Tuning fork setup: Vibrate prongs vertically 1cm above the tube to drive the air column.": "03dcb4b057",
+"Method of Mixtures: Heat lost by hot solid equals heat gained by liquid plus calorimeter.": "03dcb4b057",
+"Equation: m3·so·(t2 - t3) = (m2 - m1)·s·(t3 - t1) + m1·s1·(t3 - t1).": "03dcb4b057",
+"Water Equivalent: Mass of water having the same heat capacity as the calorimeter (m1s1/s_w).": "03dcb4b057",
+"Systematic errors: Minimize radiation loss by using an insulating jacket and a polished calorimeter surface.": "03dcb4b057",
+"Circuit Topology: Ammeter in series, Voltmeter in parallel; check polarities of all meters.": "03dcb4b057",
+"Parallax removal: Coincide object pin's image with search pin; no relative shift when eye moves sideways.": "03dcb4b057",
+"Index correction: Difference between scale distance and actual distance between pin tip and mirror/lens.": "03dcb4b057",
+"Lens Formula: 1/f = 1/v - 1/u; use Cartesian sign convention (u is negative).": "03dcb4b057",
+"Conjugate Foci: Points where object and image positions are interchangeable for the same focal length.": "03dcb4b057",
+"Refractive Index: μ = Real Thickness / Apparent Thickness = (a3 - a1) / (a3 - a2).": "03dcb4b057",
+"Vertical measurement: a1 = paper mark, a2 = mark through slab, a3 = lycopodium on top.": "03dcb4b057",
+"Focusing limit: Microscope must be moved in one direction only to eliminate back-lash error.": "03dcb4b057",
+"Reverse Bias: N-side at higher potential; characterized by a very small reverse saturation current.": "03dcb4b057",
+"Zener Breakdown: High electric field across narrow depletion layer strips electrons from the valence band.": "03dcb4b057",
+"Avalanche vs Zener: Zener happens in thin layers (<6V); Avalanche in wider layers at high voltages.": "03dcb4b057",
+"Resistor: Two terminals; conducts in both directions; identified by color-coded bands.": "03dcb4b057",
+"LED: Two terminals; emits light only when forward biased; long lead is usually positive.": "03dcb4b057",
+"Transistor: Three terminals; conducts between base and emitter/collector in specific bias modes.": "03dcb4b057",
+"IC (Integrated Circuit): Multi-terminal black rectangular chip containing complex internal circuits.": "03dcb4b057"
+},
+"famkey": "03dcb4b057",
+"web": {
+"Density determination: Measure mass m, length l, breadth b, height h; compute ρ = m/(l·b·h).": null,
+"Wire non-uniformity: Measure diameter at two perpendicular positions to calculate the mean cross-sectional area.": null,
+"Balancing equation: Unknown mass M2 = (M1 × l1) / l2 where l are distances from CG.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-university-physics-bundle/blob/main/modules/m58340/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, University Physics Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-university-physics-bundle/main/media/CNX_UPhysics_12_01_FBDcar2.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-university-physics-bundle/main/media/CNX_UPhysics_12_01_FBDcar2.jpg",
+"title": "Conditions for Static Equilibrium. The equivalent free-body diagram for the car; the pivot is clearly indicated. Figure is the schematics that shows the mass di",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Centre of Gravity (CG): The balance point of the isolated scale; usually near 50cm mark.": null
+}
+}

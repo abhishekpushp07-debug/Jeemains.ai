@@ -1,0 +1,672 @@
+{
+"specs": {
+"Arithmetic growth example: A root elongating at a constant rate.": {
+"family": "graph",
+"x": {
+"label": "Time (h)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Length (mm)",
+"min": 0,
+"max": 30
+},
+"curves": [
+{
+"fn": "2*x + 5",
+"label": "Root growth"
+}
+],
+"caption": "Root elongation at a constant rate"
+},
+"The arithmetic growth curve is linear when plotting length against time.": {
+"family": "graph",
+"x": {
+"label": "Time (t)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Length (L)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "1.5*x + 1",
+"label": "Linear curve"
+}
+],
+"caption": "Linear plot of arithmetic growth"
+},
+"Arithmetic growth equation: Lt = L0 + rt (Lt is length at time t).": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Lt",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "2*x + 2",
+"label": "Lt = L0 + rt"
+}
+],
+"caption": "Arithmetic growth equation: Lt = L0 + rt"
+},
+"Arithmetic growth: Following mitosis, only one daughter cell continues dividing while the other matures.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "L",
+"min": 0,
+"max": 20
+},
+"curves": [
+{
+"fn": "1.5*x+2",
+"label": "L_t = L_0 + rt"
+}
+]
+},
+"Geometric growth: Both daughter cells retain the ability to divide following mitotic division.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "W",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "2*exp(0.6*x)",
+"label": "W_1 = W_0 e^{rt}"
+}
+]
+},
+"Growth rate is defined as the increased growth measured per unit time.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "L",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "5+2*x",
+"label": "Arithmetic growth: Lt = L0 + rt"
+}
+]
+},
+"Discovery of all five major PGR groups was accidental rather than planned.": {
+"family": "timeline",
+"events": [
+{
+"t": "1880",
+"label": "Auxin (Darwin)"
+},
+{
+"t": "1910",
+"label": "Ethylene (Cousins)"
+},
+{
+"t": "1926",
+"label": "Gibberellins (Kurosawa)"
+},
+{
+"t": "1955",
+"label": "Cytokinins (Skoog)"
+},
+{
+"t": "1963",
+"label": "ABA (Addicott)"
+}
+],
+"caption": "Chronology of accidental PGR discoveries"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 11,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 92,
+"template_coverage_after": 0.065,
+"memo_reused": 0,
+"second_pass_added": 3,
+"memo_skipped_failed": 0
+},
+"why": {
+"Meristematic cells: Rich in protoplasm, large conspicuous nuclei, and thin cellulosic primary walls.": "Meristematic cells should lack large vacuoles, not show one.",
+"Elongation phase: Characterized by increased vacuolation, cell enlargement, and new cell wall deposition.": "Elongation phase should show increased vacuolation, identical to #0.",
+"Maturation phase: Cells attain maximal size with significant wall thickening and protoplasmic modifications.": "Maturation phase should show wall thickening, identical to #0."
+},
+"figplan": {
+"Growth is an irreversible permanent increase in size of an organ, part, or individual cell.": "concept",
+"Biological growth is metabolic (anabolic and catabolic) and occurs at the expense of energy.": "concept",
+"Expansion of a leaf constitutes growth, whereas swelling of wood by water absorption does not.": "concept",
+"Plants possess indeterminate growth, meaning they retain capacity for unlimited growth throughout their life.": "concept",
+"Unlimited growth is due to meristems, where cells divide and self-perpetuate.": "concept",
+"Open form of growth: New cells are continuously added to the plant body by meristems.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"Primary growth: Root and shoot apical meristems cause elongation of the plant along its axis.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"Secondary growth: Lateral meristems (vascular and cork cambium) increase the girth of organs.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66597/index.cnxml",
+"Secondary growth occurs specifically in dicotyledonous plants and gymnosperms.": "concept",
+"At a cellular level, growth is principally a consequence of increased protoplasm amount.": "concept",
+"Growth is measured via proportional parameters: weight, length, area, volume, or cell number.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"Maize root apical meristem can produce more than 17,500 new cells per hour.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"Watermelon cells can increase in size by up to 350,000 times.": "concept",
+"Pollen tube growth is measured by increase in length.": "concept",
+"Growth of a dorsiventral leaf is measured by increase in surface area.": "concept",
+"The three sequential phases of growth are meristematic, elongation, and maturation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"Meristematic cells: Rich in protoplasm, large conspicuous nuclei, and thin cellulosic primary walls.": "concept",
+"Abundant plasmodesmatal connections are characteristic of cells in the meristematic phase.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"Elongation phase: Characterized by increased vacuolation, cell enlargement, and new cell wall deposition.": "concept",
+"Maturation phase: Cells attain maximal size with significant wall thickening and protoplasmic modifications.": "concept",
+"Growth rate is defined as the increased growth measured per unit time.": "graph",
+"Arithmetic growth: Following mitosis, only one daughter cell continues dividing while the other matures.": "graph",
+"Arithmetic growth example: A root elongating at a constant rate.": "graph",
+"The arithmetic growth curve is linear when plotting length against time.": "graph",
+"Arithmetic growth equation: Lt = L0 + rt (Lt is length at time t).": "graph",
+"Geometric growth: Both daughter cells retain the ability to divide following mitotic division.": "graph",
+"Geometric growth initial stage: The lag phase, where growth is initially slow.": "concept",
+"Log or exponential phase: Rapid growth where both progeny cells continue dividing.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66690/index.cnxml",
+"Stationary phase: Growth slows down due to limited nutrient supply.": "concept",
+"A sigmoid (S-curve) is characteristic of living organisms growing in a natural environment.": "concept",
+"The S-curve is typical for all cells, tissues, and organs of a plant.": "concept",
+"Quantitative growth comparison: Absolute growth rate vs. relative growth rate (growth per unit initial parameter).": "concept",
+"Water, oxygen, and nutrients are essential extrinsic requirements for plant growth.": "concept",
+"Turgidity of cells helps in extension growth; water provides the medium for enzymatic activities.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"Differentiation: Cells from meristems undergo structural changes to perform specific mature functions.": "concept",
+"Tracheary element differentiation: Loss of protoplasm and development of strong, lignocellulosic secondary cell walls.": "concept",
+"Dedifferentiation: Differentiated cells regain the capacity to divide under certain specific conditions.": "concept",
+"Interfascicular cambium and cork cambium are formed from fully differentiated parenchyma via dedifferentiation.": "concept",
+"Redifferentiation: Cells produced by dedifferentiated meristems lose division capacity to perform specific functions.": "concept",
+"Secondary xylem and secondary phloem are examples of tissues produced through redifferentiation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66597/index.cnxml",
+"Open differentiation: Cells from the same meristem can mature into different structures.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"Final cell structure is determined by its location (e.g., peripheral cells become epidermis).": "concept",
+"Plant tissue culture callus represents parenchyma cells made to divide (dedifferentiate) in laboratory conditions.": "web:https://commons.wikimedia.org/wiki/File:Plant_tissue_culture_sample.jpg",
+"Development includes all changes from seed germination through maturation to senescence and death.": "concept",
+"Plasticity: The ability of plants to form different structures in response to environment or life phases.": "web:https://commons.wikimedia.org/wiki/File:Phenotypic_plasticity_in_plants.png",
+"Heterophylly in cotton, coriander, and larkspur: Juvenile leaves differ in shape from mature leaves.": "concept",
+"Environmental heterophylly: Buttercup leaf shapes differ between air (terrestrial) and water (aquatic) habitats.": "concept",
+"Broadly, development is considered as the sum of growth and differentiation.": "concept",
+"Intrinsic development factors include intracellular genetics and intercellular plant growth regulators (PGRs).": "concept",
+"Extrinsic development factors include light, temperature, water, oxygen, and nutrition.": "concept",
+"PGRs are small, simple molecules of diverse chemical composition like indoles, adenine derivatives, and terpenes.": "concept",
+"Indole-3-acetic acid (IAA) is an example of an indole compound PGR.": "web:https://commons.wikimedia.org/wiki/File:Synthesis_of_indole-3-acetic_acid.svg",
+"Kinetin (N6-furfurylamino purine) is an adenine derivative PGR.": "concept",
+"Abscisic acid (ABA) is a derivative of carotenoids.": "concept",
+"Gibberellic acid (GA3) is a terpene-based plant growth regulator.": "web:https://commons.wikimedia.org/wiki/File:Gibberellic_acid.svg",
+"Ethylene (C2H4) is the only gaseous plant growth regulator.": "web:https://commons.wikimedia.org/wiki/File:Ethylene-CRC-MW-3D-balls.png",
+"Growth promoters (Auxins, GAs, Cytokinins) involve cell division, pattern formation, and flowering.": "concept",
+"Growth inhibitors (ABA) respond to wounds and stresses, inducing dormancy and abscission.": "concept",
+"Ethylene acts largely as an inhibitor but can fit both growth promoter and inhibitor groups.": "concept",
+"Discovery of all five major PGR groups was accidental rather than planned.": "timeline",
+"Charles and Francis Darwin observed canary grass coleoptiles bending toward unilateral light (phototropism).": "concept",
+"Darwin concluded the coleoptile tip is the site of transmittable influence causing bending.": "concept",
+"F.W. Went isolated 'Auxin' from the tips of oat (Avena sativa) seedlings.": "concept",
+"'Bakanae' (foolish seedling) disease in rice is caused by the fungus Gibberella fujikuroi.": "concept",
+"E. Kurosawa (1926) induced bakanae symptoms using sterile filtrates of the Gibberella fungus.": "concept",
+"Skoog observed tobacco callus proliferation only when auxin was supplemented with vascular/yeast extracts or DNA.": "concept",
+"Miller et al. (1955) identified and crystallized kinetin as the cytokinesis-promoting substance.": "concept",
+"In the mid-1960s, inhibitor-B, abscission II, and dormin were found to be chemically identical ABA.": "concept",
+"H.H. Cousins (1910) identified ethylene as a volatile substance from ripe oranges that ripens bananas.": "concept",
+"Auxins were first isolated from human urine.": "concept",
+"IAA and IBA (Indole butyric acid) are natural auxins isolated from plants.": "concept",
+"NAA and 2, 4-D (2, 4-dichlorophenoxyacetic) are synthetic auxins used in agriculture.": "concept",
+"Auxins are used to initiate rooting in stem cuttings for rapid plant propagation.": "concept",
+"Auxins promote flowering in specific plants, such as pineapples.": "concept",
+"Auxins prevent early fruit/leaf drop but promote abscission of older mature parts.": "concept",
+"Apical dominance: The growing apical bud inhibits the growth of lateral (axillary) buds.": "concept",
+"Decapitation (removing shoot tips) removes apical dominance, used in tea plantations and hedge-making.": "concept",
+"Auxins induce parthenocarpy (fruit development without fertilization), notably in tomatoes.": "concept",
+"2, 4-D is a selective herbicide that kills dicot weeds without affecting mature monocots.": "web:https://commons.wikimedia.org/wiki/File:2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg",
+"Auxins control xylem differentiation and assist in regulated cell division.": "concept",
+"There are over 100 reported gibberellins (GA1, GA2, GA3...), all of which are acidic.": "concept",
+"GA3 (Gibberellic acid) was the first discovered and remains the most studied gibberellin.": "web:https://commons.wikimedia.org/wiki/File:Gibberellic_acid.svg",
+"Gibberellins cause an increase in axis length, used commercially to increase grape stalk length.": "concept",
+"Gibberellins cause fruits like apples to elongate and improve in external shape.": "concept",
+"GA delays senescence, allowing fruits to stay on trees longer for extended market periods.": "concept",
+"In the brewing industry, GA3 is used to speed up the malting process.": "concept",
+"Spraying sugarcane with GAs increases stem length, raising yields by 20 tonnes per acre.": "concept",
+"Juvenile conifers sprayed with GAs reach maturity faster, leading to early seed production.": "concept",
+"Bolting: Gibberellins promote internode elongation just prior to flowering in rosette plants (e.g., beet, cabbage).": "concept",
+"Cytokinins have specific effects on cytokinesis and were discovered as kinetin from autoclaved herring sperm DNA.": "concept",
+"Natural cytokinins are synthesized in regions of rapid cell division like root apices and young fruits.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"Cytokinins help produce new leaves, chloroplasts, lateral shoots, and adventitious shoots.": "concept"
+},
+"sp_tried": {
+"Growth is an irreversible permanent increase in size of an organ, part, or individual cell.": "ccb673b694",
+"Biological growth is metabolic (anabolic and catabolic) and occurs at the expense of energy.": "ccb673b694",
+"Expansion of a leaf constitutes growth, whereas swelling of wood by water absorption does not.": "ccb673b694",
+"Plants possess indeterminate growth, meaning they retain capacity for unlimited growth throughout their life.": "ccb673b694",
+"Unlimited growth is due to meristems, where cells divide and self-perpetuate.": "ccb673b694",
+"Open form of growth: New cells are continuously added to the plant body by meristems.": "ccb673b694",
+"Primary growth: Root and shoot apical meristems cause elongation of the plant along its axis.": "ccb673b694",
+"Secondary growth: Lateral meristems (vascular and cork cambium) increase the girth of organs.": "ccb673b694",
+"Secondary growth occurs specifically in dicotyledonous plants and gymnosperms.": "ccb673b694",
+"At a cellular level, growth is principally a consequence of increased protoplasm amount.": "ccb673b694",
+"Growth is measured via proportional parameters: weight, length, area, volume, or cell number.": "ccb673b694",
+"Maize root apical meristem can produce more than 17,500 new cells per hour.": "ccb673b694",
+"Watermelon cells can increase in size by up to 350,000 times.": "ccb673b694",
+"Pollen tube growth is measured by increase in length.": "ccb673b694",
+"Growth of a dorsiventral leaf is measured by increase in surface area.": "ccb673b694",
+"Meristematic cells: Rich in protoplasm, large conspicuous nuclei, and thin cellulosic primary walls.": "ccb673b694",
+"Abundant plasmodesmatal connections are characteristic of cells in the meristematic phase.": "ccb673b694",
+"Elongation phase: Characterized by increased vacuolation, cell enlargement, and new cell wall deposition.": "ccb673b694",
+"Maturation phase: Cells attain maximal size with significant wall thickening and protoplasmic modifications.": "ccb673b694",
+"Geometric growth initial stage: The lag phase, where growth is initially slow.": "ccb673b694",
+"Log or exponential phase: Rapid growth where both progeny cells continue dividing.": "ccb673b694",
+"Stationary phase: Growth slows down due to limited nutrient supply.": "ccb673b694",
+"A sigmoid (S-curve) is characteristic of living organisms growing in a natural environment.": "ccb673b694",
+"The S-curve is typical for all cells, tissues, and organs of a plant.": "ccb673b694",
+"Quantitative growth comparison: Absolute growth rate vs. relative growth rate (growth per unit initial parameter).": "ccb673b694",
+"Water, oxygen, and nutrients are essential extrinsic requirements for plant growth.": "ccb673b694",
+"Turgidity of cells helps in extension growth; water provides the medium for enzymatic activities.": "ccb673b694",
+"Differentiation: Cells from meristems undergo structural changes to perform specific mature functions.": "ccb673b694",
+"Tracheary element differentiation: Loss of protoplasm and development of strong, lignocellulosic secondary cell walls.": "ccb673b694",
+"Dedifferentiation: Differentiated cells regain the capacity to divide under certain specific conditions.": "ccb673b694",
+"Interfascicular cambium and cork cambium are formed from fully differentiated parenchyma via dedifferentiation.": "ccb673b694",
+"Redifferentiation: Cells produced by dedifferentiated meristems lose division capacity to perform specific functions.": "ccb673b694",
+"Secondary xylem and secondary phloem are examples of tissues produced through redifferentiation.": "ccb673b694",
+"Open differentiation: Cells from the same meristem can mature into different structures.": "ccb673b694",
+"Final cell structure is determined by its location (e.g., peripheral cells become epidermis).": "ccb673b694",
+"Plant tissue culture callus represents parenchyma cells made to divide (dedifferentiate) in laboratory conditions.": "ccb673b694",
+"Development includes all changes from seed germination through maturation to senescence and death.": "ccb673b694",
+"Plasticity: The ability of plants to form different structures in response to environment or life phases.": "ccb673b694",
+"Heterophylly in cotton, coriander, and larkspur: Juvenile leaves differ in shape from mature leaves.": "ccb673b694",
+"Environmental heterophylly: Buttercup leaf shapes differ between air (terrestrial) and water (aquatic) habitats.": "ccb673b694",
+"Broadly, development is considered as the sum of growth and differentiation.": "ccb673b694",
+"Intrinsic development factors include intracellular genetics and intercellular plant growth regulators (PGRs).": "ccb673b694",
+"Extrinsic development factors include light, temperature, water, oxygen, and nutrition.": "ccb673b694",
+"PGRs are small, simple molecules of diverse chemical composition like indoles, adenine derivatives, and terpenes.": "ccb673b694",
+"Indole-3-acetic acid (IAA) is an example of an indole compound PGR.": "ccb673b694",
+"Kinetin (N6-furfurylamino purine) is an adenine derivative PGR.": "ccb673b694",
+"Abscisic acid (ABA) is a derivative of carotenoids.": "ccb673b694",
+"Gibberellic acid (GA3) is a terpene-based plant growth regulator.": "ccb673b694",
+"Ethylene (C2H4) is the only gaseous plant growth regulator.": "ccb673b694",
+"Growth promoters (Auxins, GAs, Cytokinins) involve cell division, pattern formation, and flowering.": "ccb673b694",
+"Growth inhibitors (ABA) respond to wounds and stresses, inducing dormancy and abscission.": "ccb673b694",
+"Ethylene acts largely as an inhibitor but can fit both growth promoter and inhibitor groups.": "ccb673b694",
+"Charles and Francis Darwin observed canary grass coleoptiles bending toward unilateral light (phototropism).": "ccb673b694",
+"Darwin concluded the coleoptile tip is the site of transmittable influence causing bending.": "ccb673b694",
+"F.W. Went isolated 'Auxin' from the tips of oat (Avena sativa) seedlings.": "ccb673b694",
+"'Bakanae' (foolish seedling) disease in rice is caused by the fungus Gibberella fujikuroi.": "ccb673b694",
+"E. Kurosawa (1926) induced bakanae symptoms using sterile filtrates of the Gibberella fungus.": "ccb673b694",
+"Skoog observed tobacco callus proliferation only when auxin was supplemented with vascular/yeast extracts or DNA.": "ccb673b694",
+"Miller et al. (1955) identified and crystallized kinetin as the cytokinesis-promoting substance.": "ccb673b694",
+"In the mid-1960s, inhibitor-B, abscission II, and dormin were found to be chemically identical ABA.": "ccb673b694",
+"H.H. Cousins (1910) identified ethylene as a volatile substance from ripe oranges that ripens bananas.": "ccb673b694",
+"Auxins were first isolated from human urine.": "ccb673b694",
+"IAA and IBA (Indole butyric acid) are natural auxins isolated from plants.": "ccb673b694",
+"NAA and 2, 4-D (2, 4-dichlorophenoxyacetic) are synthetic auxins used in agriculture.": "ccb673b694",
+"Auxins are used to initiate rooting in stem cuttings for rapid plant propagation.": "ccb673b694",
+"Auxins promote flowering in specific plants, such as pineapples.": "ccb673b694",
+"Auxins prevent early fruit/leaf drop but promote abscission of older mature parts.": "ccb673b694",
+"Apical dominance: The growing apical bud inhibits the growth of lateral (axillary) buds.": "ccb673b694",
+"Decapitation (removing shoot tips) removes apical dominance, used in tea plantations and hedge-making.": "ccb673b694",
+"Auxins induce parthenocarpy (fruit development without fertilization), notably in tomatoes.": "ccb673b694",
+"2, 4-D is a selective herbicide that kills dicot weeds without affecting mature monocots.": "ccb673b694",
+"Auxins control xylem differentiation and assist in regulated cell division.": "ccb673b694",
+"There are over 100 reported gibberellins (GA1, GA2, GA3...), all of which are acidic.": "ccb673b694",
+"GA3 (Gibberellic acid) was the first discovered and remains the most studied gibberellin.": "ccb673b694",
+"Gibberellins cause an increase in axis length, used commercially to increase grape stalk length.": "ccb673b694",
+"Gibberellins cause fruits like apples to elongate and improve in external shape.": "ccb673b694",
+"GA delays senescence, allowing fruits to stay on trees longer for extended market periods.": "ccb673b694",
+"In the brewing industry, GA3 is used to speed up the malting process.": "ccb673b694",
+"Spraying sugarcane with GAs increases stem length, raising yields by 20 tonnes per acre.": "ccb673b694",
+"Juvenile conifers sprayed with GAs reach maturity faster, leading to early seed production.": "ccb673b694",
+"Bolting: Gibberellins promote internode elongation just prior to flowering in rosette plants (e.g., beet, cabbage).": "ccb673b694",
+"Cytokinins have specific effects on cytokinesis and were discovered as kinetin from autoclaved herring sperm DNA.": "ccb673b694",
+"Natural cytokinins are synthesized in regions of rapid cell division like root apices and young fruits.": "ccb673b694",
+"Cytokinins help produce new leaves, chloroplasts, lateral shoots, and adventitious shoots.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Growth is an irreversible permanent increase in size of an organ, part, or individual cell.": null,
+"Expansion of a leaf constitutes growth, whereas swelling of wood by water absorption does not.": null,
+"Unlimited growth is due to meristems, where cells divide and self-perpetuate.": null,
+"Open form of growth: New cells are continuously added to the plant body by meristems.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"title": "Early Plant Life. Apical meristem at a root tip. Addition of new cells in a root occurs at the apical meristem. Subsequent enlargement of these cells causes the",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Primary growth: Root and shoot apical meristems cause elongation of the plant along its axis.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"title": "Roots. A longitudinal view of the root reveals the zones of cell division, elongation, and maturation. Cell division occurs in the apical meristem. This lateral",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Secondary growth: Lateral meristems (vascular and cork cambium) increase the girth of organs.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66597/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_02_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_02_07.jpg",
+"title": "Stems. In woody plants, primary growth is followed by secondary growth, which allows the plant stem to increase in thickness or girth. Secondary vascular tissue",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"At a cellular level, growth is principally a consequence of increased protoplasm amount.": null,
+"Growth is measured via proportional parameters: weight, length, area, volume, or cell number.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_03.png",
+"title": "Prokaryotic Cells. Notice that as a cell increases in size, its surface area-to-volume ratio decreases. When there is insufficient surface area to support a cel",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Maize root apical meristem can produce more than 17,500 new cells per hour.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"title": "Early Plant Life. Apical meristem at a root tip. Addition of new cells in a root occurs at the apical meristem. Subsequent enlargement of these cells causes the",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Watermelon cells can increase in size by up to 350,000 times.": null,
+"Pollen tube growth is measured by increase in length.": null,
+"Growth of a dorsiventral leaf is measured by increase in surface area.": null,
+"The three sequential phases of growth are meristematic, elongation, and maturation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"title": "Roots. A longitudinal view of the root reveals the zones of cell division, elongation, and maturation. Cell division occurs in the apical meristem. This lateral",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Meristematic cells: Rich in protoplasm, large conspicuous nuclei, and thin cellulosic primary walls.": null,
+"Abundant plasmodesmatal connections are characteristic of cells in the meristematic phase.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"title": "Connections between Cells and Cellular Activities. A plasmodesma is a channel between two adjacent plant cells' cell walls. Plasmodesmata allow materials to pas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Elongation phase: Characterized by increased vacuolation, cell enlargement, and new cell wall deposition.": null,
+"Maturation phase: Cells attain maximal size with significant wall thickening and protoplasmic modifications.": null,
+"Geometric growth initial stage: The lag phase, where growth is initially slow.": null,
+"Log or exponential phase: Rapid growth where both progeny cells continue dividing.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66690/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_03_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_03_01.jpg",
+"title": "Environmental Limits to Population Growth. When resources are unlimited, populations exhibit exponential growth, resulting in a J-shaped curve. When resources a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Stationary phase: Growth slows down due to limited nutrient supply.": null,
+"A sigmoid (S-curve) is characteristic of living organisms growing in a natural environment.": null,
+"The S-curve is typical for all cells, tissues, and organs of a plant.": null,
+"Quantitative growth comparison: Absolute growth rate vs. relative growth rate (growth per unit initial parameter).": null,
+"Turgidity of cells helps in extension growth; water provides the medium for enzymatic activities.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"title": "Connections between Cells and Cellular Activities. A plasmodesma is a channel between two adjacent plant cells' cell walls. Plasmodesmata allow materials to pas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"Differentiation: Cells from meristems undergo structural changes to perform specific mature functions.": null,
+"Tracheary element differentiation: Loss of protoplasm and development of strong, lignocellulosic secondary cell walls.": null,
+"Dedifferentiation: Differentiated cells regain the capacity to divide under certain specific conditions.": null,
+"Interfascicular cambium and cork cambium are formed from fully differentiated parenchyma via dedifferentiation.": null,
+"Redifferentiation: Cells produced by dedifferentiated meristems lose division capacity to perform specific functions.": null,
+"Secondary xylem and secondary phloem are examples of tissues produced through redifferentiation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66597/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_02_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_02_07.jpg",
+"title": "Stems. In woody plants, primary growth is followed by secondary growth, which allows the plant stem to increase in thickness or girth. Secondary vascular tissue",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Open differentiation: Cells from the same meristem can mature into different structures.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66566/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_25_01_03.jpg",
+"title": "Early Plant Life. Apical meristem at a root tip. Addition of new cells in a root occurs at the apical meristem. Subsequent enlargement of these cells causes the",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Final cell structure is determined by its location (e.g., peripheral cells become epidermis).": null,
+"Plant tissue culture callus represents parenchyma cells made to divide (dedifferentiate) in laboratory conditions.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Plant_tissue_culture_sample.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Syed Sajidul Islam",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Plant_tissue_culture_sample.jpg/330px-Plant_tissue_culture_sample.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Plant_tissue_culture_sample.jpg",
+"title": "Plant_tissue_culture_sample.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Development includes all changes from seed germination through maturation to senescence and death.": null,
+"Plasticity: The ability of plants to form different structures in response to environment or life phases.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Phenotypic_plasticity_in_plants.png",
+"licence": "CC0",
+"author": "Andrearrudalima",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Phenotypic_plasticity_in_plants.png/330px-Phenotypic_plasticity_in_plants.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Phenotypic_plasticity_in_plants.png",
+"title": "Phenotypic plasticity: Phenotypic_plasticity_in_plants.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Heterophylly in cotton, coriander, and larkspur: Juvenile leaves differ in shape from mature leaves.": null,
+"Environmental heterophylly: Buttercup leaf shapes differ between air (terrestrial) and water (aquatic) habitats.": null,
+"Broadly, development is considered as the sum of growth and differentiation.": null,
+"Intrinsic development factors include intracellular genetics and intercellular plant growth regulators (PGRs).": null,
+"Indole-3-acetic acid (IAA) is an example of an indole compound PGR.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Synthesis_of_indole-3-acetic_acid.svg",
+"licence": "CC0",
+"author": "Д.Ильин : vectorization",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Synthesis_of_indole-3-acetic_acid.svg/330px-Synthesis_of_indole-3-acetic_acid.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Synthesis_of_indole-3-acetic_acid.svg/960px-Synthesis_of_indole-3-acetic_acid.svg.png",
+"title": "Synthesis_of_indole-3-acetic_acid.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Kinetin (N6-furfurylamino purine) is an adenine derivative PGR.": null,
+"Gibberellic acid (GA3) is a terpene-based plant growth regulator.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gibberellic_acid.svg",
+"licence": "Public domain",
+"author": "created by Minutemen using BKchem 0.12",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gibberellic_acid.svg/330px-Gibberellic_acid.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gibberellic_acid.svg/960px-Gibberellic_acid.svg.png",
+"title": "Gibberellic_acid.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Ethylene (C2H4) is the only gaseous plant growth regulator.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Ethylene-CRC-MW-3D-balls.png",
+"licence": "Public domain",
+"author": "Ben Mills",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Ethylene-CRC-MW-3D-balls.png/330px-Ethylene-CRC-MW-3D-balls.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ethylene-CRC-MW-3D-balls.png",
+"title": "Ethylene: Ethylene-CRC-MW-3D-balls.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Growth promoters (Auxins, GAs, Cytokinins) involve cell division, pattern formation, and flowering.": null,
+"F.W. Went isolated 'Auxin' from the tips of oat (Avena sativa) seedlings.": null,
+"'Bakanae' (foolish seedling) disease in rice is caused by the fungus Gibberella fujikuroi.": null,
+"E. Kurosawa (1926) induced bakanae symptoms using sterile filtrates of the Gibberella fungus.": null,
+"Skoog observed tobacco callus proliferation only when auxin was supplemented with vascular/yeast extracts or DNA.": null,
+"Miller et al. (1955) identified and crystallized kinetin as the cytokinesis-promoting substance.": null,
+"In the mid-1960s, inhibitor-B, abscission II, and dormin were found to be chemically identical ABA.": null,
+"H.H. Cousins (1910) identified ethylene as a volatile substance from ripe oranges that ripens bananas.": null,
+"NAA and 2, 4-D (2, 4-dichlorophenoxyacetic) are synthetic auxins used in agriculture.": null,
+"Auxins are used to initiate rooting in stem cuttings for rapid plant propagation.": null,
+"Auxins promote flowering in specific plants, such as pineapples.": null,
+"Auxins prevent early fruit/leaf drop but promote abscission of older mature parts.": null,
+"Auxins induce parthenocarpy (fruit development without fertilization), notably in tomatoes.": null,
+"2, 4-D is a selective herbicide that kills dicot weeds without affecting mature monocots.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg",
+"licence": "Public domain",
+"author": "Emeldir ( talk )",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg/330px-2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg/960px-2-%282%2C4-dichlorophenoxy%29acetic_acid_200.svg.png",
+"title": "Herbicide: 2-(2,4-dichlorophenoxy)acetic_acid_200.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Auxins control xylem differentiation and assist in regulated cell division.": null,
+"There are over 100 reported gibberellins (GA1, GA2, GA3...), all of which are acidic.": null,
+"GA3 (Gibberellic acid) was the first discovered and remains the most studied gibberellin.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gibberellic_acid.svg",
+"licence": "Public domain",
+"author": "created by Minutemen using BKchem 0.12",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gibberellic_acid.svg/330px-Gibberellic_acid.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gibberellic_acid.svg/960px-Gibberellic_acid.svg.png",
+"title": "Gibberellic_acid.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Gibberellins cause fruits like apples to elongate and improve in external shape.": null,
+"GA delays senescence, allowing fruits to stay on trees longer for extended market periods.": null,
+"In the brewing industry, GA3 is used to speed up the malting process.": null,
+"Spraying sugarcane with GAs increases stem length, raising yields by 20 tonnes per acre.": null,
+"Juvenile conifers sprayed with GAs reach maturity faster, leading to early seed production.": null,
+"Bolting: Gibberellins promote internode elongation just prior to flowering in rosette plants (e.g., beet, cabbage).": null,
+"Cytokinins have specific effects on cytokinesis and were discovered as kinetin from autoclaved herring sperm DNA.": null,
+"Natural cytokinins are synthesized in regions of rapid cell division like root apices and young fruits.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66598/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_30_03_02.jpg",
+"title": "Roots. A longitudinal view of the root reveals the zones of cell division, elongation, and maturation. Cell division occurs in the apical meristem. This lateral",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+}
+},
+"text_fallback": {
+"The three sequential phases of growth are meristematic, elongation, and maturation.": {
+"family": "flow",
+"steps": [
+"Meristematic Phase",
+"Elongation Phase",
+"Maturation Phase"
+],
+"caption": "The three sequential phases of plant growth"
+}
+}
+}

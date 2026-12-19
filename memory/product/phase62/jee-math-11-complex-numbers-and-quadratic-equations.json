@@ -1,0 +1,3695 @@
+{
+ "plan": {
+  "s01": [
+   "The imaginary unit i is defined as the solution to x² + 1 = 0, where i² = -1.",
+   "A complex number z is expressed as a + ib, where a and b are real numbers.",
+   "Two complex numbers a + ib and c + id are equal if and only if a = c and b = d."
+  ],
+  "s02": [
+   "Addition z1 + z2 = (a+c) + i(b+d) combines real and imaginary parts independently.",
+   "Subtraction z1 - z2 is defined as the addition of the additive inverse: z1 + (-z2).",
+   "Multiplication (a + ib)(c + id) expands to (ac - bd) + i(ad + bc) using i² = -1.",
+   "The multiplicative identity is 1 + i0; the multiplicative inverse z⁻¹ satisfies z · z⁻¹ = 1.",
+   "Division z1/z2 is performed by multiplying the numerator and denominator by the conjugate of z2.",
+   "Complex numbers obey real-number algebraic identities like (z1 + z2)² = z1² + 2z1z2 + z2²."
+  ],
+  "s03": [
+   "The modulus |z| of a + ib is the non-negative real number √(a² + b²).",
+   "The conjugate z̄ of a + ib is defined as a - ib.",
+   "Geometrically, the conjugate z̄ is the mirror image of z about the real (x) axis.",
+   "The product of a complex number and its conjugate equals the square of its modulus: zz̄ = |z|².",
+   "The multiplicative inverse z⁻¹ is calculated as z̄ / |z|².",
+   "Property of conjugate: The conjugate of a sum equals the sum of the conjugates.",
+   "Property of conjugate: The conjugate of a product equals the product of the conjugates.",
+   "Property of conjugate: The conjugate of a quotient equals the quotient of the conjugates.",
+   "Property of modulus: The modulus of a product equals the product of the moduli.",
+   "Property of modulus: The modulus of a quotient equals the quotient of the moduli.",
+   "Iterative powers of i: i¹=i, i²=-1, i³=-i, i⁴=1; the values cycle every four powers.",
+   "General rule for iⁿ: Divide n by 4; the remainder determines if the value is i, -1, -i, or 1.",
+   "The sum of any four consecutive powers of i is always zero.",
+   "For any positive real number a, the square root of -a is represented as i√a.",
+   "Caution: √a · √b = √ab only holds if at least one of a or b is non-negative.",
+   "The square roots of -1 are exactly i and -i.",
+   "Identity: Real part Re(z) = (z + z̄) / 2.",
+   "Identity: Imaginary part Im(z) = (z - z̄) / 2i.",
+   "A complex number z is purely real if and only if z = z̄.",
+   "A complex number z is purely imaginary if and only if z + z̄ = 0.",
+   "Triangle Inequality 1: |z1 + z2| is always less than or equal to |z1| + |z2|.",
+   "Triangle Inequality 2: |z1 - z2| is always greater than or equal to ||z1| - |z2||.",
+   "The modulus of a power |zⁿ| is equal to the power of the modulus |z|ⁿ.",
+   "The conjugate of a power (z̄)ⁿ is equal to the conjugate of the n-th power (zⁿ)̄.",
+   "Re(z1z2) = Re(z1)Re(z2) - Im(z1)Im(z2).",
+   "Im(z1z2) = Re(z1)Im(z2) + Im(z1)Re(z2).",
+   "The modulus of the imaginary unit |i| is 1.",
+   "The conjugate of the imaginary unit ī is -i.",
+   "Distance between two points z1 and z2 in the Argand plane is given by |z1 - z2|.",
+   "Expansion: |z1 + z2|² = |z1|² + |z2|² + 2Re(z1z̄2).",
+   "Expansion: |z1 - z2|² = |z1|² + |z2|² - 2Re(z1z̄2).",
+   "Parallelogram Law: |z1 + z2|² + |z1 - z2|² = 2(|z1|² + |z2|²).",
+   "If |z| = 1, then the conjugate z̄ is equal to the reciprocal 1/z.",
+   "Method to rationalize: multiply (a + ib) / (c + id) by (c - id) / (c - id).",
+   "The modulus is zero if and only if the complex number is zero (0 + i0).",
+   "The modulus |z| is equal to the modulus of its conjugate |z̄|."
+  ],
+  "s04": [
+   "The Argand plane represents x + iy as a unique point P(x, y).",
+   "The x-axis in the Argand plane is called the Real axis.",
+   "The y-axis in the Argand plane is called the Imaginary axis.",
+   "The modulus |z| represents the distance of point P(x, y) from the origin.",
+   "Polar representation of z: r(cos θ + i sin θ), where r = |z|.",
+   "The angle θ is the argument or amplitude of z, denoted by arg(z).",
+   "The principal argument θ lies in the range -π < θ ≤ π.",
+   "Quadrant I: x>0, y>0 implies θ = α, where tan α = |y/x|.",
+   "Quadrant II: x<0, y>0 implies θ = π - α.",
+   "Quadrant III: x<0, y<0 implies θ = - (π - α).",
+   "Quadrant IV: x>0, y<0 implies θ = -α.",
+   "Complex numbers z on the positive real axis have arg(z) = 0.",
+   "Complex numbers z on the positive imaginary axis have arg(z) = π/2."
+  ],
+  "s05": [
+   "A quadratic equation ax² + bx + c = 0 has complex roots if D = b² - 4ac < 0.",
+   "Solutions for D < 0 are given by x = [-b ± i√(4ac - b²)] / 2a.",
+   "Complex roots of a real-coefficient quadratic equation always occur in conjugate pairs.",
+   "To find √ (a + ib), set it equal to x + iy and square both sides.",
+   "Equating parts: x² - y² = a and 2xy = b are the fundamental equations for √z.",
+   "The identity (x² + y²)² = (x² - y²)² + (2xy)² helps solve for x and y.",
+   "The sign of y in √(a + ib) must match the sign of b.",
+   "The square root of i is ±(1 + i) / √2.",
+   "The square root of -i is ±(1 - i) / √2.",
+   "Cube roots of unity are found by solving x³ - 1 = 0.",
+   "The three cube roots of unity are 1, ω, and ω², where ω = (-1 + i√3)/2.",
+   "Property of roots of unity: 1 + ω + ω² = 0.",
+   "Property of roots of unity: ω³ = 1.",
+   "In the Argand plane, 1, ω, ω² form vertices of an equilateral triangle.",
+   "Roots of x² + x + 1 = 0 are ω and ω².",
+   "Roots of x² - x + 1 = 0 are -ω and -ω².",
+   "Higher powers: ωⁿ = ω^(n mod 3).",
+   "Factorization: a³ - b³ = (a - b)(a - bω)(a - bω²).",
+   "Factorization: a³ + b³ = (a + b)(a + bω)(a + bω²).",
+   "Sum of roots in a complex quadratic: -b/a.",
+   "Product of roots in a complex quadratic: c/a.",
+   "If b=0 and ac>0, roots are purely imaginary: ±i√(c/a).",
+   "Solving |z| equations: Substitute z = x + iy and compare real/imaginary parts.",
+   "Solving z² = z̄: Leads to four solutions including 0, 1, and roots of unity.",
+   "Condition for a common root: Similar to real quadratics, applies to complex coefficients.",
+   "If coefficients are complex, the conjugate pair theorem for roots does not apply.",
+   "a² + b² + c² - ab - bc - ca = (a + bω + cω²)(a + bω² + cω).",
+   "For purely imaginary coefficients, the discriminant D may not be a real number.",
+   "Finding z satisfying |z - z1| = |z - z2|: The perpendicular bisector of z1 and z2.",
+   "Finding z satisfying |z - z0| = r: A circle centered at z0 with radius r.",
+   "The least positive integer m for [(1+i)/(1-i)]ᵐ = 1 is m = 4.",
+   "x² + y² = (x + iy)(x - iy) is used to factorize sums of squares.",
+   "Square root of a + i√(b² - 4ac) involves nesting complex logic.",
+   "The number of non-zero integral solutions to |1-i|ˣ = 2ˣ is zero."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s02",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 3
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 2,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Algebraic identities in complex numbers",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "The Identity |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re(z₁z̄₂)",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Modulus is zero if and only if z = 0 + 0i",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Conjugate of a Product: \\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.4 The Modulus and the Conjugate of a Complex Number."
+   ]
+  },
+  {
+   "title": "Conjugate of a Quotient: \\overline{(z_1/z_2)} = \\overline{z_1}/\\overline{z_2}",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.4 The Modulus and the Conjugate of a Complex Number."
+   ]
+  },
+  {
+   "title": "Polar Representation of Complex Numbers",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+   ]
+  },
+  {
+   "title": "Argument or Amplitude of a Complex Number",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+   ]
+  },
+  {
+   "title": "The Principal Argument: Range -π < θ ≤ π",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+   ]
+  },
+  {
+   "title": "Quadrant I: Argument Calculation",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+   ]
+  },
+  {
+   "title": "Argument in Quadrant II: θ = π - α",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+   ]
+  },
+  {
+   "title": "Square root of -i is ±(1 - i) / √2",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: Square roots of complex numbers are not in NCERT 11 (2023) Section 4.5."
+   ]
+  },
+  {
+   "title": "Product of roots in a complex quadratic: c/a",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: fact: topic (quadratic root properties) does not belong to NCERT section 4.5 (Argand plane)"
+   ]
+  },
+  {
+   "title": "Discriminant D with purely imaginary coefficients",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: fact: example coefficients (1 and 3) are real, contradicting title 'purely imaginary coefficients'"
+   ]
+  },
+  {
+   "title": "Locus of |z - z₁| = |z - z₂|: Perpendicular Bisector",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section 4.5 covers the Argand plane; the locus of equidistant complex points is not in NCERT Mathematics XI."
+   ]
+  },
+  {
+   "title": "Locus of |z - z₀| = r: The Complex Circle",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section 4.5 covers the Argand plane; the locus of a complex circle is not in NCERT Mathematics XI."
+   ]
+  },
+  {
+   "title": "The Identity [(1+i)/(1-i)]ᵐ = 1",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section 4.5 covers the Argand plane; this algebraic identity belongs in Section 4.3 or 4.4."
+   ]
+  },
+  {
+   "title": "Factorizing Sums of Squares x² + y² = (x + iy)(x - iy)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section 4.5 covers the Argand plane; factorization of sums of squares belongs in Section 4.3.",
+    "other: Figure 'conic' is irrelevant for the algebraic factorization of a scalar sum of squares."
+   ]
+  },
+  {
+   "title": "Powers of i: The Cyclic Nature of iⁿ",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "figure shows 3 ('Purely imaginary z = 3i where ') - not in the card's text",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "figure shows 120 ('Roots 1, ω, ω² at 0, 120, and ') - not in the card's text",
+  "figure shows 240 ('Roots 1, ω, ω² at 0, 120, and ') - not in the card's text",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 84,
+  "agreed": 64,
+  "disputed": 20,
+  "card_wrong": 4,
+  "verifier_wrong": 16,
+  "changed": 0,
+  "dropped": 14,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Conjugate of a Product: ̅z₁•̅z₂ = ̅(̅z₁̅z₂̅)",
+    "issues": [
+     {
+      "field": "fact",
+      "kind": "other:",
+      "issue": "fact: title identity ̅z₁•̅z₂ = ̅(̅z₁̅z₂̅) simplifies to ̅z₁•̅z₂ = z₁z₂, contradicting the correct formula and gist."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Title identity is mis-stated; it contradicts the formula and gist.",
+    "changed": [
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.4 The Modulus and the Conjugate of a Complex Number."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Conjugate of a Quotient: ̅(̅z₁/z₂̅) = ̅z₁/̅z₂",
+    "issues": [
+     {
+      "field": "fact",
+      "kind": "other:",
+      "issue": "fact: title identity ̅(̅z₁/z₂̅) = ̅z₁/̅z₂ simplifies to z₁/̅z₂ = ̅z₁/̅z₂, contradicting the correct formula and gist."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Title identity is mis-stated; it contradicts the formula and gist.",
+    "changed": [
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.4 The Modulus and the Conjugate of a Complex Number."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Polar Representation of Complex Numbers",
+    "issues": [
+     {
+      "i": 1,
+      "issue": "fact: polar representation belongs to section 4.5 (Argand Plane), not 4.4"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section reference; polar form belongs to 4.5 Argand Plane.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Argument or Amplitude of a Complex Number",
+    "issues": [
+     {
+      "i": 2,
+      "issue": "fact: argument calculation belongs to section 4.5 (Argand Plane), not 4.4"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section reference is wrong; argument belongs to 4.5 Argand Plane.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Principal Argument: Range -π < θ ≤ π",
+    "issues": [
+     {
+      "i": 3,
+      "issue": "fact: principal argument belongs to section 4.5 (Argand Plane), not 4.4"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Principal argument is in NCERT section 4.5, not 4.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Quadrant I: Argument Calculation",
+    "issues": [
+     {
+      "i": 4,
+      "issue": "fact: argument calculation belongs to section 4.5 (Argand Plane), not 4.4"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Argument calculation is in NCERT section 4.5, not 4.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Argument in Quadrant II: θ = π - α",
+    "issues": [
+     {
+      "i": 5,
+      "issue": "fact: argument calculation belongs to section 4.5 (Argand Plane), not 4.4"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Argument/polar form is in NCERT section 4.5 (Argand Plane), not 4.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: NCERT section should be 4.5 Argand Plane and Polar Representation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Square root of -i is ±(1 - i) / √2",
+    "issues": [
+     "fact: square roots of complex numbers and polar representation are excluded from NCERT 2023 section 4.5."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Mathematics is correct; the examiner's syllabus objection is about scope, not a factual error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: Square roots of complex numbers are not in NCERT 11 (2023) Section 4.5."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Cube roots of unity from x³ - 1 = 0",
+    "issues": [
+     "fact: cube roots of unity are excluded from the rationalised NCERT 2023 Mathematics syllabus."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "All mathematics is correct; syllabus-scope objection is not a factual error.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The values of 1, ω, and ω²",
+    "issues": [
+     "fact: cube roots of unity are excluded from the rationalised NCERT 2023 Mathematics syllabus."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Card facts are correct; examiner's syllabus exclusion claim is unfounded, so card stands.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Sum property: 1 + ω + ω² = 0",
+    "issues": [
+     "fact: cube roots of unity are excluded from the rationalised NCERT 2023 Mathematics syllabus."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Sum property and example arithmetic verified; examiner's syllabus claim is unfounded.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Product property: ω³ = 1",
+    "issues": [
+     "fact: cube roots of unity are excluded from the rationalised NCERT 2023 Mathematics syllabus."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Power-cycle property and worked example are correct; examiner's syllabus claim is unfounded.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Equilateral triangle in the Argand plane",
+    "issues": [
+     "fact: cube roots of unity are excluded from the rationalised NCERT 2023 Mathematics syllabus."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Geometry and distances are correct; syllabus exclusion is not a fact error in the card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Product of roots in a complex quadratic: c/a",
+    "issues": [
+     "numeric: 1+i is not a root of the equation; the sum 4.5-0.5i fails to match -b/a (4)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example uses 1+i, which is not a root; the resulting second root and sum check are numerically wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: fact: topic (quadratic root properties) does not belong to NCERT section 4.5 (Argand plane)"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The cyclic sum identity using cube roots of unity",
+    "issues": [
+     "fact: cube roots of unity are not in NCERT 2023",
+     "fact: section 4.5 does not exist"
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Identity and the example check out; section numbering and syllabus issues are not numeric or physics errors in the content.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Discriminant D with purely imaginary coefficients",
+    "issues": [
+     "fact: complex coefficients are not in NCERT 2023",
+     "fact: section 4.5 does not exist"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited NCERT section 4.5 and complex-coefficient scope are not NCERT Class XI content; the mathematics itself is valid.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: fact: example coefficients (1 and 3) are real, contradicting title 'purely imaginary coefficients'"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Locus of |z - z₁| = |z - z₂|: Perpendicular Bisector",
+    "issues": [
+     "fact: locus problems are not in NCERT 2023",
+     "fact: section 4.5 does not exist"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited section 4.5 does not match NCERT; locus of equal distances is a valid topic but the citation is wrong.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section 4.5 covers the Argand plane; the locus of equidistant complex points is not in NCERT Mathematics XI."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Locus of |z - z₀| = r: The Complex Circle",
+    "issues": [
+     "fact: locus problems are not in NCERT 2023",
+     "fact: section 4.5 does not exist",
+     "other: circle tangent to x-axis, center y-coordinate 3 equals radius 3"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example says circle tangent to y-axis because x-centre equals radius, but 2≠3; the statement is numerically false.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section 4.5 covers the Argand plane; the locus of a complex circle is not in NCERT Mathematics XI."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Identity [(1+i)/(1-i)]ᵐ = 1",
+    "issues": [
+     "fact: section 4.5 does not exist"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited NCERT section 4.5 does not exist for Argand plane; core also too short.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section 4.5 covers the Argand plane; this algebraic identity belongs in Section 4.3 or 4.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Factorizing Sums of Squares x² + y² = (x + iy)(x - iy)",
+    "issues": [
+     "fact: section 4.5 does not exist"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited NCERT section 4.5 does not exist; the mathematics is correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section 4.5 covers the Argand plane; factorization of sums of squares belongs in Section 4.3.",
+      "other: Figure 'conic' is irrelevant for the algebraic factorization of a scalar sum of squares."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 54
+ },
+ "dupes": [
+  "The Modulus of a Complex Number: |z| = √(a² + b²)",
+  "The conjugate of the imaginary unit ī = -i",
+  "Division of Complex Numbers by Rationalization",
+  "Modulus |z|: Distance from the Origin",
+  "Roots of x² + x + 1 = 0 are ω and ω²",
+  "Higher powers of ω: ωⁿ = ω^(n mod 3)"
+ ],
+ "retagged": [
+  [
+   "The imaginary unit i: Definition of √−1",
+   "4.1",
+   "4.2"
+  ],
+  [
+   "Standard form of complex numbers: z = a + ib",
+   "4.1",
+   "4.2"
+  ],
+  [
+   "Equality of two complex numbers",
+   "4.1",
+   "4.2"
+  ],
+  [
+   "Subtraction as addition of the inverse z₁ - z₂",
+   "4.2",
+   "4.3"
+  ],
+  [
+   "Multiplicative identity and the inverse z⁻¹",
+   "4.2",
+   "4.3"
+  ],
+  [
+   "Division z₁/z₂ by conjugate multiplication",
+   "4.2",
+   "4.4"
+  ],
+  [
+   "The Conjugate of a Complex Number: z̄ = a - ib",
+   "4.3",
+   "4.4"
+  ],
+  [
+   "Geometric Interpretation of the Conjugate",
+   "4.3",
+   "4.5"
+  ],
+  [
+   "Reciprocal of a Unit Complex Number: z⁻¹ = z̄",
+   "4.3",
+   "4.4"
+  ],
+  [
+   "The Argand Plane: Visualizing Complex Numbers",
+   "4.4",
+   "4.5"
+  ],
+  [
+   "The Real Axis in the Complex Plane",
+   "4.4",
+   "4.5"
+  ],
+  [
+   "The Imaginary Axis: The Vertical Dimension",
+   "4.4",
+   "4.5"
+  ]
+ ],
+ "latex_dropped": 1,
+ "dropped_publish": [
+  {
+   "title": "Factorization: a³ + b³ = (a + b)(a + bω)(a + bω²)",
+   "why": [
+    "duplicate idea (same title)"
+   ]
+  },
+  {
+   "title": "Imaginary part of a complex product: Im(z₁z₂)",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  },
+  {
+   "title": "Argument in Quadrant IV: θ = -α",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "The imaginary unit i: Definition of √−1",
+   "key": "kit/940e9028eed0846e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Standard form of complex numbers: z = a + ib",
+   "key": "kit/9de0915a58291798.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Equality of two complex numbers",
+   "key": "kit/5d73b6a791ae4763.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Addition of complex numbers z₁ + z₂",
+   "key": "kit/fc752d74c37114ba.webp",
+   "pass": false,
+   "why": "Diagram shows single complex number z, not the addition of z1 and z2.",
+   "round": 1
+  },
+  {
+   "title": "Subtraction as addition of the inverse z₁ - z₂",
+   "key": "kit/58cf62ed9e9d3595.webp",
+   "pass": false,
+   "why": "Diagram shows modulus/argument of z=3+4i, completely mismatching complex number subtraction z1 - z2.",
+   "round": 1
+  },
+  {
+   "title": "Multiplication of complex numbers using i² = -1",
+   "key": "kit/51e2967e735d8359.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i instead of multiplying z1 and z2.",
+   "round": 1
+  },
+  {
+   "title": "Multiplicative identity and the inverse z⁻¹",
+   "key": "kit/fe3e878775802779.webp",
+   "pass": false,
+   "why": "Diagram shows modulus and argument, not multiplicative inverse as required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Division z₁/z₂ by conjugate multiplication",
+   "key": "kit/e70f8d2b542e25b1.webp",
+   "pass": false,
+   "why": "Diagram shows modulus/argument of z = 3+4i, mismatching the card's complex division example.",
+   "round": 1
+  },
+  {
+   "title": "The Conjugate of a Complex Number: z̄ = a - ib",
+   "key": "kit/c02a606f3fe8543b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Geometric Interpretation of the Conjugate",
+   "key": "kit/e860c1e5016a83a4.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Product of a Number and its Conjugate: zz̄ = |z|²",
+   "key": "kit/7d87f75464586e0f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Modulus of the product of complex numbers",
+   "key": "kit/c1fcbaed5d3edc6d.webp",
+   "pass": false,
+   "why": "Diagram shows single complex number z, not the product of two complex numbers z1 and z2.",
+   "round": 1
+  },
+  {
+   "title": "Modulus of the quotient of complex numbers",
+   "key": "kit/bb9f73985c348fdd.webp",
+   "pass": false,
+   "why": "Diagram shows single complex number z = 3 + 4i, not quotient of two numbers.",
+   "round": 1
+  },
+  {
+   "title": "Consecutive powers of i: iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+   "key": "kit/057f31db2526220c.webp",
+   "pass": false,
+   "why": "Diagram shows a generic complex number instead of the four cyclic powers of i.",
+   "round": 1
+  },
+  {
+   "title": "Square roots of negative real numbers: √(-a) = i√a",
+   "key": "kit/1f0c9ae3f125d264.webp",
+   "pass": false,
+   "why": "Diagram shows a number line interval, completely unrelated to complex square roots.",
+   "round": 1
+  },
+  {
+   "title": "The Product Rule for Radicals: √a · √b = √ab",
+   "key": "kit/fc5e20067d52f627.webp",
+   "pass": false,
+   "why": "The image only shows clipped text with no mathematical formulas or worked examples.",
+   "round": 1
+  },
+  {
+   "title": "Square Roots of Negative One: i and -i",
+   "key": "kit/181b265c0dc97829.webp",
+   "pass": false,
+   "why": "Diagram shows a complex number z = 3 + 4i instead of square roots of -1.",
+   "round": 1
+  },
+  {
+   "title": "Identity for the Real Part: Re(z) = (z + z̄) / 2",
+   "key": "kit/c4123330008076b0.webp",
+   "pass": false,
+   "why": "The diagram includes extraneous calculations (|z| and arg z) not mentioned on the card.",
+   "round": 1
+  },
+  {
+   "title": "Identity for the Imaginary Part: Im(z) = (z - z̄) / 2i",
+   "key": "kit/f7e9adc8ea86a321.webp",
+   "pass": false,
+   "why": "Diagram shows conjugate and magnitude, but fails to show the difference z - z bar / 2i.",
+   "round": 1
+  },
+  {
+   "title": "Condition for Purely Real Numbers: z = z̄",
+   "key": "kit/3729e59d0240e2d0.webp",
+   "pass": false,
+   "why": "Contains raw LaTeX string 'mathbbR' instead of rendered math symbol.",
+   "round": 1
+  },
+  {
+   "title": "Condition for Purely Imaginary Numbers: z + z̄ = 0",
+   "key": "kit/17e49087f346c4e6.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Triangle Inequality: |z₁ + z₂| ≤ |z₁| + |z₂|",
+   "key": "kit/2817e42f8afff4c7.webp",
+   "pass": false,
+   "why": "Diagram shows single complex number z, not the two numbers z1 and z2 required.",
+   "round": 1
+  },
+  {
+   "title": "Difference Inequality: |z₁ - z₂| ≥ ||z₁| - |z₂||",
+   "key": "kit/962302889bdfe659.webp",
+   "pass": false,
+   "why": "Diagram only shows one complex number instead of two required for z₁ and z₂.",
+   "round": 1
+  },
+  {
+   "title": "Modulus of a Power: |zⁿ| = |z|ⁿ",
+   "key": "kit/8b84dd891b0bbeee.webp",
+   "pass": true,
+   "why": "Accurately represents the complex number z = 1 + i\\u221a3 and its modulus calculation.",
+   "round": 1
+  },
+  {
+   "title": "Conjugate of a Power: (z̄)ⁿ = (zⁿ)̄",
+   "key": "kit/fa14b0a2ad60f9fa.webp",
+   "pass": false,
+   "why": "Formula text is corrupted with missing characters ('n = -').",
+   "round": 1
+  },
+  {
+   "title": "Real part of a complex product: Re(z₁z₂)",
+   "key": "kit/1fbc5ea827572274.webp",
+   "pass": false,
+   "why": "Diagram shows magnitude and argument, which is not the card's main focus on Re(z1z2).",
+   "round": 1
+  },
+  {
+   "title": "The modulus of the imaginary unit |i| = 1",
+   "key": "kit/c97b6227c0c97b73.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Distance Between Complex Numbers |z₁ - z₂|",
+   "key": "kit/6865936c52f40fa2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Expansion of |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re(z₁z̄₂)",
+   "key": "kit/687ade115a0c32d0.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Parallelogram Law of Addition: |z₁ + z₂|² + |z₁ - z₂|²",
+   "key": "kit/768a8bdfb516755b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Reciprocal of a Unit Complex Number: z⁻¹ = z̄",
+   "key": "kit/a75ead3310d8f2f8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Equivalence of Moduli: |z| = |Ż|",
+   "key": "kit/29a36b56a467bc5f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Argand Plane: Visualizing Complex Numbers",
+   "key": "kit/5e643c9c9d641284.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Real Axis in the Complex Plane",
+   "key": "kit/3ad540becb2da9ea.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Imaginary Axis: The Vertical Dimension",
+   "key": "kit/525f1c61f5360181.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Argument in Quadrant III: θ = -(π - α)",
+   "key": "kit/f7205ea3b0079101.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Argument of Positive Real Numbers: arg(z) = 0",
+   "key": "kit/80e327028ad1153f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Argument of Purely Imaginary Numbers: arg(z) = π/2",
+   "key": "kit/a19a530ec8331ceb.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Complex Roots of Quadratic Equations for D < 0",
+   "key": "kit/aa55aa97e0cb28b6.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The General Solution for Negative Discriminant",
+   "key": "kit/02726f516005487c.webp",
+   "pass": false,
+   "why": "The text-box flow is too sparse and fails to list key steps or formula details.",
+   "round": 1
+  },
+  {
+   "title": "Conjugate Pair Property of Complex Roots",
+   "key": "kit/909923b64cfeb6ad.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Finding the Square Root of a Complex Number",
+   "key": "kit/e83f44c66b5ab7c4.webp",
+   "pass": false,
+   "why": "The text-box flow does not list the correct key algebraic steps from the card.",
+   "round": 1
+  },
+  {
+   "title": "The Fundamental Equations for √z",
+   "key": "kit/968c84520d31c839.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Identity for Solving Square Roots",
+   "key": "kit/40ff9ed35a4c465e.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; second box cuts off the sentence awkwardly.",
+   "round": 1
+  },
+  {
+   "title": "The Sign Convention for Square Roots",
+   "key": "kit/e2659d257eb1119c.webp",
+   "pass": false,
+   "why": "The text box flow lacks the required key quantities, steps, and worked example details.",
+   "round": 1
+  },
+  {
+   "title": "Square Root of the Imaginary Unit i",
+   "key": "kit/de89dfcf5bfd6a4c.webp",
+   "pass": true,
+   "why": "Clean text boxes accurately presenting the square root of i concept.",
+   "round": 1
+  },
+  {
+   "title": "Cube roots of unity from x³ - 1 = 0",
+   "key": "kit/593f27c82561ee45.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i instead of cube roots of unity 1, \\u03c9, \\u03c9\\u00b2.",
+   "round": 1
+  },
+  {
+   "title": "The values of 1, ω, and ω²",
+   "key": "kit/00b27369265d4eed.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the relationship between cube roots of unity.",
+   "round": 1
+  },
+  {
+   "title": "Sum property: 1 + ω + ω² = 0",
+   "key": "kit/011bdb74bd2f9f41.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated vector addition instead of cube roots of unity in Argand plane.",
+   "round": 1
+  },
+  {
+   "title": "Product property: ω³ = 1",
+   "key": "kit/bb7f682ae9e5629d.webp",
+   "pass": false,
+   "why": "The diagram only shows a title text and lacks the required cyclic powers diagram/flow.",
+   "round": 1
+  },
+  {
+   "title": "Equilateral triangle in the Argand plane",
+   "key": "kit/0b43be522173276f.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i instead of cube roots of unity triangle.",
+   "round": 1
+  },
+  {
+   "title": "Roots of x² - x + 1 = 0 are -ω and -ω²",
+   "key": "kit/4a71be5e5b8689d8.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i instead of the roots of x\\u00b2 - x + 1 = 0.",
+   "round": 1
+  },
+  {
+   "title": "Factorization: a³ - b³ = (a - b)(a - bω)(a - bω²)",
+   "key": "kit/4ff83dacfaabfc0b.webp",
+   "pass": false,
+   "why": "The diagram is incomplete and lacks text inside the box flow for factorization steps.",
+   "round": 1
+  },
+  {
+   "title": "Sum of roots in a complex quadratic: -b/a",
+   "key": "kit/4b1f46f42628be45.webp",
+   "pass": false,
+   "why": "Diagram shows general complex number modulus/argument, not sum of roots formula -b/a.",
+   "round": 1
+  },
+  {
+   "title": "Purely imaginary roots: ±i√(c/a) when b=0",
+   "key": "kit/c8e58bff9e1315fb.webp",
+   "pass": false,
+   "why": "Diagram plots 3+4i instead of purely imaginary roots \\u00b13i for 3z\\u00b2+27=0.",
+   "round": 1
+  },
+  {
+   "title": "Solving |z| equations by substitution",
+   "key": "kit/db73e1d75f56fa3e.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i instead of card's worked example z = 0.75 + i.",
+   "round": 1
+  },
+  {
+   "title": "Solving z² = z̄: Finding roots of unity",
+   "key": "kit/109e388f880bae45.webp",
+   "pass": false,
+   "why": "Diagram shows random point z = 3 + 4i instead of solutions 0, 1, \\u03c9, \\u03c9\\u00b2.",
+   "round": 1
+  },
+  {
+   "title": "Condition for a common root in quadratic equations",
+   "key": "kit/655030f6a19beaf1.webp",
+   "pass": true,
+   "why": "Accurate text-box flow displaying the required formula and condition correctly.",
+   "round": 1
+  },
+  {
+   "title": "Complex coefficients and the Conjugate Root Theorem",
+   "key": "kit/0a39b8e015061b2a.webp",
+   "pass": false,
+   "why": "Diagram shows z = 3 + 4i, but example requires roots 2i and -i.",
+   "round": 1
+  },
+  {
+   "title": "The cyclic sum identity using cube roots of unity",
+   "key": "kit/dad90f26d13f0402.webp",
+   "pass": false,
+   "why": "Diagram shows random complex number z = 3+4i instead of cube roots of unity.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 60,
+  "template_planned": 19,
+  "first_pass_ok": 18,
+  "rate": 0.947,
+  "photo_planned": 0,
+  "concept_planned": 40
+ },
+ "photos": [
+  [
+   "Addition of complex numbers z₁ + z₂",
+   "Complex_number_addition_2_el.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Complex coefficients and the Conjugate Root Theorem",
+   "Complex conjugate: Complex_conjugate_picture.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 40,
+ "import": {
+  "checked": 60,
+  "imported": 60,
+  "added": 60,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-cnaqe-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s01",
+   "title": "The imaginary unit i: Definition of √−1",
+   "gist": "The unit i is defined as the solution to x² + 1 = 0, such that i² = −1, expanding the number system.",
+   "core": "In real numbers, the square of any value is non-negative, meaning equations like x² = −1 have no real roots. To solve this, we introduce the imaginary unit i. This symbol allows us to express the square root of any negative number as √(−k) = i√k. This abstraction is the foundation of the complex number system, enabling the solution of all quadratic equations regardless of the sign of the discriminant. Mathematically, i is represented on the vertical axis of the Argand plane, perpendicular to the real axis. It follows cyclic powers: i² = −1, i³ = −i, and i⁴ = 1.",
+   "formula": "i^2 = -1",
+   "example": "To solve x² + 1 = 0, we write x² = −1. Taking the square root of both sides gives x = ±√(−1). Substituting the definition i = √(−1), we get the roots x = i and x = −i. Check: i × i = i² = −1, and (−i) × (−i) = (−1)² × i² = 1 × (−1) = −1.",
+   "shortcut": "Remember the cycle of i: i⁴^k = 1, i⁴^k⁺¹ = i, i⁴^k⁺² = −1, and i⁴^k⁺³ = −i for any integer k.",
+   "insight": "Think of i as a 90-degree rotation in the plane. Multiplying by i twice (i²) results in a 180-degree rotation, which is the same as multiplying by −1.",
+   "trap": "Incorrectly simplifying √(−a)√(−b) as √(ab). The correct way is (i√a)(i√b) = i²√(ab) = −√(ab).",
+   "ncert": "NCERT Mathematics XI, 4.2 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/940e9028eed0846e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0,
+     "b": 1,
+     "conjugate": false,
+     "caption": "The imaginary unit i defined at (0, 1)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s01",
+   "title": "Standard form of complex numbers: z = a + ib",
+   "gist": "A complex number z consists of a real part Re(z) = a and an imaginary part Im(z) = b, where both a and b are real numbers.",
+   "core": "Any complex number z is written as a sum of its real component and its imaginary component. Here, 'a' is the real part, denoted by Re(z), and 'b' is the imaginary part, denoted by Im(z). Note that both a and b are themselves real numbers; it is the presence of the unit i that makes 'ib' imaginary. If a = 0, the number is called purely imaginary. If b = 0, the number is purely real. This algebraic structure allows us to treat complex numbers as coordinates (a, b) in a 2D space. It is essential for representing quantities with two independent components, like impedance in AC circuits.",
+   "formula": "z = a + ib",
+   "example": "Given a complex number z = 3 + 2i, the real part is a = 3 and the imaginary part is b = 2. On the Argand plane, this corresponds to the point (3, 2). If we add another number w = 1 - i, then z + w = (3+1) + (2-1)i = 4 + i. Check: Re(z) is 3, not 3i.",
+   "shortcut": "Always group real terms together and imaginary terms together (containing i) to simplify any expression into the standard a + ib form.",
+   "insight": "A complex number is like a vector from the origin to (a, b). It isn't 'larger' or 'smaller' than another complex number, just as (3,2) isn't 'larger' than (1,5).",
+   "trap": "Identifying 'ib' as the imaginary part. The imaginary part is just the real number 'b', not the product 'ib'.",
+   "ncert": "NCERT Mathematics XI, 4.2 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/9de0915a58291798.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 3,
+     "b": 2,
+     "conjugate": false,
+     "caption": "Complex number z = 3 + 2i in the Argand plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s01",
+   "title": "Equality of two complex numbers",
+   "gist": "Two complex numbers are equal only if their real parts match and their imaginary parts match independently.",
+   "core": "Equality in the complex system is stricter than in the real system because it involves two dimensions. For z₁ = a + ib and z₂ = c + id to be identical, we must satisfy two simultaneous conditions: a = c and b = d. This means the real parts must be equal and the imaginary parts must be equal. Geometrically, this implies that two complex numbers are equal if and only if they represent the exact same point in the Argand plane. This property is frequently used to solve for unknown variables by 'equating the real and imaginary parts' on both sides of an equation. It fails if one side is not in standard form.",
+   "formula": "a + ib = c + id \\iff a = c, b = d",
+   "example": "Find x and y if 4x + i(3x − y) = 3 − 6i. Equating real parts: 4x = 3, so x = 3/4. Equating imaginary parts: 3x − y = −6. Substitute x: 3(3/4) − y = −6 → 9/4 + 6 = y → y = 33/4. Check: 3(3/4) - 33/4 = 9/4 - 33/4 = -24/4 = -6.",
+   "shortcut": "Treat 'i' like a variable that cannot be combined with constants. To solve z₁ = z₂, split the problem into two separate real equations.",
+   "insight": "Since complex numbers are essentially points (a, b), equality means the points must overlap perfectly; a single mismatch in any coordinate makes them different.",
+   "trap": "Attempting to use inequality signs like z₁ > z₂. Complex numbers cannot be compared by 'greater than' or 'less than' unless they are purely real.",
+   "ncert": "NCERT Mathematics XI, 4.2 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/5d73b6a791ae4763.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 3,
+     "b": 4,
+     "conjugate": false,
+     "caption": "Equality of complex numbers: same point (3, 4) on Argand plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s02",
+   "title": "Addition of complex numbers z₁ + z₂",
+   "gist": "Summing two complex numbers involves adding their real and imaginary parts independently, treating 'i' like a variable.",
+   "core": "When adding two complex numbers z₁ = a + ib and z₂ = c + id, we define the sum as (a + c) + i(b + d). This operation is commutative and associative, mimicking vector addition in a plane. The real parts combine to form the new real part, and the imaginary parts combine to form the new imaginary part. This separation exists because real and imaginary components are linearly independent; one cannot compensate for the other. The additive identity is 0 + i0. This rule applies to any finite number of complex terms. Resulting sums remain complex numbers, following the property of closure.",
+   "formula": "z_1 + z_2 = (a+c) + i(b+d)",
+   "example": "Let z₁ = 3 + 4i and z₂ = 1 + 2i. Then z₁ + z₂ = (3 + 1) + i(4 + 2) = 4 + 6i. Check: Re(z₁+z₂) = 4, which is 3 + 1.",
+   "shortcut": "Treat 'i' as a label for the vertical axis; just add the components horizontally (real) and vertically (imaginary) separately.",
+   "insight": "Like adding 2 apples and 3 oranges to 1 apple and 1 orange: you get 3 apples and 4 oranges. They don't mix.",
+   "trap": "Adding the real part of one to the imaginary part of another, such as (3+4i) + (1+2i) = 5+5i.",
+   "ncert": "NCERT Mathematics XI, 4.2 Algebra of Complex Numbers",
+   "figure": {
+    "key": "complex-numb/8f41c68e25945753.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Dimitris131 · CC0",
+    "licence": "CC0",
+    "author": "Dimitris131",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Complex_number_addition_2_el.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s02",
+   "title": "Subtraction as addition of the inverse z₁ - z₂",
+   "gist": "Subtracting z₂ from z₁ is defined as adding the additive inverse of z₂, resulting in (a-c) + i(b-d).",
+   "core": "In the complex number system, subtraction is not a fundamental operation but is derived from addition. For any z₂ = c + id, there exists an additive inverse -z₂ = -c + i(-d) such that z₂ + (-z₂) = 0. To find z₁ - z₂, we compute z₁ + (-z₂). This yields (a - c) + i(b - d). Geometrically, this is equivalent to adding a vector pointing in the opposite direction. The operation is neither commutative nor associative in general. It is used to find the displacement between two points in the Argand plane. The process relies on the fact that -1 times i equals -i.",
+   "formula": "z_1 - z_2 = (a-c) + i(b-d)",
+   "example": "If z₁ = 5 + 8i and z₂ = 2 + 3i, then z₁ - z₂ = (5 - 2) + i(8 - 3) = 3 + 5i. Check: (3 + 5i) + (2 + 3i) = 5 + 8i, which is z₁.",
+   "shortcut": "Simply distribute the negative sign to both the real and imaginary parts of the number being subtracted.",
+   "insight": "Subtraction represents the directed distance or 'gap' between two positions in the complex plane.",
+   "trap": "Forgetting to distribute the minus sign to the imaginary part, e.g., (5+8i) - (2+3i) = 3+11i.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/9c09ed73595e5a98.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Subtraction as addition of the inverse z₁ - z₂",
+      "z₁ - z₂ = (a-c) + i(b-d)",
+      "The process relies on the fact that -1 times i equals -i"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s02",
+   "title": "Multiplication of complex numbers using i² = -1",
+   "gist": "Multiply z₁ and z₂ by expanding terms like a binomial and substituting i² = -1 to separate real and imaginary parts.",
+   "core": "Multiplication follows the distributive law: (a + ib)(c + id) = ac + aid + ibc + i²bd. Since i is defined such that i² = -1, the term i²bd becomes -bd. Grouping the resulting real and imaginary terms gives (ac - bd) + i(ad + bc). This operation is commutative, associative, and distributive over addition. It geometrically represents a rotation and scaling in the complex plane. The product of two complex numbers is always a complex number. This formula is the foundation for all higher powers and polynomial evaluations in complex algebra. It fails if i is treated as a positive real number.",
+   "formula": "z_1 z_2 = (ac-bd) + i(ad+bc)",
+   "example": "Let z₁ = 2 + 3i and z₂ = 4 + 5i. Product = (2×4 - 3×5) + i(2×5 + 3×4) = (8 - 15) + i(10 + 12) = -7 + 22i. Check: Re(z₁z₂) = -7.",
+   "shortcut": "Use FOIL (First, Outer, Inner, Last), but subtract the product of the 'Last' coefficients because i² = -1.",
+   "insight": "Multiplying by i is equivalent to a 90-degree counter-clockwise rotation in the Argand plane.",
+   "trap": "Mistakenly writing the real part as (ac + bd) by forgetting that i² is -1, not +1.",
+   "ncert": "NCERT Mathematics XI, 4.2 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/0d57e4964efe12af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Multiplication of complex numbers using i² = -1",
+      "z₁ z₂ = (ac-bd) + i(ad+bc)",
+      "fails if i is treated as a positive real number"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s02",
+   "title": "Multiplicative identity and the inverse z⁻¹",
+   "gist": "The identity is 1+i0. The inverse z⁻¹ exists for any z ≠ 0, such that z · z⁻¹ = 1, found by rationalizing the denominator.",
+   "core": "The multiplicative identity for complex numbers is 1 + i0, meaning 1 · z = z for all z. For any non-zero z = a + ib, there exists a unique inverse z⁻¹ = 1/(a + ib). To express this in standard x + iy form, multiply the numerator and denominator by the conjugate a - ib. This gives (a - ib)/(a² + b²). Thus, the real part of z⁻¹ is a/(a² + b²) and the imaginary part is -b/(a² + b²). This existence of an inverse for every non-zero element makes the set of complex numbers a field. The inverse does not exist for the zero complex number 0 + i0.",
+   "formula": "z^{-1} = \\frac{a}{a^2+b^2} + i\\frac{-b}{a^2+b^2}",
+   "example": "Find the inverse of z = 3 + 4i. z⁻¹ = 3/(3² + 4²) + i(-4)/(3² + 4²) = 3/25 - i(4/25). Check: (3 + 4i)(3/25 - 4i/25) = (9 + 16)/25 + i(12 - 12)/25 = 1.",
+   "shortcut": "Inverse = (Conjugate) / (Sum of squares of real and imaginary parts).",
+   "insight": "The multiplicative inverse 'flips' the magnitude and 'reflects' the angle across the real axis.",
+   "trap": "Thinking the inverse of a + ib is simply 1/a + i(1/b). This is mathematically invalid.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/ff50208189fe9317.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Multiplicative identity and the inverse z⁻¹",
+      "z⁻¹ = a/(a²+b²) + i(-b)/(a²+b²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s02",
+   "title": "Division z₁/z₂ by conjugate multiplication",
+   "gist": "Divide by multiplying the numerator and denominator by the conjugate of the divisor to make the denominator real.",
+   "core": "To divide z₁ = a + ib by z₂ = c + id (where z₂ ≠ 0), we treat it as z₁ · (1/z₂). In practice, we multiply both the top and bottom by the conjugate of the denominator, z₂* = c - id. The denominator becomes (c + id)(c - id) = c² + d², which is a strictly positive real number. This 'rationalization' clears the imaginary unit from the divisor, allowing us to split the fraction into standard real and imaginary parts. The result is [(ac + bd) + i(bc - ad)] / (c² + d²). This method is standard for simplifying complex quotients in JEE. Division by zero is undefined.",
+   "formula": "\\frac{z_1}{z_2} = \\frac{z_1 \\bar{z_2}}{|z_2|^2}",
+   "example": "Divide z₁ = 6 + 3i by z₂ = 1 + 2i. Multiply by (1 - 2i): [(6+3i)(1-2i)] / (1²+2²) = [6 - 12i + 3i - 6i²] / 5 = [12 - 9i] / 5 = 2.4 - 1.8i. Check: (2.4 - 1.8i)(1 + 2i) = 2.4 + 4.8i - 1.8i + 3.6 = 6 + 3i.",
+   "shortcut": "Real part: (ac+bd)/(c²+d²). Imaginary part: (bc-ad)/(c²+d²). Or just multiply by the conjugate!",
+   "insight": "Division by a complex number is like scaling by 1/|z| and rotating by the negative of its angle.",
+   "trap": "Forgetting to multiply the numerator when multiplying the denominator by the conjugate.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/99a05df47d0e1036.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Division z₁/z₂ by conjugate multiplication",
+      "z₁/z₂ = (z₁ z₂̅)/(|z₂|²)",
+      "Division by zero is undefined"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "The Conjugate of a Complex Number: z̄ = a - ib",
+   "gist": "The conjugate z̄ of a complex number a + ib is obtained by simply reversing the sign of its imaginary part.",
+   "core": "The conjugate of a complex number z = a + ib is denoted by z̄ and is defined as a - ib. This operation specifically targets the imaginary component while leaving the real part unchanged. If z is purely real (b=0), then z̄ = z. If z is purely imaginary (a=0), then z̄ = -z. Conjugates are essential for performing division of complex numbers, as they help 'rationalize' the denominator to remove imaginary parts. The process is a basic algebraic tool used to convert complex expressions into real values through multiplication. It applies to all complex numbers in standard form.",
+   "formula": "\\bar{z} = a - ib",
+   "example": "Given z = 3 + 4i, identifying a = 3 and b = 4. The conjugate is z̄ = 3 - i(4) = 3 - 4i. Check: Re(z) = Re(z̄) = 3.",
+   "shortcut": "To find the conjugate, just replace every 'i' in the expression with '-i'.",
+   "insight": "Think of the conjugate as the 'partner' that neutralizes the imaginary rotation of a complex number.",
+   "trap": "Changing the sign of the real part 'a' instead of the imaginary part 'b'.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/c02a606f3fe8543b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 3,
+     "b": 4,
+     "conjugate": true,
+     "caption": "Conjugate z̄ = 3 - 4i for z = 3 + 4i"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Geometric Interpretation of the Conjugate",
+   "gist": "The conjugate z̄ is the mirror reflection of the complex number z across the horizontal Real axis.",
+   "core": "When complex numbers are plotted on the Argand plane, the x-axis represents the real part and the y-axis represents the imaginary part. A number z = a + ib corresponds to the point (a, b). Its conjugate z̄ = a - ib corresponds to the point (a, -b). Since the x-coordinates are identical and the y-coordinates are opposites, z̄ is the exact reflection of z about the real axis. This geometric symmetry explains why the sum of a number and its conjugate is always real (2a). The reflection property holds true regardless of which quadrant the original complex number occupies.",
+   "formula": "z = (a, b) \\implies \\bar{z} = (a, -b)",
+   "example": "Let z = 3 + 4i, plotted at (3, 4). Its conjugate z̄ = 3 - 4i is plotted at (3, -4). The horizontal distance from the y-axis remains 3 units for both. Check: The midpoint of z and z̄ lies on the Real axis.",
+   "shortcut": "If a point is on the Real axis, it is its own reflection; hence z = z̄ for real numbers.",
+   "insight": "Reflecting twice across the Real axis returns you to the original number, which is why the conjugate of a conjugate is the number itself.",
+   "trap": "Reflecting across the imaginary (y) axis, which would wrongly change the sign of the real part.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/e860c1e5016a83a4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 3,
+     "b": 4,
+     "conjugate": true,
+     "caption": "Reflection of z = 3 + 4i across the Real axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Product of a Number and its Conjugate: zz̄ = |z|²",
+   "gist": "Multiplying a complex number by its conjugate always yields a non-negative real number equal to the square of its modulus.",
+   "core": "The relationship zz̄ = |z|² is a fundamental identity in complex algebra. When you multiply z = a + ib by z̄ = a - ib, the cross-terms +iab and -iab cancel out. This leaves a² - (ib)², which simplifies to a² + b² because i² = -1. Since |z| = √(a² + b²), it follows that |z|² = a² + b². This identity is the standard method for finding the multiplicative inverse of a complex number. It ensures that the product of any complex number and its conjugate is purely real and never negative. It fails only when z is not properly defined in a + ib form.",
+   "formula": "z \\bar{z} = |z|^2",
+   "example": "Let z = 1 + i√3. Then z̄ = 1 - i√3. Multiply: zz̄ = (1)² + (√3)² = 1 + 3 = 4. The modulus |z| = √(1² + (√3)²) = √4 = 2. Check: |z|² = 2² = 4.",
+   "shortcut": "Skip the 'i' terms entirely; just sum the squares of the real and imaginary coefficients.",
+   "insight": "Multiplying by the conjugate 'flattens' the complex number onto the real axis and scales it by its magnitude.",
+   "trap": "Writing zz̄ = a² - b², forgetting that the i² term changes the sign to positive.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/7d87f75464586e0f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 1,
+     "b": 1.732,
+     "conjugate": true,
+     "caption": "z * z̄ = |z|² = 4 for z = 1 + i√3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Modulus of the product of complex numbers",
+   "gist": "The modulus of a product of two complex numbers is the product of their individual moduli.",
+   "core": "For any two complex numbers z₁ = a + ib and z₂ = c + id, the modulus of their product |z₁z₂| is exactly equal to the product of their moduli |z₁||z₂|. This property follows from the algebraic expansion where (ac - bd)² + (ad + bc)² is shown to be equivalent to (a² + b²)(c² + d²). In the Argand plane, the modulus represents the distance from the origin. Geometrically, when we multiply two complex numbers, their distances from the origin multiply, while their angles (arguments) add up. This fundamental property holds for any finite number of complex numbers in a product. It is a critical tool for simplifying expressions involving powers and products in JEE problems.",
+   "formula": "|z_1 z_2| = |z_1| |z_2|",
+   "example": "Let z₁ = 3 + 4i and z₂ = 1 + i. Then |z₁| = √(3² + 4²) = 5 and |z₂| = √(1² + 1²) = √2. Product z₁z₂ = (3 - 4) + i(3 + 4) = -1 + 7i. Now |z₁z₂| = √((-1)² + 7²) = √50 = 5√2. Check: 5 × √2 = 5√2.",
+   "shortcut": "Never expand a long product if you only need the modulus; calculate individual moduli and multiply them instead.",
+   "insight": "Multiplying by a complex number z is a transformation that scales the plane by a factor of |z| and rotates it by arg(z).",
+   "trap": "Mistaking the sum property; note that |z₁ + z₂| is generally not equal to |z₁| + |z₂| due to the triangle inequality.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/7ff126cef8f0b130.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Modulus of the product of complex numbers",
+      "|z₁ z₂| = |z₁| |z₂|"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Modulus of the quotient of complex numbers",
+   "gist": "The modulus of a quotient of two complex numbers equals the quotient of their moduli, provided the divisor is non-zero.",
+   "core": "When dividing two complex numbers z₁ and z₂, the modulus of the resulting quotient |z₁/z₂| is the ratio of the modulus of the numerator to the modulus of the denominator, |z₁|/|z₂|. This holds because if we let z₃ = z₁/z₂, then z₁ = z₂z₃. Applying the product property of moduli, we get |z₁| = |z₂||z₃|, which leads directly to |z₃| = |z₁|/|z₂|. This property is extremely useful in coordinate geometry problems involving complex numbers where distances are compared. It allows us to avoid the tedious process of rationalizing the denominator just to find the magnitude. The condition z₂ ≠ 0 is mandatory for the division to be defined.",
+   "formula": "|\\frac{z_1}{z_2}| = \\frac{|z_1|}{|z_2|}",
+   "example": "Let z₁ = 1 + i√3 and z₂ = 1 - i. Modulus |z₁| = √(1² + (√3)²) = 2. Modulus |z₂| = √(1² + (-1)²) = √2. The modulus of the quotient is |z₁/z₂| = 2/√2 = √2. Check: Ratio of magnitudes is √2.",
+   "shortcut": "In problems with z in the denominator, move the modulus sign to both numerator and denominator separately.",
+   "insight": "Division in the complex plane involves scaling down the distance from the origin by the divisor's magnitude and rotating backwards by its angle.",
+   "trap": "Thinking i⁻¹ equals -i¹ by a sign rule. Instead, i⁻¹ = 1/i = -i holds here, but i⁻² = 1/i² = -1 must be found by taking the reciprocal first, not by negating the exponent.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/fd85c94ecf4a68f9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Modulus of the quotient of complex numbers",
+      "|z₁/z₂| = (|z₁|)/(|z₂|)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Consecutive powers of i: iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+   "gist": "The sum of any group of four consecutive integer powers of the imaginary unit i is always zero because the cyclic values cancel out.",
+   "core": "The powers of the imaginary unit i follow a repeating cycle of four values: i, -1, -i, and 1. Specifically, i¹ = i, i² = -1, i³ = -i, and i⁴ = 1. When we sum any four consecutive powers, we essentially sum these four periodic values in some order. For any integer k, the general terms are i⁴^k = 1, i⁴^k⁺¹ = i, i⁴^k⁺² = -1, and i⁴^k⁺³ = -i. Adding them gives (1) + (i) + (-1) + (-i) = 0. This property is frequently used in JEE to simplify long series or complex expressions involving high powers of i. The result holds for any integer n, including negative integers.",
+   "formula": "\\sum_{k=n}^{n+3} i^k = 0",
+   "example": "Evaluate i¹⁰ + i¹¹ + i¹² + i¹³. We have i¹⁰ = (i⁴)² × i² = -1; i¹¹ = i¹° × i = -i; i¹² = (i⁴)³ = 1; i¹³ = i¹² × i = i. Summing them: (-1) + (-i) + (1) + (i) = 0. Check: Sum is 0 + 0i.",
+   "shortcut": "Any iⁿ can be simplified by finding the remainder of n when divided by 4: iⁿ = i^(n mod 4).",
+   "insight": "In the Argand plane, these four values represent unit vectors pointing along the positive y, negative x, negative y, and positive x axes, which sum to a zero vector.",
+   "trap": "Incorrectly simplifying i⁻¹. Note that i⁻¹ = 1/i = -i, it is not simply -1 or i.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/2e8d9b2ec8e81ce7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Consecutive powers of i: iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+      "The result holds for any integer n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Square roots of negative real numbers: √(-a) = i√a",
+   "gist": "For any positive real number a, the square root of -a is defined as the imaginary number i√a, where i = √-1.",
+   "core": "In the real number system, the square root of a negative value is undefined. However, in complex numbers, we introduce i such that i² = -1. For a positive real number a, we write √(-a) as √(a × -1), which equals √a × √-1, or i√a. While both i√a and -i√a are square roots of -a, by convention the symbol √(-a) specifically denotes the principal root i√a. This allows us to solve quadratic equations with negative discriminants. Importantly, the property √x √y = √(xy) fails if both x and y are negative real numbers, leading to contradictions if applied blindly.",
+   "formula": "\\sqrt{-a} = i\\sqrt{a}, a > 0",
+   "example": "Calculate √-3 × √-12. √-3 = i√3 and √-12 = i√12 = 2i√3. Product: (i√3)(2i√3) = 2i²·3 = -6. Naively writing √(36) = 6 gives the wrong sign.",
+   "shortcut": "Always convert √-x to i√x as the very first step before performing any multiplication or division.",
+   "insight": "The introduction of i extends the one-dimensional real number line into a two-dimensional complex plane, ensuring every polynomial of degree n has n roots.",
+   "trap": "Assuming √-a × √-b = √(-a × -b). This is false; the correct result is - √(ab).",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/67639453b117f1b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Square roots of negative real numbers: √ = i√a",
+      "√(-a) = i√a, a > 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "The Product Rule for Radicals: √a · √b = √ab",
+   "gist": "The identity √a · √b = √ab is true only if at least one of the real numbers a or b is non-negative; it fails if both are negative.",
+   "core": "In real algebra, we frequently use √a · √b = √ab. However, when complex numbers are introduced, we must be careful. If we assume this holds for all real numbers, we get i² = √-1 · √-1 = √((-1)(-1)) = √1 = 1, which contradicts the definition i² = -1. This occurs because the standard property only applies when at least one radicand is non-negative. If both a < 0 and b < 0, we must write them as √a = i√|a| and √b = i√|b| first. Multiplying these gives i²√(ab) = -√ab. The rule is valid for a=0 or b=0.",
+   "formula": "\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab} \\text{ (} a, b \\ge 0 \\text{)}",
+   "example": "Calculate √(-4) · √(-9). Using i, we get (2i) · (3i) = 6i² = -6. Incorrectly applying the rule gives √((-4)(-9)) = √36 = 6. Check: -6 is the correct product because i² must be -1.",
+   "shortcut": "Never multiply negative numbers inside a square root directly; extract 'i' first to avoid sign errors.",
+   "insight": "Mathematical consistency requires that we cannot extend every property of positive numbers to negative numbers without checking the underlying definitions.",
+   "trap": "Automatically writing √-a · √-b = √ab. This error loses the negative sign coming from i².",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/fc5e20067d52f627.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": {
+      "label": "Correct Method",
+      "content": "√-4 · √-9 = (2i)(3i) = -6"
+     },
+     "right": {
+      "label": "Linear Rule (Fail)",
+      "content": "√(-4)(-9) = √36 = 6"
+     },
+     "caption": "Conflict in applying radical properties to negative numbers"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Square Roots of Negative One: i and -i",
+   "gist": "The equation x² = -1 has two solutions, i and -i. By convention, the symbol √-1 refers specifically to the imaginary unit i.",
+   "core": "In the real number system, the square of any number is non-negative, meaning x² + 1 = 0 has no real solution. We define the imaginary unit i such that i² = -1. Direct substitution shows that both (i)² = -1 and (-i)² = (-1)²i² = 1(-1) = -1. Thus, -1 has two square roots. While both are valid solutions to the quadratic, the principal square root symbol √-1 is reserved for i. This allows us to express the square root of any negative number -a (where a > 0) as √-a = i√a. This definition is the foundation of the complex number system.",
+   "formula": "x^2 = -1 \\implies x = \\pm i",
+   "example": "Find the square roots of -25. Since 25 is a positive real number, the roots are i√25 and -i√25. This gives 5i and -5i. Squaring 5i: (5i)² = 25(-1) = -25. Check: both roots square to -25.",
+   "shortcut": "For any positive 'a', the roots of x² + a = 0 are always ±i√a.",
+   "insight": "Identical to how 4 has two square roots (2 and -2), -1 has two roots, but they lie on the imaginary axis of the Argand plane.",
+   "trap": "Thinking only 'i' is a root of -1. Like real numbers, negative values also have two square roots.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/8e5316f2ad990188.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Square Roots of Negative One: i and -i",
+      "x² = -1 ⇒ x = ± i",
+      "definition is the foundation of the complex number system"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Identity for the Real Part: Re(z) = (z + z̄) / 2",
+   "gist": "The real component of a complex number is the arithmetic mean of the number and its conjugate.",
+   "core": "For a complex number z = a + ib, its conjugate z̄ is defined as a - ib. When we add z and z̄, the imaginary parts +ib and -ib cancel each other exactly, leaving 2a. Since 'a' is the real part, Re(z), we isolate it by dividing by 2. Geometrically, on the Argand plane, z̄ is the reflection of z in the real axis. Their sum lies on the real axis, and half of that sum represents the distance from the origin to the point's projection on the horizontal axis. This identity applies to all complex numbers and is fundamental in proving properties of real-valued functions.",
+   "formula": "\\text{Re}(z) = \\frac{z + \\bar{z}}{2}",
+   "example": "Let z = 4 + 7i. Then its conjugate z̄ = 4 - 7i. Adding them gives z + z̄ = (4 + 4) + (7 - 7)i = 8. Dividing by 2, we get 8 / 2 = 4. Check: In z = 4 + 7i, the real part is clearly 4.",
+   "shortcut": "To find the real part without looking at the components, just sum the number and its conjugate and halve the result.",
+   "insight": "A complex number and its conjugate are symmetric about the real axis; their average must fall exactly on the real axis at the real component's value.",
+   "trap": "Forgetting to divide by 2, which would give you twice the real part instead of the part itself.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/f8804d7eebc922b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Identity for the Real Part: Re = / 2",
+      "Re(z) = (z + z̅)/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Identity for the Imaginary Part: Im(z) = (z - z̄) / 2i",
+   "gist": "The imaginary component of a complex number is obtained by subtracting the conjugate from the number and dividing by 2i.",
+   "core": "Starting with z = a + ib and its conjugate z̄ = a - ib, subtracting z̄ from z results in (a - a) + (ib - (-ib)), which simplifies to 2ib. Here, 'b' is the imaginary part, denoted as Im(z). To extract 'b' alone, we must divide the result by 2i. Note that Im(z) is a real number; the 'i' is not included in the definition of the imaginary part. This operation effectively cancels the real parts and doubles the imaginary vector. It is useful in complex analysis to isolate the vertical component of a complex value.",
+   "formula": "\\text{Im}(z) = \\frac{z - \\bar{z}}{2i}",
+   "example": "Let z = 5 + 12i. Then z̄ = 5 - 12i. Subtracting gives z - z̄ = (5 - 5) + (12i - (-12i)) = 24i. Dividing by 2i gives 24i / 2i = 12. Check: In z = 5 + 12i, the imaginary part is indeed 12.",
+   "shortcut": "Subtracting the conjugate kills the real part; dividing by 2i then leaves just the imaginary coefficient.",
+   "insight": "Subtraction represents the vector distance between z and z̄, which is a vertical line of length 2b along the imaginary axis.",
+   "trap": "Including 'i' in the final value of Im(z). The imaginary part of a + ib is just 'b', a real number.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/81183d69be899c58.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Identity for the Imaginary Part: Im = / 2i",
+      "Im(z) = (z - z̅)/2i"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Condition for Purely Real Numbers: z = z̄",
+   "gist": "A complex number is purely real if and only if it is equal to its own conjugate.",
+   "core": "A complex number z = a + ib is purely real when its imaginary part 'b' is zero. If b = 0, then z = a + i(0) = a. Its conjugate is z̄ = a - i(0) = a. Thus, for any real number, z = z̄ holds true. Conversely, if z = z̄, then a + ib = a - ib, which implies 2ib = 0. Since i is not zero, 'b' must be zero, forcing the number to be real. In the Argand plane, this means the point lies exactly on the horizontal axis, so reflecting it across that axis (conjugation) doesn't change its position.",
+   "formula": "z \\in \\mathbb{R} \\iff z = \\bar{z}",
+   "example": "Consider z = 9. In complex form, z = 9 + 0i. Its conjugate z̄ = 9 - 0i = 9. Since z = z̄, the number is purely real. If z = 9 + 2i, then z̄ = 9 - 2i, so z ≠ z̄. Check: 9 is a real number.",
+   "shortcut": "If you conjugate a number and it remains unchanged, it had no imaginary component to begin with.",
+   "insight": "Conjugation is a reflection across the real axis. Only points already on the axis are their own reflections.",
+   "trap": "Thinking z + z̄ = 0 means z is zero. It actually allows any value on the imaginary axis (0, i, -2i, etc.).",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/3729e59d0240e2d0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Condition for Purely Real Numbers: z = z̄",
+      "z ∈ mathbbR ⇔ z = z̅"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Condition for Purely Imaginary Numbers: z + z̄ = 0",
+   "gist": "A complex number is purely imaginary if and only if the sum of the number and its conjugate is zero.",
+   "core": "A complex number z = a + ib is purely imaginary if its real part 'a' is zero, i.e., z = ib. The conjugate of z is then z̄ = -ib. Adding them gives z + z̄ = ib + (-ib) = 0. Conversely, if z + z̄ = 0, then (a + ib) + (a - ib) = 2a = 0, which means a = 0. This condition ensures that the number lies strictly on the vertical imaginary axis of the Argand plane. The only complex number that is both purely real and purely imaginary is zero, as it satisfies both z = z̄ and z = -z̄.",
+   "formula": "\\text{Re}(z) = 0 \\iff z + \\bar{z} = 0",
+   "example": "Let z = 3i. Its conjugate z̄ = -3i. The sum z + z̄ = 3i + (-3i) = 0. Since the sum is zero, z is purely imaginary. Check: 3i has no real part (a = 0).",
+   "shortcut": "If z and its conjugate are additive inverses (negative of each other), the number lies entirely on the imaginary axis.",
+   "insight": "For a number to be 'flipped' to its negative by reflection across the horizontal axis, it must be perpendicular to that axis.",
+   "trap": "Assuming |z₁ + z₂| = |z₁| + |z₂| always. This holds only when z₁ and z₂ lie in the same direction (arg z₁ = arg z₂).",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/17e49087f346c4e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0,
+     "b": 3,
+     "conjugate": true,
+     "caption": "Purely imaginary z = 3i where z + z̄ = 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "The Triangle Inequality: |z₁ + z₂| ≤ |z₁| + |z₂|",
+   "gist": "The modulus of the sum of two complex numbers never exceeds the sum of their individual moduli. Equality occurs when they are in the same direction.",
+   "core": "In the Argand plane, complex numbers z₁ and z₂ can be represented as vectors from the origin. When added via the parallelogram law, the sum z₁ + z₂ is the diagonal. In a triangle, the length of any side (the modulus of the sum) is always less than or equal to the total length of the other two sides. Algebraically, this inequality holds for any two complex numbers. Use this to find the maximum possible value of a sum when individual magnitudes are known. It is the complex number equivalent of the vector magnitude inequality. It holds as an equality only if z₁ and z₂ are collinear and have the same sense from the origin.",
+   "formula": "|z_1 + z_2| \\le |z_1| + |z_2|",
+   "example": "Let z₁ = 3 + 0i and z₂ = 0 + 4i. Then |z₁| = 3 and |z₂| = 4. The sum z₁ + z₂ = 3 + 4i. Its modulus is √(3² + 4²) = 5. Since 5 ≤ 3 + 4 (i.e., 5 ≤ 7), the inequality holds. Check: 5 units is the shortest distance between (0,0) and (3,4).",
+   "shortcut": "For any z₁ and z₂, the maximum value of |z₁ + z₂| is |z₁| + |z₂|. Use this in JEE range-finding problems.",
+   "insight": "The straight-line path between two points is always shorter than or equal to a path that goes through a third point.",
+   "trap": "Assuming |z₁ + z₂| = |z₁| + |z₂| always. This is false unless the arguments of z₁ and z₂ are identical.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/46351beb133d8e9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Triangle Inequality: |z₁ + z₂| ≤ |z₁| + |z₂|",
+      "|z₁ + z₂| ≤ |z₁| + |z₂|"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Difference Inequality: |z₁ - z₂| ≥ ||z₁| - |z₂||",
+   "gist": "The magnitude of the difference between two complex numbers is never less than the absolute difference of their magnitudes.",
+   "core": "This inequality represents the lower bound of the distance between two points in the complex plane. Geometrically, in a triangle with vertices at the origin, z₁, and z₂, the third side has length |z₁ - z₂|. According to the triangle property, the length of any side is greater than or equal to the difference between the lengths of the other two sides. This is essential for determining the minimum distance of a complex variable from a fixed point. It applies to all complex numbers z₁ and z₂. The equality occurs only when the numbers are collinear and point in the same direction.",
+   "formula": "|z_1 - z_2| \\ge ||z_1| - |z_2||",
+   "example": "Let z₁ = 6 + 8i and z₂ = 3 + 4i. Here |z₁| = 10 and |z₂| = 5. Difference z₁ - z₂ = 3 + 4i, so |z₁ - z₂| = 5. The absolute difference of moduli is |10 - 5| = 5. Here 5 ≥ 5 holds as equality since z₁ and z₂ are collinear with the origin on the same ray. Check: 5 units.",
+   "shortcut": "Use this formula to find the minimum value of |z - z₀| when |z| is fixed. It is the geometric 'gap'.",
+   "insight": "If you are 10m from a pole and your friend is 4m from it, the closest you can be to each other is 6m.",
+   "trap": "Forgetting the outer absolute value on the right side. Modulus must always be non-negative.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/760406cbec354a65.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Difference Inequality: |z₁ - z₂| ≥ ||z₁| - |z₂||",
+      "|z₁ - z₂| ≥ ||z₁| - |z₂||"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Modulus of a Power: |zⁿ| = |z|ⁿ",
+   "gist": "The modulus of a complex number raised to an integer power n is simply the modulus of the base number raised to that same power n.",
+   "core": "This property is a direct consequence of the multiplicative property of moduli, where |z₁z₂| = |z₁||z₂|. By extending this to n identical factors, we find that |z · z · ... · z| equals |z| · |z| · ... · |z|. This holds for all complex numbers z and all integers n. In polar form, squaring a number squares its distance from the origin while doubling its angle, but the modulus is concerned only with the distance. This identity simplifies calculations significantly, as it allows us to find the size of a large expression without expanding the power. It is valid even for negative integers provided z is non-zero.",
+   "formula": "|z^n| = |z|^n",
+   "example": "Let z = 1 + i√3. Modulus |z| = √(1² + (√3)²) = 2. To find |z⁴|, we calculate |z|⁴ = 2⁴ = 16. Without this, we would have to expand (1 + i√3)⁴ = -8 - i8√3 then find its modulus. Check: √((-8)² + (-8√3)²) = √(64 + 192) = 16.",
+   "shortcut": "Always calculate the modulus of the base first before applying the power to save time in JEE exams.",
+   "insight": "Scaling the distance once by |z| and repeating it n times is the same as scaling by the factor |z|^n.",
+   "trap": "Mistakenly applying this to the argument; while |zⁿ| = |z|ⁿ, the argument arg(zⁿ) is n · arg(z).",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/b5582d18393d4f30.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Modulus of a Power: |zⁿ| = |z|ⁿ",
+      "|zⁿ| = |z|ⁿ",
+      "is valid even for negative integers provided z is non-zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Conjugate of a Power: (z̄)ⁿ = (zⁿ)̄",
+   "gist": "The conjugate of a complex number raised to a power equals the power of the conjugate. Operation order doesn't change the final complex coordinate.",
+   "core": "The conjugate operation is distributive over multiplication, meaning (z₁z₂)̄ = z̄₁z̄₂. By applying this repeatedly for n factors of z, we observe that the conjugate of z raised to the power n is equivalent to first taking the conjugate of z and then raising it to that power. Geometrically, taking a conjugate is a reflection across the real axis. Since raising a number to a power involves scaling and rotating, reflecting first or reflecting last yields the same point in the Argand plane. This property holds for any complex number z and any integer n. It is frequently used to prove that roots of real polynomials occur in conjugate pairs.",
+   "example": "Let z = 1 + i. Then z̄ = 1 - i. For n=2: (z̄)² = (1 - i)² = 1 - 2i + i² = -2i. Now check (z²)̄: z² = (1 + i)² = 1 + 2i + i² = 2i, and its conjugate is -2i. Both match. Check: (z̄)² = -2i.",
+   "shortcut": "If you see a power inside or outside a conjugate bar, you can swap their positions freely to simplify the algebra.",
+   "insight": "Reflecting a point across the x-axis then rotating it is the same as rotating it in the opposite direction then reflecting.",
+   "trap": "Applying this to non-integer powers without careful branch considerations; it is standard for integers.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/fa14b0a2ad60f9fa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Conjugate of a Power: ⁿ = ̄",
+      "The conjugate operation is distributive over multiplication"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Real part of a complex product: Re(z₁z₂)",
+   "gist": "The real part of a product equals the product of real parts minus the product of imaginary parts of the factors.",
+   "core": "Multiplying two complex numbers z₁ = a + ib and z₂ = c + id involves distributing the terms: (a + ib)(c + id) = ac + aid + ibc + i²bd. Since the imaginary unit satisfies i² = -1, the last term becomes -bd. This term, which was derived from the product of the imaginary components, now contributes to the real part of the result. Thus, the real part is formed by the 'Real × Real' and 'Imaginary × Imaginary' products. This formula is fundamental for identifying the horizontal coordinate of a product in the Argand plane. It holds for all complex numbers, including purely real or purely imaginary ones.",
+   "formula": "Re(z_1 z_2) = Re(z_1)Re(z_2) - Im(z_1)Im(z_2)",
+   "example": "Let z₁ = 3 + 5i and z₂ = 2 + 6i. Here Re(z₁)=3, Im(z₁)=5, Re(z₂)=2, Im(z₂)=6. Then Re(z₁z₂) = (3 × 2) - (5 × 6) = 6 - 30 = -24. Full product is -24 + i(18 + 10) = -24 + 28i. Check: Real part is -24.",
+   "shortcut": "Remember: Real part of product = (First × First) - (Last × Last) coefficients.",
+   "insight": "Multiplying two purely imaginary numbers, such as i·i = -1, rotates each by 90°, combining to a 180° rotation that points toward the negative real axis.",
+   "trap": "Adding the products of the imaginary parts instead of subtracting them; forgetting that i² is -1.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/6ffea1a87efd7d0d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Real part of a complex product: Re",
+      "Re(z₁ z₂) = Re(z₁)Re(z₂) - Im(z₁)Im(z₂)",
+      "holds for all complex numbers"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "The modulus of the imaginary unit |i| = 1",
+   "gist": "The modulus |i| represents the distance of the imaginary unit from the origin, which is exactly 1 unit.",
+   "core": "The modulus of a complex number z = a + ib is defined as the non-negative square root √(a² + b²). For the imaginary unit i, we can write it in standard form as 0 + 1i. Substituting a = 0 and b = 1 into the formula, we get |i| = √(0² + 1²) = √1 = 1. Geometrically, this means i lies exactly on the unit circle in the Argand plane, one unit up on the imaginary axis. This magnitude property is crucial because it ensures that multiplying by i only rotates a vector without changing its length.",
+   "formula": "|i| = \\sqrt{0^2 + 1^2} = 1",
+   "example": "Calculate the modulus of z = i. Since z = 0 + 1i, the modulus |z| = √(0² + 1²). |i| = 1. Similarly, |-i| = √(0² + (-1)²) = 1. Both units represent a distance of 1 from the origin. Check: 1 unit length.",
+   "shortcut": "Any number of the form ±i or ±1 has a modulus of 1.",
+   "insight": "Conjugation is like viewing the Argand plane in a mirror placed along the real axis; up becomes down.",
+   "trap": "Mistakenly calculating √(0² + i²) = √(-1), which is invalid for a real magnitude.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/c97b6227c0c97b73.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0,
+     "b": 1,
+     "conjugate": false,
+     "caption": "Modulus of imaginary unit |i| = 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Distance Between Complex Numbers |z₁ - z₂|",
+   "gist": "The distance between two points z₁ and z₂ in the Argand plane is the magnitude of their difference, |z₁ - z₂|.",
+   "core": "In the Argand plane, every complex number z = x + iy corresponds to a unique point (x, y). For two complex numbers z₁ = x₁ + iy₁ and z₂ = x₂ + iy₂, the difference z₁ - z₂ = (x₁ - x₂) + i(y₁ - y₂). The modulus of this difference is √[(x₁ - x₂)² + (y₁ - y₂)²], which is exactly the Euclidean distance formula between points (x₁, y₁) and (x₂, y₂). Geometrically, if z₁ and z₂ are represented by vectors from the origin, z₁ - z₂ is the vector connecting the tip of z₂ to the tip of z₁. This holds for any two points in the complex plane. The distance is zero if and only if z₁ = z₂.",
+   "formula": "d = |z_1 - z_2|",
+   "example": "Find the distance between z₁ = 4 + 7i and z₂ = 1 + 3i. The difference is z₁ - z₂ = (4 - 1) + i(7 - 3) = 3 + 4i. The distance is the modulus |3 + 4i| = √(3² + 4²) = √(9 + 16) = 5 units. Check: √((4-1)² + (7-3)²) = √(9+16) = 5.",
+   "shortcut": "Treat complex numbers as coordinates (x, y) and use the standard distance formula from coordinate geometry.",
+   "insight": "Subtracting complex numbers is equivalent to vector subtraction; the modulus represents the physical length of the resulting vector.",
+   "trap": "Mistakenly calculating |z₁| - |z₂| instead of |z₁ - z₂|. The two are only equal if z₁ and z₂ are on the same ray from the origin.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/9fcda1a06b89f424.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance Between Complex Numbers |z₁ - z₂|",
+      "d = |z₁ - z₂|",
+      "The distance is zero if and only if z₁ = z₂"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Expansion of |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re(z₁z̄₂)",
+   "gist": "The squared modulus of a sum follows an identity involving the real part of the product of one number and the conjugate of the other.",
+   "core": "The identity |z|² = z z̄ is fundamental to complex algebra. Expanding |z₁ + z₂|² as (z₁ + z₂)(z̄₁ + z̄₂) gives z₁z̄₁ + z₁z̄₂ + z₂z̄₁ + z₂z̄₂. Since z₁z̄₁ = |z₁|² and z₂z̄₂ = |z₂|², and noting that z₂z̄₁ is the conjugate of z₁z̄₂, we use the property that z + z̄ = 2Re(z). Thus, the middle terms simplify to 2Re(z₁z̄₂). This identity is the complex version of the Law of Cosines. It applies to all complex numbers and reduces to the standard (a+b)² if both numbers are real. The equality |z₁ + z₂| = |z₁| + |z₂| holds only if one is a non-negative real multiple of the other.",
+   "formula": "|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2\\text{Re}(z_1\\bar{z}_2)",
+   "example": "Let z₁ = 3 + 0i and z₂ = 0 + 4i. Then |z₁|² = 9, |z₂|² = 16. z₁z̄₂ = (3)(-4i) = -12i. Re(z₁z̄₂) = 0. So |z₁ + z₂|² = 9 + 16 + 2(0) = 25. Check: |3 + 4i|² = 3² + 4² = 25.",
+   "shortcut": "If z₁ and z₂ are purely real or purely imaginary, this simplifies to the standard algebraic expansion.",
+   "insight": "The term 2Re(z₁z̄₂) accounts for the relative orientation (angle) between the two complex numbers in the Argand plane.",
+   "trap": "Forgetting to take only the Real part of z₁z̄₂ and trying to add the imaginary component to the squared magnitude.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/12f269e9cd459cc8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Expansion of |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re",
+      "The identity |z|² = z z̄ is fundamental to complex algebra"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Parallelogram Law of Addition: |z₁ + z₂|² + |z₁ - z₂|²",
+   "gist": "The sum of the squares of the lengths of the diagonals of the parallelogram formed by z₁ and z₂ equals twice the sum of the squares of its sides.",
+   "core": "Complex numbers z₁ and z₂ can be represented as vectors in the Argand plane starting from the origin. When we add them, the resultant z₁ + z₂ represents the main diagonal of a parallelogram. Similarly, the difference z₁ - z₂ represents the other diagonal. This geometric property stems from the identity |z|² = z z̄ and the distributive law of complex multiplication. It applies to any two complex numbers and mirrors the parallelogram law of vector addition. In the JEE, this is a vital tool for finding the locus of points or simplifying expressions involving magnitudes of sums and differences. The result fails if z₁ and z₂ are not represented as vectors from the same origin.",
+   "formula": "|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)",
+   "example": "Let z₁ = 3 + i and z₂ = 1 + 2i. Then z₁ + z₂ = 4 + 3i and z₁ - z₂ = 2 - i. |z₁ + z₂|² = 4² + 3² = 25. |z₁ - z₂|² = 2² + (-1)² = 5. Left Side = 25 + 5 = 30. Right Side = 2(|3 + i|² + |1 + 2i|²) = 2((3² + 1²) + (1² + 2²)) = 2(10 + 5) = 30. Check: 30 = 30 units squared.",
+   "shortcut": "If |z₁ + z₂| = |z₁ - z₂|, then the diagonals are equal, implying the parallelogram is a rectangle, so z₁ / z₂ is purely imaginary.",
+   "insight": "Geometrically, this is the same law used in mechanics for forces; it connects the algebraic properties of complex numbers to Euclidean geometry.",
+   "trap": "Confusing |z₁ + z₂| with |z₁| + |z₂|. Magnitude is not linear; only the sum of squares follows this specific parallelogram relationship.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/35c431af52ab0aa5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Parallelogram Law of Addition: |z₁ + z₂|² + |z₁ - z₂|²",
+      "|z₁ + z₂|² + |z₁ - z₂|² = 2(|z₁|² + |z₂|²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Reciprocal of a Unit Complex Number: z⁻¹ = z̄",
+   "gist": "If |z| = 1, the conjugate and multiplicative inverse are identical. Geometrically, z̄ is the reflection of z across the real axis.",
+   "core": "For any non-zero complex number z = a + ib, the multiplicative inverse z⁻¹ is defined as z̄/|z|². This formula ensures that z · z⁻¹ = 1. When z lies on the unit circle in the Argand plane, its modulus |z| equals 1, making |z|² = 1. In this specific case, the division by |z|² becomes trivial, leading to the identity z⁻¹ = z̄. This means that to find the reciprocal of a unit complex number, one simply needs to change the sign of its imaginary part. This property is extensively used in simplifying complex expressions and proving trigonometric identities. The result holds only when the magnitude of the complex number is exactly unity.",
+   "formula": "|z|=1 \\implies z^{-1} = \\bar{z}",
+   "example": "Let z = 0.6 + 0.8i. Here |z| = √(0.6² + 0.8²) = √(0.36 + 0.64) = 1. The conjugate is z̄ = 0.6 - 0.8i. Multiply them: (0.6 + 0.8i)(0.6 - 0.8i) = 0.6² - (0.8i)² = 0.36 + 0.64 = 1. Thus, z⁻¹ = 0.6 - 0.8i. Check: z · z̄ = 1, so z̄ is the reciprocal.",
+   "shortcut": "For any z on the unit circle, the reciprocal is just the conjugate: flip the sign of the 'i' term.",
+   "insight": "On the unit circle, a complex number is z = cosθ + i sinθ. Its reciprocal is 1/z = cosθ - i sinθ, which is exactly its reflection across the x-axis.",
+   "trap": "Assuming z⁻¹ = z̄ for all complex numbers; this only works when the modulus is 1. If |z| ≠ 1, you must divide z̄ by |z|².",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/a75ead3310d8f2f8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0.6,
+     "b": 0.8,
+     "conjugate": true,
+     "caption": "For |z|=1, the conjugate z̄ is the reciprocal 1/z"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "Equivalence of Moduli: |z| = |Ż|",
+   "gist": "A complex number z and its conjugate Ż always have the same modulus because squaring -b gives the same result as squaring b.",
+   "core": "For any complex number z = a + ib, its conjugate is defined as Ż = a - ib. The modulus |z| is calculated as √(a² + b²). When we calculate the modulus of the conjugate |Ż|, we find √(a² + (-b)²). Since (-b)² is identical to b² for all real values of b, the resulting magnitudes are equal. Geometrically, the conjugate is a reflection of the point z across the real axis. Reflections preserve the distance from the origin, ensuring the length of the vector remains unchanged. This property is extensively used to simplify expressions involving products of a number and its conjugate. The equality |z| = |Ż| = |-z| = |-Ż| holds universally for all complex numbers.",
+   "formula": "|z| = |\\bar{z}| = \\sqrt{a^2 + b^2}",
+   "example": "Let z = 3 + 4i. Then Ż = 3 - 4i. Calculating |z| = √(3² + 4²) = √(9 + 16) = √25 = 5. Now, |Ż| = √(3² + (-4)²) = √(9 + 16) = √25 = 5. Check: both magnitudes = 5 units.",
+   "shortcut": "The modulus is independent of the sign of the imaginary part. Just square the coefficients and add.",
+   "insight": "Imagine a point and its mirror image in a pool of water (the real axis); both are exactly the same distance from the point where you stand at the edge.",
+   "trap": "Thinking that the modulus of the conjugate should be negative or different because of the minus sign in a - ib.",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/2193477f5b982fef.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equivalence of Moduli: |z| = |Ż|",
+      "|z| = |z̅| = √(a² + b²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "The Argand Plane: Visualizing Complex Numbers",
+   "gist": "A complex number z = x + iy corresponds to a unique point P(x, y) in a two-dimensional coordinate system called the Argand plane.",
+   "core": "In mathematics, we extend the real number line to a 2D plane to represent complex numbers. Every complex number z = a + ib is associated with an ordered pair of real numbers (a, b). This mapping is unique: one complex number corresponds to exactly one point in the plane. The horizontal axis represents the real part (a), while the vertical axis represents the imaginary part (b). This geometric interpretation allows us to treat complex numbers as vectors starting from the origin. The plane is named after Jean-Robert Argand, though it is also known as the complex plane. This representation is fundamental for understanding rotation and scaling in algebra.",
+   "formula": "z = x + iy \\leftrightarrow P(x, y)",
+   "example": "To represent z = 3 + 4i, locate 3 units on the horizontal axis and 4 units on the vertical axis. The point P is (3, 4). The distance of this point from the origin is the square root of (3² + 4²), which equals 5. Check: Point (3, 4) lies in the first quadrant.",
+   "shortcut": "Treat 'i' as the unit vector along the y-axis and the real part as the unit vector along the x-axis.",
+   "insight": "Just as real numbers live on a line, complex numbers fill the entire plane, giving them an extra dimension of freedom for operations like rotation.",
+   "trap": "Assuming the conjugate changes the modulus, or that |−z| differs from |z| because of the sign change.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/5e643c9c9d641284.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 3,
+     "b": 4,
+     "caption": "Point P(3, 4) representing z = 3 + 4i"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "The Real Axis in the Complex Plane",
+   "gist": "The horizontal x-axis in the Argand plane is designated as the Real axis, where all purely real numbers are located.",
+   "core": "In the Argand plane, any point lying on the horizontal axis has a y-coordinate of zero. This means the complex number is of the form z = a + i0, which is simply the real number 'a'. Consequently, the x-axis is called the Real axis. This matches our traditional understanding of the real number line. Moving left or right along this axis represents changing the magnitude of the real component while keeping the imaginary component null. For any real number x, its representation in the complex plane is always the point (x, 0). All real number arithmetic occurs strictly along this specific line within the broader complex plane.",
+   "formula": "\\text{Im}(z) = 0 \\implies z \\in \\mathbb{R}",
+   "example": "Consider the real number 5. In complex form, it is written as z = 5 + 0i. In the Argand plane, this is the point (5, 0) located exactly on the horizontal axis, 5 units to the right of the origin. Check: y-coordinate is 0.",
+   "shortcut": "If a number has no 'i' term, its point must lie on the horizontal x-axis.",
+   "insight": "The real number line is not a separate entity; it is a subset of the complex plane, specifically the line where the imaginary part vanishes.",
+   "trap": "Assuming the Real axis only contains positive numbers; it extends infinitely in both positive and negative directions.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/3ad540becb2da9ea.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 5,
+     "b": 0,
+     "caption": "The Real axis (x-axis) in the Argand plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "The Imaginary Axis: The Vertical Dimension",
+   "gist": "The vertical y-axis in the Argand plane is known as the Imaginary axis, containing all numbers of the form z = iy.",
+   "core": "Points on the vertical axis of the Argand plane have an x-coordinate of zero. These points represent purely imaginary numbers, written as z = 0 + ib, or simply z = ib. Therefore, this axis is defined as the Imaginary axis. The unit 'i' itself is represented by the point (0, 1). This vertical dimension allows us to visualize the 'imaginary' component that cannot be placed on a standard real number line. Any complex number that is a scalar multiple of 'i' will fall on this line. It is perpendicular to the Real axis, intersecting it at the origin (0, 0), which represents the complex number 0 + 0i.",
+   "formula": "\\text{Re}(z) = 0 \\implies z = iy",
+   "example": "The number z = 4i can be expressed as 0 + 4i. On the Argand plane, this corresponds to the point (0, 4), which is 4 units up from the origin along the vertical axis. Check: x-coordinate is 0.",
+   "shortcut": "Purely imaginary numbers (like 2i, -3i) always sit on the vertical y-axis.",
+   "insight": "The imaginary axis represents a 90-degree rotation from the real line, which is why multiplying by 'i' twice results in -1 (a 180-degree turn).",
+   "trap": "Plotting 'ib' as the coordinate; the coordinate is just the real coefficient 'b' on the Imaginary axis.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/525f1c61f5360181.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0,
+     "b": 4,
+     "caption": "The Imaginary axis (y-axis) in the Argand plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "Argument in Quadrant III: θ = -(π - α)",
+   "gist": "For z = x + iy where both x and y are negative, the principal argument θ is defined as -(π - α) to stay within the range (-π, π].",
+   "core": "When a complex number falls in the third quadrant, both its real and imaginary components are negative. The acute angle α between the segment and the negative real axis is tan⁻¹|y/x|. However, to keep the principal argument within the standard interval of (-π, π], we measure the angle clockwise from the positive real axis. This clockwise rotation results in a negative sign, giving θ = -(π - α). If we measured counter-clockwise, we would get θ = π + α, which exceeds π and is not the principal value. This convention ensures a unique representation for the phase of a complex number.",
+   "formula": "\\theta = -(\\pi - \\tan^{-1}\\left|\\frac{y}{x}\\right|)",
+   "example": "Let z = -1 - i. Here x = -1, y = -1. α = tan⁻¹|-1/-1| = tan⁻¹(1) = π/4. Since z is in Quadrant III, θ = -(π - π/4) = -3π/4 radians. In degrees, this is -135°. \nCheck: tan(-3π/4) = 1, which matches y/x = -1/-1 = 1.",
+   "shortcut": "In QIII, θ is always between -π/2 (-90°) and -π (-180°).",
+   "insight": "Think of the principal argument as the 'shortest' angular path from the positive real axis, with clockwise being negative.",
+   "trap": "Adding π to α (giving 225°). While mathematically the same direction, it is not the 'principal' argument θ.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/f7205ea3b0079101.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "unitcircle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "unitcircle",
+     "deg": 225,
+     "caption": "Quadrant III: Principal argument θ = -(π - α)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "Argument of Positive Real Numbers: arg(z) = 0",
+   "gist": "Any complex number lying strictly on the positive real axis has a principal argument of 0 radians.",
+   "core": "A complex number z = a + ib where a > 0 and b = 0 lies exactly on the positive x-axis of the Argand plane. Since the argument is the angle measured from the positive real axis to the vector z, and the vector itself lies on that axis, the angle is zero. Mathematically, tan⁻¹(0/a) = 0. This applies to all positive real numbers like 5, 2.5, or √2. Note that for the origin (z = 0), the argument is undefined because the direction cannot be determined. For all a > 0, the polar form is simply a(cos 0 + i sin 0).",
+   "formula": "\\text{arg}(z) = 0 \\text{ for } z = a + 0i, a > 0",
+   "example": "Consider z = 4. This can be written as 4 + 0i. The modulus |z| = √4² = 4. The argument θ = tan⁻¹(0/4) = 0 radians. \nCheck: 4(cos 0 + i sin 0) = 4(1 + i0) = 4.",
+   "shortcut": "If there is no 'i' part and the number is positive, the angle is 0.",
+   "insight": "The real axis represents numbers with no 'rotation' away from the baseline of the number system.",
+   "trap": "Mistaking z = -4 for having arg 0. Negative real numbers have arg(z) = π, not 0.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/80e327028ad1153f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 4,
+     "b": 0,
+     "caption": "arg(z) = 0 for z = 4 on the positive Real axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "Argument of Purely Imaginary Numbers: arg(z) = π/2",
+   "gist": "For z = iy where y > 0, the number lies on the positive imaginary axis and the principal argument is π/2.",
+   "core": "When a complex number has a zero real part and a positive imaginary part (z = 0 + iy, y > 0), it is located on the positive y-axis of the Argand plane. The vector from the origin to this point is perpendicular to the positive real axis in the counter-clockwise direction. Therefore, the angle θ is exactly 90° or π/2 radians. In the formula tan⁻¹(y/x), as x approaches 0 from the positive side, the ratio y/x tends to infinity, which corresponds to an angle of π/2. This is the standard phase for all purely imaginary numbers with a positive coefficient.",
+   "formula": "\\text{arg}(z) = \\frac{\\pi}{2} \\text{ for } z = 0 + iy, y > 0",
+   "example": "Let z = 3i. Here x = 0 and y = 3. The modulus |z| = 3. The position is on the positive vertical axis. Thus, arg(z) = π/2. \nCheck: 3(cos π/2 + i sin π/2) = 3(0 + i(1)) = 3i.",
+   "shortcut": "Pure 'i' with a plus sign? The angle is always 90° (π/2).",
+   "insight": "Multiplying a real number by 'i' represents a 90° counter-clockwise rotation in the complex plane.",
+   "trap": "Applying this to z = -3i. For negative imaginary numbers, the argument is -π/2, not π/2.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/a19a530ec8331ceb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 0,
+     "b": 3,
+     "caption": "arg(z) = π/2 for z = 3i on the positive Imaginary axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Complex Roots of Quadratic Equations for D < 0",
+   "gist": "A quadratic equation ax² + bx + c = 0 has complex roots when the discriminant D = b² - 4ac is negative.",
+   "core": "In the real number system, the square root of a negative number is undefined. However, for a quadratic equation with real coefficients where D < 0, we introduce the imaginary unit i = √-1. The roots are no longer real but complex. These roots represent the points where the quadratic function would intersect the x-axis if it were extended into the complex plane. Geometrically, if D < 0, the parabola does not cross the real x-axis. The resulting roots are always of the form p ± iq. This method allows us to solve any second-degree polynomial equation regardless of the sign of the discriminant. The formula works for all real a, b, c provided a ≠ 0.",
+   "formula": "D = b^2 - 4ac < 0",
+   "example": "Solve x² + 2x + 5 = 0. Here a = 1, b = 2, c = 5. D = 2² - 4(1)(5) = 4 - 20 = -16. Since D < 0, roots are x = [-2 ± √(-16)] / 2 = [-2 ± 4i] / 2 = -1 ± 2i. Check: (-1+2i)² + 2(-1+2i) + 5 = (1 - 4 - 4i) - 2 + 4i + 5 = 0.",
+   "shortcut": "If D is negative, write the roots as x = [-b ± i√|D|] / 2a.",
+   "insight": "A negative discriminant implies the parabola is either entirely above or entirely below the x-axis, never touching it.",
+   "trap": "Forgetting to include the 'i' when taking the square root of a negative discriminant.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/aa55aa97e0cb28b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 1,
+     "b": 2,
+     "conjugate": true,
+     "caption": "Complex roots 1 ± 2i for D < 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The General Solution for Negative Discriminant",
+   "gist": "For D < 0, the solutions to ax² + bx + c = 0 are expressed using the imaginary unit i times the square root of the absolute value of D.",
+   "core": "When solving the quadratic equation ax² + bx + c = 0 using the quadratic formula, we encounter the term √D. If D = b² - 4ac is less than zero, we rewrite √D as √( -1 × (4ac - b²) ), which equals i√(4ac - b²). This ensures the expression under the square root is positive. The two roots obtained are complex numbers. This extension into the complex plane ensures that every quadratic equation has exactly two roots (counting multiplicity), satisfying the Fundamental Theorem of Algebra for degree 2. These roots are distinct when D < 0. The real part of the root is -b/2a and the imaginary part is ±[√(4ac - b²)]/2a.",
+   "example": "Solve x² + x + 1 = 0. Here a=1, b=1, c=1. D = 1² - 4(1)(1) = -3. The solutions are x = [-1 ± i√3] / 2(1). Thus x = -1/2 + i√3/2 and x = -1/2 - i√3/2. Check: Sum of roots = -1 = -b/a. Product = 1 = c/a.",
+   "shortcut": "Swap the terms inside the square root (4ac - b²) and place an 'i' outside to handle negative D quickly.",
+   "insight": "The imaginary part of the root represents the 'vertical' distance from the real axis in the Argand plane.",
+   "trap": "Mistakenly using -b ± √ (b² - 4ac) without the 'i' when b² - 4ac is negative.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/02726f516005487c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The General Solution for Negative Discriminant",
+      "For D < 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Conjugate Pair Property of Complex Roots",
+   "gist": "If a quadratic equation with real coefficients has one complex root, the other root must be its complex conjugate.",
+   "core": "For any quadratic equation ax² + bx + c = 0 where a, b, and c are real numbers, the roots are given by the quadratic formula. Since the imaginary part arises solely from the ±√D term when D < 0, the two solutions will always have the same real part but opposite signs for their imaginary parts. This means if z = p + iq is a root, then its conjugate z* = p - iq is also a root. This symmetry is a fundamental property of polynomials with real coefficients. It implies that complex roots never occur in isolation; they always appear in pairs. In the Argand plane, these two roots are mirror images of each other across the real (x) axis.",
+   "formula": "x_1 = z, x_2 = \\bar{z}",
+   "example": "A quadratic with real coefficients has a root 2 + 3i. The other root must be 2 - 3i. The equation is [x - (2+3i)][x - (2-3i)] = (x-2)² - (3i)² = x² - 4x + 4 + 9 = x² - 4x + 13 = 0. Check: 4² - 4(1)(13) = 16 - 52 = -36 < 0.",
+   "shortcut": "If you find one root is a + ib, immediately write the other as a - ib without further calculation.",
+   "insight": "Conjugate pairs ensure that when roots are added or multiplied, the imaginary parts cancel out, resulting in the real coefficients a, b, and c.",
+   "trap": "Assuming roots are conjugates even when the coefficients a, b, or c are themselves complex numbers.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/909923b64cfeb6ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "argand",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "argand",
+     "a": 2,
+     "b": 3,
+     "conjugate": true,
+     "caption": "Quadratic roots occurring in conjugate pairs"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Finding the Square Root of a Complex Number",
+   "gist": "To find √(a + ib), assume the result is x + iy and solve the system obtained by squaring both sides.",
+   "core": "Finding the square root of a complex number z = a + ib involves determining a complex number w = x + iy such that w² = z. By squaring (x + iy), we obtain (x² - y²) + i(2xy) = a + ib. We then equate the real parts (x² - y² = a) and the imaginary parts (2xy = b). This gives a system of two equations with two variables. Solving this system typically involves using the identity for (x² + y²)² to find the values of x² and y². Since we are looking for a square root, we expect two solutions that are negatives of each other, representing the two directions in the complex plane.",
+   "example": "Find √(-7 - 24i). Let (x+iy)² = -7 - 24i. So x²-y² = -7 and 2xy = -24. Using (x²+y²)² = (-7)² + (-24)² = 49 + 576 = 625. Thus x²+y² = 25. Solving, 2x² = 18 → x = ±3; 2y² = 32 → y = ±4. Since 2xy is negative, x and y have opposite signs. Roots: 3-4i and -3+4i. Check: (3-4i)² = 9-16-24i = -7-24i.",
+   "shortcut": "The modulus of the square root is the square root of the modulus: |w| = √|z|.",
+   "insight": "Squaring a complex number doubles its argument and squares its magnitude; taking the root halves the argument and square-roots the magnitude.",
+   "trap": "Forgetting that a nonzero complex number has exactly two square roots, which are negatives of each other.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/e83f44c66b5ab7c4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding the Square Root of a Complex Number",
+      "representing the two directions in the complex plane"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The Fundamental Equations for √z",
+   "gist": "The real and imaginary parts of the square root of a + ib are found using x² - y² = a and 2xy = b.",
+   "core": "When we set (x + iy)² = a + ib, the expansion x² + 2ixy - y² leads directly to two simultaneous equations. The first, x² - y² = a, relates the difference of squares of the real and imaginary parts of the root to the real part of the original number. The second, 2xy = b, relates their product to the imaginary part. Geometrically, x² - y² = a represents a rectangular hyperbola in the Argand plane. The intersection points of this hyperbola with the curve 2xy = b provide the coordinates for the square roots. These equations always yield real values for x and y because we defined them as the real and imaginary components.",
+   "formula": "x^2 - y^2 = a, \\quad 2xy = b",
+   "example": "For z = 0 + 4i, a = 0 and b = 4. Equations: x² - y² = 0 and 2xy = 4. From the first, x = ±y. Substituting into the second: 2x(x) = 4 or 2x(-x) = 4. Since x² cannot be -2, we take x² = 2. Thus x = √2, y = √2 or x = -√2, y = -√2. Roots are ±(√2 + i√2). Check: (√2 + i√2)² = 2 - 2 + 4i = 4i.",
+   "shortcut": "If a = 0, then |x| = |y|. If b > 0, x and y have the same sign.",
+   "insight": "These equations decompose the rotation and scaling of the complex square into solvable algebraic relations.",
+   "trap": "Mistaking x² + y² = a. The real part of (x+iy)² is x² - y².",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/968c84520d31c839.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "conic",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "conic",
+     "kind": "hyperbola",
+     "a": 2,
+     "b": 2,
+     "caption": "Hyperbola x² - y² = a related to square root of z"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The Identity for Solving Square Roots",
+   "gist": "The identity (x² + y²)² = (x² - y²)² + (2xy)² is the key to decoupling x and y when finding square roots.",
+   "core": "When solving x² - y² = a and 2xy = b, we need a way to find x² + y² to simplify the algebra. The identity (x² + y²)² = (x² - y²)² + 4x²y² is used because the right-hand side is exactly a² + b², which is the square of the modulus |z|². Thus, x² + y² = √(a² + b²) = |z|. By adding and subtracting this from x² - y² = a, we can isolate x² and y² easily. Since x and y must be real numbers, x² and y² must be non-negative, which is always guaranteed as |z| ≥ |a|. This algebraic step transforms a system of non-linear equations into a simple linear one for the squares of the coordinates.",
+   "example": "Find √(-3+4i). x²-y² = -3 and 2xy = 4. |z| = √((-3)²+4²) = 5. So x²+y² = 5. Adding: 2x² = 2 → x = ±1. Subtracting: 2y² = 8 → y = ±2. Since 2xy = 4 is positive, x and y have same sign. Roots: 1+2i and -1-2i. Check: (1+2i)² = 1-4+4i = -3+4i.",
+   "shortcut": "x² = (|z| + a)/2 and y² = (|z| - a)/2.",
+   "insight": "This identity is essentially the Pythagorean theorem applied to the real and imaginary parts of the squared complex number.",
+   "trap": "Calculating (x² - y²)² as x⁴ + y⁴; remember the cross term is -2x²y².",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/40ff9ed35a4c465e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Identity for Solving Square Roots",
+      "we need a way to find x² + y² to simplify the algebra"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The Sign Convention for Square Roots",
+   "gist": "The sign of the product xy in the square root of a + ib must match the sign of the imaginary part b.",
+   "core": "After calculating the magnitudes of x and y from x² and y², we must pair them correctly to form the complex roots. This pairing is governed by the equation 2xy = b. If b is positive, then the product xy must be positive, meaning x and y must have the same sign (both positive or both negative). If b is negative, then the product xy must be negative, meaning x and y must have opposite signs. This ensures that the two square roots are always of the form ±(x + iy) if b > 0, and ±(x - iy) if b < 0. This sign check is crucial because choosing the wrong sign will result in the conjugate of the actual square root.",
+   "example": "If z = 5 - 12i, then a=5, b=-12. |z|=13. x² = (13+5)/2 = 9 → x=±3. y² = (13-5)/2 = 4 → y=±2. Since b = -12 is negative, x and y have opposite signs. Roots are (3 - 2i) and (-3 + 2i). Check: (3 - 2i)² = 9 - 4 - 12i = 5 - 12i.",
+   "shortcut": "Remember √i = (1+i)/√2 ≈ 0.707(1+i) for quick calculations.",
+   "insight": "The sign of b determines which quadrants of the Argand plane the square roots lie in.",
+   "trap": "Ignoring the sign of b and always writing the answer as x + iy.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/e2659d257eb1119c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Sign Convention for Square Roots",
+      "sign check is crucial"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Square Root of the Imaginary Unit i",
+   "gist": "The square root of i is ±(1 + i) / √2, representing a 45-degree rotation and unit magnitude scaling.",
+   "core": "To find √i, we set a = 0 and b = 1. The fundamental equations become x² - y² = 0 and 2xy = 1. From x² = y², and knowing x² + y² = |i| = 1, we get 2x² = 1, so x = ±1/√2. Since b is positive, x and y must have the same sign, thus y = ±1/√2. Combining these, the square roots are ±(1/√2 + i/√2). In polar terms, i has an argument of 90°. Its square root should have an argument of 90°/2 = 45°, which corresponds to the line y = x. This is a standard result frequently used in higher mathematics and physics to describe wave phases.",
+   "example": "Evaluate √i. a=0, b=1. x²-y²=0, 2xy=1. x²+y²=√(0²+1²)=1. Adding gives 2x²=1 → x=±1/√2. Since 2xy=1 > 0, y has same sign as x. Roots are +(1/√2 + i/√2) and -(1/√2 + i/√2). Check: [(1+i)/√2]² = (1 + 2i - 1)/2 = 2i/2 = i.",
+   "shortcut": "Remember √i as 0.707(1+i) for quick calculations.",
+   "insight": "On the unit circle, √i is the point at the exact midpoint of the first quadrant arc.",
+   "trap": "Thinking √i = i. Squaring i gives -1, not i.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/de89dfcf5bfd6a4c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Square Root of the Imaginary Unit i",
+      "The square root of i is ±(1 + i) / √2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Cube roots of unity from x³ - 1 = 0",
+   "gist": "The equation x³ - 1 = 0 yields one real root and two complex conjugate roots by factoring it into (x - 1)(x² + x + 1) = 0.",
+   "core": "The cube roots of unity are the values of x that satisfy x³ = 1. We can factor this as (x - 1)(x² + x + 1) = 0. The first factor gives the real root x = 1. The second factor is a quadratic equation with a negative discriminant (D = 1² - 4(1)(1) = -3), leading to two complex roots. Using the quadratic formula, x = [-1 ± i√3]/2. These three roots are fundamental in algebra, as they divide the unit circle into three equal arcs of 120° each. They are denoted by 1, ω, and ω². The complex roots are always conjugates of each other.",
+   "formula": "x^3 - 1 = (x - 1)(x^2 + x + 1) = 0",
+   "example": "Find roots of x³ = 1. Factor: (x-1)(x²+x+1)=0. x=1 or x=[-1±√(1-4)]/2. Roots are 1, -0.5 + 0.866i, and -0.5 - 0.866i. Check: (1)³ = 1; (-0.5+0.866i)³ ≈ 1.",
+   "shortcut": "The sum of the roots of x³ - 1 = 0 is always zero because the x² term is missing in the polynomial.",
+   "insight": "In the Argand plane, these roots represent the vertices of an equilateral triangle inscribed in a unit circle with one vertex at (1, 0).",
+   "trap": "Assuming x³ = 1 has only one root (x = 1). In the complex domain, an n-degree equation always has n roots.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/4db6cf18a3673e96.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cube roots of unity from x³ - 1 = 0",
+      "x³ - 1 = (x - 1)(x² + x + 1) = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The values of 1, ω, and ω²",
+   "gist": "The cube roots of unity consist of 1 and two complex numbers ω = (-1 + i√3)/2 and ω² = (-1 - i√3)/2.",
+   "core": "If we designate one complex root of x³ - 1 = 0 as ω, the other is automatically its square, ω². Specifically, if ω = (-1/2 + i√3/2), then squaring it gives (-1/2)² + (i√3/2)² - 2(1/2)(i√3/2) = 1/4 - 3/4 - i√3/2 = -1/2 - i√3/2, which is ω². This relationship is reciprocal; squaring the second complex root yields the first. These numbers are unit vectors in the Argand plane. Their magnitudes are always 1, and their arguments are 0, 2π/3, and 4π/3 respectively. They are used extensively to solve higher-order polynomial equations.",
+   "example": "Calculate |ω|. For ω = -0.5 + i(√3/2), |ω| = √[(-0.5)² + (√3/2)²] = √[0.25 + 0.75] = √1 = 1. Similarly, |ω²| = 1. Check: Both lie on the unit circle.",
+   "shortcut": "The real part of both complex roots is -1/2, and the imaginary parts are ±√3/2.",
+   "insight": "The complex roots ω and ω² are conjugates. Geometrically, ω² is the reflection of ω across the real axis.",
+   "trap": "Confusing the value of ω with the roots of x² - x + 1 = 0, which are -ω and -ω².",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/00b27369265d4eed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The values of 1, ω, and ω²",
+      "the other is automatically its square"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Sum property: 1 + ω + ω² = 0",
+   "gist": "The sum of all three cube roots of unity is identically zero, representing a balanced vector sum in the Argand plane.",
+   "core": "The property 1 + ω + ω² = 0 arises from the factor (x² + x + 1) of the expression x³ - 1. Since ω is a root of x² + x + 1 = 0, it must satisfy the equation ω² + ω + 1 = 0. Physically, this means that if you represent these three numbers as vectors from the origin in the Argand plane, their resultant is the zero vector. This property is vital for simplifying complex algebraic expressions involving ω. It allows us to replace (1 + ω) with -ω², or (ω + ω²) with -1, often reducing the degree of a problem significantly.",
+   "formula": "1 + \\omega + \\omega^2 = 0",
+   "example": "Simplify (1 + ω - ω²). Since 1 + ω = -ω², the expression becomes (-ω² - ω²) = -2ω². If we used numeric values: (1 + [-0.5 + 0.866i] - [-0.5 - 0.866i]) = 1 + 1.732i. Check: -2ω² = -2(-0.5 - 0.866i) = 1 + 1.732i.",
+   "shortcut": "Whenever you see the sum of all three cube roots of unity, replace it with 0; for 1+ω use -ω².",
+   "insight": "This is a symmetry property. Any set of n-th roots of unity sums to zero because they are distributed symmetrically around the origin.",
+   "trap": "Mistaking the sum for 1; remember the roots are balanced, so they must cancel out to 0.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/ccd0045555d25da1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sum property: 1 + ω + ω² = 0",
+      "1 + ω + ω² = 0",
+      "allows us to replace (1 + ω) with -ω²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Product property: ω³ = 1",
+   "gist": "The cube of the complex root ω is exactly 1, and higher powers repeat in a cycle of three: ω, ω², 1.",
+   "core": "By definition, ω is a root of x³ = 1, so ω³ = 1. This implies that the powers of ω follow a periodic pattern: ω¹ = ω, ω² = ω², ω³ = 1, ω⁴ = ω, and so on. For any integer k, ω^(3k) = 1, ω^(3k+1) = ω, and ω^(3k+2) = ω². This is identical to the behavior of the imaginary unit 'i', which has a cycle of four. This property is used to evaluate high powers of ω by dividing the exponent by 3 and finding the remainder. For example, ω¹⁰⁰ = ω^(3×33 + 1) = ω.",
+   "formula": "\\omega^3 = 1",
+   "example": "Evaluate ω²⁵. Divide 25 by 3: remainder is 1. So, ω²⁵ = (ω³)⁸ × ω¹ = 1⁸ × ω = ω. Check: Using ω = exp(i2π/3), (exp(i2π/3))²⁵ = exp(i50π/3) = exp(i[16π + 2π/3]) = exp(i2π/3) = ω.",
+   "shortcut": "To find ωⁿ, just calculate ω^(n mod 3). If n is a multiple of 3, the result is 1.",
+   "insight": "Since ω has a magnitude of 1, multiplying by ω is a rotation by 120° in the Argand plane. Three such rotations (360°) return you to the start.",
+   "trap": "Treating ω as having period 4 like i, so computing ω⁴ as ω⁴ instead of ω.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/bb7f682ae9e5629d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "cycle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "cycle",
+     "nodes": [
+      "\\omega",
+      "\\omega^2",
+      "1"
+     ],
+     "caption": "Cyclic powers of omega (mod 3)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Equilateral triangle in the Argand plane",
+   "gist": "The points representing 1, ω, and ω² in the complex plane are the vertices of an equilateral triangle centered at the origin.",
+   "core": "In the Argand plane, the cube roots of unity are P₁(1, 0), P₂(-1/2, √3/2), and P₃(-1/2, -√3/2). The distance between any two points is constant. For example, the distance P₁P₂ is √[(1 - (-1/2))² + (0 - √3/2)²] = √[(3/2)² + 3/4] = √[9/4 + 3/4] = √3. Similarly, P₂P₃ = √[0² + (√3)²] = √3, and P₃P₁ = √3. Because all sides are equal and the points lie on the unit circle (|z|=1), they form an equilateral triangle. The origin (0,0) acts as the centroid, circumcentre, and orthocentre of this triangle, which is a consequence of 1 + ω + ω² = 0.",
+   "formula": "|1-\\omega| = |\\omega-\\omega^2| = |\\omega^2-1| = \\sqrt{3}",
+   "example": "Verify distance between ω and ω². ω - ω² = [(-1/2 + i√3/2) - (-1/2 - i√3/2)] = i√3. Magnitude |i√3| = √3 ≈ 1.732. Check: Side length of an equilateral triangle inscribed in unit circle is R√3 = 1√3.",
+   "shortcut": "The roots of zⁿ = 1 always form a regular n-gon in the Argand plane. For n=3, it is an equilateral triangle.",
+   "insight": "The 120° separation between roots ensures that the geometric figure is perfectly symmetric around the origin.",
+   "trap": "Thinking the side length is 1 because they are on the unit circle. The radius is 1, but the side is √3.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/943c07fa789e2c81.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equilateral triangle in the Argand plane",
+      "|1-ω| = |ω-ω²| = |ω²-1| = √3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Roots of x² - x + 1 = 0 are -ω and -ω²",
+   "gist": "The equation x² - x + 1 = 0 is solved by the negatives of the complex cube roots of unity.",
+   "core": "By replacing x with -x in the equation x² + x + 1 = 0, we obtain (-x)² + (-x) + 1 = x² - x + 1 = 0. Therefore, if the roots of the first equation are ω and ω², the roots of x² - x + 1 = 0 must be -ω and -ω². Alternatively, using the quadratic formula: x = [1 ± √(-3)] / 2 = (1 ± i√3)/2. Since ω = (-1 + i√3)/2, then -ω = (1 - i√3)/2. Similarly, -ω² = (1 + i√3)/2. These roots have a modulus of 1 but their arguments are π/3 (60°) and 5π/3 (300°). They are the cube roots of -1.",
+   "formula": "x^2 - x + 1 = (x + \\omega)(x + \\omega^2) = 0",
+   "example": "Solve x² - x + 1 = 0. Roots are x = [1 ± i√3]/2. Let's check -ω² = -(-1/2 - i√3/2) = 1/2 + i√3/2. Squaring this: 1/4 - 3/4 + i√3/2 = -1/2 + i√3/2. Check: x² - x + 1 = (-1/2 + i√3/2) - (1/2 + i√3/2) + 1 = -1 + 1 = 0.",
+   "shortcut": "Roots of x² + x + 1 = 0 are ω, ω². Roots of x² - x + 1 = 0 are -ω, -ω². Notice the sign flip in the middle term.",
+   "insight": "These roots are the cube roots of -1 (excluding the real root -1). They are rotations of 60° and 300°.",
+   "trap": "Mistaking the roots of x² - x + 1 for ω and ω². The negative sign in the 'x' term changes the root signs.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/e5e9f9c05bd89a81.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Roots of x² - x + 1 = 0 are -ω and -ω²",
+      "x² - x + 1 = (x + ω)(x + ω²) = 0",
+      "They are the cube roots of -1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Factorization: a³ - b³ = (a - b)(a - bω)(a - bω²)",
+   "gist": "The difference of cubes can be fully factorized into linear complex factors using the cube roots of unity.",
+   "core": "In real algebra, a³ - b³ factors into (a - b)(a² + ab + b²). By introducing the complex cube roots of unity, ω and ω², we can further break down the quadratic part. The roots of the quadratic expression x² + x + 1 are ω and ω². By substituting x = a/b, we find that a² + ab + b² = (a - bω)(a - bω²). This allows for a complete linear factorization of the cubic difference. This identity is extremely useful in JEE for simplifying ratios and proving properties of symmetric polynomials. It holds for any complex numbers a and b.",
+   "formula": "a^3 - b^3 = (a-b)(a-b\\omega)(a-b\\omega^2)",
+   "example": "Factorize x³ - 8. Here a = x, b = 2. The factors are (x - 2)(x - 2ω)(x - 2ω²). Expanding the complex part: (x - 2ω)(x - 2ω²) = x² - 2x(ω + ω²) + 4ω³ = x² + 2x + 4. Check: (x - 2)(x² + 2x + 4) = x³ - 8.",
+   "shortcut": "The linear factors are always (a - b⋅root) where root belongs to {1, ω, ω²}.",
+   "insight": "Complex numbers allow us to split 'irreducible' real quadratics into simpler building blocks, revealing the underlying symmetry of the roots.",
+   "trap": "Using +bω instead of -bω. Since it is a difference of cubes, the roots of the second part must be subtracted.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/4ff83dacfaabfc0b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      {
+       "id": "1",
+       "text": "a³ - b³"
+      },
+      {
+       "id": "2",
+       "parent": "1",
+       "text": "a - b"
+      },
+      {
+       "id": "3",
+       "parent": "1",
+       "text": "a² + ab + b²"
+      },
+      {
+       "id": "4",
+       "parent": "3",
+       "text": "a - bω"
+      },
+      {
+       "id": "5",
+       "parent": "3",
+       "text": "a - bω²"
+      }
+     ],
+     "caption": "Complex factorization of difference of cubes"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Sum of roots in a complex quadratic: -b/a",
+   "gist": "For any quadratic az² + bz + c = 0 with complex coefficients, the sum of the roots z₁ + z₂ is -b/a.",
+   "core": "The relations between coefficients and roots (Vieta's formulas) extend perfectly from real to complex numbers. For any quadratic equation az² + bz + c = 0, where a, b, and c can be complex and a ≠ 0, if the roots are z₁ and z₂, then z₁ + z₂ = -b/a. This stems from the fact that the polynomial can be written as a(z - z₁)(z - z₂). Expanding this gives az² - a(z₁ + z₂)z + az₁z₂. Equating the linear coefficient with b gives the result. This holds even if the discriminant is zero (repeated roots) or if the coefficients themselves involve i.",
+   "formula": "z_1 + z_2 = -\\frac{b}{a}",
+   "example": "Solve (1+i)z² - (5+i)z + (4-2i) = 0. The sum of roots z₁ + z₂ = -[-(5+i)] / (1+i) = (5+i)/(1+i). Multiply by (1-i)/(1-i): (5 - 5i + i - i²)/2 = (6 - 4i)/2 = 3 - 2i. Check: Units of roots are maintained.",
+   "shortcut": "If you know one root of a complex quadratic, subtract it from -b/a to find the other root immediately.",
+   "insight": "The sum of roots represents the 'center of mass' of the roots in the Argand plane, scaled by 2.",
+   "trap": "Writing the sum of roots as b/a instead of −b/a when the linear coefficient is complex.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/5da3031a077210d6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sum of roots in a complex quadratic: -b/a",
+      "z₁ + z₂ = -b/a"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Purely imaginary roots: ±i√(c/a) when b=0",
+   "gist": "If the linear term is absent and ac > 0, the quadratic equation az² + c = 0 has purely imaginary roots.",
+   "core": "Consider the quadratic equation az² + c = 0 with real coefficients a and c. If both have the same sign (ac > 0), then z² = -c/a. Since c/a is a positive real number, -c/a is negative. Taking the square root yields z = ±√(-c/a), which can be written as ±i√(c/a). Geometrically, these roots lie on the imaginary axis (y-axis) of the Argand plane, equidistant from the origin. If ac < 0, the roots would be purely real. This case is the simplest form of a quadratic where the discriminant D = -4ac is negative.",
+   "formula": "z = \\pm i \\sqrt{\\frac{c}{a}}",
+   "example": "Solve 3z² + 27 = 0. Here a = 3, c = 27. z² = -27/3 = -9. Therefore, z = ±√(-9) = ±3i. The two roots are 3i and -3i. Check: 3(3i)² + 27 = 3(-9) + 27 = 0.",
+   "shortcut": "Whenever you see z² + k = 0 (with k > 0), the roots are simply ±i√k.",
+   "insight": "Purely imaginary roots represent a pure oscillation or a point on the y-axis, indicating no 'real' component in the solution.",
+   "trap": "Forgetting the ± sign, so only one of the two roots ±i√(c/a) is reported.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/bb4a6550a5308df7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Purely imaginary roots: ±i√ when b=0",
+      "z = ± i √(c/a)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Solving |z| equations by substitution",
+   "gist": "To solve equations involving moduli like |z| + z = w, substitute z = x + iy and equate real/imaginary parts.",
+   "core": "Equations containing |z| cannot be solved by simple algebraic rearrangement because |z| = √(x² + y²) is a real number while z is complex. The standard strategy is to substitute z = x + iy (where x, y are real). This transforms the complex equation into a system of two real equations: one for the real part and one for the imaginary part. Since |z| only contributes to the real part of the equation, the imaginary part of z must often match the imaginary part of the constant on the other side. This method ensures all constraints of the complex number system are met.",
+   "formula": "z = x + iy \\implies |z| = \\sqrt{x^2 + y^2}",
+   "example": "Solve |z| + z = 2 + i. Let z = x + iy. Then √(x² + y²) + x + iy = 2 + i. Equating imaginary parts: y = 1. Equating real parts: √(x² + 1²) + x = 2. So √(x² + 1) = 2 - x. Squaring: x² + 1 = 4 + x² - 4x. Thus 4x = 3, x = 0.75. z = 0.75 + i. Check: |0.75+i| = 1.25; 1.25 + 0.75 + i = 2 + i.",
+   "shortcut": "Always equate the imaginary parts first; it often gives the value of y (or x) directly without squaring.",
+   "insight": "Substituting x + iy 'unpacks' the complex number into its 2D components, turning one complex problem into two real ones.",
+   "trap": "Forgetting to check for extraneous roots when squaring equations like √(x² + y²) = k - x.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/cfd819a922e394c3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving |z| equations by substitution",
+      "z = x + iy ⇒ |z| = √(x² + y²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Solving z² = z̄: Finding roots of unity",
+   "gist": "The equation z² = z̄ has four solutions: 0, 1, and the two complex cube roots of unity (ω, ω²).",
+   "core": "To solve z² = z̄, we consider two cases. If z = 0, the equation holds. If z ≠ 0, we take the modulus of both sides: |z²| = |z̄|. Since |z²| = |z|² and |z̄| = |z|, we have |z|² = |z|, implying |z| = 1. Now, multiply both sides of z² = z̄ by z. We get z³ = z⋅z̄. Using the property z⋅z̄ = |z|², and knowing |z| = 1, we get z³ = 1. The solutions to z³ = 1 are the cube roots of unity: 1, ω, and ω². Thus, the total set of solutions is {0, 1, ω, ω²}. This highlights how conjugation relates to powers of roots.",
+   "formula": "z^2 = \\bar{z} \\implies z \\in \\{0, 1, \\omega, \\omega^2\\}",
+   "example": "Verify z = ω = -1/2 + i√3/2. z² = (-1/2 + i√3/2)² = 1/4 - 3/4 - i√3/2 = -1/2 - i√3/2. The conjugate z̄ is -1/2 - i√3/2. Since z² = z̄, ω is a solution. Check: |ω| = 1 and ω³ = 1.",
+   "shortcut": "Whenever you see zⁿ = z̄, the solutions lie on the unit circle (plus origin) and satisfy zⁿ⁺¹ = 1.",
+   "insight": "The equation z² = z̄ asks: what number's square is its own reflection? This leads to points that divide the circle into 3 equal parts.",
+   "trap": "Missing the z = 0 solution by dividing by z too early in the derivation.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/4c498e491ef2fd55.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving z² = z̄: Finding roots of unity",
+      "z² = z̅ ⇒ z ∈ 0, 1, ω, ω²",
+      "highlights how conjugation relates to powers of roots"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Condition for a common root in quadratic equations",
+   "gist": "Two quadratics share a root if the determinant of their coefficient matrix vanishes, derived from eliminating the common variable.",
+   "core": "When two quadratic equations a₁x² + b₁x + c₁ = 0 and a₂x² + b₂x + c₂ = 0 share a common root α, it must satisfy both. By treating α² and α as variables in a linear system and using Cramer's rule, we eliminate α to find the condition. This result, (c₁a₂ - c₂a₁)² = (a₁b₂ - a₂b₁)(b₁c₂ - b₂c₁), applies to complex coefficients just as it does to real ones. If both roots are common, the coefficients are proportional: a₁/a₂ = b₁/b₂ = c₁/c₂. This method fails if a₁ or a₂ is zero, as the equations would no longer be quadratic.",
+   "formula": "(c_1 a_2 - c_2 a_1)^2 = (a_1 b_2 - a_2 b_1)(b_1 c_2 - b_2 c_1)",
+   "example": "For x² + 3x + 2 = 0 and x² + 5x + 6 = 0: a₁=1, b₁=3, c₁=2; a₂=1, b₂=5, c₂=6. LHS = (2(1) - 6(1))² = (-4)² = 16. RHS = (1(5) - 1(3))(3(6) - 5(2)) = (2)(8) = 16. LHS = RHS, so they share a root. Check: The shared root is x = -2.",
+   "shortcut": "To find the common root α, subtract the two equations after equalizing the x² coefficients to obtain a linear equation in x.",
+   "insight": "The factorization writes this real symmetric expression as a product of two conjugate-like complex linear forms in a, b, c.",
+   "trap": "Wrongly taking ω³ = -1 (as for i) instead of ω³ = 1 when expanding products of cube roots of unity.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/655030f6a19beaf1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Condition for a common root in quadratic equations",
+      "(c₁ a₂ - c₂ a₁)² = (a₁ b₂ - a₂ b₁)(b₁ c₂ - b₂ c₁)",
+      "method fails if a₁ or a₂ is zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "Complex coefficients and the Conjugate Root Theorem",
+   "gist": "If coefficients are complex, roots do not necessarily occur in conjugate pairs; z and z* are only roots if the coefficients are all real.",
+   "core": "In quadratic equations with real coefficients, if α + iβ is a root, its conjugate α - iβ must also be a root. This happens because the polynomial evaluated at the conjugate equals the conjugate of the polynomial evaluated at the root, which is zero. However, if any coefficient (a, b, or c) is non-real, this symmetry breaks. The quadratic formula still provides the roots, but the square root of the discriminant D = b² - 4ac may result in values that do not form a conjugate pair. This distinction is vital for JEE problems involving imaginary coefficients.",
+   "formula": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+   "example": "Solve x² - ix + 2 = 0. Here a=1, b=-i, c=2. D = (-i)² - 4(1)(2) = -1 - 8 = -9. Roots are x = (i ± √-9)/2 = (i ± 3i)/2. Roots are 2i and -i. Check: (2i)(-i) = -2i² = 2, which matches c/a. Note these are not conjugates.",
+   "shortcut": "Always check if coefficients are real before assuming roots like 2 + 3i imply 2 - 3i is also a root.",
+   "insight": "For polynomials with real coefficients, non-real roots occur in conjugate pairs; this symmetry is lost when coefficients are complex.",
+   "trap": "Automatically assuming p - iq is a root just because p + iq is given, even when coefficients contain i.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "complex-numb/fec0f3bbb3954fb8.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Oleg Alexandrov · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "Oleg Alexandrov",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Complex_conjugate_picture.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s05",
+   "title": "The cyclic sum identity using cube roots of unity",
+   "gist": "The expression a² + b² + c² - ab - bc - ca factors into linear terms using the complex cube roots of unity ω and ω².",
+   "core": "The real expression a² + b² + c² - ab - bc - ca can be written as the product of two complex linear factors: (a + bω + cω²) and (a + bω² + cω), where ω = e^(i2π/3). This follows from the properties of the cube roots of unity, specifically that 1 + ω + ω² = 0 and ω³ = 1. When you expand the product, the cross terms involving ω and ω² simplify to -1, reproducing the negative product terms -ab, -bc, and -ca. This factorization is essential for simplifying complex symmetric polynomials and solving cubic equations. The identity is valid for all complex numbers a, b, and c.",
+   "formula": "a^2+b^2+c^2-ab-bc-ca = (a+b\\omega+c\\omega^2)(a+b\\omega^2+c\\omega)",
+   "example": "Let a=1, b=1, c=0. LHS = 1² + 1² + 0² - 1 - 0 - 0 = 1. RHS = (1 + ω)(1 + ω²) = 1 + ω² + ω + ω³ = 1 + (ω + ω²) + 1 = 1 + (-1) + 1 = 1. Check: Both sides equal 1.",
+   "shortcut": "Remember ω² + ω = -1. Use this to quickly condense sums of powers of cube roots.",
+   "insight": "This factorization shows that the distance-like expression in the LHS is actually the magnitude squared of a complex projection.",
+   "trap": "Forgetting that ω³ = 1 and replacing it with -1 by mistake, similar to i² = -1.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/86eb3ef0afd9bbd6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The cyclic sum identity using cube roots of unity",
+      "a²+b²+c²-ab-bc-ca = (a+bω+cω²)(a+bω²+cω)",
+      "The identity is valid for all complex numbers a, b, and c"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-cnaqe-v3-001": {
+   "family": "argand",
+   "a": 0,
+   "b": 1,
+   "conjugate": false,
+   "caption": "The imaginary unit i defined at (0, 1)"
+  },
+  "wc-math11-cnaqe-v3-002": {
+   "family": "argand",
+   "a": 3,
+   "b": 2,
+   "conjugate": false,
+   "caption": "Complex number z = 3 + 2i in the Argand plane"
+  },
+  "wc-math11-cnaqe-v3-003": {
+   "family": "argand",
+   "a": 3,
+   "b": 4,
+   "conjugate": false,
+   "caption": "Equality of complex numbers: same point (3, 4) on Argand plane"
+  },
+  "wc-math11-cnaqe-v3-004": {
+   "family": "photo"
+  },
+  "wc-math11-cnaqe-v3-005": {
+   "family": "flow",
+   "steps": [
+    "Subtraction as addition of the inverse z₁ - z₂",
+    "z₁ - z₂ = (a-c) + i(b-d)",
+    "The process relies on the fact that -1 times i equals -i"
+   ]
+  },
+  "wc-math11-cnaqe-v3-006": {
+   "family": "flow",
+   "steps": [
+    "Multiplication of complex numbers using i² = -1",
+    "z₁ z₂ = (ac-bd) + i(ad+bc)",
+    "fails if i is treated as a positive real number"
+   ]
+  },
+  "wc-math11-cnaqe-v3-007": {
+   "family": "flow",
+   "steps": [
+    "Multiplicative identity and the inverse z⁻¹",
+    "z⁻¹ = a/(a²+b²) + i(-b)/(a²+b²)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Division z₁/z₂ by conjugate multiplication",
+    "z₁/z₂ = (z₁ z₂̅)/(|z₂|²)",
+    "Division by zero is undefined"
+   ]
+  },
+  "wc-math11-cnaqe-v3-009": {
+   "family": "argand",
+   "a": 3,
+   "b": 4,
+   "conjugate": true,
+   "caption": "Conjugate z̄ = 3 - 4i for z = 3 + 4i"
+  },
+  "wc-math11-cnaqe-v3-010": {
+   "family": "argand",
+   "a": 3,
+   "b": 4,
+   "conjugate": true,
+   "caption": "Reflection of z = 3 + 4i across the Real axis"
+  },
+  "wc-math11-cnaqe-v3-011": {
+   "family": "argand",
+   "a": 1,
+   "b": 1.732,
+   "conjugate": true,
+   "caption": "z * z̄ = |z|² = 4 for z = 1 + i√3"
+  },
+  "wc-math11-cnaqe-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Modulus of the product of complex numbers",
+    "|z₁ z₂| = |z₁| |z₂|"
+   ]
+  },
+  "wc-math11-cnaqe-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Modulus of the quotient of complex numbers",
+    "|z₁/z₂| = (|z₁|)/(|z₂|)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-014": {
+   "family": "flow",
+   "steps": [
+    "Consecutive powers of i: iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+    "The result holds for any integer n"
+   ]
+  },
+  "wc-math11-cnaqe-v3-015": {
+   "family": "flow",
+   "steps": [
+    "Square roots of negative real numbers: √ = i√a",
+    "√(-a) = i√a, a > 0"
+   ]
+  },
+  "wc-math11-cnaqe-v3-016": {
+   "family": "compare",
+   "left": {
+    "label": "Correct Method",
+    "content": "√-4 · √-9 = (2i)(3i) = -6"
+   },
+   "right": {
+    "label": "Linear Rule (Fail)",
+    "content": "√(-4)(-9) = √36 = 6"
+   },
+   "caption": "Conflict in applying radical properties to negative numbers"
+  },
+  "wc-math11-cnaqe-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Square Roots of Negative One: i and -i",
+    "x² = -1 ⇒ x = ± i",
+    "definition is the foundation of the complex number system"
+   ]
+  },
+  "wc-math11-cnaqe-v3-018": {
+   "family": "flow",
+   "steps": [
+    "Identity for the Real Part: Re = / 2",
+    "Re(z) = (z + z̅)/2"
+   ]
+  },
+  "wc-math11-cnaqe-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Identity for the Imaginary Part: Im = / 2i",
+    "Im(z) = (z - z̅)/2i"
+   ]
+  },
+  "wc-math11-cnaqe-v3-020": {
+   "family": "flow",
+   "steps": [
+    "Condition for Purely Real Numbers: z = z̄",
+    "z ∈ mathbbR ⇔ z = z̅"
+   ]
+  },
+  "wc-math11-cnaqe-v3-021": {
+   "family": "argand",
+   "a": 0,
+   "b": 3,
+   "conjugate": true,
+   "caption": "Purely imaginary z = 3i where z + z̄ = 0"
+  },
+  "wc-math11-cnaqe-v3-022": {
+   "family": "flow",
+   "steps": [
+    "The Triangle Inequality: |z₁ + z₂| ≤ |z₁| + |z₂|",
+    "|z₁ + z₂| ≤ |z₁| + |z₂|"
+   ]
+  },
+  "wc-math11-cnaqe-v3-023": {
+   "family": "flow",
+   "steps": [
+    "Difference Inequality: |z₁ - z₂| ≥ ||z₁| - |z₂||",
+    "|z₁ - z₂| ≥ ||z₁| - |z₂||"
+   ]
+  },
+  "wc-math11-cnaqe-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Modulus of a Power: |zⁿ| = |z|ⁿ",
+    "|zⁿ| = |z|ⁿ",
+    "is valid even for negative integers provided z is non-zero"
+   ]
+  },
+  "wc-math11-cnaqe-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Conjugate of a Power: ⁿ = ̄",
+    "The conjugate operation is distributive over multiplication"
+   ]
+  },
+  "wc-math11-cnaqe-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Real part of a complex product: Re",
+    "Re(z₁ z₂) = Re(z₁)Re(z₂) - Im(z₁)Im(z₂)",
+    "holds for all complex numbers"
+   ]
+  },
+  "wc-math11-cnaqe-v3-027": {
+   "family": "argand",
+   "a": 0,
+   "b": 1,
+   "conjugate": false,
+   "caption": "Modulus of imaginary unit |i| = 1"
+  },
+  "wc-math11-cnaqe-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Distance Between Complex Numbers |z₁ - z₂|",
+    "d = |z₁ - z₂|",
+    "The distance is zero if and only if z₁ = z₂"
+   ]
+  },
+  "wc-math11-cnaqe-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Expansion of |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re",
+    "The identity |z|² = z z̄ is fundamental to complex algebra"
+   ]
+  },
+  "wc-math11-cnaqe-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Parallelogram Law of Addition: |z₁ + z₂|² + |z₁ - z₂|²",
+    "|z₁ + z₂|² + |z₁ - z₂|² = 2(|z₁|² + |z₂|²)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-031": {
+   "family": "argand",
+   "a": 0.6,
+   "b": 0.8,
+   "conjugate": true,
+   "caption": "For |z|=1, the conjugate z̄ is the reciprocal 1/z"
+  },
+  "wc-math11-cnaqe-v3-032": {
+   "family": "flow",
+   "steps": [
+    "Equivalence of Moduli: |z| = |Ż|",
+    "|z| = |z̅| = √(a² + b²)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-033": {
+   "family": "argand",
+   "a": 3,
+   "b": 4,
+   "caption": "Point P(3, 4) representing z = 3 + 4i"
+  },
+  "wc-math11-cnaqe-v3-034": {
+   "family": "argand",
+   "a": 5,
+   "b": 0,
+   "caption": "The Real axis (x-axis) in the Argand plane"
+  },
+  "wc-math11-cnaqe-v3-035": {
+   "family": "argand",
+   "a": 0,
+   "b": 4,
+   "caption": "The Imaginary axis (y-axis) in the Argand plane"
+  },
+  "wc-math11-cnaqe-v3-036": {
+   "family": "unitcircle",
+   "deg": 225,
+   "caption": "Quadrant III: Principal argument θ = -(π - α)"
+  },
+  "wc-math11-cnaqe-v3-037": {
+   "family": "argand",
+   "a": 4,
+   "b": 0,
+   "caption": "arg(z) = 0 for z = 4 on the positive Real axis"
+  },
+  "wc-math11-cnaqe-v3-038": {
+   "family": "argand",
+   "a": 0,
+   "b": 3,
+   "caption": "arg(z) = π/2 for z = 3i on the positive Imaginary axis"
+  },
+  "wc-math11-cnaqe-v3-039": {
+   "family": "argand",
+   "a": 1,
+   "b": 2,
+   "conjugate": true,
+   "caption": "Complex roots 1 ± 2i for D < 0"
+  },
+  "wc-math11-cnaqe-v3-040": {
+   "family": "flow",
+   "steps": [
+    "The General Solution for Negative Discriminant",
+    "For D < 0"
+   ]
+  },
+  "wc-math11-cnaqe-v3-041": {
+   "family": "argand",
+   "a": 2,
+   "b": 3,
+   "conjugate": true,
+   "caption": "Quadratic roots occurring in conjugate pairs"
+  },
+  "wc-math11-cnaqe-v3-042": {
+   "family": "flow",
+   "steps": [
+    "Finding the Square Root of a Complex Number",
+    "representing the two directions in the complex plane"
+   ]
+  },
+  "wc-math11-cnaqe-v3-043": {
+   "family": "conic",
+   "kind": "hyperbola",
+   "a": 2,
+   "b": 2,
+   "caption": "Hyperbola x² - y² = a related to square root of z"
+  },
+  "wc-math11-cnaqe-v3-044": {
+   "family": "flow",
+   "steps": [
+    "The Identity for Solving Square Roots",
+    "we need a way to find x² + y² to simplify the algebra"
+   ]
+  },
+  "wc-math11-cnaqe-v3-045": {
+   "family": "flow",
+   "steps": [
+    "The Sign Convention for Square Roots",
+    "sign check is crucial"
+   ]
+  },
+  "wc-math11-cnaqe-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Square Root of the Imaginary Unit i",
+    "The square root of i is ±(1 + i) / √2"
+   ]
+  },
+  "wc-math11-cnaqe-v3-047": {
+   "family": "flow",
+   "steps": [
+    "Cube roots of unity from x³ - 1 = 0",
+    "x³ - 1 = (x - 1)(x² + x + 1) = 0"
+   ]
+  },
+  "wc-math11-cnaqe-v3-048": {
+   "family": "flow",
+   "steps": [
+    "The values of 1, ω, and ω²",
+    "the other is automatically its square"
+   ]
+  },
+  "wc-math11-cnaqe-v3-049": {
+   "family": "flow",
+   "steps": [
+    "Sum property: 1 + ω + ω² = 0",
+    "1 + ω + ω² = 0",
+    "allows us to replace (1 + ω) with -ω²"
+   ]
+  },
+  "wc-math11-cnaqe-v3-050": {
+   "family": "cycle",
+   "nodes": [
+    "\\omega",
+    "\\omega^2",
+    "1"
+   ],
+   "caption": "Cyclic powers of omega (mod 3)"
+  },
+  "wc-math11-cnaqe-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Equilateral triangle in the Argand plane",
+    "|1-ω| = |ω-ω²| = |ω²-1| = √3"
+   ]
+  },
+  "wc-math11-cnaqe-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Roots of x² - x + 1 = 0 are -ω and -ω²",
+    "x² - x + 1 = (x + ω)(x + ω²) = 0",
+    "They are the cube roots of -1"
+   ]
+  },
+  "wc-math11-cnaqe-v3-053": {
+   "family": "tree",
+   "nodes": [
+    {
+     "id": "1",
+     "text": "a³ - b³"
+    },
+    {
+     "id": "2",
+     "parent": "1",
+     "text": "a - b"
+    },
+    {
+     "id": "3",
+     "parent": "1",
+     "text": "a² + ab + b²"
+    },
+    {
+     "id": "4",
+     "parent": "3",
+     "text": "a - bω"
+    },
+    {
+     "id": "5",
+     "parent": "3",
+     "text": "a - bω²"
+    }
+   ],
+   "caption": "Complex factorization of difference of cubes"
+  },
+  "wc-math11-cnaqe-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Sum of roots in a complex quadratic: -b/a",
+    "z₁ + z₂ = -b/a"
+   ]
+  },
+  "wc-math11-cnaqe-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Purely imaginary roots: ±i√ when b=0",
+    "z = ± i √(c/a)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Solving |z| equations by substitution",
+    "z = x + iy ⇒ |z| = √(x² + y²)"
+   ]
+  },
+  "wc-math11-cnaqe-v3-057": {
+   "family": "flow",
+   "steps": [
+    "Solving z² = z̄: Finding roots of unity",
+    "z² = z̅ ⇒ z ∈ 0, 1, ω, ω²",
+    "highlights how conjugation relates to powers of roots"
+   ]
+  },
+  "wc-math11-cnaqe-v3-058": {
+   "family": "flow",
+   "steps": [
+    "Condition for a common root in quadratic equations",
+    "(c₁ a₂ - c₂ a₁)² = (a₁ b₂ - a₂ b₁)(b₁ c₂ - b₂ c₁)",
+    "method fails if a₁ or a₂ is zero"
+   ]
+  },
+  "wc-math11-cnaqe-v3-059": {
+   "family": "photo"
+  },
+  "wc-math11-cnaqe-v3-060": {
+   "family": "flow",
+   "steps": [
+    "The cyclic sum identity using cube roots of unity",
+    "a²+b²+c²-ab-bc-ca = (a+bω+cω²)(a+bω²+cω)",
+    "The identity is valid for all complex numbers a, b, and c"
+   ]
+  }
+ }
+}

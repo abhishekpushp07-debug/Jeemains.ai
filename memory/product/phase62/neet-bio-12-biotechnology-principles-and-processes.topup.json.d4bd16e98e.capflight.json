@@ -1,0 +1,109 @@
+{
+"specs": {
+"Each PCR cycle follows three specific steps: Denaturation, Primer annealing, and Extension of primers.": {
+"family": "pcr",
+"cycles": 30,
+"start": 1,
+"caption": "Three steps of a PCR cycle: Denaturation to Extension"
+},
+"Sampling ports allow small volumes of culture to be withdrawn periodically from the bioreactor.": {
+"family": "bioreactor",
+"caption": "Stirred-tank bioreactor with periodic sampling port"
+},
+"Recombinant DNA technology involves joining a foreign DNA fragment to a vector DNA molecule.": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "Ligation of foreign DNA fragment into a vector"
+},
+"Gel electrophoresis separates DNA: lane 1 shows undigested DNA, while lanes 2–4 show digested fragments.": {
+"family": "gel",
+"lanes": {
+"1": [
+8000
+],
+"2": [
+5000,
+3000
+],
+"3": [
+4000,
+2500,
+1500
+],
+"4": [
+6000,
+2000
+]
+},
+"caption": "Gel electrophoresis: Lane 1 undigested, 2-4 digested"
+},
+"The 'ori' sequence is responsible for controlling the copy number of linked alien DNA.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Origin of replication (ori) in a plasmid vector",
+"callout": "ori"
+},
+"Ligation of alien DNA is performed at a restriction site within an antibiotic resistance gene.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Origin of replication (ori) in a plasmid vector",
+"callout": "tetr"
+},
+"pBR322 includes specific restriction sites such as Hind III, EcoR I, BamH I, and Sal I.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Origin of replication (ori) in a plasmid vector",
+"callout": "hindiii"
+},
+"The rop gene in pBR322 codes for proteins involved in the replication of the plasmid.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Origin of replication (ori) in a plasmid vector",
+"callout": "rop"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 6,
+"code_ok": 6,
+"judged_ok": 4,
+"ideas": 25,
+"template_coverage_after": 0.16
+},
+"why": {},
+"figplan": {
+"Nucleic acid is the genetic material of all organisms without exception.": "concept",
+"In the majority of organisms, the genetic material consists of deoxyribonucleic acid (DNA).": "cardface",
+"Purified DNA, free from other macromolecules, is required for efficient cutting by restriction enzymes.": "concept",
+"Purified DNA precipitates out of solution following the addition of chilled ethanol.": "concept",
+"Purified DNA appears as a collection of fine threads within the suspension.": "concept",
+"Separated DNA can be removed from the suspension using a technique called spooling.": "concept",
+"Each PCR cycle follows three specific steps: Denaturation, Primer annealing, and Extension of primers.": "pcr",
+"Sampling ports allow small volumes of culture to be withdrawn periodically from the bioreactor.": "bioreactor",
+"A simple stirred-tank bioreactor uses a stirrer for even mixing and oxygen availability.": "bioreactor",
+"A sparged stirred-tank bioreactor bubbles air through the system to increase oxygen transfer.": "bioreactor",
+"Two enzymes that restricted bacteriophage growth in Escherichia coli were first isolated in 1963.": "concept",
+"One isolated enzyme added methyl groups to DNA; the other, a restriction endonuclease, cut DNA.": "concept",
+"The restriction enzyme EcoRI is isolated from the bacterium Escherichia coli RY 13.": "concept",
+"In the naming of EcoRI, the letter 'R' is derived from the name of the strain.": "concept",
+"Restriction enzymes belong to a larger class of enzymes known as nucleases.": "concept",
+"Exonucleases are enzymes that remove nucleotides from the ends of a DNA molecule.": "concept",
+"EcoRI produces recombinant DNA by cutting both source and vector DNA at specific points.": "concept",
+"The EcoRI palindromic sequence reads 5'-GAATTC-3' on one strand and 3'-CTTAAG-5' on the other.": "concept",
+"Recombinant DNA technology involves joining a foreign DNA fragment to a vector DNA molecule.": "rdna",
+"Gel electrophoresis separates DNA: lane 1 shows undigested DNA, while lanes 2–4 show digested fragments.": "gel",
+"Plasmid copy numbers vary between cells, ranging from 1-2 copies to 15-100 copies.": "concept",
+"The 'ori' sequence is responsible for controlling the copy number of linked alien DNA.": "plasmid",
+"Ligation of alien DNA is performed at a restriction site within an antibiotic resistance gene.": "plasmid",
+"The E. coli cloning vector pBR322 contains specific restriction sites and selectable markers.": "concept",
+"pBR322 includes specific restriction sites such as Hind III, EcoR I, BamH I, and Sal I.": "plasmid",
+"The rop gene in pBR322 codes for proteins involved in the replication of the plasmid.": "plasmid",
+"Tumor cells are forced to produce chemicals required by the pathogen Agrobacterium tumifaciens.": "concept",
+"Genetic engineering includes the creation of recombinant DNA, gene cloning, and gene transfer.": "concept",
+"Stanley Cohen and Herbert Boyer accomplished the first construction of recombinant DNA in 1972.": "photo:Stanley Cohen Herbert Boyer",
+"Recombinant DNA in E. coli replicates using the DNA polymerase enzyme of the host.": "concept",
+"The first step in genetically modifying an organism is identifying DNA with desirable genes.": "concept",
+"The second step in genetically modifying an organism is introducing identified DNA into the host.": "cardface",
+"The third step involves maintaining introduced DNA and transferring it to the host's progeny.": "concept"
+}
+}

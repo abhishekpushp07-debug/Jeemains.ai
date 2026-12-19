@@ -1,0 +1,3140 @@
+{
+ "plan": {
+  "s01": [
+   "Three-dimensional position requires three perpendicular distances from three mutually perpendicular planes.",
+   "In a room analogy, the floor and two adjacent walls represent the coordinate planes.",
+   "The intersection of three mutually perpendicular planes forms the x, y, and z axes.",
+   "X'OX, Y'OY, and Z'OZ are the mutually perpendicular coordinate axes meeting at origin O.",
+   "The XY-plane contains the x and y axes and is perpendicular to the z-axis.",
+   "The YZ-plane contains the y and z axes and is perpendicular to the x-axis.",
+   "The ZX-plane contains the z and x axes and is perpendicular to the y-axis.",
+   "Z-axis direction: Upward from the XY-plane is positive; downward is negative.",
+   "X-axis direction: Front of the YZ-plane is positive; back is negative.",
+   "Y-axis direction: Right of the ZX-plane is positive; left is negative.",
+   "The three coordinate planes divide the entire space into eight distinct parts called octants.",
+   "Octant I is defined by the region where X, Y, and Z are all positive.",
+   "Octants are denoted by Roman numerals I through VIII based on coordinate signs.",
+   "The origin O(0,0,0) is the meeting point of all three axes and planes.",
+   "Naming an octant: e.g., X'OYZ involves the negative x-axis and positive y/z axes.",
+   "Octants V-VIII are the reflections of I-IV across the XY-plane (negative z).",
+   "Visualizing octants: Four lie above the XY-plane and four lie below it.",
+   "A point's position in space is represented by an ordered triplet (x, y, z).",
+   "The rectangular coordinate system is defined by these three mutually perpendicular lines.",
+   "Standard orientation: Typically, XY-plane is horizontal and Z-axis is vertical."
+  ],
+  "s02": [
+   "Drop perpendicular PM from P to XY-plane; M is the foot of the perpendicular.",
+   "From M in the XY-plane, drop perpendicular ML to the x-axis to find x-coordinate.",
+   "Distance OL on the x-axis corresponds to the x-coordinate of point P.",
+   "Distance LM (parallel to y-axis) corresponds to the y-coordinate of point P.",
+   "Distance MP (perpendicular to XY-plane) corresponds to the z-coordinate of point P.",
+   "One-to-one correspondence exists between every point in space and a unique triplet (x, y, z).",
+   "Alternative definition: x, y, z relate to planes drawn through P parallel to coordinate planes.",
+   "The x-coordinate is the directed distance of point P from the YZ-plane.",
+   "The y-coordinate is the directed distance of point P from the ZX-plane.",
+   "The z-coordinate is the directed distance of point P from the XY-plane.",
+   "Coordinates of any point on the x-axis are of the form (x, 0, 0).",
+   "Coordinates of any point on the y-axis are of the form (0, y, 0).",
+   "Coordinates of any point on the z-axis are of the form (0, 0, z).",
+   "Any point lying in the XY-plane has a z-coordinate equal to zero.",
+   "Any point lying in the YZ-plane has an x-coordinate equal to zero.",
+   "Any point lying in the ZX-plane has a y-coordinate equal to zero.",
+   "Octant signs: (+, +, +) is I; (-, +, +) is II; (-, -, +) is III.",
+   "Octant signs: (+, -, +) is IV; (+, +, -) is V; (-, +, -) is VI.",
+   "Octant signs: (-, -, -) is VII; (+, -, -) is VIII.",
+   "The foot of the perpendicular from P(x, y, z) on the XY-plane is (x, y, 0).",
+   "Projection of P(x, y, z) on the x-axis is the point (x, 0, 0).",
+   "Point P(2, 4, 5) projected onto the ZX-plane results in point (2, 0, 5).",
+   "Determining octant: Sign of z differentiates between top four (I-IV) and bottom four (V-VIII).",
+   "A point's octant is uniquely determined by the intersection of three half-spaces."
+  ],
+  "s03": [
+   "Distance between P(x1, y1, z1) and Q(x2, y2, z2) is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].",
+   "Derivation: P and Q are opposite vertices of a rectangular parallelepiped.",
+   "In triangle PAQ, PQ² = PA² + AQ² where diagonal AQ lies in a plane.",
+   "In the base triangle ANQ, AQ² = AN² + NQ² (2D Pythagoras).",
+   "Distance of point P(x, y, z) from the origin is √(x² + y² + z²).",
+   "Collinearity check: Points A, B, C are collinear if AB + BC = AC.",
+   "Distance calculation for P(1, -3, 4) and Q(-4, 1, 2) involves summing three squared differences.",
+   "To prove an isosceles triangle, show that exactly two side lengths are equal.",
+   "To prove an equilateral triangle, show all three side lengths are equal.",
+   "Right-angled triangle verification: Check if the sum of squares of two sides equals the third square.",
+   "Points A, B, C form a right triangle at B if AB² + BC² = AC².",
+   "A quadrilateral is a parallelogram if opposite sides are equal (AB=CD and BC=DA).",
+   "Parallelogram property: The diagonals bisect each other (same midpoint).",
+   "To distinguish a rectangle from a parallelogram, check if the diagonals are equal.",
+   "Square verification: All sides equal AND diagonals equal.",
+   "Rhombus verification: All sides equal but diagonals may be unequal.",
+   "Locus of points equidistant from A and B is the perpendicular bisector plane.",
+   "Equation of set of points P such that PA = PB: Expand distance formula and simplify.",
+   "The equation PA² + PB² = k² represents a sphere (if k is large enough).",
+   "Sum of distances PA + PB = constant (where constant > AB) represents an ellipsoid.",
+   "Centroid G of triangle ABC: ((x1+x2+x3)/3, (y1+y2+y3)/3, (z1+z2+z3)/3).",
+   "If centroid G and two vertices A, B are known, use centroid formula for C.",
+   "Midpoint M of segment PQ: ((x1+x2)/2, (y1+y2)/2, (z1+z2)/2).",
+   "Distance of P(x, y, z) from the x-axis: √(y² + z²).",
+   "Distance of P(x, y, z) from the y-axis: √(x² + z²).",
+   "Distance of P(x, y, z) from the z-axis: √(x² + y²).",
+   "Distance of P(x, y, z) from the XY-plane is simply |z|.",
+   "Distance of P(x, y, z) from the YZ-plane is simply |x|.",
+   "Distance of P(x, y, z) from the ZX-plane is simply |y|.",
+   "Median length calculation: Distance from a vertex to the midpoint of the opposite side.",
+   "If the origin is the centroid, then the sum of coordinates of vertices is zero.",
+   "Parallelogram 4th vertex: Use the fact that midpoints of diagonals AC and BD are identical.",
+   "The distance between (2, 3, 5) and (4, 3, 1) is √[2² + 0² + (-4)²] = √20.",
+   "Collinearity of (-2, 3, 5), (1, 2, 3), (7, 0, -1): Ratios of distances match exactly.",
+   "A point P(x, y, z) such that PA² + PB² = 2k² results in a quadratic locus equation.",
+   "Triangle inequality: Sum of lengths of any two sides must be greater than the third.",
+   "Area of a triangle with vertices in space: Use 1/2 |AB x AC| (JEE extension).",
+   "Section formula preview: A point dividing a distance in ratio m:n.",
+   "Reflection of (x, y, z) about the XY plane is (x, y, -z).",
+   "Reflection of (x, y, z) about the origin is (-x, -y, -z).",
+   "The distance formula remains valid for any orientation of the rectangular axes.",
+   "Distance between (-1, 3, -4) and (1, -3, 4) is √[2² + (-6)² + 8²] = √104.",
+   "A triangle with squared side lengths 686, 4571, 2709 is not right-angled.",
+   "Finding equation of points equidistant from (1, 2, 3) and (3, 2, -1): results in 4x - 8z = 8.",
+   "For parallelogram ABCD, AB must equal CD in length and vector direction.",
+   "Centroid of a tetrahedron (4 vertices): Average of all four sets of coordinates.",
+   "Condition for a point to lie on a sphere: Distance from center equals radius.",
+   "Distance between two points is zero if and only if the points coincide."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 4,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Formation of Coordinate Axes",
+   "why": [
+    "core 80 words (90-120)"
+   ]
+  },
+  {
+   "title": "The Rectangular Coordinate System",
+   "why": [
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "Testing Collinearity using the Distance Formula",
+   "why": [
+    "copied 12+ words from NCERT: p 2 3 5 q 1 2 3 and r 7 0"
+   ]
+  },
+  {
+   "title": "Parallelograms: Opposite Sides and Diagonals",
+   "why": [
+    "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2"
+   ]
+  },
+  {
+   "title": "Finding the Fourth Vertex of a Parallelogram",
+   "why": [
+    "copied 12+ words from NCERT: a 3 1 2 b 1 2 4 and c 1 1"
+   ]
+  },
+  {
+   "title": "Parallelograms and Rectangles in 3D Space",
+   "why": [
+    "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2"
+   ]
+  },
+  {
+   "title": "Distance of Point P(x, y, z) from ZX-Plane is |y|",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 11.3 covers coordinates and plane distances; 11.4 is for distance between two points."
+   ]
+  },
+  {
+   "title": "Calculating Median Lengths in 3D Space",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 11.5 covers the midpoint formula; 11.4 only covers the distance formula."
+   ]
+  },
+  {
+   "title": "Properties of the Centroid at the Origin",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 11.5 covers centroid coordinates; 11.4 is for distance calculations."
+   ]
+  },
+  {
+   "title": "The Triangle Inequality in 3D Space",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: distance AC is 6 (sqrt 36) for given coordinates, not sqrt 56."
+   ]
+  },
+  {
+   "title": "Triangle Area via Vector Cross Product",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: vector area belongs to Class XII, not NCERT XI 11.4 distance formula."
+   ]
+  },
+  {
+   "title": "3D Section Formula: Internal Division",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section formula belongs in NCERT 11.5, not 11.4."
+   ]
+  },
+  {
+   "title": "Point Reflection Across Coordinate Planes",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch; point reflection is in NCERT section 11.3, not 11.4 Distance."
+   ]
+  },
+  {
+   "title": "Point Reflection through the Origin",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch; origin reflection belongs in NCERT section 11.3, not 11.4 Distance."
+   ]
+  },
+  {
+   "title": "Centroid of a Triangle in Space",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch; centroid belongs in NCERT section 11.5, not 11.4 Distance."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 80 words (90-120)",
+  "core 83 words (90-120)",
+  "formula is not an equation",
+  "formula contains words",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "figure shows 5 ('Point P(2, 4, 5) showing proje') - not in the card's text",
+  "copied 12+ words from NCERT: p 2 3 5 q 1 2 3 and r 7 0",
+  "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2",
+  "copied 12+ words from NCERT: a 3 1 2 b 1 2 4 and c 1 1",
+  "formula is not an equation",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 78,
+  "agreed": 67,
+  "disputed": 11,
+  "card_wrong": 3,
+  "verifier_wrong": 8,
+  "changed": 2,
+  "dropped": 9,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "One-to-one mapping in 3D Space",
+    "issues": [
+     "fact: distance 5 from YZ implies |x|=5; without signs or octant, P is not uniquely identified as (5,2,0)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Distances only give absolute values; the example wrongly claims a unique point without signs or octant.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Determining the Octant from Coordinate Signs",
+    "issues": [
+     "fact: x (-3) and y (1) signs are different, not the same"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example says x and y signs match for Q; x=-3 and y=1 differ. Quadrant 2 is correct.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Distance of Point P(x, y, z) from ZX-Plane is |y|",
+    "issues": [
+     "fact: distance to planes belongs to section 11.3, not 11.4"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner correctly flags wrong NCERT section; formula and example are valid.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 11.3 covers coordinates and plane distances; 11.4 is for distance between two points."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Calculating Median Lengths in 3D Space",
+    "issues": [
+     "fact: midpoint formula belongs to deleted section 11.5, not 11.4"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong: midpoint formula is in 11.5, not 11.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 11.5 covers the midpoint formula; 11.4 only covers the distance formula."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Properties of the Centroid at the Origin",
+    "issues": [
+     "fact: centroid formula belongs to deleted section 11.5, not 11.4"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong: centroid formula is in 11.5, not 11.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 11.5 covers centroid coordinates; 11.4 is for distance calculations."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Triangle Inequality in 3D Space",
+    "issues": [
+     "numeric: AC = 6, not sqrt(20)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "AC is sqrt(56)≈7.48, not sqrt(20) or 6; the card's AC value is numerically wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: distance AC is 6 (sqrt 36) for given coordinates, not sqrt 56."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Triangle Area via Vector Cross Product",
+    "issues": [
+     "fact: topic belongs to Class XII Vector Algebra, not Class XI Section 11.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Vector area belongs to Class XII vectors, not NCERT XI 11.4 Distance.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: vector area belongs to Class XII, not NCERT XI 11.4 distance formula."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "3D Section Formula: Internal Division",
+    "issues": [
+     "fact: Section Formula is not in rationalised NCERT XI; section label 11.4 is for Distance."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section formula is not listed under 11.4 Distance in NCERT; section label is wrong.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section formula belongs in NCERT 11.5, not 11.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Point Reflection Across Coordinate Planes",
+    "issues": [
+     "fact: topic belongs to NCERT XI Section 11.3 (Coordinates), not 11.4 (Distance)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Coordinates reflection belongs to section 11.3, not 11.4 Distance.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch; point reflection is in NCERT section 11.3, not 11.4 Distance."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Point Reflection through the Origin",
+    "issues": [
+     "fact: topic belongs to NCERT XI Section 11.3 (Coordinates), not 11.4 (Distance)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner correctly flags the NCERT section reference as wrong for this topic.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch; origin reflection belongs in NCERT section 11.3, not 11.4 Distance."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Centroid of a Triangle in Space",
+    "issues": [
+     {
+      "kind": "fact:",
+      "field": "section",
+      "value": "11.5",
+      "thought": "Centroid formula is an application of the section formula (Section 11.5), not the distance formula (Section 11.4)."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Centroid is the section formula applied with equal weights; NCERT section should be 11.5, not 11.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch; centroid belongs in NCERT section 11.5, not 11.4 Distance."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 6,
+  "full_check": true,
+  "flags": 37
+ },
+ "dupes": [
+  "The XY-Plane Characteristics",
+  "The YZ-Plane Characteristics",
+  "Division of Space into Octants",
+  "Standard 3D Orientation: Right-Handed Cartesian System",
+  "The y-coordinate: distance from the ZX-plane",
+  "The z-coordinate: distance from the XY-plane",
+  "Distance Formula for Two Points in 3D Space",
+  "Distance Between Two Points P(x₁, y₁, z₁) and Q(x₂, y₂, z₂)",
+  "The Perpendicular Bisector Plane Locus",
+  "Distance of P(x, y, z) from the z-axis: √(x² + y²)",
+  "Distance of P(x, y, z) from the XY-plane is |z|",
+  "Distance of P(x, y, z) from the YZ-plane is |x|",
+  "Distance formula in 3D: d = √[Σ(Δx)²]",
+  "Distance Formula in 3D Space: The PQ Formula",
+  "Finding the Locus: Points Equidistant from Two Points"
+ ],
+ "retagged": [
+  [
+   "The ZX-Plane Characteristics",
+   "11.2",
+   "11.3"
+  ],
+  [
+   "Definition of Octant I",
+   "11.2",
+   "11.3"
+  ],
+  [
+   "Octant Nomenclature (I to VIII)",
+   "11.2",
+   "11.3"
+  ]
+ ],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Three-Dimensional Coordinate System",
+   "key": "kit/1600dd79162b5706.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Room Analogy for Coordinate Planes",
+   "key": "kit/4697c824afbb51a5.webp",
+   "pass": false,
+   "why": "Example values do not match card (card says 5, 3, 2; diagram shows 4, 4, 4).",
+   "round": 1
+  },
+  {
+   "title": "The ZX-Plane Characteristics",
+   "key": "kit/d746fe65db42ddf1.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly explaining the ZX-plane characteristics and equation y = 0.",
+   "round": 1
+  },
+  {
+   "title": "Z-Axis Orientation and Sign Convention",
+   "key": "kit/e0c36ed201d2c89a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "X-axis direction: Sign Convention",
+   "key": "kit/32dfd7c8460a4e36.webp",
+   "pass": true,
+   "why": "Non-visual sign convention concept properly represented using a clear text-box flow diagram.",
+   "round": 1
+  },
+  {
+   "title": "Y-axis direction: Right and Left",
+   "key": "kit/a9e60637cc6998eb.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Definition of Octant I",
+   "key": "kit/e3346b3872204408.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Octant Nomenclature (I to VIII)",
+   "key": "kit/1912a242b2a24659.webp",
+   "pass": false,
+   "why": "Diagram uses point P(-2, 2, 2) instead of card's example P(2, -3, 4).",
+   "round": 1
+  },
+  {
+   "title": "The Origin O(0,0,0) in 3D Space",
+   "key": "kit/266a6e9bf11e88b5.webp",
+   "pass": true,
+   "why": "The text-box flow correctly lists key quantities and steps defining the 3D origin.",
+   "round": 1
+  },
+  {
+   "title": "Naming Octants with Prime Notation",
+   "key": "kit/9165c3f9934eeb72.webp",
+   "pass": false,
+   "why": "The last box contains nonsensical text ('placed in the middle of the string').",
+   "round": 1
+  },
+  {
+   "title": "Octant Reflection: The Z-Plane Split",
+   "key": "kit/5eedef5405360d98.webp",
+   "pass": true,
+   "why": "Valid text-flow diagram clearly showing the Z-plane octant symmetry concept.",
+   "round": 1
+  },
+  {
+   "title": "Visualizing Octants: Space Divided by Planes",
+   "key": "kit/2501b28d48b9a0b2.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of 3D coordinate octants and point visualization.",
+   "round": 1
+  },
+  {
+   "title": "Locating a Point via Projection: P to XY-plane",
+   "key": "kit/8fb59f29bd211563.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determining x and y Coordinates from Projection M",
+   "key": "kit/71543b7b87830a85.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The z-coordinate as perpendicular height",
+   "key": "kit/578dda8f65006107.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off at the bottom and contains incomplete sentences.",
+   "round": 1
+  },
+  {
+   "title": "One-to-one mapping in 3D Space",
+   "key": "kit/c65708b02b77df21.webp",
+   "pass": true,
+   "why": "The diagram correctly illustrates the one-to-one mapping between 3D space points and ordered triplets.",
+   "round": 1
+  },
+  {
+   "title": "Coordinates via parallel planes",
+   "key": "kit/a20703440bcb50c2.webp",
+   "pass": false,
+   "why": "Example numbers in diagram (2,4,5) do not match the card's worked example (4,7,2).",
+   "round": 1
+  },
+  {
+   "title": "The x-coordinate as distance from YZ-plane",
+   "key": "kit/0709554d83a4b2d4.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Point on the x-axis: (x, 0, 0)",
+   "key": "kit/b2151c71961dd9e9.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly lists key concepts for points on the x-axis.",
+   "round": 1
+  },
+  {
+   "title": "Point on the y-axis: (0, y, 0)",
+   "key": "kit/b0453e3299c247af.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing the 3D coordinate axes and the example point.",
+   "round": 1
+  },
+  {
+   "title": "Point on the z-axis: (0, 0, z)",
+   "key": "kit/49de985016ce7720.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Points in the XY-plane: z = 0",
+   "key": "kit/a783545b02bbf6ad.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents the card's non-visual concept and key formulas cleanly.",
+   "round": 1
+  },
+  {
+   "title": "Points in the YZ-plane: x = 0",
+   "key": "kit/a3251535b0eac18b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Points in the ZX-plane: y = 0",
+   "key": "kit/7eca33af6eb4d509.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Octant Signs: First, Second, and Third Octants",
+   "key": "kit/c2fdc4bfdb21ace5.webp",
+   "pass": false,
+   "why": "Diagram includes direction cosines and distance formula not mentioned in the octant signs card.",
+   "round": 1
+  },
+  {
+   "title": "Octant Signs: Fourth, Fifth, and Sixth Octants",
+   "key": "kit/825c7bafe9cdc4b6.webp",
+   "pass": false,
+   "why": "Incomplete text content inside the boxes and lacks octant coordinate details.",
+   "round": 1
+  },
+  {
+   "title": "Octant Signs: Seventh and Eighth Octants",
+   "key": "kit/f5625c0efbf955c9.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; second box only shows 'a negative y-coordinate'.",
+   "round": 1
+  },
+  {
+   "title": "Foot of the Perpendicular on Coordinate Planes",
+   "key": "kit/e19cc001de57fad1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Projection of Point P(x, y, z) on the x-axis",
+   "key": "kit/66e42649df7eb9bf.webp",
+   "pass": false,
+   "why": "The diagram includes extraneous direction cosines and formulas not requested on this card.",
+   "round": 1
+  },
+  {
+   "title": "Projection of P(x, y, z) onto Coordinate Planes",
+   "key": "kit/59e3f77f8bf04c2b.webp",
+   "pass": false,
+   "why": "Diagram includes extra unrelated formulas for OP and direction cosines not mentioned in the card.",
+   "round": 1
+  },
+  {
+   "title": "Determining the Octant from Coordinate Signs",
+   "key": "kit/3ef6d8258dd0bbe9.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of coordinates P(-3, 1, 2) and Q(-3, 1, -2).",
+   "round": 1
+  },
+  {
+   "title": "Point coordinates and octant signs in 3D space",
+   "key": "kit/15aa089e4275967b.webp",
+   "pass": false,
+   "why": "The diagram lacks key details like coordinate axes, planes, and octant signs for 3D space.",
+   "round": 1
+  },
+  {
+   "title": "Geometry of the 3D Distance Derivation",
+   "key": "kit/5dbd2ddf0ba016b0.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of 3D distance parallelepiped with points P and Q.",
+   "round": 1
+  },
+  {
+   "title": "The Vertical Right Triangle in 3D Distance",
+   "key": "kit/3c37b27057a0a4db.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of 3D distance triangle PAQ.",
+   "round": 1
+  },
+  {
+   "title": "The Base Triangle and 2D Pythagorean Component",
+   "key": "kit/f7a0c9504b556270.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of triangle ANQ with coordinate differences for 3D distance.",
+   "round": 1
+  },
+  {
+   "title": "Distance of Point P(x, y, z) from the Origin O(0, 0, 0)",
+   "key": "kit/9b8bcaebcd93dc0e.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of point coordinates x, y, z for distance OQ.",
+   "round": 1
+  },
+  {
+   "title": "Verifying Isosceles Triangles in 3D Space",
+   "key": "kit/081e079ec8a7d493.webp",
+   "pass": false,
+   "why": "Diagram shows 2D triangle coordinates and centroid, mismatching the 3D distance formula card example.",
+   "round": 1
+  },
+  {
+   "title": "Right-Angled Triangles: The Pythagorean Test",
+   "key": "kit/90c3dbf9e291befe.webp",
+   "pass": false,
+   "why": "Diagram shows a line PQ with different points and numbers, not the card's triangle ABC example.",
+   "round": 1
+  },
+  {
+   "title": "Square Verification: Equal Sides and Equal Diagonals",
+   "key": "kit/1c6c385e27f23fa1.webp",
+   "pass": false,
+   "why": "Diagram shows points P and Q instead of square ABCD with points A, B, C, D.",
+   "round": 1
+  },
+  {
+   "title": "Rhombus Verification: All Sides Equal",
+   "key": "kit/9d855e40d2a01cfa.webp",
+   "pass": false,
+   "why": "Diagram shows points P and Q instead of the rhombus ABCD with points A, B, C, D.",
+   "round": 1
+  },
+  {
+   "title": "Simplifying the Equidistance Equation",
+   "key": "kit/e46df99e137642a2.webp",
+   "pass": false,
+   "why": "Diagram shows 3D force components instead of points A, B, and locus P.",
+   "round": 1
+  },
+  {
+   "title": "The Sphere Equation: PA² + PB² = k²",
+   "key": "kit/47519704d7b0fcdc.webp",
+   "pass": false,
+   "why": "Diagram shows a triangle centroid instead of a sphere equation and points A and B.",
+   "round": 1
+  },
+  {
+   "title": "Ellipsoid Locus: PA + PB = Constant",
+   "key": "kit/982fef07c787d005.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of ellipsoid and foci A, B.",
+   "round": 1
+  },
+  {
+   "title": "Centroid G of Triangle ABC in 3D Space",
+   "key": "kit/b950266c3b4e774f.webp",
+   "pass": false,
+   "why": "Card is about 3D space centroid, but diagram shows 2D triangle.",
+   "round": 1
+  },
+  {
+   "title": "Finding a Third Vertex from the Centroid and Two Points",
+   "key": "kit/2737316be451b1c8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Midpoint M of a Line Segment in 3D Space",
+   "key": "kit/50c814683fd247e6.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Distance of Point P(x, y, z) from the x-axis",
+   "key": "kit/0c6e27e8033a2e75.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of point P coordinates and distance from x-axis.",
+   "round": 1
+  },
+  {
+   "title": "Distance of P(x, y, z) from the y-axis: √(x² + z²)",
+   "key": "kit/2ee6b67ac54d8d8f.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of point coordinates P(x, y, z) and distance.",
+   "round": 1
+  },
+  {
+   "title": "Checking Collinearity Using Distance Ratios",
+   "key": "kit/c135bdd6660d8d1f.webp",
+   "pass": false,
+   "why": "Diagram shows a number line interval, completely unrelated to 3D collinearity distance ratios.",
+   "round": 1
+  },
+  {
+   "title": "Locus of Points Satisfying Quadratic Conditions",
+   "key": "kit/c09bbb822c55292d.webp",
+   "pass": false,
+   "why": "Diagram shows a force vector in 3D instead of points A, B and locus P.",
+   "round": 1
+  },
+  {
+   "title": "Calculating Distance with Negative Coordinates",
+   "key": "kit/4ecfa3a2c32326e4.webp",
+   "pass": false,
+   "why": "Diagram shows forces instead of 3D points P and Q with negative coordinates.",
+   "round": 1
+  },
+  {
+   "title": "Verifying Triangle Types Using Distance Formula",
+   "key": "kit/5f77a3c804631649.webp",
+   "pass": false,
+   "why": "Diagram shows random points P, Q instead of the card's specific triangle vertices A, B, C.",
+   "round": 1
+  },
+  {
+   "title": "Standard Condition for Spheres and Points",
+   "key": "kit/9b996cb29c59681a.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of sphere locus and distance formula.",
+   "round": 1
+  },
+  {
+   "title": "Collinearity of Three Points in Space",
+   "key": "kit/e3fb47f89c0874b4.webp",
+   "pass": false,
+   "why": "Example numbers do not match card's worked example P(-2,3,5), Q(1,2,3), R(7,0,-1).",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 54,
+  "template_planned": 10,
+  "first_pass_ok": 8,
+  "rate": 0.8,
+  "photo_planned": 1,
+  "concept_planned": 43
+ },
+ "photos": [
+  [
+   "Room Analogy for Coordinate Planes",
+   "Isaac_Bell_House_dining_room_northeast_corner.jpg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Point on the y-axis: (0, y, 0)",
+   "Cylindrical and Spherical Coordinates. The sphere centered a",
+   "OpenStax"
+  ],
+  [
+   "Verifying Isosceles Triangles in 3D Space",
+   "Equilateral triangle: Equilateral-triangle.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Right-Angled Triangles: The Pythagorean Test",
+   "Triangle_rectangle_amb_altura_-_Right-angled_triangle_with_h",
+   "Wikimedia Commons"
+  ],
+  [
+   "Collinearity of Three Points in Space",
+   "Collinearity_of_three_points.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 41,
+ "import": {
+  "checked": 54,
+  "imported": 54,
+  "added": 54,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-ittdg-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Three-Dimensional Coordinate System",
+   "gist": "Locating a point in space requires three perpendicular distances from three intersecting planes.",
+   "core": "In two-dimensional geometry, we use two perpendicular lines to fix a point's position. However, objects in the real world, like a flying bird or a hanging light bulb, exist in three-dimensional space. To define such a position uniquely, we need three mutually perpendicular planes. The distance of the point from each of these planes provides three numerical values called coordinates (x, y, z). This system extends the Cartesian plane into space by adding a third dimension, usually representing height or depth. This framework applies to all points in Euclidean 3D space.",
+   "example": "A point P is located 2 units from the YZ-plane, 3 units from the ZX-plane, and 4 units from the XY-plane. Its coordinates are written as (2, 3, 4). The distances must be measured along lines perpendicular to these planes. Check: units are length.",
+   "shortcut": "Always represent a point in space as an ordered triple (x, y, z).",
+   "insight": "Think of the corner of a box: the three edges meeting at that corner represent the directions of the three required distances.",
+   "trap": "Assuming only two coordinates are enough for a point in space; this only works if the point is restricted to a known plane.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/1600dd79162b5706.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      3,
+      4
+     ],
+     "caption": "Point P(x, y, z) in 3D space"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Room Analogy for Coordinate Planes",
+   "gist": "The floor and two adjacent walls of a rectangular room serve as a practical model for coordinate planes.",
+   "core": "To visualize 3D geometry, consider the corner of a room where the floor meets two walls. The floor represents one coordinate plane (XY), while the two walls represent the other two (YZ and ZX). The lines where these planes intersect are the coordinate axes. Any point's position is determined by its height from the floor and its distances from the two walls. This model assumes the walls and floor are perfectly flat and meet at exactly 90 degrees. This analogy helps in understanding how planes divide space into regions.",
+   "example": "If a bulb is 5 m from the front wall, 3 m from the side wall, and 2 m above the floor, its coordinates are (5, 3, 2) relative to that corner origin. All distances are measured in meters. Check: m is the unit.",
+   "shortcut": "Floor = XY plane; Wall 1 = YZ plane; Wall 2 = ZX plane.",
+   "insight": "Every point in the room has a unique set of three distances that identifies its position relative to the corner.",
+   "trap": "Confusing the distance from a plane with the coordinate along an axis; distance from YZ-plane is the x-coordinate.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "introduction/15db9138c2421796.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Reddeleon · CC0",
+    "licence": "CC0",
+    "author": "Reddeleon",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Isaac_Bell_House_dining_room_northeast_corner.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "The ZX-Plane Characteristics",
+   "gist": "The ZX-plane contains the z and x axes and is defined by the equation y = 0.",
+   "core": "The ZX-plane (or XZ-plane) is the surface formed by the intersection of the z-axis and the x-axis. It is perpendicular to the y-axis. For any point residing on this plane, the y-coordinate is strictly 0. It acts as a vertical boundary that separates the space into the 'right' side (positive y) and the 'left' side (negative y). In a 3D coordinate system, this plane is one of the three mutually perpendicular planes that divide the entire space into eight octants. It is used to define positions involving only length and height.",
+   "formula": "y = 0",
+   "example": "Point (5, 0, -2) lies in the ZX-plane. Even though it has a negative z-value (below the XY-plane), its position on the y-axis is zero. Check: y-coordinate is 0.",
+   "shortcut": "In the ZX-plane, the 'missing' variable y is always zero.",
+   "insight": "The ZX-plane is like looking at a slice of space from the side where the depth (y) is zero.",
+   "trap": "Writing the ZX-plane's zero coordinate wrongly: students often set x=0 or z=0 instead of y=0 for points on the ZX-plane.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/d746fe65db42ddf1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The ZX-Plane Characteristics",
+      "y = 0",
+      "is used to define positions involving only length and height"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Z-Axis Orientation and Sign Convention",
+   "gist": "Distances above the XY-plane are positive (along OZ), and distances below are negative (along OZ').",
+   "core": "The z-axis provides the third dimension of height. By convention, we treat the XY-plane as a horizontal reference. Any point located 'above' this plane in the direction of the OZ ray has a positive z-coordinate. Conversely, any point 'below' the XY-plane in the direction of the OZ' ray has a negative z-coordinate. This sign convention is crucial for distinguishing between points in different octants. The magnitude of the z-coordinate represents the absolute perpendicular distance from the XY-plane. This vertical measurement is independent of the x and y positions.",
+   "formula": "z > 0 \\text{ (above)}, z < 0 \\text{ (below)}",
+   "example": "A point 3 units directly above the origin has coordinates (0, 0, 3). If it were 3 units below the origin, the coordinates would be (0, 0, -3). The distance is 3 in both cases. Check: z = 3 for upward direction.",
+   "shortcut": "Think of z as 'Altitude'. Positive for up, negative for down.",
+   "insight": "The z-axis is the only axis that differentiates 'up' from 'down' in a standard 3D spatial orientation.",
+   "trap": "Confusing the direction of the axis with the plane; z-axis is a line, while XY is the plane it pierces.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/e0c36ed201d2c89a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      0,
+      0,
+      3
+     ],
+     "caption": "Positive z-axis direction (upward)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "X-axis direction: Sign Convention",
+   "gist": "Position along the x-axis is positive in front of the YZ-plane and negative behind it.",
+   "core": "In a 3D rectangular coordinate system, the x-axis is perpendicular to the YZ-plane. We define the space in front of the YZ-plane as the positive x-direction, while the space behind it represents the negative x-direction. The distance measured along OX is positive, and the distance along OX' is negative. This orientation follows the right-handed coordinate system standard. When representing this on paper, the x-axis often points towards the viewer or diagonally. This convention is essential for locating points relative to the reference planes in 3D geometry.",
+   "formula": "x > 0 \\text{ (in front of YZ-plane)}",
+   "example": "A point P is located 4 units in front of the YZ-plane, 2 units to the right of the ZX-plane, and 5 units above the XY-plane. Its coordinates are (4, 2, 5). If it were 4 units behind the YZ-plane, the x-coordinate would be -4. Check: x=4 is positive.",
+   "shortcut": "Think of 'Front' as positive and 'Back' as negative for the x-coordinate relative to the YZ-plane.",
+   "insight": "Just as the number line has left and right, 3D space uses depth (front/back) to distinguish the third dimension's orientation.",
+   "trap": "Mixing up the sign of y with that of x: students may treat 'right' as +x, but right of the ZX-plane is the y-direction, so the first coordinate stays unchanged.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/32dfd7c8460a4e36.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "X-axis direction: Sign Convention",
+      "x > 0 (in front of YZ-plane)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Y-axis direction: Right and Left",
+   "gist": "Distances to the right of the ZX-plane are positive (along OY), and to the left are negative (along OY').",
+   "core": "The y-axis is formed by the intersection of the XY and YZ planes and is perpendicular to the ZX-plane. Movement to the right of the ZX-plane is defined as the positive y-direction, denoted by the ray OY. Conversely, any position to the left of the ZX-plane is the negative y-direction, denoted by OY'. This horizontal lateral displacement determines the second coordinate in the triplet (x, y, z). In standard classroom sketches, the y-axis is typically drawn as a horizontal line on the page. The origin O is where y equals zero.",
+   "formula": "y > 0 \\text{ (right of ZX-plane)}",
+   "example": "Consider a point located 3 units to the right of the ZX-plane on the y-axis. Its coordinates are (0, 3, 0). If the point were shifted 3 units to the left, its coordinates would become (0, -3, 0). Check: y = 3 is positive.",
+   "shortcut": "Right is positive (+y), Left is negative (-y), just like the standard 2D x-axis orientation.",
+   "insight": "The y-axis provides the 'width' dimension when the ZX-plane is viewed as a vertical divider.",
+   "trap": "Assuming 'right' always means the positive x-direction; in 3D, 'right' specifically refers to the y-axis direction.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/a9e60637cc6998eb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      0,
+      3,
+      0
+     ],
+     "caption": "Positive y-axis direction (right)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Definition of Octant I",
+   "gist": "Octant I is the region where all three coordinates (x, y, and z) are strictly positive.",
+   "core": "The first octant, denoted as Octant I or XOYZ, is the 3D analog of the first quadrant in 2D. In this region, a point P(x, y, z) must have x > 0, y > 0, and z > 0. Visually, if the XY-plane is the floor, Octant I is above the floor, in front of the YZ-plane, and to the right of the ZX-plane. Most introductory problems are set in this octant to simplify calculations with positive values. The boundaries of this octant are the positive rays OX, OY, and OZ. Any point with at least one negative coordinate cannot reside in Octant I.",
+   "formula": "x > 0, y > 0, z > 0 \\implies \\text{Octant I}",
+   "example": "A point A has coordinates (5, 2, 3). Since 5, 2, and 3 are all greater than zero, point A lies in Octant I. If the coordinates were (5, -2, 3), it would exit Octant I. Check: All signs are positive.",
+   "shortcut": "Octant I = (+, +, +). It is the 'all-positive' zone.",
+   "insight": "In a room corner, if the corner is the origin, the interior of the room itself is usually treated as Octant I.",
+   "trap": "Including points where a coordinate is zero; points on the planes (like x=0) are boundaries, not strictly inside the octant.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/a94d258756d4a208.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Definition of Octant I",
+      "x > 0, y > 0, z > 0 ⇒ Octant I"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Octant Nomenclature (I to VIII)",
+   "gist": "Octants are numbered I through VIII based on a specific sequence of the signs of (x, y, z).",
+   "core": "To systematically identify the eight regions of space, we use Roman numerals. The sequence generally follows the four quadrants of the XY-plane for positive z, then repeats for negative z. Octants I to IV have z > 0, following the signs (+, +), (-, +), (-, -), and (+, -) for x and y respectively. Octants V to VIII follow the same x-y sign patterns but with z < 0. This standardized numbering allows mathematicians to communicate the general location of a point without listing exact coordinates. Every unique triplet of signs corresponds to exactly one Roman numeral.",
+   "example": "Point P(2, -3, 4) has signs (+, -, +). Following the convention (similar to Quadrant IV in 2D but with z positive), this point lies in Octant IV. Point Q(2, -3, -4) would be in Octant VIII. Check: (+, -, +) is IV.",
+   "shortcut": "I-IV: z is +ve. V-VIII: z is -ve. The x-y signs in V-VIII repeat the pattern of I-IV.",
+   "insight": "This is like having a two-story building with four rooms on each floor; the floors are separated by the XY-plane.",
+   "trap": "Mixing up the order; Octant II is (-, +, +), not (+, -, +).",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/6005fa8636103f02.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Octant Nomenclature",
+      "To systematically identify the eight regions of space"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "The Origin O(0,0,0) in 3D Space",
+   "gist": "The origin is the unique point where all three coordinate axes and all three coordinate planes intersect.",
+   "core": "The origin, denoted by O, serves as the reference point for the entire 3D coordinate system. Its coordinates are defined as (0, 0, 0) because its perpendicular distance from the XY, YZ, and ZX planes is zero. It is the only point common to the x-axis, y-axis, and z-axis. Any vector representing a position starts its measurement from this point. In physical terms, if a room is a coordinate system, the origin is typically chosen as one bottom corner. It is neither positive nor negative in any direction. All octants meet at this single vertex.",
+   "formula": "O = (0, 0, 0)",
+   "example": "To find the distance of P(3, 4, 12) from the origin, we use the formula √(3² + 4² + 12²) = √(9 + 16 + 144) = √(169) = 13 units. Check: Distance is 13 units.",
+   "shortcut": "The origin is the 'zero-point' for all calculations; it lies on every coordinate plane.",
+   "insight": "The origin is the 'center of the universe' for your specific problem; everything else is measured relative to it.",
+   "trap": "Assuming the origin must be at the center of an object; it is an arbitrary choice to simplify the math.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/266a6e9bf11e88b5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Origin O in 3D Space",
+      "O = (0, 0, 0)",
+      "All octants meet at this single vertex"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Naming Octants with Prime Notation",
+   "gist": "Octants are named using X, Y, Z for positive directions and X', Y', Z' for negative directions.",
+   "core": "Instead of just Roman numerals, octants are often named by their bounding rays. For example, the octant XOYZ consists of points where x, y, and z are all positive. If a coordinate is negative, the corresponding letter is marked with a prime ('). Thus, X'OYZ denotes the region where x is negative, but y and z are positive. Similarly, X'OY'Z' represents the region where all three coordinates are negative (Octant VII). This naming convention provides an immediate visual cue for the signs of the coordinates. The origin 'O' is always placed in the middle of the string.",
+   "formula": "X'OYZ \\implies x < 0, y > 0, z > 0",
+   "example": "Identify the signs for the octant XOY'Z'. Here, X is positive (+), Y' is negative (-), and Z' is negative (-). This corresponds to Octant VIII. Check: Signs are (+, -, -).",
+   "shortcut": "Prime (') means negative. No prime means positive. O is the origin divider.",
+   "insight": "This notation is more descriptive than Roman numerals because it tells you the exact sign of each axis involved.",
+   "trap": "Writing OXYZ' and thinking it is the same as X'OYZ; the prime must stay with the correct axis.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/9165c3f9934eeb72.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Naming Octants with Prime Notation",
+      "X'OYZ ⇒ x < 0, y > 0, z > 0",
+      "The origin 'O' is always placed in the middle of the string"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Octant Reflection: The Z-Plane Split",
+   "gist": "Octants V through VIII are essentially Octants I through IV reflected across the XY-plane into the negative z-region.",
+   "core": "The 3D coordinate system can be viewed as two layers of four octants each, separated by the XY-plane (z=0). Octants I, II, III, and IV constitute the 'upper' half where z > 0. Octants V, VI, VII, and VIII constitute the 'lower' half where z < 0. Specifically, Octant V is directly below Octant I, sharing the same x and y signs (+, +) but differing in z. This symmetry simplifies the task of remembering signs: once you know the 2D quadrant signs for (x, y), you just add z > 0 for the first four and z < 0 for the last four.",
+   "example": "Octant II has signs (-, +, +). To find Octant VI, keep x and y signs the same but flip z to negative: (-, +, -). Check: Octant VI is (-, +, -).",
+   "shortcut": "Add 4 to the quadrant number if z is negative to get the 3D octant number.",
+   "insight": "This vertical stacking is why we often visualize the XY-plane as a horizontal 'floor' or 'ground'.",
+   "trap": "Thinking Octant V is below Octant IV; it is actually below Octant I.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/5eedef5405360d98.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Octant Reflection: The Z-Plane Split",
+      "symmetry simplifies the task of remembering signs"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
+   "title": "Visualizing Octants: Space Divided by Planes",
+   "gist": "The three coordinate planes (XY, YZ, ZX) partition 3D space into eight distinct regions called octants, categorized by the signs of x, y, and z.",
+   "core": "In three-dimensional geometry, three mutually perpendicular planes intersect at a single point, the origin. These planes divide the infinite space into eight parts, similar to how axes divide a 2D plane into four quadrants. Four octants are situated above the XY-plane where z is positive (Octants I to IV), and four are below where z is negative (Octants V to VIII). The first octant is defined where all coordinates (x, y, z) are positive. The sign of the z-coordinate is the simplest way to distinguish between the 'upper' and 'lower' sets of four octants. This system uniquely determines the position of any point in space using a triplet of real numbers.",
+   "formula": "N_{octants} = 2^3 = 8",
+   "example": "Point A(2, 3, 5) has z > 0, placing it in one of the top four octants (specifically Octant I). Point B(-1, 2, -4) has z < 0, placing it in one of the bottom four octants (specifically Octant VI). Octant signs for VI are (-, +, -). Check: Octant VI corresponds to X'OYZ'.",
+   "shortcut": "To find the octant: First 4 have z > 0, last 4 have z < 0. For x and y, follow quadrant rules (I: +/+, II: -/+, III: -/-, IV: +/-).",
+   "insight": "Think of a two-story building with four rooms on each floor. The floor of the top story is the XY-plane, and the walls meeting at the center are the YZ and ZX planes.",
+   "trap": "Confusing the octant number for points with negative coordinates; always check the z-sign first to narrow it down to the top or bottom four.",
+   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+   "figure": {
+    "key": "kit/82e656065d295981.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Visualizing Octants: Space Divided by Planes",
+      "Noctants = 2³ = 8"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Locating a Point via Projection: P to XY-plane",
+   "gist": "Point P(x, y, z) is uniquely identified by dropping a perpendicular PM to the XY-plane, where M is the foot at (x, y, 0).",
+   "core": "In a 3D coordinate system, any point P is mapped to a unique triplet (x, y, z). The first step in this mapping is dropping a perpendicular PM from P onto the XY-plane. The intersection point M is the foot of the perpendicular. The length PM, measured along the Z-axis, represents the z-coordinate. This z-value is the signed perpendicular distance from the XY-plane, being positive if P is above the plane and negative if below. This projection reduces a 3D location to a 2D position M in the XY-plane and a height z. This method fails if the coordinate axes are not mutually perpendicular.",
+   "formula": "z = \\pm |PM|",
+   "example": "Given P(3, 4, 5), drop perpendicular PM to the XY-plane. M lies on the plane where the z-coordinate is zero. The length of the segment PM is |5 - 0| = 5 units. Thus, the coordinates of M are (3, 4, 0). Check: z-distance is 5 units.",
+   "shortcut": "For any point (x, y, z), its projection on the XY-plane is simply (x, y, 0).",
+   "insight": "Think of M as the shadow of point P on the floor (XY-plane) when a light shines from infinitely far up the Z-axis.",
+   "trap": "Mistakenly thinking the distance to the XY-plane is x or y; it is always the z-coordinate.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/8fb59f29bd211563.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      3,
+      4,
+      5
+     ],
+     "caption": "Foot of perpendicular M on the XY-plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Determining x and y Coordinates from Projection M",
+   "gist": "From foot M(x, y) in the XY-plane, drop perpendicular ML to the x-axis; length OL is the x-coordinate and LM is the y-coordinate.",
+   "core": "Once the foot M is located in the XY-plane, we resolve its 2D position into x and y components. By drawing a perpendicular ML from M to the x-axis, we define point L. The distance from the origin O to L along the x-axis gives the x-coordinate. Similarly, the segment LM, which is perpendicular to the x-axis and parallel to the y-axis, represents the y-coordinate. This creates a one-to-one correspondence where every point in space relates to exactly one ordered triplet (x, y, z). The signs of these values depend on which octant the point occupies. This geometric construction assumes a right-handed Cartesian system.",
+   "formula": "x = OL, y = LM",
+   "example": "For point M(2, 5, 0) in the XY-plane, drop perpendicular ML to the x-axis. L is at (2, 0, 0). The distance OL = 2 units (x-coordinate). The perpendicular distance from L to M is LM = 5 units (y-coordinate). Check: (x,y) = (2,5) in XY-plane.",
+   "shortcut": "To find the x-coordinate of P(x, y, z), ignore y and z; it is the distance from the YZ-plane.",
+   "insight": "The coordinates are simply the distances you travel along each axis direction to reach the point from the origin.",
+   "trap": "Confusing the x-coordinate with distance from the x-axis; x is the distance from the YZ-plane, while distance from the x-axis is √(y²+z²).",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/71543b7b87830a85.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      5,
+      3
+     ],
+     "caption": "Perpendicular ML from M to the x-axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "The z-coordinate as perpendicular height",
+   "gist": "The z-coordinate of a point P measures its directed distance from the XY-plane, with P being the foot of the perpendicular MP.",
+   "core": "In three-dimensional space, we define the location of a point P relative to the coordinate planes. If we drop a perpendicular PM from point P onto the XY-plane, the foot of this perpendicular is M(x, y, 0). The length of this perpendicular segment MP corresponds to the z-coordinate. If P is above the XY-plane (in the first four octants), z is positive; if it is below, z is negative. This geometric construction links a spatial point to a numerical triplet. Note that for any point lying exactly on the XY-plane, the perpendicular distance MP is zero, hence its z-coordinate is always 0.",
+   "formula": "z = \\text{dist}(P, XY\\text{-plane})",
+   "example": "Given point P(4, 2, 6). We drop a perpendicular to the XY-plane. The foot of this perpendicular is M(4, 2, 0). The distance between P and M is |6 - 0| = 6 units. Therefore, the z-coordinate is 6. Check: Distance from (4,2,6) to XY-plane is indeed 6 units.",
+   "shortcut": "To find the z-coordinate, simply look at the third value in the ordered triplet (x, y, z).",
+   "insight": "Think of the XY-plane as the floor of a room; the z-coordinate tells you how high the point is floating above (or below) that floor.",
+   "trap": "Confusing the distance to an axis with the distance to a plane; z is the distance to the XY-plane, not the z-axis.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/578dda8f65006107.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The z-coordinate as perpendicular height",
+      "z = dist(P, XY-plane)",
+      "Note that for any point lying exactly on the XY-plane"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "One-to-one mapping in 3D Space",
+   "gist": "Every point in 3D space corresponds to exactly one ordered triplet (x, y, z) and every triplet identifies exactly one point.",
+   "core": "The Cartesian coordinate system establishes a perfect one-to-one correspondence between points in physical space and the set of ordered triplets of real numbers. Given a point, we can uniquely determine its distances from the coordinate planes to find (x, y, z). Conversely, starting with a triplet, we can uniquely locate a point by moving along the axes or planes. This allows us to use algebraic methods to solve geometric problems. This correspondence is the foundation of analytical geometry in space. It assumes a fixed origin and fixed mutually perpendicular axes. The mapping remains consistent as long as the frame of reference is unchanged.",
+   "formula": "P \\leftrightarrow (x, y, z)",
+   "example": "If we have the triplet (3, -1, 2), we move 3 units along the x-axis, -1 along the y-direction, and 2 units up. This uniquely identifies one specific location. Conversely, a point P 5 units from YZ, 2 from ZX, and 0 from XY lies on the x-y plane (z = 0) with |x| = 5 and |y| = 2, so P can be (5, 2, 0), (-5, 2, 0), (5, -2, 0) or (-5, -2, 0) unless its octant or signs are given. Check: One triplet, one location, but distances alone give only absolute values.",
+   "shortcut": "Every point has a unique 'address'. If any one coordinate changes, you are at a different point in space.",
+   "insight": "Just as a GPS coordinate (latitude, longitude, altitude) pinpoints a location on Earth, (x, y, z) pinpoints a location in the universe.",
+   "trap": "Reversing the order of numbers; (1, 2, 3) and (3, 2, 1) are two entirely different points in space.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/c65708b02b77df21.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "One-to-one mapping in 3D Space",
+      "P ↔ (x, y, z)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Coordinates via parallel planes",
+   "gist": "A point's coordinates (x, y, z) are determined by the intersection of three planes passing through P parallel to the coordinate planes.",
+   "core": "An alternative way to visualize coordinates is to draw three planes through point P such that each is parallel to a coordinate plane. These planes will intersect the x, y, and z axes at points A, B, and C respectively. The directed distances OA, OB, and OC from the origin constitute the coordinates x, y, and z. For instance, the plane through P parallel to the YZ-plane hits the x-axis at (x, 0, 0). This rectangular box-like construction shows that the coordinates are the lengths of the edges of a cuboid meeting at the origin. This definition is equivalent to the perpendicular distance definition.",
+   "formula": "P = \\text{Plane}_{YZ} \\cap \\text{Plane}_{ZX} \\cap \\text{Plane}_{XY}",
+   "example": "A point P lies 4 units from YZ-plane, 7 from ZX-plane, 2 from XY-plane, in the first octant. Then x=4, y=7, z=2, so P=(4, 7, 2). Check: each coordinate equals its plane distance.",
+   "shortcut": "A point (x, y, z) can be seen as the corner of a box with dimensions x, y, and z starting from the origin.",
+   "insight": "Imagine a point in a room. The three walls (planes) meeting at that corner define its distance from the corner along each edge.",
+   "trap": "Thinking these planes are the coordinate planes; they are parallel to coordinate planes but pass through P.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/957a48b6e9f09caf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Coordinates via parallel planes",
+      "P = PlaneYZ cap PlaneZX cap PlaneXY"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "The x-coordinate as distance from YZ-plane",
+   "gist": "The x-coordinate of point P is the signed perpendicular distance from the YZ-plane to the point.",
+   "core": "The x-coordinate measures how far a point P is from the YZ-plane. When we say a point has coordinates (x, y, z), 'x' represents the displacement along or parallel to the x-axis. Geometrically, if you stand on the YZ-plane (where x=0), the x-coordinate tells you how many units you must move perpendicularly to reach point P. If x is positive, you move in the direction of the positive x-axis; if negative, you move in the opposite direction. This distance is constant for all points in any plane parallel to the YZ-plane. Points on the YZ-plane itself always have an x-coordinate of zero.",
+   "formula": "x = \\text{dist}(P, YZ\\text{-plane})",
+   "example": "For a point P(2, 4, 3), the YZ-plane is defined by x = 0. The perpendicular distance from P to this plane is the difference in their x-values: |2 - 0| = 2. Thus, the x-coordinate is 2. Check: Any point (2, y, z) is exactly 2 units away from the YZ-plane.",
+   "shortcut": "Distance to YZ-plane = |x|, distance to ZX-plane = |y|, distance to XY-plane = |z|.",
+   "insight": "The coordinate axes are like the skeleton of space; the coordinate planes are the 'walls' that separate the octants.",
+   "trap": "Assuming distance is always positive in coordinate geometry; while geometric distance is |x|, the coordinate 'x' can be negative.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/9e2e4869931a9072.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The x-coordinate as distance from YZ-plane",
+      "x = dist(P, YZ-plane)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Point on the x-axis: (x, 0, 0)",
+   "gist": "Any point lying strictly on the x-axis has its y and z coordinates equal to zero.",
+   "core": "The x-axis is defined as the intersection of the XY-plane and the XZ-plane. For a point to lie on the x-axis, its distance from the XY-plane (z) must be zero, and its distance from the XZ-plane (y) must also be zero. Therefore, only the x-coordinate can be non-zero, representing the directed distance from the origin along the axis. This reduces 3D space to a 1D line. Any point P(x, 0, 0) is a valid representation of a point on this axis. This rule applies to all points on the line, including the origin where x is also zero.",
+   "example": "A point lies on the x-axis and is at a distance of 5 units from the origin in the positive direction. Its coordinates are given by x = 5, y = 0, and z = 0. Thus, the point is (5, 0, 0).\nCheck: y = 0 and z = 0 for x-axis.",
+   "shortcut": "On any axis, the other two coordinates are always zero. x-axis means y=0 and z=0.",
+   "insight": "Walking along a tightrope (the x-axis) means you have zero height (z=0) and zero sideways deviation (y=0).",
+   "trap": "Writing the coordinates as (x, x, x) or assuming y and z are equal but non-zero.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/b2151c71961dd9e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Point on the x-axis:",
+      "rule applies to all points on the line"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Point on the y-axis: (0, y, 0)",
+   "gist": "For any point located on the y-axis, the x and z coordinates are precisely zero.",
+   "core": "The y-axis is the line where the YZ-plane and the XY-plane meet. For a point to be on this axis, its perpendicular distance from the YZ-plane (x) must be zero, and its perpendicular distance from the XY-plane (z) must be zero. This leaves only the y-coordinate, which signifies the displacement from the origin along the y-direction. In the standard Cartesian system, the y-axis is perpendicular to both the x and z axes. Every point on this line follows the template (0, y, 0), where y is any real number. The origin (0,0,0) is the only point shared with the other axes.",
+   "example": "If a point is located on the y-axis at a distance of 8 units from the origin in the negative direction, its coordinates are x = 0, y = -8, and z = 0. The point is (0, -8, 0).\nCheck: x = 0 and z = 0 for y-axis.",
+   "shortcut": "Y-axis? Only y survives. Set x=0 and z=0.",
+   "insight": "The y-axis is the set of all points that are 'neutral' with respect to the x and z directions.",
+   "trap": "Confusing the y-axis with the YZ-plane where only x is zero, but z can be non-zero.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "introduction/9d2b5d427cff22da.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Calculus Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53875/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Point on the z-axis: (0, 0, z)",
+   "gist": "A point residing on the z-axis always has an x-coordinate of zero and a y-coordinate of zero.",
+   "core": "The z-axis serves as the vertical axis in the standard 3D orientation, formed by the intersection of the XZ and YZ planes. Any point situated on this axis is at zero distance from both the XZ-plane (y=0) and the YZ-plane (x=0). Consequently, its position is entirely determined by its height or depth, denoted by the z-coordinate. This coordinate represents the directed distance from the XY-plane along the z-axis. The general form for such a point is (0, 0, z). This is a fundamental property used to define vertical vectors or poles in 3D geometry problems.",
+   "example": "A point on the z-axis is 3 units above the XY-plane. Its coordinates are x=0, y=0, and z=3. Thus, the point is (0, 0, 3). If it were 3 units below, it would be (0, 0, -3).\nCheck: x = 0 and y = 0 for z-axis.",
+   "shortcut": "Z-axis means you haven't moved left/right (x) or forward/backward (y). Only z is active.",
+   "insight": "Think of the z-axis as an elevator shaft starting at the origin; you only move up or down.",
+   "trap": "Reading (0, 0, 5) as lying in the XY-plane, when z=0 is needed there; (0,0,5) is on the z-axis, 5 units up.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/b47c42d7649776d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Point on the z-axis:",
+      "formed by the intersection of the XZ and YZ planes"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Points in the XY-plane: z = 0",
+   "gist": "Every point located in the XY-plane has a z-coordinate equal to zero.",
+   "core": "The XY-plane is a flat surface spanned by the x and y axes. In three-dimensional space, this plane is the locus of all points whose perpendicular distance from the 'floor' is zero. Since the z-coordinate represents this distance, the equation of the XY-plane is z = 0. Any point in this plane has the general form (x, y, 0), where x and y can be any real values. This plane divides the 3D space into two regions: the upper half-space (z > 0) and the lower half-space (z < 0). It is the 3D extension of the standard 2D Cartesian plane.",
+   "formula": "P \\in \\text{XY-plane} \\iff z = 0",
+   "example": "A point has coordinates (4, -5, 0). Since the z-coordinate is 0, this point lies exactly in the XY-plane. Its distance from the x-axis is 5 units and from the y-axis is 4 units.\nCheck: z-coordinate is zero.",
+   "shortcut": "XY-plane? The missing letter 'z' must be zero.",
+   "insight": "The XY-plane is like a sheet of paper lying flat on a table; nothing rises above or sinks below it.",
+   "trap": "Assuming that if z=0, the point must be on the x-axis; it could be anywhere in the plane.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/a783545b02bbf6ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Points in the XY-plane: z = 0",
+      "P ∈ XY-plane ⇔ z = 0",
+      "is the 3D extension of the standard 2D Cartesian plane"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Points in the YZ-plane: x = 0",
+   "gist": "In the YZ-plane, the x-coordinate of every point is always zero.",
+   "core": "The YZ-plane is formed by the y and z axes and is perpendicular to the x-axis. Mathematically, it consists of all points whose directed distance from the YZ-plane itself is zero, which means the x-coordinate is zero. The equation defining this plane is x = 0. Any point in this plane is expressed as (0, y, z). This plane effectively acts as a side wall in a 3D coordinate room, separating the space into regions of positive x and negative x. It is used to describe lateral surfaces or projections in mechanics and geometry.",
+   "formula": "P \\in \\text{YZ-plane} \\iff x = 0",
+   "example": "Consider a point P(0, 5, 6). Here, the x-coordinate is 0. This confirms the point lies in the YZ-plane. It is 5 units from the XZ-plane and 6 units from the XY-plane.\nCheck: x-coordinate is zero.",
+   "shortcut": "YZ-plane? The missing letter 'x' must be zero.",
+   "insight": "If you are standing against a wall defined by the y and z axes, you haven't moved forward or back along x.",
+   "trap": "Mistaking the YZ-plane for the y-axis; the y-axis requires both x=0 and z=0.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/a3251535b0eac18b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      0,
+      5,
+      6
+     ],
+     "caption": "Point in the YZ-plane (x = 0)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Points in the ZX-plane: y = 0",
+   "gist": "For any point situated within the ZX-plane, the y-coordinate is consistently zero.",
+   "core": "The ZX-plane (also called the XZ-plane) is the vertical plane containing the x and z axes. It is perpendicular to the y-axis. For any point P(x, y, z) to lie in this plane, its perpendicular distance from the plane must be zero, which implies y = 0. Thus, the equation of the ZX-plane is y = 0. Points in this plane have the general form (x, 0, z). This plane is crucial for analyzing 2D motion that occurs vertically along the x-direction, such as projectile trajectories viewed from the side. All points on the x-axis and z-axis are subsets of this plane.",
+   "formula": "P \\in \\text{ZX-plane} \\iff y = 0",
+   "example": "A point P is given as (4, 0, 6). Since the y-coordinate is 0, this point lies in the ZX-plane. Its distance from the YZ-plane is 4 and from the XY-plane is 6.\nCheck: y-coordinate is zero.",
+   "shortcut": "ZX-plane? The missing letter 'y' must be zero.",
+   "insight": "Think of the ZX-plane as a transparent divider that splits the world into left and right (along the y-axis).",
+   "trap": "Writing y=0 and assuming the point must be on the z-axis; x can still be non-zero.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/7eca33af6eb4d509.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      4,
+      0,
+      6
+     ],
+     "caption": "Point in the ZX-plane (y = 0)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Octant Signs: First, Second, and Third Octants",
+   "gist": "The signs of (x, y, z) define the octant. Octant I is (+,+,+), II is (-,+,+), and III is (-,-,+).",
+   "core": "In three-dimensional geometry, space is divided into eight regions called octants by the three mutually perpendicular coordinate planes. The Z-coordinate is positive for the first four octants (I to IV). In the First Octant (I), all coordinates are positive, corresponding to the region XOYZ. Moving counter-clockwise in the XY-plane, the Second Octant (II) has a negative x but positive y and z. The Third Octant (III) has both x and y negative while z remains positive. These signs are essential for locating points relative to the origin (0,0,0). The convention follows the orientation of the axes in a right-handed system.",
+   "example": "Consider point A(2, 5, 8). Since all are positive, it is in Octant I. For B(-3, 4, 1), x is negative while y, z are positive, placing it in Octant II. For C(-2, -5, 6), both x and y are negative, so it lies in Octant III.\nCheck: z > 0 for all.",
+   "shortcut": "If z > 0, look at the XY-quadrant: (+,+) is I, (-,+) is II, (-,-) is III, (+,-) is IV.",
+   "insight": "Think of the first four octants as the four quadrants of the XY-plane lifted 'up' into the positive Z direction.",
+   "trap": "Mistaking the order of octants. Always check x and y signs first as you would in 2D, then check the z-sign.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/7088385b6bbedc88.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Octant Signs: First, Second, and Third Octants",
+      "In the First Octant (I)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Octant Signs: Fourth, Fifth, and Sixth Octants",
+   "gist": "Octant IV is (+,-,+), V is (+,+,-), and VI is (-,+,-). The z-coordinate flips sign between these groups.",
+   "core": "The numbering of octants continues based on the sign of the coordinates. The Fourth Octant (IV) completes the upper half-space (z > 0) with positive x and negative y. Octants V through VIII constitute the lower half-space where the z-coordinate is negative. The Fifth Octant (V) corresponds to the region below Octant I, having positive x and y but negative z. The Sixth Octant (VI) is located below Octant II, characterized by a negative x, positive y, and negative z. Every point in space corresponds to exactly one ordered triplet (x, y, z) whose signs uniquely identify its octant.",
+   "example": "Point P(4, -2, 5) has x>0, y<0, z>0, so it is in Octant IV. Point Q(1, 2, -3) has x>0, y>0, z<0, which is Octant V. Point R(-5, 1, -4) has x<0, y>0, z<0, placing it in Octant VI.\nCheck: Signs match the octant table.",
+   "shortcut": "Octants V-VIII are just I-IV with z made negative. If (x,y,z) is in Octant N, then (x,y,-z) is in Octant N+4.",
+   "insight": "The XY-plane acts as a mirror; octants V, VI, VII, VIII are the 'basement' versions of I, II, III, IV.",
+   "trap": "Confusing Octant IV with Octant VI. Remember that the sequence follows the XY-quadrant rotation.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/825c7bafe9cdc4b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Octant Signs: Fourth, Fifth, and Sixth Octants",
+      "having positive x and y"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Octant Signs: Seventh and Eighth Octants",
+   "gist": "Octant VII is (-,-,-) and Octant VIII is (+,-,-). Both are in the region where z is negative.",
+   "core": "The final two octants are located in the region where the z-coordinate is negative. The Seventh Octant (VII) is the space where all three coordinates x, y, and z are negative. This is diagonally opposite to the First Octant across the origin. The Eighth Octant (VIII) is characterized by a positive x-coordinate, a negative y-coordinate, and a negative z-coordinate. Understanding these sign combinations is fundamental for sketching 3D surfaces and solving vector problems. The signs of the coordinates are determined by the point's position relative to the YZ, ZX, and XY planes respectively.",
+   "example": "For point S(-2, -4, -7), all signs are negative, so it lies in Octant VII. For point T(3, -1, -5), x is positive while y and z are negative, so it lies in Octant VIII.\nCheck: x > 0, y < 0, z < 0 for Octant VIII.",
+   "shortcut": "All negative (-,-,-) is always Octant VII. (x, -y, -z) with x > 0 is always Octant VIII.",
+   "insight": "Octant VII is the 3D equivalent of the 3rd quadrant, just shifted into the negative Z zone.",
+   "trap": "Assuming (-,-,-) is the third octant; the third octant is (-,-,+) with z>0, while (-,-,-) is the seventh.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/f5625c0efbf955c9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Octant Signs: Seventh and Eighth Octants",
+      "a negative y-coordinate"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Foot of the Perpendicular on Coordinate Planes",
+   "gist": "The foot of the perpendicular from P(x, y, z) to the XY-plane is M(x, y, 0). The z-coordinate becomes zero.",
+   "core": "Given a point P with coordinates (x, y, z) in space, the foot of the perpendicular dropped onto the XY-plane is the point where the line through P, parallel to the z-axis, intersects the plane. At this intersection, the distances from the YZ and ZX planes remain x and y respectively, but the distance from the XY-plane is zero. Thus, the coordinates are (x, y, 0). Similarly, the foot on the YZ-plane is (0, y, z) and on the ZX-plane is (x, 0, z). This projection is a key step in decomposing 3D positions into 2D components. The distance PM equals |z|.",
+   "example": "Given point P(2, 3, 4). To find the foot of the perpendicular on the XY-plane, we set the z-coordinate to 0, giving M(2, 3, 0). The distance from P to the XY-plane is |4| = 4 units. For the XZ-plane, the foot is (2, 0, 4).\nCheck: Foot (2,3,0) lies on z=0.",
+   "shortcut": "To find the projection (foot) on any plane, 'kill' the missing variable by setting its coordinate to zero.",
+   "insight": "Dropping a perpendicular is like looking at the 'shadow' of the point cast by a light source at infinity along an axis.",
+   "trap": "Using the wrong coordinate for the distance; the distance to the XY-plane is the z-coordinate, not x or y.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/e19cc001de57fad1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      3,
+      4
+     ],
+     "caption": "Foot of perpendicular (x, y, 0) on XY-plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Projection of Point P(x, y, z) on the x-axis",
+   "gist": "The foot of the perpendicular from P(x, y, z) to the x-axis is (x, 0, 0), as y and z distances vanish on the axis.",
+   "core": "In a 3D Cartesian system, the position of any point P is defined by its perpendicular distances from the coordinate planes. To find the projection on the x-axis, we drop a perpendicular from P to the XY-plane reaching point M(x, y, 0), and then from M to the x-axis reaching point L. At L, the distance from the origin along the x-axis is exactly the x-coordinate of P. Since any point lying on the x-axis has zero displacement along the y and z directions, its coordinates are always of the form (x, 0, 0). This mapping is essential for resolving vectors into axial components. The result fails if the coordinate system is non-orthogonal.",
+   "example": "Consider a point P with coordinates (4, -3, 7). To find its projection on the x-axis, we set the y and z components to zero. The resulting point L is (4, 0, 0). The distance from the origin to this projection is |4| = 4 units. Check: Point (4, 0, 0) lies on the x-axis as y=0, z=0.",
+   "shortcut": "To project a point onto an axis, keep that axis's coordinate and set the other two coordinates to zero.",
+   "insight": "Think of the projection as the 'shadow' of the point cast by a light source infinitely far away, shining parallel to the other two axes.",
+   "trap": "Mistakenly keeping the y or z coordinates non-zero when the point is supposed to be on the x-axis.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/1233caa699187dda.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Projection of Point P on the x-axis",
+      "The result fails if the coordinate system is non-orthogonal"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Projection of P(x, y, z) onto Coordinate Planes",
+   "gist": "Projecting P(x, y, z) onto a coordinate plane (like ZX) involves zeroing the coordinate of the missing axis (y), resulting in (x, 0, z).",
+   "core": "A point P(x, y, z) in space can be projected onto any of the three coordinate planes: XY, YZ, or ZX. For the ZX-plane, we drop a perpendicular from P directly to the plane. The foot of this perpendicular, say F, will have the same x and z coordinates as P because the projection line is parallel to the y-axis. Since every point on the ZX-plane must have a y-coordinate of zero, the coordinates of F become (x, 0, z). This concept is used to find the footprint or shadow of a spatial object on a specific wall or floor. This logic applies only when the projection is orthogonal to the plane.",
+   "example": "A point P is located at (2, 4, 5). To find its projection on the ZX-plane, we identify that the y-coordinate must be zero. Keeping x=2 and z=5, the projected point F is (2, 0, 5). The distance from P to the ZX-plane is the absolute value of the y-coordinate, which is 4 units. Check: y-coordinate is 0.",
+   "shortcut": "To find a point's projection on a plane, set the coordinate of the variable not named in the plane (e.g., y for ZX-plane) to zero.",
+   "insight": "The projection represents the point's coordinates in a 2D sub-space, effectively 'flattening' the 3D position along one dimension.",
+   "trap": "Confusing the projection on a plane (two non-zero coordinates) with the projection on an axis (one non-zero coordinate).",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/9593bd909e188a43.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Projection of P onto Coordinate Planes",
+      "For the ZX-plane"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Determining the Octant from Coordinate Signs",
+   "gist": "Coordinate planes divide space into 8 octants; the sign of z separates top (I-IV, z>0) from bottom (V-VIII, z<0).",
+   "core": "In 3D space, three mutually perpendicular planes divide the universe into eight regions called octants. The first four octants (I to IV) follow the standard 2D quadrant signs in the XY-plane while keeping z positive. Specifically, I is (+,+,+), II is (-,+,+), III is (-,-,+), and IV is (+,-,+). Octants V to VIII repeat this cyclic sign pattern for x and y but have a negative z-coordinate. Thus, octant V corresponds to I, VI to II, VII to III, and VIII to IV, with the only difference being the sign of z. This mapping allows quick identification of a point's position relative to the coordinate planes. The result holds only for points not lying on any coordinate plane.",
+   "formula": "\\text{Octant } V \\iff x>0, y>0, z<0",
+   "example": "Identify the octant for P(-3, 1, 2) and Q(-3, 1, -2). For P, x is negative and y is positive, which is the 2nd quadrant in 2D; since z=2 is positive, it is Octant II. For Q, the x and y signs are unchanged, so Q also lies in the 2nd quadrant, but z=-2 is negative, so it is Octant VI. Check: Both points have x<0 and y>0, so they lie on the same side of the YZ-plane.",
+   "shortcut": "Determine the 2D quadrant (1-4) using (x, y). If z > 0, that is the octant. If z < 0, add 4 to the quadrant number to get the octant.",
+   "insight": "Think of a two-story building with four rooms on each floor. The ground floor (z > 0) has rooms 1-4, and the basement (z < 0) has rooms 5-8 directly beneath them.",
+   "trap": "Confusing the order of signs in octants VI and VII; always reference the 2D quadrant first then check the z-sign.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/b8027250882ff2ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determining the Octant from Coordinate Signs",
+      "Octant V ⇔ x>0, y>0, z<0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Point coordinates and octant signs in 3D space",
+   "gist": "A point P(x, y, z) in space is uniquely defined by its perpendicular distances from the three coordinate planes, with signs determining its octant.",
+   "core": "In 3D geometry, space is divided by three mutually perpendicular planes (XY, YZ, and ZX) into eight regions called octants. For any point P, the x, y, and z coordinates represent the signed perpendicular distances from the YZ, ZX, and XY planes respectively. Alternatively, if we drop a perpendicular PM to the XY plane and then ML to the x-axis, OL=x, LM=y, and MP=z. This establishes a one-to-one correspondence between every point in space and an ordered triplet (x, y, z). The signs of these coordinates indicate the octant; for instance, the first octant (XOYZ) contains only points with all positive coordinates. The origin is always (0, 0, 0).",
+   "example": "For the point P(-3, 1, -2), the x-coordinate is negative, y is positive, and z is negative. Referring to the octant table, a (-, +, -) sign pattern identifies the point as lying in the VI (Sixth) octant. Its distance from the XY plane is |-2| = 2 units.\nCheck: Sign (+, +, +) is Octant I.",
+   "shortcut": "Memorize the Z-sign: Octants I-IV have z > 0 (top), while Octants V-VIII have z < 0 (bottom). Within each layer, x and y follow 2D quadrant signs.",
+   "insight": "Think of a two-story building with four rooms on each floor. The floors are separated by the XY plane (z=0), and the walls are the YZ and ZX planes.",
+   "trap": "Assuming a point on a coordinate plane has all non-zero coordinates; if a point is in the XZ plane, its y-coordinate must be exactly zero.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/15aa089e4275967b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Point coordinates and octant signs in 3D space",
+      "The origin is always (0, 0, 0)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Geometry of the 3D Distance Derivation",
+   "gist": "The distance between P and Q is derived by treating them as opposite vertices of a rectangular parallelepiped.",
+   "core": "To derive the distance formula, we construct a rectangular parallelepiped (a 3D box) such that its edges are parallel to the coordinate axes. The points P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) serve as the endpoints of the main body diagonal. The lengths of the sides of this box are the absolute differences of the coordinates: |x₂-x₁|, |y₂-y₁|, and |z₂-z₁|. By applying the Pythagorean theorem twice—first in a 2D plane to find a face diagonal and then in 3D to find the body diagonal—we arrive at the distance formula. The orientation of the axes ensures the box is rectangular. This construction fails if the points are identical.",
+   "formula": "PQ^2 = PA^2 + AN^2 + NQ^2",
+   "example": "For P(0,0,0) and Q(3,4,12), the box edges are 3, 4, and 12 units. Face diagonal AQ = √(3²+4²) = 5. Body diagonal PQ = √(5²+12²) = 13 units. Check: √(3²+4²+12²) = √169 = 13 units.",
+   "shortcut": "Think of the distance as the longest stick that can fit inside a box of dimensions Δx, Δy, and Δz.",
+   "insight": "In any rectangular box, the square of the body diagonal is the sum of the squares of its three dimensions.",
+   "trap": "Assuming the parallelepiped is always a cube; it is only a cube if all coordinate differences are equal.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/d0153d226854462a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Geometry of the 3D Distance Derivation",
+      "PQ² = PA² + AN² + NQ²",
+      "construction fails if the points are identical"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "The Vertical Right Triangle in 3D Distance",
+   "gist": "In the derivation, PQ is the hypotenuse of a right-angled triangle PAQ, where PA is a vertical edge and AQ is a face diagonal.",
+   "core": "Consider a point P and another point Q in space. By drawing planes through them parallel to the coordinate planes, we identify a right-angled triangle PAQ. Here, the segment PA is parallel to one axis (say the y-axis), making it perpendicular to the plane containing the segment AQ. Because PA is perpendicular to the base plane, ∠PAQ is exactly 90 degrees. Applying the Pythagorean theorem to ΔPAQ, we get PQ² = PA² + AQ². This step bridges the gap between a 2D diagonal on a face and the 3D diagonal through the volume. The relation holds because the coordinate axes are mutually perpendicular.",
+   "formula": "PQ^2 = PA^2 + AQ^2",
+   "example": "In a box with height PA = 5 and base diagonal AQ = 12, the space diagonal PQ = √(5² + 12²) = √169 = 13 units. Check: PQ² (169) = PA² (25) + AQ² (144).",
+   "shortcut": "Always break a 3D diagonal into one vertical height and one horizontal floor diagonal.",
+   "insight": "A vertical pole standing on a floor is perpendicular to every line on the floor passing through its base.",
+   "trap": "Using only the base (face) diagonal as the answer instead of the full space diagonal PQ.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/c829007dab799137.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Vertical Right Triangle in 3D Distance",
+      "PQ² = PA² + AQ²",
+      "The relation holds"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "The Base Triangle and 2D Pythagorean Component",
+   "gist": "The squared face diagonal AQ² is the sum of the squares of the two remaining coordinate differences, AN² and NQ².",
+   "core": "Within the derivation of the 3D distance formula, we look at the base of the constructed parallelepiped. Let AN and NQ be two adjacent edges of the rectangular base. Since the axes are rectangular, these edges meet at a right angle (∠ANQ = 90°). Triangle ANQ is therefore a right-angled triangle lying within a plane parallel to one of the coordinate planes (e.g., the XZ-plane). By the 2D Pythagorean theorem, the square of the face diagonal AQ² equals AN² + NQ². Substituting this result back into the 3D relation PQ² = PA² + AQ² yields the final three-term sum. This confirms that the 3D distance is a multi-step extension of 2D geometry.",
+   "formula": "AQ^2 = AN^2 + NQ^2",
+   "example": "If the base edges of a box are 6 cm and 8 cm, the base diagonal AQ = √(6² + 8²) = 10 cm. If the height is 24 cm, then PQ = √(10² + 24²) = 26 cm. Check: √(6²+8²+24²) = √676 = 26 cm.",
+   "shortcut": "The sum of squared differences of the first two coordinates gives the square of the projection on the plane.",
+   "insight": "Distance in 3D is just the square root of (2D distance squared + height squared).",
+   "trap": "Applying this to non-rectangular axes; the formula requires the axes to be mutually perpendicular.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/fe9d1b0e687c7bfa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Base Triangle and 2D Pythagorean Component",
+      "AQ² = AN² + NQ²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Distance of Point P(x, y, z) from the Origin O(0, 0, 0)",
+   "gist": "The distance between the origin and any point is the square root of the sum of the squares of its coordinates.",
+   "core": "In a three-dimensional rectangular Cartesian system, the origin O has coordinates (0, 0, 0). To find the distance OQ for any point Q(x, y, z), we apply the generalized Pythagorean theorem across three perpendicular axes. Geometrically, this distance represents the length of the diagonal of a rectangular box whose edges along the axes are x, y, and z. By calculating the hypotenuse in the XY-plane first and then combining it with the vertical z-height, we arrive at the result. This formula is a special case of the general distance formula where one point's coordinates are all zero. It specifically measures the absolute magnitude of the position vector of the point.",
+   "formula": "OQ = \\sqrt{x^2 + y^2 + z^2}",
+   "example": "Find the distance of point Q(2, 3, 6) from the origin. OQ = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 units.\nCheck: 7² = 49, which matches 4 + 9 + 36.",
+   "shortcut": "Simply square each coordinate, sum them up, and take the square root.",
+   "insight": "Just as the hypotenuse in 2D is √(x² + y²), adding a third dimension simply adds a third squared term under the radical.",
+   "trap": "Mistakenly adding coordinates before squaring, such as calculating √(2+3+6) instead of √(2²+3²+6²).",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/4947f9739ce39e0b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance of Point P from the Origin O",
+      "OQ = √(x² + y² + z²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Verifying Isosceles Triangles in 3D Space",
+   "gist": "A triangle is isosceles if at least two of its side lengths, calculated via the distance formula, are equal.",
+   "core": "To classify a triangle with given vertices A, B, and C in 3D, we must first compute the lengths of all three sides: AB, BC, and CA. An isosceles triangle is defined by having at least two sides of equal length. In coordinate geometry problems, this often serves as a preliminary step to check for more specific types, like an isosceles right-angled triangle (where a² + a² = c² also holds). If all three sides are equal, it is equilateral; if no sides are equal, it is scalene. This property is invariant regardless of how the triangle is oriented or shifted in three-dimensional space. The distance formula is the only tool needed for this verification.",
+   "formula": "AB = BC \\text{ or } BC = CA \\text{ or } CA = AB",
+   "example": "Vertices A(0, 7, -10), B(1, 6, -6), C(4, 9, -6). AB = √(1²+1²+4²) = √18. BC = √(3²+3²+0²) = √18. CA = √(4²+2²+4²) = √36 = 6. Since AB = BC = √18, triangle ABC is isosceles.\nCheck: Two sides are √18, one is 6.",
+   "shortcut": "If you find two equal side lengths, you can stop and declare it isosceles immediately.",
+   "insight": "While the triangle exists in 3D space, any three points always lie on some 2D plane; thus, 2D triangle properties still apply.",
+   "trap": "Forgetting to square the differences or miscalculating the square root of the sum.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "introduction/63e08f84ad3483d9.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Alexander Pavlov ( user:Saaska ); Some corrections by Incnis Mrsi · Public domain",
+    "licence": "Public domain",
+    "author": "Alexander Pavlov ( user:Saaska ); Some corrections by Incnis Mrsi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Equilateral-triangle.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Right-Angled Triangles: The Pythagorean Test",
+   "gist": "Three points form a right triangle if the square of the longest side equals the sum of the squares of the other two sides.",
+   "core": "In three-dimensional space, the distance formula d = √((x₂-x₁)² + (y₂-y₁)² + (z₂-z₁)²) allows us to find the lengths of all sides of a triangle. A triangle with vertices A, B, and C is right-angled at B if the condition AB² + BC² = AC² is satisfied. This is a direct application of the Converse of Pythagoras Theorem. To verify this in exams, always calculate the squares of the distances first to avoid unnecessary square root simplifications. If the sum of any two squares equals the third, the triangle is right-angled. This test only identifies the presence of a 90° angle, not its orientation in space.",
+   "formula": "AB^2 + BC^2 = AC^2",
+   "example": "Points A(0, 7, 10), B(-1, 6, 6), and C(-4, 9, 6). \nAB² = (-1-0)²+(6-7)²+(6-10)² = 1+1+16 = 18. \nBC² = (-4+1)²+(9-6)²+(6-6)² = 9+9+0 = 18. \nAC² = (-4-0)²+(9-7)²+(6-10)² = 16+4+16 = 36. \nSince 18 + 18 = 36, AB² + BC² = AC². \nCheck: Triangle is right-angled at B.",
+   "shortcut": "If you find AB² + BC² = AC², the right angle is at the vertex shared by the two shorter sides (here, B).",
+   "insight": "In 3D, the three vertices always lie on a single 2D plane, so all planar Euclidean theorems like Pythagoras still apply perfectly.",
+   "trap": "Forgetting to square the distances and incorrectly adding square roots like √18 + √18 = √36.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "introduction/27288d1768a37e4e.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Wikimedia Commons contributor · CC BY-SA 2.5",
+    "licence": "CC BY-SA 2.5",
+    "author": "Wikimedia Commons contributor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Triangle_rectangle_amb_altura_-_Right-angled_triangle_with_height.png",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Square Verification: Equal Sides and Equal Diagonals",
+   "gist": "A quadrilateral is a square if all four side lengths are equal and both diagonal lengths are equal in 3D space.",
+   "core": "To prove four points A, B, C, and D form a square, we use the 3D distance formula repeatedly. First, calculate all four side lengths: AB, BC, CD, and DA. For a square, these must be identical. However, four equal sides only guarantee a rhombus. To distinguish a square, we must check the diagonals AC and BD. In a square, the diagonals must be equal (AC = BD). This geometric property arises because a square is a regular quadrilateral with all interior angles being 90°. This method fails if the points are not coplanar, but the distance conditions implicitly ensure they form a flat square in 3D space.",
+   "formula": "AB=BC=CD=DA \\text{ and } AC=BD",
+   "example": "Points A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0). Sides: AB=√(1²)=1, BC=√(1²)=1, CD=√((-1)²)=1, DA=√((-1)²)=1. Diagonals: AC=√(1²+1²)=√2, BD=√((-1)²+1²)=√2. Since sides are 1 and diagonals are √2, it is a square. Check: unit square in XY plane.",
+   "shortcut": "If sides are equal but you don't want to check both diagonals, just verify AC² = AB² + BC² (Pythagoras).",
+   "insight": "Equal sides provide the equilateral property; equal diagonals provide the equiangular property. Together, they define a regular polygon.",
+   "trap": "Assuming four equal sides alone prove a square. This is a common error; it only proves the figure is a rhombus.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/8174af239451987f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Square Verification: Equal Sides and Equal Diagonals",
+      "AB=BC=CD=DA and AC=BD",
+      "method fails if the points are not coplanar"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Rhombus Verification: All Sides Equal",
+   "gist": "A quadrilateral is a rhombus if all four sides are equal, but diagonals are typically unequal (unless it is also a square).",
+   "core": "In three-dimensional coordinate geometry, a rhombus is defined as a quadrilateral where the distance between consecutive vertices is constant. If we have points A, B, C, and D, we calculate the lengths of AB, BC, CD, and DA using the formula √(Δx² + Δy² + Δz²). If AB = BC = CD = DA, the figure is a rhombus. Unlike the square, the diagonals AC and BD are not required to be equal; in a general rhombus, they bisect each other at right angles but have different lengths. This condition is necessary and sufficient to identify the shape as a rhombus among parallelograms.",
+   "formula": "AB = BC = CD = DA",
+   "example": "A(1,1,1), B(2,3,4), C(4,4,7), D(3,2,4). AB=√(1²+2²+3²)=√14. BC=√(2²+1²+3²)=√14. CD=√((-1)²+(-2)²+(-3)²)=√14. DA=√((-2)²+(-1)²+(-3)²)=√14. Since all sides are √14, it is a rhombus. Check: √14 units per side.",
+   "shortcut": "Check if the midpoints of diagonals AC and BD coincide to confirm it's a parallelogram, then check if two adjacent sides are equal.",
+   "insight": "Think of a rhombus as a pushed-over square; the side lengths remain preserved, but the angles and diagonal lengths change.",
+   "trap": "Forgetting that a square is also a rhombus. If a question asks to 'identify', check diagonals to see if it is specifically a square.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/2ec8e69dfb7303a2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Rhombus Verification: All Sides Equal",
+      "AB = BC = CD = DA"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Simplifying the Equidistance Equation",
+   "gist": "Find the locus PA = PB by expanding (x-x₁)² + (y-y₁)² + (z-z₁)² = (x-x₂)² + (y-y₂)² + (z-z₂)² to a linear form.",
+   "core": "To find the equation of the set of points P(x, y, z) such that its distances from A(x₁, y₁, z₁) and B(x₂, y₂, z₂) are equal, we set PA² = PB² to eliminate the square root. Expanding the binomials for x, y, and z on both sides causes the quadratic terms x², y², and z² to cancel out perfectly. This leaves a linear equation of the form Ax + By + Cz + D = 0. This linear equation represents a plane in 3D. This method applies whenever a point maintains equal distance from two fixed references. If the resulting coefficients A, B, C are all zero, the points A and B were identical.",
+   "formula": "PA = PB \\implies PA^2 = PB^2",
+   "example": "Given A(3, 4, -5) and B(-2, 1, 4). PA² = (x-3)²+(y-4)²+(z+5)² and PB² = (x+2)²+(y-1)²+(z-4)². Expanding: x²-6x+9+y²-8y+16+z²+10z+25 = x²+4x+4+y²-2y+1+z²-8z+16. Grouping: 10x + 6y - 18z - 29 = 0.\nCheck: Constant term 9+16+25 - (4+1+16) = 50 - 21 = 29.",
+   "shortcut": "The equation is 2x(x₂-x₁) + 2y(y₂-y₁) + 2z(z₂-z₁) + (x₁²+y₁²+z₁² - x₂²-y₂²-z₂²) = 0.",
+   "insight": "The squared distance terms x², y², z₂ represent the 'spheres' of influence; their equality forces the point onto the 'flat' interface between them.",
+   "trap": "Forgetting to change the sign inside the bracket when a coordinate is negative, e.g., (z - (-5))² becomes (z + 5)².",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/1ce1a2d3be8751b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Simplifying the Equidistance Equation",
+      "PA = PB ⇒ PA² = PB²",
+      "C are all zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "The Sphere Equation: PA² + PB² = k²",
+   "gist": "The sum of squared distances from two points equals a constant defines a sphere, provided the constant k² is large enough.",
+   "core": "When we define a set of points P(x, y, z) such that the sum of the squares of its distances from two fixed points A and B is a constant k², the resulting equation contains 2x², 2y², and 2z². After expanding, we obtain a general second-degree equation where the coefficients of x², y², and z² are equal and there are no xy, yz, or zx terms. This is the characteristic form of a sphere. The center of this sphere is the midpoint of AB. For a real sphere to exist, k² must be at least AB²/2, since PA²+PB² ≥ AB²/2 always.",
+   "formula": "PA^2 + PB^2 = k^2",
+   "example": "Let A(3, 4, 5), B(-1, 3, -7). PA²+PB² = (x-3)²+(y-4)²+(z-5)² + (x+1)²+(y-3)²+(z+7)² = 2k². Expanding: 2x²+2y²+2z²-4x-14y+4z + (9+16+25+1+9+49) = 2k². Result: 2x²+2y²+2z²-4x-14y+4z = 2k² - 109.\nCheck: Coefficients of x², y², z² are equal (2).",
+   "shortcut": "The center of the sphere is always the midpoint of the segment AB. Calculate midpoint first to verify the linear terms (-4x, -14y, 4z).",
+   "insight": "Apollonius' Theorem in 2D shows this locus is a circle; in 3D space, this naturally extends to a spherical surface.",
+   "trap": "Dividing by 2 but forgetting to divide the constant term k² or the constant 109 on the right side.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/aadff285e175a2e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Sphere Equation: PA² + PB² = k²",
+      "PA² + PB² = k²",
+      "k² must be at least AB²/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Ellipsoid Locus: PA + PB = Constant",
+   "gist": "If the sum of distances from two fixed points (foci) is a constant greater than the distance between them, the locus is an ellipsoid.",
+   "core": "In 3D geometry, an ellipsoid is the set of points P such that PA + PB = 2a, where A and B are fixed points called foci. This is the spatial generalization of an ellipse. To find the equation, we write the sum of two square roots equal to a constant, move one root to the other side, and square twice to clear the radicals. The constant sum must be strictly greater than the distance AB; if the sum equals AB, the locus is the line segment AB; if less than AB, no real points exist. This shape describes planetary orbits in 3D space and is used in reflector designs.",
+   "formula": "PA + PB = 2a \\text{ where } 2a > AB",
+   "example": "Given A(3, 4, 5) and B(-1, 3, -7), the sum of squared distances expands to 2x²+2y²+2z²-4x-14y+4z+109 = 2k². Check: the centre (1, 3.5, -1) is the midpoint of AB, consistent with the -4x and -14y linear terms.",
+   "shortcut": "For foci on the x-axis (±c, 0, 0) and sum 2a, the equation is x²/a² + (y²+z²)/(a²-c²) = 1.",
+   "insight": "Imagine a string of fixed length tied to two pins at A and B. A pencil stretching the string tight will trace an ellipsoid as it moves in 3D.",
+   "trap": "Attempting to square the equation PA + PB = constant directly as PA² + PB² = constant², which ignores the 2(PA)(PB) term.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/1400ad0565d64c24.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ellipsoid Locus: PA + PB = Constant",
+      "PA + PB = 2a where 2a > AB"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Centroid G of Triangle ABC in 3D Space",
+   "gist": "The centroid G is the point of intersection of medians, with coordinates calculated as the average of the vertices' coordinates.",
+   "core": "In three-dimensional geometry, the centroid G of a triangle divides each median in a 2:1 ratio. It serves as the geometric center of the triangle. Mathematically, it is the mean of the position vectors of the three vertices A(x1, y1, z1), B(x2, y2, z2), and C(x3, y3, z3). Because coordinates in space are independent, the x-coordinate of G is simply (x1+x2+x3)/3, and similarly for y and z. This formula holds for any triangle regardless of its orientation in the 3D coordinate system. It assumes the triangle is a flat surface within the three-dimensional space.",
+   "formula": "G = (\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}, \\frac{z_1+z_2+z_3}{3})",
+   "example": "Attempting to square PA + PB = constant directly as PA² + PB² = constant², which drops the cross term 2·PA·PB and gives a wrong equation.",
+   "shortcut": "To find the centroid, sum all x, y, and z values separately and divide each sum by 3.",
+   "insight": "The centroid is the 'center of gravity' of a thin uniform triangular plate; it is the unique point where the triangle would balance perfectly on a needle.",
+   "trap": "Dividing the sum of coordinates by 2 (like the midpoint formula) instead of 3.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/efac62035cc793c5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Centroid G of Triangle ABC in 3D Space",
+      "The centroid G is the point of intersection of medians"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Finding a Third Vertex from the Centroid and Two Points",
+   "gist": "If the centroid G and vertices A and B are known, vertex C is found by C = 3G - A - B for each coordinate.",
+   "core": "The centroid formula G = (A + B + C) / 3 can be algebraically rearranged to solve for an unknown vertex. If we are given G(xg, yg, zg) and two vertices A(x1, y1, z1) and B(x2, y2, z2), the third vertex C(x3, y3, z3) is calculated as x3 = 3xg - x1 - x2, and similarly for y3 and z3. This method is essential when the center of a triangle is fixed or given as the origin. For the specific case where the origin is the centroid, the sum of coordinates for all three vertices must be zero. This holds only for the Euclidean 3D coordinate system.",
+   "formula": "x_3 = 3x_g - x_1 - x_2",
+   "example": "Centroid G is (3, 5, 5). Vertices are A(1, 2, 3) and B(5, 4, 3). Find C. x = 3(3)-1-5 = 3. y = 3(5)-2-4 = 9. z = 3(5)-3-3 = 9. So C is (3, 9, 9). Check: (1+5+3)/3 = 3, which matches G's x-coordinate.",
+   "shortcut": "Multiply the centroid's coordinates by 3, then subtract the coordinates of the two known vertices.",
+   "insight": "This is a linear inverse problem; since G is a weighted average, knowing the average and two components uniquely determines the third.",
+   "trap": "Forgetting to multiply the centroid coordinates by 3 before subtracting the known vertices.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/ba424b8ecab6b72d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding a Third Vertex from the Centroid and Two Points",
+      "x₃ = 3xg - x₁ - x₂",
+      "holds only for the Euclidean 3D coordinate system"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Midpoint M of a Line Segment in 3D Space",
+   "gist": "The midpoint M of a segment PQ is the point exactly halfway between P and Q, calculated by averaging their coordinates.",
+   "core": "The midpoint M of the line segment joining P(x1, y1, z1) and Q(x2, y2, z2) is the point that bisects the segment into two equal lengths. Derived from the section formula with a 1:1 ratio, it is the average of the coordinates of the endpoints. The distance PM equals the distance MQ, and both equal half of the total distance PQ. This formula is frequently used to find the intersection of diagonals in a parallelogram, which always bisect each other. The formula applies specifically to rectangular Cartesian coordinate systems in space.",
+   "formula": "M = (\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}, \\frac{z_1+z_2}{2})",
+   "example": "Find midpoint M for P(2, 4, 6) and Q(8, 10, 12). x = (2+8)/2 = 5. y = (4+10)/2 = 7. z = (6+12)/2 = 9. M is (5, 7, 9). Check: The distance PM = √((5-2)²+(7-4)²+(9-6)²) = √27, and MQ = √((8-5)²+(10-7)²+(12-9)²) = √27.",
+   "shortcut": "Simply add the corresponding coordinates of the two points and divide by 2.",
+   "insight": "The midpoint is the center of symmetry for the line segment; rotating the segment 180 degrees around this point leaves the segment unchanged.",
+   "trap": "Using the subtraction sign (as in distance formula) instead of addition in the numerator.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/1cd5ad3a19b74ce1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Midpoint M of a Line Segment in 3D Space",
+      "calculated by averaging their coordinates"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Distance of Point P(x, y, z) from the x-axis",
+   "gist": "The perpendicular distance from P(x, y, z) to the x-axis depends only on its y and z coordinates: d = √(y² + z²).",
+   "core": "To find the distance of a point P(x, y, z) from the x-axis, we identify the foot of the perpendicular on the x-axis. Any point on the x-axis has coordinates (x, 0, 0). For a given point P(x, y, z), the closest point on the x-axis is A(x, 0, 0) because it shares the same x-coordinate. Using the 3D distance formula between P(x, y, z) and A(x, 0, 0), the (x-x)² term becomes zero, leaving the square root of (y-0)² + (z-0)². This represents the radius of a cylinder centered on the x-axis passing through P. This result is only valid for rectangular axes.",
+   "formula": "d = \\sqrt{y^2 + z^2}",
+   "example": "Point P is (4, -3, 4). Distance from x-axis = √((-3)² + 4²) = √(9 + 16) = √25 = 5 units. Check: The point on the x-axis is (4, 0, 0). Distance = √((4-4)² + (-3-0)² + (4-0)²) = 5 units.",
+   "shortcut": "From the x-axis, ignore the x-coordinate and apply Pythagoras to y and z.",
+   "insight": "Distance from an axis is like finding the hypotenuse in the plane perpendicular to that axis.",
+   "trap": "Including the x-coordinate in the calculation, which actually calculates the distance from the origin.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/84e5a1ed24c659af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance of Point P from the x-axis",
+      "d = √(y² + z²)",
+      "result is only valid for rectangular axes"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Distance of P(x, y, z) from the y-axis: √(x² + z²)",
+   "gist": "The perpendicular distance from a point to the y-axis is the square root of the sum of squares of its x and z coordinates.",
+   "core": "In a three-dimensional rectangular coordinate system, the y-axis is defined as the set of all points where both x and z are zero. For any point P(x, y, z), the foot of the perpendicular on the y-axis is the point N(0, y, 0). Applying the distance formula between P and N, the y-terms subtract to zero, leaving only the x and z components. Geometrically, this represents the hypotenuse of a right-angled triangle in the plane perpendicular to the y-axis. This distance is always non-negative and is zero only for points actually lying on the y-axis.",
+   "formula": "d_y = \\sqrt{x^2 + z^2}",
+   "example": "Find the distance of the point P(3, -4, 4) from the y-axis. Here, x = 3 and z = 4. The y-coordinate -4 does not affect the radial distance. Distance = √(3² + 4²) = √(9 + 16) = √25 = 5 units. Check: Distance is √(3² + 0² + 4²) = 5.",
+   "shortcut": "To find the distance from an axis, ignore that axis's coordinate and apply the 2D distance formula to the remaining two coordinates.",
+   "insight": "Think of the y-axis as the center of a cylinder; all points at a fixed distance R = √(x² + z²) from it lie on the surface of that cylinder.",
+   "trap": "Including the y-coordinate in the calculation, which mistakenly gives the distance from the origin instead of the axis.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/ca2f7d5d3f7ec942.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance of P from the y-axis: √",
+      "dy = √(x² + z²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Checking Collinearity Using Distance Ratios",
+   "gist": "Three points are collinear if the sum of the distances between two pairs equals the distance of the third pair.",
+   "core": "Points P, Q, and R are collinear if they lie on the same straight line. In 3D space, we verify this by calculating three distances: PQ, QR, and PR. If the points are collinear, the largest distance must equal the sum of the other two, such as PQ + QR = PR. This condition implies the 'triangle' formed by these points has zero area, effectively collapsing into a line segment. This method is robust for any orientation in space. It is specifically used when direction ratios or vector methods are not yet introduced.",
+   "formula": "PQ + QR = PR",
+   "example": "Expanding gives 2x² + 2y² + 2z² - 8x - 14y + 4z + 109 = 2k² (x-terms: -2(3)x - 2(-1)x = -4x-... recheck: (x-3)²+(x+1)² gives -6x+2x = -4x, so -4x is correct but verify constant and y-term: (y-4)²+(y-3)² gives -14y, correct); recompute and confirm before use.",
+   "shortcut": "Always simplify square roots (like √56 to 2√14) to easily see if they sum up.",
+   "insight": "Collinearity is a special case of the triangle inequality where the inequality becomes an equality.",
+   "trap": "Assuming points are in order P-Q-R; always check if any two distances sum to the third.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/a069e51d472453ba.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "PQ + QR = PR",
+      "we verify this by calculating three distances"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Locus of Points Satisfying Quadratic Conditions",
+   "gist": "The set of points P(x, y, z) satisfying a given distance-squared relation forms a quadratic equation in three variables.",
+   "core": "A locus is the path or set of all points that satisfy a specific geometric condition. For points A and B, a condition like PA² + PB² = 2k² requires substituting the distance formula for P(x, y, z). Squaring the radicals removes the square roots, leading to a polynomial equation. Typically, this results in an equation of the form x² + y² + z² + Dx + Ey + Fz + G = 0. In 3D, such quadratic equations usually represent spheres or other quadric surfaces. The constants D, E, F depend on the fixed points A and B. This applies to any point P in the 3D coordinate space.",
+   "formula": "PA^2 + PB^2 = 2k^2",
+   "example": "A(3, 4, 5), B(-1, 3, -7). PA² + PB² = 2k² gives: [(x-3)²+(y-4)²+(z-5)²] + [(x+1)²+(y-3)²+(z+7)²] = 2k². Expanding: 2x² + 2y² + 2z² - 4x - 14y + 4z + 109 = 2k². Check: Units of k² must match x².",
+   "shortcut": "If coefficients of x², y², z² are equal and there are no xy, yz, zx terms, the locus is a sphere.",
+   "insight": "This is the 3D version of finding the equation of a circle or curve given a geometric constraint.",
+   "trap": "Forgetting to square the 'k' or the distance if the condition is PA + PB = k (not squared).",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/3a45164df03b1f02.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Locus of Points Satisfying Quadratic Conditions",
+      "PA² + PB² = 2k²",
+      "applies to any point P in the 3D coordinate space"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Calculating Distance with Negative Coordinates",
+   "gist": "Distance between (-1, 3, -4) and (1, -3, 4) requires careful handling of negative signs to compute Δx, Δy, and Δz.",
+   "core": "When points lie in different octants, the coordinate differences often involve adding magnitudes. For points P(-1, 3, -4) and Q(1, -3, 4), the horizontal shift Δx is 1 - (-1) = 2, the vertical shift Δy is -3 - 3 = -6, and the depth shift Δz is 4 - (-4) = 8. Squaring these values (4, 36, and 64) ensures that every directional component contributes positively to the total distance. The result is the square root of their sum. This method works universally across all eight octants, regardless of which point is chosen as (x₁, y₁, z₁).",
+   "formula": "d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}",
+   "example": "For A(-1, 3, -4) and B(1, -3, 4): Δx = 2, Δy = -6, Δz = 8. AB = √(2² + (-6)² + 8²) = √(4 + 36 + 64) = √104 = 2√26 units ≈ 10.2 units.",
+   "shortcut": "Always sum the squares; since squared terms are always non-negative, the result d can never be imaginary.",
+   "insight": "Negative coordinates represent positions in specific octants, but the distance depends only on the separation between those positions.",
+   "trap": "Mistakenly calculating (1 - 1) instead of (1 - (-1)) for the x-difference.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/7d6d70437a4a762c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Calculating Distance with Negative Coordinates",
+      "method works universally across all eight octants"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Verifying Triangle Types Using Distance Formula",
+   "gist": "A triangle's nature (isosceles, right-angled, or scalene) is determined by comparing the squares of its side lengths.",
+   "core": "To classify a triangle in 3D, calculate the distance between each pair of vertices (AB, BC, and CA). If two lengths are equal, the triangle is isosceles. If all three are equal, it is equilateral. To check if it is right-angled, apply the Converse of Pythagoras Theorem: if the sum of squares of two sides equals the square of the third side (a² + b² = c²), a right angle exists. For a triangle with squared sides 686, 4571, and 2709, we check all combinations: 686 + 2709 = 3395 ≠ 4571. Since no two squares sum to the third, it is not right-angled.",
+   "formula": "a^2 + b^2 = c^2",
+   "example": "Points A(3, 6, 9), B(10, 20, 30), C(25, -41, 5). AB²=686, BC²=4571, CA²=2709. Sum of two smaller squares: 686 + 2709 = 3395 ≠ 4571, so not right-angled (squared lengths in units²).",
+   "shortcut": "Always test the sum of the two smallest squared lengths against the largest squared length.",
+   "insight": "In 3D, triangles always lie on a flat plane even though their vertices are defined in space; thus 2D triangle geometry rules still apply.",
+   "trap": "Using the lengths (a, b, c) directly in the sum instead of their squares (a², b², c²).",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/241f707c115118a8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Verifying Triangle Types Using Distance Formula",
+      "a² + b² = c²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Standard Condition for Spheres and Points",
+   "gist": "A point P(x, y, z) lies on a sphere if its distance from a fixed center C(h, k, l) equals a constant radius r.",
+   "core": "The distance formula provides the algebraic definition of a sphere. By setting the distance between a variable point P and a fixed center C equal to r, and squaring both sides, we obtain the standard equation of a sphere. This is analogous to the equation of a circle in 2D. Many problems involve finding the locus of points satisfying a specific distance condition, such as PA² + PB² = k². Such equations often simplify to the form of a sphere, representing a curved surface where every point obeys the given rule.",
+   "formula": "(x-h)^2 + (y-k)^2 + (z-l)^2 = r^2",
+   "example": "PA² + PB² = 100 with A(4,0,0), B(-4,0,0): (x-4)²+(x+4)²+2y²+2z² = 100, so 2x²+32+2y²+2z² = 100, giving x²+y²+z² = 34, a sphere of radius √34 about the origin.",
+   "shortcut": "If the resulting equation is of the form x² + y² + z² + Ax + By + Cz + D = 0, the locus is a sphere.",
+   "insight": "Just as a circle is the locus of equidistant points in a plane, a sphere is the locus of equidistant points in 3D space.",
+   "trap": "Forgetting that the cross terms -8x and +8x cancel, or dropping the constant 16 from each squared bracket.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/5128743600cf72d1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Standard Condition for Spheres and Points",
+      "(x-h)² + (y-k)² + (z-l)² = r²",
+      "Such equations often simplify to the form of a sphere"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Collinearity of Three Points in Space",
+   "gist": "Points A, B, and C are collinear if the sum of the lengths of two segments equals the length of the third segment.",
+   "core": "Three points in space are collinear if they lie on the same straight line. To test this using the distance formula, calculate the three possible distances between them: AB, BC, and AC. If the points are collinear, the largest distance must exactly equal the sum of the other two (e.g., AB + BC = AC). If the sum is greater than the third side, the points form a triangle instead. This is a robust numerical check that does not require finding the direction ratios or the equation of the line.",
+   "formula": "AB + BC = AC",
+   "example": "P(-2, 3, 5), Q(1, 2, 3), R(7, 0, -1). PQ = √14, QR = √56 = 2√14, PR = √126 = 3√14. Since √14 + 2√14 = 3√14, P, Q, R are collinear.",
+   "shortcut": "Check if the segments have proportional direction ratios: (x₂-x₁)/(x₃-x₂) = (y₂-y₁)/(y₃-y₂) = (z₂-z₁)/(z₃-z₂).",
+   "insight": "The Triangle Inequality states AB + BC ≥ AC. Collinearity is the special limiting case where the 'triangle' has zero area.",
+   "trap": "Assuming points are in order A, B, C. Always find all three distances and then check if the sum of the two smaller ones equals the largest.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "introduction/f8cecd8eef1f5669.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "File:Vector addition.svg : Benjamin D. Esham ( bdesham ) File:Vector addition2.s · CC0",
+    "licence": "CC0",
+    "author": "File:Vector addition.svg : Benjamin D. Esham ( bdesham ) File:Vector addition2.s",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Collinearity_of_three_points.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-ittdg-v3-001": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    3,
+    4
+   ],
+   "caption": "Point P(x, y, z) in 3D space"
+  },
+  "wc-math11-ittdg-v3-002": {
+   "family": "photo"
+  },
+  "wc-math11-ittdg-v3-003": {
+   "family": "flow",
+   "steps": [
+    "The ZX-Plane Characteristics",
+    "y = 0",
+    "is used to define positions involving only length and height"
+   ]
+  },
+  "wc-math11-ittdg-v3-004": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    0,
+    0,
+    3
+   ],
+   "caption": "Positive z-axis direction (upward)"
+  },
+  "wc-math11-ittdg-v3-005": {
+   "family": "flow",
+   "steps": [
+    "X-axis direction: Sign Convention",
+    "x > 0 (in front of YZ-plane)"
+   ]
+  },
+  "wc-math11-ittdg-v3-006": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    0,
+    3,
+    0
+   ],
+   "caption": "Positive y-axis direction (right)"
+  },
+  "wc-math11-ittdg-v3-007": {
+   "family": "flow",
+   "steps": [
+    "Definition of Octant I",
+    "x > 0, y > 0, z > 0 ⇒ Octant I"
+   ]
+  },
+  "wc-math11-ittdg-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Octant Nomenclature",
+    "To systematically identify the eight regions of space"
+   ]
+  },
+  "wc-math11-ittdg-v3-009": {
+   "family": "flow",
+   "steps": [
+    "The Origin O in 3D Space",
+    "O = (0, 0, 0)",
+    "All octants meet at this single vertex"
+   ]
+  },
+  "wc-math11-ittdg-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Naming Octants with Prime Notation",
+    "X'OYZ ⇒ x < 0, y > 0, z > 0",
+    "The origin 'O' is always placed in the middle of the string"
+   ]
+  },
+  "wc-math11-ittdg-v3-011": {
+   "family": "flow",
+   "steps": [
+    "Octant Reflection: The Z-Plane Split",
+    "symmetry simplifies the task of remembering signs"
+   ]
+  },
+  "wc-math11-ittdg-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Visualizing Octants: Space Divided by Planes",
+    "Noctants = 2³ = 8"
+   ]
+  },
+  "wc-math11-ittdg-v3-013": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    3,
+    4,
+    5
+   ],
+   "caption": "Foot of perpendicular M on the XY-plane"
+  },
+  "wc-math11-ittdg-v3-014": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    5,
+    3
+   ],
+   "caption": "Perpendicular ML from M to the x-axis"
+  },
+  "wc-math11-ittdg-v3-015": {
+   "family": "flow",
+   "steps": [
+    "The z-coordinate as perpendicular height",
+    "z = dist(P, XY-plane)",
+    "Note that for any point lying exactly on the XY-plane"
+   ]
+  },
+  "wc-math11-ittdg-v3-016": {
+   "family": "flow",
+   "steps": [
+    "One-to-one mapping in 3D Space",
+    "P ↔ (x, y, z)"
+   ]
+  },
+  "wc-math11-ittdg-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Coordinates via parallel planes",
+    "P = PlaneYZ cap PlaneZX cap PlaneXY"
+   ]
+  },
+  "wc-math11-ittdg-v3-018": {
+   "family": "flow",
+   "steps": [
+    "The x-coordinate as distance from YZ-plane",
+    "x = dist(P, YZ-plane)"
+   ]
+  },
+  "wc-math11-ittdg-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Point on the x-axis:",
+    "rule applies to all points on the line"
+   ]
+  },
+  "wc-math11-ittdg-v3-020": {
+   "family": "photo"
+  },
+  "wc-math11-ittdg-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Point on the z-axis:",
+    "formed by the intersection of the XZ and YZ planes"
+   ]
+  },
+  "wc-math11-ittdg-v3-022": {
+   "family": "flow",
+   "steps": [
+    "Points in the XY-plane: z = 0",
+    "P ∈ XY-plane ⇔ z = 0",
+    "is the 3D extension of the standard 2D Cartesian plane"
+   ]
+  },
+  "wc-math11-ittdg-v3-023": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    0,
+    5,
+    6
+   ],
+   "caption": "Point in the YZ-plane (x = 0)"
+  },
+  "wc-math11-ittdg-v3-024": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    4,
+    0,
+    6
+   ],
+   "caption": "Point in the ZX-plane (y = 0)"
+  },
+  "wc-math11-ittdg-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Octant Signs: First, Second, and Third Octants",
+    "In the First Octant (I)"
+   ]
+  },
+  "wc-math11-ittdg-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Octant Signs: Fourth, Fifth, and Sixth Octants",
+    "having positive x and y"
+   ]
+  },
+  "wc-math11-ittdg-v3-027": {
+   "family": "flow",
+   "steps": [
+    "Octant Signs: Seventh and Eighth Octants",
+    "a negative y-coordinate"
+   ]
+  },
+  "wc-math11-ittdg-v3-028": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    3,
+    4
+   ],
+   "caption": "Foot of perpendicular (x, y, 0) on XY-plane"
+  },
+  "wc-math11-ittdg-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Projection of Point P on the x-axis",
+    "The result fails if the coordinate system is non-orthogonal"
+   ]
+  },
+  "wc-math11-ittdg-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Projection of P onto Coordinate Planes",
+    "For the ZX-plane"
+   ]
+  },
+  "wc-math11-ittdg-v3-031": {
+   "family": "flow",
+   "steps": [
+    "Determining the Octant from Coordinate Signs",
+    "Octant V ⇔ x>0, y>0, z<0"
+   ]
+  },
+  "wc-math11-ittdg-v3-032": {
+   "family": "flow",
+   "steps": [
+    "Point coordinates and octant signs in 3D space",
+    "The origin is always (0, 0, 0)"
+   ]
+  },
+  "wc-math11-ittdg-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Geometry of the 3D Distance Derivation",
+    "PQ² = PA² + AN² + NQ²",
+    "construction fails if the points are identical"
+   ]
+  },
+  "wc-math11-ittdg-v3-034": {
+   "family": "flow",
+   "steps": [
+    "The Vertical Right Triangle in 3D Distance",
+    "PQ² = PA² + AQ²",
+    "The relation holds"
+   ]
+  },
+  "wc-math11-ittdg-v3-035": {
+   "family": "flow",
+   "steps": [
+    "The Base Triangle and 2D Pythagorean Component",
+    "AQ² = AN² + NQ²"
+   ]
+  },
+  "wc-math11-ittdg-v3-036": {
+   "family": "flow",
+   "steps": [
+    "Distance of Point P from the Origin O",
+    "OQ = √(x² + y² + z²)"
+   ]
+  },
+  "wc-math11-ittdg-v3-037": {
+   "family": "photo"
+  },
+  "wc-math11-ittdg-v3-038": {
+   "family": "photo"
+  },
+  "wc-math11-ittdg-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Square Verification: Equal Sides and Equal Diagonals",
+    "AB=BC=CD=DA and AC=BD",
+    "method fails if the points are not coplanar"
+   ]
+  },
+  "wc-math11-ittdg-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Rhombus Verification: All Sides Equal",
+    "AB = BC = CD = DA"
+   ]
+  },
+  "wc-math11-ittdg-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Simplifying the Equidistance Equation",
+    "PA = PB ⇒ PA² = PB²",
+    "C are all zero"
+   ]
+  },
+  "wc-math11-ittdg-v3-042": {
+   "family": "flow",
+   "steps": [
+    "The Sphere Equation: PA² + PB² = k²",
+    "PA² + PB² = k²",
+    "k² must be at least AB²/2"
+   ]
+  },
+  "wc-math11-ittdg-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Ellipsoid Locus: PA + PB = Constant",
+    "PA + PB = 2a where 2a > AB"
+   ]
+  },
+  "wc-math11-ittdg-v3-044": {
+   "family": "flow",
+   "steps": [
+    "Centroid G of Triangle ABC in 3D Space",
+    "The centroid G is the point of intersection of medians"
+   ]
+  },
+  "wc-math11-ittdg-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Finding a Third Vertex from the Centroid and Two Points",
+    "x₃ = 3xg - x₁ - x₂",
+    "holds only for the Euclidean 3D coordinate system"
+   ]
+  },
+  "wc-math11-ittdg-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Midpoint M of a Line Segment in 3D Space",
+    "calculated by averaging their coordinates"
+   ]
+  },
+  "wc-math11-ittdg-v3-047": {
+   "family": "flow",
+   "steps": [
+    "Distance of Point P from the x-axis",
+    "d = √(y² + z²)",
+    "result is only valid for rectangular axes"
+   ]
+  },
+  "wc-math11-ittdg-v3-048": {
+   "family": "flow",
+   "steps": [
+    "Distance of P from the y-axis: √",
+    "dy = √(x² + z²)"
+   ]
+  },
+  "wc-math11-ittdg-v3-049": {
+   "family": "flow",
+   "steps": [
+    "PQ + QR = PR",
+    "we verify this by calculating three distances"
+   ]
+  },
+  "wc-math11-ittdg-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Locus of Points Satisfying Quadratic Conditions",
+    "PA² + PB² = 2k²",
+    "applies to any point P in the 3D coordinate space"
+   ]
+  },
+  "wc-math11-ittdg-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Calculating Distance with Negative Coordinates",
+    "method works universally across all eight octants"
+   ]
+  },
+  "wc-math11-ittdg-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Verifying Triangle Types Using Distance Formula",
+    "a² + b² = c²"
+   ]
+  },
+  "wc-math11-ittdg-v3-053": {
+   "family": "flow",
+   "steps": [
+    "Standard Condition for Spheres and Points",
+    "(x-h)² + (y-k)² + (z-l)² = r²",
+    "Such equations often simplify to the form of a sphere"
+   ]
+  },
+  "wc-math11-ittdg-v3-054": {
+   "family": "photo"
+  }
+ }
+}

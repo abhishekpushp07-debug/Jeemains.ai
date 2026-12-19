@@ -1,0 +1,802 @@
+{
+ "plan": {
+  "s10": [
+   "Figure 11.10 shows the relationship between light intensity and the rate of photosynthesis.",
+   "Light reactions are temperature sensitive but are affected much less than enzymatic dark reactions."
+  ],
+  "s08": [
+   "C4 plants use the C3 pathway (Calvin cycle) as their main biosynthetic pathway.",
+   "In C4 plants, bundle sheath cells may form several layers around the vascular bundles.",
+   "A characteristic feature of bundle sheath cells is their large number of chloroplasts.",
+   "Figure 11.9 provides a diagrammatic representation of the Hatch and Slack (C4) Pathway."
+  ],
+  "s06": [
+   "Photosystem II is physically located on the inner side of the thylakoid membrane.",
+   "Phosphorylation is the process by which cells synthesize ATP in mitochondria and chloroplasts."
+  ],
+  "s05": [
+   "Photosystems I and II are named according to the historical sequence of their discovery.",
+   "The names PS I and PS II do not reflect their functional sequence during photosynthesis.",
+   "Figure 11.4 illustrates the organization of pigments within the Light Harvesting Complex."
+  ],
+  "s03": [
+   "Figure 11.2 is a diagrammatic representation of a chloroplast section based on an electron micrograph.",
+   "The outer membrane forms the outermost boundary of the chloroplast shown in Figure 11.2.",
+   "Lipid droplets are structural components found within the internal matrix of the chloroplast."
+  ],
+  "s02": [
+   "Joseph Priestley's 1770 experiments revealed the essential role of air in green plant growth.",
+   "By the mid-19th century, photosynthesis was understood as making carbohydrates from CO2 and water.",
+   "Van Niel's general equation for photosynthesis: 2H2A + CO2 + Light → 2A + [CH2O] + H2O.",
+   "In sulphur bacteria, the oxidation product of H2S is either sulphur or sulphate.",
+   "Radioisotopic techniques proved that the oxygen released during photosynthesis originates from water."
+  ],
+  "s01": [
+   "Starch formation is typically tested using a variegated leaf or one partially covered in paper.",
+   "Testing leaves for starch demonstrates that photosynthesis occurs only in green parts under light."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s10",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s08",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s05",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "The Chloroplast Envelope: Outer and Inner Membranes",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Intermembrane space is ~10-20 nm; 'micrometers' implies a gap at least 50-100 times too large."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 17,
+  "agreed": 15,
+  "disputed": 2,
+  "card_wrong": 2,
+  "verifier_wrong": 0,
+  "changed": 1,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Functional Sequence in the Photochemical Phase",
+    "issues": [
+     "fact: electron transport from PS II to PS I takes milliseconds, not picoseconds (10⁻¹² s)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example timescale of 10^-12 s for PS II to PS I transfer is a factual error; the examiner is right.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The Chloroplast Envelope: Outer and Inner Membranes",
+    "issues": [
+     "fact: intermembrane space is ~10-20 nm, not 'micrometers', which is 100x larger than reality."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Stating the intermembrane space as micrometers is a factual/scale error; the examiner is right.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Intermembrane space is ~10-20 nm; 'micrometers' implies a gap at least 50-100 times too large."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 11
+ },
+ "dupes": [
+  "Kranz Anatomy: The Wreath Arrangement",
+  "Chloroplast: The Site of Photosynthetic Division of Labour"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Light Harvesting Complex (LHC) and Reaction Centres",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Blackman’s Law and Light Intensity Graph",
+   "key": "kit/2b09f5f2a7c39e71.webp",
+   "pass": false,
+   "why": "Graph lacks the actual continuous curve showing linear rise and plateau for Blackman's law.",
+   "round": 1
+  },
+  {
+   "title": "Temperature Effects on Light and Dark Reactions",
+   "key": "kit/fd8a5cd3c6334d61.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, showing only a title text and missing the required graph.",
+   "round": 1
+  },
+  {
+   "title": "C₄ Plants: C₃ Cycle as the Biosynthetic Core",
+   "key": "kit/f35d3dec54a1a1b0.webp",
+   "pass": true,
+   "why": "Accurately illustrates spatial separation of C4 and C3 pathways between mesophyll and bundle sheath cells.",
+   "round": 1
+  },
+  {
+   "title": "Chloroplast Distribution in C₄ Bundle Sheath Cells",
+   "key": "kit/ed8adebe89d3b0a2.webp",
+   "pass": true,
+   "why": "Accurately represents C4 pathway and Kranz anatomy between mesophyll and bundle sheath cells.",
+   "round": 1
+  },
+  {
+   "title": "Hatch-Slack Pathway: The C₄ Carbon Cycle",
+   "key": "kit/fa64c5581ff122b7.webp",
+   "pass": true,
+   "why": "Accurately represents the Hatch-Slack pathway with mesophyll and bundle sheath cells, steps, and carbon numbers.",
+   "round": 1
+  },
+  {
+   "title": "The Z-Scheme and Photophosphorylation",
+   "key": "kit/4528d3339253d36f.webp",
+   "pass": false,
+   "why": "Diagram shows thylakoid membrane gradient instead of the Z-scheme electron transport curve specified by the card.",
+   "round": 1
+  },
+  {
+   "title": "Historical Nomenclature of Photosystems I and II",
+   "key": "kit/c75d06fcad52d2df.webp",
+   "pass": true,
+   "why": "Accurately illustrates photosystem nomenclature and Z-scheme functional order with clear labeling.",
+   "round": 1
+  },
+  {
+   "title": "Functional Sequence in the Photochemical Phase",
+   "key": "kit/c835100121708284.webp",
+   "pass": true,
+   "why": "Accurately illustrates the Z-scheme electron flow from PS II to PS I with correct labeling.",
+   "round": 1
+  },
+  {
+   "title": "Priestley's Discovery: Air Restoration by Plants",
+   "key": "kit/8245d6481c8a35ed.webp",
+   "pass": true,
+   "why": "Accurately depicts Priestley's bell jar experiment with candle, mouse, and mint plant showing air restoration.",
+   "round": 1
+  },
+  {
+   "title": "Photosynthesis: Empirical Mid-19th Century View",
+   "key": "kit/264b6801b9a2c786.webp",
+   "pass": false,
+   "why": "Incomplete text in lower box and lacks key empirical equation/stoichiometry details.",
+   "round": 1
+  },
+  {
+   "title": "Van Niel's General Equation for Photosynthesis",
+   "key": "kit/708719b03dc56aa7.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; misses the general chemical equation and worked example steps.",
+   "round": 1
+  },
+  {
+   "title": "Anoxygenic Photosynthesis in Sulphur Bacteria",
+   "key": "kit/ae7ef8858761219b.webp",
+   "pass": false,
+   "why": "The text-box flow contains incomplete and incorrect text not matching the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Isotopic Proof of Oxygen Origin in Photosynthesis",
+   "key": "kit/c3d3c0000b0113b5.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; misses key isotopic tracer steps and math from the card.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 13,
+  "template_planned": 4,
+  "first_pass_ok": 3,
+  "rate": 0.75,
+  "photo_planned": 0,
+  "concept_planned": 9
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 10,
+ "import": {
+  "checked": 13,
+  "imported": 13,
+  "added": 13,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio11-pihp-v3-125",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s10",
+   "title": "Blackman’s Law and Light Intensity Graph",
+   "gist": "Photosynthetic rate rises linearly with light at first, then plateaus as other factors become limiting; saturation occurs at a fraction of full sunlight.",
+   "core": "The relationship between light intensity and the rate of CO₂ fixation is linear at low intensities. As light increases, the curve (Point B) transitions into a plateau (Point C) where the rate remains constant. This plateau occurs because other factors, like CO₂ concentration or temperature, become limiting according to Blackman’s Law of Limiting Factors (1905). This law states that the rate of a process affected by multiple variables is governed by the factor at its minimal value. In nature, light is rarely limiting except for plants in deep shade or dense forests. Excessive light intensity beyond the saturation point leads to chlorophyll photo-oxidation and a subsequent drop in the photosynthetic rate.",
+   "formula": "R \\propto I \\text{ (at low intensities)}",
+   "example": "At 5% of full sunlight, a leaf fixates 10 units of CO₂. At 10% sunlight, it reaches saturation at 20 units. Even if sunlight increases to 50% (5 times the saturation level), the rate stays at 20 units because CO₂ availability limits further increase. Check: 10% is the standard saturation point.",
+   "shortcut": "Point A (Linear), Point B (Transition), Point C (Saturation). Saturation is at ~10% of full sunlight. Beyond saturation, light is no longer the limiting factor.",
+   "insight": "Think of a factory with one slow machine; even if you speed up all other machines (light), the total output (rate) won't increase until that one slow machine (CO₂) is fixed.",
+   "trap": "Assuming photosynthetic rate keeps rising with light intensity beyond saturation; the rate is then limited by CO₂ or temperature, not light.",
+   "ncert": "NCERT Biology XI, 11.10 Factors Affecting Photosynthesis",
+   "figure": {
+    "key": "kit/280c47a1f7b548f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Blackman’s Law and Light Intensity Graph",
+      "R ∝ I (at low intensities)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-126",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s10",
+   "title": "Temperature Effects on Light and Dark Reactions",
+   "gist": "Enzymatic dark reactions are highly temperature-sensitive, while light-dependent reactions are much less affected by thermal changes.",
+   "core": "Photosynthesis involves two distinct phases with different thermal sensitivities. The light-dependent reactions, occurring in the thylakoid membranes, are photochemical and show minimal response to temperature changes. In contrast, the dark reactions (Calvin cycle) occur in the stroma and are catalyzed by numerous enzymes like RuBisCO. Because enzymes are proteinaceous and sensitive to kinetic energy, these dark reactions are strictly temperature-controlled. C4 plants, adapted to tropical climates, have a higher temperature optimum (30-40°C) than C3 plants (20-25°C). The specific optimum depends on the plant's natural habitat; temperate plants fail at temperatures that tropical plants thrive in. Very high temperatures eventually denature enzymes, causing the rate to crash.",
+   "formula": "Q_{10} \\approx 2 \\text{ (for enzymatic steps)}",
+   "example": "A C3 plant at 10°C has a low CO₂ fixation rate. Increasing it to 22°C (near optimum) significantly boosts the rate due to enzyme kinetics. However, heating it to 45°C causes the rate to drop sharply as enzymes denature, even if light and CO₂ are abundant. Check: 20-25°C is the typical C3 optimum range.",
+   "shortcut": "Dark reactions = Enzymatic = High Temperature Sensitivity. Light reactions = Photochemical = Low Temperature Sensitivity.",
+   "insight": "Imagine a solar panel (light reaction) vs. a chef cooking (dark reaction). The panel works regardless of heat, but the chef's speed and the food's state depend heavily on the stove's temperature.",
+   "trap": "Assuming all parts of photosynthesis are equally temperature sensitive. Only the enzyme-driven carbon fixation is highly sensitive.",
+   "ncert": "NCERT Biology XI, 11.10 Factors Affecting Photosynthesis",
+   "figure": {
+    "key": "kit/fd8a5cd3c6334d61.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "type": "venn",
+     "labels": [
+      "Light Reaction",
+      "Dark Reaction"
+     ],
+     "elements": [
+      "Photochemical",
+      "In thylakoids",
+      "Low Temp Sensitivity",
+      "Enzymatic",
+      "In stroma",
+      "High Temp Sensitivity"
+     ],
+     "caption": "Thermal sensitivity of light vs dark reactions"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-127",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s08",
+   "title": "C₄ Plants: C₃ Cycle as the Biosynthetic Core",
+   "gist": "C₄ plants use the C₃ (Calvin) cycle as their final sugar-producing pathway, despite using OAA as their first stable carbon fixation product.",
+   "core": "Plants adapted to dry tropical climates employ the C₄ pathway, named for the 4-carbon oxaloacetic acid (OAA) formed initially. While the Hatch-Slack pathway acts as a carbon-concentrating mechanism, the actual synthesis of glucose occurs via the C₃ pathway, which is universal to all photosynthetic plants. In C₄ plants, these two processes are spatially separated: CO₂ is first fixed in mesophyll cells to form OAA, then transported to bundle sheath cells where it is released. This release ensures a high CO₂ concentration for RuBisCO to perform the Calvin cycle efficiently without interference from oxygen. The process fails if the spatial separation between mesophyll and bundle sheath is compromised.",
+   "example": "In a Maize plant leaf, CO₂ enters through stomata. In the mesophyll, it combines with PEP to form a C₄ acid. This C₄ acid is then moved to bundle sheath cells where it releases CO₂. This CO₂ is finally fixed by RuBisCO in the C₃ cycle to produce hexose sugars.\nCheck: Pathway = C₄ + C₃.",
+   "shortcut": "Remember: Every C₄ plant is a C₃ plant internally, but not every C₃ plant is a C₄ plant. RuBisCO always does the final sugar work.",
+   "insight": "Think of C₄ as a 'CO₂ pump' that delivers fuel to a 'C₃ engine'. The pump handles the harsh tropical conditions so the engine can run smoothly.",
+   "trap": "Thinking C₄ plants do not use RuBisCO or the Calvin cycle. They use both; they just hide RuBisCO in the bundle sheath.",
+   "ncert": "NCERT Biology XI, 11.8 The C4 Pathway",
+   "figure": {
+    "key": "kit/a87d567cc030aa4f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "C₄ Plants: C₃ Cycle as the Biosynthetic Core",
+      "the actual synthesis of glucose occurs via the C₃ pathway"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-128",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s08",
+   "title": "Chloroplast Distribution in C₄ Bundle Sheath Cells",
+   "gist": "Bundle sheath cells in C₄ plants are distinguished by an exceptionally high count of chloroplasts compared to their mesophyll counterparts.",
+   "core": "The bundle sheath cells in Kranz anatomy are not just structural; they are metabolic powerhouses. They contain a very large number of chloroplasts, often far more than the surrounding mesophyll cells. These chloroplasts are the site where the Calvin cycle (C₃ pathway) occurs in C₄ plants. Their abundance is necessary to process the concentrated CO₂ delivered by the C₄ pathway efficiently. Because the bundle sheath cells lack intercellular spaces and have thick walls, the CO₂ released from C₄ acids is trapped within these chloroplast-rich cells. This maximizes the carboxylation activity of RuBisCO. This high chloroplast density is a key adaptation for high productivity in tropical environments.",
+   "example": "In a C₄ plant like Maize, if a mesophyll cell contains 30-40 chloroplasts, a bundle sheath cell may contain significantly more, densely packed to facilitate the Calvin cycle. This high density allows for rapid conversion of released CO₂ into sugar.\nCheck: Chloroplast density = High in Bundle Sheath.",
+   "shortcut": "High chloroplast count in bundle sheath = C₄ plant. In C₃ plants, chloroplasts are primarily in the mesophyll.",
+   "insight": "It is like a factory where the inner room (bundle sheath) is packed with machinery (chloroplasts) to finish the product away from external disturbances.",
+   "trap": "Misidentifying C₃ plants as having high chloroplast counts in bundle sheaths. C₃ bundle sheaths usually lack such specialization.",
+   "ncert": "NCERT Biology XI, 11.8 The C4 Pathway",
+   "figure": {
+    "key": "kit/ed8adebe89d3b0a2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "c4",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "c4",
+     "caption": "C4 anatomy: high chloroplast count in bundle sheath cells"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-129",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s08",
+   "title": "Hatch-Slack Pathway: The C₄ Carbon Cycle",
+   "gist": "The Hatch-Slack pathway involves initial CO₂ fixation into OAA by PEPcase in mesophyll cells, followed by decarboxylation in bundle sheath cells.",
+   "core": "The Hatch-Slack pathway is a cyclic mechanism to concentrate CO₂. In mesophyll cells, the 3-carbon Phosphoenol pyruvate (PEP) acts as the primary CO₂ acceptor, catalyzed by PEP carboxylase (PEPcase). This forms the 4-carbon Oxaloacetic acid (OAA), which is converted to malic or aspartic acid. These C₄ acids move to bundle sheath cells, where they are decarboxylated to release CO₂ and a 3-carbon molecule (pyruvate). The CO₂ enters the Calvin cycle, while the 3-carbon molecule returns to the mesophyll to regenerate PEP. Crucially, mesophyll cells lack RuBisCO, and bundle sheath cells lack PEPcase, ensuring a unidirectional flow of carbon into the C₃ cycle.",
+   "example": "1 mole of CO₂ combines with 1 mole of PEP (3C) in the mesophyll to form 1 mole of OAA (4C). After transport and decarboxylation in the bundle sheath, 1 mole of CO₂ is released for the Calvin cycle, leaving 1 mole of a 3C acid to return.\nCheck: 3C (PEP) + 1C (CO₂) = 4C (OAA).",
+   "shortcut": "PEPcase is the 'gatekeeper' in the mesophyll; RuBisCO is the 'finisher' in the bundle sheath. PEP (3C) → OAA (4C) → C₃ acid (3C).",
+   "insight": "By using PEPcase, which has a much higher affinity for CO₂ than RuBisCO and does not bind O₂, C₄ plants can fix carbon even when CO₂ levels are very low.",
+   "trap": "Mistaking the primary CO₂ acceptor. It is PEP (3-carbon) in C₄ plants, not RuBP (5-carbon).",
+   "ncert": "NCERT Biology XI, 11.8 The C4 Pathway",
+   "figure": {
+    "key": "kit/fa64c5581ff122b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "c4",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "c4",
+     "caption": "Diagrammatic representation of the Hatch-Slack pathway"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-130",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s06",
+   "title": "The Z-Scheme and Photophosphorylation",
+   "gist": "Light drives electron flow from water to NADP⁺ through PS II and PS I, generating a proton gradient for ATP synthesis.",
+   "core": "Photosynthesis begins when PS II absorbs 680 nm light, exciting electrons to a higher redox state. These move 'downhill' via cytochromes to PS I, which simultaneously absorbs 700 nm light to push electrons to a higher energy level for reducing NADP⁺ to NADPH. This non-cyclic path, the Z-scheme, requires water splitting at PS II's inner membrane to replace lost electrons, releasing O₂ and H⁺ into the lumen. Alternatively, cyclic flow occurs in stroma lamellae (lacking PS II and NADP reductase), where electrons return to PS I to produce only ATP. Chemiosmosis uses the resulting H⁺ gradient to power ATP synthase as protons diffuse back to the stroma through CF₀-CF₁ channels. This fails if the thylakoid membrane is punctured.",
+   "example": "If a chloroplast splits 12 water molecules, it produces 24 protons (H⁺) and 24 electrons. Since 2 electrons reduce one NADP⁺, these 24 electrons generate 12 NADPH molecules. Additionally, 6 molecules of O₂ are released as a byproduct. Check: 12 H₂O = 12 × 2H = 24H and 6 O₂ units.",
+   "shortcut": "Z-scheme (Non-cyclic): PS II → PS I → NADPH + ATP. Cyclic: PS I only → ATP only. Water splits only at PS II.",
+   "insight": "Think of the Z-scheme as a solar-powered pump lifting water (electrons) to two different heights to run a turbine (ATP synthase) and fill a tank (NADPH).",
+   "trap": "Assuming cyclic photophosphorylation produces NADPH; it only produces ATP because it lacks PS II and NADP reductase.",
+   "ncert": "NCERT Biology XI, 11.6 The Electron Transport",
+   "figure": {
+    "key": "kit/df15cf4360b155f6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Z-Scheme and Photophosphorylation",
+      "fails if the thylakoid membrane is punctured"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-131",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s05",
+   "title": "Historical Nomenclature of Photosystems I and II",
+   "gist": "PS I and PS II are named based on the historical order of their discovery, not their functional sequence in light reactions.",
+   "core": "In the thylakoid membrane, pigments are organized into two functional units called photosystems. Photosystem I (PS I) was the first to be isolated and characterized by researchers, followed later by Photosystem II (PS II). This numbering is strictly a reflection of historical discovery milestones. In the actual photochemical process, light energy is captured and processed by PS II before PS I in the linear electron flow (Z-scheme). Both systems consist of hundreds of pigment molecules bound to specific proteins. This naming convention is a standard in biological nomenclature where discovery order often dictates the numerical label.",
+   "example": "A researcher identifies a pigment complex that absorbs light at 700 nm. Because this specific complex was documented by scientists before the 680 nm complex, it is labeled PS I. If they had been discovered in reverse order, their names would be swapped, regardless of their position in the electron transport chain. Check: Discovery order = Name.",
+   "shortcut": "PS I = Found first. PS II = Found second. Remember: Discovery order ≠ Functional order.",
+   "insight": "Think of it like the chapters of a history book discovered out of order; the labels tell you when we found them, not when the events actually happened.",
+   "trap": "Assuming PS I must act first because it is numbered '1'. In the Z-scheme, PS II actually starts the process.",
+   "ncert": "NCERT Biology XI, 11.5 What Is Light Reaction?",
+   "figure": {
+    "key": "kit/59bee391e576fd30.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Historical Nomenclature of Photosystems I and II",
+      "not their functional sequence in light reactions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-132",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s05",
+   "title": "Functional Sequence in the Photochemical Phase",
+   "gist": "During the light reaction, Photosystem II functions before Photosystem I despite their numerical designations.",
+   "core": "The light-dependent reactions begin when pigments in Photosystem II absorb light. Although named 'II', it is the starting point for non-cyclic photophosphorylation. Electrons are excited in PS II, passed through an electron transport chain, and eventually reach Photosystem I. This flow occurs because the redox potential of PS II's reaction center (P680) is higher than that of PS I (P700) after excitation. The numbering is an artifact of scientific history and can be confusing for students. In the Z-scheme, the flow is water → PS II → Cytochrome b6f → PS I → NADP⁺. This sequence is fixed by the energy levels of the reaction centers.",
+   "example": "In a thylakoid, a photon excites P680 in PS II, which ejects an electron that passes via the electron transport chain (including cytochrome b6f) to P700 in PS I. PS II acts first even though it is numbered II. Check: the electron flows PS II → PS I, so the functional order is II then I.",
+   "shortcut": "Functional order is II then I. Discovery order is I then II.",
+   "insight": "It's like a relay race where Runner #2 (PS II) starts the race and passes the baton to Runner #1 (PS I) at the finish line.",
+   "trap": "Mistaking the 'I' in PS I to mean it is the primary electron donor to the entire system.",
+   "ncert": "NCERT Biology XI, 11.5 What Is Light Reaction?",
+   "figure": {
+    "key": "kit/3fb4ab31835f340e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Functional Sequence in the Photochemical Phase",
+      "The light-dependent reactions begin"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-133",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s02",
+   "title": "Priestley's Discovery: Air Restoration by Plants",
+   "gist": "Joseph Priestley (1770) demonstrated that plants replenish the air damaged by breathing animals and burning candles.",
+   "core": "In 1770, Joseph Priestley performed experiments using a bell jar, a candle, and a mouse. He observed that in a closed space, a candle soon extinguished and a mouse suffocated, concluding that both 'damage' the air. However, when a mint plant was introduced into the jar, the mouse survived and the candle continued to burn. This led to his 1774 hypothesis that plants restore the specific component removed by respiration and combustion, which he later identified as oxygen. This proved the essential role of green plants in maintaining atmospheric quality. The experiment requires light for the plant to function, though Priestley's initial focus was on the air's composition.",
+   "example": "In a 5-litre bell jar, a mouse consumes O₂ at a rate of 2 ml/min. Without a plant, the mouse might suffocate in a few hours as O₂ levels drop. With a mint plant providing O₂ through photosynthesis at a rate ≥ 2 ml/min, the O₂ concentration remains stable for the mouse. Check: Net O₂ change = 0 ml/min.",
+   "shortcut": "Plants 'purify' what animals 'foul'. Priestley = Bell jar + Mint + O₂ discovery (1774).",
+   "insight": "Think of the bell jar as a miniature biosphere; the plant and animal are in a symbiotic gas exchange, creating a self-sustaining cycle.",
+   "trap": "Assuming Priestley discovered photosynthesis entirely; he specifically focused on the 'restoration' of air, while others later found the role of light.",
+   "ncert": "NCERT Biology XI, 11.2 Early Experiments",
+   "figure": {
+    "key": "kit/8245d6481c8a35ed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "belljar",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "belljar",
+     "caption": "Priestley's setup: role of air in green plant growth"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-134",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s02",
+   "title": "Photosynthesis: Empirical Mid-19th Century View",
+   "gist": "By the mid-1800s, photosynthesis was defined as the light-driven synthesis of carbohydrates from carbon dioxide and water.",
+   "core": "As scientific understanding progressed, the core inputs and outputs of photosynthesis were identified. Researchers found that green plants utilize light energy to convert inorganic CO₂ and H₂O into organic matter. The primary product was identified by Julius von Sachs in 1854 as glucose, which plants store as insoluble starch grains within specialized bodies now known as chloroplasts. The empirical equation formulated at this time simplified the process to a 1:1 ratio of carbon to water in the resulting carbohydrate. This stage of knowledge recognized the necessity of chlorophyll and light but had not yet determined the exact source of the evolved oxygen.",
+   "example": "To produce one mole of a hexose sugar like glucose ([CH₂O]₆), a plant must theoretically fix 6 moles of CO₂ and 6 moles of H₂O, releasing 6 moles of O₂. For 180 g of glucose, approximately 264 g of CO₂ is consumed. Check: Ratio of C:H:O in [CH₂O] is 1:2:1.",
+   "shortcut": "Early formula: CO₂ + H₂O → Carbohydrate + O₂. Glucose is the product, starch is the storage form.",
+   "insight": "The brackets in [CH₂O] represent the basic unit of a carbohydrate, reflecting the early belief that these molecules were 'hydrates of carbon'.",
+   "trap": "Assuming glucose itself is stored in plants; it is instead converted to insoluble starch, which avoids osmotic imbalance in cells.",
+   "ncert": "NCERT Biology XI, 11.2 Early Experiments",
+   "figure": {
+    "key": "kit/264b6801b9a2c786.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Photosynthesis: Empirical Mid-19th Century View",
+      "By the mid-1800s"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-135",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s02",
+   "title": "Van Niel's General Equation for Photosynthesis",
+   "gist": "Cornelius van Niel proved photosynthesis is a redox process where hydrogen from an oxidisable donor reduces CO₂ to carbohydrates.",
+   "core": "Microbiologist Cornelius van Niel shifted the paradigm by studying purple and green sulphur bacteria. He demonstrated that photosynthesis is essentially a light-dependent reaction. In this process, a hydrogen-donor compound (H₂A) is oxidized, and the released hydrogen is used to reduce carbon dioxide into organic carbohydrates. This generalized equation covers both oxygenic photosynthesis (where H₂O is the donor) and anoxygenic photosynthesis (where H₂S or other compounds are donors). His work provided the theoretical framework to understand that the oxygen evolved by plants does not come from CO₂ but from the oxidation of the hydrogen donor.",
+   "example": "In green plants, A = O, so the balanced form is CO₂ + 2H₂A → [CH₂O] + H₂O + 2A, i.e. with H₂A = H₂O: 2H₂O + CO₂ → [CH₂O] + H₂O + O₂. If a plant fixes 44 g of CO₂ (1 mole), it requires 2 moles of H₂O (36 g) as the hydrogen donor. Check: 4 H atoms on each side.",
+   "shortcut": "Photosynthesis = Light-dependent reduction of CO₂ by a hydrogen donor (H₂A).",
+   "insight": "Van Niel used logic: if bacteria using H₂S release Sulphur, then plants using H₂O must release Oxygen. The chemistry is analogous.",
+   "trap": "Thinking that oxygen comes from CO₂. Van Niel's equation correctly identifies the donor (H₂A) as the source of the byproduct A.",
+   "ncert": "NCERT Biology XI, 11.2 Early Experiments",
+   "figure": {
+    "key": "kit/708719b03dc56aa7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Van Niel's General Equation for Photosynthesis",
+      "a hydrogen-donor compound (H₂A) is oxidized"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-136",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s02",
+   "title": "Anoxygenic Photosynthesis in Sulphur Bacteria",
+   "gist": "Purple and green sulphur bacteria use H₂S as a hydrogen donor, producing sulphur or sulphate instead of oxygen.",
+   "core": "Unlike green plants, certain bacteria perform photosynthesis without evolving oxygen. These organisms use hydrogen sulphide (H₂S) rather than water (H₂O) as their source of reducing power (hydrogen). When H₂S is oxidized during the light-dependent steps, the resulting 'oxidation product' is elemental sulphur or sulphate, which often accumulates as granules. This confirms that the byproduct of photosynthesis depends entirely on the nature of the hydrogen donor used. This discovery by Van Niel was crucial in proving that the O₂ released by plants must originate from the water molecules they split, rather than the CO₂ they absorb.",
+   "example": "If a green sulphur bacterium fixes 1 mole of CO₂, it must oxidize 2 moles of H₂S. This results in the production of 2 moles of elemental sulphur (approx 64 g) as a byproduct instead of oxygen. Check: 2 moles of H₂S provide 4 hydrogen atoms for reduction.",
+   "shortcut": "H₂S donor → S or SO₄²⁻ byproduct. No O₂ is evolved. Typical of purple/green sulphur bacteria.",
+   "insight": "This evolutionary 'alternative' proves that splitting water (photolysis) is a specific adaptation of cyanobacteria and plants, not a universal rule for all photosynthesis.",
+   "trap": "Generalizing that all photosynthetic organisms release oxygen. Sulphur bacteria are the classic exception in the NCERT syllabus.",
+   "ncert": "NCERT Biology XI, 11.2 Early Experiments",
+   "figure": {
+    "key": "kit/ae7ef8858761219b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Anoxygenic Photosynthesis in Sulphur Bacteria",
+      "rather than the CO₂ they absorb"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-pihp-v3-137",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-photosynthesis-in-higher-plants",
+   "subtopic_id": "neet-bio-11-photosynthesis-in-higher-plants-s02",
+   "title": "Isotopic Proof of Oxygen Origin in Photosynthesis",
+   "gist": "Radioisotopic studies using ¹⁸O confirmed that all oxygen gas released during photosynthesis comes exclusively from water molecules.",
+   "core": "While Van Niel hypothesized that water was the source of evolved oxygen, experimental proof came later through radioisotopic techniques. By providing plants with water labeled with a heavy isotope of oxygen (H₂¹⁸O) and normal CO₂, researchers found that the evolved O₂ gas contained the ¹⁸O isotope. Conversely, when labeled ¹⁸CO₂ and normal H₂O were used, the evolved O₂ was normal, and the isotope ended up in the carbohydrates and byproduct water. This confirmed the balanced equation requires 12 molecules of H₂O to produce 6 molecules of O₂, as water is both a reactant (providing H) and a product of the complex multi-step process.",
+   "example": "If a plant is supplied with 12 moles of H₂¹⁸O, all 6 moles of evolved O₂ are ¹⁸O₂, with mass 6 × 36 = 216 g. With ¹⁸CO₂ instead, the 6 O₂ would weigh 6 × 32 = 192 g. Check: evolved O₂ carries the isotope of the reactant H₂O.",
+   "shortcut": "¹⁸O in H₂O → ¹⁸O in O₂. ¹⁸O in CO₂ → ¹⁸O in Glucose/Water.",
+   "insight": "This is why the balanced equation has 12 H₂O on the left and 6 H₂O on the right; it reflects the actual molecular mechanism of the light and dark reactions.",
+   "trap": "Writing the equation with only 6 H₂O as a reactant. While net-balanced, it hides the fact that O₂ comes solely from water.",
+   "ncert": "NCERT Biology XI, 11.2 Early Experiments",
+   "figure": {
+    "key": "kit/c3d3c0000b0113b5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Isotopic Proof of Oxygen Origin in Photosynthesis",
+      "the evolved O₂ was normal"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio11-pihp-v3-125": {
+   "family": "flow",
+   "steps": [
+    "Blackman’s Law and Light Intensity Graph",
+    "R ∝ I (at low intensities)"
+   ]
+  },
+  "wc-bio11-pihp-v3-126": {
+   "family": "compare",
+   "type": "venn",
+   "labels": [
+    "Light Reaction",
+    "Dark Reaction"
+   ],
+   "elements": [
+    "Photochemical",
+    "In thylakoids",
+    "Low Temp Sensitivity",
+    "Enzymatic",
+    "In stroma",
+    "High Temp Sensitivity"
+   ],
+   "caption": "Thermal sensitivity of light vs dark reactions"
+  },
+  "wc-bio11-pihp-v3-127": {
+   "family": "flow",
+   "steps": [
+    "C₄ Plants: C₃ Cycle as the Biosynthetic Core",
+    "the actual synthesis of glucose occurs via the C₃ pathway"
+   ]
+  },
+  "wc-bio11-pihp-v3-128": {
+   "family": "c4",
+   "caption": "C4 anatomy: high chloroplast count in bundle sheath cells"
+  },
+  "wc-bio11-pihp-v3-129": {
+   "family": "c4",
+   "caption": "Diagrammatic representation of the Hatch-Slack pathway"
+  },
+  "wc-bio11-pihp-v3-130": {
+   "family": "flow",
+   "steps": [
+    "The Z-Scheme and Photophosphorylation",
+    "fails if the thylakoid membrane is punctured"
+   ]
+  },
+  "wc-bio11-pihp-v3-131": {
+   "family": "flow",
+   "steps": [
+    "Historical Nomenclature of Photosystems I and II",
+    "not their functional sequence in light reactions"
+   ]
+  },
+  "wc-bio11-pihp-v3-132": {
+   "family": "flow",
+   "steps": [
+    "Functional Sequence in the Photochemical Phase",
+    "The light-dependent reactions begin"
+   ]
+  },
+  "wc-bio11-pihp-v3-133": {
+   "family": "belljar",
+   "caption": "Priestley's setup: role of air in green plant growth"
+  },
+  "wc-bio11-pihp-v3-134": {
+   "family": "flow",
+   "steps": [
+    "Photosynthesis: Empirical Mid-19th Century View",
+    "By the mid-1800s"
+   ]
+  },
+  "wc-bio11-pihp-v3-135": {
+   "family": "flow",
+   "steps": [
+    "Van Niel's General Equation for Photosynthesis",
+    "a hydrogen-donor compound (H₂A) is oxidized"
+   ]
+  },
+  "wc-bio11-pihp-v3-136": {
+   "family": "flow",
+   "steps": [
+    "Anoxygenic Photosynthesis in Sulphur Bacteria",
+    "rather than the CO₂ they absorb"
+   ]
+  },
+  "wc-bio11-pihp-v3-137": {
+   "family": "flow",
+   "steps": [
+    "Isotopic Proof of Oxygen Origin in Photosynthesis",
+    "the evolved O₂ was normal"
+   ]
+  }
+ }
+}

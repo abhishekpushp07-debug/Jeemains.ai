@@ -1,0 +1,873 @@
+{
+"specs": {
+"A function f has an inverse if and only if it is bijective (one-one and onto)": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+],
+"caption": "Bijective function: one-one and onto"
+},
+"Trigonometric functions are periodic and hence not one-one over their natural real domains": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Sine function is periodic and not one-one on R"
+},
+"Restricting trigonometric domains allows defining local inverse functions called inverse trigonometric functions": {
+"family": "mapping",
+"A": [
+"-π/2",
+"0",
+"π/2"
+],
+"B": [
+-1,
+0,
+1
+],
+"pairs": [
+[
+"-π/2",
+-1
+],
+[
+"0",
+0
+],
+[
+"π/2",
+1
+]
+],
+"caption": "Restricted sine domain for invertibility"
+},
+"The domain of sin-1 x is the interval [-1, 1]": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 1",
+"caption": "Domain of sin⁻¹ x"
+},
+"The principal value branch (PVB) of sin-1 x is the range [-π/2, π/2]": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.5,
+"caption": "Principal value of sin⁻¹(0.5) in [-π/2, π/2]"
+},
+"The graph of y = sin-1 x is obtained by reflecting y = sin x in y = x": {
+"family": "fplot",
+"f": [
+"sin(x)",
+"asin(x)",
+"x"
+],
+"x": [
+-1,
+1
+],
+"caption": "y = sin⁻¹ x as the reflection of y = sin x in y = x"
+},
+"The domain of cos-1 x is the interval [-1, 1]": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 1",
+"caption": "Domain of cos⁻¹ x"
+},
+"The principal value branch (PVB) of cos-1 x is the range [0, π]": {
+"family": "invtrig",
+"fn": "acos",
+"x": -0.5,
+"caption": "Principal value of cos⁻¹(-0.5) in [0, π]"
+},
+"The domain of csc-1 x is R - (-1, 1) or (-∞, -1] U [1, ∞)": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≤ -1 or x ≥ 1",
+"caption": "Domain of csc⁻¹ x"
+},
+"The domain of sec-1 x is R - (-1, 1)": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≤ -1 or x ≥ 1",
+"caption": "Domain of sec⁻¹ x"
+},
+"The principal value branch of tan-1 x is the open interval (-π/2, π/2)": {
+"family": "invtrig",
+"fn": "atan",
+"x": 1.0,
+"caption": "Principal value of tan⁻¹(1) in (-π/2, π/2)"
+},
+"Domain of sin-1(f(x)) is determined by the inequality -1 ≤ f(x) ≤ 1": {
+"family": "numline",
+"intervals": [
+[
+-0.5,
+0.5,
+"[]"
+]
+],
+"inequality": "-1 ≤ 2x ≤ 1",
+"caption": "Domain of sin⁻¹(2x)"
+},
+"Handling sin-1(sin x): Use sin(π - x) = sin x if x is in second quadrant": {
+"family": "unitcircle",
+"deg": 150,
+"caption": "sin(150°) = sin(180°-150°) in second quadrant"
+},
+"Handling cos-1(cos x): Use cos(2π - x) = cos x if x is in fourth quadrant": {
+"family": "unitcircle",
+"deg": 300,
+"caption": "cos(300°) = cos(360°-300°) in fourth quadrant"
+},
+"For y = f(x), the domain of f-1 is the range of f": {
+"family": "mapping",
+"A": [
+"-1",
+"0",
+"1"
+],
+"B": [
+"-π/2",
+"0",
+"π/2"
+],
+"pairs": [
+[
+"-1",
+"-π/2"
+],
+[
+"0",
+"0"
+],
+[
+"1",
+"π/2"
+]
+],
+"caption": "Domain of f⁻¹ is the range of f"
+},
+"If (a, b) lies on the sine graph, (b, a) lies on the arcsine graph": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": -2,
+"max": 2
+},
+"curves": [
+{
+"fn": "sin(x)",
+"label": "sin x"
+},
+{
+"fn": "asin(x)",
+"label": "sin⁻¹ x"
+}
+],
+"points": [
+{
+"x": 1.57,
+"y": 1,
+"label": "(π/2, 1)"
+},
+{
+"x": 1,
+"y": 1.57,
+"label": "(1, π/2)"
+}
+],
+"caption": "If (a,b) is on sin x, (b,a) is on sin⁻¹ x"
+},
+"Restricting cosine to [0, π] makes it bijective with range [-1, 1]": {
+"family": "mapping",
+"A": [
+"0",
+"π/2",
+"π"
+],
+"B": [
+"1",
+"0",
+"-1"
+],
+"pairs": [
+[
+"0",
+"1"
+],
+[
+"π/2",
+"0"
+],
+[
+"π",
+"-1"
+]
+],
+"caption": "Restricting cosine to [0, π] makes it bijective"
+},
+"The graph of y = cos-1 x is non-negative and decreasing on its domain": {
+"family": "fplot",
+"f": "acos(x)",
+"x": [
+-1,
+1
+],
+"caption": "Graph of y = cos⁻¹ x is non-negative and decreasing"
+},
+"Principal value of cos-1(0) is π/2": {
+"family": "invtrig",
+"fn": "acos",
+"x": 0,
+"caption": "Principal value: cos⁻¹(0) = π/2"
+},
+"Restricting cosecant to [-π/2, π/2] - {0} makes it bijective": {
+"family": "mapping",
+"A": [
+"-π/2",
+"π/2"
+],
+"B": [
+"-1",
+"1"
+],
+"pairs": [
+[
+"-π/2",
+"-1"
+],
+[
+"π/2",
+"1"
+]
+],
+"caption": "Cosecant restricted for bijectivity"
+},
+"The principal value branch of csc-1 x is [-π/2, π/2] - {0}": {
+"family": "tree",
+"root": "csc⁻¹ PVB",
+"children": [
+{
+"label": "Range",
+"children": [
+"[-π/2, π/2] - {0}"
+]
+}
+],
+"caption": "Principal value branch of csc⁻¹ x"
+},
+"The principal value branch of sec-1 x is [0, π] - {π/2}": {
+"family": "tree",
+"root": "sec⁻¹ PVB",
+"children": [
+{
+"label": "Range",
+"children": [
+"[0, π] - {π/2}"
+]
+}
+],
+"caption": "Principal value branch of sec⁻¹ x"
+},
+"tan-1 x has horizontal asymptotes at y = π/2 and y = -π/2": {
+"family": "fplot",
+"f": [
+"atan(x)",
+"1.5708",
+"-1.5708"
+],
+"x": [
+-10,
+10
+],
+"caption": "Horizontal asymptotes of tan⁻¹ x at y = ±π/2"
+},
+"cot-1 x is always positive within its principal value branch": {
+"family": "tree",
+"root": "cot⁻¹ x",
+"children": [
+{
+"label": "Range (0, π)",
+"children": [
+"Always positive"
+]
+}
+],
+"caption": "cot⁻¹ x is always positive in its PVB"
+},
+"Principal value is the specific angle within the PVB for a given input": {
+"family": "invtrig",
+"fn": "atan",
+"x": 1,
+"caption": "Principal value: tan⁻¹(1) = π/4"
+},
+"To find principal values for negative inputs, identify the quadrant within the PVB": {
+"family": "invtrig",
+"fn": "asin",
+"x": -0.5,
+"caption": "Principal value: sin⁻¹(-0.5) = -π/6"
+},
+"sin-1 x is an increasing function on its domain [-1, 1]": {
+"family": "mapping",
+"A": [
+"-1",
+"0",
+"1"
+],
+"B": [
+"-π/2",
+"0",
+"π/2"
+],
+"pairs": [
+[
+"-1",
+"-π/2"
+],
+[
+"0",
+"0"
+],
+[
+"1",
+"π/2"
+]
+],
+"caption": "sin⁻¹ x is an increasing function on [-1, 1]"
+},
+"Graph of csc-1 x has a gap between y = -π/2 and y = π/2 except endpoints": {
+"family": "fplot",
+"f": "asin(1/x)",
+"x": [
+-4,
+4
+],
+"caption": "Graph of csc⁻¹ x has a gap between -1 and 1"
+},
+"Reciprocal property: sin-1(1/x) = csc-1 x for |x| ≥ 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1",
+"caption": "sin⁻¹(1/x) = csc⁻¹ x for |x| ≥ 1"
+},
+"Reciprocal property: cos-1(1/x) = sec-1 x for |x| ≥ 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1",
+"caption": "cos⁻¹(1/x) = sec⁻¹ x for |x| ≥ 1"
+},
+"Reciprocal property: tan-1(1/x) = cot-1 x only for x > 0": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x > 0",
+"caption": "tan⁻¹(1/x) = cot⁻¹ x for x > 0"
+},
+"Negative argument: sin-1(-x) = -sin-1 x for x in [-1, 1]": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 1",
+"caption": "sin⁻¹(-x) = -sin⁻¹ x for x in [-1, 1]"
+},
+"Negative argument: csc-1(-x) = -csc-1 x for |x| ≥ 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1",
+"caption": "csc⁻¹(-x) = -csc⁻¹ x for |x| ≥ 1"
+},
+"Negative argument: cos-1(-x) = π - cos-1 x for x in [-1, 1]": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 1",
+"caption": "cos⁻¹(-x) = π - cos⁻¹ x for x in [-1, 1]"
+},
+"Negative argument: sec-1(-x) = π - sec-1 x for |x| ≥ 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1",
+"caption": "sec⁻¹(-x) = π - sec⁻¹ x for |x| ≥ 1"
+},
+"Complementary sum: sin-1 x + cos-1 x = π/2 for x in [-1, 1]": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 1",
+"caption": "sin⁻¹ x + cos⁻¹ x = π/2 for x in [-1, 1]"
+},
+"Complementary sum: csc-1 x + sec-1 x = π/2 for |x| ≥ 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1",
+"caption": "csc⁻¹ x + sec⁻¹ x = π/2 for |x| ≥ 1"
+},
+"Addition formula: tan-1 x + tan-1 y = tan-1((x+y)/(1-xy)) if xy < 1": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+1,
+"()"
+]
+],
+"inequality": "xy < 1",
+"caption": "Condition xy < 1 for adding arctangents"
+},
+"Subtraction formula: tan-1 x - tan-1 y = tan-1((x-y)/(1+xy)) if xy > -1": {
+"family": "numline",
+"intervals": [
+[
+-1,
+"inf",
+"()"
+]
+],
+"inequality": "xy > -1",
+"caption": "Condition xy > -1 for subtracting arctangents"
+},
+"2 tan-1 x converted to sine: sin-1(2x / (1 + x^2)) for |x| ≤ 1": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "|x| ≤ 1",
+"caption": "2 tan⁻¹ x to sin⁻¹ conversion condition"
+},
+"2 tan-1 x converted to cosine: cos-1((1 - x^2) / (1 + x^2)) for x ≥ 0": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≥ 0",
+"caption": "2 tan⁻¹ x to cos⁻¹ conversion condition"
+},
+"2 tan-1 x converted to tangent: tan-1(2x / (1 - x^2)) for -1 < x < 1": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"()"
+]
+],
+"inequality": "-1 < x < 1",
+"caption": "2 tan⁻¹ x to tan⁻¹ conversion condition"
+},
+"Substitution strategy: For sqrt(a^2 + x^2), use x = a tan θ or a cot θ": {
+"family": "incline",
+"m": 1.5,
+"caption": "Substitution x = a tan θ for √(a² + x²)"
+},
+"Triple angle: 3 sin-1 x = sin-1(3x - 4x^3) for x in [-1/2, 1/2]": {
+"family": "numline",
+"intervals": [
+[
+-0.5,
+0.5,
+"[]"
+]
+],
+"inequality": "-1/2 ≤ x ≤ 1/2",
+"caption": "Domain for 3 sin⁻¹ x identity"
+},
+"Triple angle: 3 cos-1 x = cos-1(4x^3 - 3x) for x in [1/2, 1]": {
+"family": "numline",
+"intervals": [
+[
+0.5,
+1,
+"[]"
+]
+],
+"inequality": "1/2 ≤ x ≤ 1",
+"caption": "Domain for 3 cos⁻¹ x identity"
+},
+"Inverse sine function (arcsine) is denoted by sin-1 x, not to be confused with 1/sin x": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.5
+},
+"Principal value of sin-1(1) is π/2; principal value of sin-1(-1) is -π/2": {
+"family": "invtrig",
+"fn": "asin",
+"x": 1
+},
+"Principal value of cos-1(1) is 0; principal value of cos-1(-1) is π": {
+"family": "invtrig",
+"fn": "acos",
+"x": -1
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 6,
+"code_ok": 0,
+"judged_ok": 0,
+"ideas": 44,
+"template_coverage_after": 0.0,
+"memo_reused": 48,
+"memo_skipped_failed": 44
+},
+"why": {},
+"figplan": {
+"A function f has an inverse if and only if it is bijective (one-one and onto)": "mapping",
+"Trigonometric functions are periodic and hence not one-one over their natural real domains": "trigplot",
+"Restricting trigonometric domains allows defining local inverse functions called inverse trigonometric functions": "mapping",
+"For y = f(x), the domain of f-1 is the range of f": "mapping",
+"The range of f-1 is the restricted domain of the original function f": "concept",
+"The composite function f-1(f(x)) equals x within the restricted domain": "concept",
+"The composite function f(f-1(x)) equals x for all x in the function's range": "concept",
+"Inverse sine function (arcsine) is denoted by sin-1 x, not to be confused with 1/sin x": "invtrig",
+"Restricting sine to [-π/2, π/2] makes it bijective with range [-1, 1]": "concept",
+"The domain of sin-1 x is the interval [-1, 1]": "numline",
+"The principal value branch (PVB) of sin-1 x is the range [-π/2, π/2]": "invtrig",
+"Secondary branches of sin-1 x include [π/2, 3π/2] and [-3π/2, -π/2]": "concept",
+"The graph of y = sin-1 x is obtained by reflecting y = sin x in y = x": "fplot",
+"If (a, b) lies on the sine graph, (b, a) lies on the arcsine graph": "graph",
+"Principal value of sin-1(1) is π/2; principal value of sin-1(-1) is -π/2": "invtrig",
+"Restricting cosine to [0, π] makes it bijective with range [-1, 1]": "mapping",
+"The domain of cos-1 x is the interval [-1, 1]": "numline",
+"The principal value branch (PVB) of cos-1 x is the range [0, π]": "invtrig",
+"Secondary branches of cos-1 x include [π, 2π] and [-π, 0]": "concept",
+"The graph of y = cos-1 x is non-negative and decreasing on its domain": "fplot",
+"Principal value of cos-1(1) is 0; principal value of cos-1(-1) is π": "invtrig",
+"Principal value of cos-1(0) is π/2": "invtrig",
+"Restricting cosecant to [-π/2, π/2] - {0} makes it bijective": "mapping",
+"The domain of csc-1 x is R - (-1, 1) or (-∞, -1] U [1, ∞)": "numline",
+"The principal value branch of csc-1 x is [-π/2, π/2] - {0}": "tree",
+"csc-1 x is not defined at x = 0 because sin 0 = 0": "concept",
+"Restricting secant to [0, π] - {π/2} makes it bijective": "concept",
+"The domain of sec-1 x is R - (-1, 1)": "numline",
+"The principal value branch of sec-1 x is [0, π] - {π/2}": "tree",
+"sec-1 x is undefined for values between -1 and 1": "concept",
+"Restricting tangent to (-π/2, π/2) makes it bijective with range R": "concept",
+"The domain of tan-1 x is the set of all real numbers R": "concept",
+"The principal value branch of tan-1 x is the open interval (-π/2, π/2)": "invtrig",
+"tan-1 x has horizontal asymptotes at y = π/2 and y = -π/2": "fplot",
+"Restricting cotangent to (0, π) makes it bijective with range R": "concept",
+"The domain of cot-1 x is the set of all real numbers R": "concept",
+"The principal value branch of cot-1 x is the open interval (0, π)": "concept",
+"cot-1 x is always positive within its principal value branch": "tree",
+"Principal value is the specific angle within the PVB for a given input": "invtrig",
+"To find principal values for negative inputs, identify the quadrant within the PVB": "invtrig",
+"sin-1 x is an increasing function on its domain [-1, 1]": "mapping",
+"cos-1 x is a decreasing function on its domain [-1, 1]": "concept",
+"tan-1 x is an increasing function on its domain R": "concept",
+"cot-1 x is a decreasing function on its domain R": "concept",
+"sin-1 x and tan-1 x are odd functions: f(-x) = -f(x)": "concept",
+"cos-1 x and cot-1 x are neither even nor odd functions": "concept",
+"The point of intersection of y = sin-1 x and y = cos-1 x is (1/√2, π/4)": "concept",
+"As x approaches infinity, tan-1 x approaches π/2": "concept",
+"As x approaches negative infinity, tan-1 x approaches -π/2": "concept",
+"As x approaches infinity, cot-1 x approaches 0": "concept",
+"As x approaches negative infinity, cot-1 x approaches π": "concept",
+"Range of sin-1 x + cos-1 x is a single point {π/2}": "concept",
+"sin-1 x and csc-1 x always have the same sign as x": "concept",
+"cos-1 x and sec-1 x are always non-negative in their PVB": "concept",
+"Domain of sin-1(f(x)) is determined by the inequality -1 ≤ f(x) ≤ 1": "numline",
+"Graph of csc-1 x has a gap between y = -π/2 and y = π/2 except endpoints": "fplot",
+"Graph of sec-1 x has a gap between y = 0 and y = π at y = π/2": "concept",
+"Principal value of sin-1(sin(2π/3)) is π/3, as 2π/3 is outside the PVB": "concept",
+"Reciprocal property: sin-1(1/x) = csc-1 x for |x| ≥ 1": "numline",
+"Reciprocal property: cos-1(1/x) = sec-1 x for |x| ≥ 1": "numline",
+"Reciprocal property: tan-1(1/x) = cot-1 x only for x > 0": "numline",
+"Negative argument: sin-1(-x) = -sin-1 x for x in [-1, 1]": "numline",
+"Negative argument: tan-1(-x) = -tan-1 x for x in R": "concept",
+"Negative argument: csc-1(-x) = -csc-1 x for |x| ≥ 1": "numline",
+"Negative argument: cos-1(-x) = π - cos-1 x for x in [-1, 1]": "numline",
+"Negative argument: sec-1(-x) = π - sec-1 x for |x| ≥ 1": "numline",
+"Negative argument: cot-1(-x) = π - cot-1 x for x in R": "concept",
+"Complementary sum: sin-1 x + cos-1 x = π/2 for x in [-1, 1]": "numline",
+"Complementary sum: tan-1 x + cot-1 x = π/2 for x in R": "concept",
+"Complementary sum: csc-1 x + sec-1 x = π/2 for |x| ≥ 1": "numline",
+"Addition formula: tan-1 x + tan-1 y = tan-1((x+y)/(1-xy)) if xy < 1": "numline",
+"Subtraction formula: tan-1 x - tan-1 y = tan-1((x-y)/(1+xy)) if xy > -1": "numline",
+"2 tan-1 x converted to sine: sin-1(2x / (1 + x^2)) for |x| ≤ 1": "numline",
+"2 tan-1 x converted to cosine: cos-1((1 - x^2) / (1 + x^2)) for x ≥ 0": "numline",
+"2 tan-1 x converted to tangent: tan-1(2x / (1 - x^2)) for -1 < x < 1": "numline",
+"Substitution strategy: For sqrt(a^2 - x^2), use x = a sin θ or a cos θ": "concept",
+"Substitution strategy: For sqrt(a^2 + x^2), use x = a tan θ or a cot θ": "incline",
+"Substitution strategy: For sqrt(x^2 - a^2), use x = a sec θ or a csc θ": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53659/index.cnxml",
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 sin-1 x by putting x = sin θ": "concept",
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 cos-1 x by putting x = cos θ": "concept",
+"Simplification: tan-1((cos x - sin x)/(cos x + sin x)) = π/4 - x": "concept",
+"Simplification: tan-1(sqrt((1-cos x)/(1+cos x))) = x/2 for x in (0, π)": "concept",
+"Triple angle: 3 sin-1 x = sin-1(3x - 4x^3) for x in [-1/2, 1/2]": "numline",
+"Triple angle: 3 cos-1 x = cos-1(4x^3 - 3x) for x in [1/2, 1]": "numline",
+"Right triangle method: Convert any ITF to another using sides a, b, and sqrt(a^2+b^2)": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53900/index.cnxml",
+"Handling sin-1(sin x): Use sin(π - x) = sin x if x is in second quadrant": "unitcircle",
+"Handling cos-1(cos x): Use cos(2π - x) = cos x if x is in fourth quadrant": "unitcircle",
+"Simplest form: Eliminate trigonometric operators using identities and proper domain substitutions": "concept",
+"Equation solving: Convert different inverse functions to a single type (usually tan-1) to combine": "concept",
+"Standard equation: sin-1(1-x) - 2 sin-1 x = π/2 usually implies checking x=0 or 1/2": "concept",
+"Check validity: Always verify if solutions lie within the original function's domain and PVB": "concept",
+"Evaluation of tan-1(x) + tan-1(y) when xy > 1 depends on signs of x, y": "concept"
+},
+"sp_tried": {
+"The range of f-1 is the restricted domain of the original function f": "b8686be4ed",
+"The composite function f-1(f(x)) equals x within the restricted domain": "b8686be4ed",
+"The composite function f(f-1(x)) equals x for all x in the function's range": "b8686be4ed",
+"Restricting sine to [-π/2, π/2] makes it bijective with range [-1, 1]": "b8686be4ed",
+"Secondary branches of sin-1 x include [π/2, 3π/2] and [-3π/2, -π/2]": "b8686be4ed",
+"Secondary branches of cos-1 x include [π, 2π] and [-π, 0]": "b8686be4ed",
+"csc-1 x is not defined at x = 0 because sin 0 = 0": "b8686be4ed",
+"Restricting secant to [0, π] - {π/2} makes it bijective": "b8686be4ed",
+"sec-1 x is undefined for values between -1 and 1": "b8686be4ed",
+"Restricting tangent to (-π/2, π/2) makes it bijective with range R": "b8686be4ed",
+"The domain of tan-1 x is the set of all real numbers R": "b8686be4ed",
+"Restricting cotangent to (0, π) makes it bijective with range R": "b8686be4ed",
+"The domain of cot-1 x is the set of all real numbers R": "b8686be4ed",
+"The principal value branch of cot-1 x is the open interval (0, π)": "b8686be4ed",
+"cos-1 x is a decreasing function on its domain [-1, 1]": "b8686be4ed",
+"tan-1 x is an increasing function on its domain R": "b8686be4ed",
+"cot-1 x is a decreasing function on its domain R": "b8686be4ed",
+"sin-1 x and tan-1 x are odd functions: f(-x) = -f(x)": "b8686be4ed",
+"cos-1 x and cot-1 x are neither even nor odd functions": "b8686be4ed",
+"The point of intersection of y = sin-1 x and y = cos-1 x is (1/√2, π/4)": "b8686be4ed",
+"As x approaches infinity, tan-1 x approaches π/2": "b8686be4ed",
+"As x approaches negative infinity, tan-1 x approaches -π/2": "b8686be4ed",
+"As x approaches infinity, cot-1 x approaches 0": "b8686be4ed",
+"As x approaches negative infinity, cot-1 x approaches π": "b8686be4ed",
+"Range of sin-1 x + cos-1 x is a single point {π/2}": "b8686be4ed",
+"sin-1 x and csc-1 x always have the same sign as x": "b8686be4ed",
+"cos-1 x and sec-1 x are always non-negative in their PVB": "b8686be4ed",
+"Graph of sec-1 x has a gap between y = 0 and y = π at y = π/2": "b8686be4ed",
+"Principal value of sin-1(sin(2π/3)) is π/3, as 2π/3 is outside the PVB": "b8686be4ed",
+"Negative argument: tan-1(-x) = -tan-1 x for x in R": "b8686be4ed",
+"Negative argument: cot-1(-x) = π - cot-1 x for x in R": "b8686be4ed",
+"Complementary sum: tan-1 x + cot-1 x = π/2 for x in R": "b8686be4ed",
+"Substitution strategy: For sqrt(a^2 - x^2), use x = a sin θ or a cos θ": "b8686be4ed",
+"Substitution strategy: For sqrt(x^2 - a^2), use x = a sec θ or a csc θ": "b8686be4ed",
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 sin-1 x by putting x = sin θ": "b8686be4ed",
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 cos-1 x by putting x = cos θ": "b8686be4ed",
+"Simplification: tan-1((cos x - sin x)/(cos x + sin x)) = π/4 - x": "b8686be4ed",
+"Simplification: tan-1(sqrt((1-cos x)/(1+cos x))) = x/2 for x in (0, π)": "b8686be4ed",
+"Right triangle method: Convert any ITF to another using sides a, b, and sqrt(a^2+b^2)": "b8686be4ed",
+"Simplest form: Eliminate trigonometric operators using identities and proper domain substitutions": "b8686be4ed",
+"Equation solving: Convert different inverse functions to a single type (usually tan-1) to combine": "b8686be4ed",
+"Standard equation: sin-1(1-x) - 2 sin-1 x = π/2 usually implies checking x=0 or 1/2": "b8686be4ed",
+"Check validity: Always verify if solutions lie within the original function's domain and PVB": "b8686be4ed",
+"Evaluation of tan-1(x) + tan-1(y) when xy > 1 depends on signs of x, y": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"The range of f-1 is the restricted domain of the original function f": null,
+"The composite function f-1(f(x)) equals x within the restricted domain": null,
+"The composite function f(f-1(x)) equals x for all x in the function's range": null,
+"Restricting sine to [-π/2, π/2] makes it bijective with range [-1, 1]": null,
+"Secondary branches of sin-1 x include [π/2, 3π/2] and [-3π/2, -π/2]": null,
+"Secondary branches of cos-1 x include [π, 2π] and [-π, 0]": null,
+"The principal value branch of csc-1 x is [-π/2, π/2] - {0}": null,
+"csc-1 x is not defined at x = 0 because sin 0 = 0": null,
+"Restricting secant to [0, π] - {π/2} makes it bijective": null,
+"The principal value branch of sec-1 x is [0, π] - {π/2}": null,
+"sec-1 x is undefined for values between -1 and 1": null,
+"Restricting tangent to (-π/2, π/2) makes it bijective with range R": null,
+"The domain of tan-1 x is the set of all real numbers R": null,
+"Restricting cotangent to (0, π) makes it bijective with range R": null,
+"The domain of cot-1 x is the set of all real numbers R": null,
+"The principal value branch of cot-1 x is the open interval (0, π)": null,
+"cot-1 x is always positive within its principal value branch": null,
+"cos-1 x is a decreasing function on its domain [-1, 1]": null,
+"tan-1 x is an increasing function on its domain R": null,
+"cot-1 x is a decreasing function on its domain R": null,
+"sin-1 x and tan-1 x are odd functions: f(-x) = -f(x)": null,
+"cos-1 x and cot-1 x are neither even nor odd functions": null,
+"The point of intersection of y = sin-1 x and y = cos-1 x is (1/√2, π/4)": null,
+"As x approaches infinity, tan-1 x approaches π/2": null,
+"As x approaches negative infinity, tan-1 x approaches -π/2": null,
+"As x approaches infinity, cot-1 x approaches 0": null,
+"As x approaches negative infinity, cot-1 x approaches π": null,
+"Range of sin-1 x + cos-1 x is a single point {π/2}": null,
+"sin-1 x and csc-1 x always have the same sign as x": null,
+"cos-1 x and sec-1 x are always non-negative in their PVB": null,
+"Graph of sec-1 x has a gap between y = 0 and y = π at y = π/2": null,
+"Principal value of sin-1(sin(2π/3)) is π/3, as 2π/3 is outside the PVB": null,
+"Negative argument: tan-1(-x) = -tan-1 x for x in R": null,
+"Negative argument: cot-1(-x) = π - cot-1 x for x in R": null,
+"Complementary sum: tan-1 x + cot-1 x = π/2 for x in R": null,
+"Substitution strategy: For sqrt(a^2 - x^2), use x = a sin θ or a cos θ": null,
+"Substitution strategy: For sqrt(x^2 - a^2), use x = a sec θ or a csc θ": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53659/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_07_03_006.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_07_03_006.jpg",
+"title": "Trigonometric Substitution. Use the appropriate reference triangle to express the trigonometric functions evaluated at θ in terms of x . This figure has two rig",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 sin-1 x by putting x = sin θ": null,
+"Derivation step: sin-1(2x * sqrt(1-x^2)) = 2 cos-1 x by putting x = cos θ": null,
+"Simplification: tan-1((cos x - sin x)/(cos x + sin x)) = π/4 - x": null,
+"Simplification: tan-1(sqrt((1-cos x)/(1+cos x))) = x/2 for x in (0, π)": null,
+"Right triangle method: Convert any ITF to another using sides a, b, and sqrt(a^2+b^2)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53900/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_01_015.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_01_015.jpg",
+"title": "Vectors in the Plane. If you use the components of a vector to define a right triangle, the magnitude of the vector is the length of the triangle’s hypotenuse. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Simplest form: Eliminate trigonometric operators using identities and proper domain substitutions": null,
+"Equation solving: Convert different inverse functions to a single type (usually tan-1) to combine": null,
+"Standard equation: sin-1(1-x) - 2 sin-1 x = π/2 usually implies checking x=0 or 1/2": null,
+"Check validity: Always verify if solutions lie within the original function's domain and PVB": null,
+"Evaluation of tan-1(x) + tan-1(y) when xy > 1 depends on signs of x, y": null
+}
+}

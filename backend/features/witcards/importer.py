@@ -28,8 +28,9 @@ TONES = {None, "ink", "accent", "muted"}
 LIMITS = {"title": 70, "core": 60, "shortcut": 220, "insight": 220, "trap": 160, "example": 220}  # core in words, others in characters
 # Phase 59 (REQ-1250): witcard.v2 = v1 + an optional figure and example. v1 files and cards keep working unchanged.
 FORMATS = {"witcard.v1", "witcard.v2"}
-FIGURE_KINDS = {"free", "ai", "diagram", "kit"}  # Phase 61: "kit" = drawn by our Figure Kit from the card's spec
-FIGURE_KEYS = {"key", "kind", "credit", "licence", "source_url", "source", "labels", "w", "h", "family", "spec"}  # 60: + source, labels; 61: + size; 62 (iteration 89): + Kit family
+FIGURE_KINDS = {"free", "ai", "diagram", "kit", "owned"}  # 17 Dec: "owned" = a web image used with credit (owner-approved; kill-switchable)  # Phase 61: "kit" = drawn by our Figure Kit from the card's spec
+FIGURE_KEYS = {"key", "kind", "credit", "licence", "source_url", "source", "labels", "w", "h", "family", "spec",
+               "author", "image_url", "fetched", "lane", "score", "score_total", "why", "runner_up", "site", "owner", "tier", "page", "title"}  # 17 Dec: web-lane provenance + scores  # 60: + source, labels; 61: + size; 62 (iteration 89): + Kit family
 LIMITS_V3 = {"title": 70, "core": 130, "gist": 160, "shortcut": 220, "insight": 220, "trap": 180, "example": 560}  # witcard.v3 (the story slide scrolls)
 REQUIRED = ("id", "exams", "chapter_id", "subtopic_id", "title", "core", "shortcut", "insight", "ncert")
 
@@ -88,16 +89,21 @@ def check_figure(f) -> list[str]:
     if not isinstance(f, dict) or set(f) - FIGURE_KEYS:
         return ["figure has unknown fields"]
     errs = []
+    if f.get("kind") == "free" and f.get("licence") == "unknown / used with credit":
+        f["kind"] = "owned"  # a web image without a free licence is an owned one, used with credit (owner, 17 Dec)
+        f["credit"] = f"Image: {str(f.get('source') or 'web').split(' · ')[0]}, {f.get('source_url')}"
     if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,119}", str(f.get("key", ""))):
         errs.append("figure key missing or not allowed")
     if f.get("kind") not in FIGURE_KINDS:
         errs.append("figure kind must be free, ai, diagram or kit")
-    if any(len(str(f.get(k) or "")) > 200 for k in ("credit", "licence", "source_url")):
+    if len(str(f.get("licence") or "")) > 200 or len(str(f.get("credit") or "")) > (560 if f.get("kind") == "owned" else 200) or len(str(f.get("source_url") or "")) > 500:
         errs.append("figure credit, licence or source too long")
     if f.get("source_url") and not str(f["source_url"]).startswith("https://"):
         errs.append("figure source_url must be https")
     if f.get("kind") == "free" and not (f.get("licence") and f.get("source_url") and f.get("credit")):
         errs.append("a free figure needs its credit, licence and source_url")
+    if f.get("kind") == "owned" and not (f.get("credit") and f.get("source_url")):
+        errs.append("an owned figure needs its credit and source_url")
     if f.get("kind") == "ai" and not f.get("credit"):
         errs.append("an AI figure needs its credit")
     labels = f.get("labels") or []
@@ -134,8 +140,15 @@ def shrink_svg(svg: str) -> tuple[str, dict]:
     return svg, {k: _NUM.sub(lambda m: f"{float(m.group()):.1f}", d) for k, d in glyphs.items()}
 
 
+class LiveWitcardsWrite(RuntimeError):
+    """Root (iteration 93): raised when a test tries to write to the live witcards collection."""
+
+
 def import_cards(db_sync, cards: list[dict], replacing: set | None = None) -> dict:
     """Validates every card; imports the good ones by id (idempotent); returns each failure with id and reason."""
+    import os
+    if os.environ.get("PYTEST_CURRENT_TEST") and not str(getattr(db_sync, "name", "")).endswith("_pytest"):
+        raise LiveWitcardsWrite("tests may not import cards into the live witcards collection; use the <DB_NAME>_pytest database")
     idx = chapter_index()
     failures, good = [], []
     seen_ids, seen_titles = set(), set()
@@ -178,19 +191,55 @@ def import_cards(db_sync, cards: list[dict], replacing: set | None = None) -> di
 _cache: dict = {}
 
 
+_block_cache: dict = {"at": 0.0, "val": None}
+
+
+async def _blocked(db) -> dict:
+    """{keys, domains, sig} from `webimg_block`; re-read every 20 s so a takedown shows within seconds."""
+    import time
+    if _block_cache["val"] is None or time.time() - _block_cache["at"] > 20:
+        rows = await db["webimg_block"].find({"active": True}, {"_id": 1, "kind": 1}).to_list(None)
+        keys = {r["_id"] for r in rows if r.get("kind") == "image"}
+        doms = {r["_id"] for r in rows if r.get("kind") == "domain"}
+        _block_cache.update(at=time.time(), val={"keys": keys, "domains": doms, "sig": hashlib.sha256(",".join(sorted(keys | doms)).encode()).hexdigest()[:12]})
+    return _block_cache["val"]
+
+
+def _is_blocked(fig: dict, blocked: dict) -> bool:
+    from urllib.parse import urlparse
+    if fig.get("key") in blocked["keys"] or fig.get("source_url") in blocked["keys"] or fig.get("image_url") in blocked["keys"]:
+        return True
+    hosts = {urlparse(u).netloc.lower().removeprefix("www.") for u in (fig.get("source_url"), fig.get("image_url")) if u}
+    return any(h == d or h.endswith("." + d) for h in hosts for d in blocked["domains"])
+
+
+PUBLIC_FIG = ("key", "kind", "credit", "licence", "source_url", "source", "labels", "w", "h", "family", "spec", "author")
+
+
 async def _chapter_payload(chapter_id: str):
     db = get_db()
     # Phase 61: a retired card is hidden (kept, never deleted); its id lives on as an alias of the card that replaced it
-    docs = await db["witcards"].find({"links": chapter_id, "hidden": {"$ne": True}}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0, "hidden": 0}).to_list(None)
+    docs = await db["witcards"].find({"links": chapter_id, "hidden": {"$ne": True}}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0, "hidden": 0,
+                                                                                       "figure_history": 0, "figure_ai_retired": 0, "webimg_tried": 0, "example_prev": 0}).to_list(None)
+    blocked = await _blocked(db)  # owner (17 Dec): takedown kill switch, per image and per domain, no app update needed
     order = {t["id"].rsplit("-", 1)[1]: i for i, t in enumerate(chapter_index()[chapter_id]["subtopics"])}
     docs.sort(key=lambda d: (order.get(d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))
     glyphs: dict = {}
     for d in docs:
         d["subtopic_key"] = d["subtopic_id"].rsplit("-", 1)[1]
+        fig, prev = d.get("figure"), d.pop("figure_prev", None)
+        while fig and _is_blocked(fig, blocked):  # the next-best figure (the one it replaced), else none
+            fig, prev = prev, (prev or {}).get("_prev")
+        # 18 Dec: only what the app shows travels (no raw third-party image URL, fetch date, scores or lane)
+        d["figure"] = {k: v for k, v in fig.items() if k in PUBLIC_FIG} if fig else fig
+        if not fig:
+            d.pop("figure", None)
         if (d.get("figure") or {}).get("key"):  # Phase 60: v2 figure key -> the app's figure URL (long-cached)
             d["figure"]["url"] = f"/api/witcards/fig/{d['figure']['key']}"
         glyphs.update(d.pop("glyphs", None) or {})
-    sig = hashlib.sha256("".join(d["hash"] for d in docs).encode()).hexdigest()[:24]
+    # 18 Dec: figures change in place (web repass, unhide) without a new card hash, so the shown figure is part of the signature
+    sig = hashlib.sha256(("".join(d["hash"] + str((d.get("figure") or {}).get("key")) + str((d.get("figure") or {}).get("kind"))
+                                  + str([d.get(k) for k in ("title", "gist", "core", "example", "shortcut", "insight", "trap", "asked_in")]) for d in docs) + blocked["sig"]).encode()).hexdigest()[:24]
     if _cache.get(chapter_id, (None,))[0] != sig:
         body = chapter_body(chapter_id, docs, glyphs)
         _cache[chapter_id] = (sig, body, f'W/"{sig}"')
@@ -212,6 +261,29 @@ async def chapter_cards(chapter_id: str, if_none_match: Optional[str] = Header(N
     return Response(content=body, media_type="application/json", headers=headers)
 
 
+# Root (iteration 101): read-only view of retired cards so a reviewer can judge each retirement (NEET-plus grounding, dedup).
+_RETIRED_FIELDS = {"_id": 0, "id": 1, "title": 1, "gist": 1, "core": 1, "example": 1, "ncert": 1, "source": 1, "source_line": 1,
+                   "beyond_ncert": 1, "subtopic_id": 1, "hidden_reason": 1, "alias_of": 1}
+
+
+@router.get("/witcards/retired")
+async def retired_cards(chapter: str, reason: str = ""):
+    if chapter not in chapter_index():
+        return JSONResponse(status_code=404, content={"detail": "chapter not found"})
+    db = get_db()
+    q: dict = {"chapter_id": chapter, "hidden": True}
+    if reason:
+        q["hidden_reason"] = {"$regex": re.escape(reason), "$options": "i"}
+    docs = await db.witcards.find(q, _RETIRED_FIELDS).sort("id", 1).to_list(2000)
+    keep_ids = sorted({d["alias_of"] for d in docs if d.get("alias_of")})
+    keepers = {k["id"]: k for k in await db.witcards.find({"id": {"$in": keep_ids}}, {"_id": 0, "id": 1, "title": 1, "gist": 1, "hidden": 1}).to_list(2000)}
+    for d in docs:
+        k = keepers.get(d.get("alias_of") or "")
+        d["keeper"] = {"id": k["id"], "title": k.get("title"), "gist": k.get("gist"), "live": not k.get("hidden")} if k else None
+    return {"chapter": chapter, "count": len(docs), "cards": docs}
+
+
+
 @router.get("/witcards/fig/{key:path}")
 def figure_file(key: str):
     """Phase 60 (REQ-1265): a stored figure (WebP), immutable by its content hash, so it is cached for a year."""
@@ -229,6 +301,20 @@ def figure_file(key: str):
 
 
 _figs: dict = {}
+
+
+class IdsIn(BaseModel):
+    ids: list[str]
+
+
+@router.post("/witcards/resolve")
+async def resolve_ids(body: IdsIn):
+    """18 Dec: {old id: id of the live card that carries it now} for any renamed / retired ids among the given ones (guests too)."""
+    ids = list(dict.fromkeys(body.ids))[:2000]
+    out = {}
+    async for d in get_db()["witcards"].find({"aliases": {"$in": ids}, "hidden": {"$ne": True}}, {"id": 1, "aliases": 1}):
+        out.update({a: d["id"] for a in d["aliases"] if a in ids})
+    return {"map": out}
 
 
 @router.get("/witcards/counts")
@@ -257,7 +343,11 @@ async def my_marks(authorization: Optional[str] = Header(None)):
     if not acc:
         return JSONResponse(status_code=401, content={"detail": "Session ended"})
     doc = await db["witcard_marks"].find_one({"account_id": acc["_id"]}) or {}
-    return {"fav_cards": doc.get("fav_cards", []), "fav_chapters": doc.get("fav_chapters", []), "seen": doc.get("seen", [])}
+    fav = list(doc.get("fav_cards", []))
+    # 18 Dec: a star on a renamed / retired id comes back as the id of the card that carries it now (its alias), deduped
+    alias = {a: d["id"] async for d in db["witcards"].find({"aliases": {"$in": fav}, "hidden": {"$ne": True}}, {"id": 1, "aliases": 1}) for a in d["aliases"]} if fav else {}
+    fav = list(dict.fromkeys(alias.get(x, x) for x in fav))
+    return {"fav_cards": fav, "fav_chapters": doc.get("fav_chapters", []), "seen": doc.get("seen", [])}
 
 
 @router.put("/me/favourites")
@@ -303,6 +393,9 @@ if __name__ == "__main__":
     from pymongo import MongoClient
 
     from core.config import DB_NAME, MONGO_URL
+    if not str(DB_NAME).endswith("_pytest"):  # root (iteration 98): live Wit Cards content is written only in the preview
+        from features.witcards.engine.supervised import require_preview
+        require_preview("the Wit Cards importer")
     sdb = MongoClient(MONGO_URL)[DB_NAME]
     sdb["witcards"].create_index("id", unique=True)
     sdb["witcards"].create_index("links")

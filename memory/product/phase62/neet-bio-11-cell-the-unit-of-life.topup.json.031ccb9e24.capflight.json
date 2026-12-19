@@ -1,0 +1,127 @@
+{
+"specs": {
+"Mitochondria (1.0-4.1µm length) numbers vary based on a cell's physiological activity.": {
+"family": "mito",
+"length_um": 4.1,
+"diameter_um": 0.5,
+"caption": "Mitochondrion: 4.1µm length, 0.5µm diameter"
+},
+"Chloroplasts typically measure 5-10µm in length and 2-4µm in width.": {
+"family": "chloroplast",
+"length_um": 10.0,
+"width_um": 4.0,
+"caption": "Chloroplast: 10µm length, 4µm width"
+},
+"In the eukaryotic flagellum, central tubules are connected to each other by bridges.": {
+"family": "axoneme",
+"n_peripheral": 9,
+"n_central": 2,
+"caption": "Axoneme: 9+2 arrangement, central bridges"
+},
+"The interphase nucleus contains chromatin, the nuclear matrix, and one or more nucleoli.": {
+"family": "nucleus",
+"caption": "Interphase nucleus: chromatin and nucleoli"
+},
+"The grana within the plastid serve as the site for light reactions.": {
+"family": "chloroplast",
+"highlight": "grana",
+"caption": "Grana: site of light reactions in the chloroplast"
+},
+"The inner nuclear envelope membrane encloses the nucleoplasm and chromatin material.": {
+"family": "nucleus",
+"highlight": "inner_membrane",
+"caption": "Inner nuclear membrane and chromatin"
+},
+"All prokaryotes possess a cell wall surrounding the membrane, except for Mycoplasma.": {
+"family": "procyte",
+"highlight": "cell_wall",
+"caption": "Prokaryotic cell wall (absent in Mycoplasma)"
+},
+"Plasmids are small circular DNA molecules found outside the main genomic DNA.": {
+"family": "procyte",
+"highlight": "plasmid",
+"caption": "Plasmids: small circular extra-genomic DNA"
+},
+"The nucleus controls organelle activities and is central to heredity.": {
+"family": "nucleus",
+"caption": "Nucleus: hereditary and organelle control center"
+},
+"Mitochondria facilitate oxidative phosphorylation and the generation of ATP.": {
+"family": "mito",
+"caption": "Mitochondrion: oxidative phosphorylation and ATP"
+}
+},
+"report": {
+"template_planned": 47,
+"spec_written": 12,
+"code_ok": 12,
+"judged_ok": 10,
+"ideas": 55,
+"template_coverage_after": 0.182
+},
+"why": {
+"Mitochondria increase in number by dividing through fission.": "Shows mitochondrion structure instead of fission process.",
+"The inner membrane of the chloroplast is relatively less permeable than the outer.": "Shows general chloroplast structure instead of permeability focus."
+},
+"figplan": {
+"The detailed cell membrane structure was studied after the 1950s electron microscope advent.": "concept",
+"Human erythrocyte membranes are approximately 52 per cent protein and 40 per cent lipids.": "concept",
+"Mitochondria, chloroplasts, and peroxisomes are not part of the endomembrane system.": "concept",
+"Camillo Golgi (1898) first observed densely stained reticular structures near the nucleus.": "concept",
+"Golgi cisternae are arranged concentrically near the cell nucleus.": "concept",
+"The cis and trans faces of the Golgi are different but interconnected.": "concept",
+"In protists, food vacuoles form by the engulfment of food particles.": "concept",
+"Mitochondria are not easily visible under the microscope without specific staining.": "concept",
+"Mitochondria (1.0-4.1µm length) numbers vary based on a cell's physiological activity.": "mito",
+"Mitochondria increase in number by dividing through fission.": "concept",
+"Chloroplasts typically measure 5-10µm in length and 2-4µm in width.": "chloroplast",
+"The green alga Chlamydomonas contains only one chloroplast per cell.": "photo:Chlamydomonas",
+"Leaf mesophyll cells typically contain 20-40 chloroplasts per cell.": "concept",
+"The inner membrane of the chloroplast is relatively less permeable than the outer.": "concept",
+"Structural differences exist between prokaryotic bacterial flagella and eukaryotic flagella.": "concept",
+"In the eukaryotic flagellum, central tubules are connected to each other by bridges.": "axoneme",
+"Cilia and flagella emerge from basal bodies, which are centriole-like structures.": "axoneme",
+"The centrosome is an organelle typically containing two cylindrical centrioles.": "cardface",
+"Centrioles are surrounded by a cloud of amorphous pericentriolar materials.": "concept",
+"In a centrosome, the two centrioles are positioned perpendicular to each other.": "concept",
+"The organization of a centriole resembles that of a cartwheel.": "concept",
+"Centrioles consist of nine evenly spaced peripheral fibrils made of tubulin protein.": "concept",
+"Each peripheral fibril in the centriole structure is a triplet.": "concept",
+"In the centriole, adjacent peripheral triplets are linked together.": "concept",
+"The hub is the proteinaceous central portion of the centriole's proximal region.": "concept",
+"Proteinaceous radial spokes connect the central hub with the peripheral triplets.": "cardface",
+"Centrioles serve as the foundation for the basal body of cilia or flagella.": "concept",
+"Centrioles form spindle fibres, creating the spindle apparatus during animal cell division.": "concept",
+"The interphase nucleus contains chromatin, the nuclear matrix, and one or more nucleoli.": "nucleus",
+"Chromatin consists of nucleoprotein fibres that are highly extended and elaborate.": "concept",
+"The erythrocytes (red blood cells) of many mammals lack a nucleus.": "photo:human red blood cells",
+"Sieve tube cells in the vascular tissue of plants lack a nucleus.": "photo:sieve tube cells",
+"Cells active in protein synthesis possess larger and more numerous nucleoli.": "concept",
+"A single human cell contains a DNA thread approximately two metres long.": "concept",
+"Human DNA is distributed among forty-six chromosomes (twenty-three pairs).": "concept",
+"Centrosomes and centrioles form the basal body for cilia and flagella.": "cardface",
+"ER facilitates substance transport and synthesizes proteins, lipoproteins, and glycogen.": "concept",
+"The grana within the plastid serve as the site for light reactions.": "chloroplast",
+"The inner nuclear envelope membrane encloses the nucleoplasm and chromatin material.": "nucleus",
+"All prokaryotes possess a cell wall surrounding the membrane, except for Mycoplasma.": "procyte",
+"Plasmids are small circular DNA molecules found outside the main genomic DNA.": "procyte",
+"Plasmid DNA provides unique phenotypic traits, such as antibiotic resistance, to bacteria.": "concept",
+"Plasmid DNA is utilized to track bacterial transformation with foreign DNA.": "concept",
+"Gas vacuoles occur in blue-green, purple, and green photosynthetic bacteria.": "concept",
+"Viruses typically range in size from 0.02 to 0.2 μm.": "concept",
+"A typical eukaryotic cell comprises a cell membrane, nucleus, and cytoplasm.": "concept",
+"The nucleus controls organelle activities and is central to heredity.": "nucleus",
+"The cytoplasm serves as the main arena for cellular activities in plants and animals.": "concept",
+"Chemical reactions in the cytoplasm are essential for maintaining the cell's living state.": "concept",
+"White blood cells exhibit an amoeboid shape for their function.": "photo:white blood cells",
+"Columnar epithelial cells are characterized by being long and narrow.": "photo:columnar epithelial cells",
+"Nerve cells are distinguished by being long and branched.": "photo:nerve cell",
+"A tracheid is a type of cell that is characteristically elongated.": "photo:tracheid",
+"Mesophyll cells in leaves are typically round and oval in shape.": "photo:mesophyll cells",
+"Each cell organelle is designed to perform different but specific functions.": "concept",
+"Mitochondria facilitate oxidative phosphorylation and the generation of ATP.": "mito",
+"Matthias Schleiden, a German botanist, conducted extensive plant examinations in 1838.": "concept",
+"Schleiden observed that plants consist of different cells which form tissues.": "concept",
+"The electron microscope was necessary to reveal all structural details of the cell.": "concept"
+}
+}

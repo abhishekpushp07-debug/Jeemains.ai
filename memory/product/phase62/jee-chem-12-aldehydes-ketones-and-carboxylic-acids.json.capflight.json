@@ -1,0 +1,880 @@
+{
+"specs": {
+"IUPAC naming: Aldehydes use suffix -al; ketones use -one. Carboxyl carbon is always position 1.": {
+"family": "skeletal",
+"smiles": "CCCC=O",
+"name": "butanal"
+},
+"Rosenmund Reduction: Hydrogenation of acyl chlorides over Pd-BaSO4 catalyst to form aldehydes.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)Cl"
+],
+"products": [
+"CC=O"
+],
+"conditions": "H2, Pd-BaSO4",
+"caption": "Rosenmund Reduction of acetyl chloride to ethanal"
+},
+"Stephen Reaction: Reduction of nitriles with SnCl2/HCl to imine, followed by hydrolysis to aldehyde.": {
+"family": "scheme",
+"reactants": [
+"CC#N"
+],
+"products": [
+"CC=O"
+],
+"conditions": "1. SnCl2/HCl 2. H3O+",
+"caption": "Stephen Reaction: Nitrile reduction to aldehyde"
+},
+"Selective Reduction: DIBAL-H reduces nitriles and esters to aldehydes at low temperatures.": {
+"family": "scheme",
+"reactants": [
+"CCCC#N"
+],
+"products": [
+"CCCC=O"
+],
+"conditions": "DIBAL-H, 195K",
+"caption": "Selective reduction of nitriles using DIBAL-H"
+},
+"Etard Reaction: Toluene conversion to benzaldehyde using chromyl chloride (CrO2Cl2) in CS2.": {
+"family": "scheme",
+"reactants": [
+"Cc1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "CrO2Cl2, CS2",
+"caption": "Etard Reaction: Toluene to benzaldehyde"
+},
+"Chromic Oxide Oxidation: Toluene to benzaldehyde using CrO3 and acetic anhydride via benzylidene diacetate.": {
+"family": "scheme",
+"reactants": [
+"Cc1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "CrO3, (CH3CO)2O",
+"caption": "Oxidation of toluene via benzylidene diacetate"
+},
+"Side-chain Chlorination: Commercial benzaldehyde production via toluene chlorination to benzal chloride followed by hydrolysis.": {
+"family": "scheme",
+"reactants": [
+"Cc1ccccc1"
+],
+"products": [
+"ClC(Cl)c1ccccc1",
+"O=Cc1ccccc1"
+],
+"conditions": "1. Cl2, hv 2. H2O, 373K",
+"caption": "Commercial benzaldehyde via side-chain chlorination"
+},
+"Gatterman-Koch Reaction: Direct formylation of benzene to benzaldehyde using CO and HCl with AlCl3.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "CO, HCl, anh. AlCl3",
+"caption": "Gatterman-Koch Reaction: Formylation of benzene"
+},
+"Ketones from Acyl Chlorides: Reaction with dialkylcadmium (R2Cd) prepared from Grignard reagents and CdCl2.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)Cl",
+"CC[Cd]CC"
+],
+"products": [
+"CCC(=O)C"
+],
+"conditions": "Dry ether",
+"caption": "Ketone synthesis using dialkylcadmium"
+},
+"Friedel-Crafts Acylation: Treatment of benzene with acid chlorides and anhydrous AlCl3 to produce aryl ketones.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"CC(=O)Cl"
+],
+"products": [
+"CC(=O)c1ccccc1"
+],
+"conditions": "Anhydrous AlCl3",
+"caption": "Friedel-Crafts Acylation: Benzene to acetophenone"
+},
+"Boiling Points: Higher than hydrocarbons/ethers due to dipole-dipole interactions, but lower than alcohols.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 50,
+"max": 70
+},
+"y": {
+"label": "BP (K)",
+"min": 250,
+"max": 400
+},
+"curves": [
+{
+"fn": "5*x + 50",
+"label": "Aldehydes"
+},
+{
+"fn": "5*x + 100",
+"label": "Alcohols"
+}
+],
+"caption": "BP comparison: Alcohols vs Carbonyls"
+},
+"Aromatic Reactivity: Benzaldehyde is less reactive than propanal due to resonance-reduced carbonyl carbon electrophilicity.": {
+"family": "scheme",
+"reactants": [
+"O=Cc1ccccc1"
+],
+"products": [
+"[O-]C=C2C=CC=CC2"
+],
+"conditions": "Resonance",
+"caption": "Deactivation of benzaldehyde via resonance"
+},
+"Sodium Hydrogensulphite Addition: Forms white crystalline adducts; used for separation and purification of carbonyls.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"O=S(O)[O-].[Na+]"
+],
+"products": [
+"CC(O)S(=O)(=O)[O-].[Na+]"
+],
+"caption": "Formation of bisulphite addition product"
+},
+"Acetal Formation: Aldehydes react with two alcohol equivalents under dry HCl to form gem-dialkoxy acetals.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"CCO"
+],
+"products": [
+"CC(OCC)OCC"
+],
+"conditions": "Dry HCl",
+"caption": "Acetal formation from aldehyde and ethanol"
+},
+"Semicarbazone Formation: Reaction with semicarbazide occurs at the NH2 group not involved in resonance.": {
+"family": "skeletal",
+"smiles": "CC(C)=NNC(N)=O",
+"name": "acetone semicarbazone"
+},
+"Reduction to Alcohols: LiAlH4 or NaBH4 reduces aldehydes to primary and ketones to secondary alcohols.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=O"
+],
+"products": [
+"CC(O)C"
+],
+"conditions": "NaBH4",
+"caption": "Reduction of acetone to propan-2-ol"
+},
+"Clemmensen Reduction: Carbonyl group reduction to CH2 using zinc-amalgam and concentrated hydrochloric acid.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=O"
+],
+"products": [
+"CCC"
+],
+"conditions": "Zn-Hg / HCl",
+"caption": "Clemmensen Reduction of acetone to propane"
+},
+"Wolff-Kishner Reduction: Carbonyl to CH2 using hydrazine and KOH in ethylene glycol.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=O"
+],
+"products": [
+"CCC"
+],
+"conditions": "NH2NH2 / KOH",
+"caption": "Wolff-Kishner Reduction of acetone to propane"
+},
+"Aldehyde Oxidation: Easily oxidised to carboxylic acids by common and mild (Tollens, Fehling) reagents.": {
+"family": "scheme",
+"reactants": [
+"CC=O"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "Tollens reagent",
+"caption": "Oxidation of ethanal to ethanoic acid"
+},
+"Ketone Oxidation: Requires vigorous conditions; C-C bond cleavage yields mixture of shorter carboxylic acids.": {
+"family": "scheme",
+"reactants": [
+"CCC(=O)CC"
+],
+"products": [
+"CC(=O)O",
+"CCC(=O)O"
+],
+"conditions": "KMnO4 / H+",
+"caption": "Oxidative cleavage of pentan-3-one"
+},
+"Carboxyl Group: Carbonyl group bonded to a hydroxyl group; found in aliphatic and aromatic acids.": {
+"family": "skeletal",
+"smiles": "CC(=O)O",
+"name": "ethanoic acid"
+},
+"IUPAC Naming: Replace alkane ending -e with -oic acid; carboxyl carbon is C1.": {
+"family": "skeletal",
+"smiles": "CCCC(=O)O",
+"name": "butanoic acid"
+},
+"Dicarboxylic Acids: Named as alkanedioic acids (e.g., ethanedioic acid for oxalic acid).": {
+"family": "skeletal",
+"smiles": "OC(=O)C(=O)O",
+"name": "ethanedioic acid"
+},
+"Structure: Carboxyl carbon is sp2 hybridised, planar, with bond angles approximately 120°.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 1.2,
+"label": "C=O"
+},
+{
+"deg": 210,
+"mag": 1.0,
+"label": "C-OH"
+},
+{
+"deg": 330,
+"mag": 1.0,
+"label": "R"
+}
+],
+"caption": "Planar geometry of the carboxyl group"
+},
+"Alcohol Oxidation: Primary alcohols oxidised to acids by KMnO4 (alkaline) or Jones reagent (CrO3/H2SO4).": {
+"family": "scheme",
+"reactants": [
+"CCCO"
+],
+"products": [
+"CCC(=O)O"
+],
+"conditions": "KMnO4 / OH-",
+"caption": "Oxidation of propan-1-ol to propanoic acid"
+},
+"Alkylbenzene Oxidation: Vigorous KMnO4 oxidation converts any primary/secondary side chain to a -COOH group.": {
+"family": "scheme",
+"reactants": [
+"CCc1ccccc1"
+],
+"products": [
+"O=C(O)c1ccccc1"
+],
+"conditions": "KMnO4 / KOH",
+"caption": "Oxidation of ethylbenzene to benzoic acid"
+},
+"Nitrile Hydrolysis: Hydrolysis of nitriles via amides yields carboxylic acids (acid or base catalyst).": {
+"family": "scheme",
+"reactants": [
+"CC#N"
+],
+"products": [
+"CC(=O)N",
+"CC(=O)O"
+],
+"conditions": "H2O / H+",
+"caption": "Hydrolysis of nitriles to carboxylic acids"
+},
+"Grignard Carbonation: RMgX reacts with CO2 (dry ice) to form carboxylic acid salts.": {
+"family": "scheme",
+"reactants": [
+"C[Mg]Br",
+"O=C=O"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "1. Dry ether 2. H3O+",
+"caption": "Grignard reagent reaction with CO2"
+},
+"Acyl Halide Hydrolysis: Acid chlorides yield carboxylic acids rapidly with water or aqueous base.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)Cl"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "H2O",
+"caption": "Rapid hydrolysis of acetyl chloride"
+},
+"Anhydride Hydrolysis: Reaction with water yields one or two equivalents of carboxylic acid.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)OC(=O)C"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "H2O",
+"caption": "Hydrolysis of ethanoic anhydride"
+},
+"Ester Hydrolysis: Acidic hydrolysis gives acids; basic hydrolysis gives salts, then acids on acidification.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)OCC"
+],
+"products": [
+"CC(=O)O",
+"CCO"
+],
+"conditions": "H3O+",
+"caption": "Acidic hydrolysis of ethyl ethanoate"
+},
+"Boiling Points: Exceptionally high due to extensive intermolecular hydrogen bonding forming stable dimers.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 40,
+"max": 100
+},
+"y": {
+"label": "BP (K)",
+"min": 350,
+"max": 500
+},
+"curves": [
+{
+"fn": "2*x + 280",
+"label": "Carboxylic Acids"
+}
+],
+"caption": "High boiling points due to intermolecular H-bonding"
+},
+"Solubility: C1-C4 acids are water-miscible; solubility drops as hydrophobic alkyl chain length increases.": {
+"family": "graph",
+"x": {
+"label": "Carbon Count",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Solubility",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100 * exp(-0.8*x)",
+"label": "Miscibility"
+}
+],
+"caption": "Solubility decrease with increasing alkyl chain length"
+},
+"Inductive Effect (EWG): Groups like -F, -Cl, -NO2 increase acidity by stabilising the carboxylate anion.": {
+"family": "skeletal",
+"smiles": "FCC(=O)O",
+"name": "fluoroethanoic acid (stronger acid)"
+},
+"Inductive Effect (EDG): Alkyl groups decrease acidity by destabilising the conjugate base.": {
+"family": "skeletal",
+"smiles": "CCC(=O)O",
+"name": "propanoic acid (weaker than acetic)"
+},
+"Anhydride Formation: Dehydration of two acid molecules by heating with P2O5 or conc. H2SO4.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"CC(=O)O"
+],
+"products": [
+"CC(=O)OC(=O)C"
+],
+"conditions": "P2O5, heat",
+"caption": "Anhydride formation from ethanoic acid"
+},
+"Esterification Mechanism: Acid-catalysed nucleophilic acyl substitution; OH from acid and H from alcohol removed.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"CCO"
+],
+"products": [
+"CC(=O)OCC"
+],
+"conditions": "H2SO4",
+"caption": "Esterification of acetic acid and ethanol"
+},
+"Halogenation (HVZ): Carboxylic acids with alpha-hydrogens are halogenated at alpha-carbon by X2/Red Phosphorus.": {
+"family": "scheme",
+"reactants": [
+"CCC(=O)O",
+"ClCl"
+],
+"products": [
+"CC(Cl)C(=O)O"
+],
+"conditions": "Red P",
+"caption": "HVZ Reaction: α-chlorination of propanoic acid"
+},
+"Amide Formation: Reaction with NH3 yields ammonium salt, which dehydrates to amide upon heating.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"N"
+],
+"products": [
+"CC(=O)N"
+],
+"conditions": "Heat",
+"caption": "Amide formation from ethanoic acid and ammonia"
+},
+"Selective Reduction: Diborane reduces -COOH to primary alcohols without affecting esters or nitro groups.": {
+"family": "scheme",
+"reactants": [
+"O=C(O)CCCCC(=O)OCC"
+],
+"products": [
+"OCCCCC(=O)OCC"
+],
+"conditions": "B2H6",
+"caption": "Selective reduction of -COOH over ester"
+},
+"Decarboxylation: Heating sodium salts with sodalime (NaOH:CaO, 3:1) removes CO2 to form alkanes.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)[O-].[Na+]",
+"O.[Na+]"
+],
+"products": [
+"C",
+"O=C([O-])[O-]"
+],
+"conditions": "CaO, heat",
+"caption": "Decarboxylation of sodium acetate to methane"
+},
+"Diborane Utility: Preferred over LiAlH4 for reducing acids when sensitive ester groups are present.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O"
+],
+"products": [
+"CCO"
+],
+"conditions": "B2H6",
+"caption": "Reduction of ethanoic acid to ethanol"
+},
+"Carbonyl polarity: Dipole moment arises from oxygen's electronegativity and resonance-stabilised dipolar structure.": {
+"family": "skeletal",
+"resonance": [
+"C=O",
+"[C+]-[O-]"
+],
+"name": "Carbonyl Polarity",
+"caption": "Resonance structures showing carbonyl polarity."
+},
+"Hydration of Alkynes: Ethyne gives acetaldehyde; higher alkynes give ketones via Hg2+/H2SO4 catalyst.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"O"
+],
+"products": [
+"CC=O"
+],
+"conditions": "Hg2+, H2SO4",
+"caption": "Hydration of ethyne to acetaldehyde."
+},
+"Cyclic Ketals: Ketones react with ethylene glycol to form stable cyclic products in acid.": {
+"family": "skeletal",
+"smiles": "CC1(C)OCCO1",
+"name": "Cyclic Ketal",
+"caption": "Structure of a stable cyclic ketal."
+},
+"Benzaldehyde: Widely used in perfumery and the synthetic dye industry for aromatic scents.": {
+"family": "skeletal",
+"smiles": "c1ccccc1C=O",
+"name": "Benzaldehyde",
+"caption": "Molecular structure of benzaldehyde."
+},
+"Acetone: Excellent industrial solvent and the primary ingredient in nail polish removers.": {
+"family": "skeletal",
+"smiles": "CC(C)=O",
+"name": "Acetone",
+"caption": "Molecular structure of acetone."
+},
+"Flavorings: Naturally occurring vanillin (vanilla) and cinnamaldehyde (cinnamon) are widely used in food.": {
+"family": "skeletal",
+"smiles": "O=Cc1ccc(O)c(OC)c1",
+"name": "Vanillin",
+"caption": "Chemical structure of vanillin."
+},
+"Fragrant Ketones: Many complex ketones like camphor are used for medicinal and aromatic properties.": {
+"family": "skeletal",
+"smiles": "CC1(C)C2CCC1(C)C(=O)C2",
+"name": "Camphor",
+"caption": "Chemical structure of camphor."
+},
+"Fatty Acids: Higher aliphatic carboxylic acids (C12-C18) found in natural fats as glycerol esters.": {
+"family": "skeletal",
+"smiles": "CCCCCCCCCCCC(=O)O",
+"name": "Lauric Acid",
+"caption": "Lauric acid, a representative fatty acid."
+},
+"Acidity Test: Carboxylic acids evolve CO2 with NaHCO3, distinguishing them from most phenols.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"OC(=O)[O-]"
+],
+"products": [
+"CC(=O)[O-]",
+"O=C=O",
+"O"
+],
+"caption": "Acidity test using sodium bicarbonate."
+},
+"Resonance Stability: Carboxylate ion is highly stable due to two equivalent structures on electronegative oxygens.": {
+"family": "skeletal",
+"resonance": [
+"CC(=O)[O-]",
+"CC([O-])=O"
+],
+"caption": "Equivalent resonance of carboxylate ion."
+},
+"Methanoic Acid (Plating): Utilized in electroplating baths to maintain pH and finish quality.": {
+"family": "skeletal",
+"smiles": "C(=O)O",
+"name": "Methanoic Acid",
+"caption": "Structure of methanoic (formic) acid."
+},
+"Ethanoic Acid (Solvent): Widely used as a polar protic solvent in industrial chemical reactions.": {
+"family": "skeletal",
+"smiles": "CC(=O)O",
+"name": "Ethanoic Acid",
+"caption": "Structure of ethanoic (acetic) acid."
+},
+"Hexanedioic Acid (Nylon): Dicarboxylic acid monomer for the production of Nylon-6,6 polymer.": {
+"family": "skeletal",
+"smiles": "OC(=O)CCCCC(=O)O",
+"name": "Adipic Acid",
+"caption": "Adipic acid monomer for Nylon-6,6."
+},
+"Benzoic Acid Esters: Utilised as fragrance components in the luxury perfumery industry.": {
+"family": "skeletal",
+"smiles": "COC(=O)c1ccccc1",
+"name": "Methyl Benzoate",
+"caption": "Structure of methyl benzoate perfume ester."
+},
+"Sodium Benzoate: Highly effective food preservative preventing microbial growth in juices and pickles.": {
+"family": "skeletal",
+"smiles": "[Na+].[O-]C(=O)c1ccccc1",
+"name": "Sodium Benzoate",
+"caption": "Sodium benzoate as a food preservative."
+},
+"Higher Fatty Acids (Detergents): Precursors for synthetic detergents and laundry cleaning agents.": {
+"family": "skeletal",
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)[O-].[Na+]",
+"name": "Sodium Stearate",
+"caption": "Sodium stearate, a common soap molecule."
+},
+"Phthalic Acid: Used in the synthesis of plasticizers to increase flexibility in polymers.": {
+"family": "skeletal",
+"smiles": "c1ccc(C(=O)O)c(C(=O)O)c1",
+"name": "Phthalic Acid",
+"caption": "Structure of phthalic acid plasticizer."
+},
+"Aspirin Synthesis: Salicylic acid is the starting material for acetylsalicylic acid manufacture.": {
+"family": "scheme",
+"reactants": [
+"Oc1ccccc1C(=O)O",
+"CC(=O)OC(=O)C"
+],
+"products": [
+"CC(=O)Oc1ccccc1C(=O)O",
+"CC(=O)O"
+],
+"conditions": "H2SO4",
+"caption": "Commercial synthesis of aspirin."
+},
+"Citric Acid: Used for acidity regulation and sour flavouring in beverages and candies.": {
+"family": "skeletal",
+"smiles": "OC(CC(=O)O)(CC(=O)O)C(=O)O",
+"name": "Citric Acid",
+"caption": "Structure of citric acid."
+},
+"Lactic Acid: Applied in food industry as a preservative and flavouring in dairy products.": {
+"family": "skeletal",
+"smiles": "CC(O)C(=O)O",
+"name": "Lactic Acid",
+"caption": "Structure of lactic acid."
+},
+"Oxalic Acid: Used in laundry for removing ink and rust stains from fabrics.": {
+"family": "skeletal",
+"smiles": "OC(=O)C(=O)O",
+"name": "Oxalic Acid",
+"caption": "Structure of oxalic acid."
+},
+"Formic Acid Speciality: Uniquely reduces Tollens’ reagent due to presence of aldehyde-like H-CO group.": {
+"family": "scheme",
+"reactants": [
+"C(=O)O",
+"[NH3][Ag+][NH3]"
+],
+"products": [
+"O=C=O",
+"[Ag]"
+],
+"caption": "Formic acid reduction of silver ions."
+},
+"Nucleophilic Addition: Nu- attacks sp2 carbon perpendicularly, forming a tetrahedral sp3 alkoxide intermediate.": {
+"family": "scheme",
+"reactants": [
+"[OH-]",
+"CC=O"
+],
+"products": [
+"CC([O-])O"
+],
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+1
+]
+],
+[
+[
+1,
+1,
+2
+],
+[
+1,
+2
+]
+]
+],
+"caption": "Nucleophilic attack on the sp2 carbonyl carbon"
+},
+"Cyanohydrin Formation: HCN addition is base-catalysed, generating CN- as a strong attacking nucleophile.": {
+"family": "scheme",
+"reactants": [
+"[C-]#N",
+"CC=O"
+],
+"products": [
+"CC([O-])C#N"
+],
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+1
+]
+],
+[
+[
+1,
+1,
+2
+],
+[
+1,
+2
+]
+]
+],
+"conditions": "Base",
+"caption": "Cyanohydrin formation: nucleophilic attack by CN-"
+},
+"Ammonia Derivatives: Reversible acid-catalysed addition-elimination forming >C=N-Z (imines, oximes, hydrazones).": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"NO"
+],
+"products": [
+"CC=NO"
+],
+"conditions": "H+",
+"caption": "Acid-catalyzed formation of an oxime"
+},
+"2,4-DNP Test: Brady’s reagent forms yellow/orange/red precipitates, identifying aldehydes and ketones.": {
+"family": "skeletal",
+"smiles": "CC(C)=NNc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
+"name": "Acetone 2,4-dinitrophenylhydrazone"
+},
+"Tollens’ Test: Ammoniacal silver nitrate forms a silver mirror with aldehydes; ketones do not react.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"[Ag+]"
+],
+"products": [
+"CC(=O)[O-]",
+"[Ag]"
+],
+"conditions": "NH3, OH-",
+"caption": "Tollens' test: Oxidation of aldehyde to carboxylate"
+},
+"Fehling’s Test: Aliphatic aldehydes give red-brown Cu2O precipitate; aromatic aldehydes and ketones fail.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"[Cu+2]"
+],
+"products": [
+"CC(=O)[O-]",
+"[Cu]O[Cu]"
+],
+"conditions": "OH-",
+"caption": "Fehling's test: Aliphatic aldehyde forming Cu2O"
+},
+"Formalin: 40% aqueous formaldehyde used for preserving biological specimens and in leather tanning.": {
+"family": "skeletal",
+"smiles": "C=O",
+"name": "Formaldehyde"
+},
+"Ethanal Synthesis: Major industrial precursor for acetic acid, ethyl acetate, and pharmaceutical drugs.": {
+"family": "skeletal",
+"smiles": "CC=O",
+"name": "Ethanal"
+},
+"Substituent Order: Acidity increases: Ph < I < Br < Cl < F < CN < NO2 < CF3.": {
+"family": "inductive",
+"group": "NO2",
+"effect": "-I"
+}
+},
+"report": {
+"template_planned": 57,
+"spec_written": 57,
+"code_ok": 50,
+"judged_ok": 73,
+"ideas": 92,
+"template_coverage_after": 0.793,
+"second_pass_added": 31
+},
+"why": {
+"Carbonyl structure: sp2 hybridised carbon, trigonal planar geometry, with bond angles approximately 120°.": "Geometry axes and labels do not correctly show trigonal planar structure.",
+"Carbonyl polarity: Dipole moment arises from oxygen's electronegativity and resonance-stabilised dipolar structure.": "Resonance structure is chemically incorrect with wrong carbon valency.",
+"Vapour Phase Dimers: Most carboxylic acids exist as dimers even in vapour or aprotic solvents.": "Hydrogen bonds between the two molecules are missing.",
+"Tollens’ Test: Ammoniacal silver nitrate forms a silver mirror with aldehydes; ketones do not react.": "Incorrect chemical formula and structure for Tollens' test reaction.",
+"Formalin: 40% aqueous formaldehyde used for preserving biological specimens and in leather tanning.": "Incorrect diagram, shows two parallel lines instead of formaldehyde.",
+"Ethanal Synthesis: Major industrial precursor for acetic acid, ethyl acetate, and pharmaceutical drugs.": "Incorrect molecular structure representation for ethanal."
+},
+"figplan": {
+"IUPAC naming: Aldehydes use suffix -al; ketones use -one. Carboxyl carbon is always position 1.": "skeletal",
+"Carbonyl structure: sp2 hybridised carbon, trigonal planar geometry, with bond angles approximately 120°.": "photo:Formaldehyde ball-and-stick model",
+"Carbonyl polarity: Dipole moment arises from oxygen's electronegativity and resonance-stabilised dipolar structure.": "skeletal",
+"Rosenmund Reduction: Hydrogenation of acyl chlorides over Pd-BaSO4 catalyst to form aldehydes.": "scheme",
+"Stephen Reaction: Reduction of nitriles with SnCl2/HCl to imine, followed by hydrolysis to aldehyde.": "scheme",
+"Selective Reduction: DIBAL-H reduces nitriles and esters to aldehydes at low temperatures.": "scheme",
+"Etard Reaction: Toluene conversion to benzaldehyde using chromyl chloride (CrO2Cl2) in CS2.": "scheme",
+"Chromic Oxide Oxidation: Toluene to benzaldehyde using CrO3 and acetic anhydride via benzylidene diacetate.": "scheme",
+"Side-chain Chlorination: Commercial benzaldehyde production via toluene chlorination to benzal chloride followed by hydrolysis.": "scheme",
+"Gatterman-Koch Reaction: Direct formylation of benzene to benzaldehyde using CO and HCl with AlCl3.": "scheme",
+"Ketones from Acyl Chlorides: Reaction with dialkylcadmium (R2Cd) prepared from Grignard reagents and CdCl2.": "scheme",
+"Friedel-Crafts Acylation: Treatment of benzene with acid chlorides and anhydrous AlCl3 to produce aryl ketones.": "scheme",
+"Hydration of Alkynes: Ethyne gives acetaldehyde; higher alkynes give ketones via Hg2+/H2SO4 catalyst.": "scheme",
+"States: Methanal is gas; ethanal is volatile liquid; others are liquids or solids.": "concept",
+"Boiling Points: Higher than hydrocarbons/ethers due to dipole-dipole interactions, but lower than alcohols.": "graph",
+"Boiling Point Trend: Propan-1-ol (370K) > Acetone (329K) > Propanal (322K) > Methoxyethane (281K) > n-Butane (273K).": "concept",
+"Solubility: Lower members (C1-C3) are water-miscible via hydrogen bonding; solubility decreases with chain length.": "concept",
+"Odour: Pungent smells in lower aldehydes transition to fragrant scents in higher molecules/perfumes.": "photo:Cinnamaldehyde in cinnamon sticks",
+"Nucleophilic Addition: Nu- attacks sp2 carbon perpendicularly, forming a tetrahedral sp3 alkoxide intermediate.": "scheme",
+"Reactivity: Aldehydes are more reactive than ketones due to less steric hindrance and inductive effects.": "concept",
+"Aromatic Reactivity: Benzaldehyde is less reactive than propanal due to resonance-reduced carbonyl carbon electrophilicity.": "scheme",
+"Cyanohydrin Formation: HCN addition is base-catalysed, generating CN- as a strong attacking nucleophile.": "scheme",
+"Sodium Hydrogensulphite Addition: Forms white crystalline adducts; used for separation and purification of carbonyls.": "scheme",
+"Acetal Formation: Aldehydes react with two alcohol equivalents under dry HCl to form gem-dialkoxy acetals.": "scheme",
+"Cyclic Ketals: Ketones react with ethylene glycol to form stable cyclic products in acid.": "skeletal",
+"Ammonia Derivatives: Reversible acid-catalysed addition-elimination forming >C=N-Z (imines, oximes, hydrazones).": "scheme",
+"2,4-DNP Test: Brady’s reagent forms yellow/orange/red precipitates, identifying aldehydes and ketones.": "skeletal",
+"Semicarbazone Formation: Reaction with semicarbazide occurs at the NH2 group not involved in resonance.": "skeletal",
+"Reduction to Alcohols: LiAlH4 or NaBH4 reduces aldehydes to primary and ketones to secondary alcohols.": "scheme",
+"Clemmensen Reduction: Carbonyl group reduction to CH2 using zinc-amalgam and concentrated hydrochloric acid.": "scheme",
+"Wolff-Kishner Reduction: Carbonyl to CH2 using hydrazine and KOH in ethylene glycol.": "scheme",
+"Aldehyde Oxidation: Easily oxidised to carboxylic acids by common and mild (Tollens, Fehling) reagents.": "scheme",
+"Tollens’ Test: Ammoniacal silver nitrate forms a silver mirror with aldehydes; ketones do not react.": "scheme",
+"Fehling’s Test: Aliphatic aldehydes give red-brown Cu2O precipitate; aromatic aldehydes and ketones fail.": "scheme",
+"Ketone Oxidation: Requires vigorous conditions; C-C bond cleavage yields mixture of shorter carboxylic acids.": "scheme",
+"Haloform Reaction: Methyl ketones react with X2/NaOH to form haloform (CHX3) and carboxylate salt.": "concept",
+"Formalin: 40% aqueous formaldehyde used for preserving biological specimens and in leather tanning.": "skeletal",
+"Bakelite: Methanal used in industrial synthesis of phenol-formaldehyde resins for plastics.": "photo:plastic radio",
+"Ethanal Synthesis: Major industrial precursor for acetic acid, ethyl acetate, and pharmaceutical drugs.": "skeletal",
+"Benzaldehyde: Widely used in perfumery and the synthetic dye industry for aromatic scents.": "skeletal",
+"Acetone: Excellent industrial solvent and the primary ingredient in nail polish removers.": "skeletal",
+"Flavorings: Naturally occurring vanillin (vanilla) and cinnamaldehyde (cinnamon) are widely used in food.": "skeletal",
+"Fragrant Ketones: Many complex ketones like camphor are used for medicinal and aromatic properties.": "skeletal",
+"Carboxyl Group: Carbonyl group bonded to a hydroxyl group; found in aliphatic and aromatic acids.": "skeletal",
+"Common Suffixes: -ic acid names derived from Latin/Greek sources (Formica: ant; Acetum: vinegar).": "concept",
+"IUPAC Naming: Replace alkane ending -e with -oic acid; carboxyl carbon is C1.": "skeletal",
+"Dicarboxylic Acids: Named as alkanedioic acids (e.g., ethanedioic acid for oxalic acid).": "skeletal",
+"Structure: Carboxyl carbon is sp2 hybridised, planar, with bond angles approximately 120°.": "vectors",
+"Resonance: Carboxyl carbon is less electrophilic than carbonyl carbon due to delocalisation from oxygen.": "concept",
+"Fatty Acids: Higher aliphatic carboxylic acids (C12-C18) found in natural fats as glycerol esters.": "skeletal",
+"Alcohol Oxidation: Primary alcohols oxidised to acids by KMnO4 (alkaline) or Jones reagent (CrO3/H2SO4).": "scheme",
+"Alkylbenzene Oxidation: Vigorous KMnO4 oxidation converts any primary/secondary side chain to a -COOH group.": "scheme",
+"Nitrile Hydrolysis: Hydrolysis of nitriles via amides yields carboxylic acids (acid or base catalyst).": "scheme",
+"Grignard Carbonation: RMgX reacts with CO2 (dry ice) to form carboxylic acid salts.": "scheme",
+"Ascending Series: Grignard and nitrile methods increase carbon chain length by one from alkyl halides.": "concept",
+"Acyl Halide Hydrolysis: Acid chlorides yield carboxylic acids rapidly with water or aqueous base.": "scheme",
+"Anhydride Hydrolysis: Reaction with water yields one or two equivalents of carboxylic acid.": "scheme",
+"Ester Hydrolysis: Acidic hydrolysis gives acids; basic hydrolysis gives salts, then acids on acidification.": "scheme",
+"Boiling Points: Exceptionally high due to extensive intermolecular hydrogen bonding forming stable dimers.": "graph",
+"Vapour Phase Dimers: Most carboxylic acids exist as dimers even in vapour or aprotic solvents.": "photo:Acetic acid dimer structure",
+"Solubility: C1-C4 acids are water-miscible; solubility drops as hydrophobic alkyl chain length increases.": "graph",
+"Acidity Test: Carboxylic acids evolve CO2 with NaHCO3, distinguishing them from most phenols.": "scheme",
+"Acid Strength: Smaller pKa signifies stronger acid; mineral acids > carboxylic acids > phenols > alcohols.": "concept",
+"Resonance Stability: Carboxylate ion is highly stable due to two equivalent structures on electronegative oxygens.": "skeletal",
+"Inductive Effect (EWG): Groups like -F, -Cl, -NO2 increase acidity by stabilising the carboxylate anion.": "skeletal",
+"Inductive Effect (EDG): Alkyl groups decrease acidity by destabilising the conjugate base.": "skeletal",
+"Substituent Order: Acidity increases: Ph < I < Br < Cl < F < CN < NO2 < CF3.": "inductive",
+"Anhydride Formation: Dehydration of two acid molecules by heating with P2O5 or conc. H2SO4.": "scheme",
+"Esterification Mechanism: Acid-catalysed nucleophilic acyl substitution; OH from acid and H from alcohol removed.": "scheme",
+"Halogenation (HVZ): Carboxylic acids with alpha-hydrogens are halogenated at alpha-carbon by X2/Red Phosphorus.": "scheme",
+"Amide Formation: Reaction with NH3 yields ammonium salt, which dehydrates to amide upon heating.": "scheme",
+"Selective Reduction: Diborane reduces -COOH to primary alcohols without affecting esters or nitro groups.": "scheme",
+"Decarboxylation: Heating sodium salts with sodalime (NaOH:CaO, 3:1) removes CO2 to form alkanes.": "scheme",
+"Methanoic Acid (Rubber): Crucial for coagulating latex in the natural rubber industry.": "photo:rubber tapping",
+"Methanoic Acid (Textiles): Used extensively in the textile dyeing and printing industries.": "photo:dyed fabric",
+"Methanoic Acid (Tanning): Applied in leather processing for deliming and tanning operations.": "photo:leather belt",
+"Methanoic Acid (Plating): Utilized in electroplating baths to maintain pH and finish quality.": "skeletal",
+"Ethanoic Acid (Solvent): Widely used as a polar protic solvent in industrial chemical reactions.": "skeletal",
+"Ethanoic Acid (Food): Sold as vinegar (4-8% solution) for food preservation and seasoning.": "photo:vinegar bottle",
+"Hexanedioic Acid (Nylon): Dicarboxylic acid monomer for the production of Nylon-6,6 polymer.": "skeletal",
+"Benzoic Acid Esters: Utilised as fragrance components in the luxury perfumery industry.": "skeletal",
+"Sodium Benzoate: Highly effective food preservative preventing microbial growth in juices and pickles.": "skeletal",
+"Higher Fatty Acids: Used in large-scale manufacturing of soaps through saponification of fats.": "photo:soap bar",
+"Higher Fatty Acids (Detergents): Precursors for synthetic detergents and laundry cleaning agents.": "skeletal",
+"Phthalic Acid: Used in the synthesis of plasticizers to increase flexibility in polymers.": "skeletal",
+"Aspirin Synthesis: Salicylic acid is the starting material for acetylsalicylic acid manufacture.": "scheme",
+"Tartaric Acid: Essential ingredient in baking powder to provide leavening action.": "concept",
+"Citric Acid: Used for acidity regulation and sour flavouring in beverages and candies.": "skeletal",
+"Lactic Acid: Applied in food industry as a preservative and flavouring in dairy products.": "skeletal",
+"Oxalic Acid: Used in laundry for removing ink and rust stains from fabrics.": "skeletal",
+"Formic Acid Speciality: Uniquely reduces Tollens’ reagent due to presence of aldehyde-like H-CO group.": "scheme",
+"Diborane Utility: Preferred over LiAlH4 for reducing acids when sensitive ester groups are present.": "scheme"
+}
+}

@@ -1,0 +1,1006 @@
+{
+"specs": {
+"Variegated leaf experiments demonstrate that photosynthesis only occurs in green, chlorophyll-containing regions.": {
+"family": "halfleaf",
+"kind": "chlorophyll"
+},
+"Joseph Priestley (1770) revealed that green plants play an essential role in air purification.": {
+"family": "belljar"
+},
+"T.W. Engelmann used split spectral light and aerobic bacteria to detect oxygen evolution sites.": {
+"family": "spectrum"
+},
+"The first action spectrum showed maximum photosynthesis in blue and red light regions.": {
+"family": "spectrum"
+},
+"The chloroplast contains a membranous system (grana, stroma lamellae) and a fluid stroma.": {
+"family": "chloroplast",
+"highlight": "stroma"
+},
+"Paper chromatography reveals leaf color is produced by chlorophyll a, b, xanthophylls, and carotenoids.": {
+"family": "chromato"
+},
+"Chlorophyll a appears bright or blue-green and is the chief photosynthetic pigment.": {
+"family": "chromato"
+},
+"The photochemical phase involves light absorption, water splitting, oxygen release, and ATP/NADPH formation.": {
+"family": "zscheme",
+"kind": "noncyclic"
+},
+"Z-scheme: The characteristic shape formed by arranging electron carriers on a redox potential scale.": {
+"family": "zscheme",
+"kind": "noncyclic"
+},
+"Water splitting continuously replaces electrons removed from the PS II reaction center.": {
+"family": "zscheme",
+"kind": "noncyclic"
+},
+"Photolysis reaction: 2H2O → 4H+ + O2 + 4e-, releasing oxygen as a byproduct.": {
+"family": "zscheme",
+"kind": "noncyclic"
+},
+"The water-splitting complex is physically located on the inner side of the thylakoid membrane.": {
+"family": "chemiosmosis"
+},
+"Cyclic photophosphorylation occurs when only PS I is functional, circulating electrons through the ETS.": {
+"family": "zscheme",
+"kind": "cyclic"
+},
+"Stroma lamellae lack PS II and NADP reductase, facilitating only cyclic ATP production.": {
+"family": "zscheme",
+"kind": "cyclic"
+},
+"Cyclic flow is triggered when only light wavelengths beyond 680nm are available.": {
+"family": "zscheme",
+"kind": "cyclic"
+},
+"Proton gradient factor 3: NADP reductase consumes stroma-side protons to reduce NADP+.": {
+"family": "chemiosmosis"
+},
+"The biosynthetic phase uses light reaction products (ATP, NADPH) to convert CO2 into sugars.": {
+"family": "calvin",
+"co2": 6
+},
+"The first stable product of the C3 pathway is 3-phosphoglyceric acid (PGA).": {
+"family": "calvin",
+"co2": 1
+},
+"C4 plants produce oxaloacetic acid (OAA), a 4-carbon acid, as their first stable intermediate.": {
+"family": "c4"
+},
+"The primary CO2 acceptor is ribulose-1,5-bisphosphate (RuBP), a 5-carbon ketose sugar.": {
+"family": "calvin",
+"co2": 1
+},
+"The Calvin cycle (C3 pathway) operates in all photosynthetic plants, including C4 species.": {
+"family": "calvin",
+"co2": 1
+},
+"Carboxylation: RuBP and CO2 form two 3-PGA molecules, catalyzed by the enzyme RuBisCO.": {
+"family": "calvin",
+"co2": 1
+},
+"RuBisCO's name reflects its ability to catalyze both carboxylation and oxygenation reactions.": {
+"family": "photoresp"
+},
+"Reduction: Requires 2 ATP and 2 NADPH per CO2 molecule to form triose phosphate.": {
+"family": "calvin",
+"co2": 1
+},
+"Regeneration: One ATP is consumed to regenerate RuBP, ensuring cycle continuity.": {
+"family": "calvin",
+"co2": 1
+},
+"Glucose formation requires 6 turns of the Calvin cycle and 6 CO2 molecules.": {
+"family": "calvin",
+"co2": 6
+},
+"Total cost for one glucose: 18 ATP and 12 NADPH are consumed.": {
+"family": "calvin",
+"co2": 6
+},
+"Cyclic photophosphorylation likely provides the extra ATP needed to reach the 3:2 ATP:NADPH ratio.": {
+"family": "zscheme",
+"kind": "cyclic"
+},
+"Decarboxylation in bundle sheath cells releases CO2 for the Calvin cycle and 3C pyruvate.": {
+"family": "c4"
+},
+"Pyruvate returns to the mesophyll and uses ATP to regenerate the PEP acceptor.": {
+"family": "c4"
+},
+"Spatial separation: C4 plants fix CO2 in mesophyll but synthesize sugar in bundle sheath.": {
+"family": "c4"
+},
+"RuBisCO binds CO2 or O2 competitively based on their relative concentrations and affinities.": {
+"family": "photoresp"
+},
+"Photorespiration occurs when O2 binds RuBisCO, producing one PGA and one phosphoglycolate (2C).": {
+"family": "photoresp"
+},
+"The photorespiratory pathway consumes ATP and releases CO2 without producing sugars or NADPH.": {
+"family": "photoresp"
+},
+"In C3 plants, photorespiration significantly decreases the net efficiency of CO2 fixation.": {
+"family": "photoresp"
+},
+"C4 plants lack photorespiration because they pump CO2 into bundle sheath cells.": {
+"family": "c4"
+},
+"High CO2 concentration in bundle sheath cells ensures RuBisCO acts only as a carboxylase.": {
+"family": "c4"
+},
+"The lack of photorespiration contributes to the high-temperature tolerance of C4 plants.": {
+"family": "c4"
+},
+"C4 plants show significantly higher yields because they avoid carbon loss via photorespiration.": {
+"family": "c4"
+},
+"Photosynthesis requires three primary external components: chlorophyll, light, and carbon dioxide.": {
+"family": "halfleaf",
+"caption": "Experiments proving requirements for photosynthesis"
+},
+"Oxygen was discovered by Joseph Priestley in 1774 during his studies on air.": {
+"family": "belljar",
+"caption": "Priestley's bell jar: Oxygen discovery experiment"
+},
+"Sachs identified that chlorophyll is localized within special bodies, later known as chloroplasts.": {
+"family": "chloroplast",
+"caption": "Sachs: Chlorophyll localized within chloroplasts"
+},
+"Dark reactions are not independent of light; they rely on ATP and NADPH products.": {
+"family": "calvin",
+"co2": 6,
+"caption": "Dark reactions: Consumption of ATP and NADPH"
+},
+"Accessory pigments include chlorophyll b (yellow-green), xanthophylls (yellow), and carotenoids (yellow to yellow-orange).": {
+"family": "chromato",
+"caption": "Leaf pigment chromatography: a, b, xanthophylls"
+},
+"Chlorophyll a absorption spectrum shows distinct peaks in the blue and red regions.": {
+"family": "graph",
+"x": {
+"label": "Wavelength (nm)",
+"min": 400,
+"max": 700
+},
+"y": {
+"label": "Absorption",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "80 * exp(-((x-430)**2)/400) + 60 * exp(-((x-660)**2)/400)",
+"label": "Chl a"
+}
+],
+"caption": "Chlorophyll a absorption spectrum: Blue and red peaks"
+},
+"The action spectrum of photosynthesis roughly overlaps the absorption spectrum of chlorophyll a.": {
+"family": "spectrum",
+"highlight": "visible",
+"caption": "Action spectrum vs Chlorophyll a absorption"
+},
+"Non-cyclic photophosphorylation involves both PS II and PS I, producing ATP and NADPH.": {
+"family": "zscheme",
+"kind": "noncyclic",
+"caption": "Non-cyclic photophosphorylation (Z-scheme) pathway"
+},
+"Chemiosmotic Hypothesis: ATP synthesis depends on a proton gradient across the thylakoid membrane.": {
+"family": "chemiosmosis",
+"caption": "Chemiosmotic Hypothesis: H+ gradient across thylakoid"
+},
+"Dark reactions stop shortly after light is removed because they exhaust the ATP/NADPH supply.": {
+"family": "flow",
+"steps": [
+"Light is removed",
+"ATP and NADPH supply cut off",
+"Enzymatic sugar synthesis ceases"
+],
+"caption": "Dependence of dark reactions on light-reaction products"
+},
+"Primary C4 fixation: PEP + CO2 → OAA in mesophyll cells via PEPcase.": {
+"family": "c4",
+"caption": "Primary C4 fixation: PEP + CO2 in mesophyll cells"
+},
+"Despite being seemingly wasteful, the biological function of photorespiration is currently unknown.": {
+"family": "photoresp",
+"caption": "The photorespiration (C2) cycle"
+},
+"Blackman’s Law: The rate of photosynthesis is limited by the factor at sub-optimal levels.": {
+"family": "graph",
+"x": {
+"label": "Limiting Factor",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "80 * (1 - exp(-x/15))",
+"label": "Rate"
+}
+],
+"caption": "Blackman's Law: Rate limited by one factor"
+},
+"Light intensity vs rate: Linear at low levels; saturation occurs at 10% full sunlight.": {
+"family": "graph",
+"x": {
+"label": "Light Intensity (%)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "90 * (1 - exp(-x/3))",
+"label": "Rate"
+}
+],
+"caption": "Light intensity vs Photosynthetic rate"
+},
+"Excessive light intensity beyond saturation causes chlorophyll breakdown, decreasing the photosynthetic rate.": {
+"family": "graph",
+"x": {
+"label": "Light Intensity",
+"min": 0,
+"max": 200
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100 * exp(-((x-80)**2)/4000)",
+"label": "Rate"
+}
+],
+"caption": "Photo-oxidation: Rate drop at high light intensity"
+},
+"CO2 Saturation: C4 plants saturate at 360 µlL-1; C3 plants saturate beyond 450 µlL-1.": {
+"family": "graph",
+"x": {
+"label": "CO2 (uL/L)",
+"min": 0,
+"max": 600
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100 * (1 - exp(-x/80))",
+"label": "C4 (Sat: 360)"
+},
+{
+"fn": "100 * (1 - exp(-x/150))",
+"label": "C3 (Sat: 450)"
+}
+],
+"caption": "CO2 saturation levels for C3 vs C4 plants"
+},
+"Tropical plants have higher temperature optima for photosynthesis than temperate climate plants.": {
+"family": "graph",
+"x": {
+"label": "Temperature (C)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100 * exp(-((x-35)**2)/100)",
+"label": "Tropical"
+},
+{
+"fn": "100 * exp(-((x-20)**2)/100)",
+"label": "Temperate"
+}
+],
+"caption": "Photosynthetic temperature optima: Tropical vs Temperate"
+},
+"Water stress limits photosynthesis indirectly via stomatal closure and leaf wilting (reduced surface).": {
+"family": "stomata",
+"caption": "Stomatal closure due to water stress"
+}
+},
+"report": {
+"template_planned": 62,
+"spec_written": 0,
+"code_ok": 0,
+"judged_ok": 57,
+"ideas": 92,
+"template_coverage_after": 0.62,
+"memo_reused": 0,
+"second_pass_added": 57,
+"memo_skipped_failed": 0
+},
+"why": {
+"Partially covering a leaf with black paper shows light is essential for starch formation.": "Shows flowcharts instead of the leaf/paper diagram setup.",
+"Moll’s half-leaf experiment uses KOH to prove CO2 is necessary for starch production.": "Shows flowcharts instead of the Moll's half-leaf experiment setup.",
+"Oxygen was discovered by Joseph Priestley in 1774 during his studies on air.": "Duplicate card #3 graphic used instead of oxygen discovery.",
+"Priestley hypothesized that plants restore air fouled by burning candles or breathing animals.": "Shows flowcharts instead of Priestley's bell jar experiment setup.",
+"Sachs identified that chlorophyll is localized within special bodies, later known as chloroplasts.": "Diagram shows chloroplast structure instead of Sachs' green parts discovery.",
+"Membranes perform light-trapping (ATP/NADPH synthesis); stroma performs enzymatic sugar synthesis (dark reactions).": "Diagram shows chloroplast structure instead of functional separation of reactions.",
+"Reaction centers consist of chlorophyll a: P700 in PS I and P680 in PS II.": "Generic Z-scheme shown instead of reaction centers specific focus.",
+"PS II excitation: P680 absorbs red light (680nm), ejecting electrons to a primary acceptor.": "Generic Z-scheme shown instead of PS II excitation focus.",
+"Electron Transport System: Electrons move downhill from PS II via cytochromes to PS I.": "Generic Z-scheme shown instead of Electron Transport System focus.",
+"PS I excitation: P700 absorbs light, transferring electrons to an acceptor with higher redox potential.": "Generic Z-scheme shown instead of PS I excitation focus.",
+"NADP+ reduction: High-energy electrons from PS I move downhill to form NADPH + H+.": "Generic Z-scheme shown instead of NADP+ reduction focus.",
+"Chemiosmotic Hypothesis: ATP synthesis depends on a proton gradient across the thylakoid membrane.": "Diagram is identical to #33, #34, and #35.",
+"In chloroplasts, protons accumulate in the lumen, unlike the mitochondrial intermembrane space.": "Diagram is identical to #32, #34, and #35.",
+"Proton gradient factor 1: H+ ions from water splitting accumulate inside the thylakoid lumen.": "Diagram is identical to #32, #33, and #35.",
+"Proton gradient factor 2: Plastoquinone removes protons from stroma to lumen during electron transport.": "Diagram is identical to #32, #33, and #34.",
+"C4 plants are adapted to dry tropical regions and exhibit superior biomass productivity.": "Duplicate C4 pathway diagram instead of C4 plant productivity.",
+"Kranz anatomy: Wreath-like bundle sheath cells with thick walls and high chloroplast density.": "Duplicate C4 pathway diagram instead of Kranz anatomy structure.",
+"Primary C4 fixation: PEP + CO2 → OAA in mesophyll cells via PEPcase.": "Diagram shows full C4 cycle instead of primary fixation only.",
+"PEP carboxylase (PEPcase) has a high affinity for CO2 and lacks oxygenase activity.": "Duplicate C4 pathway diagram instead of PEPcase properties.",
+"C4 acids (malic/aspartic) are transported from mesophyll to bundle sheath cells.": "Duplicate C4 pathway diagram instead of C4 acid transport.",
+"Despite being seemingly wasteful, the biological function of photorespiration is currently unknown.": "Shows photorespiration pathway, but idea is about unknown biological function.",
+"Julius von Sachs (1854) provided the first evidence of glucose production and starch storage.": "Shows flowcharts instead of Sachs' starch/glucose experiment setup."
+},
+"figplan": {
+"Photosynthesis requires three primary external components: chlorophyll, light, and carbon dioxide.": "halfleaf",
+"Variegated leaf experiments demonstrate that photosynthesis only occurs in green, chlorophyll-containing regions.": "halfleaf",
+"Partially covering a leaf with black paper shows light is essential for starch formation.": "concept",
+"Moll’s half-leaf experiment uses KOH to prove CO2 is necessary for starch production.": "concept",
+"Joseph Priestley (1770) revealed that green plants play an essential role in air purification.": "belljar",
+"Oxygen was discovered by Joseph Priestley in 1774 during his studies on air.": "belljar",
+"Priestley hypothesized that plants restore air fouled by burning candles or breathing animals.": "concept",
+"Jan Ingenhousz demonstrated that sunlight is the energy source required for air purification.": "concept",
+"Ingenhousz observed oxygen bubbles specifically from green plant parts only in bright sunlight.": "concept",
+"Julius von Sachs (1854) provided the first evidence of glucose production and starch storage.": "web:https://commons.wikimedia.org/wiki/File:Julius_Sachs.jpg",
+"Sachs identified that chlorophyll is localized within special bodies, later known as chloroplasts.": "chloroplast",
+"T.W. Engelmann used split spectral light and aerobic bacteria to detect oxygen evolution sites.": "spectrum",
+"The first action spectrum showed maximum photosynthesis in blue and red light regions.": "spectrum",
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent redox reaction reducing CO2.": "concept",
+"Van Niel correctly inferred that oxygen evolved comes from water, not carbon dioxide.": "concept",
+"Photosynthesis occurs in mesophyll cells, green stems, and any other chlorophyll-bearing plant parts.": "concept",
+"Chloroplasts align parallel to walls for moderate light or perpendicular to avoid high intensity.": "concept",
+"The chloroplast contains a membranous system (grana, stroma lamellae) and a fluid stroma.": "chloroplast",
+"Membranes perform light-trapping (ATP/NADPH synthesis); stroma performs enzymatic sugar synthesis (dark reactions).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"Dark reactions are not independent of light; they rely on ATP and NADPH products.": "calvin",
+"Paper chromatography reveals leaf color is produced by chlorophyll a, b, xanthophylls, and carotenoids.": "chromato",
+"Chlorophyll a appears bright or blue-green and is the chief photosynthetic pigment.": "chromato",
+"Accessory pigments include chlorophyll b (yellow-green), xanthophylls (yellow), and carotenoids (yellow to yellow-orange).": "chromato",
+"Chlorophyll a absorption spectrum shows distinct peaks in the blue and red regions.": "graph",
+"The action spectrum of photosynthesis roughly overlaps the absorption spectrum of chlorophyll a.": "spectrum",
+"Accessory pigments widen the usable light range and transfer energy to chlorophyll a.": "concept",
+"Carotenoids serve a vital role in protecting chlorophyll a from destructive photo-oxidation.": "concept",
+"The photochemical phase involves light absorption, water splitting, oxygen release, and ATP/NADPH formation.": "zscheme",
+"Light Harvesting Complexes (LHC) contain hundreds of pigment molecules acting as antennae for energy.": "concept",
+"Reaction centers consist of chlorophyll a: P700 in PS I and P680 in PS II.": "concept",
+"PS II excitation: P680 absorbs red light (680nm), ejecting electrons to a primary acceptor.": "concept",
+"Electron Transport System: Electrons move downhill from PS II via cytochromes to PS I.": "concept",
+"PS I excitation: P700 absorbs light, transferring electrons to an acceptor with higher redox potential.": "concept",
+"NADP+ reduction: High-energy electrons from PS I move downhill to form NADPH + H+.": "concept",
+"Z-scheme: The characteristic shape formed by arranging electron carriers on a redox potential scale.": "zscheme",
+"Water splitting continuously replaces electrons removed from the PS II reaction center.": "zscheme",
+"Photolysis reaction: 2H2O → 4H+ + O2 + 4e-, releasing oxygen as a byproduct.": "zscheme",
+"The water-splitting complex is physically located on the inner side of the thylakoid membrane.": "chemiosmosis",
+"Phosphorylation is the generic process of synthesizing ATP from ADP and inorganic phosphate.": "concept",
+"Photophosphorylation specifically refers to light-driven ATP synthesis in chloroplasts.": "concept",
+"Non-cyclic photophosphorylation involves both PS II and PS I, producing ATP and NADPH.": "zscheme",
+"Cyclic photophosphorylation occurs when only PS I is functional, circulating electrons through the ETS.": "zscheme",
+"Stroma lamellae lack PS II and NADP reductase, facilitating only cyclic ATP production.": "zscheme",
+"Cyclic flow is triggered when only light wavelengths beyond 680nm are available.": "zscheme",
+"Chemiosmotic Hypothesis: ATP synthesis depends on a proton gradient across the thylakoid membrane.": "chemiosmosis",
+"In chloroplasts, protons accumulate in the lumen, unlike the mitochondrial intermembrane space.": "concept",
+"Proton gradient factor 1: H+ ions from water splitting accumulate inside the thylakoid lumen.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Proton gradient factor 2: Plastoquinone removes protons from stroma to lumen during electron transport.": "concept",
+"Proton gradient factor 3: NADP reductase consumes stroma-side protons to reduce NADP+.": "chemiosmosis",
+"The biosynthetic phase uses light reaction products (ATP, NADPH) to convert CO2 into sugars.": "calvin",
+"Dark reactions stop shortly after light is removed because they exhaust the ATP/NADPH supply.": "flow",
+"Melvin Calvin used radioactive 14C in algal studies to trace the first CO2 products.": "photo:algae culture",
+"The first stable product of the C3 pathway is 3-phosphoglyceric acid (PGA).": "calvin",
+"C4 plants produce oxaloacetic acid (OAA), a 4-carbon acid, as their first stable intermediate.": "c4",
+"The primary CO2 acceptor is ribulose-1,5-bisphosphate (RuBP), a 5-carbon ketose sugar.": "calvin",
+"Scientists initially searched for a 2-carbon acceptor before discovering the 5-carbon RuBP.": "concept",
+"The Calvin cycle (C3 pathway) operates in all photosynthetic plants, including C4 species.": "calvin",
+"Carboxylation: RuBP and CO2 form two 3-PGA molecules, catalyzed by the enzyme RuBisCO.": "calvin",
+"RuBisCO's name reflects its ability to catalyze both carboxylation and oxygenation reactions.": "photoresp",
+"Reduction: Requires 2 ATP and 2 NADPH per CO2 molecule to form triose phosphate.": "calvin",
+"Regeneration: One ATP is consumed to regenerate RuBP, ensuring cycle continuity.": "calvin",
+"Glucose formation requires 6 turns of the Calvin cycle and 6 CO2 molecules.": "calvin",
+"Total cost for one glucose: 18 ATP and 12 NADPH are consumed.": "calvin",
+"Cyclic photophosphorylation likely provides the extra ATP needed to reach the 3:2 ATP:NADPH ratio.": "zscheme",
+"C4 plants are adapted to dry tropical regions and exhibit superior biomass productivity.": "concept",
+"Kranz anatomy: Wreath-like bundle sheath cells with thick walls and high chloroplast density.": "concept",
+"Primary C4 fixation: PEP + CO2 → OAA in mesophyll cells via PEPcase.": "c4",
+"PEP carboxylase (PEPcase) has a high affinity for CO2 and lacks oxygenase activity.": "concept",
+"C4 acids (malic/aspartic) are transported from mesophyll to bundle sheath cells.": "concept",
+"Decarboxylation in bundle sheath cells releases CO2 for the Calvin cycle and 3C pyruvate.": "c4",
+"Pyruvate returns to the mesophyll and uses ATP to regenerate the PEP acceptor.": "c4",
+"Spatial separation: C4 plants fix CO2 in mesophyll but synthesize sugar in bundle sheath.": "c4",
+"RuBisCO binds CO2 or O2 competitively based on their relative concentrations and affinities.": "photoresp",
+"Photorespiration occurs when O2 binds RuBisCO, producing one PGA and one phosphoglycolate (2C).": "photoresp",
+"The photorespiratory pathway consumes ATP and releases CO2 without producing sugars or NADPH.": "photoresp",
+"In C3 plants, photorespiration significantly decreases the net efficiency of CO2 fixation.": "photoresp",
+"C4 plants lack photorespiration because they pump CO2 into bundle sheath cells.": "c4",
+"High CO2 concentration in bundle sheath cells ensures RuBisCO acts only as a carboxylase.": "c4",
+"The lack of photorespiration contributes to the high-temperature tolerance of C4 plants.": "c4",
+"C4 plants show significantly higher yields because they avoid carbon loss via photorespiration.": "c4",
+"Despite being seemingly wasteful, the biological function of photorespiration is currently unknown.": "photoresp",
+"Internal plant factors affecting rate include leaf age, orientation, mesophyll cells, and chlorophyll content.": "concept",
+"Blackman’s Law: The rate of photosynthesis is limited by the factor at sub-optimal levels.": "graph",
+"Light intensity vs rate: Linear at low levels; saturation occurs at 10% full sunlight.": "graph",
+"Except for forest floors or shade, light is rarely the limiting factor in nature.": "concept",
+"Excessive light intensity beyond saturation causes chlorophyll breakdown, decreasing the photosynthetic rate.": "graph",
+"Atmospheric CO2 (0.03-0.04%) is the major limiting factor for most land plants.": "concept",
+"CO2 Saturation: C4 plants saturate at 360 µlL-1; C3 plants saturate beyond 450 µlL-1.": "graph",
+"Greenhouse crops like tomatoes are grown in CO2-enriched air to increase productivity.": "photo:greenhouse tomatoes",
+"Temperature affects the enzymatic dark reactions more significantly than the photochemical light reactions.": "concept",
+"Tropical plants have higher temperature optima for photosynthesis than temperate climate plants.": "graph",
+"Water stress limits photosynthesis indirectly via stomatal closure and leaf wilting (reduced surface).": "stomata",
+"It is the primary source of all food on earth for all living organisms.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Photosynthesis is responsible for the release of oxygen into the atmosphere by green plants.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Variegated leaf experiment proves that photosynthesis occurs only in the green parts of leaves.": "web:https://commons.wikimedia.org/wiki/File:Variegated_Leaf_with_Prominent_Venation.jpg",
+"Starch formation, detected by iodine, serves as the indicator for successful photosynthetic activity.": "web:https://commons.wikimedia.org/wiki/File:Iod-St%C3%A4rke-Test.jpg",
+"Early understanding: Plants use light to make carbohydrates from CO2 and water.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"The basic empirical equation for photosynthesis is CO2 + H2O + light -> [CH2O] + O2.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Chloroplasts align along mesophyll walls to maximize or minimize incident light absorption.": "web:https://commons.wikimedia.org/wiki/File:Bryum_capillare_leaf_cells_showing_chloroplasts.jpg",
+"The membrane system (grana/lamellae) traps light energy and synthesizes ATP and NADPH.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"Chlorophyll a (blue-green) is the chief pigment directly associated with the photosynthetic process.": "web:https://commons.wikimedia.org/wiki/File:Global_ocean_chlorophyll_concentration_October_2019.png",
+"Water splitting equation: 2H2O yields 4H+, O2, and 4e-.": "web:https://commons.wikimedia.org/wiki/File:Water_splitting_with_a_photocatalyst.png",
+"Cyclic flow happens in stroma lamellae which lack PS II and NADP reductase.": "web:https://commons.wikimedia.org/wiki/File:Light_reaction_cyclic_%26_linear_flow.png",
+"Cyclic flow results only in ATP synthesis; no NADPH or oxygen is produced.": "web:https://commons.wikimedia.org/wiki/File:Light_reaction_cyclic_%26_linear_flow.png",
+"Cyclic flow is triggered when only light wavelengths beyond 680 nm are available.": "web:https://commons.wikimedia.org/wiki/File:Cyclic_Photophosphorylation.svg",
+"Proton accumulation causes a measurable drop in pH within the thylakoid lumen.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Oxygen produced in the lumen diffuses out of the chloroplast and leaf.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Photorespiration consumes ATP and releases CO2 without producing sugar or NADPH.": "web:https://commons.wikimedia.org/wiki/File:Photorespiration_allgemein.svg",
+"Photosynthesis requires three essential components: chlorophyll (green pigment), light, and carbon dioxide (CO2).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Photosynthesis occurs in mesophyll cells of leaves and other green parts containing numerous chloroplasts.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66600/index.cnxml",
+"Plants are classified as C3 or C4 based on their first stable CO2 fixation product (PGA vs OAA).": "web:https://commons.wikimedia.org/wiki/File:C4_photosynthesis_NADP-ME_type_en.svg",
+"C4 plants are adapted to dry tropics, showing high temp tolerance and no photorespiration.": "web:https://commons.wikimedia.org/wiki/File:C4_plants.svg",
+"PEP is regenerated from Pyruvate in mesophyll cells, consuming extra ATP in the process.": "web:https://commons.wikimedia.org/wiki/File:PPDK_reaction.svg",
+"Photorespiration releases CO2 and consumes ATP without synthesizing sugars, ATP, or NADPH.": "web:https://commons.wikimedia.org/wiki/File:Photorespiration_allgemein.svg"
+},
+"sp_tried": {
+"Photosynthesis requires three essential components: chlorophyll (green pigment), light, and carbon dioxide (CO2).": "6668209784",
+"Variegated leaf experiments demonstrate that starch formation occurs exclusively in the green (chlorophyll-containing) parts.": "6668209784",
+"Partially covering a leaf with black paper proves that light is indispensable for starch synthesis.": "6668209784",
+"Moll's half-leaf experiment uses KOH-soaked cotton to absorb CO2, proving CO2 is required for photosynthesis.": "6668209784",
+"Joseph Priestley (1770) used a bell jar to show air is essential for plant growth.": "6668209784",
+"Priestley's Hypothesis: Plants restore the air that breathing animals and burning candles remove (damage).": "6668209784",
+"Priestley is credited with the discovery of oxygen in 1774 during his air-purification experiments.": "6668209784",
+"Jan Ingenhousz demonstrated that sunlight is the specific energy source required for plants to purify air.": "6668209784",
+"Ingenhousz observed bubbles (oxygen) forming only around green parts of aquatic plants in bright sunlight.": "6668209784",
+"Julius von Sachs (1854) provided evidence that growing plants produce glucose, usually stored as starch.": "6668209784",
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent redox reaction reducing CO2 using hydrogen.": "6668209784",
+"Van Niel proved O2 evolved from H2O, not CO2, later confirmed by radioisotopic techniques.": "6668209784",
+"Photosynthesis occurs in mesophyll cells of leaves and other green parts containing numerous chloroplasts.": "6668209784",
+"Chloroplasts align parallel to mesophyll walls for max light; they align perpendicular during high-intensity light.": "6668209784",
+"Paper chromatography separates four leaf pigments: Chlorophyll a, Chlorophyll b, Xanthophylls, and Carotenoids.": "6668209784",
+"Pigment Colors: Chl a (blue-green), Chl b (yellow-green), Xanthophylls (yellow), Carotenoids (yellow-orange).": "6668209784",
+"Light Harvesting Complexes (LHC) consist of hundreds of pigments (antennae) bound to proteins around one reaction-center.": "6668209784",
+"The water-splitting complex is physically located on the inner side of the thylakoid membrane (lumen side).": "6668209784",
+"Dark reaction is a misnomer; it requires light reaction products and stops shortly after light is removed.": "6668209784",
+"Melvin Calvin used radioactive 14C in algae to discover the first stable CO2 fixation product.": "6668209784",
+"In the C3 pathway, the first stable product is a 3-carbon acid, 3-phosphoglyceric acid (PGA).": "6668209784",
+"Plants are classified as C3 or C4 based on their first stable CO2 fixation product (PGA vs OAA).": "6668209784",
+"The primary CO2 acceptor in the Calvin cycle is a 5-carbon ketose sugar, Ribulose-1,5-bisphosphate (RuBP).": "6668209784",
+"Carboxylation: CO2 reacts with RuBP via RuBisCO enzyme to form two molecules of 3-PGA.": "6668209784",
+"RuBisCO (RuBP carboxylase-oxygenase) is the most abundant enzyme on Earth, catalyzing the first fixation step.": "6668209784",
+"Reduction: 2 ATP (phosphorylation) and 2 NADPH (reduction) are consumed per CO2 molecule fixed.": "6668209784",
+"Regeneration: 1 ATP is consumed to regenerate the primary acceptor RuBP from triose phosphate.": "6668209784",
+"Net Glucose Input/Output: 6 CO2 + 18 ATP + 12 NADPH → 1 Glucose + 18 ADP + 12 NADP.": "6668209784",
+"The Calvin cycle is universal, occurring in the bundle sheath of C4 and mesophyll of C3 plants.": "6668209784",
+"C4 plants are adapted to dry tropics, showing high temp tolerance and no photorespiration.": "6668209784",
+"Kranz anatomy: Large 'wreath-like' bundle sheath cells surround vascular bundles, lacking intercellular spaces.": "6668209784",
+"Bundle sheath cells have thick walls impervious to gas exchange and contain many chloroplasts.": "6668209784",
+"PEPcase (in mesophyll) fixes CO2 into Oxaloacetic acid (OAA, 4C); mesophyll lacks RuBisCO.": "6668209784",
+"OAA converts to Malate/Aspartate, which is transported from mesophyll to bundle sheath cells.": "6668209784",
+"In bundle sheath, C4 acids release CO2 (for Calvin cycle) and Pyruvate (returns to mesophyll).": "6668209784",
+"PEP is regenerated from Pyruvate in mesophyll cells, consuming extra ATP in the process.": "6668209784",
+"RuBisCO's active site binds both CO2 and O2; binding is competitive based on relative concentrations.": "6668209784",
+"In C3 plants, O2 binds RuBisCO to form 1 molecule of PGA and 1 Phosphoglycolate (2C).": "6668209784",
+"Photorespiration releases CO2 and consumes ATP without synthesizing sugars, ATP, or NADPH.": "6668209784",
+"High light, high temperature, and low CO2:O2 ratios favor oxygenase activity over carboxylase activity.": "6668209784",
+"Lack of photorespiration gives C4 plants higher biomass productivity and better yields than C3 plants.": "6668209784",
+"C4 plants have higher temperature optima (30-40°C) compared to C3 plants (20-25°C).": "6668209784",
+"C4 pathway is energy-expensive; it costs more ATP per glucose compared to C3 to suppress photorespiration.": "6668209784",
+"RuBisCO has a much higher affinity for CO2 than O2 when concentrations are equal.": "6668209784",
+"Internal factors (leaf age, orientation, chlorophyll) are determined by the plant's genetic predisposition and growth.": "6668209784",
+"Blackman’s Law (1905): The rate of a multi-factor process is determined by the factor at sub-optimal level.": "6668209784",
+"C3 plants like tomatoes and bell peppers show higher yields in CO2-enriched greenhouse atmospheres.": "6668209784",
+"Temperature optimum depends on habitat; tropical plants have higher optima than temperate climate plants.": "6668209784",
+"Partially covering a leaf with black paper shows light is essential for starch formation.": "7540e91043",
+"Moll’s half-leaf experiment uses KOH to prove CO2 is necessary for starch production.": "7540e91043",
+"Priestley hypothesized that plants restore air fouled by burning candles or breathing animals.": "7540e91043",
+"Jan Ingenhousz demonstrated that sunlight is the energy source required for air purification.": "7540e91043",
+"Ingenhousz observed oxygen bubbles specifically from green plant parts only in bright sunlight.": "7540e91043",
+"Julius von Sachs (1854) provided the first evidence of glucose production and starch storage.": "7540e91043",
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent redox reaction reducing CO2.": "7540e91043",
+"Van Niel correctly inferred that oxygen evolved comes from water, not carbon dioxide.": "7540e91043",
+"Photosynthesis occurs in mesophyll cells, green stems, and any other chlorophyll-bearing plant parts.": "7540e91043",
+"Chloroplasts align parallel to walls for moderate light or perpendicular to avoid high intensity.": "7540e91043",
+"Membranes perform light-trapping (ATP/NADPH synthesis); stroma performs enzymatic sugar synthesis (dark reactions).": "7540e91043",
+"Accessory pigments widen the usable light range and transfer energy to chlorophyll a.": "7540e91043",
+"Carotenoids serve a vital role in protecting chlorophyll a from destructive photo-oxidation.": "7540e91043",
+"Light Harvesting Complexes (LHC) contain hundreds of pigment molecules acting as antennae for energy.": "7540e91043",
+"Reaction centers consist of chlorophyll a: P700 in PS I and P680 in PS II.": "7540e91043",
+"PS II excitation: P680 absorbs red light (680nm), ejecting electrons to a primary acceptor.": "7540e91043",
+"Electron Transport System: Electrons move downhill from PS II via cytochromes to PS I.": "7540e91043",
+"PS I excitation: P700 absorbs light, transferring electrons to an acceptor with higher redox potential.": "7540e91043",
+"NADP+ reduction: High-energy electrons from PS I move downhill to form NADPH + H+.": "7540e91043",
+"Phosphorylation is the generic process of synthesizing ATP from ADP and inorganic phosphate.": "7540e91043",
+"Photophosphorylation specifically refers to light-driven ATP synthesis in chloroplasts.": "7540e91043",
+"In chloroplasts, protons accumulate in the lumen, unlike the mitochondrial intermembrane space.": "7540e91043",
+"Proton gradient factor 1: H+ ions from water splitting accumulate inside the thylakoid lumen.": "7540e91043",
+"Proton gradient factor 2: Plastoquinone removes protons from stroma to lumen during electron transport.": "7540e91043",
+"Melvin Calvin used radioactive 14C in algal studies to trace the first CO2 products.": "7540e91043",
+"Scientists initially searched for a 2-carbon acceptor before discovering the 5-carbon RuBP.": "7540e91043",
+"C4 plants are adapted to dry tropical regions and exhibit superior biomass productivity.": "7540e91043",
+"Kranz anatomy: Wreath-like bundle sheath cells with thick walls and high chloroplast density.": "7540e91043",
+"PEP carboxylase (PEPcase) has a high affinity for CO2 and lacks oxygenase activity.": "7540e91043",
+"C4 acids (malic/aspartic) are transported from mesophyll to bundle sheath cells.": "7540e91043",
+"Internal plant factors affecting rate include leaf age, orientation, mesophyll cells, and chlorophyll content.": "7540e91043",
+"Except for forest floors or shade, light is rarely the limiting factor in nature.": "7540e91043",
+"Atmospheric CO2 (0.03-0.04%) is the major limiting factor for most land plants.": "7540e91043",
+"Greenhouse crops like tomatoes are grown in CO2-enriched air to increase productivity.": "7540e91043",
+"Temperature affects the enzymatic dark reactions more significantly than the photochemical light reactions.": "7540e91043"
+},
+"famkey": "7540e91043",
+"web": {
+"Photosynthesis is a physico-chemical process using light energy to synthesize organic compounds.": null,
+"It is the primary source of all food on earth for all living organisms.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"title": "Overview of Photosynthesis. The basic equation for photosynthesis is deceptively simple. In reality, the process takes place in many steps involving intermediat",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Photosynthesis is responsible for the release of oxygen into the atmosphere by green plants.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"title": "Overview of Photosynthesis. The basic equation for photosynthesis is deceptively simple. In reality, the process takes place in many steps involving intermediat",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Variegated leaf experiment proves that photosynthesis occurs only in the green parts of leaves.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Variegated_Leaf_with_Prominent_Venation.jpg",
+"licence": "CC BY 4.0",
+"author": "Newagedawning",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Variegated_Leaf_with_Prominent_Venation.jpg/330px-Variegated_Leaf_with_Prominent_Venation.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Variegated_Leaf_with_Prominent_Venation.jpg",
+"title": "Variegated_Leaf_with_Prominent_Venation.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Starch formation, detected by iodine, serves as the indicator for successful photosynthetic activity.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Iod-St%C3%A4rke-Test.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Kopiersperre",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Iod-St%C3%A4rke-Test.jpg/330px-Iod-St%C3%A4rke-Test.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Iod-St%C3%A4rke-Test.jpg",
+"title": "Iodine–starch test: Iod-Stärke-Test.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The half-leaf experiment using KOH-soaked cotton proves that CO2 is essential for photosynthesis.": null,
+"In the KOH experiment, the part of the leaf inside the tube fails the starch test.": null,
+"Covering part of a leaf with black paper demonstrates that light is essential for starch synthesis.": null,
+"Early understanding: Plants use light to make carbohydrates from CO2 and water.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_03-5dca.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_03-5dca.jpg",
+"title": "Overview of Photosynthesis. Photosynthesis uses solar energy, carbon dioxide, and water to produce energy-storing carbohydrates. Oxygen is generated as a waste ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"The basic empirical equation for photosynthesis is CO2 + H2O + light -> [CH2O] + O2.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"title": "Overview of Photosynthesis. The basic equation for photosynthesis is deceptively simple. In reality, the process takes place in many steps involving intermediat",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"[CH2O] in the empirical equation represents a carbohydrate like glucose (a six-carbon sugar).": null,
+"Joseph Priestley (1770) discovered that air is essential for the growth of green plants.": null,
+"Priestley discovered oxygen in 1774 using a bell jar, candle, and a mouse.": null,
+"Priestley's Hypothesis: Plants restore to the air what breathing animals and burning candles remove.": null,
+"Jan Ingenhousz showed that sunlight is essential to purify air fouled by candles or animals.": null,
+"Ingenhousz observed bubbles (oxygen) forming around green plant parts only in bright sunlight.": null,
+"Julius von Sachs (1854) provided evidence that plants produce glucose, usually stored as starch.": null,
+"T.W. Engelmann used a prism to split light into spectral components to illuminate Cladophora.": null,
+"Engelmann used aerobic bacteria to detect sites of O2 evolution in blue and red light.": null,
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent reaction involving hydrogen donors.": null,
+"Van Niel proved the O2 evolved comes from H2O, not from carbon dioxide.": null,
+"Chloroplasts align along mesophyll walls to maximize or minimize incident light absorption.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Bryum_capillare_leaf_cells_showing_chloroplasts.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Des_Callaghan",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Bryum_capillare_leaf_cells_showing_chloroplasts.jpg/330px-Bryum_capillare_leaf_cells_showing_chloroplasts.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Bryum_capillare_leaf_cells_showing_chloroplasts.jpg",
+"title": "Chloroplast: Bryum_capillare_leaf_cells_showing_chloroplasts.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"The membrane system (grana/lamellae) traps light energy and synthesizes ATP and NADPH.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"title": "Eukaryotic Cells. The chloroplast has an outer membrane, an inner membrane, and membrane structures - thylakoids that are stacked into grana. We call the space ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Chlorophyll a (blue-green) is the chief pigment directly associated with the photosynthetic process.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Global_ocean_chlorophyll_concentration_October_2019.png",
+"licence": "Public domain",
+"author": "NASA Earth Observatory",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Global_ocean_chlorophyll_concentration_October_2019.png/330px-Global_ocean_chlorophyll_concentration_October_2019.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Global_ocean_chlorophyll_concentration_October_2019.png",
+"title": "Global_ocean_chlorophyll_concentration_October_2019.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Pigments are organized into two Light Harvesting Complexes (LHC) within Photosystem I and II.": null,
+"The LHC (antenna) contains hundreds of pigment molecules bound to specific proteins.": null,
+"The antenna system makes photosynthesis efficient by absorbing various wavelengths of light.": null,
+"A single chlorophyll a molecule serves as the reaction center for each photosystem.": null,
+"The redox potential scale determines the downhill movement of electrons through carriers.": null,
+"The Z-scheme describes the uphill and downhill redox potential path of electron transfer.": null,
+"Water splitting equation: 2H2O yields 4H+, O2, and 4e-.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Water_splitting_with_a_photocatalyst.png",
+"licence": "CC BY-SA 4.0",
+"author": "Kavin Teenakul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Water_splitting_with_a_photocatalyst.png/330px-Water_splitting_with_a_photocatalyst.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/6/64/Water_splitting_with_a_photocatalyst.png",
+"title": "Water_splitting_with_a_photocatalyst.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"The water splitting complex is physically located on the inner side of the thylakoid membrane.": null,
+"Photophosphorylation specifically refers to ATP synthesis driven by light energy in chloroplasts.": null,
+"Cyclic flow happens in stroma lamellae which lack PS II and NADP reductase.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Light_reaction_cyclic_%26_linear_flow.png",
+"licence": "CC BY-SA 4.0",
+"author": "ELaurent",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Light_reaction_cyclic_%26_linear_flow.png/330px-Light_reaction_cyclic_%26_linear_flow.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Light_reaction_cyclic_%26_linear_flow.png",
+"title": "Light_reaction_cyclic_&_linear_flow.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Cyclic flow results only in ATP synthesis; no NADPH or oxygen is produced.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Light_reaction_cyclic_%26_linear_flow.png",
+"licence": "CC BY-SA 4.0",
+"author": "ELaurent",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Light_reaction_cyclic_%26_linear_flow.png/330px-Light_reaction_cyclic_%26_linear_flow.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Light_reaction_cyclic_%26_linear_flow.png",
+"title": "Light_reaction_cyclic_&_linear_flow.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Cyclic flow is triggered when only light wavelengths beyond 680 nm are available.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cyclic_Photophosphorylation.svg",
+"licence": "CC0",
+"author": "David Berard",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Cyclic_Photophosphorylation.svg/330px-Cyclic_Photophosphorylation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Cyclic_Photophosphorylation.svg/960px-Cyclic_Photophosphorylation.svg.png",
+"title": "Cyclic_Photophosphorylation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"In chloroplasts, protons accumulate in the thylakoid lumen during the light reaction.": null,
+"Proton accumulation causes a measurable drop in pH within the thylakoid lumen.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"title": "Overview of Photosynthesis. Photosynthesis takes place in chloroplasts, which have an outer membrane and an inner membrane. Stacks of thylakoids called grana fo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"The proton gradient breakdown provides energy for ATP synthesis through conformational changes in CF1.": null,
+"Protons move from the stroma to the lumen, creating a high electrochemical potential.": null,
+"Water splitting provides 4 electrons per O2 molecule to the PS II reaction center.": null,
+"Oxygen produced in the lumen diffuses out of the chloroplast and leaf.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"title": "Overview of Photosynthesis. Photosynthesis takes place in chloroplasts, which have an outer membrane and an inner membrane. Stacks of thylakoids called grana fo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"One O2 molecule requires the splitting of two water molecules.": null,
+"RuBisCO is the enzyme that catalyzes the initial fixation of CO2 to RuBP.": null,
+"C4 pathway minimizes photorespiration, allowing high productivity in hot, dry, and low-CO2 environments.": null,
+"Photorespiration consumes ATP and releases CO2 without producing sugar or NADPH.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Photorespiration_allgemein.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Photorespiration_allgemein.svg/330px-Photorespiration_allgemein.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Photorespiration_allgemein.svg/960px-Photorespiration_allgemein.svg.png",
+"title": "Photorespiration_allgemein.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Photosynthesis requires three essential components: chlorophyll (green pigment), light, and carbon dioxide (CO2).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_04.jpg",
+"title": "Overview of Photosynthesis. The basic equation for photosynthesis is deceptively simple. In reality, the process takes place in many steps involving intermediat",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Variegated leaf experiments demonstrate that starch formation occurs exclusively in the green (chlorophyll-containing) parts.": null,
+"Partially covering a leaf with black paper proves that light is indispensable for starch synthesis.": null,
+"Moll's half-leaf experiment uses KOH-soaked cotton to absorb CO2, proving CO2 is required for photosynthesis.": null,
+"Joseph Priestley (1770) used a bell jar to show air is essential for plant growth.": null,
+"Priestley is credited with the discovery of oxygen in 1774 during his air-purification experiments.": null,
+"Jan Ingenhousz demonstrated that sunlight is the specific energy source required for plants to purify air.": null,
+"Ingenhousz observed bubbles (oxygen) forming only around green parts of aquatic plants in bright sunlight.": null,
+"Julius von Sachs (1854) provided evidence that growing plants produce glucose, usually stored as starch.": null,
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent redox reaction reducing CO2 using hydrogen.": null,
+"Van Niel proved O2 evolved from H2O, not CO2, later confirmed by radioisotopic techniques.": null,
+"Photosynthesis occurs in mesophyll cells of leaves and other green parts containing numerous chloroplasts.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66600/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B30_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B30_05_03.png",
+"title": "Transport of Water and Solutes in Plants. The cohesion–tension theory of sap ascent is shown. Evaporation from the mesophyll cells produces a negative water pot",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Paper chromatography separates four leaf pigments: Chlorophyll a, Chlorophyll b, Xanthophylls, and Carotenoids.": null,
+"Light Harvesting Complexes (LHC) consist of hundreds of pigments (antennae) bound to proteins around one reaction-center.": null,
+"The water-splitting complex is physically located on the inner side of the thylakoid membrane (lumen side).": null,
+"Dark reaction is a misnomer; it requires light reaction products and stops shortly after light is removed.": null,
+"Melvin Calvin used radioactive 14C in algae to discover the first stable CO2 fixation product.": null,
+"In the C3 pathway, the first stable product is a 3-carbon acid, 3-phosphoglyceric acid (PGA).": null,
+"Plants are classified as C3 or C4 based on their first stable CO2 fixation product (PGA vs OAA).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:C4_photosynthesis_NADP-ME_type_en.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Yikrazuul ( talk )",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/C4_photosynthesis_NADP-ME_type_en.svg/330px-C4_photosynthesis_NADP-ME_type_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/C4_photosynthesis_NADP-ME_type_en.svg/960px-C4_photosynthesis_NADP-ME_type_en.svg.png",
+"title": "C4 carbon fixation: C4_photosynthesis_NADP-ME_type_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"The primary CO2 acceptor in the Calvin cycle is a 5-carbon ketose sugar, Ribulose-1,5-bisphosphate (RuBP).": null,
+"Carboxylation: CO2 reacts with RuBP via RuBisCO enzyme to form two molecules of 3-PGA.": null,
+"RuBisCO (RuBP carboxylase-oxygenase) is the most abundant enzyme on Earth, catalyzing the first fixation step.": null,
+"Reduction: 2 ATP (phosphorylation) and 2 NADPH (reduction) are consumed per CO2 molecule fixed.": null,
+"Regeneration: 1 ATP is consumed to regenerate the primary acceptor RuBP from triose phosphate.": null,
+"Net Glucose Input/Output: 6 CO2 + 18 ATP + 12 NADPH → 1 Glucose + 18 ADP + 12 NADP.": null,
+"The Calvin cycle is universal, occurring in the bundle sheath of C4 and mesophyll of C3 plants.": null,
+"C4 plants are adapted to dry tropics, showing high temp tolerance and no photorespiration.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:C4_plants.svg",
+"licence": "Public domain",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/C4_plants.svg/330px-C4_plants.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/C4_plants.svg/960px-C4_plants.svg.png",
+"title": "C4_plants.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Kranz anatomy: Large 'wreath-like' bundle sheath cells surround vascular bundles, lacking intercellular spaces.": null,
+"Bundle sheath cells have thick walls impervious to gas exchange and contain many chloroplasts.": null,
+"PEPcase (in mesophyll) fixes CO2 into Oxaloacetic acid (OAA, 4C); mesophyll lacks RuBisCO.": null,
+"OAA converts to Malate/Aspartate, which is transported from mesophyll to bundle sheath cells.": null,
+"In bundle sheath, C4 acids release CO2 (for Calvin cycle) and Pyruvate (returns to mesophyll).": null,
+"PEP is regenerated from Pyruvate in mesophyll cells, consuming extra ATP in the process.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:PPDK_reaction.svg",
+"licence": "Public domain",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/PPDK_reaction.svg/330px-PPDK_reaction.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/PPDK_reaction.svg/960px-PPDK_reaction.svg.png",
+"title": "Pyruvate, phosphate dikinase: PPDK_reaction.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"RuBisCO's active site binds both CO2 and O2; binding is competitive based on relative concentrations.": null,
+"In C3 plants, O2 binds RuBisCO to form 1 molecule of PGA and 1 Phosphoglycolate (2C).": null,
+"Photorespiration releases CO2 and consumes ATP without synthesizing sugars, ATP, or NADPH.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Photorespiration_allgemein.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Photorespiration_allgemein.svg/330px-Photorespiration_allgemein.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Photorespiration_allgemein.svg/960px-Photorespiration_allgemein.svg.png",
+"title": "Photorespiration_allgemein.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"High light, high temperature, and low CO2:O2 ratios favor oxygenase activity over carboxylase activity.": null,
+"Lack of photorespiration gives C4 plants higher biomass productivity and better yields than C3 plants.": null,
+"C4 plants have higher temperature optima (30-40°C) compared to C3 plants (20-25°C).": null,
+"C4 pathway is energy-expensive; it costs more ATP per glucose compared to C3 to suppress photorespiration.": null,
+"RuBisCO has a much higher affinity for CO2 than O2 when concentrations are equal.": null,
+"Internal factors (leaf age, orientation, chlorophyll) are determined by the plant's genetic predisposition and growth.": null,
+"Blackman’s Law (1905): The rate of a multi-factor process is determined by the factor at sub-optimal level.": null,
+"C3 plants like tomatoes and bell peppers show higher yields in CO2-enriched greenhouse atmospheres.": null,
+"Temperature optimum depends on habitat; tropical plants have higher optima than temperate climate plants.": null,
+"Partially covering a leaf with black paper shows light is essential for starch formation.": null,
+"Moll’s half-leaf experiment uses KOH to prove CO2 is necessary for starch production.": null,
+"Jan Ingenhousz demonstrated that sunlight is the energy source required for air purification.": null,
+"Ingenhousz observed oxygen bubbles specifically from green plant parts only in bright sunlight.": null,
+"Julius von Sachs (1854) provided the first evidence of glucose production and starch storage.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Julius_Sachs.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Julius_Sachs.jpg/330px-Julius_Sachs.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Julius_Sachs.jpg",
+"title": "Julius_Sachs.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Cornelius van Niel demonstrated photosynthesis is a light-dependent redox reaction reducing CO2.": null,
+"Photosynthesis occurs in mesophyll cells, green stems, and any other chlorophyll-bearing plant parts.": null,
+"Chloroplasts align parallel to walls for moderate light or perpendicular to avoid high intensity.": null,
+"Membranes perform light-trapping (ATP/NADPH synthesis); stroma performs enzymatic sugar synthesis (dark reactions).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"title": "Eukaryotic Cells. The chloroplast has an outer membrane, an inner membrane, and membrane structures - thylakoids that are stacked into grana. We call the space ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Reaction centers consist of chlorophyll a: P700 in PS I and P680 in PS II.": null,
+"PS II excitation: P680 absorbs red light (680nm), ejecting electrons to a primary acceptor.": null,
+"Electron Transport System: Electrons move downhill from PS II via cytochromes to PS I.": null,
+"PS I excitation: P700 absorbs light, transferring electrons to an acceptor with higher redox potential.": null,
+"NADP+ reduction: High-energy electrons from PS I move downhill to form NADPH + H+.": null,
+"Phosphorylation is the generic process of synthesizing ATP from ADP and inorganic phosphate.": null,
+"In chloroplasts, protons accumulate in the lumen, unlike the mitochondrial intermembrane space.": null,
+"Proton gradient factor 1: H+ ions from water splitting accumulate inside the thylakoid lumen.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"title": "Overview of Photosynthesis. Photosynthesis takes place in chloroplasts, which have an outer membrane and an inner membrane. Stacks of thylakoids called grana fo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Proton gradient factor 2: Plastoquinone removes protons from stroma to lumen during electron transport.": null,
+"Dark reactions stop shortly after light is removed because they exhaust the ATP/NADPH supply.": null,
+"Scientists initially searched for a 2-carbon acceptor before discovering the 5-carbon RuBP.": null,
+"C4 plants are adapted to dry tropical regions and exhibit superior biomass productivity.": null,
+"Kranz anatomy: Wreath-like bundle sheath cells with thick walls and high chloroplast density.": null,
+"PEP carboxylase (PEPcase) has a high affinity for CO2 and lacks oxygenase activity.": null,
+"C4 acids (malic/aspartic) are transported from mesophyll to bundle sheath cells.": null,
+"Internal plant factors affecting rate include leaf age, orientation, mesophyll cells, and chlorophyll content.": null,
+"Atmospheric CO2 (0.03-0.04%) is the major limiting factor for most land plants.": null,
+"Temperature affects the enzymatic dark reactions more significantly than the photochemical light reactions.": null
+}
+}

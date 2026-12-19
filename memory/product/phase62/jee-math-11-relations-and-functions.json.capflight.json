@@ -1,0 +1,1068 @@
+{
+"specs": {
+"Relation R: Any subset of the Cartesian product A × B.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Relation R as a subset of Cartesian product A × B"
+},
+"Image definition: The second element y in pair (x, y) ∈ R.": {
+"family": "mapping",
+"A": [
+1
+],
+"B": [
+2
+],
+"pairs": [
+[
+1,
+2
+]
+],
+"caption": "Image: 2 is the image of 1 under relation R"
+},
+"Pre-image definition: The first element x in pair (x, y) ∈ R.": {
+"family": "mapping",
+"A": [
+1
+],
+"B": [
+2
+],
+"pairs": [
+[
+1,
+2
+]
+],
+"caption": "Pre-image: 1 is the pre-image of 2 under relation R"
+},
+"Domain of R: Set of all first elements of ordered pairs actually in R.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"a"
+]
+],
+"caption": "Domain of R: Set of first elements {1, 2}"
+},
+"Codomain of R: The entire set B when defining a relation from A to B.": {
+"family": "mapping",
+"A": [
+1
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+]
+],
+"caption": "Codomain: The entire set B = {a, b, c}"
+},
+"Subset relationship: Range is always a subset of the Codomain.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"x",
+"y",
+"z"
+],
+"pairs": [
+[
+1,
+"x"
+],
+[
+2,
+"y"
+]
+],
+"caption": "Range {x, y} is a subset of Codomain {x, y, z}"
+},
+"Arrow diagram: Visualizing links from domain elements to range elements with directed lines.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"p",
+"q",
+"r"
+],
+"pairs": [
+[
+1,
+"p"
+],
+[
+2,
+"q"
+],
+[
+3,
+"r"
+]
+],
+"caption": "Arrow diagram visualizing a relation from A to B"
+},
+"Function definition: Relation where every element in set A has exactly one image in B.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"a"
+]
+],
+"caption": "Function: Every element in A has exactly one image in B"
+},
+"Function condition 1: No element of the domain (set A) can be left unmapped.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"x",
+"y"
+],
+"pairs": [
+[
+1,
+"x"
+],
+[
+2,
+"y"
+],
+[
+3,
+"x"
+]
+],
+"caption": "Condition 1: All elements in domain A must be mapped"
+},
+"Function condition 2: No single domain element can have two or more distinct images.": {
+"family": "mapping",
+"A": [
+1
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+1,
+"b"
+]
+],
+"caption": "Condition 2 violation: One element with two images"
+},
+"Vertical line test: A graph represents a function if no vertical line crosses it twice.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 4
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "f(x)=x^2"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 0,
+"label": ""
+},
+{
+"x": 1,
+"y": 1,
+"label": ""
+},
+{
+"x": 1,
+"y": 4,
+"label": ""
+}
+],
+"caption": "Vertical line test on y = x^2"
+},
+"Identity function: f(x) = x for all x; graph is a 45° line through origin.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+]
+],
+"caption": "Identity function f(x) = x"
+},
+"Constant function: f(x) = c; graph is a horizontal line at height c.": {
+"family": "line2d",
+"lines": [
+[
+0,
+3
+]
+],
+"caption": "Constant function f(x) = 3"
+},
+"Polynomial function: f(x) = a₀ + a₁x + ... + aₙxⁿ, where n is non-negative integer.": {
+"family": "fplot",
+"f": "x**3 - 3*x",
+"x": [
+-3,
+3
+],
+"caption": "Polynomial function f(x) = x^3 - 3x"
+},
+"Polynomial domain: Always R (all real numbers) for any standard polynomial.": {
+"family": "fplot",
+"f": "x**2 + 2*x + 1",
+"x": [
+-10,
+10
+],
+"caption": "Domain of any polynomial is the set of Real numbers"
+},
+"Square function: f(x) = x²; the graph is a parabola opening upwards.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -3,
+"max": 3
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 9
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "f(x)=x^2"
+}
+],
+"caption": "Graph of square function f(x) = x^2"
+},
+"Rational function: f(x) = g(x) / h(x), where g, h are polynomials and h(x) ≠ 0.": {
+"family": "fplot",
+"f": "(x - 1) / (x + 2)",
+"x": [
+-5,
+5
+],
+"caption": "Rational function f(x) = (x-1)/(x+2), x ≠ -2"
+},
+"Reciprocal function: f(x) = 1/x; graph is a rectangular hyperbola.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -4,
+"max": 4
+},
+"y": {
+"label": "y",
+"min": -4,
+"max": 4
+},
+"curves": [
+{
+"fn": "1/x",
+"label": "f(x)=1/x"
+}
+],
+"caption": "Reciprocal function f(x) = 1/x"
+},
+"Modulus function: f(x) = |x|; defined as x if x ≥ 0 and -x if x < 0.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0,
+"caption": "Modulus function f(x) = |x|"
+},
+"Modulus function graph: V-shaped graph symmetric about the y-axis.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0,
+"caption": "V-shaped graph of the modulus function"
+},
+"Modulus function domain/range: Domain is R; Range is non-negative reals [0, ∞).": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0,
+"caption": "Modulus function range: [0, ∞)"
+},
+"Signum function: f(x) = 1 (x>0), 0 (x=0), -1 (x<0).": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": 0,
+"caption": "Signum function f(x) = sgn(x)"
+},
+"Signum function domain/range: Domain is R; Range is exactly {-1, 0, 1}.": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": 0,
+"caption": "Signum function range: {-1, 0, 1}"
+},
+"Even function: f(-x) = f(x); graph is symmetric about the y-axis.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 4
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "f(x)=x^2"
+}
+],
+"caption": "Even function: Symmetric about the y-axis"
+},
+"Odd function: f(-x) = -f(x); graph is symmetric about the origin.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": -4,
+"max": 4
+},
+"curves": [
+{
+"fn": "x**3",
+"label": "f(x)=x^3"
+}
+],
+"caption": "Odd function: Symmetric about the origin"
+},
+"Periodic function: f(x + T) = f(x) for some constant T; graph repeats.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodic function sin(x) with period 2π"
+},
+"Piecewise function: Functions defined by different rules for different intervals of domain.": {
+"family": "piecewise",
+"left": "x + 2",
+"right": "x**2",
+"a": 1,
+"at": 3,
+"caption": "Piecewise function defined by different rules"
+},
+"Infinite range: Polynomials of odd degree have range R.": {
+"family": "fplot",
+"f": "x**5",
+"x": [
+-2,
+2
+],
+"caption": "Odd degree polynomial x^5 has infinite range R"
+},
+"Mapping notation: f: A → B means f is a function from set A to set B.": {
+"family": "mapping",
+"A": [
+"A"
+],
+"B": [
+"B"
+],
+"pairs": [],
+"caption": "Mapping notation f: A → B"
+},
+"Unique output: One pre-image can't yield two images, but two pre-images can yield one image.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"a"
+]
+],
+"caption": "Unique output: Two pre-images mapping to one image"
+},
+"Geometric interpretation of R × R × R: Coordinates of all points in 3D space.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+3,
+4
+]
+},
+"Solving equal pairs: Equate components separately to find unknowns like (x+1, y-2) = (3,1).": {
+"family": "vecalg",
+"kind": "equal",
+"a": [
+3,
+1,
+0
+],
+"b": [
+3,
+1,
+0
+]
+},
+"Set-builder method: Expressing the relation using a property, e.g., {(x, y) : y = x+1}.": {
+"family": "fplot",
+"f": "x+1",
+"x": [
+0,
+5
+]
+},
+"GIF domain/range: Domain is R; Range is the set of all integers Z.": {
+"family": "numline",
+"intervals": [
+[
+-1,
+-1,
+"[]"
+],
+[
+0,
+0,
+"[]"
+],
+[
+1,
+1,
+"[]"
+]
+],
+"inequality": "y ∈ Z"
+},
+"Function addition: (f + g)(x) = f(x) + g(x) for x in D_f ∩ D_g.": {
+"family": "fplot",
+"f": [
+"x",
+"x**2",
+"x+x**2"
+],
+"x": [
+0,
+2
+]
+},
+"Function subtraction: (f - g)(x) = f(x) - g(x) for x in D_f ∩ D_g.": {
+"family": "fplot",
+"f": [
+"x**2",
+"x",
+"x**2-x"
+],
+"x": [
+0,
+2
+]
+},
+"Scalar multiplication: (αf)(x) = α f(x); domain remains same as D_f.": {
+"family": "fplot",
+"f": [
+"x",
+"2*x"
+],
+"x": [
+0,
+3
+]
+},
+"Function multiplication: (fg)(x) = f(x)g(x); domain is intersection D_f ∩ D_g.": {
+"family": "fplot",
+"f": [
+"x",
+"x",
+"x*x"
+],
+"x": [
+0,
+2
+]
+},
+"Function division: (f/g)(x) = f(x)/g(x); domain is D_f ∩ D_g excluding points where g(x)=0.": {
+"family": "fplot",
+"f": [
+"x**2",
+"x",
+"x"
+],
+"x": [
+1,
+3
+]
+},
+"Domain finding (Square Root): Set the expression inside √( ) ≥ 0.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≥ 0"
+},
+"Domain finding (Rational): Set the denominator polynomial ≠ 0.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+2,
+"()"
+],
+[
+2,
+"inf",
+"()"
+]
+],
+"inequality": "x ≠ 2"
+},
+"Linear function: f(x) = mx + c; domain and range are R (if m ≠ 0).": {
+"family": "fplot",
+"f": "2*x - 1",
+"x": [
+-2,
+4
+]
+},
+"Square root function: f(x) = √x; domain [0, ∞), range [0, ∞).": {
+"family": "fplot",
+"f": "sqrt(x)",
+"x": [
+0,
+9
+]
+},
+"Absolute value property: |x| = √x², always non-negative.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 0"
+},
+"Domain of log(x): x must be strictly greater than zero (x > 0).": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x > 0"
+},
+"Bounded range: Constant and signum functions have finite range sets.": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "Range = {-1, 0, 1}"
+},
+"Universal property: P × Q contains every relation possible between P and Q.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+"a",
+"b"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+1,
+"b"
+],
+[
+2,
+"a"
+],
+[
+2,
+"b"
+]
+],
+"caption": "Universal relation: all possible pairs between P and Q"
+},
+"Identity relation on A: Set of all pairs (a, a) for every a ∈ A.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+3,
+3
+]
+],
+"caption": "Identity relation I_A: maps every element to itself"
+},
+"Constant function domain/range: Domain is R; Range is the singleton set {c}.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"c"
+],
+"pairs": [
+[
+1,
+"c"
+],
+[
+2,
+"c"
+],
+[
+3,
+"c"
+]
+],
+"caption": "Constant function: all domain elements map to one value c"
+},
+"Square function domain/range: Domain is R; Range is [0, ∞).": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "Range = [0, ∞)",
+"caption": "Square function f(x) = x²: Range is non-negative reals"
+},
+"Cube function: f(x) = x³; an odd function passing through the origin.": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+],
+"caption": "Cube function f(x) = x³ passes through the origin"
+},
+"Reciprocal domain/range: Domain is R - {0}; Range is R - {0}.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+0,
+"()"
+],
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x ≠ 0, y ≠ 0",
+"caption": "Reciprocal function f(x) = 1/x: x and y are non-zero"
+},
+"Greatest Integer Function (GIF): f(x) = [x], largest integer less than or equal to x.": {
+"family": "piecewise",
+"left": "0",
+"right": "1",
+"a": 1,
+"at": 1,
+"caption": "GIF f(x) = [x]: jump from 0 to 1 at integer x = 1"
+},
+"GIF graph: Step-like structure with jumps at every integer value of x.": {
+"family": "graph",
+"x": {
+"min": 0,
+"max": 3
+},
+"y": {
+"min": 0,
+"max": 3
+},
+"points": [
+{
+"x": 0.5,
+"y": 0,
+"label": "[0.5]=0"
+},
+{
+"x": 1.5,
+"y": 1,
+"label": "[1.5]=1"
+},
+{
+"x": 2.5,
+"y": 2,
+"label": "[2.5]=2"
+}
+],
+"caption": "The step-like graph of the Greatest Integer Function"
+},
+"Fractional part function: {x} = x - [x]; range is [0, 1).": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"[)"
+]
+],
+"inequality": "0 ≤ {x} < 1",
+"caption": "Fractional part function {x}: Range is [0, 1)"
+},
+"Function equality: f = g if domains are equal, codomains equal, and f(x)=g(x) for all x.": {
+"family": "fplot",
+"f": [
+"abs(x)",
+"sqrt(x**2)"
+],
+"x": [
+-5,
+5
+],
+"caption": "Function equality: f(x) = g(x) for all x in equal domains"
+}
+},
+"report": {
+"template_planned": 37,
+"spec_written": 32,
+"code_ok": 31,
+"judged_ok": 56,
+"ideas": 92,
+"template_coverage_after": 0.609,
+"memo_reused": 0,
+"second_pass_added": 26,
+"memo_skipped_failed": 0
+},
+"why": {
+"Intersection of domains: Combined functions f(x) + g(x) exist only on D_f ∩ D_g.": "Venn diagram numbers show set theory, not domain intersection.",
+"Definition of ordered pair: two elements in a fixed order (a, b) in brackets.": "Shows vector components instead of ordered pair definition.",
+"Distributive law over union: A × (B ∪ C) = (A × B) ∪ (A × C).": "Shows generic Venn diagram and union formula instead of distributivity.",
+"Distributive law over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "Shows generic intersection instead of distributive law over intersection.",
+"Intersection of products: (A × B) ∩ (C × D) = (A ∩ C) × (B ∩ D).": "Shows generic intersection instead of product of intersections.",
+"Subsets in product: If A ⊆ B, then A × C ⊆ B × C.": "Shows generic intersection instead of subset property in products.",
+"Relation on set A: A relation where both domain and codomain are set A.": "Incorrect caption mismatching relation on set A concept.",
+"Identity relation on A: Set of all pairs (a, a) for every a ∈ A.": "Incorrect caption mismatching identity relation concept.",
+"Empty vs. Universal: ∅ is the smallest relation; A × B is the largest.": "Incorrect caption mismatching empty vs universal relation concept.",
+"Notation y = f(x): y is the image of x; x is the pre-image of y.": "Incorrect caption mismatching function notation concept.",
+"Cube function: f(x) = x³; an odd function passing through the origin.": "Incorrect roots label at the origin for y=x^3.",
+"Greatest Integer Function (GIF): f(x) = [x], largest integer less than or equal to x.": "Incorrect discontinuity values shown for GIF function.",
+"Range finding (Standard): Express x in terms of y and find valid y-values.": "Interval notation incorrectly copies square root domain.",
+"Function equality: f = g if domains are equal, codomains equal, and f(x)=g(x) for all x.": "Shows bijection definition instead of function equality (f = g)."
+},
+"figplan": {
+"Definition of ordered pair: two elements in a fixed order (a, b) in brackets.": "concept",
+"Equality of ordered pairs: Corresponding first and second elements must be exactly equal.": "concept",
+"Cartesian product P × Q: Set of all possible ordered pairs (p, q), p ∈ P, q ∈ Q.": "web:https://commons.wikimedia.org/wiki/File:Cartesian_Product_qtl1.svg",
+"Null set product: If P = ∅ or Q = ∅, then P × Q = ∅.": "concept",
+"Cardinality formula: n(A × B) = n(A) × n(B) = pq if sets are finite.": "concept",
+"Effect of infinite sets: If A or B is infinite, A × B is infinite.": "concept",
+"Non-commutativity: A × B ≠ B × A unless A = B or one is empty.": "concept",
+"Ordered triplet: A × A × A represents the set of all possible triplets (a, b, c).": "concept",
+"Geometric interpretation of R × R: Coordinates of all points in 2D Cartesian plane.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53852/index.cnxml",
+"Geometric interpretation of R × R × R: Coordinates of all points in 3D space.": "vec3d",
+"Distributive law over union: A × (B ∪ C) = (A × B) ∪ (A × C).": "concept",
+"Distributive law over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "concept",
+"Intersection of products: (A × B) ∩ (C × D) = (A ∩ C) × (B ∩ D).": "concept",
+"Distributive law over difference: A × (B - C) = (A × B) - (A × C).": "concept",
+"Subsets in product: If A ⊆ B, then A × C ⊆ B × C.": "concept",
+"Ordered pairs in Coordinate Geometry: Point (x, y) differs from (y, x) unless x = y.": "concept",
+"Commutative condition: A × B = B × A holds if and only if A = B.": "concept",
+"Element extraction: If (x, y) ∈ A × B, then x ∈ A and y ∈ B.": "concept",
+"Number of elements in A × A: Square of n(A).": "concept",
+"Cartesian product as a grid: Visualizing A × B as discrete points on perpendicular axes.": "concept",
+"Solving equal pairs: Equate components separately to find unknowns like (x+1, y-2) = (3,1).": "vecalg",
+"Universal property: P × Q contains every relation possible between P and Q.": "mapping",
+"Cartesian product of three sets: (A × B) × C is isomorphic to A × B × C.": "concept",
+"Total elements in finite A × B × C: n(A) × n(B) × n(C).": "concept",
+"Empty intersection: If B ∩ C = ∅, then A × (B ∩ C) = ∅.": "concept",
+"Relation R: Any subset of the Cartesian product A × B.": "mapping",
+"Relationship description: Defines which first elements x relate to which second elements y.": "concept",
+"Image definition: The second element y in pair (x, y) ∈ R.": "mapping",
+"Pre-image definition: The first element x in pair (x, y) ∈ R.": "mapping",
+"Domain of R: Set of all first elements of ordered pairs actually in R.": "mapping",
+"Range of R: Set of all second elements of ordered pairs actually in R.": "concept",
+"Codomain of R: The entire set B when defining a relation from A to B.": "mapping",
+"Subset relationship: Range is always a subset of the Codomain.": "mapping",
+"Roster method: Listing all ordered pairs of the relation explicitly in a set.": "concept",
+"Set-builder method: Expressing the relation using a property, e.g., {(x, y) : y = x+1}.": "fplot",
+"Arrow diagram: Visualizing links from domain elements to range elements with directed lines.": "mapping",
+"Total relations formula: 2^(pq), where p = n(A) and q = n(B).": "concept",
+"Relation on set A: A relation where both domain and codomain are set A.": "concept",
+"Identity relation on A: Set of all pairs (a, a) for every a ∈ A.": "mapping",
+"Empty vs. Universal: ∅ is the smallest relation; A × B is the largest.": "concept",
+"Function definition: Relation where every element in set A has exactly one image in B.": "mapping",
+"Function condition 1: No element of the domain (set A) can be left unmapped.": "mapping",
+"Function condition 2: No single domain element can have two or more distinct images.": "mapping",
+"Vertical line test: A graph represents a function if no vertical line crosses it twice.": "graph",
+"Notation y = f(x): y is the image of x; x is the pre-image of y.": "concept",
+"Real valued function: Range is a subset of the set of real numbers R.": "concept",
+"Real function: Both domain and range are subsets of real numbers R.": "concept",
+"Identity function: f(x) = x for all x; graph is a 45° line through origin.": "line2d",
+"Identity function domain/range: Both are the entire set of real numbers R.": "concept",
+"Constant function: f(x) = c; graph is a horizontal line at height c.": "line2d",
+"Constant function domain/range: Domain is R; Range is the singleton set {c}.": "mapping",
+"Polynomial function: f(x) = a₀ + a₁x + ... + aₙxⁿ, where n is non-negative integer.": "fplot",
+"Polynomial domain: Always R (all real numbers) for any standard polynomial.": "fplot",
+"Square function: f(x) = x²; the graph is a parabola opening upwards.": "graph",
+"Square function domain/range: Domain is R; Range is [0, ∞).": "numline",
+"Cube function: f(x) = x³; an odd function passing through the origin.": "fplot",
+"Cube function domain/range: Both are R; can take all real values.": "concept",
+"Rational function: f(x) = g(x) / h(x), where g, h are polynomials and h(x) ≠ 0.": "fplot",
+"Reciprocal function: f(x) = 1/x; graph is a rectangular hyperbola.": "graph",
+"Reciprocal domain/range: Domain is R - {0}; Range is R - {0}.": "numline",
+"Modulus function: f(x) = |x|; defined as x if x ≥ 0 and -x if x < 0.": "piecewise",
+"Modulus function graph: V-shaped graph symmetric about the y-axis.": "piecewise",
+"Modulus function domain/range: Domain is R; Range is non-negative reals [0, ∞).": "piecewise",
+"Signum function: f(x) = 1 (x>0), 0 (x=0), -1 (x<0).": "piecewise",
+"Signum function domain/range: Domain is R; Range is exactly {-1, 0, 1}.": "piecewise",
+"Greatest Integer Function (GIF): f(x) = [x], largest integer less than or equal to x.": "piecewise",
+"GIF domain/range: Domain is R; Range is the set of all integers Z.": "numline",
+"GIF graph: Step-like structure with jumps at every integer value of x.": "graph",
+"Function addition: (f + g)(x) = f(x) + g(x) for x in D_f ∩ D_g.": "fplot",
+"Function subtraction: (f - g)(x) = f(x) - g(x) for x in D_f ∩ D_g.": "fplot",
+"Scalar multiplication: (αf)(x) = α f(x); domain remains same as D_f.": "fplot",
+"Function multiplication: (fg)(x) = f(x)g(x); domain is intersection D_f ∩ D_g.": "fplot",
+"Function division: (f/g)(x) = f(x)/g(x); domain is D_f ∩ D_g excluding points where g(x)=0.": "fplot",
+"Domain finding (Square Root): Set the expression inside √( ) ≥ 0.": "numline",
+"Domain finding (Rational): Set the denominator polynomial ≠ 0.": "numline",
+"Range finding (Standard): Express x in terms of y and find valid y-values.": "concept",
+"Composite function intro: f(g(x)) requires g(x) to be in the domain of f.": "concept",
+"Linear function: f(x) = mx + c; domain and range are R (if m ≠ 0).": "fplot",
+"Square root function: f(x) = √x; domain [0, ∞), range [0, ∞).": "fplot",
+"Even function: f(-x) = f(x); graph is symmetric about the y-axis.": "graph",
+"Odd function: f(-x) = -f(x); graph is symmetric about the origin.": "graph",
+"Absolute value property: |x| = √x², always non-negative.": "numline",
+"Domain of log(x): x must be strictly greater than zero (x > 0).": "numline",
+"Periodic function: f(x + T) = f(x) for some constant T; graph repeats.": "trigplot",
+"Fractional part function: {x} = x - [x]; range is [0, 1).": "numline",
+"Intersection of domains: Combined functions f(x) + g(x) exist only on D_f ∩ D_g.": "concept",
+"Piecewise function: Functions defined by different rules for different intervals of domain.": "piecewise",
+"Infinite range: Polynomials of odd degree have range R.": "fplot",
+"Bounded range: Constant and signum functions have finite range sets.": "numline",
+"Mapping notation: f: A → B means f is a function from set A to set B.": "mapping",
+"Unique output: One pre-image can't yield two images, but two pre-images can yield one image.": "mapping",
+"Function equality: f = g if domains are equal, codomains equal, and f(x)=g(x) for all x.": "fplot"
+},
+"sp_tried": {
+"Definition of ordered pair: two elements in a fixed order (a, b) in brackets.": "b8686be4ed",
+"Equality of ordered pairs: Corresponding first and second elements must be exactly equal.": "b8686be4ed",
+"Cartesian product P × Q: Set of all possible ordered pairs (p, q), p ∈ P, q ∈ Q.": "b8686be4ed",
+"Null set product: If P = ∅ or Q = ∅, then P × Q = ∅.": "b8686be4ed",
+"Cardinality formula: n(A × B) = n(A) × n(B) = pq if sets are finite.": "b8686be4ed",
+"Effect of infinite sets: If A or B is infinite, A × B is infinite.": "b8686be4ed",
+"Non-commutativity: A × B ≠ B × A unless A = B or one is empty.": "b8686be4ed",
+"Ordered triplet: A × A × A represents the set of all possible triplets (a, b, c).": "b8686be4ed",
+"Geometric interpretation of R × R: Coordinates of all points in 2D Cartesian plane.": "b8686be4ed",
+"Distributive law over union: A × (B ∪ C) = (A × B) ∪ (A × C).": "b8686be4ed",
+"Distributive law over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "b8686be4ed",
+"Intersection of products: (A × B) ∩ (C × D) = (A ∩ C) × (B ∩ D).": "b8686be4ed",
+"Distributive law over difference: A × (B - C) = (A × B) - (A × C).": "b8686be4ed",
+"Subsets in product: If A ⊆ B, then A × C ⊆ B × C.": "b8686be4ed",
+"Ordered pairs in Coordinate Geometry: Point (x, y) differs from (y, x) unless x = y.": "b8686be4ed",
+"Commutative condition: A × B = B × A holds if and only if A = B.": "b8686be4ed",
+"Element extraction: If (x, y) ∈ A × B, then x ∈ A and y ∈ B.": "b8686be4ed",
+"Number of elements in A × A: Square of n(A).": "b8686be4ed",
+"Cartesian product as a grid: Visualizing A × B as discrete points on perpendicular axes.": "b8686be4ed",
+"Cartesian product of three sets: (A × B) × C is isomorphic to A × B × C.": "b8686be4ed",
+"Total elements in finite A × B × C: n(A) × n(B) × n(C).": "b8686be4ed",
+"Empty intersection: If B ∩ C = ∅, then A × (B ∩ C) = ∅.": "b8686be4ed",
+"Relationship description: Defines which first elements x relate to which second elements y.": "b8686be4ed",
+"Range of R: Set of all second elements of ordered pairs actually in R.": "b8686be4ed",
+"Roster method: Listing all ordered pairs of the relation explicitly in a set.": "b8686be4ed",
+"Total relations formula: 2^(pq), where p = n(A) and q = n(B).": "b8686be4ed",
+"Relation on set A: A relation where both domain and codomain are set A.": "b8686be4ed",
+"Empty vs. Universal: ∅ is the smallest relation; A × B is the largest.": "b8686be4ed",
+"Notation y = f(x): y is the image of x; x is the pre-image of y.": "b8686be4ed",
+"Real valued function: Range is a subset of the set of real numbers R.": "b8686be4ed",
+"Real function: Both domain and range are subsets of real numbers R.": "b8686be4ed",
+"Identity function domain/range: Both are the entire set of real numbers R.": "b8686be4ed",
+"Cube function domain/range: Both are R; can take all real values.": "b8686be4ed",
+"Range finding (Standard): Express x in terms of y and find valid y-values.": "b8686be4ed",
+"Composite function intro: f(g(x)) requires g(x) to be in the domain of f.": "b8686be4ed",
+"Intersection of domains: Combined functions f(x) + g(x) exist only on D_f ∩ D_g.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Definition of ordered pair: two elements in a fixed order (a, b) in brackets.": null,
+"Equality of ordered pairs: Corresponding first and second elements must be exactly equal.": null,
+"Cartesian product P × Q: Set of all possible ordered pairs (p, q), p ∈ P, q ∈ Q.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cartesian_Product_qtl1.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Quartl",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cartesian_Product_qtl1.svg/330px-Cartesian_Product_qtl1.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cartesian_Product_qtl1.svg/960px-Cartesian_Product_qtl1.svg.png",
+"title": "Cartesian_Product_qtl1.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Null set product: If P = ∅ or Q = ∅, then P × Q = ∅.": null,
+"Cardinality formula: n(A × B) = n(A) × n(B) = pq if sets are finite.": null,
+"Effect of infinite sets: If A or B is infinite, A × B is infinite.": null,
+"Non-commutativity: A × B ≠ B × A unless A = B or one is empty.": null,
+"Ordered triplet: A × A × A represents the set of all possible triplets (a, b, c).": null,
+"Geometric interpretation of R × R: Coordinates of all points in 2D Cartesian plane.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53852/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_11_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_11_03_001.jpg",
+"title": "Polar Coordinates. An arbitrary point in the Cartesian plane. A point P(x, y) is given in the first quadrant with lines drawn to indicate its x and y values. Th",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Distributive law over union: A × (B ∪ C) = (A × B) ∪ (A × C).": null,
+"Distributive law over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": null,
+"Intersection of products: (A × B) ∩ (C × D) = (A ∩ C) × (B ∩ D).": null,
+"Distributive law over difference: A × (B - C) = (A × B) - (A × C).": null,
+"Subsets in product: If A ⊆ B, then A × C ⊆ B × C.": null,
+"Ordered pairs in Coordinate Geometry: Point (x, y) differs from (y, x) unless x = y.": null,
+"Commutative condition: A × B = B × A holds if and only if A = B.": null,
+"Element extraction: If (x, y) ∈ A × B, then x ∈ A and y ∈ B.": null,
+"Number of elements in A × A: Square of n(A).": null,
+"Cartesian product as a grid: Visualizing A × B as discrete points on perpendicular axes.": null,
+"Cartesian product of three sets: (A × B) × C is isomorphic to A × B × C.": null,
+"Total elements in finite A × B × C: n(A) × n(B) × n(C).": null,
+"Empty intersection: If B ∩ C = ∅, then A × (B ∩ C) = ∅.": null
+}
+}

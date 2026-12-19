@@ -1,0 +1,4026 @@
+{
+ "plan": {
+  "s01": [
+   "Definition of ordered pair: two elements in a fixed order (a, b) in brackets.",
+   "Equality of ordered pairs: Corresponding first and second elements must be exactly equal.",
+   "Cartesian product P × Q: Set of all possible ordered pairs (p, q), p ∈ P, q ∈ Q.",
+   "Null set product: If P = ∅ or Q = ∅, then P × Q = ∅.",
+   "Cardinality formula: n(A × B) = n(A) × n(B) = pq if sets are finite.",
+   "Effect of infinite sets: If A or B is infinite, A × B is infinite.",
+   "Non-commutativity: A × B ≠ B × A unless A = B or one is empty.",
+   "Ordered triplet: A × A × A represents the set of all possible triplets (a, b, c).",
+   "Geometric interpretation of R × R: Coordinates of all points in 2D Cartesian plane.",
+   "Geometric interpretation of R × R × R: Coordinates of all points in 3D space.",
+   "Distributive law over union: A × (B ∪ C) = (A × B) ∪ (A × C).",
+   "Distributive law over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).",
+   "Intersection of products: (A × B) ∩ (C × D) = (A ∩ C) × (B ∩ D).",
+   "Distributive law over difference: A × (B - C) = (A × B) - (A × C).",
+   "Subsets in product: If A ⊆ B, then A × C ⊆ B × C.",
+   "Ordered pairs in Coordinate Geometry: Point (x, y) differs from (y, x) unless x = y.",
+   "Commutative condition: A × B = B × A holds if and only if A = B.",
+   "Element extraction: If (x, y) ∈ A × B, then x ∈ A and y ∈ B.",
+   "Number of elements in A × A: Square of n(A).",
+   "Cartesian product as a grid: Visualizing A × B as discrete points on perpendicular axes.",
+   "Solving equal pairs: Equate components separately to find unknowns like (x+1, y-2) = (3,1).",
+   "Universal property: P × Q contains every relation possible between P and Q.",
+   "Cartesian product of three sets: (A × B) × C is isomorphic to A × B × C.",
+   "Total elements in finite A × B × C: n(A) × n(B) × n(C).",
+   "Empty intersection: If B ∩ C = ∅, then A × (B ∩ C) = ∅."
+  ],
+  "s02": [
+   "Relation R: Any subset of the Cartesian product A × B.",
+   "Relationship description: Defines which first elements x relate to which second elements y.",
+   "Image definition: The second element y in pair (x, y) ∈ R.",
+   "Pre-image definition: The first element x in pair (x, y) ∈ R.",
+   "Domain of R: Set of all first elements of ordered pairs actually in R.",
+   "Range of R: Set of all second elements of ordered pairs actually in R.",
+   "Codomain of R: The entire set B when defining a relation from A to B.",
+   "Subset relationship: Range is always a subset of the Codomain.",
+   "Roster method: Listing all ordered pairs of the relation explicitly in a set.",
+   "Set-builder method: Expressing the relation using a property, e.g., {(x, y) : y = x+1}.",
+   "Arrow diagram: Visualizing links from domain elements to range elements with directed lines.",
+   "Total relations formula: 2^(pq), where p = n(A) and q = n(B).",
+   "Relation on set A: A relation where both domain and codomain are set A.",
+   "Identity relation on A: Set of all pairs (a, a) for every a ∈ A.",
+   "Empty vs. Universal: ∅ is the smallest relation; A × B is the largest."
+  ],
+  "s03": [
+   "Function definition: Relation where every element in set A has exactly one image in B.",
+   "Function condition 1: No element of the domain (set A) can be left unmapped.",
+   "Function condition 2: No single domain element can have two or more distinct images.",
+   "Vertical line test: A graph represents a function if no vertical line crosses it twice.",
+   "Notation y = f(x): y is the image of x; x is the pre-image of y.",
+   "Real valued function: Range is a subset of the set of real numbers R.",
+   "Real function: Both domain and range are subsets of real numbers R.",
+   "Identity function: f(x) = x for all x; graph is a 45° line through origin.",
+   "Identity function domain/range: Both are the entire set of real numbers R.",
+   "Constant function: f(x) = c; graph is a horizontal line at height c.",
+   "Constant function domain/range: Domain is R; Range is the singleton set {c}.",
+   "Polynomial function: f(x) = a₀ + a₁x + ... + aₙxⁿ, where n is non-negative integer.",
+   "Polynomial domain: Always R (all real numbers) for any standard polynomial.",
+   "Square function: f(x) = x²; the graph is a parabola opening upwards.",
+   "Square function domain/range: Domain is R; Range is [0, ∞).",
+   "Cube function: f(x) = x³; an odd function passing through the origin.",
+   "Cube function domain/range: Both are R; can take all real values.",
+   "Rational function: f(x) = g(x) / h(x), where g, h are polynomials and h(x) ≠ 0.",
+   "Reciprocal function: f(x) = 1/x; graph is a rectangular hyperbola.",
+   "Reciprocal domain/range: Domain is R - {0}; Range is R - {0}.",
+   "Modulus function: f(x) = |x|; defined as x if x ≥ 0 and -x if x < 0.",
+   "Modulus function graph: V-shaped graph symmetric about the y-axis.",
+   "Modulus function domain/range: Domain is R; Range is non-negative reals [0, ∞).",
+   "Signum function: f(x) = 1 (x>0), 0 (x=0), -1 (x<0).",
+   "Signum function domain/range: Domain is R; Range is exactly {-1, 0, 1}.",
+   "Greatest Integer Function (GIF): f(x) = [x], largest integer less than or equal to x.",
+   "GIF domain/range: Domain is R; Range is the set of all integers Z.",
+   "GIF graph: Step-like structure with jumps at every integer value of x.",
+   "Function addition: (f + g)(x) = f(x) + g(x) for x in D_f ∩ D_g.",
+   "Function subtraction: (f - g)(x) = f(x) - g(x) for x in D_f ∩ D_g.",
+   "Scalar multiplication: (αf)(x) = α f(x); domain remains same as D_f.",
+   "Function multiplication: (fg)(x) = f(x)g(x); domain is intersection D_f ∩ D_g.",
+   "Function division: (f/g)(x) = f(x)/g(x); domain is D_f ∩ D_g excluding points where g(x)=0.",
+   "Domain finding (Square Root): Set the expression inside √( ) ≥ 0.",
+   "Domain finding (Rational): Set the denominator polynomial ≠ 0.",
+   "Range finding (Standard): Express x in terms of y and find valid y-values.",
+   "Composite function intro: f(g(x)) requires g(x) to be in the domain of f.",
+   "Linear function: f(x) = mx + c; domain and range are R (if m ≠ 0).",
+   "Square root function: f(x) = √x; domain [0, ∞), range [0, ∞).",
+   "Even function: f(-x) = f(x); graph is symmetric about the y-axis.",
+   "Odd function: f(-x) = -f(x); graph is symmetric about the origin.",
+   "Absolute value property: |x| = √x², always non-negative.",
+   "Domain of log(x): x must be strictly greater than zero (x > 0).",
+   "Periodic function: f(x + T) = f(x) for some constant T; graph repeats.",
+   "Fractional part function: {x} = x - [x]; range is [0, 1).",
+   "Intersection of domains: Combined functions f(x) + g(x) exist only on D_f ∩ D_g.",
+   "Piecewise function: Functions defined by different rules for different intervals of domain.",
+   "Infinite range: Polynomials of odd degree have range R.",
+   "Bounded range: Constant and signum functions have finite range sets.",
+   "Mapping notation: f: A → B means f is a function from set A to set B.",
+   "Unique output: One pre-image can't yield two images, but two pre-images can yield one image.",
+   "Function equality: f = g if domains are equal, codomains equal, and f(x)=g(x) for all x."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 4
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 4
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Distributive law of product over union",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Distributive law of product over intersection",
+   "why": [
+    "core 128 words",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "Intersection of Cartesian Products: (A×B) ∩ (C×D)",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Distributive Law over Set Difference: A × (B - C)",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Subsets in Cartesian Product: A ⊆ B ⇒ A × C ⊆ B × C",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Cartesian Product of Three Sets: Ordered Triplets",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "copied 12+ words from NCERT: 1 1 1 1 1 2 1 2 1 1 2 2"
+   ]
+  },
+  {
+   "title": "Total Elements in Finite Cartesian Products",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "copied 12+ words from NCERT: if n a p and n b q then n a b"
+   ]
+  },
+  {
+   "title": "Odd function symmetry: f(-x) = -f(x)",
+   "why": [
+    "gist 161 chars"
+   ]
+  },
+  {
+   "title": "Identity Relation Iₐ on Set A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: citation is wrong; identity relation is in NCERT Class XII 1.2, not XI 2.3."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "core 128 words",
+  "core 128 words (90-120)",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "copied 12+ words from NCERT: 1 1 1 1 1 2 1 2 1 1 2 2",
+  "missing figure",
+  "unknown family None",
+  "copied 12+ words from NCERT: if n a p and n b q then n a b",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "point (1, 0) is not on its curve",
+  "point (1, 4) is not on its curve",
+  "formula is not an equation",
+  "formula is not an equation",
+  "point (1, 0) is not on its curve",
+  "point (1, 4) is not on its curve",
+  "formula contains words",
+  "formula contains words",
+  "formula contains words",
+  "figure shows 1.5 ('[1.5]=1') - not in the card's text",
+  "figure shows 2.5 ('[2.5]=2') - not in the card's text",
+  "gist 161 chars",
+  "missing figure",
+  "unknown family None",
+  "formula contains words",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 76,
+  "agreed": 75,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Identity Relation Iₐ on Set A",
+    "issues": [
+     {
+      "field": "other",
+      "value": "NCERT Mathematics XII, 1.2",
+      "kind": "other",
+      "reason": "fact: the term 'Identity Relation' belongs to Class XII Types of Relations, not XI Section 2.3."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Citation names wrong class and section; the identity relation is in NCERT Class XII 1.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: citation is wrong; identity relation is in NCERT Class XII 1.2, not XI 2.3."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 11,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 46
+ },
+ "dupes": [
+  "Elements in a Cartesian Product: n(A × B) = n(A) · n(B)",
+  "Cartesian Product P × Q: The Universal Set of Pairs",
+  "Pre-image: The First Element in a Relation Pair",
+  "The Identity Function f(x) = x",
+  "The Cube Function: f(x) = x³",
+  "Domain and Range of the Modulus Function",
+  "The Signum Function: f(x) = sgn(x)",
+  "Signum Function: f(x) = sgn(x)",
+  "Domain of Rational Functions",
+  "Unique output: The vertical line test logic"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Cardinality of Cartesian Product: n(A × B) = pq",
+   "key": "kit/3f83d2ac23fa3b47.webp",
+   "pass": false,
+   "why": "Example uses A={1,2} and B={x,y,z}, but diagram shows sets of size 3 with bijection.",
+   "round": 1
+  },
+  {
+   "title": "Effect of Infinite Sets on Cartesian Products",
+   "key": "kit/0c1ab78f0af22f70.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of Cartesian product sets A x B.",
+   "round": 1
+  },
+  {
+   "title": "Non-Commutativity of Cartesian Products: A × B ≠ B × A",
+   "key": "kit/77fecf973da64a21.webp",
+   "pass": false,
+   "why": "The diagram incorrectly plots lines meeting at (2,3) instead of showing sets A x B and B x A.",
+   "round": 1
+  },
+  {
+   "title": "Ordered Triplets and 3D Space: A × A × A",
+   "key": "kit/6f1f8d4f39a5d5c6.webp",
+   "pass": false,
+   "why": "Diagram shows forces instead of Cartesian product sets and ordered triplets.",
+   "round": 1
+  },
+  {
+   "title": "R × R: The Cartesian Plane as a Set of Pairs",
+   "key": "kit/2aafd8b86a5fada8.webp",
+   "pass": false,
+   "why": "Diagram shows vectors and parallelogram area, completely mismatching the Cartesian point (2,3) card topic.",
+   "round": 1
+  },
+  {
+   "title": "R × R × R: Representing 3D Space via Ordered Triplets",
+   "key": "kit/d277a379e7439535.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cartesian Product Visualization: Points in a Plane",
+   "key": "kit/685edb6e0cbf7064.webp",
+   "pass": false,
+   "why": "Shows intersecting lines instead of four discrete points for AxB.",
+   "round": 1
+  },
+  {
+   "title": "Equality of Ordered Pairs: (a, b) = (c, d)",
+   "key": "kit/03327fc4244b193b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Relation R: Subset of Cartesian Product A × B",
+   "key": "kit/d8ad8843702ac667.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Relationship Description: The Rule of Pairing",
+   "key": "kit/ace41c5eb90150a8.webp",
+   "pass": false,
+   "why": "Example sets A={1,2} and B={2,4,6} do not match the diagram containing element 3 and 8.",
+   "round": 1
+  },
+  {
+   "title": "Image: The Second Element in a Relation Pair",
+   "key": "kit/b6f9851972712938.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Domain: The Set of All Participating First Elements",
+   "key": "kit/09a201d028f2a494.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Range: The Set of All Participating Second Elements",
+   "key": "kit/95088057ee54aeee.webp",
+   "pass": true,
+   "why": "Accurately represents the relation R = {(1, 10), (2, 20), (3, 10)} mapping sets A and B.",
+   "round": 1
+  },
+  {
+   "title": "Codomain: The Entire Potential Target Set B",
+   "key": "kit/0c46b6236b8bdaf3.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Range is a Subset of Codomain",
+   "key": "kit/3b691c1a28660620.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Roster Method for Relations",
+   "key": "kit/5717ecd5e391e7cb.webp",
+   "pass": true,
+   "why": "Accurately represents the relation sets A and B with correct mapping arrows for the example.",
+   "round": 1
+  },
+  {
+   "title": "Set-Builder Method: R = {(x, y) : P(x, y)}",
+   "key": "kit/2776b004090064a1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Arrow Diagram: Visualizing Relations",
+   "key": "kit/f007cd28e4db554d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Total Number of Relations: 2^(pq)",
+   "key": "kit/e8cd5e7dbc1322a7.webp",
+   "pass": false,
+   "why": "Diagram shows a vector parallelogram instead of the Cartesian product set grid.",
+   "round": 1
+  },
+  {
+   "title": "Relation on a Single Set A",
+   "key": "kit/6dfaa97c54038e11.webp",
+   "pass": true,
+   "why": "The text-flow correctly explains the definition of a relation on a single set.",
+   "round": 1
+  },
+  {
+   "title": "Empty and Universal Relations",
+   "key": "kit/852aee93985d0144.webp",
+   "pass": false,
+   "why": "Example uses B={3}, diagram shows B={3, 4} and incorrect function text at bottom.",
+   "round": 1
+  },
+  {
+   "title": "Function Definition: Unique Image Mapping",
+   "key": "kit/c8fdb373502b773b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Function Condition 1: Total Domain Coverage",
+   "key": "kit/69be0f5fe2e7fc70.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Function Condition 2: Uniqueness of Image",
+   "key": "kit/01b9337764f326dd.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Vertical Line Test for Functions",
+   "key": "kit/f9429d49b90c46d6.webp",
+   "pass": false,
+   "why": "The diagram lacks the graph and vertical lines needed to illustrate the vertical line test.",
+   "round": 1
+  },
+  {
+   "title": "Function Notation: y = f(x), Images and Pre-images",
+   "key": "kit/40f62eeec5edbd98.webp",
+   "pass": false,
+   "why": "Top box text is truncated as 'y = f,' instead of 'y = f(x)'.",
+   "round": 1
+  },
+  {
+   "title": "Real Valued Function: Output in Real Numbers",
+   "key": "kit/96b598700eaa3604.webp",
+   "pass": false,
+   "why": "Diagram fails to show the specific sets and values from the card's example.",
+   "round": 1
+  },
+  {
+   "title": "Real Function: Both Input and Output in R",
+   "key": "kit/58500b4e50f13886.webp",
+   "pass": false,
+   "why": "The diagram text is incomplete and does not adequately represent the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Identity Function: f(x) = x",
+   "key": "kit/5919caa03084ac67.webp",
+   "pass": false,
+   "why": "The card describes a geometric graph of the identity function, not a text flowchart.",
+   "round": 1
+  },
+  {
+   "title": "Constant Function f(x) = c",
+   "key": "kit/e9e4e8d39c87510f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Constant Function: Domain and Range",
+   "key": "kit/ff2540d836596f60.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Polynomial Functions",
+   "key": "kit/062a9fada08af49e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Domain of Polynomial Functions",
+   "key": "kit/3a535d8fa6749d84.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Square Function f(x) = x²",
+   "key": "kit/11b947e6d2b70019.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Square Function: Domain and Range",
+   "key": "kit/730cc548af2b5ed2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Cube Function f(x) = x³",
+   "key": "kit/6c9b9519a6ab31d8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Rational Functions: f(x) = g(x) / h(x)",
+   "key": "kit/e61931e9d64f57b7.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Reciprocal Function: f(x) = 1/x",
+   "key": "kit/8051c87d8b9ca9bf.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Domain and Range of Reciprocal Functions",
+   "key": "kit/5965023be3cef865.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Modulus Function f(x) = |x|",
+   "key": "kit/4d35d240baae8c76.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "V-shaped Graph of the Modulus Function",
+   "key": "kit/c1b8ca4f0960714f.webp",
+   "pass": false,
+   "why": "Graph of modulus function should be visually plotted, not represented as a text-box flow.",
+   "round": 1
+  },
+  {
+   "title": "Greatest Integer Function: f(x) = [x]",
+   "key": "kit/f6cee25b39c19419.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "GIF Domain and Range: x ∈ R → [x] ∈ Z",
+   "key": "kit/85f9613ced81807c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Step Graph of the Greatest Integer Function",
+   "key": "kit/365ca0e9c38ff982.webp",
+   "pass": false,
+   "why": "The graph of y = [x] should be drawn, not a text flowchart.",
+   "round": 1
+  },
+  {
+   "title": "Addition of Real Functions: (f + g)(x)",
+   "key": "kit/0d3efc38ebcfa747.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Subtraction of Real Functions: (f - g)(x)",
+   "key": "kit/24a1ceab5015b8fc.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scalar Multiplication of Functions: (αf)(x)",
+   "key": "kit/ea846ed11967d1b5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Product of Real Functions: (fg)(x)",
+   "key": "kit/b77cdf9135d05732.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Division of Real Functions: (f/g)(x)",
+   "key": "kit/2c1381af254f82da.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Domain of Square Root Functions",
+   "key": "kit/b8f1e27e18c19e22.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Finding the Range of a Real Function",
+   "key": "kit/a9f7495c56640614.webp",
+   "pass": true,
+   "why": "Accurately shows the parabola y = x^2 + 2, vertex at 2, matching card example.",
+   "round": 1
+  },
+  {
+   "title": "Introduction to Composite Functions: f(g(x))",
+   "key": "kit/aa6a8df0075ff922.webp",
+   "pass": false,
+   "why": "The diagram contains confusing and incorrect mathematical labels inside the sets.",
+   "round": 1
+  },
+  {
+   "title": "Linear Function: f(x) = mx + c",
+   "key": "kit/d7a3629cb717391a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Square Root Function: f(x) = √x",
+   "key": "kit/d0bf3daff4f85b39.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Even Function Symmetry: f(-x) = f(x)",
+   "key": "kit/9e2e0005c6138a51.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Absolute value property: |x| = √x²",
+   "key": "kit/e67c74043479e77e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Domain of the Logarithmic Function: x > 0",
+   "key": "kit/c20188931156323c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Periodic function: f(x + T) = f(x)",
+   "key": "kit/71e248a88e99e97d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Fractional part function: {x} = x - [x]",
+   "key": "kit/bcd7cac953f96d9f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Intersection of domains: Df+g = Df ∩ Dg",
+   "key": "kit/690eebbe313f43b0.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific example and domain intersection steps from the card.",
+   "round": 1
+  },
+  {
+   "title": "Piecewise function: Multiple rules for one domain",
+   "key": "kit/4ea71d240cb7f83f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Infinite range of odd-degree polynomials",
+   "key": "kit/fe56690b50eae50c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Bounded range: Constant and signum functions",
+   "key": "kit/9696828f7c699484.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Mapping notation: f: A → B",
+   "key": "kit/4f363b5fc376c8e8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Function equality: f(x) = g(x) conditions",
+   "key": "kit/e051e66d91b746d5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 65,
+  "template_planned": 48,
+  "first_pass_ok": 41,
+  "rate": 0.854,
+  "photo_planned": 0,
+  "concept_planned": 15
+ },
+ "photos": [
+  [
+   "R × R: The Cartesian Plane as a Set of Pairs",
+   "Polar Coordinates. An arbitrary point in the Cartesian plane",
+   "OpenStax"
+  ],
+  [
+   "Identity Function: f(x) = x",
+   "Identity_function_on_a_finite_set.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 22,
+ "import": {
+  "checked": 65,
+  "imported": 64,
+  "added": 64,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-math11-raf-v3-002",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-raf-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Cardinality of Cartesian Product: n(A × B) = pq",
+   "gist": "The total number of ordered pairs in a Cartesian product is the product of the number of elements in each set.",
+   "core": "When we form a Cartesian product A × B, every element of set A is paired with every element of set B. If set A contains p distinct elements and set B contains q distinct elements, we can think of this as a grid or matrix with p rows and q columns. Each cell in this grid represents one unique ordered pair (a, b). By the fundamental principle of counting, the total count of these pairs is the product p multiplied by q. This rule applies to any two finite sets. It is the basis for determining the size of relation spaces. The formula remains valid even if one set is a subset of the other or if the sets are identical.",
+   "formula": "n(A \\times B) = n(A) \\times n(B)",
+   "example": "Let A = {1, 2} and B = {x, y, z}. Here n(A) = 2 and n(B) = 3. The product A × B = {(1,x), (1,y), (1,z), (2,x), (2,y), (2,z)}. Counting them, n(A × B) = 2 × 3 = 6 elements. \nCheck: 6 pairs exist, each distinct.",
+   "shortcut": "Simply multiply the number of elements in the first set by the number in the second set to find the total pairs.",
+   "insight": "If you have 3 shirts and 2 pants, you can make 3 × 2 = 6 different outfits; this is exactly what a Cartesian product counts.",
+   "trap": "Adding the element counts (p + q) instead of multiplying them (p × q).",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/72390c279a60304d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cardinality of Cartesian Product: n = pq",
+      "n(A × B) = n(A) × n(B)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Effect of Infinite Sets on Cartesian Products",
+   "gist": "If at least one set in a Cartesian product is infinite, the resulting set of ordered pairs is also infinite.",
+   "core": "The Cartesian product A × B is defined as the set of all possible ordered pairs where the first component comes from A and the second from B. If set A is infinite, we can pick infinitely many distinct first elements. Even if B has only one element, each choice from A creates a unique pair. Therefore, the collection of all such pairs cannot be exhausted or counted by a finite number. This principle is fundamental in coordinate geometry, where the plane is represented by R × R. Since the set of real numbers R is infinite, the number of points in the plane is infinite. This holds true even if one of the sets is a countably infinite set like Integers.",
+   "formula": "n(A \\times B) = \\infty \\text{ if } n(A) \\text{ or } n(B) = \\infty",
+   "example": "Let A = {1, 2} and B = {x | x is a real number}. Since B contains infinite values (like 1.1, 1.11, ...), the pairs (1, 1.1), (1, 1.11) etc., form an infinite list. \nCheck: The set A × B cannot be listed completely.",
+   "shortcut": "If you see an ellipsis (...) or a set like R, Z, or N in the product, the result is always an infinite set.",
+   "insight": "A single line has infinite points; a product like R × R is like stacking infinite lines, making it 'even more' infinite.",
+   "trap": "Thinking that a finite set multiplied by an infinite set might become finite, similar to how 0 times infinity is undefined.",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/e1fc8cf64889150c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Effect of Infinite Sets on Cartesian Products",
+      "n(A × B) = ∞ if n(A) or n(B) = ∞"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Non-Commutativity of Cartesian Products: A × B ≠ B × A",
+   "gist": "The order of sets in a Cartesian product matters; swapping sets changes the ordered pairs unless the sets are equal or empty.",
+   "core": "In a Cartesian product, the 'ordered' nature of the pair (a, b) is crucial. By definition, two ordered pairs are equal only if their corresponding first elements are identical and their second elements are identical. Therefore, the pair (1, 5) is not the same as (5, 1) because their positions differ. Unless set A is exactly the same as set B, the set of pairs starting with elements from A will be different from the set of pairs starting with elements from B. This property is known as non-commutativity. If either set is the empty set (null set), the product is empty in both directions, making them equal by default.",
+   "example": "Let A = {1} and B = {2}. Then A × B = {(1, 2)} while B × A = {(2, 1)}. Since (1, 2) ≠ (2, 1), we conclude A × B ≠ B × A. \nCheck: First elements (1 vs 2) are not equal.",
+   "shortcut": "Always treat A × B and B × A as distinct sets in exam problems unless A = B is explicitly stated.",
+   "insight": "Think of (Latitude, Longitude). Swapping the numbers usually puts you in a completely different ocean or country.",
+   "trap": "Assuming A × B = B × A because the number of elements n(A × B) is equal to n(B × A).",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/d44f13bfa3f60990.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Non-Commutativity of Cartesian Products: A × B ≠ B × A",
+      "the product is empty in both directions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Ordered Triplets and 3D Space: A × A × A",
+   "gist": "The product of a set with itself three times produces ordered triplets (a, b, c), representing points in 3D space.",
+   "core": "An ordered triplet is a grouping of three elements (a, b, c) in a specific sequence. When we take the Cartesian product A × A × A, we are collecting every possible combination where all three components are selected from set A. In mathematics, if R is the set of real numbers, then R × R × R (often written as R³) represents the entire three-dimensional space. Each triplet (x, y, z) corresponds to a unique point in that space, signifying its width, height, and depth. The total number of triplets for a finite set is n(A)³. This concept generalizes the 2D Cartesian plane into a 3D volume.",
+   "formula": "A \\times A \\times A = \\{(a, b, c) : a, b, c \\in A\\}",
+   "example": "Let A = {0, 1}. Then A × A × A = {(0,0,0), (0,0,1), (0,1,0), (0,1,1), (1,0,0), (1,0,1), (1,1,0), (1,1,1)}. Total elements = 2³ = 8. \nCheck: 8 unique triplets formed.",
+   "shortcut": "For a set with p elements, the number of triplets is p³. For R, it represents 3D space.",
+   "insight": "Just as a pair (x, y) locates a spot on a map, a triplet (x, y, z) locates a fly in the middle of a room.",
+   "trap": "Confusing the triplet (a, b, c) with a set {a, b, c} where order wouldn't matter.",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/0743433733c4dd40.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ordered Triplets and 3D Space: A × A × A",
+      "A × A × A = (a, b, c) : a, b, c ∈ A",
+      "concept generalizes the 2D Cartesian plane into a 3D volume"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "R × R: The Cartesian Plane as a Set of Pairs",
+   "gist": "The product R × R represents the coordinates (x, y) of every point in a 2D plane, mapping real numbers to geometry.",
+   "core": "The Cartesian product of the set of real numbers R with itself, denoted by R × R, is the set of all ordered pairs (x, y) where both x and y belong to R. This algebraic set is the foundation of coordinate geometry. Each unique pair corresponds to exactly one point in a two-dimensional space. The first element x determines the horizontal distance from the origin (abscissa), while the second element y determines the vertical distance (ordinate). This mapping creates a one-to-one correspondence between R² and the Euclidean plane. This construction fails if the sets are not real numbers, as discrete sets would only represent isolated points rather than a continuous plane.",
+   "formula": "R \\times R = \\{(x, y) : x, y \\in R\\}",
+   "example": "Consider the point P(2, 3) in the plane. Here, 2 represents the displacement along the x-axis and 3 represents the displacement along the y-axis. The set R × R contains this pair, along with every other possible combination like (-1.5, √2) or (π, 0). Check: (2, 3) and (3, 2) are distinct points in R × R.",
+   "shortcut": "Think of R × R as the infinitely dense grid of the x-y plane where every decimal and integer has a unique location.",
+   "insight": "Just as a number line represents R in 1D, the entire infinite surface of a flat paper represents R × R in 2D.",
+   "trap": "Confusing the set R × R with the set {x, y}; the order is essential, so (1, 2) ≠ (2, 1).",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "relations-an/7aff7c9c321468fe.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Calculus Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53852/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "R × R × R: Representing 3D Space via Ordered Triplets",
+   "gist": "The set R × R × R contains ordered triplets (x, y, z) representing the coordinates of every point in 3D space.",
+   "core": "When we take the Cartesian product of three sets of real numbers, R × R × R, we generate the set of all ordered triplets (x, y, z). In this system, each element represents a specific location in three-dimensional space. The values x, y, and z correspond to distances along three mutually perpendicular axes: the x-axis, y-axis, and z-axis. This allows any physical position in our space to be described mathematically. The order of the triplet is strictly maintained; changing the position of a number refers to a different point in space. This concept is fundamental for 3D modeling and vector calculus. It defines the entire volume of space, provided each coordinate can be any real number.",
+   "formula": "R^3 = \\{(x, y, z) : x, y, z \\in R\\}",
+   "example": "A point in space is defined by the triplet (2, 3, 4). This means moving 2 units along the x-axis, 3 units along the y-axis, and 4 units along the z-axis. This unique combination identifies a single point in the 3D volume. Check: The number of elements in R × R × R is infinite.",
+   "shortcut": "R × R is a 'Length × Width' area; R × R × R is a 'Length × Width × Height' volume.",
+   "insight": "Imagine a fly in a room; its position is a triplet (x, y, z) relative to a corner. R × R × R is the set of all possible fly positions.",
+   "trap": "Forgetting that an ordered triplet (a, b, c) is only equal to (d, e, f) if a=d, b=e, and c=f.",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/d277a379e7439535.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Cartesian Product Visualization: Points in a Plane",
+   "gist": "Ordered pairs (x, y) from the product R × R represent the coordinates of every point in a 2D Cartesian plane.",
+   "core": "A Cartesian product links elements from two sets in a specific order. When we take the product of two sets of real numbers, R × R, each ordered pair (x, y) corresponds to a unique point in a two-dimensional coordinate system. The first set R provides the horizontal position (x-coordinate), while the second set R provides the vertical position (y-coordinate). Similarly, the triple product R × R × R represents three-dimensional space where each triplet (x, y, z) defines a point's location. The order is vital: the pair (1, 2) is not the same as (2, 1) unless the elements are identical. This geometric interpretation is the foundation for all coordinate geometry.",
+   "formula": "R \\times R = \\{(x, y) : x, y \\in R\\}",
+   "example": "Consider A = {1, 2} and B = {3, 4}. The product A × B = {(1, 3), (1, 4), (2, 3), (2, 4)}. On a graph, these appear as four discrete points. If we swapped them to B × A, the points would be (3, 1), (4, 1), (3, 2), (4, 2), occupying different locations. Check: (1, 3) is at x=1, y=3.",
+   "shortcut": "Order matters! (a, b) = (c, d) only if a = c AND b = d. If the sets are swapped, the coordinates are reflected across y = x.",
+   "insight": "The term 'Cartesian' honors René Descartes, who bridged algebra and geometry by using these ordered pairs to describe shapes.",
+   "trap": "Assuming A × B = B × A. They are only equal if A = B or if one set is empty.",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/110b0c262d316dd4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cartesian Product Visualization: Points in a Plane",
+      "R × R = (x, y) : x, y ∈ R"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s01",
+   "title": "Equality of Ordered Pairs: (a, b) = (c, d)",
+   "gist": "Two ordered pairs are equal if and only if their respective first elements and their respective second elements are identical.",
+   "core": "An ordered pair (a, b) consists of two elements where the sequence matters. Unlike sets where {1, 2} equals {2, 1}, in ordered pairs, (1, 2) is distinct from (2, 1). Two pairs are defined as equal only when both components match exactly: a = c and b = d. This property allows us to solve for unknown variables by setting up two independent linear equations. For example, in coordinate geometry, a point is uniquely defined by its (x, y) coordinates; if two points coincide, their x and y values must be individually equal. This condition holds for any two non-empty sets where elements are paired.",
+   "formula": "(a, b) = (c, d) \\iff a = c, b = d",
+   "example": "Given (x + 1, y - 2) = (3, 1). We equate the first elements: x + 1 = 3 ⇒ x = 2. We equate the second elements: y - 2 = 1 ⇒ y = 3. The values are x = 2 and y = 3. Check: (2 + 1, 3 - 2) = (3, 1), which is correct.",
+   "shortcut": "Never equate the sum or product of elements; solve the components as two separate, independent equations.",
+   "insight": "Think of an ordered pair as a seat assignment: a row number and a seat number. For two people to be in the same spot, both numbers must match.",
+   "trap": "Mistakenly thinking that (a, b) = (b, a) always holds; it only holds if a = b.",
+   "ncert": "NCERT Mathematics XI, 2.2 Cartesian Products of Sets",
+   "figure": {
+    "key": "kit/6843c675c8ae1282.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equality of Ordered Pairs: =",
+      "(a, b) = (c, d) ⇔ a = c, b = d"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Relation R: Subset of Cartesian Product A × B",
+   "gist": "A relation R from set A to set B is simply any subset of the cartesian product A × B.",
+   "core": "A relation is formed by picking specific ordered pairs (x, y) from the set of all possible pairs A × B. This selection is usually based on a specific rule or connection between the first element x (from set A) and the second element y (from set B). Mathematically, every subset of A × B represents a valid relation, including the empty set and the universal set itself. If set A has p elements and set B has q elements, the total number of possible relations is 2 to the power of pq. This definition allows us to analyze pairings between disparate sets of objects or numbers. Relations exist even if no clear formula connects the elements.",
+   "example": "Let A = {1, 2, 3} and B = {a, b, c}. The Cartesian product A × B has 9 pairs. We define R = {(1, a), (2, b)}. Here R is a subset of A × B because both pairs (1, a) and (2, b) are present in the full expansion of the product. Check: R has 2 elements while A × B has 3 × 3 = 9.",
+   "shortcut": "To find the number of relations, calculate 2 raised to the power of n(A) times n(B).",
+   "insight": "Think of a relation as a selective bridge between two islands; you choose which paths to open and which to leave closed.",
+   "trap": "Confusing the number of elements in A × B (which is pq) with the number of possible relations (which is 2^pq).",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/d8ad8843702ac667.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "a",
+      "b",
+      "c"
+     ],
+     "pairs": [
+      [
+       1,
+       "a"
+      ],
+      [
+       2,
+       "b"
+      ]
+     ],
+     "caption": "Relation R as a subset of Cartesian product A × B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Relationship Description: The Rule of Pairing",
+   "gist": "The description defines the specific logic or condition that links x ∈ A to y ∈ B in a relation.",
+   "core": "A relation is often defined using set-builder notation, which describes a property that the elements of the ordered pairs must satisfy. For instance, the condition could be 'x is less than y' or 'x is a factor of y'. This description acts as a filter on the Cartesian product A × B, determining which pairs belong to the relation R and which do not. It gives a semantic meaning to the subset. If a pair (x, y) satisfies the rule, we say x is related to y, often denoted as xRy. This logic is fundamental for constructing functions and mapping properties in algebra. Not all relations can be described by a simple algebraic equation.",
+   "formula": "R = \\{ (x, y) : xRy, x \\in A, y \\in B \\}",
+   "example": "Let A = {1, 2} and B = {2, 4, 6}. Let the description be 'y = 2x'. For x=1, y=2(1)=2. For x=2, y=2(2)=4. The relation R in roster form is {(1, 2), (2, 4)}. The element 6 in B remains unrelated as no x in A satisfies 2x=6. Check: 2/1 = 2 and 4/2 = 2.",
+   "shortcut": "Always test each element of set A against the rule to see which elements of B it maps to.",
+   "insight": "The relationship description is the 'DNA' of the relation; it dictates the structure of the resulting set of ordered pairs.",
+   "trap": "Assuming every element in A must have a partner in B; some elements may not satisfy the rule.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/43823a2076fc5ba1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Relationship Description: The Rule of Pairing",
+      "R = (x, y) : xRy, x ∈ A, y ∈ B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Image: The Second Element in a Relation Pair",
+   "gist": "In an ordered pair (x, y) belonging to relation R, the second element y is called the image of x.",
+   "core": "The term 'image' refers specifically to the output or the second coordinate in an ordered pair that exists within a relation R. If (x, y) is an element of R, then y is the image of x under that relation. An element in set A can have multiple images in set B within a general relation, or it might have no image at all if it is not part of any ordered pair. The collection of all such images constitutes the range of the relation. Understanding images is the first step toward defining functions, where every input must have exactly one unique image. The image is always an element of the codomain.",
+   "formula": "y = \\text{image of } x \\iff (x, y) \\in R",
+   "example": "Define R = {(1, 2), (3, 4), (5, 6)} from set A to B. Here, 2 is the image of 1, 4 is the image of 3, and 6 is the image of 5. If we add (1, 7) to R, then 1 would have two images: 2 and 7. Check: The set of images is {2, 4, 6}.",
+   "shortcut": "In the pair (input, output), the output is the image.",
+   "insight": "The image is like a shadow cast by an object (the first element) onto a wall (the codomain).",
+   "trap": "Thinking that every element in the codomain must be an image; some might be 'lonely' with no pre-image.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/b6f9851972712938.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1
+     ],
+     "B": [
+      2
+     ],
+     "pairs": [
+      [
+       1,
+       2
+      ]
+     ],
+     "caption": "Image: 2 is the image of 1 under relation R"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Domain: The Set of All Participating First Elements",
+   "gist": "The domain of a relation R is the set containing all first elements of the ordered pairs that actually belong to R.",
+   "core": "To find the domain, you look only at the ordered pairs (x, y) that satisfy the relation's rule. Collect all the 'x' values from these pairs into a single set. It is important to note that the domain is a subset of the starting set A, but it is not necessarily equal to A. If an element in A is not part of any pair in R, it is excluded from the domain. In roster form, you simply list the unique first coordinates. In graphical arrow diagrams, the domain consists of all points in set A that have an arrow originating from them. The domain represents the actual 'input' values used.",
+   "formula": "\\text{Dom}(R) = \\{ x \\in A : (x, y) \\in R \\text{ for some } y \\}",
+   "example": "Let A = {1, 2, 3} and B = {a, b}. If R = {(1, a), (2, a)}, then the domain is {1, 2}. The element 3 is in set A but not in the domain because it does not appear as a first element in R. Check: Domain {1, 2} is a subset of A {1, 2, 3}.",
+   "shortcut": "Domain = {all x such that (x, y) exists in R}. Just list the first numbers of the pairs.",
+   "insight": "The domain is the 'active' part of the source set A; it tells you who is actually 'speaking' in the relationship.",
+   "trap": "Including every element of set A in the domain even if they aren't part of the relation.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/09a201d028f2a494.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "a",
+      "b"
+     ],
+     "pairs": [
+      [
+       1,
+       "a"
+      ],
+      [
+       2,
+       "a"
+      ]
+     ],
+     "caption": "Domain of R: Set of first elements {1, 2}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Range: The Set of All Participating Second Elements",
+   "gist": "The range of R is the set of all second elements (images) of the ordered pairs that belong to the relation.",
+   "core": "The range is the set of all actual 'outputs' or images. When a relation is given in roster form, you extract every second element from the ordered pairs and group them into a set. Like the domain, the range only includes elements that are part of the relation; it does not necessarily include every element of the target set B. If an element in B has no pre-image in A, it is omitted from the range. The range is a subset of the codomain. In coordinate geometry, if the relation is plotted on a graph, the range corresponds to the extent of the graph along the y-axis.",
+   "formula": "\\text{Range}(R) = \\{ y \\in B : (x, y) \\in R \\text{ for some } x \\}",
+   "example": "Let R = {(1, 10), (2, 20), (3, 10)} be a relation from A to B. The range is {10, 20}. Even though 10 appears twice as a second element, it is listed only once in the set. If B = {10, 20, 30}, then 30 is not in the range. Check: Range elements are {10, 20}.",
+   "shortcut": "Range = {all y such that (x, y) is in R}. Extract second coordinates.",
+   "insight": "The range is the 'footprint' left by the relation on the target set B.",
+   "trap": "Repeating values in the range set. Sets only contain unique elements.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/f3947b04fcaf1c77.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Range: The Set of All Participating Second Elements",
+      "Range(R) = y ∈ B : (x, y) ∈ R for some x"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Codomain: The Entire Potential Target Set B",
+   "gist": "For a relation from A to B, the entire set B is called the codomain, regardless of whether its elements are images.",
+   "core": "The codomain is the set B designated as the target of the relation. It represents the 'pool' of potential values that the images can be drawn from. Unlike the range, which only contains elements actually paired with a pre-image, the codomain is fixed by the initial definition of the relation 'from A to B'. Even if no element in A maps to a certain element in B, that element still belongs to the codomain. The distinction between range and codomain is crucial in higher mathematics for determining if a function is 'onto' (surjective). The codomain is always a superset of the range.",
+   "formula": "\\text{Codomain} = B",
+   "example": "Define a relation R from A = {1, 2} to B = {a, b, c} as R = {(1, a)}. The domain is {1}. The range is {a}. The codomain is the entire set {a, b, c}. Elements 'b' and 'c' are in the codomain but not in the range. Check: {a} is inside {a, b, c}.",
+   "shortcut": "In 'Relation from A to B', B is always the codomain.",
+   "insight": "The codomain is the 'theatre' where the relation acts, but the range is where the actors actually stand.",
+   "trap": "Mistaking the range for the codomain. The range is just the used part; the codomain is the whole available set.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/0c46b6236b8bdaf3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1
+     ],
+     "B": [
+      "a",
+      "b",
+      "c"
+     ],
+     "pairs": [
+      [
+       1,
+       "a"
+      ]
+     ],
+     "caption": "Codomain: The entire set B = {a, b, c}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Range is a Subset of Codomain",
+   "gist": "The set of actual images (Range) is always contained within or equal to the target set (Codomain).",
+   "core": "By definition, every image y of an element x must be an element of set B when we define a relation from A to B. Therefore, every member of the Range set is automatically a member of the Codomain set. This mathematical relationship is expressed as Range ⊆ Codomain. In some cases, the range may be exactly equal to the codomain, meaning every element in B has at least one pre-image in A. However, more often, the range is a 'proper' subset, leaving some elements in the codomain unused. This containment property ensures that the relation stays within its defined boundaries.",
+   "example": "Let A = {1, 2} and B = {x, y, z}. Define R = {(1, x), (2, y)}. The Range is {x, y}. The Codomain is {x, y, z}. Clearly, {x, y} is a subset of {x, y, z}. The element 'z' is in the codomain but not the range. Check: {x, y} ⊂ {x, y, z} holds.",
+   "shortcut": "Always check: Range elements ⊆ B.",
+   "insight": "Think of the Codomain as a menu and the Range as the items actually ordered; you can't order what is not on the menu.",
+   "trap": "Assuming the range must be smaller than the codomain; they can be equal.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/3b691c1a28660620.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2
+     ],
+     "B": [
+      "x",
+      "y",
+      "z"
+     ],
+     "pairs": [
+      [
+       1,
+       "x"
+      ],
+      [
+       2,
+       "y"
+      ]
+     ],
+     "caption": "Range {x, y} is a subset of Codomain {x, y, z}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Roster Method for Relations",
+   "gist": "Explicitly listing every ordered pair of a relation within braces, separated by commas.",
+   "core": "A relation R between sets A and B can be represented by listing all its constituent ordered pairs (x, y). In this Roster form, each pair consists of a first element x from A and a second element y from B that satisfy a specific condition. This method is highly practical for finite relations with a small number of elements, as it provides an immediate view of every connection. It becomes cumbersome or impossible for relations involving infinite sets. The order of pairs inside the set does not change the relation itself. A pair (x, y) is only included if x is related to y under the defined rule.",
+   "formula": "R = \\{(x_1, y_1), (x_2, y_2), \\dots\\}",
+   "example": "Let A = {1, 2, 3} and B = {4, 5}. Define R as 'x is a factor of y'. Since 1 divides 4 and 5, and 2 divides 4, R = {(1, 4), (1, 5), (2, 4)}. Check: 3 is not in any pair because it does not divide 4 or 5.",
+   "shortcut": "Think of Roster form as a 'name list' of every successful match between the two sets.",
+   "insight": "It turns an abstract rule into a concrete collection of points, making it easy to identify the domain and range by just looking at the first and second coordinates.",
+   "trap": "Forgetting to use parentheses for each pair or missing the curly braces for the set itself.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/b90bc9b5463f2f62.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Roster Method for Relations",
+      "separated by commas"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Set-Builder Method: R = {(x, y) : P(x, y)}",
+   "gist": "Defining a relation by stating a common property P(x, y) that all ordered pairs must satisfy.",
+   "core": "Instead of listing pairs, the Set-builder method uses a mathematical rule or property to define the relation. The notation R = {(x, y) : condition} specifies that a pair (x, y) belongs to R if and only if it satisfies the given condition. This method is essential for infinite sets, such as relations on real numbers, where listing is impossible. The definition typically includes the sets from which x and y are drawn, such as x ∈ A and y ∈ B. It is the most concise way to describe complex mathematical constraints between variables. The colon ':' or a vertical bar '|' is read as 'such that'.",
+   "formula": "R = \\{(x, y) : y = f(x), x \\in A, y \\in B\\}",
+   "example": "Define a relation R on the set A = {1, 2, 3, 4, 5} by the rule y = x + 1. In set-builder form, R = {(x, y) : y = x + 1, x, y ∈ A}. This results in the set {(1, 2), (2, 3), (3, 4), (4, 5)}. Check: (5, 6) is excluded because 6 is not in set A.",
+   "shortcut": "The condition after the colon is the 'filter' that decides which pairs from the Cartesian product A × B are kept.",
+   "insight": "This method focuses on the 'logic' of the connection rather than the individual members, similar to how a function formula describes a curve.",
+   "trap": "Neglecting to specify that the second element y must also belong to the target set B.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/2776b004090064a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "x+1",
+     "x": [
+      0,
+      5
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Arrow Diagram: Visualizing Relations",
+   "gist": "A graphical representation using two ovals where arrows link elements of set A to their images in set B.",
+   "core": "An arrow diagram provides a clear visual summary of a relation. Elements of the first set A are placed in one container, and elements of the second set B in another. A directed arrow is drawn from an element x in A to an element y in B if the pair (x, y) belongs to the relation R. In this context, y is termed the 'image' of x, and x is the 'pre-image' of y. This diagram makes it easy to spot elements in A that have no relation (not in the domain) or elements in B that are not reached by any arrow (not in the range). It is the standard tool for teaching the difference between relations and functions.",
+   "example": "Let P = {9, 4, 25} and Q = {3, -3, 2, -2, 5, -5}. If R is 'x is the square of y', arrows go from 9 to both 3 and -3, from 4 to 2 and -2, and from 25 to 5 and -5. Check: Every element in P has exactly two arrows pointing to Q.",
+   "shortcut": "Domain elements are those with 'out-going' arrows; Range elements are those with 'in-coming' arrows.",
+   "insight": "The diagram instantly reveals the 'multiplicity' of a relation, such as one element having multiple images, which helps identify if it qualifies as a function.",
+   "trap": "Drawing arrows in the wrong direction; they must always point from the domain to the codomain.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/f007cd28e4db554d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "p",
+      "q",
+      "r"
+     ],
+     "pairs": [
+      [
+       1,
+       "p"
+      ],
+      [
+       2,
+       "q"
+      ],
+      [
+       3,
+       "r"
+      ]
+     ],
+     "caption": "Arrow diagram visualizing a relation from A to B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Total Number of Relations: 2^(pq)",
+   "gist": "The number of possible relations from set A to set B is 2 raised to the power of the product of their cardinalities.",
+   "core": "A relation from set A to set B is formally defined as any subset of the Cartesian product A × B. If the number of elements in A is n(A) = p and the number of elements in B is n(B) = q, then the Cartesian product A × B contains exactly p × q ordered pairs. According to set theory, a set with 'n' elements has 2^n possible subsets. Therefore, since there are pq elements in A × B, there are 2^(pq) possible subsets. Each of these subsets represents a unique relation. This total includes the empty relation (no pairs) and the universal relation (all pairs).",
+   "formula": "N = 2^{n(A) \\times n(B)} = 2^{pq}",
+   "example": "If set A = {x, y} and set B = {1, 2, 3}, then p = 2 and q = 3. The number of elements in A × B is 2 × 3 = 6. The total number of possible relations is 2^6 = 64. Check: A × B has {(x,1), (x,2), (x,3), (y,1), (y,2), (y,3)} as its elements.",
+   "shortcut": "First find the size of the Cartesian product (p × q), then use it as the exponent for base 2.",
+   "insight": "Even with small sets, the number of possible relations grows extremely fast, illustrating the vast variety of ways two sets can interact.",
+   "trap": "Confusing the number of elements in the Cartesian product (pq) with the number of relations (2^pq).",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/cc630801464acda4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Total Number of Relations: 2^",
+      "According to set theory"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Relation on a Single Set A",
+   "gist": "A relation R from A to A is a subset of A × A, where both the domain and codomain are the same set A.",
+   "core": "In many mathematical contexts, we define a relationship between elements of the same set. A relation R on a set A is formally defined as a subset of the Cartesian product A × A. This means every ordered pair (x, y) in R consists of elements x and y that both belong to A. The set of all first elements used in these pairs forms the domain, while the set of all possible second elements is the codomain, which is A itself. The set of actual second elements present in the pairs is the range. This concept is fundamental for defining properties like reflexivity or transitivity in higher algebra. It applies whenever a set is related to itself by a specific rule.",
+   "example": "Let A = {1, 2, 3, 4, 5, 6}. Define R on A by R = {(x, y) : y = x + 1}. The pairs are (1,2), (2,3), (3,4), (4,5), and (5,6). Here, Domain = {1, 2, 3, 4, 5}, Range = {2, 3, 4, 5, 6}, and Codomain = A = {1, 2, 3, 4, 5, 6}. Check: Range is a subset of A.",
+   "shortcut": "If a set A has n elements, the total number of possible relations on A is 2 to the power of n squared.",
+   "insight": "Think of it as a internal network within a single group, like a 'friendship' relation within a specific classroom of students.",
+   "trap": "Assuming the domain must be the entire set A. The domain is only the set of first elements actually appearing in the relation.",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/6dfaa97c54038e11.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "A relation R from A to A is a subset of A × A",
+      "we define a relationship between elements of the same set"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s02",
+   "title": "Empty and Universal Relations",
+   "gist": "A relation R from set A to B is any subset of A × B. The smallest is the empty relation ∅; the largest is the universal relation A × B.",
+   "core": "A relation is defined by a specific condition that links elements of a first set A to a second set B. Mathematically, this means R ⊆ (A × B). The most restrictive condition might result in no pairs satisfying the rule, creating the Empty Relation (∅). Conversely, if every element of A is related to every element of B, we obtain the Universal Relation, which is the entire Cartesian product A × B. The total number of possible relations is given by the power set of A × B, which is 2^(pq) where p and q are the cardinalities of sets A and B respectively. A relation R on a single set A is simply a subset of A × A.",
+   "example": "Let A = 1, 2 and B = 3. The Cartesian product A × B = (1, 3), (2, 3). The possible relations are ∅, (1, 3), (2, 3), and (1, 3), (2, 3). Here, n(A)=2, n(B)=1, so total relations = 2^(2 × 1) = 4. Check: 2² = 4 subsets.",
+   "shortcut": "To find the total number of relations from A to B, calculate 2^(n(A) × n(B)). This includes both the null relation and the full product.",
+   "insight": "Think of the Cartesian product as a menu of all possible pairings; a 'relation' is just a specific order picked from that menu.",
+   "trap": "Confusing the number of elements in A × B (which is p × q) with the total number of relations (which is 2^(pq)).",
+   "ncert": "NCERT Mathematics XI, 2.3 Relations",
+   "figure": {
+    "key": "kit/91afec7cbbcd911c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Empty and Universal Relations",
+      "A relation R on a single set A is simply a subset of A × A"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Function Definition: Unique Image Mapping",
+   "gist": "A function f: A → B is a relation where every element of set A is paired with exactly one element of set B.",
+   "core": "A function acts as a mathematical machine that transforms inputs into specific outputs. Formally, a relation f from a non-empty set A to B is a function if every x in A has a unique image y in B. This means no two ordered pairs in the set f can share the same first element while having different second elements. The set A is the domain, while the set of all potential outputs in B is the codomain. The actual set of images is the range. In NCERT terminology, f(x) = y denotes that y is the image of x, and x is the preimage of y. A function is essentially a restricted relation that ensures predictability.",
+   "formula": "f: A \\to B \\text{ s.t. } (x,y) \\in f \\implies f(x)=y",
+   "example": "Let A = {1, 2, 3} and B = {a, b}. Define f = {(1, a), (2, b), (3, a)}. Every element in A {1, 2, 3} appears exactly once as a first component. Element 1 maps to a, 2 to b, and 3 to a. Even though 'a' is an image for both 1 and 3, this is allowed. Check: Domain = {1, 2, 3} = A.",
+   "shortcut": "Check the first elements of all ordered pairs. If every element of the domain appears exactly once, it is a function.",
+   "insight": "Think of it like a people-to-birth-city map: every person has exactly one birth city, but one city can be the birthplace of many people.",
+   "trap": "Thinking every element of B must receive an arrow. Only the domain A needs a unique image; codomain elements may be unused.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/c8fdb373502b773b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "a",
+      "b"
+     ],
+     "pairs": [
+      [
+       1,
+       "a"
+      ],
+      [
+       2,
+       "b"
+      ],
+      [
+       3,
+       "a"
+      ]
+     ],
+     "caption": "Function: Every element in A has exactly one image in B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Function Condition 1: Total Domain Coverage",
+   "gist": "For a relation to be a function f: A → B, every single element in the domain A must be mapped to an element in B.",
+   "core": "A relation fails to be a function if even one element of the starting set A (the domain) lacks a corresponding image in set B. In the notation f: A → B, the domain is explicitly stated as A. Therefore, for every x belonging to A, there must exist an ordered pair (x, y) in the relation. If an element in A is 'left hanging' without an arrow in a mapping diagram, the relation is not a function. This requirement ensures that the function is defined for its entire specified domain. This condition is often tested by giving a rule that becomes undefined for certain values in the given set.",
+   "formula": "\\forall x \\in A, \\exists y \\in B \\text{ s.t. } f(x) = y",
+   "example": "Let A = {1, 2, 3} and B = {x, y}. If R = {(1, x), (2, y)}, then R is not a function from A to B because the element 3 in set A has no image. To make it a function, 3 must be assigned to either x or y. Check: n(Domain) must equal n(A).",
+   "shortcut": "Verify that every element listed in the domain set A is the first member of at least one (and exactly one) ordered pair.",
+   "insight": "A vending machine is broken if you press a valid button (input) and nothing happens (no output). A function must always produce an output for a valid input.",
+   "trap": "Ignoring the defined domain. A relation might look like a function but fail if the domain is defined larger than the available inputs.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/69be0f5fe2e7fc70.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "x",
+      "y"
+     ],
+     "pairs": [
+      [
+       1,
+       "x"
+      ],
+      [
+       2,
+       "y"
+      ],
+      [
+       3,
+       "x"
+      ]
+     ],
+     "caption": "Condition 1: All elements in domain A must be mapped"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Function Condition 2: Uniqueness of Image",
+   "gist": "A domain element cannot map to multiple distinct images. One input must yield exactly one output.",
+   "core": "The most critical constraint for a function is that no element x in the domain A can be associated with two or more different elements in B. In terms of ordered pairs, this means no two distinct pairs in the set f can have the same first element. If (a, b) and (a, c) both belong to the relation f, then for f to be a function, b must equal c. This 'single-valued' property distinguishes functions from general relations. It ensures that the mathematical rule is deterministic; given a specific input, there is no ambiguity about the resulting output. This property is violated in relations like square roots over all real numbers.",
+   "formula": "(x, y) \\in f \\text{ and } (x, z) \\in f \\implies y = z",
+   "example": "Let A = {1} and B = {a, b}. If R = {(1, a), (1, b)}, this is not a function because the input 1 corresponds to two different outputs, a and b. In a mapping diagram, this appears as two arrows originating from the same point 1. Check: No first element repeats.",
+   "shortcut": "Look for repeated x-values in the set of ordered pairs. If you see (2, 5) and (2, 7), it is NOT a function.",
+   "insight": "One person cannot have two different heights at the exact same moment. The 'Height-at-time-t' is a function.",
+   "trap": "Mistaking 'two inputs for one output' (like x² = 4 for x = 2, -2) for 'one input for two outputs'. The latter is the violation.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/01b9337764f326dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1
+     ],
+     "B": [
+      "a",
+      "b"
+     ],
+     "pairs": [
+      [
+       1,
+       "a"
+      ],
+      [
+       1,
+       "b"
+      ]
+     ],
+     "caption": "Condition 2 violation: One element with two images"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Vertical Line Test for Functions",
+   "gist": "A graph represents a function if every vertical line drawn through its domain intersects the curve at most once.",
+   "core": "The Vertical Line Test is a geometric interpretation of the unique image requirement. Since the x-axis represents the domain and the y-axis the range, a vertical line represents a single x-value. If a vertical line crosses the graph at two or more points, it means that one x-value is associated with multiple y-values, violating the definition of a function. For y = x², any vertical line hits the parabola only once, confirming it is a function. However, for a circle x² + y² = r², a vertical line can hit the top and bottom, so it is not a function of x. This test applies to any real-valued relation plotted on a Cartesian plane.",
+   "example": "Consider the curve y = x². At x = 1, y = (1)² = 1. A vertical line x = 1 passes through the point (1, 1). No other point on the curve has x = 1. For x = 2, y = 4, the line x = 2 hits only (2, 4). Check: Only one y-value exists for every x.",
+   "shortcut": "If you can draw any vertical line that touches the graph in two places, it's just a relation, not a function.",
+   "insight": "The vertical line test checks for 'mathematical infidelity'—one x-value shouldn't be 'dating' two different y-values at once.",
+   "trap": "Using a horizontal line test by mistake. The horizontal line test checks for one-to-one functions, not the basic definition of a function.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/f9429d49b90c46d6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Vertical Line Test for Functions",
+      "a vertical line represents a single x-value"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Function Notation: y = f(x), Images and Pre-images",
+   "gist": "In a function f: A → B, the output y = f(x) is the image of x, and the input x is the pre-image of the output y.",
+   "core": "A function f from set A to set B is a special relation where every element in the domain A corresponds to exactly one element in the codomain B. We write this as f: A → B. If an ordered pair (x, y) belongs to the function f, we express it as y = f(x). Here, y is called the image of x under f, representing the result of applying the rule. Conversely, x is known as the pre-image of y. This notation allows us to treat the function as a machine or a map. For a relation to be a function, no two distinct ordered pairs can share the same first element. However, different pre-images can have the same image.",
+   "formula": "y = f(x)",
+   "example": "Let f(x) = x² + 1. If we take x = 3, then f(3) = 3² + 1 = 10. Here, 10 is the image of 3, and 3 is a pre-image of 10. Note that x = -3 also gives f(-3) = 10, so -3 is another pre-image of 10. Check: 3² + 1 = 10; (-3)² + 1 = 10.",
+   "shortcut": "Think of f(x) as the 'output' value at 'input' x. One x cannot give two different f(x) values.",
+   "insight": "An image is unique for every pre-image, but a single image can have multiple pre-images (like multiple roads leading to the same destination).",
+   "trap": "Confusing image and pre-image; remember that f acts on the pre-image to produce the image.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/40f62eeec5edbd98.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Function Notation: y = f, Images and Pre-images",
+      "y = f(x)",
+      "However, different pre-images can have the same image"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Real Valued Function: Output in Real Numbers",
+   "gist": "A function is 'real valued' if its range is either the set of real numbers R or any of its subsets.",
+   "core": "A function f: A → B is classified as a real valued function based specifically on its output set. If the range of the function consists solely of real numbers, it is real valued. The domain A can be any set, such as a set of people, cities, or complex numbers, but the result f(x) must be a real number. This is a common starting point in calculus where we deal with quantities like temperature, distance, or probability which are represented by real values. Most functions encountered in basic algebra are real valued by default. A real valued function does not strictly require a real domain.",
+   "example": "Let S be a set of students S = {Anil, Bina}. Define f: S → R such that f(student) = height in cm. If f(Anil) = 170 and f(Bina) = 162, the range is {170, 162}, which is a subset of R. Check: {170, 162} ⊂ R.",
+   "shortcut": "Focus only on the output (Range). If the output is a real number, it is a real valued function.",
+   "insight": "The term 'valued' refers to the values the function takes. If those values belong to the real world of numbers, it is real valued.",
+   "trap": "Thinking a real valued function must have numbers as inputs; the domain can be anything.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/96b598700eaa3604.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Real Valued Function: Output in Real Numbers",
+      "A function f"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Real Function: Both Input and Output in R",
+   "gist": "A function is a 'real function' if both its domain and its range are subsets of the set of real numbers R.",
+   "core": "A real function is a more restrictive case than a real valued function. For a function to be 'real', it must map real numbers to real numbers. This means the domain must be R or a subset of R (like natural numbers N or an interval [0, 1]), and the range must also be R or a subset of R. These functions can be plotted on a 2D Cartesian plane with x-coordinates and y-coordinates. All standard functions in school physics and math, like y = sin(x) or y = log(x), are real functions. If a function's rule involves an operation that results in non-real numbers for certain real inputs, those inputs must be excluded from the domain.",
+   "example": "Consider f(x) = √(x - 2). For f to be a real function, x - 2 ≥ 0, so the domain is [2, ∞). The range is [0, ∞). Since both [2, ∞) and [0, ∞) are subsets of R, f is a real function. Check: f(3) = 1 ∈ R; f(6) = 2 ∈ R.",
+   "shortcut": "Real Function = Real Domain + Real Range. If it's on a standard graph, it's usually a real function.",
+   "insight": "Real functions represent relationships between measurable physical quantities, like how pressure varies with volume.",
+   "trap": "Including values in the domain that make the function imaginary (like √-1) in a real function.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/58500b4e50f13886.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Real Function: Both Input and Output in R",
+      "those inputs must be excluded from the domain"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Identity Function: f(x) = x",
+   "gist": "The identity function maps every real number to itself. Its graph is a straight line passing through the origin at 45°.",
+   "core": "The identity function f: R → R is defined by the rule f(x) = x for every real number x. In this function, the image is identical to the pre-image. The domain is the set of all real numbers R, and the range is also R. Geometrically, it is represented by a straight line where every point has coordinates of the form (a, a). This line passes through the origin (0,0) and bisects the first and third quadrants at a 45° angle to the axes (slope m = 1). It acts as the 'neutral' element in function composition. Every element is mapped to itself with no change.",
+   "example": "For the identity function f(x) = x, if input x = -5.2, then image f(-5.2) = -5.2. If input x = √2, then image f(√2) = √2. The ordered pairs include (0,0), (1,1), and (-3,-3). Check: Domain = Range = R.",
+   "shortcut": "Slope is 1 and intercept is 0. If input is 'a', output is always 'a'.",
+   "insight": "The identity function is like a mirror; it doesn't transform the input, it just reflects it exactly as it is.",
+   "trap": "Mistaking the identity function for a constant function like f(x) = 1; identity varies with x.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "relations-an/e7815e72dbab3a86.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Dimitris131 · Public domain",
+    "licence": "Public domain",
+    "author": "Dimitris131",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Identity_function_on_a_finite_set.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Constant Function f(x) = c",
+   "gist": "A function that assigns the same fixed value to every input. Its graph is always a horizontal line.",
+   "core": "A constant function f: R → R is defined by f(x) = c, where c is a fixed real number. No matter what value of x is chosen from the domain, the output remains unchanged. This implies the function is independent of the variable x. Geometrically, it represents a line parallel to the x-axis at a distance 'c' from it. If c > 0, the line is above the x-axis; if c < 0, it is below. It is a polynomial of degree zero. The slope of this function is zero everywhere.",
+   "formula": "f(x) = c",
+   "example": "Let f(x) = 3 for all x in R. \nIf x = -10, f(-10) = 3. \nIf x = 0, f(0) = 3. \nIf x = 5.5, f(5.5) = 3. \nCheck: The output is always 3 units regardless of the input.",
+   "shortcut": "A horizontal line on a graph always represents a constant function. Its derivative is always zero.",
+   "insight": "Imagine a thermostat set to a fixed temperature; no matter what time of day it is, the temperature stays the same.",
+   "trap": "Confusing f(x) = c with x = c. The latter is a vertical line and is not a function at all.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/e9e4e8d39c87510f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "line2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "line2d",
+     "lines": [
+      [
+       0,
+       3
+      ]
+     ],
+     "caption": "Constant function f(x) = 3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Constant Function: Domain and Range",
+   "gist": "The domain is the entire set of real numbers R, while the range is a singleton set containing only the constant c.",
+   "core": "For any function f: R → R defined by f(x) = c, the domain consists of all possible inputs. Since any real number x can be plugged into the rule without restriction, the domain is R. However, the range is the set of all actual outputs. Since the output is strictly restricted to the single value c, the range is the singleton set {c}. This is a unique case where the range does not span an interval but is a single point on the y-axis. The codomain is usually taken as R.",
+   "formula": "Range = \\{c\\}",
+   "example": "At x = 2, f(2) = 2³ - 3(2) = 8 - 6 = 2. At x = -1, f(-1) = (-1)³ - 3(-1) = -1 + 3 = 2. Check: f(2) = f(-1) = 2 and the powers 3 and 1 are non-negative integers.",
+   "shortcut": "Domain is always R for constant functions. Range is just the number you see in the equation.",
+   "insight": "In a mapping diagram, every single element in the first set points to exactly one element in the second set.",
+   "trap": "Writing the range as R. The range only contains the specific constant, not all real numbers.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/ff2540d836596f60.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      1,
+      2,
+      3
+     ],
+     "B": [
+      "c"
+     ],
+     "pairs": [
+      [
+       1,
+       "c"
+      ],
+      [
+       2,
+       "c"
+      ],
+      [
+       3,
+       "c"
+      ]
+     ],
+     "caption": "Constant function: all domain elements map to one value c"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Polynomial Functions",
+   "gist": "Functions defined by an algebraic expression involving non-negative integer powers of x.",
+   "core": "A function f: R → R is a polynomial if f(x) = a₀ + a₁x + a₂x² + ... + aₙxⁿ. Here, n must be a non-negative integer (0, 1, 2...), and the coefficients aᵢ must be real numbers. The highest power n is called the degree of the polynomial. Functions like f(x) = x³ - x + 1 are polynomials, but h(x) = x^(1/2) + 2 is not because the power is a fraction. Polynomials are continuous and smooth everywhere. They are constructed using only addition, subtraction, and multiplication of the variable x.",
+   "formula": "f(x) = \\sum_{i=0}^{n} a_i x^i",
+   "example": "Consider f(x) = x³ - 3x. \nAt x = 2, f(2) = 2³ - 3(2) = 8 - 6 = 2. \nAt x = -1, f(-1) = (-1)³ - 3(-1) = -1 + 3 = 2. \nCheck: Powers 3 and 1 are non-negative integers.",
+   "shortcut": "Check the powers: if you see a root (√x) or x in the denominator (1/x), it is not a polynomial function.",
+   "insight": "Polynomials are the 'building blocks' of analysis; almost any smooth curve can be approximated by one.",
+   "trap": "Including functions with negative exponents (like x⁻²) or fractional exponents as polynomials.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/062a9fada08af49e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "x**3 - 3*x",
+     "x": [
+      -3,
+      3
+     ],
+     "caption": "Polynomial function f(x) = x^3 - 3x"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Domain of Polynomial Functions",
+   "gist": "The domain of any standard real polynomial function is the complete set of real numbers R.",
+   "core": "Polynomial functions are defined for every possible real input. Unlike rational functions (which fail where the denominator is zero) or square root functions (which fail for negative inputs), a polynomial involves only multiplication and addition of real numbers. Since R is closed under these operations, f(x) will always yield a finite real value for any x ∈ R. Therefore, the natural domain is always (-∞, ∞). This holds true regardless of the degree or the values of the coefficients, provided the exponents are non-negative integers.",
+   "formula": "Domain(f) = \\mathbb{R}",
+   "example": "For f(x) = x² + 2x + 1, we can calculate f for any x. \nf(0) = 1, f(-100) = 9801, f(π) = π² + 2π + 1. \nThere is no x that makes this expression undefined. \nCheck: No square roots of negatives or division by zero possible.",
+   "shortcut": "If it's a polynomial, don't overthink: the domain is R.",
+   "insight": "A polynomial graph never breaks or ends abruptly; it stretches infinitely to the left and right.",
+   "trap": "Confusing domain with range. While the domain of x² is R, its range is only [0, ∞).",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/3a535d8fa6749d84.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "x**2 + 2*x + 1",
+     "x": [
+      -10,
+      10
+     ],
+     "caption": "Domain of any polynomial is the set of Real numbers"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Square Function f(x) = x²",
+   "gist": "A specific polynomial function where every number is multiplied by itself, forming a parabola.",
+   "core": "The square function f: R → R is defined by y = x². It is an even function, meaning f(x) = f(-x), which results in a graph symmetric about the y-axis. The graph is a curve known as a parabola that opens upwards with its vertex at the origin (0,0). For large positive or negative values of x, the value of x² grows rapidly. Because the square of any real number is non-negative, the graph never dips below the x-axis. It is a quadratic function with coefficients a=1, b=0, and c=0.",
+   "formula": "f(x) = x^2",
+   "example": "Let f(x) = x². \nf(-3) = (-3)² = 9. \nf(2) = 2² = 4. \nf(0) = 0. \nPoints include (-3, 9), (-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4), (3, 9). \nCheck: All y-values are ≥ 0.",
+   "shortcut": "The graph is a U-shaped parabola. Squaring always turns negatives into positives.",
+   "insight": "Squaring acts as a 'magnitude magnifier' for values > 1 and a 'shrinker' for values between -1 and 1.",
+   "trap": "Claiming f(x)=x³ is an even function because it is a 'power function', or assuming x³ has the same symmetry as x²; the correct symmetry is odd, f(-x) = -f(x).",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/11b947e6d2b70019.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": -3,
+      "max": 3
+     },
+     "y": {
+      "label": "y",
+      "min": 0,
+      "max": 9
+     },
+     "curves": [
+      {
+       "fn": "x**2",
+       "label": "f(x)=x^2"
+      }
+     ],
+     "caption": "Graph of square function f(x) = x^2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Square Function: Domain and Range",
+   "gist": "Domain is R, but the range is restricted to non-negative real numbers [0, ∞).",
+   "core": "For the function f(x) = x², the domain is R because any real number can be squared. However, the range is limited. The square of zero is zero, and the square of any non-zero real number (positive or negative) is always strictly positive. Therefore, it is impossible to get a negative output from this function. The set of all images is thus {y ∈ R : y ≥ 0}. In interval notation, the range is [0, ∞). This is a crucial example of a function where the range is a proper subset of the codomain R.",
+   "formula": "Range = [0, \\infty)",
+   "example": "If f(x) = x², inputs can be -5, 0, or 5. \nOutputs: f(-5)=25, f(0)=0, f(5)=25. \nNo x exists such that x² = -1 in the set of real numbers. \nCheck: y ≥ 0 for all x ∈ R.",
+   "shortcut": "Square functions can never have a negative range unless there is a negative sign outside, like -x².",
+   "insight": "The square function 'folds' the negative half of the number line onto the positive half.",
+   "trap": "Including negative numbers in the range. Remember, x² ≥ 0 for all real x.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/730cc548af2b5ed2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       "inf",
+       "[)"
+      ]
+     ],
+     "inequality": "Range = [0, ∞)",
+     "caption": "Square function f(x) = x²: Range is non-negative reals"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Cube Function f(x) = x³",
+   "gist": "A polynomial function where the output is the third power of the input, preserving the sign.",
+   "core": "The cube function f: R → R is defined by f(x) = x³. Unlike the square function, this is an odd function, meaning f(-x) = -f(x). This symmetry is about the origin. If the input is positive, the output is positive; if the input is negative, the output is negative. The graph passes through (0,0), (1,1), and (-1,-1). It is strictly increasing across its entire domain R. The range is also R because every real number has exactly one real cube root. The curve is flatter near the origin and steeper than x² for |x| > 1.",
+   "formula": "f(x) = x^3",
+   "example": "Compute values for f(x) = x³: \nf(2) = 2 × 2 × 2 = 8. \nf(-2) = (-2) × (-2) × (-2) = -8. \nf(0.5) = 0.125. \nCheck: Sign of output matches sign of input.",
+   "shortcut": "Odd powers preserve signs. The graph goes from the bottom-left quadrant to the top-right quadrant.",
+   "insight": "While x² 'bounces' off the x-axis, x³ 'crosses' it, flowing from negative infinity to positive infinity.",
+   "trap": "Thinking the range is only positive. Unlike x², the function x³ can definitely produce negative results.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/6c9b9519a6ab31d8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "x**3",
+     "x": [
+      -2,
+      2
+     ],
+     "caption": "Cube function f(x) = x³ passes through the origin"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Rational Functions: f(x) = g(x) / h(x)",
+   "gist": "Functions formed by the quotient of two polynomials, defined everywhere except where the denominator is zero.",
+   "core": "A rational function is defined as the ratio of two polynomial functions, g(x) and h(x). The domain of such a function consists of all real numbers except those values of x for which the denominator h(x) equals zero. This is because division by zero is undefined in mathematics. The behavior of the graph often involves asymptotes—lines that the graph approaches but never touches. When working with rational functions, always factor the denominator first to identify these excluded points. The function is real-valued provided the input stays within this restricted domain.",
+   "formula": "f(x) = \\frac{g(x)}{h(x)}, h(x) \\neq 0",
+   "example": "Let f(x) = (x - 1) / (x + 2). To find the domain, set x + 2 = 0, giving x = -2. Thus, Domain = R - {-2}. If x = 4, f(4) = (4 - 1) / (4 + 2) = 3/6 = 0.5. Check: At x = -2, the expression becomes -3/0, which is undefined.",
+   "shortcut": "To find the domain, simply solve h(x) = 0 and exclude those roots from the set of real numbers R.",
+   "insight": "A rational function represents a ratio that can 'explode' to infinity as the denominator gets very close to zero.",
+   "trap": "Forgetting to exclude the roots of the denominator from the domain, leading to undefined values.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/e61931e9d64f57b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "(x - 1) / (x + 2)",
+     "x": [
+      -5,
+      5
+     ],
+     "caption": "Rational function f(x) = (x-1)/(x+2), x ≠ -2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Reciprocal Function: f(x) = 1/x",
+   "gist": "A specific rational function mapping every non-zero real number to its multiplicative inverse.",
+   "core": "The reciprocal function is defined by f(x) = 1/x for all x in R except zero. Its graph is a classic geometric shape known as a rectangular hyperbola. It occupies the first and third quadrants: in the first quadrant, as x increases, y decreases toward zero; in the third quadrant, as x becomes more negative, y increases toward zero. The function is never zero, and it is never defined at x = 0. As x approaches zero from the right, f(x) tends toward positive infinity, and from the left, it tends toward negative infinity.",
+   "formula": "f(x) = \\frac{1}{x}",
+   "example": "Calculate f(x) for x = 0.5 and x = -2. For x = 0.5, f(0.5) = 1/0.5 = 2. For x = -2, f(-2) = 1/(-2) = -0.5. The points are (0.5, 2) and (-2, -0.5). Check: x multiplied by f(x) always equals 1.",
+   "shortcut": "The graph of y = 1/x never touches the x-axis or y-axis; these axes are its asymptotes.",
+   "insight": "The reciprocal function captures the trade-off between two quantities whose product is constant.",
+   "trap": "Drawing the graph through the origin. The function is strictly undefined at x = 0.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/8051c87d8b9ca9bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": -4,
+      "max": 4
+     },
+     "y": {
+      "label": "y",
+      "min": -4,
+      "max": 4
+     },
+     "curves": [
+      {
+       "fn": "1/x",
+       "label": "f(x)=1/x"
+      }
+     ],
+     "caption": "Reciprocal function f(x) = 1/x"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Domain and Range of Reciprocal Functions",
+   "gist": "For f(x) = 1/x, both the domain and range are the set of all non-zero real numbers.",
+   "core": "The domain of the reciprocal function f(x) = 1/x is the set of all real numbers except 0, denoted as R - 0. This exclusion exists because the fraction 1/0 is undefined. Similarly, the range is the set of all real numbers except 0. There is no real value of x that can make 1/x equal to zero, as a fraction only equals zero if its numerator is zero. Therefore, the output y can be any positive or negative number, but never zero. This symmetry between domain and range is a unique characteristic of the simplest reciprocal function.",
+   "formula": "D_f = R - \\{0\\}, R_f = R - \\{0\\}",
+   "example": "Consider f(x) = 1/x. If we try to find x such that f(x) = 0, we get 1/x = 0, which implies 1 = 0 (impossible). For x = 10, y = 0.1. For x = 0.1, y = 10. Check: Neither x nor y can ever be 0.",
+   "shortcut": "For f(x) = 1/x, domain = range = (-∞, 0) ∪ (0, ∞).",
+   "insight": "Zero is the only 'forbidden' value for both input and output because it has no multiplicative inverse.",
+   "trap": "Assuming the range is all real numbers R. Remember that y = 0 is impossible for f(x) = 1/x.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/5965023be3cef865.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       "-inf",
+       0,
+       "()"
+      ],
+      [
+       0,
+       "inf",
+       "()"
+      ]
+     ],
+     "inequality": "x ≠ 0, y ≠ 0",
+     "caption": "Reciprocal function f(x) = 1/x: x and y are non-zero"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Modulus Function f(x) = |x|",
+   "gist": "A real function that returns the non-negative value of any input, defined as x for x ≥ 0 and -x for x < 0.",
+   "core": "The modulus function, denoted as f(x) = |x|, is a piecewise function mapping the set of real numbers R to the set of non-negative real numbers. For every non-negative input, the output is the number itself. However, for negative inputs, the function outputs the negative of that input, effectively making it positive. It can be visualised as a rule that removes the sign of a number, giving its absolute distance from zero. This function is continuous but has a sharp corner at the origin. It is a fundamental tool for defining distances and magnitudes in higher mathematics. The function fails to be a simple polynomial because of this branching definition at the origin.",
+   "example": "Evaluate f(x) = |x| for x = 5 and x = -7. For x = 5 (non-negative), f(5) = 5. For x = -7 (negative), f(-7) = -(-7) = 7. Thus, the outputs are always ≥ 0 regardless of input sign.\nCheck: |5| = 5 and |-7| = 7 are both positive distances.",
+   "shortcut": "Always treat |x| as a distance from 0; it can never result in a negative value.",
+   "insight": "Think of the modulus as a 'magnitude machine' that ignores direction on the number line and only reports how far you are from the center.",
+   "trap": "Mistaking |-x| for -x. The modulus always outputs a non-negative result; if x is negative, -x is actually a positive number.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/a399dcf5c34f35a0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Modulus Function f = |x|",
+      "The function fails to be a simple polynomial"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "V-shaped Graph of the Modulus Function",
+   "gist": "The graph of f(x) = |x| consists of two rays meeting at the origin, forming a symmetric V-shape in the upper half-plane.",
+   "core": "The graph of the modulus function is formed by combining two linear rays. For x ≥ 0, it follows the identity line y = x, which bisects the first quadrant. For x < 0, it follows the line y = -x, which bisects the second quadrant. These two branches meet exactly at the origin (0, 0), creating a sharp 'V' shape. The graph is perfectly symmetric about the y-axis, meaning it is an even function where f(x) = f(-x). Since the output y is never negative, no part of the graph exists below the x-axis. This sharp vertex at x = 0 is a key feature in calculus.",
+   "formula": "y = |x|",
+   "example": "Given f(x) = |x|, if we input any x from (-∞, ∞), the output y is always in [0, ∞). For instance, x = -10 yields y = 10, and x = 0 yields y = 0. There is no real x such that |x| = -5.",
+   "shortcut": "To graph |x - h| + k, shift the vertex of the standard V-shape to the coordinate (h, k).",
+   "insight": "The V-shape is like a mirror reflecting the negative x-axis line onto the positive y-axis.",
+   "trap": "Drawing a smooth curve like a parabola at the origin. The modulus graph must have a sharp, pointed vertex at (0,0).",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/c1b8ca4f0960714f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "V-shaped Graph of the Modulus Function",
+      "y = |x|",
+      "sharp vertex at x = 0 is a key feature in calculus"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Greatest Integer Function: f(x) = [x]",
+   "gist": "Outputs the largest integer that does not exceed the input value x.",
+   "core": "The Greatest Integer Function (GIF), also known as the floor function, maps a real number x to the nearest integer to its left on the number line (or the number itself if it is an integer). For any real number x, [x] is the unique integer n such that n ≤ x < n + 1. For example, [2.3] = 2 because 2 is the largest integer less than or equal to 2.3. For negative numbers, one must be careful: [-2.3] = -3, not -2, because -3 is the largest integer less than -2.3. The function remains constant between two consecutive integers and 'jumps' at each integer value of x.",
+   "formula": "f(x) = [x] \\text{ where } [x] \\le x < [x]+1",
+   "example": "For x = 1.9, [1.9] = 1. For x = 2.0, [2.0] = 2. For x = -0.5, [-0.5] = -1. \nCheck: In each case, the result is an integer n satisfying n ≤ x.",
+   "shortcut": "On a number line, always move to the left to find the first integer if x is not an integer.",
+   "insight": "This function represents the 'integer part' of a number, discarding the decimal fraction.",
+   "trap": "Thinking [-1.2] = -1. For negative values, the 'greatest' integer less than -1.2 is -2.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/f6cee25b39c19419.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "piecewise",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "piecewise",
+     "left": "0",
+     "right": "1",
+     "a": 1,
+     "at": 1,
+     "caption": "GIF f(x) = [x]: jump from 0 to 1 at integer x = 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "GIF Domain and Range: x ∈ R → [x] ∈ Z",
+   "gist": "The domain of the Greatest Integer Function is all real numbers, but its range is exclusively integers.",
+   "core": "The Greatest Integer Function is defined for every real number x, as every real number lies between some two consecutive integers. Thus, the domain is the set R (-∞, ∞). However, the output of the function, by definition, is always an integer. No matter how small the fractional part of x is, [x] will return a whole value. Consequently, the range consists of the set of all integers Z = ..., -2, -1, 0, 1, 2, .... Even though the input space is continuous, the output space is discrete. This makes it a step function where the range lacks any non-integer values.",
+   "formula": "\\text{Domain} = \\mathbb{R}, \\text{Range} = \\mathbb{Z}",
+   "example": "Input x = π ≈ 3.14159, output f(π) = 3. Input x = -e ≈ -2.718, output f(-e) = -3. \nCheck: Both 3 and -3 belong to Z, satisfying the range condition.",
+   "shortcut": "The range is always discrete integers, never intervals of real numbers.",
+   "insight": "It is like a staircase where you can only stand on the flat steps (integers), not the vertical gaps.",
+   "trap": "Writing the range as R. The function never outputs values like 0.5 or 1.2.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/85f9613ced81807c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       -1,
+       -1,
+       "[]"
+      ],
+      [
+       0,
+       0,
+       "[]"
+      ],
+      [
+       1,
+       1,
+       "[]"
+      ]
+     ],
+     "inequality": "y ∈ Z"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "The Step Graph of the Greatest Integer Function",
+   "gist": "The graph of y = [x] consists of horizontal line segments with jumps at every integer.",
+   "core": "The visual representation of f(x) = [x] is a series of 'steps'. For any interval [n, n+1) where n is an integer, the value of the function is constant at n. This creates a horizontal line segment that is closed at the left end (x=n, y=n) and open at the right end (x=n+1, y=n). At x=n+1, the graph suddenly jumps up to the next level, y=n+1. This results in a 'discontinuous' graph where the limit from the left does not equal the limit from the right at any integer point. These jumps occur at every single integer along the x-axis.",
+   "example": "Between x = 0 and x = 1, y = 0. At x = 1, y jumps to 1. Between x = 1 and x = 2, y = 1. \nCheck: Point (1, 1) is on the graph, but (1, 0) is an open circle.",
+   "shortcut": "Open circle on the right of each step, solid dot on the left.",
+   "insight": "The graph resembles a staircase rising from left to right, maintaining a height of 'n' for the duration of the unit interval.",
+   "trap": "Connecting the steps with vertical lines. The function is undefined on those vertical paths.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/365ca0e9c38ff982.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Step Graph of the Greatest Integer Function",
+      "These jumps occur at every single integer along the x-axis"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Addition of Real Functions: (f + g)(x)",
+   "gist": "The sum of two functions is defined by adding their outputs at each common point in their domains.",
+   "core": "Given two real functions f: X → R and g: X → R, their sum (f + g) is a new function defined on the intersection of their individual domains. For any x that belongs to both domains, the value of the new function is simply the numerical sum of f(x) and g(x). If a point x is outside the domain of either f or g, the sum (f + g)(x) is undefined. This operation follows the algebraic laws of real numbers. In JEE problems, always find the common domain (Df ∩ Dg) first before performing the addition to avoid calculating values where the function doesn't exist.",
+   "formula": "(f + g)(x) = f(x) + g(x)",
+   "example": "Let f(x) = x and g(x) = x². Then (f + g)(x) = x + x². For x = 2, f(2) = 2 and g(2) = 4, so (f+g)(2) = 2 + 4 = 6. \nCheck: 2 + 2² = 2 + 4 = 6.",
+   "shortcut": "The domain of (f + g) is always the intersection: Df ∩ Dg.",
+   "insight": "Graphically, you are 'stacking' the height of g(x) on top of the height of f(x) for every x.",
+   "trap": "Adding functions without checking their domains, leading to incorrect values at boundaries.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/0d3efc38ebcfa747.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "x",
+      "x**2",
+      "x+x**2"
+     ],
+     "x": [
+      0,
+      2
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Subtraction of Real Functions: (f - g)(x)",
+   "gist": "The difference of two functions is obtained by subtracting the value of g from f at every valid x.",
+   "core": "Subtraction of real functions f and g, denoted as (f - g), involves taking the output of the second function from the first for every input x in their shared domain. Like addition, the domain of the resulting function is Df ∩ Dg. It is important to remember that subtraction is not commutative; (f - g)(x) is generally not the same as (g - f)(x). This operation is used frequently when calculating net quantities, such as net displacement or profit functions in calculus. The resulting function is real-valued if both f and g are real-valued.",
+   "formula": "(f - g)(x) = f(x) - g(x)",
+   "example": "Let f(x) = x² and g(x) = x. Then (f - g)(x) = x² - x. For x = 2, f(2) = 4 and g(2) = 2, so (f-g)(2) = 4 - 2 = 2. \nCheck: 2² - 2 = 4 - 2 = 2.",
+   "shortcut": "Order matters! f - g is the negative of g - f.",
+   "insight": "This represents the vertical gap or distance between the two curves f(x) and g(x) on a coordinate plane.",
+   "trap": "Assuming the domain is the union of domains. It must be the intersection.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/24a1ceab5015b8fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "x**2",
+      "x",
+      "x**2-x"
+     ],
+     "x": [
+      0,
+      2
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Scalar Multiplication of Functions: (αf)(x)",
+   "gist": "Multiplying a function by a constant α scales its output values without changing its domain.",
+   "core": "When a real function f: X → R is multiplied by a scalar (a real number α), a new function (αf) is formed. The rule for this function is (αf)(x) = α · f(x) for all x in the domain X. The domain of the resulting function remains exactly the same as the original domain of f. Graphically, this results in a vertical stretch if |α| > 1 or a vertical compression if |α| < 1. If α is negative, the graph is also reflected across the x-axis. This operation is a fundamental linear transformation of functions used in physics to change units or magnitudes.",
+   "formula": "(\\alpha f)(x) = \\alpha f(x)",
+   "example": "Let f(x) = x and α = 2. Then (2f)(x) = 2x. For x = 3, f(3) = 3, so (2f)(3) = 2 × 3 = 6. \nCheck: The output 6 is exactly twice the original output 3.",
+   "shortcut": "The x-intercepts stay the same, but the y-values (and range) are scaled by α.",
+   "insight": "It is like changing the scale on the vertical axis of a graph while keeping the horizontal axis fixed.",
+   "trap": "Multiplying the input x by α instead of the entire output f(x).",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/ea846ed11967d1b5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "x",
+      "2*x"
+     ],
+     "x": [
+      0,
+      3
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Product of Real Functions: (fg)(x)",
+   "gist": "The product of two functions is the pointwise multiplication of their outputs.",
+   "core": "For two real functions f and g, the product function (fg) is defined such that its value at any x is the product of the values f(x) and g(x). The domain for this operation is the intersection of the domains of f and g (Df ∩ Dg). This is also known as pointwise multiplication. In many mathematical contexts, this is how we build complex functions like x sin(x) from simpler ones. If either function is zero at a point, the product is zero. The sign of the product follows the standard rules: it is positive if both have the same sign and negative if they differ.",
+   "formula": "(fg)(x) = f(x)g(x)",
+   "example": "Let f(x) = x and g(x) = x. Then (fg)(x) = x · x = x². For x = 2, f(2) = 2 and g(2) = 2, so (fg)(2) = 2 × 2 = 4. \nCheck: 2 × 2 = 4, which is 2².",
+   "shortcut": "The product is zero wherever either f(x) = 0 or g(x) = 0.",
+   "insight": "Pointwise multiplication means the product at x depends only on the values of f and g at that same x.",
+   "trap": "Mistaking the product (fg)(x) for the composition f(g(x)). They are completely different operations.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/b77cdf9135d05732.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "x",
+      "x",
+      "x*x"
+     ],
+     "x": [
+      0,
+      2
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Division of Real Functions: (f/g)(x)",
+   "gist": "The quotient of two functions is the ratio of their outputs defined where the divisor is non-zero.",
+   "core": "For two real-valued functions f and g defined on a common domain X, their quotient f/g is a mapping from X to R. It computes the value by dividing f(x) by g(x) at every point x. The resulting function is defined only at points where both f and g exist, and critically, where g(x) is not zero to avoid division by infinity. Geometrically, the domain is the intersection of the domains of f and g minus the roots of g(x). Algebraically, it follows standard fraction rules. This operation is valid for all real functions provided the denominator does not vanish on the restricted domain.",
+   "formula": "(\\frac{f}{g})(x) = \\frac{f(x)}{g(x)}, g(x) \\neq 0",
+   "example": "Let f(x) = x² and g(x) = x. Then (f/g)(x) = x²/x = x. Although simplified to x, the function is undefined at x = 0. Therefore, the domain is R - {0}. At x = 2, (f/g)(2) = 4/2 = 2. Check: g(2) = 2 which is non-zero, so the value is valid.",
+   "shortcut": "Always check for the roots of the denominator first; these points must be excluded from the domain of the quotient function.",
+   "insight": "Dividing functions is like scaling one curve by the height of another; where the second curve hits the x-axis, the quotient 'explodes' or becomes a hole.",
+   "trap": "Forgetting to exclude x = 0 from the domain of (f/g)(x) = x²/x, even though the expression simplifies to x.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/2c1381af254f82da.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "x**2",
+      "x",
+      "x"
+     ],
+     "x": [
+      1,
+      3
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Domain of Square Root Functions",
+   "gist": "The domain of f(x) = √(g(x)) consists of all x-values such that the radicand g(x) is non-negative.",
+   "core": "In the set of real numbers R, the square root of a negative value is not defined. Thus, for any function f(x) = √(P(x)), the domain is found by solving the inequality P(x) ≥ 0. This ensures the output remains within the real number system. If P(x) is a linear expression, the domain is typically a half-infinite interval. If P(x) is a quadratic, the domain may be a closed interval or the union of two rays. This rule applies to any even root (square, fourth, etc.), while odd roots like cube roots are defined for all real numbers.",
+   "formula": "f(x) = \\sqrt{g(x)} \\implies g(x) \\ge 0",
+   "example": "Find the domain of f(x) = √(x - 5). We set x - 5 ≥ 0, which gives x ≥ 5. In interval notation, this is [5, ∞). If x = 4, f(4) = √(-1), which is not real. Check: For x = 9, f(9) = √4 = 2, which is a real value.",
+   "shortcut": "For √(ax + b), the domain is x ≥ -b/a if a > 0, and x ≤ -b/a if a < 0.",
+   "insight": "A square root function is a 'one-way' gate that only accepts inputs that don't force it to produce imaginary results.",
+   "trap": "Using strict inequality (>) instead of non-strict (≥). The square root of zero is perfectly valid and equals zero.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/b8f1e27e18c19e22.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       "inf",
+       "[)"
+      ]
+     ],
+     "inequality": "x ≥ 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Finding the Range of a Real Function",
+   "gist": "The range is the set of all possible output values (y-values) that a function can produce from its domain.",
+   "core": "To determine the range of y = f(x), we seek the set of all y such that there exists an x in the domain for which f(x) = y. A standard analytical method involves expressing x in terms of y (finding the inverse relation) and identifying the values of y for which x is defined and belongs to the domain. For quadratic functions, the range is often found by completing the square to find the vertex. For continuous functions, checking limits at infinity and local extrema helps. The range is always a subset of the codomain.",
+   "formula": "R_f = \\{y \\in B : y = f(x) \\text{ for some } x \\in A\\}",
+   "example": "Find the range of f(x) = x² + 2. Let y = x² + 2. Then x² = y - 2. For x to be real, we must have y - 2 ≥ 0, which means y ≥ 2. Thus, the range is [2, ∞). Check: The smallest value of x² is 0, so the smallest value of x² + 2 is 2.",
+   "shortcut": "For y = f(x), solve for x. The range is the 'domain' of this new expression in terms of y.",
+   "insight": "If the domain is the 'starting line', the range is the entire 'territory' covered by the function's height on a graph.",
+   "trap": "Assuming the range is the same as the codomain. The codomain is the target set; the range is the actual set of outputs.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/e247f779398f4179.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding the Range of a Real Function",
+      "Rf = y ∈ B : y = f(x) for some x ∈ A",
+      "The range is always a subset of the codomain"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Introduction to Composite Functions: f(g(x))",
+   "gist": "A composite function applies f to the result of g, requiring the output of g to fall within the domain of f.",
+   "core": "Composition is the process of nesting functions where one function acts as the input for another. For the composite function (f ∘ g)(x) = f(g(x)) to be defined, the value g(x) must be a valid input for f. This means the range of the inner function g must be a subset of the domain of the outer function f. If g(x) produces a value that f cannot process (like a negative number for a square root), the composition fails at that x. The domain of f(g(x)) is thus a restricted subset of the domain of g.",
+   "formula": "(f \\circ g)(x) = f(g(x))",
+   "example": "Let f(x) = √x and g(x) = x - 3. The composition f(g(x)) = √(x - 3). For this to be defined, g(x) ≥ 0, so x - 3 ≥ 0 or x ≥ 3. If x = 2, g(2) = -1, and f(-1) is undefined. Check: For x = 7, g(7) = 4, f(4) = 2.",
+   "shortcut": "Inner first, outer second. Check that 'Range of inner' fits inside 'Domain of outer'.",
+   "insight": "Think of it as a factory assembly line: the first machine (g) must produce parts that the second machine (f) is designed to handle.",
+   "trap": "Calculating g(f(x)) when asked for f(g(x)). Composition is generally not commutative; order matters.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/5fffde48f5a16839.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Introduction to Composite Functions",
+      "(f ° g)(x) = f(g(x))"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Linear Function: f(x) = mx + c",
+   "gist": "A linear function produces a straight-line graph with constant slope m and y-intercept c.",
+   "core": "A function f: R → R defined by f(x) = mx + c, where m and c are constants, is called a linear function. The constant m represents the slope or the rate of change of y with respect to x, while c is the value of f(x) when x is zero. If m is not zero, the function is a bijection, meaning its domain and range are both the set of all real numbers R. If m = 0, it reduces to a constant function f(x) = c, where the range is the singleton set {c}. The graph is always a straight line.",
+   "formula": "f(x) = mx + c",
+   "example": "Let f(x) = 2x - 1. If x = 0, y = -1 (intercept). If x = 2, y = 2(2) - 1 = 3. The points (0, -1) and (2, 3) lie on the line. The slope is 2. The domain is R and the range is R. Check: For any y, x = (y+1)/2 exists and is real.",
+   "shortcut": "The power of x must be exactly 1. Any function with x² or 1/x is not linear.",
+   "insight": "Linearity means 'equal steps in x lead to equal steps in y'. It is the simplest relationship between two variables.",
+   "trap": "Assuming all straight lines are functions. A vertical line (x = k) is not a function as one x has infinite y-images.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/d7a3629cb717391a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "2*x - 1",
+     "x": [
+      -2,
+      4
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Square Root Function: f(x) = √x",
+   "gist": "The principal square root function is defined for non-negative reals, yielding non-negative outputs.",
+   "core": "The function f(x) = √x is a real function defined for x ∈ [0, ∞). Since we consider the principal (positive) square root, the output y is always ≥ 0. Thus, both the domain and the range are the set of all non-negative real numbers [0, ∞). The graph starts at the origin (0,0) and curves upwards, increasing at a decreasing rate. It is the upper half of a parabola that opens to the right. Note that for x < 0, √x is not a real number, so the graph does not exist in the second or third quadrants.",
+   "formula": "f(x) = \\sqrt{x}, x \\ge 0",
+   "example": "For f(x) = √x: if x=0, y=0; x=1, y=1; x=4, y=2; x=9, y=3. The set of inputs is {0, 1, 4, 9...} and outputs is {0, 1, 2, 3...}. Both are non-negative. Check: √(-4) has no real image, confirming x must be ≥ 0.",
+   "shortcut": "Domain: x ≥ 0. Range: y ≥ 0. It only lives in the First Quadrant (and the origin).",
+   "insight": "The square root function is the 'inverse' of squaring, but restricted to positive values to stay a valid function.",
+   "trap": "Thinking √x can be negative. While x² = 4 has two solutions (2, -2), the function f(x) = √x by definition only gives +2.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/d0bf3daff4f85b39.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "sqrt(x)",
+     "x": [
+      0,
+      9
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Even Function Symmetry: f(-x) = f(x)",
+   "gist": "An even function yields the same output for positive and negative versions of the same input.",
+   "core": "A function f is called even if, for every x in its domain, -x is also in the domain and f(-x) = f(x). This algebraic property results in a specific geometric symmetry: the graph is symmetric with respect to the y-axis. This means if the point (x, y) is on the graph, the point (-x, y) must also be on the graph. Common examples include f(x) = x², f(x) = |x|, and f(x) = cos(x). In polynomials, a function is even if all terms have even powers of x (treating a constant as x⁰).",
+   "formula": "f(-x) = f(x)",
+   "example": "Let f(x) = x². Then f(-2) = (-2)² = 4, and f(2) = (2)² = 4. Since f(-2) = f(2), and this holds for all x, the function is even. The graph is a parabola symmetric about the y-axis. Check: f(-x) = (-x)² = x² = f(x).",
+   "shortcut": "Mirror Image: If you can fold the graph along the y-axis and the two sides match perfectly, it's an even function.",
+   "insight": "Even functions 'ignore' the sign of the input. Only the magnitude matters for the output.",
+   "trap": "Confusing y-axis symmetry (even) with origin symmetry (odd). Even is a mirror; odd is a 180-degree rotation.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/9e2e0005c6138a51.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": -2,
+      "max": 2
+     },
+     "y": {
+      "label": "y",
+      "min": 0,
+      "max": 4
+     },
+     "curves": [
+      {
+       "fn": "x**2",
+       "label": "f(x)=x^2"
+      }
+     ],
+     "caption": "Even function: Symmetric about the y-axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Absolute value property: |x| = √x²",
+   "gist": "The modulus or absolute value of a real number x is its distance from zero, always resulting in a non-negative value.",
+   "core": "The modulus function f(x) = |x| is defined piecewise: it returns x if x ≥ 0 and -x if x < 0. This ensures the output is never negative. A fundamental identity is |x| = √x², which highlights that the square root of a squared number is the magnitude, not just the number itself. The domain is the set of all real numbers R, while the range is limited to [0, ∞). The graph forms a 'V' shape with a vertex at the origin. It is used in physics to represent magnitudes of vectors or distances that cannot be negative. The function is continuous everywhere but not differentiable at x = 0.",
+   "formula": "|x| = \\sqrt{x^2} \\ge 0",
+   "example": "Calculate | -5 | using the square root identity. Step 1: Square the number, (-5)² = 25. Step 2: Take the positive square root, √25 = 5. Thus, | -5 | = 5. For a positive number like 3, √3² = √9 = 3. Check: |-5| = 5 unitless.",
+   "shortcut": "The modulus simply strips away the negative sign; if the number is already positive or zero, it stays the same.",
+   "insight": "In one dimension, |x - a| represents the physical distance between the point x and the point a on the number line.",
+   "trap": "Mistaking √x² for x; it must be |x|, because √((-5)²) = √25 = 5, not -5.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/e67c74043479e77e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       "inf",
+       "[)"
+      ]
+     ],
+     "inequality": "|x| ≥ 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Domain of the Logarithmic Function: x > 0",
+   "gist": "Logarithmic functions are only defined for strictly positive real numbers. The input x cannot be zero or negative.",
+   "core": "The function f(x) = log(x) is the inverse of the exponential function. Since an exponential a^x (where a > 0) always produces a positive result, its inverse can only accept positive inputs. Therefore, the domain of log(x) is (0, ∞). If the input is exactly zero, the function tends toward negative infinity, creating a vertical asymptote at the y-axis. Negative inputs are undefined in the real number system because no real power of a positive base can result in a negative number. This constraint is vital when solving logarithmic inequalities or finding the domain of composite functions involving logs. The base must also be positive and not equal to 1.",
+   "formula": "x > 0",
+   "example": "Find the domain of f(x) = log(x - 4). The argument (x - 4) must be strictly greater than 0. Solving x - 4 > 0 gives x > 4. Thus, the domain is (4, ∞). For x = 5, f(5) = log(1) = 0, which is defined. Check: x - 4 > 0 implies x > 4.",
+   "shortcut": "Whenever you see log(expression), immediately set expression > 0 to find the valid domain.",
+   "insight": "The log function grows very slowly, but its 'danger zone' is near zero, where it plunges down to negative infinity.",
+   "trap": "Including zero in the domain; log(0) is undefined, as the limit tends to -∞ and no finite value exists.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/c20188931156323c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       "inf",
+       "()"
+      ]
+     ],
+     "inequality": "x > 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Periodic function: f(x + T) = f(x)",
+   "gist": "A function is periodic if its values repeat at regular intervals. The smallest such interval T is called the fundamental period.",
+   "core": "A function f is periodic if there exists a non-zero constant T such that f(x + T) = f(x) for all x in the domain. This means the graph consists of a repeating pattern or 'cycle' of width T. Trigonometric functions like sin(x) and cos(x) are classic examples, both having a period of 2π. In physics, periodic functions describe oscillations, waves, and uniform circular motion. The identity must hold for every x, not just specific points. If f(x) is periodic with period T, then f(ax) has a period of T/|a|. Constant functions are technically periodic but have no defined fundamental period. The sum of two periodic functions is periodic if the ratio of their periods is rational.",
+   "formula": "f(x + T) = f(x)",
+   "example": "Consider f(x) = sin(x). We know sin(0) = 0. Adding the period 2π, sin(0 + 2π) = sin(2π) = 0. For any angle θ, sin(θ + 2π) = sin θ. Thus, the period T = 2π. If f(x) = sin(2x), the period becomes 2π/2 = π. Check: sin(x + 2π) = sin(x).",
+   "shortcut": "For sin(bx) or cos(bx), the period is always 2π/b. For tan(bx), the period is π/b.",
+   "insight": "Think of a clock's hands; their position is a periodic function of time, repeating every 12 hours (for the hour hand).",
+   "trap": "Taking the period of sin(bx) as 2π instead of 2π/|b|, e.g. assuming sin(2x) repeats every 2π.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/71e248a88e99e97d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "trigplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "trigplot",
+     "fn": "sin",
+     "A": 1,
+     "B": 1,
+     "C": 0,
+     "caption": "Periodic function sin(x) with period 2π"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Fractional part function: {x} = x - [x]",
+   "gist": "The fractional part function extracts the decimal portion of a number, always returning a value in the interval [0, 1).",
+   "core": "The fractional part of a real number x, denoted by x, is defined as the difference between the number and its greatest integer part [x]. By definition, 0 ≤ x < 1 for all real x. For positive numbers, it is simply the digits after the decimal point. However, for negative numbers, care is needed: if x = -1.3, then [x] = -2, so x = -1.3 - (-2) = 0.7. The graph is a series of parallel line segments with a slope of 1, starting at y=0 (inclusive) and ending just before y=1 (exclusive). This function is periodic with a period of T = 1. The range is always a subset of the unit interval.",
+   "formula": "\\{x\\} = x - [x], \\quad 0 \\le \\{x\\} < 1",
+   "example": "Find {4.7} and {-4.7}. 1) For 4.7, [4.7] = 4, so {4.7} = 0.7. 2) For -4.7, [-4.7] = -5, so {-4.7} = -4.7 + 5 = 0.3. Both lie in [0, 1).",
+   "shortcut": "For negative x, {x} = 1 - (decimal part of |x|) unless the decimal part is zero.",
+   "insight": "It represents the distance to the nearest integer on the left. It 'resets' to zero every time you cross an integer.",
+   "trap": "Thinking -1.3 = -0.3. The fractional part is always non-negative.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/bcd7cac953f96d9f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       1,
+       "[)"
+      ]
+     ],
+     "inequality": "0 ≤ {x} < 1",
+     "caption": "Fractional part function {x}: Range is [0, 1)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Intersection of domains: Df+g = Df ∩ Dg",
+   "gist": "When adding, subtracting, or multiplying functions, the new function is defined only where both original functions exist simultaneously.",
+   "core": "Algebraic combinations of functions—such as (f + g), (f - g), and (fg)—require that the input x be valid for both f and g. Therefore, the domain of the resulting function is the intersection of the domains of the individual functions. For the quotient (f/g), a further restriction is added: the denominator g(x) must not be zero. This intersection rule ensures that we never attempt to evaluate a function at a point where even one of its components is undefined. For example, if f(x) is defined for x > 0 and g(x) is defined for x < 5, their sum is only defined for 0 < x < 5. This principle is fundamental in calculus when combining limits or derivatives.",
+   "example": "Let f(x) = √x and g(x) = √(4 - x). Domain of f is [0, ∞). Domain of g is (-∞, 4]. The domain of (f + g)(x) = √x + √(4 - x) is the intersection: [0, ∞) ∩ (-∞, 4] = [0, 4]. At x = 5, g is undefined, so (f+g) is undefined. Check: 0 ≤ x ≤ 4.",
+   "shortcut": "Find the domain of each part separately and then find where they overlap on the number line.",
+   "insight": "A chain is only as strong as its weakest link; a combined function is only as valid as its most restricted part.",
+   "trap": "Forgetting to exclude points where the denominator is zero in the case of quotient functions.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/690eebbe313f43b0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Intersection of domains: Df+g = Df ∩ Dg",
+      "principle is fundamental in calculus"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-061",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Piecewise function: Multiple rules for one domain",
+   "gist": "A piecewise function uses different formulas for different sub-intervals of its domain, allowing for complex, non-uniform relationships.",
+   "core": "A piecewise function is defined by multiple sub-functions, each applying to a specific part of the main domain. The 'pieces' are joined at specific x-values called boundary points or 'junctions'. To evaluate a piecewise function at a point c, one must first identify which interval contains c and then apply the corresponding formula. These functions are frequently used in real-world scenarios, such as tax brackets or step-variable costs. The overall function is continuous if the limits from both sides of a junction point are equal to each other and to the function value at that point. If they differ, the graph shows a 'jump' or a hole. The domain is the union of all sub-intervals.",
+   "example": "Let f(x) = x + 2 for x < 3 and f(x) = x² for x ≥ 3. To find f(2): since 2 < 3, f(2) = 2 + 2 = 4. To find f(4): since 4 ≥ 3, f(4) = 4² = 16. At the boundary x = 3, we use the second rule: f(3) = 3² = 9. Check: f(2)=4, f(3)=9.",
+   "shortcut": "Always check the inequalities first to decide which 'branch' of the function to follow.",
+   "insight": "It is like a logic gate in a program: IF x is in this range, THEN do this; ELSE IF x is in that range, THEN do that.",
+   "trap": "Using the wrong rule at the boundary point; look closely at whether it is < or ≤.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/4ea71d240cb7f83f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "piecewise",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "piecewise",
+     "left": "x + 2",
+     "right": "x**2",
+     "a": 1,
+     "at": 3,
+     "caption": "Piecewise function defined by different rules"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-062",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Infinite range of odd-degree polynomials",
+   "gist": "Polynomial functions with an odd highest power (like x³, x⁵) always have a range covering all real numbers R.",
+   "core": "A polynomial function's range depends heavily on its degree. If the degree n is odd (e.g., f(x) = a x³ + ...), the leading term dominates for very large positive and negative x. As x goes to +∞, f(x) goes to ±∞, and as x goes to -∞, f(x) goes to ∓∞ (depending on the sign of the leading coefficient). Because polynomials are continuous, by the Intermediate Value Theorem, the function must cover every value in between, spanning the entire set of real numbers R. In contrast, even-degree polynomials (like x²) always have a global minimum or maximum, restricting their range. This makes odd-degree polynomials unique as they always possess at least one real root.",
+   "formula": "\\text{Range}(f) = \\mathbb{R} \\text{ if degree is odd}",
+   "example": "Consider f(x) = x⁵. As x becomes large (x=10), f(x)=100,000. As x becomes large negative (x=-10), f(x)=-100,000. Because the function is continuous and goes from -∞ to +∞, it hits every real number. Range = (-∞, ∞). Check: f(x)=y has a solution for every y.",
+   "shortcut": "If the highest power is odd (1, 3, 5...), the range is R. If even (2, 4, 6...), the range is restricted.",
+   "insight": "The 'arms' of an odd-degree polynomial always point in opposite directions (one up, one down), ensuring it crosses every horizontal line.",
+   "trap": "Assuming all polynomials have range R; even-degree ones like x² + 1 never go below 1.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/fe56690b50eae50c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": "x**5",
+     "x": [
+      -2,
+      2
+     ],
+     "caption": "Odd degree polynomial x^5 has infinite range R"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-063",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Bounded range: Constant and signum functions",
+   "gist": "Constant and signum functions have a finite, discrete set of values as their range.",
+   "core": "A constant function f(x) = c maps every real input to the same value c, so its range is the singleton set {c}. The signum function f(x) = sgn(x) maps inputs to -1, 0, or 1 based on their sign. Specifically, sgn(x) is 1 for x > 0, 0 for x = 0, and -1 for x < 0. While the domain for both is all real numbers R, their range is restricted to specific discrete points. These are examples of real-valued functions where the output does not vary continuously across the codomain. This boundedness is a fundamental property used in defining step-like behavior in calculus.",
+   "formula": "\\text{Range(sgn)} = \\{-1, 0, 1\\}",
+   "example": "For a constant function f(x) = 5, the image of x = -10 is 5 and the image of x = 100 is 5. For the signum function, sgn(-0.5) = -1 and sgn(π) = 1. The set of all possible outputs for sgn(x) is exactly {-1, 0, 1}. Check: Range = {-1, 0, 1}",
+   "shortcut": "If a function's output is fixed or depends only on the sign of the input, the range is a finite set of discrete values.",
+   "insight": "Think of the signum function as a three-way switch that only cares about the direction of the input, not its magnitude.",
+   "trap": "Mistaking the range of the signum function for the interval [-1, 1]; it only contains three discrete integers.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/9696828f7c699484.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       -1,
+       1,
+       "[]"
+      ]
+     ],
+     "inequality": "Range = {-1, 0, 1}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-064",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Mapping notation: f: A → B",
+   "gist": "The notation f: A → B identifies f as a rule mapping elements from domain A to codomain B.",
+   "core": "In mathematics, a function f from set A to set B is written as f: A → B. Here, A is the domain, which is the set of all possible inputs, and B is the codomain, which is the set containing all potential outputs. For a relation to qualify as a function, every single element in A must be associated with exactly one element in B. The set of all actual outputs produced by the function is called the range, which is always a subset of B. The element b in B that corresponds to a in A is denoted by f(a) = b, where b is the image. This notation defines the scope and type of the function before defining the rule itself.",
+   "example": "Let A = {1, 2, 3} and B = N (natural numbers). Define f: A → N by f(x) = x². Then f(1)=1, f(2)=4, and f(3)=9. Here, Domain = {1, 2, 3}, Codomain = N, and Range = {1, 4, 9}. Check: {1, 4, 9} ⊂ N",
+   "shortcut": "A is the starting set (Domain) and B is the target set (Codomain). The range is the actual set of images.",
+   "insight": "Think of the domain as the available 'raw materials' and the codomain as the 'warehouse' where the finished products must be stored.",
+   "trap": "Confusing the range with the codomain; the codomain is the entire set B, but the range is only the elements of B that are used.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/4f363b5fc376c8e8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "pairs": [],
+     "caption": "Mapping notation f: A → B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-raf-v3-065",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subtopic_id": "jee-math-11-relations-and-functions-s03",
+   "title": "Function equality: f(x) = g(x) conditions",
+   "gist": "Two functions are equal if they share the same domain, codomain, and mapping rule for all x.",
+   "core": "For two functions f and g to be considered identical (f = g), three conditions must be satisfied simultaneously. First, the domain of f must equal the domain of g. Second, their codomains must be the same. Third, for every element x in the common domain, f(x) must equal g(x). It is not enough for the algebraic formulas to look similar; if their domains differ, the functions are different. For example, f(x) = x and g(x) = x²/x are not equal because g(x) is undefined at x = 0, whereas f(x) is defined everywhere. Function equality ensures that the entire behavior and scope of the mathematical rules are identical.",
+   "formula": "f(x) = g(x) \\, \\forall x \\in \\text{Domain}",
+   "example": "Let f: R → R be f(x) = |x| and g: R → R be g(x) = √(x²). For x = -3, f(-3) = 3 and g(-3) = √((-3)²) = √9 = 3. For x = 5, f(5) = 5 and g(5) = √25 = 5. Since domains and outputs match for all real x, f = g. Check: |x| = √(x²) for all x in R.",
+   "shortcut": "To prove f = g, check: 1. Dom(f) = Dom(g), 2. Codom(f) = Codom(g), 3. f(x) = g(x) for all x in the domain.",
+   "insight": "Two functions are like two programs: they are equal only if they accept the same inputs and produce the same outputs for each input.",
+   "trap": "Assuming f(x) = (x²-1)/(x-1) and g(x) = x+1 are equal. They are not, because f is undefined at x=1.",
+   "ncert": "NCERT Mathematics XI, 2.4 Functions",
+   "figure": {
+    "key": "kit/e051e66d91b746d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "abs(x)",
+      "sqrt(x**2)"
+     ],
+     "x": [
+      -5,
+      5
+     ],
+     "caption": "Function equality: f(x) = g(x) for all x in equal domains"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-raf-v3-001": {
+   "family": "flow",
+   "steps": [
+    "Cardinality of Cartesian Product: n = pq",
+    "n(A × B) = n(A) × n(B)"
+   ]
+  },
+  "wc-math11-raf-v3-002": {
+   "family": "flow",
+   "steps": [
+    "Effect of Infinite Sets on Cartesian Products",
+    "n(A × B) = ∞ if n(A) or n(B) = ∞"
+   ]
+  },
+  "wc-math11-raf-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Non-Commutativity of Cartesian Products: A × B ≠ B × A",
+    "the product is empty in both directions"
+   ]
+  },
+  "wc-math11-raf-v3-004": {
+   "family": "flow",
+   "steps": [
+    "Ordered Triplets and 3D Space: A × A × A",
+    "A × A × A = (a, b, c) : a, b, c ∈ A",
+    "concept generalizes the 2D Cartesian plane into a 3D volume"
+   ]
+  },
+  "wc-math11-raf-v3-005": {
+   "family": "photo"
+  },
+  "wc-math11-raf-v3-006": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    3,
+    4
+   ]
+  },
+  "wc-math11-raf-v3-007": {
+   "family": "flow",
+   "steps": [
+    "Cartesian Product Visualization: Points in a Plane",
+    "R × R = (x, y) : x, y ∈ R"
+   ]
+  },
+  "wc-math11-raf-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Equality of Ordered Pairs: =",
+    "(a, b) = (c, d) ⇔ a = c, b = d"
+   ]
+  },
+  "wc-math11-raf-v3-009": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "a",
+    "b",
+    "c"
+   ],
+   "pairs": [
+    [
+     1,
+     "a"
+    ],
+    [
+     2,
+     "b"
+    ]
+   ],
+   "caption": "Relation R as a subset of Cartesian product A × B"
+  },
+  "wc-math11-raf-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Relationship Description: The Rule of Pairing",
+    "R = (x, y) : xRy, x ∈ A, y ∈ B"
+   ]
+  },
+  "wc-math11-raf-v3-011": {
+   "family": "mapping",
+   "A": [
+    1
+   ],
+   "B": [
+    2
+   ],
+   "pairs": [
+    [
+     1,
+     2
+    ]
+   ],
+   "caption": "Image: 2 is the image of 1 under relation R"
+  },
+  "wc-math11-raf-v3-012": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "a",
+    "b"
+   ],
+   "pairs": [
+    [
+     1,
+     "a"
+    ],
+    [
+     2,
+     "a"
+    ]
+   ],
+   "caption": "Domain of R: Set of first elements {1, 2}"
+  },
+  "wc-math11-raf-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Range: The Set of All Participating Second Elements",
+    "Range(R) = y ∈ B : (x, y) ∈ R for some x"
+   ]
+  },
+  "wc-math11-raf-v3-014": {
+   "family": "mapping",
+   "A": [
+    1
+   ],
+   "B": [
+    "a",
+    "b",
+    "c"
+   ],
+   "pairs": [
+    [
+     1,
+     "a"
+    ]
+   ],
+   "caption": "Codomain: The entire set B = {a, b, c}"
+  },
+  "wc-math11-raf-v3-015": {
+   "family": "mapping",
+   "A": [
+    1,
+    2
+   ],
+   "B": [
+    "x",
+    "y",
+    "z"
+   ],
+   "pairs": [
+    [
+     1,
+     "x"
+    ],
+    [
+     2,
+     "y"
+    ]
+   ],
+   "caption": "Range {x, y} is a subset of Codomain {x, y, z}"
+  },
+  "wc-math11-raf-v3-016": {
+   "family": "flow",
+   "steps": [
+    "Roster Method for Relations",
+    "separated by commas"
+   ]
+  },
+  "wc-math11-raf-v3-017": {
+   "family": "fplot",
+   "f": "x+1",
+   "x": [
+    0,
+    5
+   ]
+  },
+  "wc-math11-raf-v3-018": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "p",
+    "q",
+    "r"
+   ],
+   "pairs": [
+    [
+     1,
+     "p"
+    ],
+    [
+     2,
+     "q"
+    ],
+    [
+     3,
+     "r"
+    ]
+   ],
+   "caption": "Arrow diagram visualizing a relation from A to B"
+  },
+  "wc-math11-raf-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Total Number of Relations: 2^",
+    "According to set theory"
+   ]
+  },
+  "wc-math11-raf-v3-020": {
+   "family": "flow",
+   "steps": [
+    "A relation R from A to A is a subset of A × A",
+    "we define a relationship between elements of the same set"
+   ]
+  },
+  "wc-math11-raf-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Empty and Universal Relations",
+    "A relation R on a single set A is simply a subset of A × A"
+   ]
+  },
+  "wc-math11-raf-v3-022": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "a",
+    "b"
+   ],
+   "pairs": [
+    [
+     1,
+     "a"
+    ],
+    [
+     2,
+     "b"
+    ],
+    [
+     3,
+     "a"
+    ]
+   ],
+   "caption": "Function: Every element in A has exactly one image in B"
+  },
+  "wc-math11-raf-v3-023": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "x",
+    "y"
+   ],
+   "pairs": [
+    [
+     1,
+     "x"
+    ],
+    [
+     2,
+     "y"
+    ],
+    [
+     3,
+     "x"
+    ]
+   ],
+   "caption": "Condition 1: All elements in domain A must be mapped"
+  },
+  "wc-math11-raf-v3-024": {
+   "family": "mapping",
+   "A": [
+    1
+   ],
+   "B": [
+    "a",
+    "b"
+   ],
+   "pairs": [
+    [
+     1,
+     "a"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "caption": "Condition 2 violation: One element with two images"
+  },
+  "wc-math11-raf-v3-025": {
+   "family": "flow",
+   "steps": [
+    "The Vertical Line Test for Functions",
+    "a vertical line represents a single x-value"
+   ]
+  },
+  "wc-math11-raf-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Function Notation: y = f, Images and Pre-images",
+    "y = f(x)",
+    "However, different pre-images can have the same image"
+   ]
+  },
+  "wc-math11-raf-v3-027": {
+   "family": "flow",
+   "steps": [
+    "Real Valued Function: Output in Real Numbers",
+    "A function f"
+   ]
+  },
+  "wc-math11-raf-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Real Function: Both Input and Output in R",
+    "those inputs must be excluded from the domain"
+   ]
+  },
+  "wc-math11-raf-v3-029": {
+   "family": "photo"
+  },
+  "wc-math11-raf-v3-030": {
+   "family": "line2d",
+   "lines": [
+    [
+     0,
+     3
+    ]
+   ],
+   "caption": "Constant function f(x) = 3"
+  },
+  "wc-math11-raf-v3-031": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "c"
+   ],
+   "pairs": [
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "c"
+    ],
+    [
+     3,
+     "c"
+    ]
+   ],
+   "caption": "Constant function: all domain elements map to one value c"
+  },
+  "wc-math11-raf-v3-032": {
+   "family": "fplot",
+   "f": "x**3 - 3*x",
+   "x": [
+    -3,
+    3
+   ],
+   "caption": "Polynomial function f(x) = x^3 - 3x"
+  },
+  "wc-math11-raf-v3-033": {
+   "family": "fplot",
+   "f": "x**2 + 2*x + 1",
+   "x": [
+    -10,
+    10
+   ],
+   "caption": "Domain of any polynomial is the set of Real numbers"
+  },
+  "wc-math11-raf-v3-034": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": -3,
+    "max": 3
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 9
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "f(x)=x^2"
+    }
+   ],
+   "caption": "Graph of square function f(x) = x^2"
+  },
+  "wc-math11-raf-v3-035": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     "inf",
+     "[)"
+    ]
+   ],
+   "inequality": "Range = [0, ∞)",
+   "caption": "Square function f(x) = x²: Range is non-negative reals"
+  },
+  "wc-math11-raf-v3-036": {
+   "family": "fplot",
+   "f": "x**3",
+   "x": [
+    -2,
+    2
+   ],
+   "caption": "Cube function f(x) = x³ passes through the origin"
+  },
+  "wc-math11-raf-v3-037": {
+   "family": "fplot",
+   "f": "(x - 1) / (x + 2)",
+   "x": [
+    -5,
+    5
+   ],
+   "caption": "Rational function f(x) = (x-1)/(x+2), x ≠ -2"
+  },
+  "wc-math11-raf-v3-038": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": -4,
+    "max": 4
+   },
+   "y": {
+    "label": "y",
+    "min": -4,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "1/x",
+     "label": "f(x)=1/x"
+    }
+   ],
+   "caption": "Reciprocal function f(x) = 1/x"
+  },
+  "wc-math11-raf-v3-039": {
+   "family": "numline",
+   "intervals": [
+    [
+     "-inf",
+     0,
+     "()"
+    ],
+    [
+     0,
+     "inf",
+     "()"
+    ]
+   ],
+   "inequality": "x ≠ 0, y ≠ 0",
+   "caption": "Reciprocal function f(x) = 1/x: x and y are non-zero"
+  },
+  "wc-math11-raf-v3-040": {
+   "family": "flow",
+   "steps": [
+    "The Modulus Function f = |x|",
+    "The function fails to be a simple polynomial"
+   ]
+  },
+  "wc-math11-raf-v3-041": {
+   "family": "flow",
+   "steps": [
+    "V-shaped Graph of the Modulus Function",
+    "y = |x|",
+    "sharp vertex at x = 0 is a key feature in calculus"
+   ]
+  },
+  "wc-math11-raf-v3-042": {
+   "family": "piecewise",
+   "left": "0",
+   "right": "1",
+   "a": 1,
+   "at": 1,
+   "caption": "GIF f(x) = [x]: jump from 0 to 1 at integer x = 1"
+  },
+  "wc-math11-raf-v3-043": {
+   "family": "numline",
+   "intervals": [
+    [
+     -1,
+     -1,
+     "[]"
+    ],
+    [
+     0,
+     0,
+     "[]"
+    ],
+    [
+     1,
+     1,
+     "[]"
+    ]
+   ],
+   "inequality": "y ∈ Z"
+  },
+  "wc-math11-raf-v3-044": {
+   "family": "flow",
+   "steps": [
+    "The Step Graph of the Greatest Integer Function",
+    "These jumps occur at every single integer along the x-axis"
+   ]
+  },
+  "wc-math11-raf-v3-045": {
+   "family": "fplot",
+   "f": [
+    "x",
+    "x**2",
+    "x+x**2"
+   ],
+   "x": [
+    0,
+    2
+   ]
+  },
+  "wc-math11-raf-v3-046": {
+   "family": "fplot",
+   "f": [
+    "x**2",
+    "x",
+    "x**2-x"
+   ],
+   "x": [
+    0,
+    2
+   ]
+  },
+  "wc-math11-raf-v3-047": {
+   "family": "fplot",
+   "f": [
+    "x",
+    "2*x"
+   ],
+   "x": [
+    0,
+    3
+   ]
+  },
+  "wc-math11-raf-v3-048": {
+   "family": "fplot",
+   "f": [
+    "x",
+    "x",
+    "x*x"
+   ],
+   "x": [
+    0,
+    2
+   ]
+  },
+  "wc-math11-raf-v3-049": {
+   "family": "fplot",
+   "f": [
+    "x**2",
+    "x",
+    "x"
+   ],
+   "x": [
+    1,
+    3
+   ]
+  },
+  "wc-math11-raf-v3-050": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     "inf",
+     "[)"
+    ]
+   ],
+   "inequality": "x ≥ 0"
+  },
+  "wc-math11-raf-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Finding the Range of a Real Function",
+    "Rf = y ∈ B : y = f(x) for some x ∈ A",
+    "The range is always a subset of the codomain"
+   ]
+  },
+  "wc-math11-raf-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Introduction to Composite Functions",
+    "(f ° g)(x) = f(g(x))"
+   ]
+  },
+  "wc-math11-raf-v3-053": {
+   "family": "fplot",
+   "f": "2*x - 1",
+   "x": [
+    -2,
+    4
+   ]
+  },
+  "wc-math11-raf-v3-054": {
+   "family": "fplot",
+   "f": "sqrt(x)",
+   "x": [
+    0,
+    9
+   ]
+  },
+  "wc-math11-raf-v3-055": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": -2,
+    "max": 2
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "f(x)=x^2"
+    }
+   ],
+   "caption": "Even function: Symmetric about the y-axis"
+  },
+  "wc-math11-raf-v3-056": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     "inf",
+     "[)"
+    ]
+   ],
+   "inequality": "|x| ≥ 0"
+  },
+  "wc-math11-raf-v3-057": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     "inf",
+     "()"
+    ]
+   ],
+   "inequality": "x > 0"
+  },
+  "wc-math11-raf-v3-058": {
+   "family": "trigplot",
+   "fn": "sin",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "caption": "Periodic function sin(x) with period 2π"
+  },
+  "wc-math11-raf-v3-059": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     1,
+     "[)"
+    ]
+   ],
+   "inequality": "0 ≤ {x} < 1",
+   "caption": "Fractional part function {x}: Range is [0, 1)"
+  },
+  "wc-math11-raf-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Intersection of domains: Df+g = Df ∩ Dg",
+    "principle is fundamental in calculus"
+   ]
+  },
+  "wc-math11-raf-v3-061": {
+   "family": "piecewise",
+   "left": "x + 2",
+   "right": "x**2",
+   "a": 1,
+   "at": 3,
+   "caption": "Piecewise function defined by different rules"
+  },
+  "wc-math11-raf-v3-062": {
+   "family": "fplot",
+   "f": "x**5",
+   "x": [
+    -2,
+    2
+   ],
+   "caption": "Odd degree polynomial x^5 has infinite range R"
+  },
+  "wc-math11-raf-v3-063": {
+   "family": "numline",
+   "intervals": [
+    [
+     -1,
+     1,
+     "[]"
+    ]
+   ],
+   "inequality": "Range = {-1, 0, 1}"
+  },
+  "wc-math11-raf-v3-064": {
+   "family": "mapping",
+   "A": [
+    "A"
+   ],
+   "B": [
+    "B"
+   ],
+   "pairs": [],
+   "caption": "Mapping notation f: A → B"
+  },
+  "wc-math11-raf-v3-065": {
+   "family": "fplot",
+   "f": [
+    "abs(x)",
+    "sqrt(x**2)"
+   ],
+   "x": [
+    -5,
+    5
+   ],
+   "caption": "Function equality: f(x) = g(x) for all x in equal domains"
+  }
+ }
+}

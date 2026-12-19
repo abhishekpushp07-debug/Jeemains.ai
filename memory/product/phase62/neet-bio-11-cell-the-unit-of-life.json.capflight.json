@@ -1,0 +1,963 @@
+{
+"specs": {
+"Rudolf Virchow (1855) added that all cells arise from pre-existing cells (Omnis cellula-e cellula)": {
+"family": "cycle",
+"steps": [
+"Pre-existing cell",
+"Cell growth",
+"Cell division",
+"New daughter cells"
+],
+"caption": "Virchow's principle: Omnis cellula-e cellula"
+},
+"Centrosomes are non-membrane bound organelles in animal cells that assist in cell division": {
+"family": "mitosis",
+"stage": "metaphase",
+"caption": "Animal cell centrosomes forming spindle apparatus"
+},
+"Mycoplasmas are the smallest cells (0.3 µm); the ostrich egg is the largest isolated cell": {
+"family": "graph",
+"x": {
+"label": "Cell Type",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Size (µm)",
+"min": 0,
+"max": 200000
+},
+"bars": [
+{
+"x": 1,
+"y": 0.3,
+"label": "Mycoplasma"
+},
+{
+"x": 2,
+"y": 150000,
+"label": "Ostrich Egg"
+}
+],
+"caption": "Extremes of Cell Size"
+},
+"Prokaryotes (bacteria, BGA, mycoplasma, PPLO) are generally smaller and multiply faster than eukaryotes": {
+"family": "graph",
+"x": {
+"label": "Time (hr)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Population",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "2**x",
+"label": "Eukaryote"
+},
+{
+"fn": "5**x",
+"label": "Prokaryote"
+}
+],
+"caption": "Relative Growth Rates of Cell Types"
+},
+"Mesosomes aid in cell wall formation, DNA replication, distribution, respiration, and secretion": {
+"family": "flow",
+"steps": [
+"Mesosome formation",
+"Cell wall synthesis",
+"DNA replication",
+"Respiration & Secretion"
+],
+"caption": "Multifunctional Roles of the Bacterial Mesosome"
+},
+"Fluidity allows lateral movement of proteins and is vital for growth, secretion, and division": {
+"family": "flow",
+"steps": [
+"Fluid lipid bilayer",
+"Lateral protein movement",
+"Cell growth & secretion",
+"Cell division"
+],
+"caption": "Biological Significance of Membrane Fluidity"
+},
+"Passive transport involves neutral solutes moving along a concentration gradient without energy": {
+"family": "flow",
+"steps": [
+"High concentration",
+"Random thermal motion",
+"Neutral solute movement",
+"Low concentration"
+],
+"caption": "Mechanism of Passive Transport"
+},
+"Osmosis is the specific movement of water across the membrane by simple diffusion": {
+"family": "flow",
+"steps": [
+"High water potential",
+"Selective membrane",
+"Water diffusion",
+"Low water potential"
+],
+"caption": "Osmosis: Diffusion of Water"
+},
+"Active transport moves ions/molecules against their gradient (low to high) using ATP energy": {
+"family": "flow",
+"steps": [
+"Low concentration",
+"ATP hydrolysis",
+"Carrier protein pump",
+"High concentration"
+],
+"caption": "Active Transport: Against Gradient"
+},
+"The endomembrane system includes ER, Golgi complex, lysosomes, and vacuoles with coordinated functions": {
+"family": "flow",
+"steps": [
+"Endoplasmic Reticulum",
+"Golgi Complex",
+"Lysosomes",
+"Vacuoles"
+],
+"caption": "Functional Flow in the Endomembrane System"
+},
+"Golgi cisternae show polarity: a cis (forming) face and a trans (maturing) face": {
+"family": "flow",
+"steps": [
+"Vesicle arrival",
+"Cis (forming) face",
+"Medial cisternae",
+"Trans (maturing) face"
+],
+"caption": "Structural and Functional Polarity of Golgi"
+},
+"Proteins from ER fuse with the cis face and move toward the trans face": {
+"family": "flow",
+"steps": [
+"Ribosomes on ER",
+"Fusion with Cis face",
+"Glycosylation",
+"Trans face exit"
+],
+"caption": "Pathway of Protein Processing and Secretion"
+},
+"In plants, the tonoplast facilitates active transport of ions against high concentration gradients": {
+"family": "flow",
+"steps": [
+"Cytoplasm (low [ion])",
+"Tonoplast pumps",
+"Active ion transport",
+"Vacuole (high [ion])"
+],
+"caption": "Ion Accumulation in Plant Vacuoles"
+},
+"Mitochondria divide independently by fission to meet the cell's physiological energy demands": {
+"family": "cycle",
+"steps": [
+"Mitochondrion growth",
+"Genome replication",
+"Membrane fission",
+"Two mitochondria"
+],
+"caption": "Mitochondrial Division by Fission"
+},
+"The centrioles form the basal body of cilia/flagella and spindle fibers for animal cell division": {
+"family": "mitosis",
+"stage": "prophase",
+"caption": "Centriole migration and spindle fiber initiation"
+},
+"Robert Brown discovered the nucleus as a distinct component within the cell": {
+"family": "bcell",
+"kind": "animal",
+"highlight": "nucleus",
+"caption": "Nucleus discovered by Robert Brown"
+},
+"The cell envelope consists of three layers: outer glycocalyx, middle cell wall, and inner membrane": {
+"family": "flow",
+"steps": [
+"Outer Glycocalyx",
+"Middle Cell Wall",
+"Inner Membrane"
+],
+"caption": "Three Layers of the Bacterial Envelope"
+},
+"Bacterial flagella consist of three distinct parts: the filament, hook, and basal body": {
+"family": "tree",
+"root": "Bacterial Flagellum",
+"children": [
+{
+"label": "Filament"
+},
+{
+"label": "Hook"
+},
+{
+"label": "Basal Body"
+}
+],
+"caption": "Distinct Parts of Bacterial Flagella"
+},
+"Plastids include chloroplasts (chlorophyll), chromoplasts (carotenoids), and leucoplasts (storage)": {
+"family": "tree",
+"root": "Plastids",
+"children": [
+{
+"label": "Chloroplasts (Chlorophyll)"
+},
+{
+"label": "Chromoplasts (Carotenoids)"
+},
+{
+"label": "Leucoplasts (Storage)"
+}
+],
+"caption": "Types of Plastids in Plants"
+},
+"Leucoplast types: Amyloplasts (starch), Elaioplasts (oils/fats), and Aleuroplasts (protein storage)": {
+"family": "tree",
+"root": "Leucoplasts",
+"children": [
+{
+"label": "Amyloplasts (Starch)"
+},
+{
+"label": "Elaioplasts (Oils)"
+},
+{
+"label": "Aleuroplasts (Protein)"
+}
+],
+"caption": "Storage Functions of Leucoplasts"
+},
+"Anton Von Leeuwenhoek first saw and described a live cell using his own microscope": {
+"family": "timeline",
+"events": [
+{
+"t": "1674",
+"label": "Leeuwenhoek: First live cell seen"
+}
+],
+"caption": "Leeuwenhoek's Discovery of Live Cells"
+},
+"Matthias Schleiden (1838) observed that all plant tissues are composed of different cell types": {
+"family": "timeline",
+"events": [
+{
+"t": "1838",
+"label": "Schleiden: Plant tissue observation"
+}
+],
+"caption": "Schleiden's Discovery of Plant Cell Unity"
+},
+"Four basic bacterial shapes: bacillus (rod), coccus (spherical), vibrio (comma), and spirillum (spiral)": {
+"family": "tree",
+"root": "Bacterial Shapes",
+"children": [
+"Bacillus (Rod)",
+"Coccus (Spherical)",
+"Vibrio (Comma)",
+"Spirillum (Spiral)"
+],
+"caption": "Four Basic Shapes of Bacteria"
+},
+"Genomic DNA is usually a single circular chromosome, naked and not enveloped by a membrane": {
+"family": "tree",
+"root": "Genomic DNA",
+"children": [
+"Single chromosome",
+"Circular",
+"Naked (no envelope)"
+],
+"caption": "Characteristics of Prokaryotic Genomic DNA"
+},
+"Mesosomes are specialized membrane infoldings (vesicles, tubules, lamellae) characteristic of prokaryotes": {
+"family": "tree",
+"root": "Mesosome Forms",
+"children": [
+"Vesicles",
+"Tubules",
+"Lamellae"
+],
+"caption": "Specialized Membrane Infoldings in Prokaryotes"
+},
+"Chromatophores are pigment-containing membranous extensions found in photosynthetic prokaryotes like cyanobacteria": {
+"family": "tree",
+"root": "Chromatophores",
+"children": [
+"Pigments",
+"Membranous extensions",
+"Found in Cyanobacteria"
+],
+"caption": "Photosynthetic Structures in Prokaryotes"
+},
+"Prokaryotic 70S ribosomes (50S+30S) form polysomes on mRNA; inclusion bodies store reserve materials": {
+"family": "tree",
+"root": "70S Ribosome",
+"children": [
+"50S Large Subunit",
+"30S Small Subunit"
+],
+"caption": "Subunits of the Prokaryotic 70S Ribosome"
+},
+"The cell membrane is primarily composed of phospholipids arranged in a bilayer": {
+"family": "tree",
+"root": "Phospholipid Bilayer",
+"children": [
+"Polar Heads (Outer)",
+"Hydrophobic Tails (Inner)"
+],
+"caption": "Arrangement of Phospholipids in the Membrane"
+},
+"Cell membranes also contain cholesterol and varying ratios of proteins and carbohydrates": {
+"family": "tree",
+"root": "Membrane Components",
+"children": [
+"Lipids",
+"Proteins",
+"Carbohydrates",
+"Cholesterol"
+],
+"caption": "Biochemical Composition of the Cell Membrane"
+},
+"Algal cell walls consist of cellulose, galactans, mannans, and minerals like calcium carbonate": {
+"family": "tree",
+"root": "Algal Cell Wall",
+"children": [
+"Cellulose",
+"Galactans/Mannans",
+"Calcium Carbonate"
+],
+"caption": "Components of Algal Cell Walls"
+},
+"Plant cell walls comprise cellulose, hemicellulose, pectins, and specific structural proteins": {
+"family": "tree",
+"root": "Plant Cell Wall",
+"children": [
+"Cellulose",
+"Hemicellulose",
+"Pectins",
+"Proteins"
+],
+"caption": "Components of Plant Cell Walls"
+},
+"Mitochondria, chloroplasts, and peroxisomes are not considered part of the endomembrane system": {
+"family": "tree",
+"root": "Non-Endomembrane",
+"children": [
+"Mitochondria",
+"Chloroplasts",
+"Peroxisomes"
+],
+"caption": "Organelles Excluded from Endomembrane System"
+},
+"Lysosomal hydrolases (lipases, proteases, carbohydrases) function optimally at an acidic pH": {
+"family": "tree",
+"root": "Hydrolases (Acid pH)",
+"children": [
+"Lipases",
+"Proteases",
+"Carbohydrases"
+],
+"caption": "Enzymes Contained within Lysosomes"
+},
+"The mitochondrial matrix contains a single circular DNA, RNA, and 70S ribosomes": {
+"family": "tree",
+"root": "Mitochondrial Matrix",
+"children": [
+"Circular DNA",
+"RNA",
+"70S Ribosomes"
+],
+"caption": "Genetic and Synthetic Components of Matrix"
+},
+"Chloroplast stroma contains small circular DNA, 70S ribosomes, and enzymes for carbohydrate synthesis": {
+"family": "tree",
+"root": "Chloroplast Stroma",
+"children": [
+"Circular DNA",
+"70S Ribosomes",
+"Carbohydrate Enzymes"
+],
+"caption": "Synthetic Machinery in the Chloroplast Stroma"
+},
+"Eukaryotic ribosomes are 80S, consisting of 60S and 40S subunits": {
+"family": "tree",
+"root": "80S Ribosome",
+"children": [
+"60S Subunit",
+"40S Subunit"
+],
+"caption": "Subunits of the Eukaryotic 80S Ribosome"
+},
+"Centrosomes contain two perpendicular centrioles surrounded by amorphous pericentriolar materials": {
+"family": "tree",
+"root": "Centrosome",
+"children": [
+"Two Centrioles",
+"Pericentriolar material"
+],
+"caption": "Basic Components of the Centrosome"
+},
+"Centrioles have a 9+0 arrangement of peripheral triplet tubulin fibrils connected to a central hub": {
+"family": "tree",
+"root": "Centriole (9+0)",
+"children": [
+"Peripheral Triplets",
+"Central Hub"
+],
+"caption": "Microtubule Arrangement in Centrioles"
+},
+"The nucleus has a double-membraned envelope with pores for RNA and protein transport": {
+"family": "tree",
+"root": "Nuclear Envelope",
+"children": [
+"Double Membrane",
+"Nuclear Pores"
+],
+"caption": "Structural Features of the Nucleus"
+},
+"The interphase nucleus contains chromatin, nuclear matrix, and nucleoli for active rRNA synthesis": {
+"family": "tree",
+"root": "Interphase Nucleus",
+"children": [
+"Chromatin",
+"Nuclear Matrix",
+"Nucleoli"
+],
+"caption": "Internal Components of Interphase Nucleus"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 20,
+"code_ok": 16,
+"judged_ok": 40,
+"ideas": 92,
+"template_coverage_after": 0.435,
+"second_pass_added": 25
+},
+"why": {
+"Matthias Schleiden (1838) observed that all plant tissues are composed of different cell types": "Plant tissue observation uses identical animal cell template wrongly.",
+"Theodore Schwann (1839) identified the thin outer 'plasma membrane' and unique plant cell walls": "Membrane and wall identification uses animal cell template wrongly.",
+"The cytoplasm is the main semi-fluid arena for cellular activities and chemical reactions": "Cytoplasm arena uses generic animal cell template instead of cytoplasm focus.",
+"Ribosomes are non-membrane bound organelles found in cytoplasm, chloroplasts, mitochondria, and on RER": "Ribosome organelles diagram uses generic animal cell template.",
+"Eukaryotic cells feature extensive compartmentalisation through membrane-bound organelles and an organized nucleus": "Generic cell diagram fails to uniquely show eukaryotic compartmentalisation.",
+"Animal cells contain centrioles, which are absent in almost all plant cells": "Diagram lacks any depiction of centrioles.",
+"The cell wall is a non-living rigid structure providing protection and mechanical support": "Generic cell diagram fails to specifically highlight cell wall structure.",
+"Endoplasmic Reticulum (ER) consists of tiny tubular structures dividing cytoplasm into luminal/extraluminal spaces": "Generic cell diagram fails to show ER tubular network details.",
+"Rough ER (RER) has ribosomes attached and is the site for protein synthesis/secretion": "Generic cell diagram fails to clearly show attached ribosomes on RER.",
+"Smooth ER (SER) lacks ribosomes and is the major site for lipid synthesis": "Identical duplicate template used instead of specific SER diagram.",
+"In animal cells, SER is the location where lipid-like steroid hormones are synthesized": "Identical duplicate template used instead of steroid hormone diagram.",
+"Golgi apparatus (Camillo Golgi, 1898) consists of flat, disc-shaped cisternae stacked in parallel": "Identical duplicate template used instead of Golgi apparatus diagram.",
+"Lysosomes are membrane-bound vesicles formed by Golgi packaging, containing various hydrolytic enzymes": "Identical duplicate template used instead of lysosome diagram.",
+"The vacuole is a tonoplast-bound space containing water, sap, and excretory products": "Incorrect plant cell template showing duplicated organelles.",
+"Mitochondria are double-membraned 'powerhouses' visible only after specific staining": "Identical duplicate template used instead of mitochondrion diagram.",
+"Centrosomes contain two perpendicular centrioles surrounded by amorphous pericentriolar materials": "Incorrect diagram: shows cell organelles instead of centrosome structure.",
+"The nucleus has a double-membraned envelope with pores for RNA and protein transport": "Incorrect diagram: shows cell organelles instead of nuclear envelope pores.",
+"The interphase nucleus contains chromatin, nuclear matrix, and nucleoli for active rRNA synthesis": "Incorrect diagram: shows cell organelles instead of interphase nucleolus."
+},
+"figplan": {
+"Anton Von Leeuwenhoek first saw and described a live cell using his own microscope": "timeline",
+"Robert Brown discovered the nucleus as a distinct component within the cell": "bcell",
+"The cell is the fundamental structural and functional unit of all living organisms": "web:https://commons.wikimedia.org/wiki/File:Celltypes.svg",
+"Anything less than a complete cell structure does not ensure independent living for organisms": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"Matthias Schleiden (1838) observed that all plant tissues are composed of different cell types": "timeline",
+"Theodore Schwann (1839) identified the thin outer 'plasma membrane' and unique plant cell walls": "concept",
+"Schwann proposed the hypothesis that all plant and animal bodies consist of cells": "concept",
+"Rudolf Virchow (1855) added that all cells arise from pre-existing cells (Omnis cellula-e cellula)": "cycle",
+"Typical plant cells (onion) have cell walls; animal cells (human cheek) lack them": "photo:onion cell wall",
+"The cytoplasm is the main semi-fluid arena for cellular activities and chemical reactions": "concept",
+"Eukaryotic cells possess membrane-bound nuclei and organelles, while prokaryotic cells lack them": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"Ribosomes are non-membrane bound organelles found in cytoplasm, chloroplasts, mitochondria, and on RER": "concept",
+"Centrosomes are non-membrane bound organelles in animal cells that assist in cell division": "mitosis",
+"Mycoplasmas are the smallest cells (0.3 µm); the ostrich egg is the largest isolated cell": "graph",
+"Cell shape (disc, columnar, nerve, etc.) is highly specialized to the function they perform": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"Prokaryotes (bacteria, BGA, mycoplasma, PPLO) are generally smaller and multiply faster than eukaryotes": "graph",
+"Four basic bacterial shapes: bacillus (rod), coccus (spherical), vibrio (comma), and spirillum (spiral)": "tree",
+"All prokaryotes possess a cell wall surrounding the membrane, except for mycoplasmas": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"Genomic DNA is usually a single circular chromosome, naked and not enveloped by a membrane": "tree",
+"Plasmids are small circular DNA conferring specific phenotypic characters like antibiotic resistance": "concept",
+"The cell envelope consists of three layers: outer glycocalyx, middle cell wall, and inner membrane": "flow",
+"Gram staining classifies bacteria into Positive or Negative based on envelope differences and response": "web:https://commons.wikimedia.org/wiki/File:Gram_Staining_Bacteria.jpg",
+"Glycocalyx varies in thickness: a loose slime layer or a thick, tough capsule": "web:https://commons.wikimedia.org/wiki/File:Glycocalyx_in_bacteria.svg",
+"The cell wall provides structural support, determining shape and preventing bursting or collapsing": "concept",
+"Mesosomes are specialized membrane infoldings (vesicles, tubules, lamellae) characteristic of prokaryotes": "tree",
+"Mesosomes aid in cell wall formation, DNA replication, distribution, respiration, and secretion": "flow",
+"Chromatophores are pigment-containing membranous extensions found in photosynthetic prokaryotes like cyanobacteria": "tree",
+"Bacterial flagella consist of three distinct parts: the filament, hook, and basal body": "tree",
+"Surface structures like pili (tubular) and fimbriae (bristle-like) facilitate attachment, not motility": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"Prokaryotic 70S ribosomes (50S+30S) form polysomes on mRNA; inclusion bodies store reserve materials": "tree",
+"Eukaryotic cells feature extensive compartmentalisation through membrane-bound organelles and an organized nucleus": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"Eukaryotic genetic material is organized into chromosomes; complex locomotory and cytoskeletal structures exist": "concept",
+"Plant cells possess cell walls, plastids, and large vacuoles, which are absent in animal cells": "concept",
+"Animal cells contain centrioles, which are absent in almost all plant cells": "concept",
+"The cell membrane is primarily composed of phospholipids arranged in a bilayer": "tree",
+"Phospholipids orient polar heads outward and hydrophobic tails inward, protecting them from aqueous environment": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66441/index.cnxml",
+"Nonpolar tails of saturated hydrocarbons are shielded within the interior of the lipid bilayer": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66441/index.cnxml",
+"Cell membranes also contain cholesterol and varying ratios of proteins and carbohydrates": "tree",
+"Human erythrocyte membranes are approximately 52 percent protein and 40 percent lipid": "concept",
+"Membrane proteins are classified as peripheral (surface-level) or integral (buried within bilayer)": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"Singer and Nicolson's Fluid Mosaic Model (1972) describes the membrane's quasi-fluid nature": "web:https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_en.svg",
+"Fluidity allows lateral movement of proteins and is vital for growth, secretion, and division": "flow",
+"The plasma membrane is selectively permeable, regulating the transport of specific molecules": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66374/index.cnxml",
+"Passive transport involves neutral solutes moving along a concentration gradient without energy": "flow",
+"Osmosis is the specific movement of water across the membrane by simple diffusion": "flow",
+"Polar molecules require carrier proteins to facilitate their passage through the nonpolar lipid bilayer": "concept",
+"Active transport moves ions/molecules against their gradient (low to high) using ATP energy": "flow",
+"The Sodium-Potassium (Na+/K+) Pump is a classic example of energy-dependent active transport": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"The cell wall is a non-living rigid structure providing protection and mechanical support": "concept",
+"Algal cell walls consist of cellulose, galactans, mannans, and minerals like calcium carbonate": "tree",
+"Plant cell walls comprise cellulose, hemicellulose, pectins, and specific structural proteins": "tree",
+"The primary wall grows in young cells, diminishing as a secondary wall forms inside": "concept",
+"The middle lamella, made of calcium pectate, glues neighboring plant cells together": "concept",
+"Plasmodesmata are channels traversing walls to connect the cytoplasm of adjacent plant cells": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"The endomembrane system includes ER, Golgi complex, lysosomes, and vacuoles with coordinated functions": "flow",
+"Mitochondria, chloroplasts, and peroxisomes are not considered part of the endomembrane system": "tree",
+"Endoplasmic Reticulum (ER) consists of tiny tubular structures dividing cytoplasm into luminal/extraluminal spaces": "concept",
+"Rough ER (RER) has ribosomes attached and is the site for protein synthesis/secretion": "web:https://commons.wikimedia.org/wiki/File:Rough_ER_Close_up.png",
+"Smooth ER (SER) lacks ribosomes and is the major site for lipid synthesis": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"In animal cells, SER is the location where lipid-like steroid hormones are synthesized": "concept",
+"Golgi apparatus (Camillo Golgi, 1898) consists of flat, disc-shaped cisternae stacked in parallel": "web:https://commons.wikimedia.org/wiki/File:Golgi_apparatus_%28standalone_version%29-en.svg",
+"Golgi cisternae show polarity: a cis (forming) face and a trans (maturing) face": "flow",
+"Proteins from ER fuse with the cis face and move toward the trans face": "flow",
+"The Golgi apparatus is the primary site for the formation of glycoproteins and glycolipids": "web:https://commons.wikimedia.org/wiki/File:Golgi_apparatus_%28standalone_version%29-en.svg",
+"Lysosomes are membrane-bound vesicles formed by Golgi packaging, containing various hydrolytic enzymes": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66554/index.cnxml",
+"Lysosomal hydrolases (lipases, proteases, carbohydrases) function optimally at an acidic pH": "tree",
+"The vacuole is a tonoplast-bound space containing water, sap, and excretory products": "concept",
+"In plants, the tonoplast facilitates active transport of ions against high concentration gradients": "flow",
+"Amoeba use contractile vacuoles for excretion; many protists use food vacuoles for digestion": "concept",
+"Mitochondria are double-membraned 'powerhouses' visible only after specific staining": "web:https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg",
+"The mitochondrial outer membrane is smooth, while the inner membrane forms infoldings called cristae": "concept",
+"Cristae increase the inner membrane surface area for aerobic respiration and ATP production": "concept",
+"The mitochondrial matrix contains a single circular DNA, RNA, and 70S ribosomes": "tree",
+"Mitochondria divide independently by fission to meet the cell's physiological energy demands": "cycle",
+"Plastids include chloroplasts (chlorophyll), chromoplasts (carotenoids), and leucoplasts (storage)": "tree",
+"Chromoplasts contain fat-soluble carotenoid pigments like carotene and xanthophylls for yellow/red color": "concept",
+"Leucoplast types: Amyloplasts (starch), Elaioplasts (oils/fats), and Aleuroplasts (protein storage)": "tree",
+"Chloroplasts are double-membraned with an internal stroma and stacked thylakoids (grana)": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"The space limited by the thylakoid membrane is called the lumen": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"Chloroplast stroma contains small circular DNA, 70S ribosomes, and enzymes for carbohydrate synthesis": "tree",
+"Stroma lamellae connect thylakoids of different grana to coordinate photosynthetic structures": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"Eukaryotic ribosomes are 80S, consisting of 60S and 40S subunits": "tree",
+"The cytoskeleton is a proteinaceous filamentous network providing mechanical support, motility, and shape": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66454/index.cnxml",
+"Cilia and flagella are hair-like outgrowths covered by the plasma membrane": "concept",
+"The axoneme core has a 9+2 arrangement: 9 microtubule doublets surrounding 2 central singlets": "web:https://commons.wikimedia.org/wiki/File:Eukaryotic_flagellum.svg",
+"Central tubules are connected by a bridge and enclosed by a sheath linked to peripheral doublets": "concept",
+"Both cilia and flagella emerge from centriole-like structures called basal bodies": "concept",
+"Centrosomes contain two perpendicular centrioles surrounded by amorphous pericentriolar materials": "tree",
+"Centrioles have a 9+0 arrangement of peripheral triplet tubulin fibrils connected to a central hub": "tree",
+"The centrioles form the basal body of cilia/flagella and spindle fibers for animal cell division": "mitosis",
+"The nucleus has a double-membraned envelope with pores for RNA and protein transport": "tree",
+"The interphase nucleus contains chromatin, nuclear matrix, and nucleoli for active rRNA synthesis": "tree",
+"Chromosomes have a primary constriction (centromere) with disc-shaped kinetochores for spindle attachment": "concept",
+"Metacentric, sub-metacentric, acrocentric, and telocentric chromosomes are classified by centromere position": "concept"
+},
+"web": {
+"The cell is the fundamental structural and functional unit of all living organisms": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Celltypes.svg",
+"licence": "Public domain",
+"author": "Science Primer (National Center for Biotechnology Information). Vectorized by Mo",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Celltypes.svg/330px-Celltypes.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Celltypes.svg/960px-Celltypes.svg.png",
+"title": "Cell (biology): Celltypes.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Anything less than a complete cell structure does not ensure independent living for organisms": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"title": "Prokaryotic Cells. This figure shows the generalized structure of a prokaryotic cell. All prokaryotes have chromosomal DNA localized in a nucleoid, ribosomes, a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Theodore Schwann (1839) identified the thin outer 'plasma membrane' and unique plant cell walls": null,
+"Schwann proposed the hypothesis that all plant and animal bodies consist of cells": null,
+"The cytoplasm is the main semi-fluid arena for cellular activities and chemical reactions": null,
+"Eukaryotic cells possess membrane-bound nuclei and organelles, while prokaryotic cells lack them": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_06_new.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_06_new.jpg",
+"title": "DNA Structure and Sequencing. A eukaryote contains a well-defined nucleus, whereas in prokaryotes, the chromosome lies in the cytoplasm in an area called the nu",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Ribosomes are non-membrane bound organelles found in cytoplasm, chloroplasts, mitochondria, and on RER": null,
+"Cell shape (disc, columnar, nerve, etc.) is highly specialized to the function they perform": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_02.png",
+"title": "Neurons and Glial Cells. There is great diversity in the size and shape of neurons throughout the nervous system. Examples include (a) a pyramidal cell from the",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"All prokaryotes possess a cell wall surrounding the membrane, except for mycoplasmas": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"title": "Prokaryotic Cells. This figure shows the generalized structure of a prokaryotic cell. All prokaryotes have chromosomal DNA localized in a nucleoid, ribosomes, a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Plasmids are small circular DNA conferring specific phenotypic characters like antibiotic resistance": null,
+"Gram staining classifies bacteria into Positive or Negative based on envelope differences and response": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gram_Staining_Bacteria.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "https://www.scientificanimations.com/",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Gram_Staining_Bacteria.jpg/330px-Gram_Staining_Bacteria.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Gram_Staining_Bacteria.jpg",
+"title": "Gram stain: Gram_Staining_Bacteria.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Glycocalyx varies in thickness: a loose slime layer or a thick, tough capsule": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Glycocalyx_in_bacteria.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Jsun15",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Glycocalyx_in_bacteria.svg/330px-Glycocalyx_in_bacteria.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Glycocalyx_in_bacteria.svg/960px-Glycocalyx_in_bacteria.svg.png",
+"title": "Glycocalyx: Glycocalyx_in_bacteria.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"The cell wall provides structural support, determining shape and preventing bursting or collapsing": null,
+"Surface structures like pili (tubular) and fimbriae (bristle-like) facilitate attachment, not motility": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66446/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_02_01-5016.jpg",
+"title": "Prokaryotic Cells. This figure shows the generalized structure of a prokaryotic cell. All prokaryotes have chromosomal DNA localized in a nucleoid, ribosomes, a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Eukaryotic cells feature extensive compartmentalisation through membrane-bound organelles and an organized nucleus": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66387/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_06_new.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_14_02_06_new.jpg",
+"title": "DNA Structure and Sequencing. A eukaryote contains a well-defined nucleus, whereas in prokaryotes, the chromosome lies in the cytoplasm in an area called the nu",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Eukaryotic genetic material is organized into chromosomes; complex locomotory and cytoskeletal structures exist": null,
+"Plant cells possess cell walls, plastids, and large vacuoles, which are absent in animal cells": null,
+"Animal cells contain centrioles, which are absent in almost all plant cells": null,
+"Phospholipids orient polar heads outward and hydrophobic tails inward, protecting them from aqueous environment": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66441/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_09-0814.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_09-0814.jpg",
+"title": "Lipids. The phospholipid bilayer is the major component of all cellular membranes. The hydrophilic head groups of the phospholipids face the aqueous solution. T",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Nonpolar tails of saturated hydrocarbons are shielded within the interior of the lipid bilayer": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66441/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_09-0814.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_09-0814.jpg",
+"title": "Lipids. The phospholipid bilayer is the major component of all cellular membranes. The hydrophilic head groups of the phospholipids face the aqueous solution. T",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Human erythrocyte membranes are approximately 52 percent protein and 40 percent lipid": null,
+"Membrane proteins are classified as peripheral (surface-level) or integral (buried within bilayer)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_02-ee9a.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_02-ee9a.jpg",
+"title": "Eukaryotic Cells. The eukaryotic plasma membrane is a phospholipid bilayer with proteins and cholesterol embedded in it. The plasma membrane is composed of a ph",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Singer and Nicolson's Fluid Mosaic Model (1972) describes the membrane's quasi-fluid nature": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_en.svg",
+"licence": "Public domain",
+"author": "Mariana Ruiz",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Cell_membrane_detailed_diagram_en.svg/330px-Cell_membrane_detailed_diagram_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Cell_membrane_detailed_diagram_en.svg/960px-Cell_membrane_detailed_diagram_en.svg.png",
+"title": "Fluid mosaic model: Cell_membrane_detailed_diagram_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"The plasma membrane is selectively permeable, regulating the transport of specific molecules": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66374/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_05_02_06-d985.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_05_02_06-d985.jpg",
+"title": "Passive Transport. In osmosis, water always moves from an area of higher water concentration to one of lower concentration. In the diagram, the solute cannot pa",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Polar molecules require carrier proteins to facilitate their passage through the nonpolar lipid bilayer": null,
+"The Sodium-Potassium (Na+/K+) Pump is a classic example of energy-dependent active transport": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"title": "ATP: Adenosine Triphosphate. The sodium-potassium pump is an example of energy coupling. The energy derived from exergonic ATP hydrolysis pumps sodium and potas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The cell wall is a non-living rigid structure providing protection and mechanical support": null,
+"The primary wall grows in young cells, diminishing as a secondary wall forms inside": null,
+"The middle lamella, made of calcium pectate, glues neighboring plant cells together": null,
+"Plasmodesmata are channels traversing walls to connect the cytoplasm of adjacent plant cells": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66455/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_06_02.png",
+"title": "Connections between Cells and Cellular Activities. A plasmodesma is a channel between two adjacent plant cells' cell walls. Plasmodesmata allow materials to pas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Endoplasmic Reticulum (ER) consists of tiny tubular structures dividing cytoplasm into luminal/extraluminal spaces": null,
+"Rough ER (RER) has ribosomes attached and is the site for protein synthesis/secretion": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Rough_ER_Close_up.png",
+"licence": "CC BY-SA 4.0",
+"author": "Christinelmiller",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rough_ER_Close_up.png/330px-Rough_ER_Close_up.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rough_ER_Close_up.png",
+"title": "Rough_ER_Close_up.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Smooth ER (SER) lacks ribosomes and is the major site for lipid synthesis": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_01a_corrected.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_03_01a_corrected.png",
+"title": "Eukaryotic Cells. These figures show the major organelles and other cell components of (a) a typical animal cell and (b) a typical eukaryotic plant cell. The pl",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"In animal cells, SER is the location where lipid-like steroid hormones are synthesized": null,
+"Golgi apparatus (Camillo Golgi, 1898) consists of flat, disc-shaped cisternae stacked in parallel": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Golgi_apparatus_%28standalone_version%29-en.svg",
+"licence": "CC BY 3.0",
+"author": "Kelvinsong",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Golgi_apparatus_%28standalone_version%29-en.svg/330px-Golgi_apparatus_%28standalone_version%29-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Golgi_apparatus_%28standalone_version%29-en.svg/960px-Golgi_apparatus_%28standalone_version%29-en.svg.png",
+"title": "Golgi_apparatus_(standalone_version)-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"The Golgi apparatus is the primary site for the formation of glycoproteins and glycolipids": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Golgi_apparatus_%28standalone_version%29-en.svg",
+"licence": "CC BY 3.0",
+"author": "Kelvinsong",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Golgi_apparatus_%28standalone_version%29-en.svg/330px-Golgi_apparatus_%28standalone_version%29-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Golgi_apparatus_%28standalone_version%29-en.svg/960px-Golgi_apparatus_%28standalone_version%29-en.svg.png",
+"title": "Golgi_apparatus_(standalone_version)-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"Lysosomes are membrane-bound vesicles formed by Golgi packaging, containing various hydrolytic enzymes": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66554/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B23_02_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B23_02_01.jpg",
+"title": "Characteristics of Protists. Phagocytosis. The stages of phagocytosis include the engulfment of a food particle, the digestion of the particle using hydrolytic ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"The vacuole is a tonoplast-bound space containing water, sap, and excretory products": null,
+"Amoeba use contractile vacuoles for excretion; many protists use food vacuoles for digestion": null,
+"Mitochondria are double-membraned 'powerhouses' visible only after specific staining": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg",
+"licence": "Public domain",
+"author": "Mariana Ruiz Villarreal LadyofHats",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Animal_mitochondrion_diagram_en.svg/330px-Animal_mitochondrion_diagram_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Animal_mitochondrion_diagram_en.svg/960px-Animal_mitochondrion_diagram_en.svg.png",
+"title": "Mitochondria: Animal_mitochondrion_diagram_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.8
+},
+"The mitochondrial outer membrane is smooth, while the inner membrane forms infoldings called cristae": null,
+"Cristae increase the inner membrane surface area for aerobic respiration and ATP production": null,
+"Chromoplasts contain fat-soluble carotenoid pigments like carotene and xanthophylls for yellow/red color": null,
+"Chloroplasts are double-membraned with an internal stroma and stacked thylakoids (grana)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"title": "Overview of Photosynthesis. Photosynthesis takes place in chloroplasts, which have an outer membrane and an inner membrane. Stacks of thylakoids called grana fo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"The space limited by the thylakoid membrane is called the lumen": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66473/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_08_01_05.png",
+"title": "Overview of Photosynthesis. Photosynthesis takes place in chloroplasts, which have an outer membrane and an inner membrane. Stacks of thylakoids called grana fo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Stroma lamellae connect thylakoids of different grana to coordinate photosynthetic structures": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_03_10-0e77.jpg",
+"title": "Eukaryotic Cells. The chloroplast has an outer membrane, an inner membrane, and membrane structures - thylakoids that are stacked into grana. We call the space ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"The cytoskeleton is a proteinaceous filamentous network providing mechanical support, motility, and shape": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66454/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_05_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_04_05_01.jpg",
+"title": "The Cytoskeleton. Microfilaments thicken the cortex around the cell's inner edge. Like rubber bands, they resist tension. There are microtubules in the cell's i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Cilia and flagella are hair-like outgrowths covered by the plasma membrane": null,
+"The axoneme core has a 9+2 arrangement: 9 microtubule doublets surrounding 2 central singlets": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Eukaryotic_flagellum.svg",
+"licence": "CC BY-SA 3.0",
+"author": "en:User:Smartse",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Eukaryotic_flagellum.svg/330px-Eukaryotic_flagellum.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Eukaryotic_flagellum.svg/960px-Eukaryotic_flagellum.svg.png",
+"title": "Axoneme: Eukaryotic_flagellum.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Central tubules are connected by a bridge and enclosed by a sheath linked to peripheral doublets": null,
+"Both cilia and flagella emerge from centriole-like structures called basal bodies": null
+}
+}

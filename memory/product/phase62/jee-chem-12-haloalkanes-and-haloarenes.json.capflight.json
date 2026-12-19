@@ -1,0 +1,771 @@
+{
+"specs": {
+"Classification by halogen count: Mono, Di, and Polyhaloalkanes/arenes based on number of halogen atoms.": {
+"family": "skeletal",
+"resonance": [
+"CCl",
+"ClCCl",
+"ClC(Cl)Cl"
+],
+"caption": "Mono, Di, and Trichloromethane"
+},
+"sp3 C-X types: Alkyl (1°, 2°, 3°), Allylic (X on C-C=C), and Benzylic (X on C-Ar) halides.": {
+"family": "skeletal",
+"resonance": [
+"CC(C)(C)Cl",
+"C=CCCl",
+"ClCc1ccccc1"
+],
+"caption": "t-Butyl, Allyl, and Benzyl Chlorides"
+},
+"sp2 C-X types: Vinylic (X directly on C=C) vs Aryl (X directly on aromatic ring) halides.": {
+"family": "skeletal",
+"resonance": [
+"C=CCl",
+"Clc1ccccc1"
+],
+"caption": "Vinyl Chloride and Chlorobenzene"
+},
+"Dihaloalkane types: Geminal (alkylidene halides, same carbon) vs Vicinal (alkylene halides, adjacent carbons) dihalides.": {
+"family": "skeletal",
+"resonance": [
+"CC(Cl)Cl",
+"ClCCCl"
+],
+"caption": "Ethylidene Chloride and Ethylene Dichloride"
+},
+"IUPAC priority: Numbering gives lowest locant to halogens as substituents, alphabetic order for different halogens.": {
+"family": "skeletal",
+"smiles": "BrCCCl",
+"name": "1-bromo-2-chloroethane",
+"caption": "IUPAC Numbering: Alphabetic Priority"
+},
+"C-X Bond Polarization: Carbon bears partial positive charge, halogen bears partial negative charge due to electronegativity.": {
+"family": "inductive",
+"group": "Cl",
+"effect": "-I",
+"caption": "Inductive Effect of Halogen in C-X Bond"
+},
+"Bond Length Trend: Increases down the group (C-F < C-Cl < C-Br < C-I) as halogen size increases.": {
+"family": "orderbar",
+"dataset": "bondlen_cx",
+"caption": "C-X Bond Length Increase (pm)"
+},
+"Bond Enthalpy Trend: Decreases down the group (C-F > C-Cl > C-Br > C-I) as bond length increases.": {
+"family": "orderbar",
+"dataset": "bond_cx",
+"caption": "C-X Bond Enthalpy Decrease (kJ/mol)"
+},
+"Free Radical Halogenation: Alkane + Cl2/UV gives isomeric mixture difficult to separate; yield of single product low.": {
+"family": "scheme",
+"reactants": [
+"CCCC",
+"ClCl"
+],
+"products": [
+"CCCCCl",
+"CCC(Cl)C"
+],
+"conditions": "UV light / 573K",
+"caption": "Free Radical Chlorination of n-Butane"
+},
+"Alkene Addition: Markovnikov addition of HX; X2 in CCl4 yields vic-dibromides (reddish-brown color discharge test).": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"BrBr"
+],
+"products": [
+"CC(Br)CBr"
+],
+"conditions": "CCl4",
+"caption": "Bromine Addition to Propene"
+},
+"Intermolecular Forces: Higher boiling points than parent hydrocarbons due to stronger dipole-dipole and van der Waals forces.": {
+"family": "graph",
+"x": {
+"label": "Molar Mass",
+"min": 0,
+"max": 150
+},
+"y": {
+"label": "BP (K)",
+"min": 100,
+"max": 400
+},
+"curves": [
+{
+"fn": "2*x + 100",
+"label": "Alkyl Halide"
+},
+{
+"fn": "1.5*x + 80",
+"label": "Alkane"
+}
+],
+"caption": "Boiling Points: Haloalkanes vs Alkanes"
+},
+"Boiling Point Trend: For same alkyl group, RI > RBr > RCl > RF due to increasing size/electrons.": {
+"family": "orderbar",
+"dataset": "bp_ch3x",
+"caption": "Boiling Point Trend: CH3I > CH3Br > CH3Cl > CH3F"
+},
+"Branching Effect: Boiling point decreases with branching (n-butyl > isobutyl > tert-butyl) due to reduced surface area.": {
+"family": "graph",
+"x": {
+"label": "Isomer",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 351,
+"label": "n-Butyl"
+},
+{
+"x": 2,
+"y": 341,
+"label": "Isobutyl"
+},
+{
+"x": 3,
+"y": 324,
+"label": "t-Butyl"
+}
+],
+"caption": "Effect of Branching on Boiling Point"
+},
+"Nucleophilic Substitution (NS): Electron-rich nucleophile (Nu-) attacks electron-deficient carbon, displacing halide (leaving group).": {
+"family": "curly",
+"mech": "SN2",
+"nu": "OH⁻",
+"lg": "Cl",
+"groups": [
+"H",
+"H",
+"H"
+],
+"caption": "Nucleophilic Substitution Mechanism"
+},
+"NS with KOH/NaOH: Alkyl halide + aqueous KOH yields alcohols (R-OH).": {
+"family": "scheme",
+"reactants": [
+"CCCl",
+"[OH-]"
+],
+"products": [
+"CCO",
+"[Cl-]"
+],
+"conditions": "aq. KOH",
+"caption": "Conversion of Chloroethane to Ethanol"
+},
+"NS with NaOR': Alkyl halide + Sodium alkoxide yields ethers (R-O-R'), known as Williamson synthesis.": {
+"family": "scheme",
+"reactants": [
+"CCI",
+"CC[O-]"
+],
+"products": [
+"CCOC",
+"[I-]"
+],
+"conditions": "Ethanol",
+"caption": "Williamson Synthesis of Ethyl Methyl Ether"
+},
+"NS with NaI (Finkelstein): R-Cl/R-Br + NaI in dry acetone yields R-I via precipitate formation.": {
+"family": "scheme",
+"reactants": [
+"CCCl",
+"[I-]"
+],
+"products": [
+"CCI",
+"[Cl-]"
+],
+"conditions": "Dry Acetone",
+"caption": "Finkelstein Reaction for Alkyl Iodide"
+},
+"NS with NH3 (Ammonolysis): R-X + NH3 yields primary amines (R-NH2), can proceed to quaternary salts.": {
+"family": "scheme",
+"reactants": [
+"CCl",
+"N"
+],
+"products": [
+"CN",
+"Cl"
+],
+"caption": "Ammonolysis of Methyl Chloride"
+},
+"NS with LiAlH4: Source of H- nucleophile, reduces alkyl halides to hydrocarbons (R-H).": {
+"family": "scheme",
+"reactants": [
+"CC(Cl)C",
+"[H-]"
+],
+"products": [
+"CCC",
+"[Cl-]"
+],
+"conditions": "LiAlH4",
+"caption": "Reduction of 2-Chloropropane to Propane"
+},
+"SN2 Kinetics: Second-order reaction; rate depends on concentrations of both alkyl halide and nucleophile.": {
+"family": "snmech",
+"mech": "SN2",
+"caption": "Energy Profile for Bimolecular Substitution (SN2)"
+},
+"SN2 Mechanism: Single-step concerted process via pentacoordinate transition state; no intermediate formed.": {
+"family": "curly",
+"mech": "SN2",
+"nu": "OH⁻",
+"lg": "Br",
+"groups": [
+"H",
+"H",
+"CH3"
+],
+"caption": "Concerted SN2 Transition State"
+},
+"SN2 Stereochemistry: Walden inversion occurs; nucleophile attacks from 180° opposite to the leaving group.": {
+"family": "skeletal",
+"resonance": [
+"C[C@@H](Cl)CC",
+"C[C@H](O)CC"
+],
+"caption": "Walden Inversion: (S)-2-Chlorobutane to (R)-Butan-2-ol"
+},
+"SN1 Kinetics: First-order reaction; rate depends only on the concentration of the alkyl halide.": {
+"family": "snmech",
+"mech": "SN1",
+"caption": "Energy Profile for Unimolecular Substitution (SN1)"
+},
+"SN1 Mechanism: Two-step process involving slow formation of a carbocation intermediate.": {
+"family": "curly",
+"mech": "SN1",
+"nu": "H2O",
+"lg": "Br",
+"groups": [
+"CH3",
+"CH3",
+"CH3"
+],
+"caption": "Stepwise SN1 Mechanism via Carbocation"
+},
+"SN1 Stereochemistry: Racemisation occurs; planar carbocation attacked from either side by nucleophile.": {
+"family": "skeletal",
+"resonance": [
+"C[C@@H](O)CC",
+"C[C@H](O)CC"
+],
+"caption": "Racemisation: Equal Mixture of Enantiomers"
+},
+"Chirality: Asymmetry where a molecule is non-superimposable on its mirror image (dissymmetry).": {
+"family": "skeletal",
+"smiles": "C[C@H](O)CC",
+"name": "butan-2-ol",
+"caption": "Chirality: Non-superimposable Mirror Image"
+},
+"Chiral Center (Asymmetric Carbon): Carbon atom bonded to four different groups.": {
+"family": "skeletal",
+"smiles": "CCC(C)Cl",
+"caption": "2-Chlorobutane: Asymmetric Carbon Center"
+},
+"Enantiomers: Stereoisomers that are non-superimposable mirror images; identical physical properties except optical rotation.": {
+"family": "skeletal",
+"resonance": [
+"C[C@H](Cl)CC",
+"C[C@@H](Cl)CC"
+],
+"caption": "Pair of Enantiomers: Mirror Images"
+},
+"Retention of Configuration: Preservation of spatial arrangement if no bonds to chiral center are broken.": {
+"family": "skeletal",
+"resonance": [
+"CC[C@H](C)Cl",
+"CC[C@H](C)CN"
+],
+"caption": "Retention of Configuration at Chiral Center"
+},
+"Saytzeff's Rule: In dehydrohalogenation, the preferred product is the more highly substituted alkene.": {
+"family": "scheme",
+"reactants": [
+"CC(Br)CC"
+],
+"products": [
+"CC=CC",
+"CCC=C"
+],
+"conditions": "alc. KOH",
+"caption": "Saytzeff's Rule: Major vs Minor Alkene"
+},
+"Aryl Halide Unreactivity: Resonance effect gives C-X bond partial double bond character, strengthening it.": {
+"family": "arylres",
+"x": "Cl",
+"caption": "Resonance: Partial Double Bond Character in C-Cl"
+},
+"Aryl Halide Unreactivity: Instability of phenyl cation rules out SN1 mechanism.": {
+"family": "skeletal",
+"smiles": "[C+]1=CC=CC=C1",
+"caption": "Unstable Phenyl Cation Intermediate"
+},
+"Freon-12 (CCl2F2): Most common industrial freon; manufactured from CCl4 via Swarts reaction.": {
+"family": "scheme",
+"reactants": [
+"ClC(Cl)(Cl)Cl",
+"F[Sb](F)F"
+],
+"products": [
+"ClC(F)(F)Cl"
+],
+"conditions": "Swarts Reaction",
+"caption": "Synthesis of Freon-12"
+},
+"DDT (p,p'-Dichlorodiphenyltrichloroethane): First chlorinated organic insecticide; persistent environmental pollutant.": {
+"family": "skeletal",
+"smiles": "ClC(Cl)(Cl)C(c1ccc(Cl)cc1)c2ccc(Cl)cc2",
+"name": "DDT",
+"caption": "Structure of p,p'-Dichlorodiphenyltrichloroethane"
+},
+"IUPAC vs Common naming: Haloalkanes (IUPAC) vs Alkyl halides (Common); o-, m-, p- vs 1,2, 1,3, 1,4.": {
+"family": "skeletal",
+"smiles": "BrC1=CC(Br)=CC=C1",
+"name": "m-dibromobenzene",
+"caption": "Structure of m-dibromobenzene (1,3-dibromobenzene)"
+},
+"Alcohol to Halide with SOCl2: Preferred method because byproducts SO2 and HCl are escapable gases.": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"O=S(Cl)Cl"
+],
+"products": [
+"CCCl",
+"O=S=O",
+"Cl"
+],
+"conditions": "Pyridine",
+"caption": "Preparation of alkyl chloride using thionyl chloride"
+},
+"Alcohol Reactivity with HX: Order 3° > 2° > 1°; ZnCl2 (Lucas reagent) required for 1° and 2°.": {
+"family": "orderbar",
+"dataset": "hx_alcohol",
+"caption": "Reactivity order of alcohols with hydrogen halides"
+},
+"Aryl Electrophilic Substitution: Arene + X2 in dark with Lewis acid (Fe/FeCl3) gives o- and p- isomers.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"BrBr"
+],
+"products": [
+"Brc1ccccc1",
+"Br"
+],
+"conditions": "FeBr3, Dark",
+"caption": "Electrophilic substitution: Bromination of benzene"
+},
+"Iodination Reversibility: Reaction with I2 requires oxidising agents (HNO3, HIO4) to remove HI byproduct.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"II"
+],
+"products": [
+"Ic1ccccc1",
+"I"
+],
+"conditions": "HNO3 or HIO4",
+"caption": "Iodination of benzene with oxidizing agent"
+},
+"Solubility and Density: Insoluble in water (cannot break H-bonds); density increases with halogen mass and number.": {
+"family": "orderbar",
+"dataset": "density_cl",
+"caption": "Density trend of chlorinated hydrocarbons"
+},
+"Ambident Nucleophile CN-: KCN yields Nitriles (R-CN) due to ionic nature and stable C-C bond.": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"[K+].[C-]#N"
+],
+"products": [
+"CC#N",
+"[Br-]"
+],
+"conditions": "Ethanol/H2O",
+"caption": "Nucleophilic substitution with KCN (Nitrile formation)"
+},
+"Ambident Nucleophile CN-: AgCN yields Isonitriles (R-NC) because nitrogen's lone pair is free for attack.": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"[Ag]C#N"
+],
+"products": [
+"C[N+]#[C-]",
+"Br"
+],
+"conditions": "Ethanol/H2O",
+"caption": "Nucleophilic substitution with AgCN (Isonitrile formation)"
+},
+"Ambident Nucleophile NO2-: KNO2 yields Alkyl nitrites (R-ONO) through oxygen linkage.": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"[K+].[O-]N=O"
+],
+"products": [
+"CON=O",
+"[Br-]"
+],
+"caption": "Reaction with KNO2 yielding alkyl nitrite"
+},
+"Ambident Nucleophile NO2-: AgNO2 yields Nitroalkanes (R-NO2) through nitrogen linkage.": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"[Ag]N(=O)=O"
+],
+"products": [
+"C[N+](=O)[O-]",
+"Br"
+],
+"caption": "Reaction with AgNO2 yielding nitroalkane"
+},
+"NS with R'COOAg: Alkyl halide + silver carboxylate yields esters (R'COOR).": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"CC(=O)O[Ag]"
+],
+"products": [
+"CC(=O)OCC",
+"Br"
+],
+"caption": "Synthesis of esters using silver carboxylate"
+},
+"SN2 Reactivity: Steric hindrance governs rate; Methyl > 1° > 2° > 3°.": {
+"family": "curly",
+"mech": "SN2",
+"nu": "OH⁻",
+"lg": "Cl",
+"groups": [
+"H",
+"H",
+"H"
+],
+"caption": "SN2 mechanism for methyl chloride (fastest)"
+},
+"SN1 Carbocation Step: Step 1 is RDS (Rate Determining Step); involves heterolytic cleavage of C-X bond.": {
+"family": "snmech",
+"mech": "SN1",
+"caption": "Energy profile for SN1 reaction showing RDS step"
+},
+"SN1 Reactivity: Carbocation stability governs rate; 3° > 2° > 1° > Methyl.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Carbocation stability order (3° > 2° > 1°)"
+},
+"Elimination Reaction (Beta-Elimination): Haloalkane + alcoholic KOH yields alkene by removing H and X.": {
+"family": "curly",
+"mech": "E2",
+"nu": "OH⁻",
+"lg": "Br",
+"groups": [
+"H",
+"H",
+"CH3"
+],
+"caption": "Beta-elimination (E2) of 2-bromopropane"
+},
+"Saytzeff Rule logic: More alkylated alkenes have higher stability (lower energy).": {
+"family": "energy",
+"levels": [
+60,
+160,
+10,
+180,
+30
+],
+"names": [
+"Reactant",
+"TS(major)",
+"But-2-ene",
+"TS(minor)",
+"But-1-ene"
+],
+"caption": "Stability levels for Saytzeff vs Hofmann products"
+},
+"E2 Mechanism: Bimolecular elimination, concerted removal of proton and leaving group.": {
+"family": "curly",
+"mech": "E2",
+"nu": "EtO⁻",
+"lg": "I",
+"groups": [
+"H",
+"H",
+"CH3"
+],
+"caption": "Concerted E2 mechanism for alkyl iodide"
+},
+"Grignard Reagent: R-X + Mg in dry ether yields RMgX (organometallic compound).": {
+"family": "scheme",
+"reactants": [
+"CCBr",
+"[Mg]"
+],
+"products": [
+"CC[Mg]Br"
+],
+"conditions": "Dry Ether",
+"caption": "Preparation of Grignard reagent (ethylmagnesium bromide)"
+},
+"Grignard Polarity: R is highly nucleophilic/basic (C-Mg bond is covalent but highly polar).": {
+"family": "inductive",
+"group": "MgBr",
+"effect": "+I",
+"caption": "Highly polar C-Mg bond in Grignard reagents"
+},
+"Aryl Halide Unreactivity: sp2 hybridization of carbon makes C-X bond shorter and stronger than sp3.": {
+"family": "orderbar",
+"dataset": "bondlen_cx",
+"caption": "C-X bond lengths in aryl and alkyl halides"
+},
+"Dow's Process: Chlorobenzene to Phenol requires drastic conditions (623K, 300 atm, NaOH).": {
+"family": "scheme",
+"reactants": [
+"Clc1ccccc1"
+],
+"products": [
+"Oc1ccccc1"
+],
+"conditions": "623K, 300atm, NaOH",
+"caption": "Dow's process: Chlorobenzene to phenol"
+},
+"EWG Effect: Presence of electron-withdrawing groups (-NO2) at ortho/para positions increases aryl halide reactivity.": {
+"family": "scheme",
+"reactants": [
+"Clc1ccc([N+](=O)[O-])cc1"
+],
+"products": [
+"Oc1ccc([N+](=O)[O-])cc1"
+],
+"conditions": "443K, NaOH",
+"caption": "Increased reactivity of p-nitrochlorobenzene"
+},
+"Dichloromethane (Methylene Chloride): Industrial solvent, paint remover; harmful to CNS and eyes.": {
+"family": "skeletal",
+"smiles": "ClCCl",
+"name": "dichloromethane",
+"caption": "Structure of methylene chloride (solvent)"
+},
+"Chloroform (Trichloroform): General anesthetic (former); solvent for fats and alkaloids.": {
+"family": "skeletal",
+"smiles": "ClC(Cl)Cl",
+"name": "chloroform",
+"caption": "Structure of chloroform (trichloromethane)"
+},
+"Iodoform Property: Yellow crystalline solid with a very unpleasant, characteristic smell.": {
+"family": "skeletal",
+"smiles": "IC(I)I",
+"name": "iodoform",
+"caption": "Structure of iodoform (triiodomethane)"
+},
+"Carbon Tetrachloride (Tetrachloromethane): Solvent, feedstock for chlorofluorocarbons; non-flammable cleaning agent.": {
+"family": "skeletal",
+"smiles": "ClC(Cl)(Cl)Cl",
+"name": "carbon tetrachloride",
+"caption": "Structure of carbon tetrachloride"
+},
+"DDT Bioaccumulation: Highly fat-soluble, not metabolized; builds up in fatty tissues of animals.": {
+"family": "skeletal",
+"smiles": "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1",
+"name": "DDT",
+"caption": "Structure of DDT pesticide"
+},
+"Sandmeyer Reaction: Benzenediazonium salt + Cu2Cl2/Cu2Br2 yields aryl chloride/bromide; KI yields aryl iodide without catalyst.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N",
+"Cl[Cu][Cu]Cl"
+],
+"products": [
+"c1ccccc1Cl"
+],
+"conditions": "Sandmeyer"
+},
+"SN2 Leaving Group: Rate increases with leaving group ability (I- > Br- > Cl- > F-).": {
+"family": "orderbar",
+"dataset": "leaving"
+},
+"SN1 Allylic/Benzylic: Highly reactive due to resonance stabilization of the resulting carbocations.": {
+"family": "skeletal",
+"resonance": [
+"[CH2+]C=C",
+"C=C[CH2+]"
+]
+},
+"Inversion vs Retention: Product has opposite vs same configuration as reactant relative to the chiral center.": {
+"family": "curly",
+"mech": "SN2",
+"nu": "OH⁻",
+"lg": "Br",
+"groups": [
+"H",
+"CH3",
+"C2H5"
+]
+},
+"Grignard Sensitivity: RMgX reacts with any proton source (H2O, ROH, NH3) to give hydrocarbons.": {
+"family": "scheme",
+"reactants": [
+"C[Mg]Br",
+"O"
+],
+"products": [
+"C",
+"O[Mg]Br"
+]
+},
+"Freon and Ozone: Diffuses to stratosphere, initiates radical chain reactions destroying the ozone balance.": {
+"family": "skeletal",
+"smiles": "FC(F)(Cl)Cl",
+"name": "Freon-12"
+},
+"DDT History: Paul Muller discovered its insecticidal properties (Nobel Prize 1948); effective against malaria mosquitoes.": {
+"family": "skeletal",
+"smiles": "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1",
+"name": "DDT"
+}
+},
+"report": {
+"template_planned": 68,
+"spec_written": 65,
+"code_ok": 49,
+"judged_ok": 68,
+"ideas": 92,
+"template_coverage_after": 0.739,
+"second_pass_added": 34
+},
+"why": {
+"IUPAC vs Common naming: Haloalkanes (IUPAC) vs Alkyl halides (Common); o-, m-, p- vs 1,2, 1,3, 1,4.": "m-dibromobenzene has formula C6H4Br2 but structure is incorrect position for meta.",
+"Dipole Moment Anomaly: CH3Cl > CH3F > CH3Br > CH3I; F's small radius offsets its high electronegativity.": "Bar chart values and heights contradict the displayed order anomaly.",
+"SN2 Leaving Group: Rate increases with leaving group ability (I- > Br- > Cl- > F-).": "Bar chart order shows F- > I-, contradicts text and science.",
+"SN1 Carbocation Step: Step 1 is RDS (Rate Determining Step); involves heterolytic cleavage of C-X bond.": "Energy profile has incorrect plateau and confusing labels.",
+"SN1 Reactivity: Carbocation stability governs rate; 3° > 2° > 1° > Methyl.": "Bar chart labels and heights are inconsistent/incorrect.",
+"SN1 Allylic/Benzylic: Highly reactive due to resonance stabilization of the resulting carbocations.": "Shows phenyl cation resonance instead of benzyl carbocation.",
+"Elimination Reaction (Beta-Elimination): Haloalkane + alcoholic KOH yields alkene by removing H and X.": "Mechanism template text says 2-bromopropane but drawing lacks groups.",
+"Saytzeff Rule logic: More alkylated alkenes have higher stability (lower energy).": "Energy profile has weird labels and incorrect relative stability levels.",
+"E2 Mechanism: Bimolecular elimination, concerted removal of proton and leaving group.": "Exact duplicate of tile 47 mechanism graphic.",
+"Grignard Polarity: R is highly nucleophilic/basic (C-Mg bond is covalent but highly polar).": "Incorrect representation of inductive effect arrows on carbon chain.",
+"Grignard Sensitivity: RMgX reacts with any proton source (H2O, ROH, NH3) to give hydrocarbons.": "Grignard with water gives alkane + Mg(OH)Br, product formula incorrect.",
+"Wurtz Reaction: 2R-X + 2Na in dry ether yields R-R (alkane with double carbons).": "Incomplete Wurtz reaction equation, missing alkyl groups and stoichiometry.",
+"SN1 Solvent: Favored by polar protic solvents (H2O, ROH) which stabilize the carbocation and leaving group.": "SN1 energy profile shows two humps like SN2 instead of carbocation intermediate.",
+"Fitting Reaction: Two aryl halides + Na in dry ether yields diphenyl.": "Incorrect Fitting reaction stoichiometry, shows unreacted starting material as byproduct.",
+"Wurtz-Fittig Reaction: Aryl halide + Alkyl halide + Na yields alkylbenzene.": "Incorrect Wurtz-Fittig reaction stoichiometry and chemical formulas.",
+"Methylene Chloride Toxicity: Causes hearing and vision impairment at low levels; skin burning on direct contact.": "Diagram shows toxicity info card, but lacks health/toxicity visual elements.",
+"CCl4 Health Hazards: Liver cancer in humans; exposure causes dizziness, nausea, and permanent nerve damage.": "Diagram shows toxicity info card, but lacks health/toxicity visual elements."
+},
+"figplan": {
+"Classification by halogen count: Mono, Di, and Polyhaloalkanes/arenes based on number of halogen atoms.": "skeletal",
+"sp3 C-X types: Alkyl (1°, 2°, 3°), Allylic (X on C-C=C), and Benzylic (X on C-Ar) halides.": "skeletal",
+"sp2 C-X types: Vinylic (X directly on C=C) vs Aryl (X directly on aromatic ring) halides.": "skeletal",
+"IUPAC vs Common naming: Haloalkanes (IUPAC) vs Alkyl halides (Common); o-, m-, p- vs 1,2, 1,3, 1,4.": "skeletal",
+"Dihaloalkane types: Geminal (alkylidene halides, same carbon) vs Vicinal (alkylene halides, adjacent carbons) dihalides.": "skeletal",
+"IUPAC priority: Numbering gives lowest locant to halogens as substituents, alphabetic order for different halogens.": "skeletal",
+"C-X Bond Polarization: Carbon bears partial positive charge, halogen bears partial negative charge due to electronegativity.": "inductive",
+"Bond Length Trend: Increases down the group (C-F < C-Cl < C-Br < C-I) as halogen size increases.": "orderbar",
+"Bond Enthalpy Trend: Decreases down the group (C-F > C-Cl > C-Br > C-I) as bond length increases.": "orderbar",
+"Dipole Moment Anomaly: CH3Cl > CH3F > CH3Br > CH3I; F's small radius offsets its high electronegativity.": "concept",
+"Alcohol to Halide with SOCl2: Preferred method because byproducts SO2 and HCl are escapable gases.": "scheme",
+"Alcohol Reactivity with HX: Order 3° > 2° > 1°; ZnCl2 (Lucas reagent) required for 1° and 2°.": "orderbar",
+"Free Radical Halogenation: Alkane + Cl2/UV gives isomeric mixture difficult to separate; yield of single product low.": "scheme",
+"Alkene Addition: Markovnikov addition of HX; X2 in CCl4 yields vic-dibromides (reddish-brown color discharge test).": "scheme",
+"Aryl Electrophilic Substitution: Arene + X2 in dark with Lewis acid (Fe/FeCl3) gives o- and p- isomers.": "scheme",
+"Sandmeyer Reaction: Benzenediazonium salt + Cu2Cl2/Cu2Br2 yields aryl chloride/bromide; KI yields aryl iodide without catalyst.": "scheme",
+"Iodination Reversibility: Reaction with I2 requires oxidising agents (HNO3, HIO4) to remove HI byproduct.": "scheme",
+"Physical State: Lower halides are gases; higher are liquids/solids with characteristic sweet smell.": "photo:reagent bottles",
+"Intermolecular Forces: Higher boiling points than parent hydrocarbons due to stronger dipole-dipole and van der Waals forces.": "graph",
+"Boiling Point Trend: For same alkyl group, RI > RBr > RCl > RF due to increasing size/electrons.": "orderbar",
+"Branching Effect: Boiling point decreases with branching (n-butyl > isobutyl > tert-butyl) due to reduced surface area.": "graph",
+"Solubility and Density: Insoluble in water (cannot break H-bonds); density increases with halogen mass and number.": "orderbar",
+"Nucleophilic Substitution (NS): Electron-rich nucleophile (Nu-) attacks electron-deficient carbon, displacing halide (leaving group).": "curly",
+"NS with KOH/NaOH: Alkyl halide + aqueous KOH yields alcohols (R-OH).": "scheme",
+"NS with NaOR': Alkyl halide + Sodium alkoxide yields ethers (R-O-R'), known as Williamson synthesis.": "scheme",
+"NS with NaI (Finkelstein): R-Cl/R-Br + NaI in dry acetone yields R-I via precipitate formation.": "scheme",
+"NS with NH3 (Ammonolysis): R-X + NH3 yields primary amines (R-NH2), can proceed to quaternary salts.": "scheme",
+"Ambident Nucleophile CN-: KCN yields Nitriles (R-CN) due to ionic nature and stable C-C bond.": "scheme",
+"Ambident Nucleophile CN-: AgCN yields Isonitriles (R-NC) because nitrogen's lone pair is free for attack.": "scheme",
+"Ambident Nucleophile NO2-: KNO2 yields Alkyl nitrites (R-ONO) through oxygen linkage.": "scheme",
+"Ambident Nucleophile NO2-: AgNO2 yields Nitroalkanes (R-NO2) through nitrogen linkage.": "scheme",
+"NS with R'COOAg: Alkyl halide + silver carboxylate yields esters (R'COOR).": "scheme",
+"NS with LiAlH4: Source of H- nucleophile, reduces alkyl halides to hydrocarbons (R-H).": "scheme",
+"SN2 Kinetics: Second-order reaction; rate depends on concentrations of both alkyl halide and nucleophile.": "snmech",
+"SN2 Mechanism: Single-step concerted process via pentacoordinate transition state; no intermediate formed.": "curly",
+"SN2 Stereochemistry: Walden inversion occurs; nucleophile attacks from 180° opposite to the leaving group.": "skeletal",
+"SN2 Reactivity: Steric hindrance governs rate; Methyl > 1° > 2° > 3°.": "curly",
+"SN2 Solvent: Favored by polar aprotic solvents (e.g., DMSO, acetone) which don't solvate nucleophiles strongly.": "concept",
+"SN2 Leaving Group: Rate increases with leaving group ability (I- > Br- > Cl- > F-).": "orderbar",
+"SN1 Kinetics: First-order reaction; rate depends only on the concentration of the alkyl halide.": "snmech",
+"SN1 Mechanism: Two-step process involving slow formation of a carbocation intermediate.": "curly",
+"SN1 Carbocation Step: Step 1 is RDS (Rate Determining Step); involves heterolytic cleavage of C-X bond.": "snmech",
+"SN1 Reactivity: Carbocation stability governs rate; 3° > 2° > 1° > Methyl.": "cstab",
+"SN1 Allylic/Benzylic: Highly reactive due to resonance stabilization of the resulting carbocations.": "skeletal",
+"SN1 Stereochemistry: Racemisation occurs; planar carbocation attacked from either side by nucleophile.": "skeletal",
+"SN1 Solvent: Favored by polar protic solvents (H2O, ROH) which stabilize the carbocation and leaving group.": "concept",
+"Plane Polarised Light: Light vibrating in only one plane, produced by passing through a Nicol prism.": "photo:nicol prism",
+"Optical Activity: Ability of chiral substances to rotate plane polarised light in a polarimeter.": "photo:Optical polarimeter",
+"Dextrorotatory vs Laevorotatory: (+) or 'd' (clockwise) vs (-) or 'l' (anticlockwise) rotation.": "concept",
+"Chirality: Asymmetry where a molecule is non-superimposable on its mirror image (dissymmetry).": "skeletal",
+"Chiral Center (Asymmetric Carbon): Carbon atom bonded to four different groups.": "skeletal",
+"Enantiomers: Stereoisomers that are non-superimposable mirror images; identical physical properties except optical rotation.": "skeletal",
+"Racemic Mixture: Equimolar mixture of enantiomers; shows zero optical rotation (external compensation).": "concept",
+"Retention of Configuration: Preservation of spatial arrangement if no bonds to chiral center are broken.": "skeletal",
+"Inversion vs Retention: Product has opposite vs same configuration as reactant relative to the chiral center.": "curly",
+"Elimination Reaction (Beta-Elimination): Haloalkane + alcoholic KOH yields alkene by removing H and X.": "curly",
+"Saytzeff's Rule: In dehydrohalogenation, the preferred product is the more highly substituted alkene.": "scheme",
+"Saytzeff Rule logic: More alkylated alkenes have higher stability (lower energy).": "energy",
+"E2 Mechanism: Bimolecular elimination, concerted removal of proton and leaving group.": "curly",
+"Substitution vs Elimination: Branching in R-X and base strength/bulkiness favor elimination over substitution.": "concept",
+"Substitution vs Elimination: Higher temperatures favor elimination (entropy driven).": "concept",
+"Grignard Reagent: R-X + Mg in dry ether yields RMgX (organometallic compound).": "scheme",
+"Grignard Polarity: R is highly nucleophilic/basic (C-Mg bond is covalent but highly polar).": "inductive",
+"Grignard Sensitivity: RMgX reacts with any proton source (H2O, ROH, NH3) to give hydrocarbons.": "scheme",
+"Wurtz Reaction: 2R-X + 2Na in dry ether yields R-R (alkane with double carbons).": "concept",
+"Aryl Halide Unreactivity: Resonance effect gives C-X bond partial double bond character, strengthening it.": "arylres",
+"Aryl Halide Unreactivity: sp2 hybridization of carbon makes C-X bond shorter and stronger than sp3.": "orderbar",
+"Aryl Halide Unreactivity: Instability of phenyl cation rules out SN1 mechanism.": "skeletal",
+"Aryl Halide Unreactivity: Repulsion between electron-rich arene and incoming nucleophile.": "concept",
+"Dow's Process: Chlorobenzene to Phenol requires drastic conditions (623K, 300 atm, NaOH).": "scheme",
+"EWG Effect: Presence of electron-withdrawing groups (-NO2) at ortho/para positions increases aryl halide reactivity.": "scheme",
+"EWG Mechanism: -NO2 stabilizes the Meisenheimer intermediate (carbanion) by withdrawing charge.": "concept",
+"Meta-Nitro Effect: No resonance stabilization of carbanion; little effect on reactivity compared to o/p.": "concept",
+"Fitting Reaction: Two aryl halides + Na in dry ether yields diphenyl.": "concept",
+"Wurtz-Fittig Reaction: Aryl halide + Alkyl halide + Na yields alkylbenzene.": "concept",
+"Dichloromethane (Methylene Chloride): Industrial solvent, paint remover; harmful to CNS and eyes.": "skeletal",
+"Methylene Chloride Toxicity: Causes hearing and vision impairment at low levels; skin burning on direct contact.": "concept",
+"Chloroform (Trichloroform): General anesthetic (former); solvent for fats and alkaloids.": "skeletal",
+"Chloroform Oxidation: Forms poisonous gas Phosgene (COCl2) when exposed to air and light.": "concept",
+"Chloroform Storage: Kept in dark, well-filled bottles to exclude air and prevent phosgene formation.": "photo:amber bottle",
+"Iodoform (Triiodomethane): Used as antiseptic; effect due to liberation of free iodine, not CHI3 itself.": "photo:yellow powder",
+"Iodoform Property: Yellow crystalline solid with a very unpleasant, characteristic smell.": "skeletal",
+"Carbon Tetrachloride (Tetrachloromethane): Solvent, feedstock for chlorofluorocarbons; non-flammable cleaning agent.": "skeletal",
+"CCl4 Health Hazards: Liver cancer in humans; exposure causes dizziness, nausea, and permanent nerve damage.": "concept",
+"CCl4 Environmental Impact: Depletes the ozone layer when released into the atmosphere.": "concept",
+"Freons: Chlorofluorocarbons (CFCs) of methane/ethane; stable, non-toxic, non-corrosive, easily liquefiable.": "photo:aerosol spray",
+"Freon-12 (CCl2F2): Most common industrial freon; manufactured from CCl4 via Swarts reaction.": "scheme",
+"Freon and Ozone: Diffuses to stratosphere, initiates radical chain reactions destroying the ozone balance.": "skeletal",
+"DDT (p,p'-Dichlorodiphenyltrichloroethane): First chlorinated organic insecticide; persistent environmental pollutant.": "skeletal",
+"DDT History: Paul Muller discovered its insecticidal properties (Nobel Prize 1948); effective against malaria mosquitoes.": "skeletal",
+"DDT Bioaccumulation: Highly fat-soluble, not metabolized; builds up in fatty tissues of animals.": "skeletal",
+"DDT Ban: Banned in many countries (US in 1973) due to toxicity to fish and insect resistance.": "concept"
+}
+}

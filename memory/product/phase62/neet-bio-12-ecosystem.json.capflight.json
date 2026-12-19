@@ -1,0 +1,893 @@
+{
+"specs": {
+"Productivity: Rate of biomass production, expressed as gm^-2 yr^-1 or kcal m^-2 yr^-1.": {
+"family": "graph",
+"x": {
+"label": "t (yr)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Biomass (g/m²)",
+"min": 0,
+"max": 500
+},
+"curves": [
+{
+"fn": "50*x",
+"label": "Rate: 50 g m^-2 yr^-1"
+}
+],
+"caption": "Rate of biomass production over time"
+},
+"Net Primary Productivity (NPP): Available biomass for heterotrophs, calculated as GPP minus respiration (R).": {
+"family": "graph",
+"x": {
+"label": "Component",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Energy/Biomass",
+"min": 0,
+"max": 200
+},
+"bars": [
+{
+"x": 1,
+"y": 170,
+"label": "GPP"
+},
+{
+"x": 2,
+"y": 60,
+"label": "R"
+},
+{
+"x": 3,
+"y": 110,
+"label": "NPP"
+}
+],
+"caption": "NPP = GPP - Respiration (R)"
+},
+"Biosphere NPP: Annual global net primary productivity is approximately 170 billion tons dry weight.": {
+"family": "graph",
+"x": {
+"label": "",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "NPP (Billion Tons)",
+"min": 0,
+"max": 200
+},
+"bars": [
+{
+"x": 1,
+"y": 170,
+"label": "Global NPP"
+}
+],
+"caption": "Annual global net primary productivity"
+},
+"Ocean Productivity: Despite covering 70% of Earth, oceans produce only 55 billion tons annually.": {
+"family": "graph",
+"x": {
+"label": "Ecosystem",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "NPP (Billion Tons)",
+"min": 0,
+"max": 150
+},
+"bars": [
+{
+"x": 1,
+"y": 115,
+"label": "Land"
+},
+{
+"x": 2,
+"y": 55,
+"label": "Oceans"
+}
+],
+"caption": "Productivity of land vs oceans"
+},
+"Food Chain/Web: Interdependency where organisms feed on others, creating a network of energy.": {
+"family": "foodchain",
+"chain": [
+"Grass",
+"Grasshopper",
+"Frog",
+"Snake",
+"Hawk"
+],
+"E0": 10000,
+"caption": "Food chain representing energy interdependency"
+},
+"Primary Consumers: Herbivores that feed directly on producers (e.g., insects, birds, molluscs).": {
+"family": "foodchain",
+"chain": [
+"Plants",
+"Insects"
+],
+"E0": 10000,
+"caption": "Primary consumers: Herbivores feeding on producers"
+},
+"Primary Carnivores: Secondary consumers that feed on herbivores.": {
+"family": "foodchain",
+"chain": [
+"Plants",
+"Herbivore",
+"Primary Carnivore"
+],
+"E0": 10000,
+"caption": "Secondary consumers: Primary carnivores"
+},
+"Secondary Carnivores: Tertiary consumers that feed on primary carnivores.": {
+"family": "foodchain",
+"chain": [
+"Plants",
+"Herbivore",
+"C1",
+"Secondary Carnivore"
+],
+"E0": 10000,
+"caption": "Tertiary consumers: Secondary carnivores"
+},
+"Grazing Food Chain (GFC): Standard chain sequence: Grass (Producer) -> Goat (Primary) -> Man (Secondary).": {
+"family": "foodchain",
+"chain": [
+"Grass",
+"Goat",
+"Man"
+],
+"E0": 1000,
+"caption": "Example of a Grazing Food Chain (GFC)"
+},
+"Ecological Pyramid: Broad-based structure representing trophic relationships (Number, Biomass, or Energy).": {
+"family": "pyramid",
+"E0": 10000,
+"caption": "Structure of an ecological pyramid"
+},
+"Pyramid Components: Base represents producers (1st level); Apex represents top-level consumers.": {
+"family": "pyramid",
+"E0": 10000,
+"caption": "Ecological pyramid: Producer base and top apex"
+},
+"Upright Pyramids: Most ecosystems have more producer number/biomass than herbivores and carnivores.": {
+"family": "pyramid",
+"E0": 10000,
+"caption": "Upright pyramid: Higher producer biomass/number"
+},
+"Energy Pyramid: Always upright; can never be inverted due to heat loss at transfers.": {
+"family": "pyramid",
+"E0": 10000,
+"caption": "Energy pyramid: Always upright"
+},
+"Energy Bar Meaning: Represents energy present per unit area per unit time (annually).": {
+"family": "graph",
+"x": {
+"label": "Trophic Level",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "kcal m^-2 yr^-1",
+"min": 0,
+"max": 15000
+},
+"bars": [
+{
+"x": 1,
+"y": 10000,
+"label": "L1"
+},
+{
+"x": 2,
+"y": 1000,
+"label": "L2"
+}
+],
+"caption": "Energy representation per unit area annually"
+},
+"Energy Movement: Unidirectional energy flow towards higher trophic levels with heat dissipation loss.": {
+"family": "pyramid",
+"E0": 10000
+},
+"Detritus Food Chain (DFC): Starts with dead organic matter; composed of heterotrophic saprotrophs.": {
+"family": "foodchain",
+"chain": [
+"Detritus",
+"Earthworm",
+"Sparrow",
+"Falcon"
+]
+},
+"Aquatic Energy Conduit: GFC is the major channel for energy flow in aquatic systems.": {
+"family": "foodchain",
+"chain": [
+"Phytoplankton",
+"Zooplankton",
+"Small fish",
+"Big fish"
+]
+},
+"Trophic Hierarchy: Producers (1st), Herbivores (2nd), Primary Carnivores (3rd), Secondary Carnivores (4th).": {
+"family": "foodchain",
+"chain": [
+"1st: Producers",
+"2nd: Herbivores",
+"3rd: Carnivores",
+"4th: Top Carnivores"
+]
+},
+"Energy Decrease: Energy amount always decreases at each successive higher trophic level.": {
+"family": "pyramid",
+"E0": 10000
+},
+"10 Per Cent Law: Only 10% of energy transfers from a lower level to the next.": {
+"family": "pyramid",
+"E0": 10000
+},
+"Cycling: Mineralisation releases nutrients from dead matter for reuse by autotrophs.": {
+"family": "ncycle",
+"highlight": "Nitrobacter"
+},
+"Climatic Regulation: Temperature and soil moisture are the most important factors regulating microbial activity.": {
+"family": "enzyme",
+"kind": "temp",
+"km": 2,
+"vmax": 1
+},
+"Sparrow Example: Primary consumer when eating seeds; secondary consumer when eating insects.": {
+"family": "foodchain",
+"chain": [
+"Seeds",
+"Sparrow"
+],
+"E0": 1000
+},
+"Secondary Productivity: Rate of formation of new organic matter by consumers (heterotrophs).": {
+"family": "flow",
+"steps": [
+"Ingested Food",
+"Assimilation",
+"Secondary Productivity"
+]
+},
+"Material Conversion: Autotrophs convert inorganic material into organic matter using radiant solar energy.": {
+"family": "flow",
+"steps": [
+"Inorganic Materials",
+"Solar Energy",
+"Autotrophs",
+"Organic Matter"
+],
+"caption": "Conversion of inorganic to organic matter by autotrophs"
+},
+"Decomposition: Process where decomposers break complex organic matter into inorganic substances.": {
+"family": "cycle",
+"steps": [
+"Detritus",
+"Decomposers",
+"Inorganic Nutrients",
+"Producers"
+],
+"caption": "Process of decomposition in an ecosystem"
+},
+"Energy Fate: Trapped energy is either passed to a consumer or enters DFC upon death.": {
+"family": "flow",
+"steps": [
+"Captured Energy",
+"Consumers (GFC)",
+"Death",
+"DFC"
+],
+"caption": "Fate of trapped energy in an ecosystem"
+},
+"Terrestrial Energy Conduit: DFC handles a much larger fraction of energy flow than GFC.": {
+"family": "flow",
+"steps": [
+"Detritus",
+"Earthworm",
+"Bird",
+"Snake"
+],
+"caption": "DFC as a major energy conduit in terrestrial systems"
+},
+"Detritus Energy: Organisms at each level depend on the level below for energy demands.": {
+"family": "flow",
+"steps": [
+"Level n-1",
+"Level n",
+"Decomposition"
+],
+"caption": "Energy dependency between trophic levels"
+}
+},
+"report": {
+"template_planned": 34,
+"spec_written": 34,
+"code_ok": 31,
+"judged_ok": 23,
+"ideas": 91,
+"template_coverage_after": 0.258,
+"memo_reused": 1,
+"second_pass_added": 9,
+"memo_skipped_failed": 55
+},
+"why": {
+"Trophic Level: Specific functional place an organism occupies based on its nutrition source.": "Text is cut off inside the boxes.",
+"Trophic Hierarchy: Producers (1st), Herbivores (2nd), Primary Carnivores (3rd), Secondary Carnivores (4th).": "Diagram repeats energy pyramid and 10% law instead of trophic hierarchy.",
+"10 Per Cent Law: Only 10% of energy transfers from a lower level to the next.": "Diagram duplicates energy pyramid from previous cards.",
+"Biomass Pyramid (Terrestrial): Typically shows a sharp decrease at higher trophic levels.": "Biomass pyramid should use biomass units like g/m2, not Joules.",
+"Solar to NPP: Producers convert only 1% of incident sunlight into Net Primary Productivity.": "Shows pyramid of numbers instead of solar to NPP 1% conversion.",
+"Energy Capture: Plants capture only 2-10 per cent of PAR to sustain the world.": "Incorrect concept; shows energy/biomass values instead of number counts."
+},
+"figplan": {
+"Ecosystem: Functional unit where biotic and abiotic components interact and exchange energy.": "concept",
+"Species Composition: Identification and enumeration of all species present in a specific ecosystem.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66514/index.cnxml",
+"Stratification: Vertical distribution of different species occupying different levels in an ecosystem.": "concept",
+"Forest Stratification: Trees at top, shrubs middle, herbs and grasses at bottom layers.": "web:https://commons.wikimedia.org/wiki/File:MUWO4193.JPG",
+"Ecosystem Functions: Four main aspects: Productivity, Decomposition, Energy flow, and Nutrient cycling.": "concept",
+"Pond Ecosystem: A self-sustainable, shallow water body exhibiting all four basic ecosystem functions.": "photo:pond ecosystem",
+"Pond Abiotic: Water with dissolved inorganic/organic substances and rich bottom soil deposits.": "concept",
+"Pond Regulation: Solar input, temperature cycles, and day-length regulate the entire system's rate.": "concept",
+"Pond Autotrophs: Phytoplankton, algae, and floating, submerged, or marginal plants at edges.": "concept",
+"Pond Consumers: Zooplankton, free-swimming organisms, and bottom-dwelling forms.": "concept",
+"Pond Decomposers: Fungi, bacteria, and flagellates, especially abundant in bottom soil.": "concept",
+"Material Conversion: Autotrophs convert inorganic material into organic matter using radiant solar energy.": "flow",
+"Energy Movement: Unidirectional energy flow towards higher trophic levels with heat dissipation loss.": "pyramid",
+"Cycling: Mineralisation releases nutrients from dead matter for reuse by autotrophs.": "ncycle",
+"Biosphere Unit: A small pond performs all functions of the entire global biosphere.": "concept",
+"Primary Production: Biomass or organic matter produced per unit area by plants during photosynthesis.": "concept",
+"Production Units: Expressed in terms of weight (gm^-2) or energy (kcal m^-2).": "concept",
+"Productivity: Rate of biomass production, expressed as gm^-2 yr^-1 or kcal m^-2 yr^-1.": "graph",
+"Gross Primary Productivity (GPP): Total rate of organic matter production during photosynthesis.": "concept",
+"Respiration Loss (R): A considerable amount of GPP is utilised by plants in respiration.": "concept",
+"Net Primary Productivity (NPP): Available biomass for heterotrophs, calculated as GPP minus respiration (R).": "graph",
+"Secondary Productivity: Rate of formation of new organic matter by consumers (heterotrophs).": "flow",
+"Productivity Factors: Depends on plant species, environmental factors, nutrients, and photosynthetic capacity.": "web:https://commons.wikimedia.org/wiki/File:Environmental_factors_that_affect_phytoplankton_productivity.webp",
+"Biosphere NPP: Annual global net primary productivity is approximately 170 billion tons dry weight.": "graph",
+"Ocean Productivity: Despite covering 70% of Earth, oceans produce only 55 billion tons annually.": "graph",
+"Decomposition: Process where decomposers break complex organic matter into inorganic substances.": "cycle",
+"Detritus: Raw material for decomposition, including dead leaves, bark, flowers, and fecal matter.": "photo:leaf litter",
+"Fragmentation: Detritivores like earthworms break down detritus into smaller, manageable particles.": "concept",
+"Leaching: Water-soluble inorganic nutrients move down into soil and precipitate as unavailable salts.": "concept",
+"Catabolism: Bacterial and fungal enzymes degrade detritus into simpler inorganic substances.": "concept",
+"Simultaneous Steps: Fragmentation, leaching, and catabolism operate at the same time on detritus.": "concept",
+"Humification: Formation of humus, a dark, amorphous substance resistant to microbial action.": "concept",
+"Humus Properties: Colloidal nature, extremely slow decomposition rate, and acts as a nutrient reservoir.": "concept",
+"Mineralisation: Final degradation of humus by microbes to release inorganic nutrients.": "concept",
+"Oxygen Requirement: Decomposition is largely an aerobic process requiring a constant oxygen supply.": "concept",
+"Lignin/Chitin Effect: Decomposition rate is slower if detritus is rich in lignin and chitin.": "concept",
+"Nitrogen/Sugar Effect: Decomposition is quicker if detritus is rich in nitrogen and water-soluble sugars.": "concept",
+"Climatic Regulation: Temperature and soil moisture are the most important factors regulating microbial activity.": "enzyme",
+"Favourable Conditions: Warm and moist environments significantly favour the rate of decomposition.": "concept",
+"Inhibitory Conditions: Low temperature and anaerobiosis inhibit decomposition, causing organic matter buildup.": "concept",
+"Energy Source: Sun is the primary energy source for all ecosystems except hydrothermal vents.": "concept",
+"PAR: Photosynthetically Active Radiation constitutes less than 50 per cent of incident solar radiation.": "concept",
+"Energy Capture: Plants capture only 2-10 per cent of PAR to sustain the world.": "concept",
+"Unidirectional Flow: Energy moves strictly from Sun to producers, then to consumers.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66457/index.cnxml",
+"First Law of Thermodynamics: Ecosystem energy flow follows the law of conservation of energy.": "concept",
+"Second Law of Thermodynamics: Ecosystems need constant energy to counteract the tendency toward disorder.": "concept",
+"Terrestrial Producers: Major producers are herbaceous and woody plants.": "concept",
+"Aquatic Producers: Include phytoplankton, algae, and various higher plant species.": "concept",
+"Food Chain/Web: Interdependency where organisms feed on others, creating a network of energy.": "foodchain",
+"Energy Fate: Trapped energy is either passed to a consumer or enters DFC upon death.": "flow",
+"Heterotrophs: Organisms dependent on plants for food; classified as primary, secondary, or tertiary.": "concept",
+"Primary Consumers: Herbivores that feed directly on producers (e.g., insects, birds, molluscs).": "foodchain",
+"Primary Carnivores: Secondary consumers that feed on herbivores.": "foodchain",
+"Secondary Carnivores: Tertiary consumers that feed on primary carnivores.": "foodchain",
+"Grazing Food Chain (GFC): Standard chain sequence: Grass (Producer) -> Goat (Primary) -> Man (Secondary).": "foodchain",
+"Detritus Food Chain (DFC): Starts with dead organic matter; composed of heterotrophic saprotrophs.": "foodchain",
+"Saprotrophs: Fungi and bacteria that secrete enzymes to digest detritus extracellularly before absorption.": "concept",
+"Aquatic Energy Conduit: GFC is the major channel for energy flow in aquatic systems.": "foodchain",
+"Terrestrial Energy Conduit: DFC handles a much larger fraction of energy flow than GFC.": "flow",
+"Food Web: Natural interconnection of food chains where organisms (omnivores) occupy multiple roles.": "web:https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"Omnivores: Animals like cockroaches, crows, and humans that feed on both plants and animals.": "concept",
+"Trophic Level: Specific functional place an organism occupies based on its nutrition source.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"Trophic Hierarchy: Producers (1st), Herbivores (2nd), Primary Carnivores (3rd), Secondary Carnivores (4th).": "foodchain",
+"Energy Decrease: Energy amount always decreases at each successive higher trophic level.": "pyramid",
+"Dead Biomass: Death converts organisms into detritus, providing energy for decomposers.": "concept",
+"Standing Crop: Mass of living material present at a particular trophic level at any time.": "concept",
+"Biomass Measurement: Expressed as fresh or dry weight; dry weight is more accurate.": "concept",
+"Dry Weight Advantage: Removes variable water content, providing a stable measure of organic mass.": "concept",
+"10 Per Cent Law: Only 10% of energy transfers from a lower level to the next.": "pyramid",
+"GFC Limitation: Energy loss restricts the number of levels in a grazing food chain.": "concept",
+"Detritus Energy: Organisms at each level depend on the level below for energy demands.": "flow",
+"Hydrothermal Vents: Rare ecosystem where the sun is not the primary energy source.": "concept",
+"Human Classification: Humans are omnivores, often occupying multiple trophic levels simultaneously.": "concept",
+"Ecological Pyramid: Broad-based structure representing trophic relationships (Number, Biomass, or Energy).": "pyramid",
+"Pyramid Components: Base represents producers (1st level); Apex represents top-level consumers.": "pyramid",
+"Calculation Rule: Energy/biomass/number calculations must include all organisms at that trophic level.": "concept",
+"Functional Level: Trophic level represents a functional role, not a specific species.": "concept",
+"Sparrow Example: Primary consumer when eating seeds; secondary consumer when eating insects.": "foodchain",
+"Upright Pyramids: Most ecosystems have more producer number/biomass than herbivores and carnivores.": "pyramid",
+"Number Pyramid (Grassland): Millions of plants support only a few top carnivores.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66702/index.cnxml",
+"Number Exception (Tree): A single big tree supporting many insects results in inverted base.": "concept",
+"Biomass Pyramid (Terrestrial): Typically shows a sharp decrease at higher trophic levels.": "concept",
+"Biomass Exception (Sea): Generally inverted because fish biomass far exceeds phytoplankton standing crop.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66702/index.cnxml",
+"Sea Inversion Paradox: Explained by the very high turnover rate of phytoplankton.": "concept",
+"Energy Pyramid: Always upright; can never be inverted due to heat loss at transfers.": "pyramid",
+"Heat Loss: Energy is lost as heat at every step of flow between levels.": "concept",
+"Energy Bar Meaning: Represents energy present per unit area per unit time (annually).": "graph",
+"Solar to NPP: Producers convert only 1% of incident sunlight into Net Primary Productivity.": "concept",
+"Species Multi-leveling: A single species can occupy different levels in the same ecosystem simultaneously.": "concept",
+"Pyramid Limitations: Often fails to accommodate species functioning at multiple trophic levels.": "concept",
+"Saprophyte Omission: Decomposers (saprophytes) are typically not given a place in ecological pyramids.": "concept",
+"Food Web Complexity: Ecological pyramids assume simple food chains, ignoring complex web interconnections.": "web:https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"Scale: Ecosystems range from small ponds to the global biosphere; divided into terrestrial and aquatic.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66417/index.cnxml",
+"Weight and Energy Units: Primary production is measured in g m⁻² or kcal m⁻².": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"Decomposition: Breakdown of complex organic matter into inorganic substances like CO₂, water, and nutrients.": "web:https://commons.wikimedia.org/wiki/File:Rotten_apple_under_the_tree.jpg",
+"Consumers (Heterotrophs): Organisms that depend on producers for food, either directly or indirectly.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"Saprotrophs: Fungi and bacteria that meet energy needs by enzymatically degrading dead organic matter.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66457/index.cnxml",
+"Food Web: Interconnected food chains where organisms (e.g., omnivores like crows) occupy multiple roles.": "web:https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"Trophic Level: Specific functional place an organism occupies based on its source of nutrition.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"Trophic Level Restriction: Energy loss limits the number of levels in a grazing food chain.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"Trophic Level Inclusion: Calculations must include all organisms at a level for valid generalizations.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml"
+},
+"sp_tried": {
+"Ecosystem: Functional unit where living organisms interact with each other and their physical environment.": "ccb673b694",
+"Scale: Ecosystems range from small ponds to the global biosphere; divided into terrestrial and aquatic.": "ccb673b694",
+"Species Composition: Identification and enumeration of all plant and animal species within a specific ecosystem.": "ccb673b694",
+"Stratification: Vertical distribution of species into layers, such as trees, shrubs, and grasses in forests.": "ccb673b694",
+"Four basic functional aspects: Productivity, Decomposition, Energy flow, and Nutrient cycling.": "ccb673b694",
+"Pond Ecosystem: A shallow, self-sustainable water body exhibiting all four basic functional components.": "ccb673b694",
+"Abiotic components (Pond): Water, dissolved substances, bottom soil, solar input, temperature, and day-length cycles.": "ccb673b694",
+"Autotrophic components (Pond): Phytoplankton, algae, and floating, submerged, or marginal plants at the edges.": "ccb673b694",
+"Consumer components (Pond): Zooplankton, free-swimming animals, and bottom-dwelling forms.": "ccb673b694",
+"Decomposer components (Pond): Fungi, bacteria, and flagellates, particularly abundant in the bottom soil.": "ccb673b694",
+"Autotrophic function: Conversion of inorganic matter into organic material using radiant solar energy.": "ccb673b694",
+"Heterotrophic function: Consumption of autotrophs by consumers within the integrated ecosystem unit.": "ccb673b694",
+"Ecosystem as a Unit: Interactions of biotic and abiotic factors result in a characteristic physical structure.": "ccb673b694",
+"Primary Production: Biomass or organic matter produced per unit area by plants during photosynthesis.": "ccb673b694",
+"Weight and Energy Units: Primary production is measured in g m⁻² or kcal m⁻².": "ccb673b694",
+"Productivity Determinants: Depends on plant species, environmental factors, nutrient availability, and photosynthetic capacity.": "ccb673b694",
+"Decomposition: Breakdown of complex organic matter into inorganic substances like CO₂, water, and nutrients.": "ccb673b694",
+"Detritus: Raw material for decomposition, including dead leaves, bark, flowers, animal remains, and fecal matter.": "ccb673b694",
+"Fragmentation: Detritivores like earthworms break down detritus into smaller, manageable particles.": "ccb673b694",
+"Leaching: Process where water-soluble inorganic nutrients move down into the soil as unavailable salts.": "ccb673b694",
+"Catabolism: Degradation of detritus into simpler inorganic substances by bacterial and fungal enzymes.": "ccb673b694",
+"Humification: Formation of humus, a dark, amorphous substance highly resistant to microbial action.": "ccb673b694",
+"Humus Properties: Colloidal in nature, undergoes extremely slow decomposition, and serves as a nutrient reservoir.": "ccb673b694",
+"Oxygen Requirement: Decomposition is largely an aerobic process requiring a constant supply of oxygen.": "ccb673b694",
+"Lignin and Chitin: Detritus rich in these substances results in a significantly slower decomposition rate.": "ccb673b694",
+"Nitrogen and Sugars: Detritus rich in nitrogen and water-soluble substances decomposes much faster.": "ccb673b694",
+"Climatic Regulation: Temperature and soil moisture are the most important factors regulating decomposition rates.": "ccb673b694",
+"Solar Source: Except for deep-sea hydrothermal ecosystems, the sun is the only energy source.": "ccb673b694",
+"Thermodynamics First Law: Solar energy captured by producers is transformed and transferred, never destroyed.": "ccb673b694",
+"Thermodynamics Second Law: Ecosystems need constant energy input to counteract the tendency toward disorderliness.": "ccb673b694",
+"Producers: Herbaceous/woody plants (terrestrial) or phytoplankton/algae/higher plants (aquatic) that fix energy.": "ccb673b694",
+"Consumers (Heterotrophs): Organisms that depend on producers for food, either directly or indirectly.": "ccb673b694",
+"Saprotrophs: Fungi and bacteria that meet energy needs by enzymatically degrading dead organic matter.": "ccb673b694",
+"Food Web: Interconnected food chains where organisms (e.g., omnivores like crows) occupy multiple roles.": "ccb673b694",
+"Trophic Level: Specific functional place an organism occupies based on its source of nutrition.": "ccb673b694",
+"First Trophic Level: Producers (Plants, Phytoplankton).": "ccb673b694",
+"Second Trophic Level: Herbivores or Primary Consumers (Grasshopper, Cow, Zooplankton).": "ccb673b694",
+"Third Trophic Level: Primary Carnivores or Secondary Consumers (Birds, Fish, Wolf).": "ccb673b694",
+"Fourth Trophic Level: Secondary Carnivores or Tertiary Consumers (Man, Lion).": "ccb673b694",
+"Standing Crop: Total mass of living material at a trophic level at a particular time.": "ccb673b694",
+"Biomass Measurement: Expressed as fresh or dry weight; dry weight is more accurate.": "ccb673b694",
+"Trophic Level Restriction: Energy loss limits the number of levels in a grazing food chain.": "ccb673b694",
+"Omnivores: Organisms like humans, cockroaches, and crows that feed at multiple trophic levels.": "ccb673b694",
+"Trophic Level Definition: Represents a functional level in food acquisition, not a specific species.": "ccb673b694",
+"Simultaneous Levels: A single species (e.g., sparrow) can occupy multiple trophic levels at once.": "ccb673b694",
+"Standing Crop Unit: Measured as biomass or number of individuals per unit area.": "ccb673b694",
+"Food Web Utility: Provides stability to ecosystems by offering alternative energy pathways.": "ccb673b694",
+"Base and Apex: Base always represents producers (T₁); apex represents top-level consumers.": "ccb673b694",
+"Trophic Level Inclusion: Calculations must include all organisms at a level for valid generalizations.": "ccb673b694",
+"Species Functional Level: A sparrow is a primary consumer (seeds) or secondary consumer (insects).": "ccb673b694",
+"Pyramid of Biomass (Sea): Generally inverted; small phytoplankton standing crop supports larger fish biomass.": "ccb673b694",
+"Sea Biomass Paradox: Explained by the very high turnover rate and productivity of phytoplankton.": "ccb673b694",
+"Energy Efficiency: Primary producers convert only 1% of available sunlight energy into NPP.": "ccb673b694",
+"Time Dimension: Energy pyramids represent energy flow per unit area per unit time.": "ccb673b694",
+"Limitations: Pyramids ignore saprotrophs and species occupying multiple trophic levels simultaneously.": "ccb673b694",
+"Ecosystem: Functional unit where biotic and abiotic components interact and exchange energy.": "ccb673b694",
+"Species Composition: Identification and enumeration of all species present in a specific ecosystem.": "ccb673b694",
+"Stratification: Vertical distribution of different species occupying different levels in an ecosystem.": "ccb673b694",
+"Forest Stratification: Trees at top, shrubs middle, herbs and grasses at bottom layers.": "ccb673b694",
+"Ecosystem Functions: Four main aspects: Productivity, Decomposition, Energy flow, and Nutrient cycling.": "ccb673b694",
+"Pond Ecosystem: A self-sustainable, shallow water body exhibiting all four basic ecosystem functions.": "ccb673b694",
+"Pond Abiotic: Water with dissolved inorganic/organic substances and rich bottom soil deposits.": "ccb673b694",
+"Pond Regulation: Solar input, temperature cycles, and day-length regulate the entire system's rate.": "ccb673b694",
+"Pond Autotrophs: Phytoplankton, algae, and floating, submerged, or marginal plants at edges.": "ccb673b694",
+"Pond Consumers: Zooplankton, free-swimming organisms, and bottom-dwelling forms.": "ccb673b694",
+"Pond Decomposers: Fungi, bacteria, and flagellates, especially abundant in bottom soil.": "ccb673b694",
+"Biosphere Unit: A small pond performs all functions of the entire global biosphere.": "ccb673b694",
+"Production Units: Expressed in terms of weight (gm^-2) or energy (kcal m^-2).": "ccb673b694",
+"Gross Primary Productivity (GPP): Total rate of organic matter production during photosynthesis.": "ccb673b694",
+"Respiration Loss (R): A considerable amount of GPP is utilised by plants in respiration.": "ccb673b694",
+"Productivity Factors: Depends on plant species, environmental factors, nutrients, and photosynthetic capacity.": "ccb673b694",
+"Detritus: Raw material for decomposition, including dead leaves, bark, flowers, and fecal matter.": "ccb673b694",
+"Leaching: Water-soluble inorganic nutrients move down into soil and precipitate as unavailable salts.": "ccb673b694",
+"Catabolism: Bacterial and fungal enzymes degrade detritus into simpler inorganic substances.": "ccb673b694",
+"Simultaneous Steps: Fragmentation, leaching, and catabolism operate at the same time on detritus.": "ccb673b694",
+"Humification: Formation of humus, a dark, amorphous substance resistant to microbial action.": "ccb673b694",
+"Humus Properties: Colloidal nature, extremely slow decomposition rate, and acts as a nutrient reservoir.": "ccb673b694",
+"Mineralisation: Final degradation of humus by microbes to release inorganic nutrients.": "ccb673b694",
+"Oxygen Requirement: Decomposition is largely an aerobic process requiring a constant oxygen supply.": "ccb673b694",
+"Lignin/Chitin Effect: Decomposition rate is slower if detritus is rich in lignin and chitin.": "ccb673b694",
+"Nitrogen/Sugar Effect: Decomposition is quicker if detritus is rich in nitrogen and water-soluble sugars.": "ccb673b694",
+"Favourable Conditions: Warm and moist environments significantly favour the rate of decomposition.": "ccb673b694",
+"Inhibitory Conditions: Low temperature and anaerobiosis inhibit decomposition, causing organic matter buildup.": "ccb673b694",
+"Energy Source: Sun is the primary energy source for all ecosystems except hydrothermal vents.": "ccb673b694",
+"PAR: Photosynthetically Active Radiation constitutes less than 50 per cent of incident solar radiation.": "ccb673b694",
+"Energy Capture: Plants capture only 2-10 per cent of PAR to sustain the world.": "ccb673b694",
+"First Law of Thermodynamics: Ecosystem energy flow follows the law of conservation of energy.": "ccb673b694",
+"Second Law of Thermodynamics: Ecosystems need constant energy to counteract the tendency toward disorder.": "ccb673b694",
+"Terrestrial Producers: Major producers are herbaceous and woody plants.": "ccb673b694",
+"Aquatic Producers: Include phytoplankton, algae, and various higher plant species.": "ccb673b694",
+"Heterotrophs: Organisms dependent on plants for food; classified as primary, secondary, or tertiary.": "ccb673b694",
+"Saprotrophs: Fungi and bacteria that secrete enzymes to digest detritus extracellularly before absorption.": "ccb673b694",
+"Food Web: Natural interconnection of food chains where organisms (omnivores) occupy multiple roles.": "ccb673b694",
+"Omnivores: Animals like cockroaches, crows, and humans that feed on both plants and animals.": "ccb673b694",
+"Trophic Level: Specific functional place an organism occupies based on its nutrition source.": "ccb673b694",
+"Dead Biomass: Death converts organisms into detritus, providing energy for decomposers.": "ccb673b694",
+"Standing Crop: Mass of living material present at a particular trophic level at any time.": "ccb673b694",
+"Dry Weight Advantage: Removes variable water content, providing a stable measure of organic mass.": "ccb673b694",
+"GFC Limitation: Energy loss restricts the number of levels in a grazing food chain.": "ccb673b694",
+"Hydrothermal Vents: Rare ecosystem where the sun is not the primary energy source.": "ccb673b694",
+"Human Classification: Humans are omnivores, often occupying multiple trophic levels simultaneously.": "ccb673b694",
+"Calculation Rule: Energy/biomass/number calculations must include all organisms at that trophic level.": "ccb673b694",
+"Functional Level: Trophic level represents a functional role, not a specific species.": "ccb673b694",
+"Number Pyramid (Grassland): Millions of plants support only a few top carnivores.": "ccb673b694",
+"Number Exception (Tree): A single big tree supporting many insects results in inverted base.": "ccb673b694",
+"Biomass Pyramid (Terrestrial): Typically shows a sharp decrease at higher trophic levels.": "ccb673b694",
+"Biomass Exception (Sea): Generally inverted because fish biomass far exceeds phytoplankton standing crop.": "ccb673b694",
+"Sea Inversion Paradox: Explained by the very high turnover rate of phytoplankton.": "ccb673b694",
+"Heat Loss: Energy is lost as heat at every step of flow between levels.": "ccb673b694",
+"Solar to NPP: Producers convert only 1% of incident sunlight into Net Primary Productivity.": "ccb673b694",
+"Species Multi-leveling: A single species can occupy different levels in the same ecosystem simultaneously.": "ccb673b694",
+"Pyramid Limitations: Often fails to accommodate species functioning at multiple trophic levels.": "ccb673b694",
+"Saprophyte Omission: Decomposers (saprophytes) are typically not given a place in ecological pyramids.": "ccb673b694",
+"Food Web Complexity: Ecological pyramids assume simple food chains, ignoring complex web interconnections.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Ecosystem: Functional unit where living organisms interact with each other and their physical environment.": null,
+"Scale: Ecosystems range from small ponds to the global biosphere; divided into terrestrial and aquatic.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66417/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_44_04_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_44_04_01.png",
+"title": "Aquatic Biomes. The ocean is divided into different zones based on water depth and distance from the shoreline. The illustration divides the ocean into differen",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Species Composition: Identification and enumeration of all plant and animal species within a specific ecosystem.": null,
+"Stratification: Vertical distribution of species into layers, such as trees, shrubs, and grasses in forests.": null,
+"Four basic functional aspects: Productivity, Decomposition, Energy flow, and Nutrient cycling.": null,
+"Pond Ecosystem: A shallow, self-sustainable water body exhibiting all four basic functional components.": null,
+"Abiotic components (Pond): Water, dissolved substances, bottom soil, solar input, temperature, and day-length cycles.": null,
+"Autotrophic function: Conversion of inorganic matter into organic material using radiant solar energy.": null,
+"Heterotrophic function: Consumption of autotrophs by consumers within the integrated ecosystem unit.": null,
+"Decomposition and Mineralisation: Breakdown of dead matter to release inorganic nutrients for reuse by autotrophs.": null,
+"Ecosystem as a Unit: Interactions of biotic and abiotic factors result in a characteristic physical structure.": null,
+"Primary Production: Biomass or organic matter produced per unit area by plants during photosynthesis.": null,
+"Weight and Energy Units: Primary production is measured in g m⁻² or kcal m⁻².": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_04.jpg",
+"title": "Ecology of Ecosystems. The relative energy in trophic levels in a Silver Springs, Florida, ecosystem is shown. Each trophic level has less energy available and ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Secondary Productivity: Rate of formation of new organic matter by consumers (heterotrophs).": null,
+"Productivity Determinants: Depends on plant species, environmental factors, nutrient availability, and photosynthetic capacity.": null,
+"Decomposition: Breakdown of complex organic matter into inorganic substances like CO₂, water, and nutrients.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Rotten_apple_under_the_tree.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Sally V",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Rotten_apple_under_the_tree.jpg/330px-Rotten_apple_under_the_tree.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Rotten_apple_under_the_tree.jpg",
+"title": "Decomposition: Rotten_apple_under_the_tree.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Detritus: Raw material for decomposition, including dead leaves, bark, flowers, animal remains, and fecal matter.": null,
+"Leaching: Process where water-soluble inorganic nutrients move down into the soil as unavailable salts.": null,
+"Catabolism: Degradation of detritus into simpler inorganic substances by bacterial and fungal enzymes.": null,
+"Simultaneous Steps: Fragmentation, leaching, and catabolism operate at the same time on the detritus.": null,
+"Mineralisation: The process of releasing inorganic nutrients from humus by specific microbial degradation.": null,
+"Oxygen Requirement: Decomposition is largely an aerobic process requiring a constant supply of oxygen.": null,
+"Lignin and Chitin: Detritus rich in these substances results in a significantly slower decomposition rate.": null,
+"Climatic Regulation: Temperature and soil moisture are the most important factors regulating decomposition rates.": null,
+"Solar Source: Except for deep-sea hydrothermal ecosystems, the sun is the only energy source.": null,
+"Thermodynamics Second Law: Ecosystems need constant energy input to counteract the tendency toward disorderliness.": null,
+"Consumers (Heterotrophs): Organisms that depend on producers for food, either directly or indirectly.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"title": "Ecology of Ecosystems. These are the trophic levels of a food chain in Lake Ontario at the United States-Canada border. Energy and nutrients flow from photosynt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Saprotrophs: Fungi and bacteria that meet energy needs by enzymatically degrading dead organic matter.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66457/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_01_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_01_01.jpg",
+"title": "Energy and Metabolism. Most life forms on earth obtain their energy from the sun. Plants use photosynthesis to capture sunlight, and herbivores eat those plants",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Food Web: Interconnected food chains where organisms (e.g., omnivores like crows) occupy multiple roles.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"licence": "CC0",
+"author": "MAKY.OREL",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Marine_food_web_example.png/330px-Marine_food_web_example.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Marine_food_web_example.png",
+"title": "Marine_food_web_example.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Trophic Level: Specific functional place an organism occupies based on its source of nutrition.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"title": "Ecology of Ecosystems. These are the trophic levels of a food chain in Lake Ontario at the United States-Canada border. Energy and nutrients flow from photosynt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Biomass Measurement: Expressed as fresh or dry weight; dry weight is more accurate.": null,
+"Trophic Level Restriction: Energy loss limits the number of levels in a grazing food chain.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_04.jpg",
+"title": "Ecology of Ecosystems. The relative energy in trophic levels in a Silver Springs, Florida, ecosystem is shown. Each trophic level has less energy available and ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"DFC Energy Input: Death of organisms in GFC provides the energy beginning for the DFC.": null,
+"Omnivores: Organisms like humans, cockroaches, and crows that feed at multiple trophic levels.": null,
+"Food Web Utility: Provides stability to ecosystems by offering alternative energy pathways.": null,
+"Trophic Level Inclusion: Calculations must include all organisms at a level for valid generalizations.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_07-b018.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_07-b018.png",
+"title": "Ecology of Ecosystems. This conceptual model shows the flow of energy through a spring ecosystem in Silver Springs, Florida. Notice that the energy decreases wi",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Species Functional Level: A sparrow is a primary consumer (seeds) or secondary consumer (insects).": null,
+"Pyramid of Biomass (Sea): Generally inverted; small phytoplankton standing crop supports larger fish biomass.": null,
+"Sea Biomass Paradox: Explained by the very high turnover rate and productivity of phytoplankton.": null,
+"Energy Efficiency: Primary producers convert only 1% of available sunlight energy into NPP.": null,
+"Time Dimension: Energy pyramids represent energy flow per unit area per unit time.": null,
+"Limitations: Pyramids ignore saprotrophs and species occupying multiple trophic levels simultaneously.": null,
+"Ecosystem: Functional unit where biotic and abiotic components interact and exchange energy.": null,
+"Species Composition: Identification and enumeration of all species present in a specific ecosystem.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66514/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B17_06_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B17_06_01.png",
+"title": "Applying Genomics. Metagenomics involves isolating DNA from multiple species within an environmental niche. In metagenomics, all of the genomic DNA from a parti",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Stratification: Vertical distribution of different species occupying different levels in an ecosystem.": null,
+"Forest Stratification: Trees at top, shrubs middle, herbs and grasses at bottom layers.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:MUWO4193.JPG",
+"licence": "Public domain",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/MUWO4193.JPG/330px-MUWO4193.JPG",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/c4/MUWO4193.JPG",
+"title": "Stratification (vegetation): MUWO4193.JPG",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Ecosystem Functions: Four main aspects: Productivity, Decomposition, Energy flow, and Nutrient cycling.": null,
+"Pond Abiotic: Water with dissolved inorganic/organic substances and rich bottom soil deposits.": null,
+"Pond Regulation: Solar input, temperature cycles, and day-length regulate the entire system's rate.": null,
+"Pond Consumers: Zooplankton, free-swimming organisms, and bottom-dwelling forms.": null,
+"Material Conversion: Autotrophs convert inorganic material into organic matter using radiant solar energy.": null,
+"Production Units: Expressed in terms of weight (gm^-2) or energy (kcal m^-2).": null,
+"Gross Primary Productivity (GPP): Total rate of organic matter production during photosynthesis.": null,
+"Respiration Loss (R): A considerable amount of GPP is utilised by plants in respiration.": null,
+"Productivity Factors: Depends on plant species, environmental factors, nutrients, and photosynthetic capacity.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Environmental_factors_that_affect_phytoplankton_productivity.webp",
+"licence": "CC BY-SA 4.0",
+"author": "Samarpita Basu and Katherine R. M. Mackey",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Environmental_factors_that_affect_phytoplankton_productivity.webp/330px-Environmental_factors_that_affect_phytoplankton_productivity.webp",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Environmental_factors_that_affect_phytoplankton_productivity.webp",
+"title": "Environmental_factors_that_affect_phytoplankton_productivity.webp",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Decomposition: Process where decomposers break complex organic matter into inorganic substances.": null,
+"Leaching: Water-soluble inorganic nutrients move down into soil and precipitate as unavailable salts.": null,
+"Catabolism: Bacterial and fungal enzymes degrade detritus into simpler inorganic substances.": null,
+"Simultaneous Steps: Fragmentation, leaching, and catabolism operate at the same time on detritus.": null,
+"Humus Properties: Colloidal nature, extremely slow decomposition rate, and acts as a nutrient reservoir.": null,
+"Mineralisation: Final degradation of humus by microbes to release inorganic nutrients.": null,
+"Oxygen Requirement: Decomposition is largely an aerobic process requiring a constant oxygen supply.": null,
+"Lignin/Chitin Effect: Decomposition rate is slower if detritus is rich in lignin and chitin.": null,
+"Favourable Conditions: Warm and moist environments significantly favour the rate of decomposition.": null,
+"Inhibitory Conditions: Low temperature and anaerobiosis inhibit decomposition, causing organic matter buildup.": null,
+"Energy Source: Sun is the primary energy source for all ecosystems except hydrothermal vents.": null,
+"PAR: Photosynthetically Active Radiation constitutes less than 50 per cent of incident solar radiation.": null,
+"Energy Capture: Plants capture only 2-10 per cent of PAR to sustain the world.": null,
+"Unidirectional Flow: Energy moves strictly from Sun to producers, then to consumers.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66457/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_01_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_01_01.jpg",
+"title": "Energy and Metabolism. Most life forms on earth obtain their energy from the sun. Plants use photosynthesis to capture sunlight, and herbivores eat those plants",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"First Law of Thermodynamics: Ecosystem energy flow follows the law of conservation of energy.": null,
+"Second Law of Thermodynamics: Ecosystems need constant energy to counteract the tendency toward disorder.": null,
+"Heterotrophs: Organisms dependent on plants for food; classified as primary, secondary, or tertiary.": null,
+"Saprotrophs: Fungi and bacteria that secrete enzymes to digest detritus extracellularly before absorption.": null,
+"Terrestrial Energy Conduit: DFC handles a much larger fraction of energy flow than GFC.": null,
+"Food Web: Natural interconnection of food chains where organisms (omnivores) occupy multiple roles.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"licence": "CC0",
+"author": "MAKY.OREL",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Marine_food_web_example.png/330px-Marine_food_web_example.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Marine_food_web_example.png",
+"title": "Marine_food_web_example.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Trophic Level: Specific functional place an organism occupies based on its nutrition source.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_01_03.jpg",
+"title": "Ecology of Ecosystems. These are the trophic levels of a food chain in Lake Ontario at the United States-Canada border. Energy and nutrients flow from photosynt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Dead Biomass: Death converts organisms into detritus, providing energy for decomposers.": null,
+"Dry Weight Advantage: Removes variable water content, providing a stable measure of organic mass.": null,
+"GFC Limitation: Energy loss restricts the number of levels in a grazing food chain.": null,
+"Detritus Energy: Organisms at each level depend on the level below for energy demands.": null,
+"Hydrothermal Vents: Rare ecosystem where the sun is not the primary energy source.": null,
+"Human Classification: Humans are omnivores, often occupying multiple trophic levels simultaneously.": null,
+"Calculation Rule: Energy/biomass/number calculations must include all organisms at that trophic level.": null,
+"Number Pyramid (Grassland): Millions of plants support only a few top carnivores.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66702/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_02_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_02_02.png",
+"title": "Energy Flow through Ecosystems. Ecological pyramids depict the (a) biomass, (b) number of organisms, and (c) energy in each trophic level. Section A, biomass, i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Biomass Pyramid (Terrestrial): Typically shows a sharp decrease at higher trophic levels.": null,
+"Biomass Exception (Sea): Generally inverted because fish biomass far exceeds phytoplankton standing crop.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66702/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_02_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_46_02_02.png",
+"title": "Energy Flow through Ecosystems. Ecological pyramids depict the (a) biomass, (b) number of organisms, and (c) energy in each trophic level. Section A, biomass, i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Sea Inversion Paradox: Explained by the very high turnover rate of phytoplankton.": null,
+"Heat Loss: Energy is lost as heat at every step of flow between levels.": null,
+"Solar to NPP: Producers convert only 1% of incident sunlight into Net Primary Productivity.": null,
+"Species Multi-leveling: A single species can occupy different levels in the same ecosystem simultaneously.": null,
+"Pyramid Limitations: Often fails to accommodate species functioning at multiple trophic levels.": null,
+"Saprophyte Omission: Decomposers (saprophytes) are typically not given a place in ecological pyramids.": null,
+"Food Web Complexity: Ecological pyramids assume simple food chains, ignoring complex web interconnections.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Marine_food_web_example.png",
+"licence": "CC0",
+"author": "MAKY.OREL",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Marine_food_web_example.png/330px-Marine_food_web_example.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Marine_food_web_example.png",
+"title": "Marine_food_web_example.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+}
+},
+"text_fallback": {
+"Unidirectional Flow: Energy moves strictly from Sun to producers, then to consumers.": {
+"family": "flow",
+"steps": [
+"Sun",
+"Producers",
+"Consumers"
+],
+"caption": "Unidirectional energy flow from the Sun"
+}
+}
+}

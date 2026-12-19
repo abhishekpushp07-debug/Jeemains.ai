@@ -1,0 +1,1624 @@
+{
+"specs": {
+"Neurons are specialized cells that detect, receive, and transmit various kinds of stimuli.": {
+"family": "neuron",
+"myelinated": false,
+"caption": "Structure of a Neuron"
+},
+"CNS consists of brain and spinal cord; it is the site of processing and control.": {
+"family": "brain",
+"highlight": "forebrain",
+"caption": "CNS: Processing and Control Center"
+},
+"PNS comprises all nerves associated with the CNS (brain and spinal cord).": {
+"family": "tree",
+"root": "PNS",
+"children": [
+{
+"label": "Cranial Nerves"
+},
+{
+"label": "Spinal Nerves"
+}
+],
+"caption": "PNS: Nerves Associated with CNS"
+},
+"ANS is further classified into the sympathetic and parasympathetic neural systems.": {
+"family": "tree",
+"root": "ANS",
+"children": [
+{
+"label": "Sympathetic System"
+},
+{
+"label": "Parasympathetic System"
+}
+],
+"caption": "Classification of the Autonomous Neural System"
+},
+"A neuron consists of three major parts: cell body, dendrites, and axon.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "cellbody",
+"caption": "Main Parts: Cell Body, Dendrites, and Axon"
+},
+"Cell body contains cytoplasm, typical organelles, and granular bodies called Nissl’s granules.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "cellbody",
+"caption": "Cell Body with Cytoplasm and Nissl's Granules"
+},
+"Dendrites are short, branched fibres containing Nissl’s granules that transmit impulses toward cell body.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "dendrite",
+"caption": "Dendrites: Fibres Transmitting Toward Cell Body"
+},
+"The axon is a long fibre that transmits nerve impulses away from the cell body.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "axon",
+"caption": "Axon: Impulse Transmission Away from Cell Body"
+},
+"Synaptic knobs at axon terminals contain synaptic vesicles filled with neurotransmitters.": {
+"family": "synapse",
+"caption": "Synaptic Knobs and Vesicles at Axon Terminals"
+},
+"Axons transmit impulses to a synapse or a neuro-muscular junction.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "terminal",
+"caption": "Axon Transmission to a Synapse"
+},
+"Multipolar neurons: One axon and two or more dendrites; found in cerebral cortex.": {
+"family": "neuron",
+"myelinated": true,
+"caption": "Multipolar Neuron of the Cerebral Cortex"
+},
+"Myelinated nerve fibres are enveloped by Schwann cells forming a myelin sheath.": {
+"family": "neuron",
+"myelinated": true,
+"highlight": "myelin",
+"caption": "Myelinated Nerve Fibre with Schwann Cells"
+},
+"Nodes of Ranvier are the gaps between two adjacent myelin sheaths along the axon.": {
+"family": "neuron",
+"myelinated": true,
+"highlight": "ranvier",
+"caption": "Nodes of Ranvier: Gaps in Myelin Sheath"
+},
+"Unmyelinated nerve fibres are common in autonomous and somatic neural systems.": {
+"family": "neuron",
+"myelinated": false,
+"caption": "Unmyelinated Fibre in Somatic Neural System"
+},
+"Ionic gradients are maintained by active transport via the sodium-potassium pump.": {
+"family": "restmem",
+"na": 3,
+"k": 2,
+"caption": "Ionic Gradients Maintained by Na-K Pump"
+},
+"The sodium-potassium pump transports 3 Na+ outwards for every 2 K+ into the cell.": {
+"family": "restmem",
+"na": 3,
+"k": 2,
+"caption": "Sodium-Potassium Pump: 3 Na+ Out, 2 K+ In"
+},
+"Active transport creates a positive charge outside and negative charge inside the membrane.": {
+"family": "restmem",
+"na": 3,
+"k": 2,
+"caption": "Potential Difference: Positive Out, Negative In"
+},
+"Repolarization makes the fibre responsive to further stimulation once again.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Restoration of Membrane Responsiveness"
+},
+"The brain is the central information processing organ and command/control system.": {
+"family": "brain",
+"highlight": "forebrain",
+"caption": "Brain: Information Processing and Control"
+},
+"Hypothalamus: Located at the base of thalamus; controls temperature, hunger, and thirst.": {
+"family": "brain",
+"highlight": "hypothalamus",
+"caption": "Hypothalamus: Hunger and Temperature Control"
+},
+"Hypothalamus contains neurosecretory cells that secrete hypothalamic hormones.": {
+"family": "brain",
+"highlight": "hypothalamus",
+"caption": "Neurosecretory Cells of the Hypothalamus"
+},
+"Limbic system: Composed of inner cerebral parts, amygdala, and hippocampus.": {
+"family": "brain",
+"highlight": "forebrain",
+"caption": "Limbic System: Amygdala and Hippocampus"
+},
+"Limbic system + hypothalamus: Regulate sexual behaviour, emotional reactions, and motivation.": {
+"family": "brain",
+"highlight": "hypothalamus",
+"caption": "Regulation of Emotional and Sexual Behavior"
+},
+"Midbrain location: Between the forebrain (thalamus/hypothalamus) and the hindbrain (pons).": {
+"family": "brain",
+"highlight": "midbrain",
+"caption": "Midbrain Position: Thalamus to Pons"
+},
+"Cerebral aqueduct: A canal that passes through the midbrain.": {
+"family": "brain",
+"highlight": "midbrain",
+"caption": "Cerebral Aqueduct Passing Through Midbrain"
+},
+"Corpora quadrigemina: Four round lobes located on the dorsal portion of the midbrain.": {
+"family": "brain",
+"highlight": "midbrain",
+"caption": "Corpora Quadrigemina: Dorsal Lobes"
+},
+"Hindbrain components: Pons, cerebellum, and medulla (medulla oblongata).": {
+"family": "brain",
+"highlight": "hindbrain",
+"caption": "Hindbrain: Pons, Cerebellum, and Medulla"
+},
+"Pons: Contains fibre tracts that interconnect different regions of the brain.": {
+"family": "brain",
+"highlight": "pons",
+"caption": "Pons: Fibre Tracts Interconnecting Brain Regions"
+},
+"Cerebellum: Has a very convoluted surface to accommodate many more neurons.": {
+"family": "brain",
+"highlight": "cerebellum",
+"caption": "Cerebellum: Convoluted Surface for Neurons"
+},
+"Medulla: Connects to the spinal cord; contains centers for respiration and cardiovascular reflexes.": {
+"family": "brain",
+"highlight": "medulla",
+"caption": "Medulla: Respiratory and Cardiovascular Center"
+},
+"Medulla oblongata: Controls vital functions including gastric secretions.": {
+"family": "brain",
+"highlight": "medulla",
+"caption": "Medulla Oblongata: Control of Gastric Secretion"
+},
+"Brain stem: Comprises midbrain, pons, and medulla; connects brain to spinal cord.": {
+"family": "brain",
+"highlight": "medulla",
+"caption": "Brain Stem: Midbrain, Pons, and Medulla"
+},
+"Visceral nervous system is a PNS part connecting CNS to internal organs (viscera).": {
+"family": "flow",
+"steps": [
+"CNS",
+"Visceral Nerves",
+"Internal Organs (Viscera)"
+]
+},
+"Myelinated fibres are found in spinal and cranial nerves.": {
+"family": "neuron",
+"myelinated": true,
+"highlight": "myelin"
+},
+"Unmyelinated fibres are enclosed by Schwann cells without a myelin sheath.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "schwann"
+},
+"Neurons are excitable cells because their membranes exist in a polarized state.": {
+"family": "restmem",
+"na": 3,
+"k": 2
+},
+"Stimulus-induced Na+ permeability increase is extremely short-lived.": {
+"family": "graph",
+"x": {
+"label": "t (ms)",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "g (S/m²)",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(-(x-1)**2/0.02)",
+"label": "gNa"
+}
+]
+},
+"Na+ permeability increase is quickly followed by a rise in K+ permeability.": {
+"family": "graph",
+"x": {
+"label": "t (ms)",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "g (S/m²)",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(-(x-1)**2/0.02)",
+"label": "g_Na"
+},
+{
+"fn": "0.8*exp(-(x-1.5)**2/0.3)",
+"label": "g_K"
+}
+]
+},
+"The brain is divided into three major parts: forebrain, midbrain, and hindbrain.": {
+"family": "tree",
+"root": "Human Brain",
+"children": [
+{
+"label": "Forebrain"
+},
+{
+"label": "Midbrain"
+},
+{
+"label": "Hindbrain"
+}
+]
+},
+"Forebrain components: Cerebrum, thalamus, and hypothalamus.": {
+"family": "tree",
+"root": "Forebrain",
+"children": [
+{
+"label": "Cerebrum"
+},
+{
+"label": "Thalamus"
+},
+{
+"label": "Hypothalamus"
+}
+]
+},
+"Neural organization evolves from simple networks in Hydra to organized systems in insects.": {
+"family": "tree",
+"root": "Neural Evolution",
+"children": [
+{
+"label": "Hydra",
+"children": [
+"Simple nerve net"
+]
+},
+{
+"label": "Insects",
+"children": [
+"Brain, ganglia, tissues"
+]
+}
+]
+},
+"Visceral NS includes nerves, fibres, ganglia, and plexuses for two-way impulse travel.": {
+"family": "tree",
+"root": "Visceral NS",
+"children": [
+{
+"label": "Nerves",
+"children": []
+},
+{
+"label": "Fibres",
+"children": []
+},
+{
+"label": "Ganglia",
+"children": []
+},
+{
+"label": "Plexuses",
+"children": []
+}
+]
+},
+"Action potential is the electrical potential difference at the site of depolarization; the impulse.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30
+},
+"Impulse conduction involves sequential depolarization steps along the length of the axon.": {
+"family": "timeline",
+"events": [
+{
+"t": "0",
+"label": "Site A Stimulus"
+},
+{
+"t": "1",
+"label": "Depolarization at B"
+},
+{
+"t": "2",
+"label": "Depolarization at C"
+}
+]
+},
+"Chemical synapses: Pre- and post-synaptic neurons are separated by a fluid-filled synaptic cleft.": {
+"family": "synapse"
+},
+"Cranial meninges: Outer dura mater, thin middle arachnoid, and inner pia mater.": {
+"family": "tree",
+"root": "Cranial Meninges",
+"children": [
+{
+"label": "Dura mater",
+"children": [
+"Outer layer"
+]
+},
+{
+"label": "Arachnoid",
+"children": [
+"Thin middle layer"
+]
+},
+{
+"label": "Pia mater",
+"children": [
+"Inner layer"
+]
+}
+]
+},
+"Afferent nerve fibres transmit impulses from tissues or organs toward the CNS.": {
+"family": "reflexarc",
+"caption": "Afferent path: Tissue to CNS"
+},
+"Stimulus at a site (Site A) causes a sudden increase in Na+ permeability.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Stimulus at Site A: Na+ permeability increase"
+},
+"Rapid Na+ influx leads to the reversal of polarity at the stimulus site.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Rapid Na+ influx causing polarity reversal"
+},
+"Depolarization: The outer surface becomes negative and inner side becomes positive at Site A.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Depolarization at Site A"
+},
+"Immediately ahead (Site B), the membrane remains polarized: positive outside, negative inside.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Polarized membrane state at Site B"
+},
+"Current flows on the inner surface from Site A (positive) to Site B (negative).": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Inner surface current: Site A to Site B"
+},
+"Current flows on the outer surface from Site B to Site A to complete circuit.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Outer surface current: Site B to Site A"
+},
+"Polarity at Site B reverses, generating a new action potential at that site.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Generation of action potential at Site B"
+},
+"K+ diffuses outside the membrane to restore the resting potential (repolarization).": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Repolarization: K+ diffusion to restore potential"
+},
+"Synapse: Functional junction where an impulse is transmitted from one neuron to another.": {
+"family": "synapse",
+"caption": "Synapse: Junction for impulse transmission"
+},
+"A synapse is formed by pre-synaptic and post-synaptic membranes, with or without a cleft.": {
+"family": "synapse",
+"caption": "Synaptic membranes and synaptic cleft"
+},
+"Electrical synapses: Pre- and post-synaptic membranes are in very close proximity.": {
+"family": "synapse",
+"caption": "Electrical synapse: Close membrane proximity"
+},
+"In electrical synapses, current flows directly between neurons, similar to conduction along an axon.": {
+"family": "synapse",
+"caption": "Direct current flow in electrical synapse"
+},
+"Brain controls voluntary movements, balance, and functioning of vital involuntary organs.": {
+"family": "brain",
+"highlight": "cerebrum",
+"caption": "Brain: Control of voluntary and vital functions"
+},
+"White matter: Inner part of cerebral hemisphere containing myelinated nerve fibre tracts.": {
+"family": "brain",
+"highlight": "cerebrum",
+"caption": "Inner white matter of the cerebrum"
+},
+"Thalamus: A major coordinating centre for sensory and motor signaling wrapped by cerebrum.": {
+"family": "brain",
+"highlight": "thalamus",
+"caption": "Thalamus: Coordinating center for signaling"
+},
+"Efferent nerve fibres transmit regulatory impulses from the CNS to peripheral tissues or organs.": {
+"family": "reflexarc",
+"caption": "Impulse transmission from CNS to peripheral tissues"
+},
+"Extracellular fluid outside the resting axon has high Na+ and low K+ concentrations.": {
+"family": "restmem",
+"na": 3,
+"k": 2,
+"caption": "Extracellular fluid: High Na+ and low K+ levels"
+},
+"Resting potential is the electrical potential difference across the resting plasma membrane.": {
+"family": "actionpot",
+"rest": -70,
+"threshold": -55,
+"peak": 30,
+"caption": "Electrical potential difference across resting membrane"
+},
+"Action potential arrival at the axon terminal triggers the movement of synaptic vesicles.": {
+"family": "synapse",
+"caption": "Synaptic vesicle mobilization at axon terminal"
+},
+"Synaptic vesicles fuse with the plasma membrane to release neurotransmitters into the cleft.": {
+"family": "synapse",
+"caption": "Vesicle fusion and neurotransmitter release"
+},
+"Neurotransmitters bind to specific receptors located on the post-synaptic membrane.": {
+"family": "synapse",
+"caption": "Neurotransmitter binding to post-synaptic receptors"
+},
+"Binding opens ion channels, allowing ion flow that generates a new potential.": {
+"family": "synapse",
+"caption": "Opening of ion channels and potential generation"
+},
+"The new post-synaptic potential generated can be either excitatory or inhibitory.": {
+"family": "synapse",
+"caption": "Generation of excitatory or inhibitory potentials"
+},
+"It regulates thermoregulation, hunger, thirst, and circadian (24-hour) rhythms.": {
+"family": "brain",
+"highlight": "hypothalamus",
+"caption": "Hypothalamus: Control of homeostatic rhythms"
+},
+"It processes vision, hearing, speech, memory, intelligence, emotions, and thoughts.": {
+"family": "brain",
+"highlight": "cerebrum",
+"caption": "Cerebrum: Center for processing speech and memory"
+},
+"Cerebrum: A deep cleft divides it into left and right cerebral hemispheres.": {
+"family": "brain",
+"highlight": "cerebrum",
+"caption": "Cerebral hemispheres divided by a deep cleft"
+},
+"Corpus callosum: A tract of nerve fibres connecting the two cerebral hemispheres.": {
+"family": "brain",
+"highlight": "corpus_callosum",
+"caption": "Corpus callosum connecting cerebral hemispheres"
+},
+"Cerebral cortex: Grey matter layer covering hemispheres, characterized by prominent folds.": {
+"family": "brain",
+"highlight": "cerebrum",
+"caption": "Cerebral cortex: Folded outer layer of grey matter"
+}
+},
+"report": {
+"template_planned": 23,
+"spec_written": 20,
+"code_ok": 19,
+"judged_ok": 77,
+"ideas": 30,
+"template_coverage_after": 1.185,
+"memo_reused": 62,
+"second_pass_added": 2,
+"memo_skipped_failed": 27
+},
+"why": {
+"Neural membranes feature different ion channels selectively permeable to specific ions.": "Duplicate template used instead of selective ion channels diagram.",
+"In resting state, axonal membrane is more permeable to K+ than Na+.": "Duplicate template used instead of K+ vs Na+ permeability diagram.",
+"The resting axonal membrane is nearly impermeable to sodium ions (Na+).": "Duplicate template used instead of impermeability to sodium diagram.",
+"Resting axoplasm contains high K+ concentration and high concentration of negatively charged proteins.": "Duplicate template used instead of high K+ axoplasm diagram.",
+"Resting axoplasm contains a low concentration of sodium ions (Na+).": "Duplicate template used instead of low sodium axoplasm diagram.",
+"Association areas: Regions in the cortex that are neither purely sensory nor motor.": "Shows general brain anatomy instead of association areas."
+},
+"figplan": {
+"Neurons are specialized cells that detect, receive, and transmit various kinds of stimuli.": "neuron",
+"Neural organization evolves from simple networks in Hydra to organized systems in insects.": "concept",
+"Insects possess a brain, ganglia, and neural tissues; vertebrates have the most developed systems.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66399/index.cnxml",
+"The human neural system is divided into Central (CNS) and Peripheral (PNS) systems.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"CNS consists of brain and spinal cord; it is the site of processing and control.": "brain",
+"PNS comprises all nerves associated with the CNS (brain and spinal cord).": "tree",
+"Afferent nerve fibres transmit impulses from tissues or organs toward the CNS.": "reflexarc",
+"Efferent nerve fibres transmit regulatory impulses from the CNS to peripheral tissues or organs.": "reflexarc",
+"Somatic Neural System relays impulses from the CNS specifically to skeletal muscles.": "web:https://commons.wikimedia.org/wiki/File:Autonomic_and_Somatic_Nervous_System.png",
+"Autonomic Neural System (ANS) transmits impulses from CNS to involuntary organs and smooth muscles.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"ANS is further classified into the sympathetic and parasympathetic neural systems.": "tree",
+"Visceral nervous system is a PNS part connecting CNS to internal organs (viscera).": "flow",
+"Visceral NS includes nerves, fibres, ganglia, and plexuses for two-way impulse travel.": "tree",
+"A neuron consists of three major parts: cell body, dendrites, and axon.": "neuron",
+"Cell body contains cytoplasm, typical organelles, and granular bodies called Nissl’s granules.": "neuron",
+"Dendrites are short, branched fibres containing Nissl’s granules that transmit impulses toward cell body.": "neuron",
+"The axon is a long fibre that transmits nerve impulses away from the cell body.": "neuron",
+"Synaptic knobs at axon terminals contain synaptic vesicles filled with neurotransmitters.": "synapse",
+"Axons transmit impulses to a synapse or a neuro-muscular junction.": "neuron",
+"Multipolar neurons: One axon and two or more dendrites; found in cerebral cortex.": "neuron",
+"Bipolar neurons: One axon and one dendrite; found in the retina of the eye.": "web:https://commons.wikimedia.org/wiki/File:Pseudounipolar_bipolar_neurons.svg",
+"Unipolar neurons: Cell body with only one axon; usually found in embryonic stages.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"Myelinated nerve fibres are enveloped by Schwann cells forming a myelin sheath.": "neuron",
+"Nodes of Ranvier are the gaps between two adjacent myelin sheaths along the axon.": "neuron",
+"Myelinated fibres are found in spinal and cranial nerves.": "concept",
+"Unmyelinated fibres are enclosed by Schwann cells without a myelin sheath.": "neuron",
+"Unmyelinated nerve fibres are common in autonomous and somatic neural systems.": "neuron",
+"Neurons are excitable cells because their membranes exist in a polarized state.": "restmem",
+"Neural membranes feature different ion channels selectively permeable to specific ions.": "concept",
+"In resting state, axonal membrane is more permeable to K+ than Na+.": "concept",
+"The resting axonal membrane is nearly impermeable to sodium ions (Na+).": "concept",
+"Axonal membrane is impermeable to negatively charged proteins present inside the axoplasm.": "concept",
+"Resting axoplasm contains high K+ concentration and high concentration of negatively charged proteins.": "concept",
+"Resting axoplasm contains a low concentration of sodium ions (Na+).": "concept",
+"Extracellular fluid outside the resting axon has high Na+ and low K+ concentrations.": "restmem",
+"Ionic gradients are maintained by active transport via the sodium-potassium pump.": "restmem",
+"The sodium-potassium pump transports 3 Na+ outwards for every 2 K+ into the cell.": "restmem",
+"Active transport creates a positive charge outside and negative charge inside the membrane.": "restmem",
+"Resting potential is the electrical potential difference across the resting plasma membrane.": "actionpot",
+"Stimulus at a site (Site A) causes a sudden increase in Na+ permeability.": "actionpot",
+"Rapid Na+ influx leads to the reversal of polarity at the stimulus site.": "actionpot",
+"Depolarization: The outer surface becomes negative and inner side becomes positive at Site A.": "actionpot",
+"Action potential is the electrical potential difference at the site of depolarization; the impulse.": "actionpot",
+"Immediately ahead (Site B), the membrane remains polarized: positive outside, negative inside.": "actionpot",
+"Current flows on the inner surface from Site A (positive) to Site B (negative).": "actionpot",
+"Current flows on the outer surface from Site B to Site A to complete circuit.": "actionpot",
+"Polarity at Site B reverses, generating a new action potential at that site.": "actionpot",
+"Impulse conduction involves sequential depolarization steps along the length of the axon.": "timeline",
+"Stimulus-induced Na+ permeability increase is extremely short-lived.": "graph",
+"Na+ permeability increase is quickly followed by a rise in K+ permeability.": "graph",
+"K+ diffuses outside the membrane to restore the resting potential (repolarization).": "actionpot",
+"Repolarization makes the fibre responsive to further stimulation once again.": "actionpot",
+"Synapse: Functional junction where an impulse is transmitted from one neuron to another.": "synapse",
+"A synapse is formed by pre-synaptic and post-synaptic membranes, with or without a cleft.": "synapse",
+"Electrical synapses: Pre- and post-synaptic membranes are in very close proximity.": "synapse",
+"In electrical synapses, current flows directly between neurons, similar to conduction along an axon.": "synapse",
+"Impulse transmission across electrical synapses is always faster than across chemical synapses.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"Electrical synapses are rare in the human neural system.": "concept",
+"Chemical synapses: Pre- and post-synaptic neurons are separated by a fluid-filled synaptic cleft.": "synapse",
+"Action potential arrival at the axon terminal triggers the movement of synaptic vesicles.": "synapse",
+"Synaptic vesicles fuse with the plasma membrane to release neurotransmitters into the cleft.": "synapse",
+"Neurotransmitters bind to specific receptors located on the post-synaptic membrane.": "synapse",
+"Binding opens ion channels, allowing ion flow that generates a new potential.": "synapse",
+"The new post-synaptic potential generated can be either excitatory or inhibitory.": "synapse",
+"The brain is the central information processing organ and command/control system.": "brain",
+"Brain controls voluntary movements, balance, and functioning of vital involuntary organs.": "brain",
+"It regulates thermoregulation, hunger, thirst, and circadian (24-hour) rhythms.": "brain",
+"It processes vision, hearing, speech, memory, intelligence, emotions, and thoughts.": "brain",
+"Cranial meninges: Outer dura mater, thin middle arachnoid, and inner pia mater.": "tree",
+"The brain is divided into three major parts: forebrain, midbrain, and hindbrain.": "tree",
+"Forebrain components: Cerebrum, thalamus, and hypothalamus.": "tree",
+"Cerebrum: A deep cleft divides it into left and right cerebral hemispheres.": "brain",
+"Corpus callosum: A tract of nerve fibres connecting the two cerebral hemispheres.": "brain",
+"Cerebral cortex: Grey matter layer covering hemispheres, characterized by prominent folds.": "brain",
+"Grey matter appearance is due to the high concentration of neuron cell bodies.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Association areas: Regions in the cortex that are neither purely sensory nor motor.": "concept",
+"Association areas manage complex functions: memory, communication, and intersensory associations.": "concept",
+"White matter: Inner part of cerebral hemisphere containing myelinated nerve fibre tracts.": "brain",
+"Thalamus: A major coordinating centre for sensory and motor signaling wrapped by cerebrum.": "brain",
+"Hypothalamus: Located at the base of thalamus; controls temperature, hunger, and thirst.": "brain",
+"Hypothalamus contains neurosecretory cells that secrete hypothalamic hormones.": "brain",
+"Limbic system: Composed of inner cerebral parts, amygdala, and hippocampus.": "brain",
+"Limbic system + hypothalamus: Regulate sexual behaviour, emotional reactions, and motivation.": "brain",
+"Midbrain location: Between the forebrain (thalamus/hypothalamus) and the hindbrain (pons).": "brain",
+"Cerebral aqueduct: A canal that passes through the midbrain.": "brain",
+"Corpora quadrigemina: Four round lobes located on the dorsal portion of the midbrain.": "brain",
+"Hindbrain components: Pons, cerebellum, and medulla (medulla oblongata).": "brain",
+"Pons: Contains fibre tracts that interconnect different regions of the brain.": "brain",
+"Cerebellum: Has a very convoluted surface to accommodate many more neurons.": "brain",
+"Medulla: Connects to the spinal cord; contains centers for respiration and cardiovascular reflexes.": "brain",
+"Medulla oblongata: Controls vital functions including gastric secretions.": "brain",
+"Brain stem: Comprises midbrain, pons, and medulla; connects brain to spinal cord.": "brain",
+"Neural organization varies: Hydra has a nerve net; insects have brains and ganglia.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66399/index.cnxml",
+"Vertebrates possess the most highly developed and complex neural systems among animals.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"CNS (brain and spinal cord) is the primary site for information processing and control.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Afferent nerve fibres: Transmit sensory impulses from peripheral tissues/organs to the CNS.": "web:https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"Efferent nerve fibres: Transmit regulatory motor impulses from the CNS to peripheral tissues/organs.": "web:https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"Autonomic neural system (ANS): Transmits impulses from CNS to involuntary organs and smooth muscles.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"Neuron components: Composed of a cell body, multiple dendrites, and a single long axon.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"Cell body (soma): Contains cytoplasm, typical organelles, and granular Nissl’s granules.": "web:https://commons.wikimedia.org/wiki/File:Neuron_Cell_Body.png",
+"Dendrites: Short, branched fibres containing Nissl’s granules; they conduct impulses toward the cell body.": "web:https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg",
+"Axon: Long fibre branching distally; transmits impulses away from cell body to synapses.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"Multipolar neurons: One axon and two or more dendrites; found in the cerebral cortex.": "web:https://commons.wikimedia.org/wiki/File:Multipolar_neuron_hariadhi.svg",
+"Bipolar neurons: One axon and one dendrite; characteristically found in the retina of eye.": "web:https://commons.wikimedia.org/wiki/File:Bipolar_neuron_hariadhi.svg",
+"Unipolar neurons: Cell body with one axon only; usually found in the embryonic stage.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"Myelinated nerve fibres: Enveloped by Schwann cells that form a protective myelin sheath.": "web:https://commons.wikimedia.org/wiki/File:Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg",
+"Myelinated fibre locations: Predominantly found in spinal nerves and cranial nerves.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"Unmyelinated nerve fibres: Enclosed by Schwann cells without forming a sheath; in ANS and Somatic systems.": "web:https://commons.wikimedia.org/wiki/File:Unmyelinated_Nerve.jpg",
+"Extracellular fluid composition: High Na+ concentration; low K+ concentration outside the resting axon.": "web:https://commons.wikimedia.org/wiki/File:Basis_of_Membrane_Potential2-en.svg",
+"Sodium-Potassium pump: Maintains ionic gradients through active transport against concentration gradients.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"Pump stoichiometry: Transports 3 Na+ ions outwards for every 2 K+ ions pumped into the cell.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"Resting membrane charge: Outer surface is positive; inner surface is negative (polarized).": "web:https://commons.wikimedia.org/wiki/File:1220_Resting_Membrane_Potential.jpg",
+"Synaptic cleft: A fluid-filled gap that may separate the two neurons at a synapse.": "web:https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Synaptic_Cleft.png",
+"Electrical synapse: Pre- and post-synaptic membranes are in very close proximity.": "web:https://commons.wikimedia.org/wiki/File:Gap_cell_junction-en.svg",
+"Impulse arrival: Action potential reaching the axon terminal triggers neurotransmitter release.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"Synaptic vesicle movement: Vesicles move toward and fuse with the pre-synaptic plasma membrane.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"Exocytosis: Release of neurotransmitters from vesicles into the synaptic cleft.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"Neurotransmitter storage: Synaptic knobs serve as the site for chemical messenger accumulation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"Chemical diversity: Different neurotransmitters determine if the signal is passed or inhibited.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"Brain role: Central information processing organ acting as the 'command and control system'.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Voluntary control: The brain coordinates skeletal muscle movements and maintains body balance.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Involuntary regulation: Controls vital organs (lungs, heart), thermoregulation, hunger, and circadian rhythms.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"Cranial meninges: Three-layered protective membranes: Dura mater (outer), Arachnoid (middle), Pia mater (inner).": "web:https://commons.wikimedia.org/wiki/File:Meninges-en.svg",
+"Brain divisions: Anatomically divided into the forebrain, midbrain, and hindbrain.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Cerebrum: Major part of the human brain, divided into left and right cerebral hemispheres.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Limbic system: Formed by inner cerebral parts, amygdala, and hippocampus; regulates emotions and motivation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Emotional reactions: Limbic system and hypothalamus together control excitement, pleasure, rage, and fear.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Midbrain location: Situated between the forebrain (thalamus/hypothalamus) and the hindbrain (pons).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"Cerebral aqueduct: A canal containing cerebrospinal fluid that passes through the midbrain.": "web:https://commons.wikimedia.org/wiki/File:Cerebral_aqueduct_-_04.png",
+"Cerebellum: Highly convoluted surface provides additional space for many more neurons.": "web:https://commons.wikimedia.org/wiki/File:Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg",
+"Brain stem: Comprises the midbrain, pons, and medulla oblongata.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml"
+},
+"sp_tried": {
+"Neural organization varies: Hydra has a nerve net; insects have brains and ganglia.": "0e7f84a2da",
+"Vertebrates possess the most highly developed and complex neural systems among animals.": "0e7f84a2da",
+"Visceral impulse flow: Travels both from CNS to viscera and from viscera to CNS.": "0e7f84a2da",
+"Nodes of Ranvier: Gaps between adjacent myelin sheaths along the length of an axon.": "0e7f84a2da",
+"Unmyelinated nerve fibres: Enclosed by Schwann cells without forming a sheath; in ANS and Somatic systems.": "0e7f84a2da",
+"Selective permeability: Neural membrane ion channels are differentially permeable to specific ions.": "0e7f84a2da",
+"Resting state permeability: Membrane is more permeable to K+ and nearly impermeable to Na+.": "0e7f84a2da",
+"Impermeability to proteins: Resting axonal membrane prevents exit of negatively charged intracellular proteins.": "0e7f84a2da",
+"Resting axoplasm composition: High K+ and protein concentration; low Na+ concentration.": "0e7f84a2da",
+"Extracellular fluid composition: High Na+ concentration; low K+ concentration outside the resting axon.": "0e7f84a2da",
+"Resting membrane charge: Outer surface is positive; inner surface is negative (polarized).": "0e7f84a2da",
+"Resting potential: The electrical potential difference across the plasma membrane of a non-conducting neuron.": "0e7f84a2da",
+"Excited site polarity: Inner surface becomes positive while the outer surface becomes negative.": "0e7f84a2da",
+"Synaptic cleft: A fluid-filled gap that may separate the two neurons at a synapse.": "0e7f84a2da",
+"Electrical synapse: Pre- and post-synaptic membranes are in very close proximity.": "0e7f84a2da",
+"Electrical vs Chemical speed: Transmission across electrical synapses is significantly faster.": "0e7f84a2da",
+"Electrical synapse prevalence: These synapses are rare in the human neural system.": "0e7f84a2da",
+"Chemical diversity: Different neurotransmitters determine if the signal is passed or inhibited.": "0e7f84a2da",
+"Brain role: Central information processing organ acting as the 'command and control system'.": "0e7f84a2da",
+"Cerebral cortex: Outer grey matter layer of the cerebrum, characterized by prominent folds (gyri/sulci).": "0e7f84a2da",
+"Grey matter: Color derived from the high concentration of neuron cell bodies in the cortex.": "0e7f84a2da",
+"White matter: Inner cerebral hemisphere; white due to myelin sheaths on nerve tracts.": "0e7f84a2da",
+"Thalamus: A major coordinating centre for sensory and motor signalling wrapped by the cerebrum.": "0e7f84a2da",
+"Cerebellum: Highly convoluted surface provides additional space for many more neurons.": "0e7f84a2da",
+"Insects possess a brain, ganglia, and neural tissues; vertebrates have the most developed systems.": "5b9b575232",
+"The human neural system is divided into Central (CNS) and Peripheral (PNS) systems.": "5b9b575232",
+"Bipolar neurons: One axon and one dendrite; found in the retina of the eye.": "5b9b575232",
+"Unipolar neurons: Cell body with only one axon; usually found in embryonic stages.": "5b9b575232",
+"Neural membranes feature different ion channels selectively permeable to specific ions.": "5b9b575232",
+"In resting state, axonal membrane is more permeable to K+ than Na+.": "5b9b575232",
+"The resting axonal membrane is nearly impermeable to sodium ions (Na+).": "5b9b575232",
+"Axonal membrane is impermeable to negatively charged proteins present inside the axoplasm.": "5b9b575232",
+"Resting axoplasm contains high K+ concentration and high concentration of negatively charged proteins.": "5b9b575232",
+"Resting axoplasm contains a low concentration of sodium ions (Na+).": "5b9b575232",
+"Impulse transmission across electrical synapses is always faster than across chemical synapses.": "5b9b575232",
+"Electrical synapses are rare in the human neural system.": "5b9b575232",
+"Grey matter appearance is due to the high concentration of neuron cell bodies.": "5b9b575232",
+"Association areas: Regions in the cortex that are neither purely sensory nor motor.": "5b9b575232",
+"Association areas manage complex functions: memory, communication, and intersensory associations.": "5b9b575232"
+},
+"famkey": "5b9b575232",
+"web": {
+"Neurons detect, receive, and transmit stimuli as the basic units of neural systems.": null,
+"Neural organization varies: Hydra has a nerve net; insects have brains and ganglia.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66399/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_28_04_06.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_28_04_06.png",
+"title": "Superphylum Ecdysozoa: Arthropods. Insect anatomy. In this basic anatomy of a hexapod insect, note that insects have a well-developed digestive system (yellow),",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Vertebrates possess the most highly developed and complex neural systems among animals.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_03_08.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_03_08.png",
+"title": "The Central Nervous System. Mammals have larger brain-to-body ratios than other vertebrates. Within mammals, increased cortical folding and surface area is corr",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Human neural system division: Central Neural System (CNS) and Peripheral Neural System (PNS).": null,
+"CNS (brain and spinal cord) is the primary site for information processing and control.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"title": "The Central Nervous System. These illustrations show the (a) coronal and (b) sagittal sections of the human brain. Illustration shows coronal (front) and sagitt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Afferent nerve fibres: Transmit sensory impulses from peripheral tissues/organs to the CNS.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Helixitta",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/330px-Afferent_and_efferent_neurons_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/960px-Afferent_and_efferent_neurons_en.svg.png",
+"title": "Afferent_and_efferent_neurons_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Efferent nerve fibres: Transmit regulatory motor impulses from the CNS to peripheral tissues/organs.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Helixitta",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/330px-Afferent_and_efferent_neurons_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/960px-Afferent_and_efferent_neurons_en.svg.png",
+"title": "Efferent nerve fiber: Afferent_and_efferent_neurons_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Somatic neural system: Relays impulses from the CNS specifically to skeletal muscles.": null,
+"Autonomic neural system (ANS): Transmits impulses from CNS to involuntary organs and smooth muscles.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"title": "The Peripheral Nervous System. The sympathetic and parasympathetic nervous systems often have opposing effects on target organs. Illustration shows the effects ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"ANS classification: Subdivided into the sympathetic and parasympathetic neural systems.": null,
+"Visceral nervous system: PNS part comprising nerves/ganglia/plexuses connecting CNS to internal viscera.": null,
+"Visceral impulse flow: Travels both from CNS to viscera and from viscera to CNS.": null,
+"Neuron components: Composed of a cell body, multiple dendrites, and a single long axon.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_13.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_13.jpg",
+"title": "Animal Primary Tissues. The neuron has projections called dendrites that receive signals and projections called axons that send signals. Also shown are two type",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Cell body (soma): Contains cytoplasm, typical organelles, and granular Nissl’s granules.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Neuron_Cell_Body.png",
+"licence": "CC BY-SA 4.0",
+"author": "BruceBlaus",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Neuron_Cell_Body.png/330px-Neuron_Cell_Body.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Neuron_Cell_Body.png",
+"title": "Neuron_Cell_Body.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Dendrites: Short, branched fibres containing Nissl’s granules; they conduct impulses toward the cell body.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg",
+"licence": "Public domain",
+"author": "LadyofHats",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Complete_neuron_cell_diagram_en.svg/330px-Complete_neuron_cell_diagram_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Complete_neuron_cell_diagram_en.svg/960px-Complete_neuron_cell_diagram_en.svg.png",
+"title": "Dendrite: Complete_neuron_cell_diagram_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Axon: Long fibre branching distally; transmits impulses away from cell body to synapses.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_13.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_13.jpg",
+"title": "Animal Primary Tissues. The neuron has projections called dendrites that receive signals and projections called axons that send signals. Also shown are two type",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Neuro-muscular junction: The point where axon terminals meet muscle fibres for impulse transmission.": null,
+"Multipolar neurons: One axon and two or more dendrites; found in the cerebral cortex.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Multipolar_neuron_hariadhi.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Hariadhi",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Multipolar_neuron_hariadhi.svg/330px-Multipolar_neuron_hariadhi.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Multipolar_neuron_hariadhi.svg/960px-Multipolar_neuron_hariadhi.svg.png",
+"title": "Multipolar_neuron_hariadhi.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Bipolar neurons: One axon and one dendrite; characteristically found in the retina of eye.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Bipolar_neuron_hariadhi.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Hariadhi",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Bipolar_neuron_hariadhi.svg/330px-Bipolar_neuron_hariadhi.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Bipolar_neuron_hariadhi.svg/960px-Bipolar_neuron_hariadhi.svg.png",
+"title": "Bipolar_neuron_hariadhi.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Unipolar neurons: Cell body with one axon only; usually found in the embryonic stage.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_03.png",
+"title": "Neurons and Glial Cells. Neurons are broadly divided into four main types based on the number and placement of axons: (1) unipolar, (2) bipolar, (3) multipolar,",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Myelinated nerve fibres: Enveloped by Schwann cells that form a protective myelin sheath.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Helixitta",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg/330px-Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg/960px-Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg.png",
+"title": "Propagation_of_action_potential_along_myelinated_nerve_fiber_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Myelinated fibre locations: Predominantly found in spinal nerves and cranial nerves.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_04_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_04_04.jpg",
+"title": "The Peripheral Nervous System. Spinal nerves contain both sensory and motor axons. The somas of sensory neurons are located in dorsal root ganglia. The somas of",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Unmyelinated nerve fibres: Enclosed by Schwann cells without forming a sheath; in ANS and Somatic systems.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Unmyelinated_Nerve.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Daniel Donnelly, Chiara Mazzasette",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Unmyelinated_Nerve.jpg/330px-Unmyelinated_Nerve.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Unmyelinated_Nerve.jpg",
+"title": "Unmyelinated_Nerve.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Selective permeability: Neural membrane ion channels are differentially permeable to specific ions.": null,
+"Resting state permeability: Membrane is more permeable to K+ and nearly impermeable to Na+.": null,
+"Impermeability to proteins: Resting axonal membrane prevents exit of negatively charged intracellular proteins.": null,
+"Resting axoplasm composition: High K+ and protein concentration; low Na+ concentration.": null,
+"Extracellular fluid composition: High Na+ concentration; low K+ concentration outside the resting axon.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Basis_of_Membrane_Potential2-en.svg",
+"licence": "CC0",
+"author": "Д.Ильин : vectorization",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Basis_of_Membrane_Potential2-en.svg/330px-Basis_of_Membrane_Potential2-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Basis_of_Membrane_Potential2-en.svg/960px-Basis_of_Membrane_Potential2-en.svg.png",
+"title": "Extracellular fluid: Basis_of_Membrane_Potential2-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Sodium-Potassium pump: Maintains ionic gradients through active transport against concentration gradients.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"title": "ATP: Adenosine Triphosphate. The sodium-potassium pump is an example of energy coupling. The energy derived from exergonic ATP hydrolysis pumps sodium and potas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.8
+},
+"Pump stoichiometry: Transports 3 Na+ ions outwards for every 2 K+ ions pumped into the cell.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66462/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_04_02.png",
+"title": "ATP: Adenosine Triphosphate. The sodium-potassium pump is an example of energy coupling. The energy derived from exergonic ATP hydrolysis pumps sodium and potas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Resting membrane charge: Outer surface is positive; inner surface is negative (polarized).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:1220_Resting_Membrane_Potential.jpg",
+"licence": "CC BY 4.0",
+"author": "OpenStax",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/1220_Resting_Membrane_Potential.jpg/330px-1220_Resting_Membrane_Potential.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/de/1220_Resting_Membrane_Potential.jpg",
+"title": "1220_Resting_Membrane_Potential.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Resting potential: The electrical potential difference across the plasma membrane of a non-conducting neuron.": null,
+"Depolarization trigger: Stimulus at a site increases membrane permeability to Na+ ions.": null,
+"Local current (Inner): Flows from the excited site (A) to the adjacent resting site (B).": null,
+"Local current (Outer): Flows from site B to site A to complete the circuit.": null,
+"Synaptic cleft: A fluid-filled gap that may separate the two neurons at a synapse.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Synaptic_Cleft.png",
+"licence": "CC BY 4.0",
+"author": "explorebiology",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/XBio_illustration_%E2%80%93_Synaptic_Cleft.png/330px-XBio_illustration_%E2%80%93_Synaptic_Cleft.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/4b/XBio_illustration_%E2%80%93_Synaptic_Cleft.png",
+"title": "XBio_illustration_–_Synaptic_Cleft.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Electrical synapse: Pre- and post-synaptic membranes are in very close proximity.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gap_cell_junction-en.svg",
+"licence": "Public domain",
+"author": "Mariana Ruiz LadyofHats",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gap_cell_junction-en.svg/330px-Gap_cell_junction-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gap_cell_junction-en.svg/960px-Gap_cell_junction-en.svg.png",
+"title": "Electrical synapse: Gap_cell_junction-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Direct current flow: Occurs in electrical synapses without the need for chemical intermediates.": null,
+"Electrical vs Chemical speed: Transmission across electrical synapses is significantly faster.": null,
+"Electrical synapse prevalence: These synapses are rare in the human neural system.": null,
+"Impulse arrival: Action potential reaching the axon terminal triggers neurotransmitter release.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"title": "How Neurons Communicate. Communication at chemical synapses requires release of neurotransmitters. When the presynaptic membrane is depolarized, voltage-gated C",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Synaptic vesicle movement: Vesicles move toward and fuse with the pre-synaptic plasma membrane.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"title": "Signaling Molecules and Cellular Receptors. The distance between the presynaptic cell and the postsynaptic cell—called the synaptic gap—is very small and allows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Exocytosis: Release of neurotransmitters from vesicles into the synaptic cleft.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"title": "Signaling Molecules and Cellular Receptors. The distance between the presynaptic cell and the postsynaptic cell—called the synaptic gap—is very small and allows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Receptor binding: Neurotransmitters bind to specific receptors on the post-synaptic membrane.": null,
+"Ion channel activation: Binding opens ion channels, allowing specific ions to enter the post-synaptic cell.": null,
+"Post-synaptic potential: The resulting ion flow generates either an excitatory or inhibitory potential.": null,
+"Directionality: Synaptic transmission is unidirectional, moving from pre-synaptic knob to post-synaptic dendrite.": null,
+"Neurotransmitter storage: Synaptic knobs serve as the site for chemical messenger accumulation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"title": "Signaling Molecules and Cellular Receptors. The distance between the presynaptic cell and the postsynaptic cell—called the synaptic gap—is very small and allows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Chemical diversity: Different neurotransmitters determine if the signal is passed or inhibited.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"title": "How Neurons Communicate. Communication at chemical synapses requires release of neurotransmitters. When the presynaptic membrane is depolarized, voltage-gated C",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Brain role: Central information processing organ acting as the 'command and control system'.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_03.png",
+"title": "The Central Nervous System. The human cerebral cortex includes the frontal, parietal, temporal, and occipital lobes. Sagittal, or side view of the human brain s",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Voluntary control: The brain coordinates skeletal muscle movements and maintains body balance.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_04.jpg",
+"title": "The Central Nervous System. Different parts of the motor cortex control different muscle groups. Muscle groups that are neighbors in the body are generally cont",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Involuntary regulation: Controls vital organs (lungs, heart), thermoregulation, hunger, and circadian rhythms.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"title": "The Peripheral Nervous System. The sympathetic and parasympathetic nervous systems often have opposing effects on target organs. Illustration shows the effects ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Higher processing: Site for vision, hearing, speech, memory, intelligence, emotions, and thoughts.": null,
+"Cranial meninges: Three-layered protective membranes: Dura mater (outer), Arachnoid (middle), Pia mater (inner).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Meninges-en.svg",
+"licence": "CC BY-SA 3.0",
+"author": "SVG by Mysid , original by SEER Development Team [1] , Jmarchn",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Meninges-en.svg/330px-Meninges-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Meninges-en.svg/960px-Meninges-en.svg.png",
+"title": "Meninges: Meninges-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Brain divisions: Anatomically divided into the forebrain, midbrain, and hindbrain.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"title": "The Central Nervous System. These illustrations show the (a) coronal and (b) sagittal sections of the human brain. Illustration shows coronal (front) and sagitt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Cerebrum: Major part of the human brain, divided into left and right cerebral hemispheres.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"title": "The Central Nervous System. These illustrations show the (a) coronal and (b) sagittal sections of the human brain. Illustration shows coronal (front) and sagitt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Cerebral cortex: Outer grey matter layer of the cerebrum, characterized by prominent folds (gyri/sulci).": null,
+"Grey matter: Color derived from the high concentration of neuron cell bodies in the cortex.": null,
+"Thalamus: A major coordinating centre for sensory and motor signalling wrapped by the cerebrum.": null,
+"Neurosecretory cells: Hypothalamic cells that secrete hormones regulating the pituitary gland.": null,
+"Limbic system: Formed by inner cerebral parts, amygdala, and hippocampus; regulates emotions and motivation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"title": "The Central Nervous System. The limbic system regulates emotion and other behaviors. It includes parts of the cerebral cortex located near the center of the bra",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Emotional reactions: Limbic system and hypothalamus together control excitement, pleasure, rage, and fear.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"title": "The Central Nervous System. The limbic system regulates emotion and other behaviors. It includes parts of the cerebral cortex located near the center of the bra",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Midbrain location: Situated between the forebrain (thalamus/hypothalamus) and the hindbrain (pons).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_06.jpg",
+"title": "The Central Nervous System. The limbic system regulates emotion and other behaviors. It includes parts of the cerebral cortex located near the center of the bra",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Cerebral aqueduct: A canal containing cerebrospinal fluid that passes through the midbrain.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cerebral_aqueduct_-_04.png",
+"licence": "CC BY-SA 2.1 jp",
+"author": "BodyParts3D by DBCLS.",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Cerebral_aqueduct_-_04.png/330px-Cerebral_aqueduct_-_04.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cerebral_aqueduct_-_04.png",
+"title": "Cerebral_aqueduct_-_04.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Pons: Contains fibre tracts that interconnect different regions of the brain.": null,
+"Cerebellum: Highly convoluted surface provides additional space for many more neurons.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg",
+"licence": "CC BY-SA 3.0",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg/330px-Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg/960px-Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg.png",
+"title": "Cerebellum: Gehirn,_lateral_-_Lobi_+_Stammhirn_+_Cerebellum_eng.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Medulla centres: Specifically controls respiration, cardiovascular reflexes, and gastric secretions.": null,
+"Brain stem: Comprises the midbrain, pons, and medulla oblongata.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_02-ddf8.jpg",
+"title": "The Central Nervous System. These illustrations show the (a) coronal and (b) sagittal sections of the human brain. Illustration shows coronal (front) and sagitt",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Brain stem function: Forms the critical connection pathway between the brain and the spinal cord.": null,
+"Neural organization evolves from simple networks in Hydra to organized systems in insects.": null,
+"Insects possess a brain, ganglia, and neural tissues; vertebrates have the most developed systems.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66399/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_28_04_06.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_28_04_06.png",
+"title": "Superphylum Ecdysozoa: Arthropods. Insect anatomy. In this basic anatomy of a hexapod insect, note that insects have a well-developed digestive system (yellow),",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"The human neural system is divided into Central (CNS) and Peripheral (PNS) systems.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_01_06.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_01_06.jpg",
+"title": "Neurons and Glial Cells. Glial cells support neurons and maintain their environment. Glial cells of the (a) central nervous system include oligodendrocytes, ast",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Afferent nerve fibres transmit impulses from tissues or organs toward the CNS.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Helixitta",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/330px-Afferent_and_efferent_neurons_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/960px-Afferent_and_efferent_neurons_en.svg.png",
+"title": "Afferent_and_efferent_neurons_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Efferent nerve fibres transmit regulatory impulses from the CNS to peripheral tissues or organs.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Afferent_and_efferent_neurons_en.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Helixitta",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/330px-Afferent_and_efferent_neurons_en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Afferent_and_efferent_neurons_en.svg/960px-Afferent_and_efferent_neurons_en.svg.png",
+"title": "Efferent nerve fiber: Afferent_and_efferent_neurons_en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Somatic Neural System relays impulses from the CNS specifically to skeletal muscles.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Autonomic_and_Somatic_Nervous_System.png",
+"licence": "CC BY-SA 4.0",
+"author": "Christinelmiller",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Autonomic_and_Somatic_Nervous_System.png/330px-Autonomic_and_Somatic_Nervous_System.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Autonomic_and_Somatic_Nervous_System.png",
+"title": "Nervous system: Autonomic_and_Somatic_Nervous_System.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Autonomic Neural System (ANS) transmits impulses from CNS to involuntary organs and smooth muscles.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_04_01f.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_04_01f.png",
+"title": "The Peripheral Nervous System. In the autonomic nervous system, a preganglionic neuron of the CNS synapses with a postganglionic neuron of the PNS. The postgang",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"ANS is further classified into the sympathetic and parasympathetic neural systems.": null,
+"Visceral nervous system is a PNS part connecting CNS to internal organs (viscera).": null,
+"Visceral NS includes nerves, fibres, ganglia, and plexuses for two-way impulse travel.": null,
+"Bipolar neurons: One axon and one dendrite; found in the retina of the eye.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Pseudounipolar_bipolar_neurons.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Juoj8",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pseudounipolar_bipolar_neurons.svg/330px-Pseudounipolar_bipolar_neurons.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pseudounipolar_bipolar_neurons.svg/960px-Pseudounipolar_bipolar_neurons.svg.png",
+"title": "Pseudounipolar_bipolar_neurons.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Unipolar neurons: Cell body with only one axon; usually found in embryonic stages.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_01_03.png",
+"title": "Neurons and Glial Cells. Neurons are broadly divided into four main types based on the number and placement of axons: (1) unipolar, (2) bipolar, (3) multipolar,",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Neural membranes feature different ion channels selectively permeable to specific ions.": null,
+"In resting state, axonal membrane is more permeable to K+ than Na+.": null,
+"The resting axonal membrane is nearly impermeable to sodium ions (Na+).": null,
+"Axonal membrane is impermeable to negatively charged proteins present inside the axoplasm.": null,
+"Resting axoplasm contains high K+ concentration and high concentration of negatively charged proteins.": null,
+"Resting axoplasm contains a low concentration of sodium ions (Na+).": null,
+"Extracellular fluid outside the resting axon has high Na+ and low K+ concentrations.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Basis_of_Membrane_Potential2-en.svg",
+"licence": "CC0",
+"author": "Д.Ильин : vectorization",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Basis_of_Membrane_Potential2-en.svg/330px-Basis_of_Membrane_Potential2-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Basis_of_Membrane_Potential2-en.svg/960px-Basis_of_Membrane_Potential2-en.svg.png",
+"title": "Extracellular fluid: Basis_of_Membrane_Potential2-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Resting potential is the electrical potential difference across the resting plasma membrane.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:1220_Resting_Membrane_Potential.jpg",
+"licence": "CC BY 4.0",
+"author": "OpenStax",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/1220_Resting_Membrane_Potential.jpg/330px-1220_Resting_Membrane_Potential.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/de/1220_Resting_Membrane_Potential.jpg",
+"title": "1220_Resting_Membrane_Potential.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Immediately ahead (Site B), the membrane remains polarized: positive outside, negative inside.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_05.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_05.jpg",
+"title": "How Neurons Communicate. Nodes of Ranvier are gaps in myelin coverage along axons. Nodes contain voltage-gated K + and Na + channels. Action potentials travel d",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Current flows on the inner surface from Site A (positive) to Site B (negative).": null,
+"Current flows on the outer surface from Site B to Site A to complete circuit.": null,
+"Polarity at Site B reverses, generating a new action potential at that site.": null,
+"Impulse conduction involves sequential depolarization steps along the length of the axon.": null,
+"K+ diffuses outside the membrane to restore the resting potential (repolarization).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_03.png",
+"title": "How Neurons Communicate. The formation of an action potential can be divided into five steps: (1) A stimulus from a sensory cell or another neuron causes the ta",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"Synapse: Functional junction where an impulse is transmitted from one neuron to another.": null,
+"A synapse is formed by pre-synaptic and post-synaptic membranes, with or without a cleft.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:A_synapse_between_two_neurons.png",
+"licence": "CC BY-SA 3.0",
+"author": "Laura Guerin",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/A_synapse_between_two_neurons.png/330px-A_synapse_between_two_neurons.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/cf/A_synapse_between_two_neurons.png",
+"title": "A_synapse_between_two_neurons.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Electrical synapses: Pre- and post-synaptic membranes are in very close proximity.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gap_cell_junction-en.svg",
+"licence": "Public domain",
+"author": "Mariana Ruiz LadyofHats",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gap_cell_junction-en.svg/330px-Gap_cell_junction-en.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gap_cell_junction-en.svg/960px-Gap_cell_junction-en.svg.png",
+"title": "Electrical synapse: Gap_cell_junction-en.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"In electrical synapses, current flows directly between neurons, similar to conduction along an axon.": null,
+"Impulse transmission across electrical synapses is always faster than across chemical synapses.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66621/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_02_07.jpg",
+"title": "How Neurons Communicate. Communication at chemical synapses requires release of neurotransmitters. When the presynaptic membrane is depolarized, voltage-gated C",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Electrical synapses are rare in the human neural system.": null,
+"Action potential arrival at the axon terminal triggers the movement of synaptic vesicles.": null,
+"Synaptic vesicles fuse with the plasma membrane to release neurotransmitters into the cleft.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"title": "Signaling Molecules and Cellular Receptors. The distance between the presynaptic cell and the postsynaptic cell—called the synaptic gap—is very small and allows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Neurotransmitters bind to specific receptors located on the post-synaptic membrane.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_02.jpg",
+"title": "Signaling Molecules and Cellular Receptors. The distance between the presynaptic cell and the postsynaptic cell—called the synaptic gap—is very small and allows",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Binding opens ion channels, allowing ion flow that generates a new potential.": null,
+"The new post-synaptic potential generated can be either excitatory or inhibitory.": null,
+"Brain controls voluntary movements, balance, and functioning of vital involuntary organs.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Lobes_of_the_brain_NL.svg",
+"licence": "Public domain",
+"author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Lobes_of_the_brain_NL.svg/330px-Lobes_of_the_brain_NL.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Lobes_of_the_brain_NL.svg/960px-Lobes_of_the_brain_NL.svg.png",
+"title": "Cerebrum: Lobes_of_the_brain_NL.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"It regulates thermoregulation, hunger, thirst, and circadian (24-hour) rhythms.": null,
+"It processes vision, hearing, speech, memory, intelligence, emotions, and thoughts.": null,
+"The brain is divided into three major parts: forebrain, midbrain, and hindbrain.": null,
+"Cerebral cortex: Grey matter layer covering hemispheres, characterized by prominent folds.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Neuron_counts_of_cerebral_cortex_and_cerebellum.png",
+"licence": "CC BY 4.0",
+"author": "Larry Vandervert",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Neuron_counts_of_cerebral_cortex_and_cerebellum.png/330px-Neuron_counts_of_cerebral_cortex_and_cerebellum.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/6/66/Neuron_counts_of_cerebral_cortex_and_cerebellum.png",
+"title": "Neuron_counts_of_cerebral_cortex_and_cerebellum.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"Grey matter appearance is due to the high concentration of neuron cell bodies.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66622/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_07.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_35_03_07.jpg",
+"title": "The Central Nervous System. A cross-section of the spinal cord shows gray matter (containing cell bodies and interneurons) and white matter (containing axons). ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"White matter: Inner part of cerebral hemisphere containing myelinated nerve fibre tracts.": null,
+"Thalamus: A major coordinating centre for sensory and motor signaling wrapped by cerebrum.": null
+},
+"text_fallback": {
+"Somatic Neural System relays impulses from the CNS specifically to skeletal muscles.": {
+"family": "flow",
+"steps": [
+"CNS",
+"Somatic Nerves",
+"Skeletal Muscles"
+]
+},
+"Autonomic Neural System (ANS) transmits impulses from CNS to involuntary organs and smooth muscles.": {
+"family": "flow",
+"steps": [
+"CNS",
+"Autonomic Nerves",
+"Involuntary Organs"
+]
+}
+}
+}

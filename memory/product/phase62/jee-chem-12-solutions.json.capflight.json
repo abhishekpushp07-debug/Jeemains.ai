@@ -1,0 +1,887 @@
+{
+"specs": {
+"Temperature effect on solids: Solubility increases if dissolution is endothermic and decreases if it is exothermic.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 373
+},
+"y": {
+"label": "Solubility (g/100g)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.5*(x-273)+15",
+"label": "Endothermic"
+},
+{
+"fn": "60-0.4*(x-273)",
+"label": "Exothermic"
+}
+],
+"caption": "Solubility vs Temp: Endothermic vs Exothermic"
+},
+"KH increases with temperature, which explains why gases become less soluble in liquids as temperature rises.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 280,
+"max": 320
+},
+"y": {
+"label": "KH (kbar)",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "0.05*(x-273)**2 + 20",
+"label": "KH(T)"
+}
+],
+"caption": "Increase of Henry's constant KH with temperature"
+},
+"Raoult’s Law: Partial vapour pressure of a volatile component equals its pure-state pressure times its mole fraction.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 40,
+"deviation": "ideal",
+"caption": "Raoult's Law: Partial pressures for ideal mixture"
+},
+"Total vapour pressure of a binary volatile mixture varies linearly with the mole fraction of either component.": {
+"family": "raoult",
+"pA0": 120,
+"pB0": 70,
+"deviation": "ideal",
+"caption": "Linear variation of total vapour pressure"
+},
+"Dalton's Law combines with Raoult's to find total pressure: p_total = p1_pure + (p2_pure - p1_pure)x2.": {
+"family": "raoult",
+"pA0": 150,
+"pB0": 50,
+"deviation": "ideal",
+"caption": "p_total = pA0 + (pB0-pA0)xB"
+},
+"Adding a non-volatile solute lowers the solvent's vapour pressure because solute molecules occupy surface sites.": {
+"family": "colligative",
+"Kb": 0.52,
+"m": 1.0,
+"caption": "Vapour pressure lowering by non-volatile solute"
+},
+"Linear Plot: p1 vs x1 for an ideal solution passes through the origin and pure p1.": {
+"family": "graph",
+"x": {
+"label": "x1",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p1 (torr)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*x",
+"label": "p1 = p1_pure * x1"
+}
+],
+"caption": "Linear plot of p1 vs mole fraction x1"
+},
+"Osmosis is the spontaneous flow of solvent molecules through a semi-permeable membrane into the solution.": {
+"family": "osmosis",
+"C": 0.1,
+"T": 298,
+"caption": "Osmosis: Solvent flow through membrane"
+},
+"Osmotic pressure (Π) is the excess pressure required to stop the flow of solvent across the membrane.": {
+"family": "osmosis",
+"C": 0.5,
+"T": 310,
+"caption": "Excess pressure to stop osmosis"
+},
+"For dilute solutions, osmotic pressure follows Π = CRT, analogous to the ideal gas law.": {
+"family": "osmosis",
+"C": 0.2,
+"T": 300,
+"caption": "Osmotic pressure following Pi = CRT"
+},
+"The factor i for MgSO4 in water is less than 2 at finite concentrations due to ion-pairing.": {
+"family": "graph",
+"x": {
+"label": "c (mol/L)",
+"min": 0,
+"max": 0.1
+},
+"y": {
+"label": "i",
+"min": 1,
+"max": 2
+},
+"curves": [
+{
+"fn": "2 - 2.2*x**0.5",
+"label": "i for MgSO4"
+}
+],
+"caption": "Van't Hoff factor i < 2 for MgSO4"
+},
+"Modified Elevation of Boiling Point: ΔTb = i * Kb * m.": {
+"family": "colligative",
+"Kb": 0.52,
+"m": 0.9,
+"caption": "Boiling point elevation ΔTb = i * Kb * m"
+},
+"Modified Osmotic Pressure: Π = i * CRT.": {
+"family": "osmosis",
+"C": 0.36,
+"T": 300,
+"caption": "Osmotic pressure Π = i * CRT"
+},
+"The value of i approaches its theoretical maximum (e.g., 2 for NaCl) as the solution becomes infinitely dilute.": {
+"family": "graph",
+"x": {
+"label": "sqrt(c)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "i",
+"min": 1,
+"max": 2.1
+},
+"curves": [
+{
+"fn": "2 - 0.4*x",
+"label": "i for NaCl"
+}
+],
+"caption": "i approaches max value at infinite dilution"
+},
+"Mass percentage (w/w) and volume percentage (v/v) are common units in industrial and engine coolant applications.": {
+"family": "concunits",
+"solute_g": 35,
+"solute_M": 62.07,
+"solvent_g": 65,
+"solvent_M": 18.02,
+"density": 1.05,
+"caption": "Concentration units for engine coolant (v/v %)"
+},
+"Mass by volume percentage (w/V) is the standard unit for concentrations in medicine and pharmacy.": {
+"family": "concunits",
+"solute_g": 0.9,
+"solute_M": 58.44,
+"solvent_g": 99.1,
+"solvent_M": 18.02,
+"density": 1.01,
+"caption": "Mass by volume percentage (w/V %) used in pharmacy"
+},
+"Parts per million (ppm) expresses trace solute quantities, typically used for pollutants in water or atmosphere.": {
+"family": "concunits",
+"solute_g": 0.0005,
+"solute_M": 32,
+"solvent_g": 1000,
+"solvent_M": 18.02,
+"density": 1.0,
+"caption": "Parts per million (ppm) for trace pollutants"
+},
+"Mole fraction (x) is the ratio of moles of one component to total moles in solution.": {
+"family": "concunits",
+"solute_g": 10,
+"solute_M": 46.07,
+"solvent_g": 90,
+"solvent_M": 18.02,
+"density": 0.98,
+"caption": "Mole fraction (x) of ethanol in an aqueous solution"
+},
+"Molarity (M) measures moles per litre of solution; it changes with temperature due to volume expansion.": {
+"family": "concunits",
+"solute_g": 4,
+"solute_M": 40.0,
+"solvent_g": 1000,
+"solvent_M": 18.02,
+"density": 1.01,
+"caption": "Molarity (M): Moles of solute per litre of solution"
+},
+"Molality (m) measures moles per kg of solvent; it is temperature-independent as mass remains constant.": {
+"family": "concunits",
+"solute_g": 10,
+"solute_M": 60.06,
+"solvent_g": 100,
+"solvent_M": 18.02,
+"density": 1.04,
+"caption": "Molality (m): Moles of solute per kg of solvent"
+},
+"Gas solubility in liquids increases with pressure as more gas particles strike the liquid surface.": {
+"family": "henry",
+"KH": [
+1.4
+],
+"caption": "Gas solubility in liquids increases with pressure"
+},
+"Henry’s Law: Partial pressure of gas in vapour phase (p) is proportional to its mole fraction (x).": {
+"family": "henry",
+"KH": [
+2.5
+],
+"caption": "Henry's Law: p is proportional to mole fraction x"
+},
+"The Henry's law constant (KH) depends on the nature of the gas and the solvent.": {
+"family": "henry",
+"KH": [
+1.4,
+4.3
+],
+"caption": "Henry's constant KH depends on the nature of the gas"
+},
+"Higher KH values at a given pressure indicate lower solubility for that specific gas.": {
+"family": "henry",
+"KH": [
+1.0,
+5.0
+],
+"caption": "Higher KH values indicate lower gas solubility"
+},
+"To increase CO2 solubility in soda, bottles are sealed under high pressure.": {
+"family": "henry",
+"KH": [
+1.6
+],
+"caption": "Sealing soda under high pressure to increase CO2 solubility"
+},
+"The reduction in vapour pressure (Δp) is proportional to the mole fraction of the non-volatile solute.": {
+"family": "vplower",
+"p0": 23.8,
+"x2": 0.05,
+"w2": 5,
+"w1": 100,
+"M1": 18.02,
+"caption": "VP reduction proportional to solute mole fraction"
+},
+"In a solution with a non-volatile solute, the total vapour pressure is due only to the solvent.": {
+"family": "vplower",
+"p0": 31.8,
+"x2": 0.1,
+"w2": 10,
+"w1": 90,
+"M1": 18.02,
+"caption": "Total VP of solution with non-volatile solute"
+},
+"Ideal solutions obey Raoult’s law over the entire concentration range with zero enthalpy and volume change.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 40,
+"deviation": "ideal",
+"caption": "Ideal solution obeying Raoult's Law"
+},
+"Positive deviation occurs when A-B interactions are weaker than A-A or B-B; vapour pressure exceeds predictions.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 60,
+"deviation": "positive",
+"caption": "Positive deviation: VP exceeds Raoult's prediction"
+},
+"Relative Lowering of Vapour Pressure (RLVP) equals the mole fraction of the non-volatile solute.": {
+"family": "vplower",
+"p0": 23.8,
+"x2": 0.02,
+"w2": 2,
+"w1": 100,
+"M1": 18.02,
+"caption": "RLVP equals mole fraction of non-volatile solute"
+},
+"Molar mass of a non-volatile solute can be calculated by measuring the lowering of vapour pressure.": {
+"family": "vplower",
+"p0": 23.8,
+"x2": 0.015,
+"w2": 10,
+"w1": 100,
+"M1": 18.02,
+"caption": "Calculating molar mass from vapour pressure lowering"
+},
+"Boiling point of a solution is always higher than the pure solvent due to lower vapour pressure.": {
+"family": "vpcurves",
+"molality": 1,
+"Kb": 0.52,
+"Kf": 1.86,
+"i": 1,
+"caption": "Boiling point of solution is higher than pure solvent"
+},
+"Osmotic pressure measurement is the best method for determining the molar mass of polymers and proteins.": {
+"family": "osmosis",
+"C": 0.01,
+"T": 310,
+"caption": "Osmotic pressure used to find molar mass of polymers"
+},
+"Isotonic solutions have equal osmotic pressure at the same temperature; no net osmosis occurs between them.": {
+"family": "tonicity",
+"kind": "isotonic",
+"caption": "Isotonic solutions: Equal osmotic pressure"
+},
+"Blood cells are isotonic with 0.9% (m/v) sodium chloride solution; they shrink in hypertonic saline.": {
+"family": "tonicity",
+"kind": "hypertonic",
+"caption": "Blood cells shrinking in hypertonic saline solution"
+},
+"Reverse osmosis occurs when pressure greater than osmotic pressure is applied to the solution side.": {
+"family": "revosmosis",
+"pi_bar": 25,
+"P_bar": 40,
+"caption": "Reverse osmosis: P > π reverses solvent flow"
+},
+"Reverse osmosis is used for desalination of sea water to produce fresh drinking water.": {
+"family": "revosmosis",
+"pi_bar": 26,
+"P_bar": 55,
+"caption": "Desalination of sea water via reverse osmosis"
+},
+"Abnormal molar mass occurs when solutes associate or dissociate in a solvent, changing particle count.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 1,
+"solute": "KCl",
+"caption": "Abnormal molar mass due to solute dissociation"
+},
+"Dissociation (e.g., KCl in water) increases the number of particles, leading to higher-than-expected colligative properties.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 1,
+"solute": "KCl",
+"caption": "Dissociation of KCl increases particle count"
+},
+"The van’t Hoff factor (i) accounts for the extent of dissociation or association in a solution.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 0.8,
+"solute": "Electrolyte",
+"caption": "van't Hoff factor i accounts for dissociation extent"
+},
+"For dissociation, i > 1 (e.g., i for NaCl is nearly 2); for association, i < 1.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 0.9,
+"solute": "NaCl",
+"caption": "For NaCl dissociation, i is nearly 2"
+},
+"In dilute solutions, strong electrolytes like K2SO4 approach an i value of 3.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 3,
+"alpha": 1,
+"solute": "K2SO4",
+"caption": "K2SO4 approach an i value of 3 in dilute solution"
+},
+"Degree of dissociation (α) is calculated as (i - 1) / (n - 1), where n is ion count.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 0.75,
+"solute": "HA",
+"caption": "Degree of dissociation alpha calculated from i"
+},
+"Low dielectric constant solvents promote the association of polar solutes like benzoic acid into dimers.": {
+"family": "vanthoff",
+"kind": "association",
+"n": 2,
+"alpha": 1,
+"solute": "Benzoic Acid",
+"caption": "Association of benzoic acid into dimers (i < 1)"
+},
+"Negative deviation occurs when A-B interactions are stronger (e.g., H-bonding); vapour pressure is lower than predicted.": {
+"family": "graph",
+"x": {
+"label": "x_2",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "P (kPa)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "26.7*(1-x)-4*x*(1-x)",
+"label": "p_1"
+},
+{
+"fn": "34.7*x-6*x*(1-x)",
+"label": "p_2"
+},
+{
+"fn": "26.7+8*x-10*x*(1-x)",
+"label": "P_total"
+},
+{
+"fn": "26.7+8*x",
+"label": "Ideal P"
+}
+],
+"caption": "Negative Deviation: Chloroform-Acetone Mixture"
+},
+"Raoult’s Law is a special case of Henry’s Law where the proportionality constant equals pure vapour pressure.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 40,
+"deviation": "ideal"
+},
+"Edema: Swelling in people with high salt intake is caused by water retention in tissue via osmosis.": {
+"family": "tonicity",
+"kind": "hypotonic"
+},
+"In biological systems, osmosis drives water movement through cell membranes to maintain internal pressure.": {
+"family": "tonicity",
+"kind": "isotonic"
+},
+"Experimental molar mass is lower than theoretical for dissociation and higher than theoretical for association.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 1,
+"solute": "NaCl"
+},
+"Factor i = (Normal molar mass) / (Abnormal molar mass) based on experimental measurements.": {
+"family": "vanthoff",
+"kind": "association",
+"n": 2,
+"alpha": 1,
+"solute": "CH3COOH"
+},
+"Factor i = (Observed colligative property) / (Calculated colligative property) assuming no association/dissociation.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 3,
+"alpha": 1,
+"solute": "K2SO4"
+},
+"Factor i = (Total moles of particles after association or dissociation) / (Moles of particles before).": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 0.7,
+"solute": "KCl"
+},
+"The van’t Hoff factor is used to modify the equations for all four colligative properties.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 1,
+"solute": "NaCl"
+},
+"Degree of association is calculated by relating i to the fraction of molecules that dimerize or polymerize.": {
+"family": "vanthoff",
+"kind": "association",
+"n": 2,
+"alpha": 0.8,
+"solute": "Acid"
+},
+"Freezing point depression data is used to calculate the percentage association of acids in non-polar solvents.": {
+"family": "vanthoff",
+"kind": "association",
+"n": 2,
+"alpha": 0.9,
+"solute": "RCOOH"
+},
+"The dissociation constant (Ka) of a weak acid can be found using the van’t Hoff factor.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 0.1,
+"solute": "HA"
+},
+"Modified Depression of Freezing Point: ΔTf = i * Kf * m.": {
+"family": "vpcurves",
+"molality": 1.0,
+"Kb": 0.52,
+"Kf": 1.86,
+"i": 2.0
+},
+"Calculations involving electrolytes in JEE/NEET must always include 'i' to find correct osmotic or boiling values.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 4,
+"alpha": 1,
+"solute": "AlCl3"
+},
+"The magnitude of vapour pressure lowering depends on the number of solute particles, not their chemical nature.": {
+"family": "vanthoff",
+"kind": "dissociation",
+"n": 2,
+"alpha": 1,
+"solute": "NaCl",
+"caption": "Van't Hoff factor (i) and particle count in solution"
+},
+"Azeotropes are binary mixtures that boil at a constant temperature without change in liquid or vapour composition.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 80,
+"deviation": "positive",
+"caption": "Positive deviation from Raoult's Law (Azeotrope)"
+},
+"Adding a solute lowers the solvent's freezing point because it lowers the liquid's vapour pressure curve.": {
+"family": "vpcurves",
+"molality": 1,
+"Kb": 0.52,
+"Kf": 1.86,
+"i": 1,
+"caption": "Freezing point lowering by non-volatile solute"
+},
+"Depression of freezing point (ΔTf) is proportional to molality; the constant (Kf) is the cryoscopic constant.": {
+"family": "vpcurves",
+"molality": 1.5,
+"Kb": 0.52,
+"Kf": 1.86,
+"i": 1,
+"caption": "Freezing point depression (ΔTf) vs molality"
+},
+"Ethylene glycol is used as antifreeze to lower the freezing point of water in car radiators.": {
+"family": "vpcurves",
+"molality": 5,
+"Kb": 0.52,
+"Kf": 1.86,
+"i": 1,
+"caption": "Ethylene glycol antifreeze in water for car radiators"
+},
+"Semi-permeable membranes (like cellulose acetate) allow solvent passage but block larger solute molecules.": {
+"family": "osmosis",
+"C": 0.1,
+"T": 298,
+"caption": "Osmosis across a semi-permeable membrane"
+},
+"Unlike other colligative properties, osmotic pressure is measured at room temperature and uses molarity.": {
+"family": "osmosis",
+"C": 0.2,
+"T": 298,
+"caption": "Osmotic pressure (π) measurement at room temperature"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 65,
+"ideas": 48,
+"template_coverage_after": 0.707,
+"memo_reused": 44,
+"second_pass_added": 20,
+"memo_skipped_failed": 0
+},
+"why": {
+"Elevation of boiling point (ΔTb) is directly proportional to the molality (m) of the solute.": "Shows specific numeric Delta Tb value instead of proportionality concept.",
+"Adding a solute lowers the solvent's freezing point because it lowers the liquid's vapour pressure curve.": "Diagram shows boiling point elevation, not freezing point lowering.",
+"Depression of freezing point (ΔTf) is proportional to molality; the constant (Kf) is the cryoscopic constant.": "Diagram shows boiling point elevation, not freezing point depression.",
+"Modified Depression of Freezing Point: ΔTf = i * Kf * m.": "Shows boiling point elevation instead of freezing point depression.",
+"Equilibrium at the surface involves solvent molecules escaping and returning; non-volatile solutes hinder the escape.": "Shows boiling point curves instead of surface equilibrium.",
+"The magnitude of vapour pressure lowering depends on the number of solute particles, not their chemical nature.": "Shows numerical calculation bars instead of conceptual particle nature.",
+"For dilute solutions, RLVP can be simplified to moles of solute divided by moles of solvent.": "Shows numerical calculation bars instead of dilute solution mole ratio.",
+"Boiling point is the temperature where liquid vapour pressure equals the external atmospheric pressure.": "Shows Delta Tb = 0 K incorrectly for general boiling point.",
+"Freezing point is the temperature where the liquid and solid phases of the solvent have equal vapour pressure.": "Misleading formulas and axes for freezing point vapor pressure.",
+"Ethylene glycol is used as antifreeze to lower the freezing point of water in car radiators.": "Diagram shows boiling point elevation, not freezing point lowering.",
+"Semi-permeable membranes (like cellulose acetate) allow solvent passage but block larger solute molecules.": "Duplicate or incorrect diagram for semipermeable membrane osmotic pressure.",
+"Unlike other colligative properties, osmotic pressure is measured at room temperature and uses molarity.": "Duplicate or incorrect diagram for osmotic pressure molarity.",
+"Anoxia: Low blood oxygen levels at high altitudes lead to climbers feeling weak and mentally confused.": "Shows Henry's Law graph instead of anoxia description.",
+"Vapour pressure is the pressure of vapour in equilibrium with its liquid at a specific temperature.": "Shows boiling point elevation instead of pure vapour pressure.",
+"The vapour phase is always richer in the component that is more volatile (higher pure vapour pressure).": "Shows standard ideal solution graph instead of volatility comparison.",
+"Vapour phase mole fraction (y1) is calculated using partial pressure divided by total pressure.": "Shows general Raoult's law instead of mole fraction calculation.",
+"Distillation relies on the vapour being richer in the more volatile component than the boiling liquid.": "Shows standard ideal solution graph instead of distillation/enrichment.",
+"Colligative properties depend only on the number of solute particles relative to total particles, not identity.": "Wrong topic, shows boiling and freezing point shifts.",
+"The ebullioscopic constant (Kb) depends on the nature of the solvent and has units K kg/mol.": "Shows Delta Tb value instead of Kb definition and units."
+},
+"figplan": {
+"A solution is a homogeneous mixture where composition and properties are uniform throughout the entire volume.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"The component in largest quantity is the solvent; it determines the physical state of the solution.": "concept",
+"Binary solutions consist of two components; solutes can be solids, liquids, or gases in any solvent.": "concept",
+"Mass percentage (w/w) and volume percentage (v/v) are common units in industrial and engine coolant applications.": "concunits",
+"Mass by volume percentage (w/V) is the standard unit for concentrations in medicine and pharmacy.": "concept",
+"Parts per million (ppm) expresses trace solute quantities, typically used for pollutants in water or atmosphere.": "concunits",
+"Mole fraction (x) is the ratio of moles of one component to total moles in solution.": "concunits",
+"Molarity (M) measures moles per litre of solution; it changes with temperature due to volume expansion.": "concunits",
+"Molality (m) measures moles per kg of solvent; it is temperature-independent as mass remains constant.": "concunits",
+"Solubility is the maximum solute amount dissolvable in a specific solvent amount at a set temperature.": "web:https://commons.wikimedia.org/wiki/File:Crystals_ammonium_sulfate.jpg",
+"'Like dissolves like': Polar solutes dissolve in polar solvents; non-polar solutes dissolve in non-polar solvents.": "web:https://chem.libretexts.org/Courses/Western_Oregon_University/Chemistry_for_Health_Professions/09%3A_Solutions_and_Homeostasis/9.02%3A_Solubility_and_Like_Dissolves_Like",
+"Dissolution occurs when solute enters solvent; crystallization occurs when dissolved particles collide and precipitate out.": "web:https://commons.wikimedia.org/wiki/File:Sodium_chloride_dissolution.jpg",
+"Dynamic equilibrium is reached when the rates of dissolution and crystallization are equal.": "concept",
+"A saturated solution contains the maximum amount of solute possible at a given temperature and pressure.": "web:https://commons.wikimedia.org/wiki/File:Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg",
+"Temperature effect on solids: Solubility increases if dissolution is endothermic and decreases if it is exothermic.": "graph",
+"Pressure has no significant effect on solid-in-liquid solubility because solids and liquids are highly incompressible.": "concept",
+"Gas solubility in liquids increases with pressure as more gas particles strike the liquid surface.": "concept",
+"Henry’s Law: Partial pressure of gas in vapour phase (p) is proportional to its mole fraction (x).": "henry",
+"The Henry's law constant (KH) depends on the nature of the gas and the solvent.": "henry",
+"Higher KH values at a given pressure indicate lower solubility for that specific gas.": "henry",
+"KH increases with temperature, which explains why gases become less soluble in liquids as temperature rises.": "graph",
+"Aquatic species are more comfortable in cold water because dissolved oxygen concentration is higher.": "photo:fish in cold water",
+"To increase CO2 solubility in soda, bottles are sealed under high pressure.": "concept",
+"Scuba divers use Helium-diluted air to prevent high blood nitrogen levels and painful 'bends' during ascent.": "photo:scuba tank",
+"Anoxia: Low blood oxygen levels at high altitudes lead to climbers feeling weak and mentally confused.": "concept",
+"Vapour pressure is the pressure of vapour in equilibrium with its liquid at a specific temperature.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68768/index.cnxml",
+"Raoult’s Law: Partial vapour pressure of a volatile component equals its pure-state pressure times its mole fraction.": "raoult",
+"Total vapour pressure of a binary volatile mixture varies linearly with the mole fraction of either component.": "raoult",
+"Dalton's Law combines with Raoult's to find total pressure: p_total = p1_pure + (p2_pure - p1_pure)x2.": "raoult",
+"The vapour phase is always richer in the component that is more volatile (higher pure vapour pressure).": "concept",
+"Raoult’s Law is a special case of Henry’s Law where the proportionality constant equals pure vapour pressure.": "raoult",
+"Adding a non-volatile solute lowers the solvent's vapour pressure because solute molecules occupy surface sites.": "colligative",
+"The reduction in vapour pressure (Δp) is proportional to the mole fraction of the non-volatile solute.": "vplower",
+"In a solution with a non-volatile solute, the total vapour pressure is due only to the solvent.": "vplower",
+"Linear Plot: p1 vs x1 for an ideal solution passes through the origin and pure p1.": "graph",
+"Vapour phase mole fraction (y1) is calculated using partial pressure divided by total pressure.": "concept",
+"Distillation relies on the vapour being richer in the more volatile component than the boiling liquid.": "web:https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Misc/Distillation",
+"Equilibrium at the surface involves solvent molecules escaping and returning; non-volatile solutes hinder the escape.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"The magnitude of vapour pressure lowering depends on the number of solute particles, not their chemical nature.": "vanthoff",
+"Ideal solutions obey Raoult’s law over the entire concentration range with zero enthalpy and volume change.": "raoult",
+"Positive deviation occurs when A-B interactions are weaker than A-A or B-B; vapour pressure exceeds predictions.": "raoult",
+"Negative deviation occurs when A-B interactions are stronger (e.g., H-bonding); vapour pressure is lower than predicted.": "graph",
+"Azeotropes are binary mixtures that boil at a constant temperature without change in liquid or vapour composition.": "raoult",
+"Colligative properties depend only on the number of solute particles relative to total particles, not identity.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"Relative Lowering of Vapour Pressure (RLVP) equals the mole fraction of the non-volatile solute.": "vplower",
+"For dilute solutions, RLVP can be simplified to moles of solute divided by moles of solvent.": "concept",
+"Molar mass of a non-volatile solute can be calculated by measuring the lowering of vapour pressure.": "vplower",
+"Boiling point is the temperature where liquid vapour pressure equals the external atmospheric pressure.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68768/index.cnxml",
+"Boiling point of a solution is always higher than the pure solvent due to lower vapour pressure.": "vpcurves",
+"Elevation of boiling point (ΔTb) is directly proportional to the molality (m) of the solute.": "concept",
+"The ebullioscopic constant (Kb) depends on the nature of the solvent and has units K kg/mol.": "concept",
+"Freezing point is the temperature where the liquid and solid phases of the solvent have equal vapour pressure.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68769/index.cnxml",
+"Adding a solute lowers the solvent's freezing point because it lowers the liquid's vapour pressure curve.": "vpcurves",
+"Depression of freezing point (ΔTf) is proportional to molality; the constant (Kf) is the cryoscopic constant.": "vpcurves",
+"Ethylene glycol is used as antifreeze to lower the freezing point of water in car radiators.": "vpcurves",
+"Common salt (NaCl) or CaCl2 is used to clear snow-covered roads by depressing the freezing point.": "photo:salty road",
+"Kb and Kf can be derived using gas constant (R), molar mass, and enthalpy of vaporization/fusion.": "concept",
+"Osmosis is the spontaneous flow of solvent molecules through a semi-permeable membrane into the solution.": "osmosis",
+"Semi-permeable membranes (like cellulose acetate) allow solvent passage but block larger solute molecules.": "osmosis",
+"Osmotic pressure (Π) is the excess pressure required to stop the flow of solvent across the membrane.": "osmosis",
+"For dilute solutions, osmotic pressure follows Π = CRT, analogous to the ideal gas law.": "osmosis",
+"Osmotic pressure measurement is the best method for determining the molar mass of polymers and proteins.": "osmosis",
+"Unlike other colligative properties, osmotic pressure is measured at room temperature and uses molarity.": "osmosis",
+"Isotonic solutions have equal osmotic pressure at the same temperature; no net osmosis occurs between them.": "tonicity",
+"Blood cells are isotonic with 0.9% (m/v) sodium chloride solution; they shrink in hypertonic saline.": "concept",
+"Edema: Swelling in people with high salt intake is caused by water retention in tissue via osmosis.": "tonicity",
+"Preservation by salting or sugaring works by drawing water out of bacteria, preventing their growth.": "photo:salted meat",
+"Reverse osmosis occurs when pressure greater than osmotic pressure is applied to the solution side.": "revosmosis",
+"Reverse osmosis is used for desalination of sea water to produce fresh drinking water.": "concept",
+"In biological systems, osmosis drives water movement through cell membranes to maintain internal pressure.": "tonicity",
+"Abnormal molar mass occurs when solutes associate or dissociate in a solvent, changing particle count.": "vanthoff",
+"Dissociation (e.g., KCl in water) increases the number of particles, leading to higher-than-expected colligative properties.": "vanthoff",
+"Association (e.g., Acetic acid in benzene) reduces the number of particles via dimerization through hydrogen bonding.": "photo:acetic acid dimer",
+"Experimental molar mass is lower than theoretical for dissociation and higher than theoretical for association.": "vanthoff",
+"The van’t Hoff factor (i) accounts for the extent of dissociation or association in a solution.": "vanthoff",
+"Factor i = (Normal molar mass) / (Abnormal molar mass) based on experimental measurements.": "vanthoff",
+"Factor i = (Observed colligative property) / (Calculated colligative property) assuming no association/dissociation.": "vanthoff",
+"Factor i = (Total moles of particles after association or dissociation) / (Moles of particles before).": "vanthoff",
+"For dissociation, i > 1 (e.g., i for NaCl is nearly 2); for association, i < 1.": "vanthoff",
+"The van’t Hoff factor is used to modify the equations for all four colligative properties.": "vanthoff",
+"In dilute solutions, strong electrolytes like K2SO4 approach an i value of 3.": "vanthoff",
+"Degree of dissociation (α) is calculated as (i - 1) / (n - 1), where n is ion count.": "vanthoff",
+"Degree of association is calculated by relating i to the fraction of molecules that dimerize or polymerize.": "vanthoff",
+"The factor i for MgSO4 in water is less than 2 at finite concentrations due to ion-pairing.": "graph",
+"Low dielectric constant solvents promote the association of polar solutes like benzoic acid into dimers.": "vanthoff",
+"Freezing point depression data is used to calculate the percentage association of acids in non-polar solvents.": "vanthoff",
+"The dissociation constant (Ka) of a weak acid can be found using the van’t Hoff factor.": "vanthoff",
+"Modified Elevation of Boiling Point: ΔTb = i * Kb * m.": "colligative",
+"Modified Depression of Freezing Point: ΔTf = i * Kf * m.": "vpcurves",
+"Modified Osmotic Pressure: Π = i * CRT.": "osmosis",
+"The value of i approaches its theoretical maximum (e.g., 2 for NaCl) as the solution becomes infinitely dilute.": "graph",
+"Calculations involving electrolytes in JEE/NEET must always include 'i' to find correct osmotic or boiling values.": "vanthoff"
+},
+"sp_tried": {
+"A solution is a homogeneous mixture where composition and properties are uniform throughout the entire volume.": "c0a11a5503",
+"The component in largest quantity is the solvent; it determines the physical state of the solution.": "c0a11a5503",
+"Binary solutions consist of two components; solutes can be solids, liquids, or gases in any solvent.": "c0a11a5503",
+"Solubility is the maximum solute amount dissolvable in a specific solvent amount at a set temperature.": "c0a11a5503",
+"'Like dissolves like': Polar solutes dissolve in polar solvents; non-polar solutes dissolve in non-polar solvents.": "c0a11a5503",
+"Dissolution occurs when solute enters solvent; crystallization occurs when dissolved particles collide and precipitate out.": "c0a11a5503",
+"Dynamic equilibrium is reached when the rates of dissolution and crystallization are equal.": "c0a11a5503",
+"A saturated solution contains the maximum amount of solute possible at a given temperature and pressure.": "c0a11a5503",
+"Pressure has no significant effect on solid-in-liquid solubility because solids and liquids are highly incompressible.": "c0a11a5503",
+"Aquatic species are more comfortable in cold water because dissolved oxygen concentration is higher.": "c0a11a5503",
+"Scuba divers use Helium-diluted air to prevent high blood nitrogen levels and painful 'bends' during ascent.": "c0a11a5503",
+"Anoxia: Low blood oxygen levels at high altitudes lead to climbers feeling weak and mentally confused.": "c0a11a5503",
+"Vapour pressure is the pressure of vapour in equilibrium with its liquid at a specific temperature.": "c0a11a5503",
+"The vapour phase is always richer in the component that is more volatile (higher pure vapour pressure).": "c0a11a5503",
+"Vapour phase mole fraction (y1) is calculated using partial pressure divided by total pressure.": "c0a11a5503",
+"Distillation relies on the vapour being richer in the more volatile component than the boiling liquid.": "c0a11a5503",
+"Equilibrium at the surface involves solvent molecules escaping and returning; non-volatile solutes hinder the escape.": "c0a11a5503",
+"Colligative properties depend only on the number of solute particles relative to total particles, not identity.": "c0a11a5503",
+"For dilute solutions, RLVP can be simplified to moles of solute divided by moles of solvent.": "c0a11a5503",
+"Boiling point is the temperature where liquid vapour pressure equals the external atmospheric pressure.": "c0a11a5503",
+"Elevation of boiling point (ΔTb) is directly proportional to the molality (m) of the solute.": "c0a11a5503",
+"The ebullioscopic constant (Kb) depends on the nature of the solvent and has units K kg/mol.": "c0a11a5503",
+"Freezing point is the temperature where the liquid and solid phases of the solvent have equal vapour pressure.": "c0a11a5503",
+"Common salt (NaCl) or CaCl2 is used to clear snow-covered roads by depressing the freezing point.": "c0a11a5503",
+"Kb and Kf can be derived using gas constant (R), molar mass, and enthalpy of vaporization/fusion.": "c0a11a5503",
+"Preservation by salting or sugaring works by drawing water out of bacteria, preventing their growth.": "c0a11a5503",
+"Association (e.g., Acetic acid in benzene) reduces the number of particles via dimerization through hydrogen bonding.": "c0a11a5503"
+},
+"web": {
+"A solution is a homogeneous mixture where composition and properties are uniform throughout the entire volume.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_RaoultLaw.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_RaoultLaw.jpg",
+"title": "Colligative Properties. The presence of nonvolatile solutes lowers the vapor pressure of a solution by impeding the evaporation of solvent molecules. This figur",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"The component in largest quantity is the solvent; it determines the physical state of the solution.": null,
+"Binary solutions consist of two components; solutes can be solids, liquids, or gases in any solvent.": null,
+"Solubility is the maximum solute amount dissolvable in a specific solvent amount at a set temperature.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Crystals_ammonium_sulfate.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Runcyclexcski",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Crystals_ammonium_sulfate.jpg/330px-Crystals_ammonium_sulfate.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Crystals_ammonium_sulfate.jpg",
+"title": "Solubility: Crystals_ammonium_sulfate.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"'Like dissolves like': Polar solutes dissolve in polar solvents; non-polar solutes dissolve in non-polar solvents.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/Western_Oregon_University/Chemistry_for_Health_Professions/09%3A_Solutions_and_Homeostasis/9.02%3A_Solubility_and_Like_Dissolves_Like",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/510489/water_and_oil_don't_mix.png?revision=1&amp;size=bestfit&amp;width=824&amp;height=538",
+"big": "https://chem.libretexts.org/@api/deki/files/510489/water_and_oil_don't_mix.png?revision=1&amp;size=bestfit&amp;width=824&amp;height=538",
+"title": "9.02%3A_Solubility_and_Like_Dissolves_Like",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/510489/water_and_oil_don't_mix.png?revision=1&amp;size=bestfit&amp;width=824&amp;height=538",
+"total": 9.2
+},
+"Dissolution occurs when solute enters solvent; crystallization occurs when dissolved particles collide and precipitate out.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sodium_chloride_dissolution.jpg",
+"licence": "CC BY 3.0",
+"author": "Andy Schmitz",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Sodium_chloride_dissolution.jpg/330px-Sodium_chloride_dissolution.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Sodium_chloride_dissolution.jpg",
+"title": "Solubility: Sodium_chloride_dissolution.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Dynamic equilibrium is reached when the rates of dissolution and crystallization are equal.": null,
+"A saturated solution contains the maximum amount of solute possible at a given temperature and pressure.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Wolcect",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg/330px-Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/5/50/Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg",
+"title": "Crystals_of_monopotassium_glutamate_in_a_saturated_aqueous_solution.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Pressure has no significant effect on solid-in-liquid solubility because solids and liquids are highly incompressible.": null,
+"Anoxia: Low blood oxygen levels at high altitudes lead to climbers feeling weak and mentally confused.": null,
+"Vapour pressure is the pressure of vapour in equilibrium with its liquid at a specific temperature.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68768/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_03_VapPress1.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_03_VapPress1.jpg",
+"title": "Phase Transitions. In a closed container, dynamic equilibrium is reached when (a) the rate of molecules escaping from the liquid to become the gas (b) increases",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"The vapour phase is always richer in the component that is more volatile (higher pure vapour pressure).": null,
+"Vapour phase mole fraction (y1) is calculated using partial pressure divided by total pressure.": null,
+"Distillation relies on the vapour being richer in the more volatile component than the boiling liquid.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Misc/Distillation",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/85124/Image170.gif?revision=1&amp;size=bestfit&amp;width=482&amp;height=423",
+"big": "https://chem.libretexts.org/@api/deki/files/85124/Image170.gif?revision=1&amp;size=bestfit&amp;width=482&amp;height=423",
+"title": "Distillation",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/85124/Image170.gif?revision=1&amp;size=bestfit&amp;width=482&amp;height=423",
+"total": 7.8
+},
+"Equilibrium at the surface involves solvent molecules escaping and returning; non-volatile solutes hinder the escape.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_RaoultLaw.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_RaoultLaw.jpg",
+"title": "Colligative Properties. The presence of nonvolatile solutes lowers the vapor pressure of a solution by impeding the evaporation of solvent molecules. This figur",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Colligative properties depend only on the number of solute particles relative to total particles, not identity.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68783/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_phasediag.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_11_04_phasediag.jpg",
+"title": "Colligative Properties. Phase diagrams for a pure solvent (solid curves) and a solution formed by dissolving nonvolatile solute in the solvent (dashed curves). ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"For dilute solutions, RLVP can be simplified to moles of solute divided by moles of solvent.": null,
+"Boiling point is the temperature where liquid vapour pressure equals the external atmospheric pressure.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68768/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_03_VapPress2.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_03_VapPress2.jpg",
+"title": "Phase Transitions. The boiling points of liquids are the temperatures at which their equilibrium vapor pressures equal the pressure of the surrounding atmospher",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Elevation of boiling point (ΔTb) is directly proportional to the molality (m) of the solute.": null,
+"The ebullioscopic constant (Kb) depends on the nature of the solvent and has units K kg/mol.": null,
+"Freezing point is the temperature where the liquid and solid phases of the solvent have equal vapour pressure.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68769/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_04_PhaseDi.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_04_PhaseDi.jpg",
+"title": "Phase Diagrams. The physical state of a substance and its phase-transition temperatures are represented graphically in a phase diagram. A graph is shown where t",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Kb and Kf can be derived using gas constant (R), molar mass, and enthalpy of vaporization/fusion.": null
+}
+}

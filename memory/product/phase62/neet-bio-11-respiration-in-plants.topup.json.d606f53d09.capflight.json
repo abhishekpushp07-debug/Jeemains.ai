@@ -1,0 +1,44 @@
+{
+"specs": {
+"NCERT Figure 12.6 illustrates the metabolic interrelationships between fats, carbohydrates, and proteins during respiratory breakdown.": {
+"family": "amphibolic",
+"caption": "Metabolic interrelationships of fats, carbs, and proteins"
+},
+"For every ATP molecule produced by ATP synthase, four protons (4H+) pass through the F0 channel.": {
+"family": "chemiosmosis",
+"caption": "ATP synthesis driven by proton gradient (4H+ per ATP)"
+},
+"Glycolysis is a cytoplasmic sequence of ten distinct enzyme-controlled reactions that convert glucose into pyruvate.": {
+"family": "glycolysis",
+"caption": "Ten-step glycolytic sequence converting glucose to pyruvate"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 3,
+"ideas": 9,
+"template_coverage_after": 0.333
+},
+"why": {
+"Complete oxidation of one glucose molecule yields eight NADH + H+ and two FADH2 through glycolysis and Krebs cycle.": "Yield states 6 NADH, but card idea requires 8 NADH.",
+"A single glucose molecule yields exactly two molecules of ATP (or GTP) directly via TCA cycle substrate-level phosphorylation.": "Diagram shows full Krebs cycle instead of substrate-level phosphorylation.",
+"Figure 12.2 illustrates the two major anaerobic pathways: lactic acid fermentation and alcoholic fermentation.": "Diagram includes aerobic pathway instead of strictly two anaerobic pathways.",
+"In the fermentation pathway (Figure 12.2), 3-phosphoglyceric acid is eventually converted into phosphoenol pyruvic acid.": "Card title mentions fermentation, but diagram shows entire glycolysis pathway."
+},
+"figplan": {
+"The Respiratory Quotient for glucose is exactly 1.0 as 6 CO2 molecules are evolved per 6 O2 consumed.": "rq",
+"NCERT Figure 12.6 illustrates the metabolic interrelationships between fats, carbohydrates, and proteins during respiratory breakdown.": "amphibolic",
+"Mitochondrial ATP synthesis occurs via Complex V, with protons flowing from the intermembrane space through F0.": "chemiosmosis",
+"Two molecules of NADH are generated during the oxidative decarboxylation of two pyruvic acid molecules.": "cardface",
+"Complete oxidation of one glucose molecule yields eight NADH + H+ and two FADH2 through glycolysis and Krebs cycle.": "concept",
+"A single glucose molecule yields exactly two molecules of ATP (or GTP) directly via TCA cycle substrate-level phosphorylation.": "concept",
+"For every ATP molecule produced by ATP synthase, four protons (4H+) pass through the F0 channel.": "chemiosmosis",
+"Aerobic respiration, requiring oxygen for complete substrate oxidation, is the most prevalent form in higher organisms.": "concept",
+"Figure 12.2 illustrates the two major anaerobic pathways: lactic acid fermentation and alcoholic fermentation.": "concept",
+"In the fermentation pathway (Figure 12.2), 3-phosphoglyceric acid is eventually converted into phosphoenol pyruvic acid.": "concept",
+"Glycolysis is a cytoplasmic sequence of ten distinct enzyme-controlled reactions that convert glucose into pyruvate.": "glycolysis",
+"Plants perform gaseous exchange for respiration, requiring an intake of O2 and releasing CO2.": "concept"
+}
+}

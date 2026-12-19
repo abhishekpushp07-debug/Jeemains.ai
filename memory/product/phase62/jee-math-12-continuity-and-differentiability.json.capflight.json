@@ -1,0 +1,873 @@
+{
+"specs": {
+"Informal check: A function is continuous if its graph is drawn without lifting the pen.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "v",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "2*x",
+"label": "v = 2t"
+}
+],
+"caption": "A continuous graph drawn without lifting the pen"
+},
+"The constant function $f(x) = k$ is continuous at every real number.": {
+"family": "fplot",
+"f": "5",
+"x": [
+-2,
+5
+],
+"caption": "Constant function f(x) = 5 is continuous"
+},
+"The identity function $f(x) = x$ is continuous at every real number.": {
+"family": "fplot",
+"f": "x",
+"x": [
+-2,
+5
+],
+"caption": "Identity function f(x) = x is continuous"
+},
+"Continuity of $|x|$ at $x=0$: LHL and RHL are both $0$, matching $f(0)$.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0,
+"caption": "Continuity of f(x) = |x| at x = 0"
+},
+"Continuity on closed interval $[a, b]$ includes right-continuity at $a$ and left-continuity at $b$.": {
+"family": "numline",
+"intervals": [
+[
+2,
+5,
+"[]"
+]
+],
+"inequality": "2 ≤ x ≤ 5",
+"caption": "Continuity on the closed interval [2, 5]"
+},
+"Every polynomial function is continuous across the entire set of real numbers.": {
+"family": "fplot",
+"f": "x**2 - 4*x + 3",
+"x": [
+-1,
+5
+],
+"caption": "Continuous polynomial function f(x) = x^2 - 4x + 3"
+},
+"Signum function is discontinuous at $x=0$ because LHL ($-1$) $\\neq$ RHL ($1$).": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": null,
+"caption": "Jump discontinuity of signum function at x = 0"
+},
+"For piecewise functions, always check continuity at the 'joining' points of the sub-domains.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 1,
+"at": 1,
+"caption": "Checking continuity at the joining point x = 1"
+},
+"Continuity does not imply differentiability; $|x|$ is continuous but not differentiable at $x=0$.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0,
+"caption": "|x| is continuous but not differentiable at x = 0"
+},
+"Geometric meaning: Differentiability at a point implies the existence of a unique, non-vertical tangent.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Unique non-vertical tangent at a differentiable point"
+},
+"A 'sharp corner' or cusp on a graph indicates non-differentiability at that point.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 4
+},
+"curves": [
+{
+"fn": "abs(x-2)",
+"label": "y = |x - 2|"
+}
+],
+"caption": "Sharp corner at x = 2 indicating non-differentiability"
+},
+"When simplifying $\\sin^{-1}(\\sin \\theta)$, the result is $\\theta$ only within the principal value branch.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.5,
+"caption": "Principal value branch of arcsin(x)"
+},
+"Use implicit differentiation to find the slope of curves like $x^2 + y^2 = a^2$.": {
+"family": "tangent",
+"f": "sqrt(25 - x**2)",
+"x0": 3,
+"normal": false,
+"caption": "Tangent to circle x^2 + y^2 = 25 at x = 3"
+},
+"Domain of $f'$ can be smaller than domain of $f$ (e.g., endpoints of $\\sin^{-1} x$).": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"()"
+]
+],
+"inequality": "-1 < x < 1",
+"caption": "Domain of derivative of arcsin(x)"
+},
+"Differentiability on $(a, b)$ means being differentiable at every point in the open interval.": {
+"family": "numline",
+"intervals": [
+[
+2,
+5,
+"()"
+]
+],
+"inequality": "2 < x < 5",
+"caption": "Differentiability on the open interval (2, 5)"
+},
+"Exponential functions $y = b^x$ ($b>1$) grow faster than any polynomial function $x^n$.": {
+"family": "fplot",
+"f": [
+"exp(x)",
+"x**3"
+],
+"x": [
+0,
+5
+],
+"caption": "Exponential e^x growing faster than polynomial x^3"
+},
+"The graph of $y = b^x$ always passes through the point $(0, 1)$.": {
+"family": "fplot",
+"f": "2**x",
+"x": [
+-2,
+2
+],
+"caption": "Exponential graph y = 2^x passing through (0, 1)"
+},
+"Natural exponential base $e$ is a number between $2$ and $3$.": {
+"family": "fplot",
+"f": "exp(x)",
+"x": [
+-1,
+2
+],
+"caption": "Graph of natural exponential function y = e^x"
+},
+"Graphs of $y = e^x$ and $y = \\log_e x$ are reflections across the line $y = x$.": {
+"family": "fplot",
+"f": [
+"exp(x)",
+"log(x)",
+"x"
+],
+"x": [
+0.1,
+4
+],
+"caption": "Reflection of e^x and ln x across y = x"
+},
+"Differentiating $x^x$: Take $\\log y = x \\log x$ to find $y' = x^x(1 + \\log x)$.": {
+"family": "fplot",
+"f": "x**x",
+"x": [
+0.1,
+2
+],
+"caption": "Graph of the function f(x) = x^x"
+},
+"Second derivative of $y = A \\sin x + B \\cos x$ leads to $d^2y/dx^2 + y = 0$.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Solution y = sin x satisfying d^2y/dx^2 + y = 0"
+},
+"Example: If $y=x^{20}$, $y'=20x^{19}$ and $y''=380x^{18}$.": {
+"family": "fplot",
+"f": "x**20",
+"x": [
+-1.1,
+1.1
+],
+"caption": "Power function f(x) = x^20"
+},
+"Function $f$ is continuous at $c$ if limit exists and equals the function value $f(c)$.": {
+"family": "piecewise",
+"left": "x+1",
+"right": "x+1",
+"a": 1,
+"at": 2
+},
+"Left-hand limit (LHL) and Right-hand limit (RHL) must coincide for the limit to exist.": {
+"family": "piecewise",
+"left": "x**2",
+"right": "x**2",
+"a": 2,
+"at": 4
+},
+"Continuity requires three conditions: $f(c)$ is defined, limit exists at $c$, and they are equal.": {
+"family": "piecewise",
+"left": "sin(x)",
+"right": "sin(x)",
+"a": 0,
+"at": 0
+},
+"Point of discontinuity: Any point in the domain where the function fails to be continuous.": {
+"family": "piecewise",
+"left": "x",
+"right": "x+1",
+"a": 1,
+"at": null
+},
+"A function is 'continuous' if it is continuous at every point in its domain.": {
+"family": "piecewise",
+"left": "x**2",
+"right": "x**2",
+"a": 1,
+"at": 1
+},
+"At domain endpoints, we only check the one-sided limit that stays within the domain.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≥ 0"
+},
+"Algebra Theorem: If $f, g$ are continuous at $c$, then $f+g$ and $f-g$ are continuous.": {
+"family": "piecewise",
+"left": "2*x",
+"right": "2*x",
+"a": 1,
+"at": 2
+},
+"Algebra Theorem: Product $f \\cdot g$ and scalar multiple $kf$ preserve continuity at $c$.": {
+"family": "piecewise",
+"left": "3*x",
+"right": "3*x",
+"a": 1,
+"at": 3
+},
+"Quotient $f/g$ is continuous at $c$ provided the denominator $g(c) \\neq 0$.": {
+"family": "piecewise",
+"left": "1/x",
+"right": "1/x",
+"a": 1,
+"at": 1
+},
+"Sine and Cosine functions are continuous for all real values of $x$.": {
+"family": "piecewise",
+"left": "sin(x)",
+"right": "sin(x)",
+"a": 0,
+"at": 0
+},
+"$\\tan x$ is continuous except at odd multiples of $\\pi/2$ where it is undefined.": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 1,
+"C": 0
+},
+"Composite Function Theorem: If $g$ is continuous at $c$ and $f$ at $g(c)$, then $f \\circ g$ is continuous.": {
+"family": "mapping",
+"A": [
+1
+],
+"B": [
+2,
+3
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+3
+]
+]
+},
+"Continuity of $\\sin(x^2)$: Since $\\sin x$ and $x^2$ are continuous, their composition is continuous.": {
+"family": "piecewise",
+"left": "sin(x**2)",
+"right": "sin(x**2)",
+"a": 0,
+"at": 0
+},
+"Continuity of $|1 - x + |x||$: Successive compositions of continuous functions remain continuous.": {
+"family": "piecewise",
+"left": "abs(1-x+abs(x))",
+"right": "abs(1-x+abs(x))",
+"a": 0,
+"at": 1
+},
+"The Greatest Integer Function $[x]$ is discontinuous at every integer point.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 2,
+"at": null
+},
+"A function with a 'hole' at $x=c$ has a removable discontinuity.": {
+"family": "piecewise",
+"left": "x+1",
+"right": "x+1",
+"a": 1,
+"at": 3
+},
+"If $\\lim_{x \\to c} f(x)$ exists but $\\neq f(c)$, it is an isolated point discontinuity.": {
+"family": "piecewise",
+"left": "x",
+"right": "x",
+"a": 1,
+"at": 2
+},
+"Product of continuous and discontinuous functions can be continuous (e.g., $x \\cdot \\text{sgn}(x)$ at $0$).": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": 0
+},
+"Continuity of $\\sqrt{x}$ is only defined for $x \\ge 0$ in the real domain.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≥ 0"
+},
+"Derivative at $c$: $\\lim_{h \\to 0} [f(c+h) - f(c)]/h$ if the limit exists.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false
+},
+"Differentiability implies continuity: If $f$ is differentiable at $c$, it must be continuous there.": {
+"family": "piecewise",
+"left": "x**2",
+"right": "2*x-1",
+"a": 1,
+"at": 1
+},
+"Chain Rule: Derivative of $f(g(x))$ is $f'(g(x)) \\cdot g'(x)$.": {
+"family": "tangent",
+"f": "sin(x**2)",
+"x0": 1,
+"normal": false
+},
+"Example: $d/dx(y^2) = 2y(dy/dx)$ is a fundamental step in implicit differentiation.": {
+"family": "tangent",
+"f": "sqrt(4-x**2)",
+"x0": 1,
+"normal": false
+},
+"Derivative of $\\sin^{-1} x$ is $1/\\sqrt{1-x^2}$ for $x \\in (-1, 1)$.": {
+"family": "tangent",
+"f": "asin(x)",
+"x0": 0.5,
+"normal": false
+},
+"Derivative of $\\cos^{-1} x$ is $-1/\\sqrt{1-x^2}$ for $x \\in (-1, 1)$.": {
+"family": "tangent",
+"f": "acos(x)",
+"x0": 0.5,
+"normal": false
+},
+"Derivative of $\\tan^{-1} x$ is $1/(1+x^2)$ for all $x \\in \\mathbb{R}$.": {
+"family": "tangent",
+"f": "atan(x)",
+"x0": 1,
+"normal": false
+},
+"Derivative of $\\cot^{-1} x$ is $-1/(1+x^2)$ for all $x \\in \\mathbb{R}$.": {
+"family": "tangent",
+"f": "pi/2-atan(x)",
+"x0": 1,
+"normal": false
+},
+"Derivative of $\\sec^{-1} x$ is $1/(|x|\\sqrt{x^2-1})$ for $|x| > 1$.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1"
+},
+"Derivative of $\\csc^{-1} x$ is $-1/(|x|\\sqrt{x^2-1})$ for $|x| > 1$.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|x| ≥ 1"
+},
+"Trigonometric substitution simplifies inverse trig derivatives (e.g., $x = \\tan \\theta$ for $2x/(1+x^2)$).": {
+"family": "invtrig",
+"fn": "atan",
+"x": 1
+},
+"Standard result: $\\sin^{-1} x + \\cos^{-1} x = \\pi/2$, so their derivatives sum to zero.": {
+"family": "tangent",
+"f": "asin(x)+acos(x)",
+"x0": 0.5,
+"normal": false
+},
+"Domain of log function is $(0, \\infty)$; you cannot take log of non-positive numbers.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x > 0"
+},
+"Logarithm is extremely useful for differentiating functions with multiple factors in product/quotient.": {
+"family": "fplot",
+"f": "(x-1)*(x-2)/(x-3)",
+"x": [
+3.5,
+6
+]
+},
+"To differentiate $y = u + v$, differentiate $u$ and $v$ separately; $\\log(u+v)$ is not $\\log u + \\log v$.": {
+"family": "fplot",
+"f": [
+"log(x+2)",
+"log(x)+log(2)"
+],
+"x": [
+1,
+5
+]
+},
+"For $y = f_1(x) f_2(x) ... f_n(x)$, $\\log y$ transforms product into a summation.": {
+"family": "fplot",
+"f": "x*(x+1)*(x+2)",
+"x": [
+0,
+2
+]
+},
+"Logarithmic differentiation of $\\sqrt{(x-1)(x-2)/(x-3)}$ uses $\\frac{1}{2}$ power coefficient.": {
+"family": "fplot",
+"f": "sqrt((x-1)*(x-2)/(x-3))",
+"x": [
+3.1,
+6
+]
+},
+"Always verify that the function is positive before taking the log in the domain.": {
+"family": "numline",
+"intervals": [
+[
+1,
+2,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "(x-1)(x-2)/(x-3) > 0"
+},
+"Final $dy/dx$ must substitute back the original expression for $y$.": {
+"family": "tangent",
+"f": "x**x",
+"x0": 1,
+"normal": false
+},
+"Parametric form: $x = f(t)$ and $y = g(t)$ where $t$ is the parameter.": {
+"family": "fplot",
+"f": "sin(x)",
+"x": [
+0,
+6.28
+]
+},
+"Sum of a continuous and a discontinuous function is always a discontinuous function.": {
+"family": "piecewise",
+"left": "x",
+"right": "x+1",
+"a": 1,
+"at": 1
+},
+"Leibniz notation for Chain Rule: $dy/dx = (dy/du) \\cdot (du/dx)$.": {
+"family": "tangent",
+"f": "sin(x**2)",
+"x0": 1,
+"normal": false
+},
+"Treat $y$ as a function of $x$ ($y(x)$) when applying the chain rule implicitly.": {
+"family": "mapping",
+"A": [
+"x"
+],
+"B": [
+"y(x)"
+],
+"pairs": [
+[
+"x",
+"y(x)"
+]
+]
+},
+"Implicit derivative of $xy$: Use product rule to get $y + x(dy/dx)$.": {
+"family": "tangent",
+"f": "1/x",
+"x0": 1,
+"normal": false
+},
+"Domain of $b^x$ is all real numbers $\\mathbb{R}$; Range is all positive reals $(0, \\infty)$.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"( )"
+]
+],
+"inequality": "y > 0"
+},
+"Logarithm $\\log_b a = x$ is defined as the inverse of $b^x = a$.": {
+"family": "fplot",
+"f": [
+"exp(x)",
+"log(x)",
+"x"
+],
+"x": [
+0.1,
+4
+]
+},
+"Derivatives: $d/dx(e^x) = e^x$ and $d/dx(\\log x) = 1/x$.": {
+"family": "tangent",
+"f": "exp(x)",
+"x0": 0,
+"normal": false
+},
+"Derivative of $a^x$ is $a^x \\log a$ (derived using $a^x = e^{x \\log a}$).": {
+"family": "tangent",
+"f": "2**x",
+"x0": 0,
+"normal": false
+},
+"Key step: $d/dx(\\log y) = (1/y) \\cdot (dy/dx)$.": {
+"family": "tangent",
+"f": "log(x)",
+"x0": 1,
+"normal": false
+},
+"Derivative $dy/dx = (dy/dt) / (dx/dt)$, provided $dx/dt \\neq 0$.": {
+"family": "rates",
+"shape": "circle",
+"x": 3,
+"dxdt": 4,
+"y": 4,
+"dydt": -3
+},
+"Parameter $t$ is often an angle $\\theta$ or time; $dy/dx$ is found without eliminating $t$.": {
+"family": "tangent",
+"f": "sqrt(1-x**2)",
+"x0": 0.707,
+"normal": false
+},
+"Second derivative test preparation: Finding where $f''(x)$ is zero or defined.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+]
+}
+},
+"report": {
+"template_planned": 31,
+"spec_written": 30,
+"code_ok": 30,
+"judged_ok": 73,
+"ideas": 92,
+"template_coverage_after": 0.793,
+"memo_reused": 0,
+"second_pass_added": 51,
+"memo_skipped_failed": 0
+},
+"why": {
+"At domain endpoints, we only check the one-sided limit that stays within the domain.": "Domain interval mismatch between title text [0, inf) and number line.",
+"$\\tan x$ is continuous except at odd multiples of $\\pi/2$ where it is undefined.": "Incorrect tangent curve branches crossing asymptotes and incorrect period.",
+"Composite Function Theorem: If $g$ is continuous at $c$ and $f$ at $g(c)$, then $f \\circ g$ is continuous.": "Diagram shows a generic bijection mapping instead of composite function theorem.",
+"Implicit derivative of $xy$: Use product rule to get $y + x(dy/dx)$.": "Shows rectangular hyperbola instead of implicit xy derivative product rule.",
+"Domain of $b^x$ is all real numbers $\\mathbb{R}$; Range is all positive reals $(0, \\infty)$.": "Shows generic Venn diagram instead of exponential function domain and range.",
+"Logarithm $\\log_b a = x$ is defined as the inverse of $b^x = a$.": "Incorrect representation of log and exp curves and roots.",
+"Derivatives: $d/dx(e^x) = e^x$ and $d/dx(\\log x) = 1/x$.": "Shows exponential curve instead of log derivative properties.",
+"Logarithmic differentiation: Take natural log of both sides before differentiating to simplify products/powers.": "Graph shows polynomial roots, not logarithmic differentiation.",
+"Method for $y = f(x)^{g(x)}$: $\\log y = g(x) \\log f(x)$, then use chain rule.": "Graph shows a polynomial wave, not variable exponent function.",
+"Derivative of $a^x$ is $a^x \\log a$ (derived using $a^x = e^{x \\log a}$).": "Shows derivative values incorrect for a^x definition.",
+"Key step: $d/dx(\\log y) = (1/y) \\cdot (dy/dx)$.": "Incorrect tangent equation and curve for d/dx(log y).",
+"Derivative $dy/dx = (dy/dt) / (dx/dt)$, provided $dx/dt \\neq 0$.": "Shows related rates instead of parametric derivative formula.",
+"Parameter $t$ is often an angle $\\theta$ or time; $dy/dx$ is found without eliminating $t$.": "Shows tangent line and slope instead of angle/time parameter.",
+"Second order derivative is the derivative of the first derivative: $d/dx(dy/dx)$.": "Shows tangent line instead of second order derivative.",
+"Higher order derivatives are defined by repeatedly differentiating the previous derivative.": "Shows tangent line instead of higher order derivatives definition.",
+"For parametric functions, $d^2y/dx^2 = [d/dt(dy/dx)] / (dx/dt)$; do not just divide second derivatives.": "Shows related rates instead of second order parametric derivative.",
+"Second derivative test preparation: Finding where $f''(x)$ is zero or defined.": "Shows first derivative test instead of second derivative test preparation."
+},
+"figplan": {
+"Function $f$ is continuous at $c$ if limit exists and equals the function value $f(c)$.": "piecewise",
+"Informal check: A function is continuous if its graph is drawn without lifting the pen.": "graph",
+"Left-hand limit (LHL) and Right-hand limit (RHL) must coincide for the limit to exist.": "piecewise",
+"Continuity requires three conditions: $f(c)$ is defined, limit exists at $c$, and they are equal.": "piecewise",
+"Point of discontinuity: Any point in the domain where the function fails to be continuous.": "piecewise",
+"The constant function $f(x) = k$ is continuous at every real number.": "fplot",
+"The identity function $f(x) = x$ is continuous at every real number.": "fplot",
+"Continuity of $|x|$ at $x=0$: LHL and RHL are both $0$, matching $f(0)$.": "piecewise",
+"A function is 'continuous' if it is continuous at every point in its domain.": "piecewise",
+"Continuity on closed interval $[a, b]$ includes right-continuity at $a$ and left-continuity at $b$.": "numline",
+"At domain endpoints, we only check the one-sided limit that stays within the domain.": "numline",
+"Every polynomial function is continuous across the entire set of real numbers.": "fplot",
+"Algebra Theorem: If $f, g$ are continuous at $c$, then $f+g$ and $f-g$ are continuous.": "piecewise",
+"Algebra Theorem: Product $f \\cdot g$ and scalar multiple $kf$ preserve continuity at $c$.": "piecewise",
+"Quotient $f/g$ is continuous at $c$ provided the denominator $g(c) \\neq 0$.": "piecewise",
+"Rational functions $P(x)/Q(x)$ are continuous everywhere except where the denominator $Q(x) = 0$.": "concept",
+"Sine and Cosine functions are continuous for all real values of $x$.": "piecewise",
+"$\\tan x$ is continuous except at odd multiples of $\\pi/2$ where it is undefined.": "trigplot",
+"Composite Function Theorem: If $g$ is continuous at $c$ and $f$ at $g(c)$, then $f \\circ g$ is continuous.": "mapping",
+"Continuity of $\\sin(x^2)$: Since $\\sin x$ and $x^2$ are continuous, their composition is continuous.": "piecewise",
+"Continuity of $|1 - x + |x||$: Successive compositions of continuous functions remain continuous.": "piecewise",
+"The Greatest Integer Function $[x]$ is discontinuous at every integer point.": "piecewise",
+"Signum function is discontinuous at $x=0$ because LHL ($-1$) $\\neq$ RHL ($1$).": "piecewise",
+"A function with a 'hole' at $x=c$ has a removable discontinuity.": "piecewise",
+"If $\\lim_{x \\to c} f(x)$ exists but $\\neq f(c)$, it is an isolated point discontinuity.": "piecewise",
+"Sum of a continuous and a discontinuous function is always a discontinuous function.": "piecewise",
+"Product of continuous and discontinuous functions can be continuous (e.g., $x \\cdot \\text{sgn}(x)$ at $0$).": "piecewise",
+"Continuity of $\\sqrt{x}$ is only defined for $x \\ge 0$ in the real domain.": "numline",
+"For piecewise functions, always check continuity at the 'joining' points of the sub-domains.": "piecewise",
+"Derivative at $c$: $\\lim_{h \\to 0} [f(c+h) - f(c)]/h$ if the limit exists.": "tangent",
+"Differentiability implies continuity: If $f$ is differentiable at $c$, it must be continuous there.": "piecewise",
+"Continuity does not imply differentiability; $|x|$ is continuous but not differentiable at $x=0$.": "piecewise",
+"Geometric meaning: Differentiability at a point implies the existence of a unique, non-vertical tangent.": "tangent",
+"LHD and RHD must be finite and equal for $f'(c)$ to exist.": "concept",
+"A 'sharp corner' or cusp on a graph indicates non-differentiability at that point.": "graph",
+"Chain Rule: Derivative of $f(g(x))$ is $f'(g(x)) \\cdot g'(x)$.": "tangent",
+"Leibniz notation for Chain Rule: $dy/dx = (dy/du) \\cdot (du/dx)$.": "tangent",
+"Chain Rule for multiple layers: Differentiate outer functions first, moving sequentially to the inner.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"Implicit differentiation: Differentiate both sides of $f(x, y) = 0$ with respect to $x$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53585/index.cnxml",
+"Treat $y$ as a function of $x$ ($y(x)$) when applying the chain rule implicitly.": "mapping",
+"Example: $d/dx(y^2) = 2y(dy/dx)$ is a fundamental step in implicit differentiation.": "tangent",
+"Derivative of $\\sin^{-1} x$ is $1/\\sqrt{1-x^2}$ for $x \\in (-1, 1)$.": "tangent",
+"Derivative of $\\cos^{-1} x$ is $-1/\\sqrt{1-x^2}$ for $x \\in (-1, 1)$.": "tangent",
+"Derivative of $\\tan^{-1} x$ is $1/(1+x^2)$ for all $x \\in \\mathbb{R}$.": "tangent",
+"Derivative of $\\cot^{-1} x$ is $-1/(1+x^2)$ for all $x \\in \\mathbb{R}$.": "tangent",
+"Derivative of $\\sec^{-1} x$ is $1/(|x|\\sqrt{x^2-1})$ for $|x| > 1$.": "numline",
+"Derivative of $\\csc^{-1} x$ is $-1/(|x|\\sqrt{x^2-1})$ for $|x| > 1$.": "numline",
+"Trigonometric substitution simplifies inverse trig derivatives (e.g., $x = \\tan \\theta$ for $2x/(1+x^2)$).": "invtrig",
+"When simplifying $\\sin^{-1}(\\sin \\theta)$, the result is $\\theta$ only within the principal value branch.": "invtrig",
+"Standard result: $\\sin^{-1} x + \\cos^{-1} x = \\pi/2$, so their derivatives sum to zero.": "tangent",
+"Vertical tangent: If the derivative limit is infinite, the function is non-differentiable there.": "web:https://commons.wikimedia.org/wiki/File:Cube_root_function_with_vertical_tangent.svg",
+"Use implicit differentiation to find the slope of curves like $x^2 + y^2 = a^2$.": "tangent",
+"Domain of $f'$ can be smaller than domain of $f$ (e.g., endpoints of $\\sin^{-1} x$).": "numline",
+"Differentiability on $(a, b)$ means being differentiable at every point in the open interval.": "numline",
+"Product rule: $d/dx(uv) = u'v + uv'$.": "web:https://commons.wikimedia.org/wiki/File:Schema_R%C3%A8gle_produit.png",
+"Quotient rule: $d/dx(u/v) = (u'v - uv')/v^2$.": "concept",
+"Common substitution: Use $x = a \\sin \\theta$ for expressions involving $\\sqrt{a^2 - x^2}$.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53659/index.cnxml",
+"Implicit derivative of $xy$: Use product rule to get $y + x(dy/dx)$.": "tangent",
+"Exponential functions $y = b^x$ ($b>1$) grow faster than any polynomial function $x^n$.": "fplot",
+"Domain of $b^x$ is all real numbers $\\mathbb{R}$; Range is all positive reals $(0, \\infty)$.": "numline",
+"The graph of $y = b^x$ always passes through the point $(0, 1)$.": "fplot",
+"Natural exponential base $e$ is a number between $2$ and $3$.": "fplot",
+"Logarithm $\\log_b a = x$ is defined as the inverse of $b^x = a$.": "fplot",
+"Domain of log function is $(0, \\infty)$; you cannot take log of non-positive numbers.": "numline",
+"Graphs of $y = e^x$ and $y = \\log_e x$ are reflections across the line $y = x$.": "fplot",
+"Change of base formula: $\\log_a p = (\\log_b p) / (\\log_b a)$.": "concept",
+"Log properties: $\\log(xy) = \\log x + \\log y$ and $\\log(x/y) = \\log x - \\log y$.": "concept",
+"Power property: $\\log(x^n) = n \\log x$ for any real $n$.": "concept",
+"Derivatives: $d/dx(e^x) = e^x$ and $d/dx(\\log x) = 1/x$.": "tangent",
+"Logarithmic differentiation: Take natural log of both sides before differentiating to simplify products/powers.": "concept",
+"Method for $y = f(x)^{g(x)}$: $\\log y = g(x) \\log f(x)$, then use chain rule.": "concept",
+"Derivative of $a^x$ is $a^x \\log a$ (derived using $a^x = e^{x \\log a}$).": "tangent",
+"Key step: $d/dx(\\log y) = (1/y) \\cdot (dy/dx)$.": "tangent",
+"Logarithm is extremely useful for differentiating functions with multiple factors in product/quotient.": "fplot",
+"To differentiate $y = u + v$, differentiate $u$ and $v$ separately; $\\log(u+v)$ is not $\\log u + \\log v$.": "fplot",
+"Differentiating $x^x$: Take $\\log y = x \\log x$ to find $y' = x^x(1 + \\log x)$.": "fplot",
+"The base of '$\\\\log$' in NCERT calculus is always assumed to be natural base $e$.": "concept",
+"For $y = f_1(x) f_2(x) ... f_n(x)$, $\\log y$ transforms product into a summation.": "fplot",
+"Logarithmic differentiation of $\\sqrt{(x-1)(x-2)/(x-3)}$ uses $\\frac{1}{2}$ power coefficient.": "fplot",
+"Always verify that the function is positive before taking the log in the domain.": "numline",
+"Final $dy/dx$ must substitute back the original expression for $y$.": "tangent",
+"Parametric form: $x = f(t)$ and $y = g(t)$ where $t$ is the parameter.": "fplot",
+"Derivative $dy/dx = (dy/dt) / (dx/dt)$, provided $dx/dt \\neq 0$.": "rates",
+"Parameter $t$ is often an angle $\\theta$ or time; $dy/dx$ is found without eliminating $t$.": "tangent",
+"Second order derivative is the derivative of the first derivative: $d/dx(dy/dx)$.": "concept",
+"Notations: $d^2y/dx^2$, $f''(x)$, $y_2$, or $y''$.": "concept",
+"Higher order derivatives are defined by repeatedly differentiating the previous derivative.": "concept",
+"Second derivative of $y = A \\sin x + B \\cos x$ leads to $d^2y/dx^2 + y = 0$.": "trigplot",
+"For parametric functions, $d^2y/dx^2 = [d/dt(dy/dx)] / (dx/dt)$; do not just divide second derivatives.": "concept",
+"Second derivative test preparation: Finding where $f''(x)$ is zero or defined.": "extrema",
+"Differentiating $(1-x^2)y_1^2 = 1$ implicitly is a fast way to reach second-order equations.": "concept",
+"Example: If $y=x^{20}$, $y'=20x^{19}$ and $y''=380x^{18}$.": "fplot"
+},
+"sp_tried": {
+"Rational functions $P(x)/Q(x)$ are continuous everywhere except where the denominator $Q(x) = 0$.": "b8686be4ed",
+"LHD and RHD must be finite and equal for $f'(c)$ to exist.": "b8686be4ed",
+"Chain Rule for multiple layers: Differentiate outer functions first, moving sequentially to the inner.": "b8686be4ed",
+"Implicit differentiation: Differentiate both sides of $f(x, y) = 0$ with respect to $x$.": "b8686be4ed",
+"Vertical tangent: If the derivative limit is infinite, the function is non-differentiable there.": "b8686be4ed",
+"Product rule: $d/dx(uv) = u'v + uv'$.": "b8686be4ed",
+"Quotient rule: $d/dx(u/v) = (u'v - uv')/v^2$.": "b8686be4ed",
+"Common substitution: Use $x = a \\sin \\theta$ for expressions involving $\\sqrt{a^2 - x^2}$.": "b8686be4ed",
+"Change of base formula: $\\log_a p = (\\log_b p) / (\\log_b a)$.": "b8686be4ed",
+"Log properties: $\\log(xy) = \\log x + \\log y$ and $\\log(x/y) = \\log x - \\log y$.": "b8686be4ed",
+"Power property: $\\log(x^n) = n \\log x$ for any real $n$.": "b8686be4ed",
+"Logarithmic differentiation: Take natural log of both sides before differentiating to simplify products/powers.": "b8686be4ed",
+"Method for $y = f(x)^{g(x)}$: $\\log y = g(x) \\log f(x)$, then use chain rule.": "b8686be4ed",
+"The base of '$\\\\log$' in NCERT calculus is always assumed to be natural base $e$.": "b8686be4ed",
+"Second order derivative is the derivative of the first derivative: $d/dx(dy/dx)$.": "b8686be4ed",
+"Notations: $d^2y/dx^2$, $f''(x)$, $y_2$, or $y''$.": "b8686be4ed",
+"Higher order derivatives are defined by repeatedly differentiating the previous derivative.": "b8686be4ed",
+"For parametric functions, $d^2y/dx^2 = [d/dt(dy/dx)] / (dx/dt)$; do not just divide second derivatives.": "b8686be4ed",
+"Differentiating $(1-x^2)y_1^2 = 1$ implicitly is a fast way to reach second-order equations.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Rational functions $P(x)/Q(x)$ are continuous everywhere except where the denominator $Q(x) = 0$.": null,
+"LHD and RHD must be finite and equal for $f'(c)$ to exist.": null,
+"Chain Rule for multiple layers: Differentiate outer functions first, moving sequentially to the inner.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53938/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_14_05_001.jpg",
+"title": "The Chain Rule. Tree diagram for the case d z d t = ∂ z ∂ x · d x d t + ∂ z ∂ y · d y d t . A diagram that starts with z = f(x, y). Along the first branch, it i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Implicit differentiation: Differentiate both sides of $f(x, y) = 0$ with respect to $x$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53585/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_08_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_08_002.jpg",
+"title": "Implicit Differentiation. The line y = 3 4 x − 25 4 is tangent to x 2 + y 2 = 25 at the point (3, −4). The circle with radius 5 and center at the origin is grap",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Vertical tangent: If the derivative limit is infinite, the function is non-differentiable there.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cube_root_function_with_vertical_tangent.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Slowcuber",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Cube_root_function_with_vertical_tangent.svg/330px-Cube_root_function_with_vertical_tangent.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Cube_root_function_with_vertical_tangent.svg/960px-Cube_root_function_with_vertical_tangent.svg.png",
+"title": "Cube_root_function_with_vertical_tangent.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Product rule: $d/dx(uv) = u'v + uv'$.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Schema_R%C3%A8gle_produit.png",
+"licence": "CC BY-SA 3.0",
+"author": "ThibautLienart",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Schema_R%C3%A8gle_produit.png/330px-Schema_R%C3%A8gle_produit.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Schema_R%C3%A8gle_produit.png",
+"title": "Product rule: Schema_Règle_produit.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Quotient rule: $d/dx(u/v) = (u'v - uv')/v^2$.": null,
+"Common substitution: Use $x = a \\sin \\theta$ for expressions involving $\\sqrt{a^2 - x^2}$.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53659/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_07_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_07_03_001.jpg",
+"title": "Trigonometric Substitution. A reference triangle can help express the trigonometric functions evaluated at θ in terms of x . This figure is a right triangle. It",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Change of base formula: $\\log_a p = (\\log_b p) / (\\log_b a)$.": null,
+"Log properties: $\\log(xy) = \\log x + \\log y$ and $\\log(x/y) = \\log x - \\log y$.": null,
+"Power property: $\\log(x^n) = n \\log x$ for any real $n$.": null,
+"Logarithmic differentiation: Take natural log of both sides before differentiating to simplify products/powers.": null
+}
+}

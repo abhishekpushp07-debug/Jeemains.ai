@@ -40,8 +40,7 @@ def test_spend_cap_stops_before_the_call():
     r = Run("test-cap-chapter", 0.0)
     with pytest.raises(CapReached, match="Spend cap reached"):
         r.ai("text", "anthropic", "claude-haiku-5-5", "sys", "a prompt that is never sent", est=0.01)
-    with pytest.raises(CapReached):
-        r.image("never drawn")
+    assert r.image("never drawn") is None  # owner (17 Dec): AI images are off unless every web source failed
 
 
 def test_figure_route_rejects_bad_keys():

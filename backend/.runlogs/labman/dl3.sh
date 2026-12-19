@@ -1,0 +1,6 @@
+for p in  classXI/chemistry/kelm202 classXI/chemistry/kelm205 classXI/chemistry/kelm206 classXI/chemistry/kelm207 classXI/chemistry/kelm208 classXII/chemistry/lelm101 classXII/chemistry/lelm103 classXII/chemistry/lelm104 classXII/chemistry/lelm105 classXII/chemistry/lelm106 classXII/chemistry/lelm107 classXII/chemistry/lelm108 classXII/chemistry/lelm109 classXII/chemistry/lelm110 classXII/chemistry/lelm111 classXII/chemistry/lelm112 classXI/physics/kelm102 classXII/physics/lelm316; do
+  f=$(basename $p)
+  ts=$(curl -s -m 60 "https://web.archive.org/cdx/search/cdx?url=ncert.nic.in/pdf/publication/sciencelaboratorymanuals/$p.pdf&output=txt&fl=timestamp&filter=statuscode:200&filter=mimetype:application/pdf" | head -6 | tr '\n' ' ')
+  for t in $ts; do curl -sL -m 120 -o $f.pdf "https://web.archive.org/web/${t}id_/https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/$p.pdf"; file -b $f.pdf | grep -q PDF && break; curl -sL -m 120 -o $f.pdf "https://web.archive.org/web/${t}id_/http://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/$p.pdf"; file -b $f.pdf | grep -q PDF && break; sleep 3; done
+  file -b $f.pdf | grep -q PDF && pdftotext -layout $f.pdf $f.txt && echo "$f ok" || echo "$f MISSING ($ts)"; sleep 4
+done

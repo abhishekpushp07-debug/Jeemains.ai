@@ -114,8 +114,7 @@ def test_photos_no_other_city(med):
     new = [r for r in med if r["has_content"] and (r.get("list_pos") or 0) >= 76] + \
           [r for r in med if r["id"] in ("kasturba-medical-college-manipal", "medical-college-kolkata",
                                           "chettinad-academy-of-research-and-education-kelambakkam-chen")]
-    random.seed(75)
-    pick = random.sample(new, 6) + [r for r in new if r["id"] in NEW4]
+    pick = random.Random(75).sample(new, 6) + [r for r in new if r["id"] in NEW4]
     checked = 0
     for c in pick:
         r = requests.get(f"{BASE}/api/colleges/{c['id']}/section/campus", timeout=60)

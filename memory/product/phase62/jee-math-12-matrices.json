@@ -1,0 +1,3744 @@
+{
+ "plan": {
+  "s01": [
+   "Matrix: An ordered rectangular array of numbers or functions, denoted by capital letters like A, B.",
+   "Rows and Columns: Horizontal lines are called rows; vertical lines are called columns.",
+   "Order of a Matrix: A matrix with m rows and n columns has order m × n.",
+   "Element Count: The total number of elements in an m × n matrix is the product mn.",
+   "Entry Notation: a_ij represents the element located in the i-th row and j-th column.",
+   "Coordinate Representation: A point (x, y) can be expressed as a column matrix [x; y].",
+   "Geometric Vertices: Multiple points (vertices of a figure) can be grouped as columns in one matrix.",
+   "Possible Orders: For n elements, possible orders are all integer factor pairs (m, k) where mk=n."
+  ],
+  "s02": [
+   "Column and Row Matrices: Matrices having only one column (m × 1) or one row (1 × n).",
+   "Square Matrix: A matrix where the number of rows equals the number of columns (m = n).",
+   "Diagonal Elements: In a square matrix, elements a_ii (where row index equals column index) form the diagonal.",
+   "Diagonal Matrix: A square matrix where all non-diagonal elements are zero (a_ij = 0 for i ≠ j).",
+   "Scalar Matrix: A diagonal matrix where all diagonal elements are equal to the same constant k.",
+   "Identity Matrix: A square matrix with 1s on the diagonal and 0s elsewhere; denoted by I.",
+   "Equality of Matrices: Two matrices are equal if they have the same order and identical corresponding elements."
+  ],
+  "s03": [
+   "Matrix Addition: Defined only for matrices of the same order by adding corresponding entries.",
+   "Addition Undefined: If matrices have different orders, their sum is not defined.",
+   "Scalar Multiplication: Multiplying a matrix by k means multiplying every individual element by k.",
+   "Negative of a Matrix: -A is defined as the scalar product (-1)A.",
+   "Difference of Matrices: A - B is calculated as A + (-B); orders must be identical.",
+   "Commutativity of Addition: Matrix addition follows A + B = B + A.",
+   "Associativity of Addition: Matrix addition follows (A + B) + C = A + (B + C).",
+   "Additive Identity: The zero matrix O acts as the identity such that A + O = A.",
+   "Additive Inverse: For every matrix A, there exists -A such that A + (-A) = O.",
+   "Scalar Distributive Law I: k(A + B) = kA + kB for any scalar k.",
+   "Scalar Distributive Law II: (k + l)A = kA + lA for scalars k and l.",
+   "Solving Matrix Equations: Treat matrices as variables; isolate X using addition/subtraction properties.",
+   "Multiplication Requirement: AB is defined only if columns of A equal rows of B.",
+   "Product Order: Multiplying (m × n) by (n × p) results in a matrix of order m × p.",
+   "Dot Product Rule: Entry (i, j) of AB is the sum of products of A's row i and B's column j.",
+   "Non-Commutativity: Generally, AB ≠ BA, even if both products are defined and have the same order.",
+   "Commuting Matrices: A and B commute if AB = BA; they anti-commute if AB = -BA.",
+   "Zero Product Property: AB = O does not necessarily imply that A = O or B = O.",
+   "Multiplication Associativity: (AB)C = A(BC) provided all products are defined.",
+   "Distributive Law: A(B + C) = AB + AC and (B + C)A = BA + CA.",
+   "Identity Multiplication: For a square matrix A, IA = AI = A.",
+   "Matrix Powers: A² = AA, A³ = AAA; defined only for square matrices.",
+   "Power Laws: A^m · A^n = A^(m+n) and (A^m)^n = A^(mn) for square A.",
+   "Binomial Expansion: (A+B)² = A² + AB + BA + B²; simplifies only if A and B commute.",
+   "Scalar Property in Product: k(AB) = (kA)B = A(kB).",
+   "Multiplication Direction: Pre-multiplication (from left) and post-multiplication (from right) are distinct operations.",
+   "Trace of a Matrix: The sum of elements on the main diagonal of a square matrix.",
+   "Trace Addition: tr(A + B) = tr(A) + tr(B).",
+   "Trace of Product: tr(AB) = tr(BA), even if AB ≠ BA.",
+   "Mapping Property: A 2×2 matrix transforms the unit square; determinant is the area scaling factor.",
+   "Product of Diagonal Matrices: Multiplying two diagonal matrices results in a diagonal matrix."
+  ],
+  "s04": [
+   "Transpose Definition: Obtained by interchanging rows and columns; denoted by A' or A^T.",
+   "Transpose Order Change: If A is m × n, then A' is n × m.",
+   "Double Transpose Law: (A')' = A.",
+   "Scalar Transpose Law: (kA)' = kA' for any scalar k.",
+   "Sum Transpose Law: (A + B)' = A' + B'.",
+   "Product Transpose (Reversal Law): (AB)' = B'A'.",
+   "Extended Reversal Law: (ABC)' = C'B'A'.",
+   "Power Transpose Law: (A^n)' = (A')^n for any natural number n.",
+   "Determinant of Transpose: det(A) = det(A') for any square matrix A.",
+   "Trace of Transpose: tr(A) = tr(A').",
+   "Orthogonal Matrix: A square matrix A is orthogonal if AA' = A'A = I.",
+   "Idempotent Matrix: A square matrix A is idempotent if A² = A.",
+   "Involutary Matrix: A square matrix A is involutary if A² = I.",
+   "Nilpotent Matrix: A matrix A is nilpotent if A^k = O for some integer k.",
+   "Index of Nilpotency: The smallest positive integer k such that A^k = O.",
+   "Conjugate Matrix: Matrix obtained by replacing each element with its complex conjugate.",
+   "Hermitian Transpose (Tranjugate): The transpose of the conjugate matrix, denoted A* or A^θ.",
+   "Hermitian Matrix: A square matrix where A* = A; diagonal elements must be real.",
+   "Skew-Hermitian Matrix: A square matrix where A* = -A; diagonal elements are 0 or purely imaginary.",
+   "Lower Triangular Matrix: Square matrix where all elements above the diagonal are zero.",
+   "Upper Triangular Matrix: Square matrix where all elements below the diagonal are zero.",
+   "Triangular Transpose Property: The transpose of an upper triangular matrix is lower triangular.",
+   "Periodic Matrix: A square matrix such that A^(k+1) = A for some integer k.",
+   "Singular Matrix: A square matrix whose determinant is zero.",
+   "Non-Singular Matrix: A square matrix whose determinant is non-zero.",
+   "Commutator: The matrix [A, B] = AB - BA.",
+   "Anti-commutator: The matrix {A, B} = AB + BA.",
+   "Submatrix: A matrix formed by deleting specific rows or columns from a larger matrix.",
+   "Block Matrix: A matrix partitioned into smaller rectangular sub-matrices called blocks.",
+   "Property of I-A: If A is idempotent, then I - A is also idempotent.",
+   "Rank Definition: The maximum number of linearly independent rows or columns in a matrix."
+  ],
+  "s05": [
+   "Symmetric Matrix: A square matrix A is symmetric if A' = A (a_ij = a_ji).",
+   "Skew-Symmetric Matrix: A square matrix A is skew-symmetric if A' = -A (a_ij = -a_ji).",
+   "Skew-Symmetric Diagonals: In a skew-symmetric matrix, all diagonal elements a_ii must be zero.",
+   "Standard Constructions: For any square matrix A, A + A' is symmetric and A - A' is skew-symmetric.",
+   "Sum Decomposition: Any square matrix can be uniquely expressed as Sum of Symmetric and Skew-Symmetric matrices.",
+   "Symmetric Product Condition: AB is symmetric if and only if A and B commute (AB = BA)."
+  ],
+  "s06": [
+   "Invertible Matrix Definition: Square matrix A is invertible if there exists B such that AB = BA = I.",
+   "Inverse Notation: The unique matrix B is called the inverse of A, denoted A⁻¹.",
+   "Uniqueness of Inverse: If the inverse of a square matrix exists, it is unique.",
+   "Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹ for invertible matrices A and B.",
+   "Inverse and Transpose: (A')⁻¹ = (A⁻¹)'; inverse and transpose operations commute.",
+   "Non-square Matrices: Rectangular matrices cannot be invertible as AB=BA=I requires squareness.",
+   "Sufficient Condition: For square matrices, if AB = I, then BA = I is automatically satisfied.",
+   "Non-Singularity: A square matrix A is invertible if and only if det(A) ≠ 0.",
+   "Cancellation Law: If A is invertible, AB = AC implies B = C."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 5
+  },
+  {
+   "sub": "s02",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s06",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Geometric Vertices as Matrix Columns",
+   "why": [
+    "formula contains words",
+    "copied 12+ words from NCERT: vertices a 1 0 b 3 2 c 1 3 d 1"
+   ]
+  },
+  {
+   "title": "Scalar Distributive Law I: k(A + B) = kA + kB",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Multiplication Associativity: (AB)C = A(BC)",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Standard Constructions: A + A' and A - A'",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Definition of an Invertible Matrix: AB = BA = I",
+   "why": [
+    "copied 12+ words from NCERT: if b is the inverse of a then a is also the"
+   ]
+  },
+  {
+   "title": "Invertibility of Non-square Matrices",
+   "why": [
+    "missing figure",
+    "core 133 words",
+    "unknown family None",
+    "core 133 words (90-120)"
+   ]
+  },
+  {
+   "title": "Trace of a Matrix: tr(A) = Σ a_{ii}",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Trace Addition: tr(A + B) = tr(A) + tr(B)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Trace of Product: tr(AB) = tr(BA)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Mapping Property and Determinant Area Scaling",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "Determinants belong to Chapter 4, and area scaling is not covered in NCERT section 3.4."
+    }
+   ]
+  },
+  {
+   "title": "Idempotent Matrix: A² = A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "Idempotent matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Involutary Matrix: A² = I",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "Involutary matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Nilpotent Matrix: A^k = O",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "Nilpotent matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Index of Nilpotency: Smallest k for A^k = O",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "kind": "fact",
+     "reason": "The index of nilpotency is not covered in NCERT section 3.5 or the 2023 textbook."
+    }
+   ]
+  },
+  {
+   "title": "Conjugate Matrix: Ā = [a々_ij]",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Conjugate matrices are not in NCERT Mathematics XII.",
+    "other: unknown symbol '々' used for conjugation."
+   ]
+  },
+  {
+   "title": "Hermitian Transpose (Tranjugate) of a Matrix",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Hermitian transpose is not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Hermitian Matrix: A* = A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Hermitian matrices are not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Skew-Hermitian Matrix: A* = -A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Skew-Hermitian matrices are not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Lower Triangular Matrix",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Lower triangular matrices are not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Upper Triangular Matrix",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Upper triangular matrices are not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Triangular Transpose Property",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Triangular matrices and transpose properties are not in NCERT Mathematics XII."
+   ]
+  },
+  {
+   "title": "Periodic Matrix: A^(k+1) = A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Periodic matrices are not in NCERT Mathematics XII.",
+    "other: figure 'trigplot' is irrelevant to matrix algebra."
+   ]
+  },
+  {
+   "title": "Property of I - A: Dual Idempotency",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: fact: Idempotency does not belong to NCERT Section 3.5 (Transpose of a Matrix)."
+   ]
+  },
+  {
+   "title": "Rank Definition: Linear Independence of Vectors",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: fact: Rank does not belong to NCERT Section 3.5 (Transpose of a Matrix)."
+   ]
+  },
+  {
+   "title": "Matrix: An ordered rectangular array of numbers",
+   "why": [
+    "odd subscript 'ᵧ'",
+    "gist: modifier glyph 'ᵧ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Transpose of a Matrix: Definition and Notation",
+   "why": [
+    "gist: modifier glyph 'ᵀ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula contains words",
+  "formula contains words",
+  "copied 12+ words from NCERT: vertices a 1 0 b 3 2 c 1 3 d 1",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "formula is not an equation",
+  "formula is not an equation",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "copied 12+ words from NCERT: if b is the inverse of a then a is also the",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "core 133 words",
+  "unknown family None",
+  "core 133 words (90-120)",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 79,
+  "agreed": 61,
+  "disputed": 18,
+  "card_wrong": 2,
+  "verifier_wrong": 16,
+  "changed": 0,
+  "dropped": 18,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Trace of a Matrix: tr(A) = Σ a_{ii}",
+    "issues": [
+     "fact: the concept of 'Trace' is not included in the NCERT Mathematics XII textbook or section 3.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The ncert citation is inaccurate; the trace concept is not in NCERT Class XII section 3.4 as claimed.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Trace Addition: tr(A + B) = tr(A) + tr(B)",
+    "issues": [
+     "fact: the concept of 'Trace' is not included in the NCERT Mathematics XII textbook or section 3.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The ncert citation is inaccurate; trace is not in NCERT Class XII section 3.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Trace of Product: tr(AB) = tr(BA)",
+    "issues": [
+     {
+      "kind": "fact",
+      "reason": "trace is not defined in NCERT Mathematics XII; the section 3.4 does not contain this concept."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The ncert citation is inaccurate; trace is not in NCERT Class XII section 3.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "The trace concept is not in NCERT Class XII section 3.4 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Mapping Property and Determinant Area Scaling",
+    "issues": [
+     {
+      "kind": "fact",
+      "reason": "determinants and area scaling are Chapter 4 topics, not found in section 3.4."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section cited is wrong; determinants belong to Chapter 4, not section 3.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "Determinants belong to Chapter 4, and area scaling is not covered in NCERT section 3.4."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Idempotent Matrix: A² = A",
+    "issues": [
+     "fact: Idempotent matrices are not in the NCERT syllabus or section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Idempotent matrices are not covered in section 3.5; citation is wrong.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "Idempotent matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Involutary Matrix: A² = I",
+    "issues": [
+     "fact: Involutary matrices are not in the NCERT syllabus or section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Involutary matrices are not covered in section 3.5; citation is wrong.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "Involutary matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Nilpotent Matrix: A^k = O",
+    "issues": [
+     "fact: Nilpotent matrices are not in the NCERT syllabus or section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT reference is incorrect; nilpotent matrices are not in section 3.5 on transpose.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "Nilpotent matrices are not covered in NCERT section 3.5 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Index of Nilpotency: Smallest k for A^k = O",
+    "issues": [
+     "fact: Index of Nilpotency is not in the NCERT syllabus or section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT reference is incorrect; index of nilpotency is not in section 3.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "kind": "fact",
+       "reason": "The index of nilpotency is not covered in NCERT section 3.5 or the 2023 textbook."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Conjugate Matrix: Ā = [a々_ij]",
+    "issues": [
+     "fact: Conjugate matrices are not in the NCERT syllabus or section 3.5.",
+     "other: symbol '々' is not a standard mathematical notation for conjugation."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Corrupted symbol in core text and NCERT reference is incorrect for section 3.5.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Conjugate matrices are not in NCERT Mathematics XII.",
+      "other: unknown symbol '々' used for conjugation."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Hermitian Transpose (Tranjugate) of a Matrix",
+    "issues": [
+     "fact: Hermitian Transpose is not in the NCERT syllabus or section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Citation to NCERT section 3.5 is inaccurate; Hermitian transpose is not in NCERT Mathematics XII.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Hermitian transpose is not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Hermitian Matrix: A* = A",
+    "issues": [
+     "fact: Hermitian matrices are not defined in NCERT Mathematics XII section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Citation to NCERT section 3.5 is inaccurate; Hermitian matrices are not defined there.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Hermitian matrices are not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Skew-Hermitian Matrix: A* = -A",
+    "issues": [
+     "fact: Skew-Hermitian matrices are not defined in NCERT Mathematics XII section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Citation to NCERT section 3.5 is inaccurate; Skew-Hermitian matrices are not defined there.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Skew-Hermitian matrices are not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Lower Triangular Matrix",
+    "issues": [
+     "fact: Lower triangular matrices are not defined in NCERT Mathematics XII section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Definitions and properties are mathematically correct; examiner's NCERT citation complaint is not a content error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Lower triangular matrices are not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Upper Triangular Matrix",
+    "issues": [
+     "fact: Upper triangular matrices are not defined in NCERT Mathematics XII section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "All stated properties are mathematically correct; NCERT citation complaint is not a content error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Upper triangular matrices are not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Triangular Transpose Property",
+    "issues": [
+     "fact: Triangular matrices and their properties are not defined in NCERT Mathematics XII section 3.5."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Transpose claim and example are mathematically correct; NCERT complaint is not a content error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Triangular matrices and transpose properties are not in NCERT Mathematics XII."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Periodic Matrix: A^(k+1) = A",
+    "issues": [
+     "fact: Periodic matrices are not in NCERT XII syllabus.",
+     "other: figure 'trigplot' is irrelevant to matrix algebra."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Shortcut misstates period for A^k=I; period-definition inconsistent with trap.",
+    "changed": [
+     "shortcut"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Periodic matrices are not in NCERT Mathematics XII.",
+      "other: figure 'trigplot' is irrelevant to matrix algebra."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Property of I - A: Dual Idempotency",
+    "issues": [
+     {
+      "field": "fact",
+      "reason": "other: idempotency is a JEE topic not present in NCERT XII Section 3.5 or syllabus."
+     }
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "All computations and statements check out.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: fact: Idempotency does not belong to NCERT Section 3.5 (Transpose of a Matrix)."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Rank Definition: Linear Independence of Vectors",
+    "issues": [
+     {
+      "field": "fact",
+      "reason": "other: matrix rank is a JEE topic not present in NCERT XII Section 3.5 or syllabus."
+     }
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Definitions, bounds and example are mathematically correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: fact: Rank does not belong to NCERT Section 3.5 (Transpose of a Matrix)."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 9,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 34
+ },
+ "dupes": [
+  "Singular Matrix: |A| = 0",
+  "Non-Singular Matrix: Determinant |A| ≠ 0"
+ ],
+ "retagged": [
+  [
+   "Identity Matrix: The Unit of Matrix Algebra",
+   "3.3",
+   "3.4"
+  ]
+ ],
+ "latex_dropped": 2,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Order of a Matrix: A = [aij]m × n",
+   "key": "kit/c6b91448b0918dc6.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents matrix order definitions and formulas.",
+   "round": 1
+  },
+  {
+   "title": "Matrix Entry Notation: aij",
+   "key": "kit/a39b76473a7c86ec.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents matrix entry notation and formula.",
+   "round": 1
+  },
+  {
+   "title": "Coordinate Representation: [x; y]",
+   "key": "kit/aa36424849aeb299.webp",
+   "pass": false,
+   "why": "Diagram shows vector addition instead of the point (0, 1) column matrix representation.",
+   "round": 1
+  },
+  {
+   "title": "Possible Orders for n Elements",
+   "key": "kit/5113c8636f0008df.webp",
+   "pass": false,
+   "why": "The diagram shows a probability tree instead of matrix factor pairs.",
+   "round": 1
+  },
+  {
+   "title": "Column and Row Matrices: 1-D Data Arrays",
+   "key": "kit/274255dd22e398a0.webp",
+   "pass": false,
+   "why": "Formula text formatting is broken, subscripts and dimensions are poorly rendered.",
+   "round": 1
+  },
+  {
+   "title": "Square Matrix: Equal Rows and Columns (m = n)",
+   "key": "kit/81a34b6efd7dcfd1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Diagonal Elements: The Trace Path aii",
+   "key": "kit/8fbe3729719016dd.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Diagonal Matrix: Pure Scaling (aij = 0 for i ≠ j)",
+   "key": "kit/935317c79287f0a0.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scalar Matrix: Diagonal with Uniform Elements",
+   "key": "kit/e193d76994455e82.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Identity Matrix: The Unit of Matrix Algebra",
+   "key": "kit/4aa4e89163d578b9.webp",
+   "pass": true,
+   "why": "Clean text-flow diagram correctly presenting the identity matrix definition and formula.",
+   "round": 1
+  },
+  {
+   "title": "Equality of Matrices: Identical Order and Entries",
+   "key": "kit/43361c23f620d4d5.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly representing matrix equality definitions and formula.",
+   "round": 1
+  },
+  {
+   "title": "Scalar Multiplication of a Matrix: kA",
+   "key": "kit/a67af1a938668cbc.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Negative of a Matrix: -A = (-1)A",
+   "key": "kit/69ee18947b242dd7.webp",
+   "pass": false,
+   "why": "Diagram shows matrix transformation and reflection, not the negative of matrix addition as specified.",
+   "round": 1
+  },
+  {
+   "title": "Difference of Matrices: A − B = A + (−1)B",
+   "key": "kit/f2a561d15841b4cb.webp",
+   "pass": false,
+   "why": "Diagram shows matrix transformation mapping, not the matrix subtraction example described in the card.",
+   "round": 1
+  },
+  {
+   "title": "Commutativity of Addition: A + B = B + A",
+   "key": "kit/a85906cc8dc76580.webp",
+   "pass": false,
+   "why": "Incorrectly shows vector addition instead of matrix element-wise addition.",
+   "round": 1
+  },
+  {
+   "title": "Associative Law of Addition: (A + B) + C = A + (B + C)",
+   "key": "kit/2545099e65159232.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Additive Identity: A + O = A",
+   "key": "kit/7aea461b6f7c5301.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Additive Inverse of a Matrix: A + (-A) = O",
+   "key": "kit/db1f97be16deed93.webp",
+   "pass": false,
+   "why": "Diagram shows geometric matrix determinant/area instead of the card's additive inverse example.",
+   "round": 1
+  },
+  {
+   "title": "Scalar Distributive Law II: (k + l)A = kA + lA",
+   "key": "kit/ad7c8ca2bdba9321.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated set theory mapping instead of matrix scalar distributive law.",
+   "round": 1
+  },
+  {
+   "title": "Solving Matrix Equations: Finding X in AX + B = C",
+   "key": "kit/57b679f46787be83.webp",
+   "pass": false,
+   "why": "Diagram shows a geometric vector parallelogram instead of the matrix equation steps.",
+   "round": 1
+  },
+  {
+   "title": "Matrix Multiplication Conformability Requirement",
+   "key": "kit/811656fdec532071.webp",
+   "pass": false,
+   "why": "Diagram shows a geometric linear transformation instead of matrix dimension conformability.",
+   "round": 1
+  },
+  {
+   "title": "Order of the Product Matrix: (m × n) × (n × p) = (m × p)",
+   "key": "kit/c88b06d274dcf0f3.webp",
+   "pass": false,
+   "why": "Diagram shows a geometric determinant/area visualization instead of the matrix dimension product rule.",
+   "round": 1
+  },
+  {
+   "title": "The Row-Column Dot Product Rule",
+   "key": "kit/8d83a00669538dfc.webp",
+   "pass": false,
+   "why": "Diagram shows matrix determinant/area geometric interpretation, but card is about matrix dot product rule.",
+   "round": 1
+  },
+  {
+   "title": "Non-Commutativity of Matrix Multiplication: AB ≠ BA",
+   "key": "kit/3cf1e9a3ea4fd11f.webp",
+   "pass": false,
+   "why": "The diagram only shows text without the required matrix multiplication example from the card.",
+   "round": 1
+  },
+  {
+   "title": "Commuting Matrices: AB = BA",
+   "key": "kit/286939987c1216d3.webp",
+   "pass": false,
+   "why": "Diagram incorrectly shows geometric areas/determinants instead of matrix multiplication AB = BA.",
+   "round": 1
+  },
+  {
+   "title": "Zero Product Property: AB = O",
+   "key": "kit/137ac3a36ac23fab.webp",
+   "pass": false,
+   "why": "Diagram shows matrix transformation / determinant, not the zero product property AB = O matrix multiplication.",
+   "round": 1
+  },
+  {
+   "title": "Distributive Law for Matrices",
+   "key": "kit/2dc3286631722740.webp",
+   "pass": false,
+   "why": "Diagram shows determinant/geometric transformation instead of the distributive law A(B+C) = AB+AC.",
+   "round": 1
+  },
+  {
+   "title": "Identity Multiplication: IA = AI = A",
+   "key": "kit/0ccc3d195f375c73.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Matrix Powers: A² = AA, A³ = AAA",
+   "key": "kit/4cdf83029a37c0ff.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Power Laws for Square Matrices",
+   "key": "kit/75b0c2a88d7aa66d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Binomial Expansion of (A+B)²",
+   "key": "kit/7403cd76b5c1622b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scalar Property in Product: k(AB) = (kA)B = A(kB)",
+   "key": "kit/73c17a44ea9e70a8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Multiplication Direction: Pre vs Post Multiplication",
+   "key": "kit/d36d64e3064856b6.webp",
+   "pass": false,
+   "why": "Diagram shows generic set mappings, irrelevant to matrix pre/post multiplication.",
+   "round": 1
+  },
+  {
+   "title": "Product of Diagonal Matrices",
+   "key": "kit/00f008313f51af8c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Transpose Order Change: Dimensional Flip",
+   "key": "kit/04b8e8a1e42a6044.webp",
+   "pass": false,
+   "why": "The formula text wraps awkwardly, pushing 'm' onto a separate line and causing formatting issues.",
+   "round": 1
+  },
+  {
+   "title": "Double Transpose Law: (A')' = A",
+   "key": "kit/478eed7699fe8284.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Sum Transpose Law: (A + B)' = A' + B'",
+   "key": "kit/ae3497b36abfcdcc.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific formula and matrix example from the card.",
+   "round": 1
+  },
+  {
+   "title": "Extended Reversal Law: (ABC)' = C'B'A'",
+   "key": "kit/f716cd32d83463bd.webp",
+   "pass": false,
+   "why": "Equation in diagram is truncated: ' = C'B'A' instead of (ABC)'.",
+   "round": 1
+  },
+  {
+   "title": "Power Transpose Law: (Aⁿ)' = (A')ⁿ",
+   "key": "kit/032975837c7f3fb1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant of Transpose: det(A) = det(A′)",
+   "key": "kit/3ae99c0936fb1ad4.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific matrices and example values from the card.",
+   "round": 1
+  },
+  {
+   "title": "Trace of Transpose: tr(A) = tr(A′)",
+   "key": "kit/7bcff282fc5756e1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Orthogonal Matrix: AA′ = A′A = I",
+   "key": "kit/d727c9167ed51a42.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Matrix Commutator [A, B] = AB - BA",
+   "key": "kit/3e90be0f0be775e1.webp",
+   "pass": false,
+   "why": "Diagram shows reflection and determinant instead of matrix commutator [A, B] = AB - BA.",
+   "round": 1
+  },
+  {
+   "title": "Anti-commutator of Matrices {A, B} = AB + BA",
+   "key": "kit/332aec07d0c1ba61.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Submatrix: Deleting Rows and Columns",
+   "key": "kit/6106ef180a7d425a.webp",
+   "pass": false,
+   "why": "The diagram shows random vectors and axes instead of matrix grid deletion.",
+   "round": 1
+  },
+  {
+   "title": "Block Matrix: Partitioned Sub-matrices",
+   "key": "kit/5f351889042d1f20.webp",
+   "pass": false,
+   "why": "The diagram only shows title text and lacks the partitioned matrix example.",
+   "round": 1
+  },
+  {
+   "title": "Symmetric Matrix: A' = A",
+   "key": "kit/12a3ecf1928374f5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Skew-Symmetric Matrix: A' = -A",
+   "key": "kit/e2c2506dc7643ae8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Skew-Symmetric Diagonals: aii = 0",
+   "key": "kit/8d3fca70b859f5e7.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Sum Decomposition: A = ½(A + A') + ½(A - A')",
+   "key": "kit/65e886151040e12e.webp",
+   "pass": false,
+   "why": "The diagram only shows a title text, missing the matrix decomposition formulas and example steps.",
+   "round": 1
+  },
+  {
+   "title": "Symmetric Product Condition: AB = BA",
+   "key": "kit/489858e5aecdbf5e.webp",
+   "pass": false,
+   "why": "The card is purely mathematical, and the diagram is just a blank text box.",
+   "round": 1
+  },
+  {
+   "title": "Inverse Notation and Terminology",
+   "key": "kit/cefdf799f8460458.webp",
+   "pass": false,
+   "why": "The text-box flow introduces a statement not present in the card's specific worked example or definition.",
+   "round": 1
+  },
+  {
+   "title": "Uniqueness of Matrix Inverse",
+   "key": "kit/68f4b162de0b4ecd.webp",
+   "pass": true,
+   "why": "Valid text-box flow cleanly presenting the uniqueness of matrix inverse theorem steps.",
+   "round": 1
+  },
+  {
+   "title": "Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹",
+   "key": "kit/ae7c719bcf7233bf.webp",
+   "pass": false,
+   "why": "Equation in top box is truncated: '-1 = B^-1A^-1' misses '(AB)'.",
+   "round": 1
+  },
+  {
+   "title": "Inverse and Transpose Commutativity",
+   "key": "kit/7d2123480507dc64.webp",
+   "pass": true,
+   "why": "The text-box flow correctly depicts the matrix inverse and transpose commutativity property.",
+   "round": 1
+  },
+  {
+   "title": "Sufficient Condition for Inverse (AB = I)",
+   "key": "kit/ff25c855d60e7b28.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Non-Singularity: The Condition det(A) ≠ 0",
+   "key": "kit/1213c3c854e02065.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 57,
+  "template_planned": 21,
+  "first_pass_ok": 16,
+  "rate": 0.762,
+  "photo_planned": 0,
+  "concept_planned": 31
+ },
+ "photos": [
+  [
+   "Column and Row Matrices: 1-D Data Arrays",
+   "Row and column spaces: Matrix_Rows.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Commutativity of Addition: A + B = B + A",
+   "Vector_addition_commutativity.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Submatrix: Deleting Rows and Columns",
+   "Matrix (mathematics): MatrixLabelled.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Block Matrix: Partitioned Sub-matrices",
+   "Block_matrix_qtl3.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 37,
+ "import": {
+  "checked": 57,
+  "imported": 57,
+  "added": 57,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-m-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s01",
+   "title": "Order of a Matrix: A = [aij]m × n",
+   "gist": "A matrix with m horizontal rows and n vertical columns has order m × n, containing a total of mn elements.",
+   "core": "A matrix is defined as an ordered rectangular array of numbers or functions, which are called its elements. The horizontal lines are termed rows, while the vertical lines are termed columns. If a matrix has m rows and n columns, we define its order as m × n (read as 'm by n'). The position of any element is specified by the subscript (i, j), where 'i' denotes the row number and 'j' denotes the column number. This notation A = [aij]m × n uniquely identifies the size and entry positions. The total count of elements is simply the product mn. Order is fundamental for defining matrix operations like addition or multiplication.",
+   "formula": "\\text{Order} = m \\times n",
+   "example": "Consider a matrix A representing 3 factories with 2 types of workers (Men, Women). If Factory I has (30, 25), II has (25, 31), and III has (27, 26), the matrix is [[30, 25], [25, 31], [27, 26]]. Here, rows m=3 and columns n=2. Order = 3 × 2. Total elements = 3 × 2 = 6. Check: 6 entries present.",
+   "shortcut": "Always count 'down' first for rows, then 'across' for columns. Remember the mnemonic RC (Row-Column).",
+   "insight": "Think of a matrix order as a 'grid address'. Just as a room has dimensions length × width, a matrix has height (rows) × width (columns).",
+   "trap": "Confusing the number of rows with the number of columns. Writing 2 × 3 instead of 3 × 2 for a matrix with 3 rows and 2 columns.",
+   "ncert": "NCERT Mathematics XII, 3.2 Matrix",
+   "figure": {
+    "key": "kit/c6b91448b0918dc6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Order of a Matrix: A = [aij]m × n",
+      "Order = m × n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s01",
+   "title": "Matrix Entry Notation: aij",
+   "gist": "An element aij is located at the intersection of the i-th row and the j-th column of a matrix.",
+   "core": "In matrix algebra, a matrix is a rectangular array of elements. To locate a specific entry, we use double subscripts. The first subscript, i, denotes the horizontal row index, while the second subscript, j, denotes the vertical column index. For a matrix of order m x n, i ranges from 1 to m and j ranges from 1 to n. This notation allows us to define matrices using general algebraic rules for their elements. A matrix is often represented compactly as A = [aij]. This system is fundamental for defining operations like addition and multiplication. It fails if the indices are not positive integers within the matrix dimensions.",
+   "formula": "A = [a_{ij}]_{m \\times n}",
+   "example": "In matrix A = [[5, -2], [0, 5], [3, 6]], the element a₃₁ is the value in the 3rd row and 1st column. Here, a₃₁ = 3. Similarly, a₁₂ = -2. The order is 3 x 2, so i <= 3 and j <= 2. Check: Total elements = 3 × 2 = 6.",
+   "shortcut": "Remember 'RC' (Row then Column). The first number always tells you how far down to go, the second how far across.",
+   "insight": "Think of it like a seat number in a theater or a cell address in a spreadsheet; it uniquely identifies the position of data in a grid.",
+   "trap": "Swapping the indices i and j. a₂₁ is not the same as a₁₂ unless the matrix is symmetric.",
+   "ncert": "NCERT Mathematics XII, 3.2 Matrix",
+   "figure": {
+    "key": "kit/a39b76473a7c86ec.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Matrix Entry Notation: aij",
+      "A = [aij]m × n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s01",
+   "title": "Coordinate Representation: [x; y]",
+   "gist": "A point (x, y) in a 2D plane can be represented as a column matrix or a row matrix.",
+   "core": "Matrices serve as a powerful tool for representing geometric data. A single point P with coordinates (x, y) is expressed as a column matrix with two rows and one column, or as a row matrix with one row and two columns. This representation is the basis for computer graphics and linear transformations. When we multiply such a coordinate matrix by a transformation matrix, we can perform operations like rotation, scaling, or reflection. In the column format, x is the first entry and y is the second. This standard allows us to treat geometric points as algebraic entities. It applies to any n-dimensional space using n-row column vectors.",
+   "example": "To represent the point P(0, 1) as a column matrix, we write P = [[0], [1]]. Here, the first row entry is the x-coordinate 0, and the second row entry is the y-coordinate 1. Check: Matrix order is 2 x 1.",
+   "shortcut": "Vertical stacks (column matrices) are the standard choice in most advanced linear algebra and physics applications.",
+   "insight": "By turning a point into a matrix, we change geometry into arithmetic, allowing computers to 'calculate' shapes and movements.",
+   "trap": "Mixing row and column formats in the same calculation, which leads to undefined matrix operations.",
+   "ncert": "NCERT Mathematics XII, 3.2 Matrix",
+   "figure": {
+    "key": "kit/eca41871959ded54.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Coordinate Representation: [x; y]",
+      "we can perform operations like rotation"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s01",
+   "title": "Possible Orders for n Elements",
+   "gist": "A matrix with n elements can have any order (m, k) such that the product m * k = n, where m, k are natural numbers.",
+   "core": "The order of a matrix defines its shape. If a matrix has n total elements, its possible dimensions (m x n) are determined by the factor pairs of n. Since the number of rows and columns must be positive integers, we find all pairs (m, k) such that m multiplied by k equals n. For a prime number p, only two orders are possible: 1 x p and p x 1. For composite numbers, multiple rectangular arrangements exist. This concept is used when reorganizing data into different tabular formats without losing any entries. The set of all possible orders is finite for any given n. It only applies when all elements are arranged in a full rectangular grid.",
+   "formula": "m \\times k = n, \\text{ where } m, k \\in \\mathbb{N}",
+   "example": "If a matrix has 8 elements, the possible factor pairs of 8 are (1,8), (8,1), (2,4), and (4,2). Thus, the possible orders are 1x8, 8x1, 2x4, and 4x2. Check: 1*8 = 8, 8*1 = 8, 2*4 = 8, 4*2 = 8.",
+   "shortcut": "List factors of n in pairs. For 12: (1,12), (2,6), (3,4). Reverse them for the full list of orders.",
+   "insight": "Just like 12 eggs can be packed in a 2x6 carton or a 3x4 carton, matrix elements can be 're-packed' into different shapes.",
+   "trap": "Forgetting that 1 x n and n x 1 are valid orders (row and column matrices).",
+   "ncert": "NCERT Mathematics XII, 3.2 Matrix",
+   "figure": {
+    "key": "kit/ee95e64c5857ebe5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Possible Orders for n Elements",
+      "m × k = n, where m, k ∈ mathbbN"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Column and Row Matrices: 1-D Data Arrays",
+   "gist": "A column matrix has exactly one column (m × 1), while a row matrix has exactly one row (1 × n).",
+   "core": "Matrices are classified by their dimensions. A column matrix contains multiple rows but only a single vertical line of elements, represented as A = [aij] with order m × 1. In contrast, a row matrix consists of a single horizontal line of elements across multiple columns, given by B = [bij] with order 1 × n. These structures are the simplest forms of matrices and serve as the building blocks for vector representation in linear algebra. Every element in such a matrix can be located by a single varying index since the other index is fixed at 1. These matrices are often called vectors in physics. They fail to represent higher-dimensional transformations on their own.",
+   "formula": "A = [a_{ij}]_{m \\times 1}, \\quad B = [b_{ij}]_{1 \\times n}",
+   "example": "A column matrix A = [[5], [-2], [0]] has order 3 × 1. A row matrix B = [[1, 4, -9]] has order 1 × 3. For B, the element b₁₂ = 4 and b₁₃ = -9. Check: Row count of B is 1, Column count of A is 1.",
+   "shortcut": "Remember: 'Row' is horizontal like a line of text; 'Column' is vertical like a pillar supporting a building.",
+   "insight": "A row matrix can be thought of as a single point's coordinates, while a column matrix often represents a force or displacement vector in space.",
+   "trap": "Confusing the order notation m × n; for a column matrix, the second number must be 1.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "matrices/94f79feed9b390ef.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Jim.belk · Public domain",
+    "licence": "Public domain",
+    "author": "Jim.belk",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Matrix_Rows.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Square Matrix: Equal Rows and Columns (m = n)",
+   "gist": "A square matrix has an equal number of rows and columns, denoted as a matrix of order n.",
+   "core": "A matrix is called square if the count of horizontal rows (m) equals the count of vertical columns (n). If m = n, we simply say the matrix is of order n. This symmetry is vital because only square matrices possess properties like determinants, inverses, and eigenvalues. In a square matrix of order n, there are n² total elements. The elements a₁₁, a₂₂, ..., ann form the principal diagonal. Square matrices represent linear operators that map a space back onto itself, such as rotations or scaling in 2D or 3D coordinate systems. A non-square matrix cannot be an identity matrix.",
+   "formula": "A = [a_{ij}]_{m \\times n} \\text{ is square if } m = n",
+   "example": "Given A = [[1.2, 0.4], [0.3, 1.1]]. Here, m = 2 and n = 2. Since m = n, it is a square matrix of order 2. Total elements = 2 × 2 = 4. Check: Number of rows = 2, Number of columns = 2.",
+   "shortcut": "In any square matrix of order n, the number of elements is always a perfect square (n²).",
+   "insight": "Think of a square matrix as a grid that covers a square area; it treats both dimensions of data with equal priority.",
+   "trap": "Assuming all matrices with 4 or 9 elements are square; a 1 × 4 or 4 × 1 matrix is not square.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "kit/81a34b6efd7dcfd1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1.2,
+       0.4
+      ],
+      [
+       0.3,
+       1.1
+      ]
+     ],
+     "caption": "A 2x2 square matrix mapping the unit square"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Diagonal Elements: The Trace Path aii",
+   "gist": "In a square matrix, diagonal elements are those where the row index i equals the column index j (a₁₁, a₂₂, ...).",
+   "core": "For any square matrix A of order n, the diagonal consists of the entries stretching from the top-left corner to the bottom-right corner. These are specifically the elements aij where i = j. For instance, in a 3 × 3 matrix, the diagonal elements are a₁₁, a₂₂, and a₃₃. Elements where i ≠ j are called non-diagonal elements. The sum of these diagonal elements is known as the 'trace' of the matrix, a property used extensively in physics for invariant quantities. Only square matrices have a defined main diagonal in this specific context. If a matrix is not square, the 'diagonal' does not terminate at the opposite corner.",
+   "formula": "\\text{Diagonal elements: } a_{ij} \\text{ where } i = j",
+   "example": "In matrix A = [[1.5, 0], [0, 0.8]], the elements are a₁₁ = 1.5, a₁₂ = 0, a₂₁ = 0, and a₂₂ = 0.8. The diagonal elements are 1.5 and 0.8. Check: i = j for both 1.5 (1,1) and 0.8 (2,2).",
+   "shortcut": "The diagonal always starts at the very first element (top-left) and moves one step down and one step right.",
+   "insight": "Diagonal elements represent how much a transformation stretches a coordinate along its own axis without tilting it.",
+   "trap": "Including elements from the other diagonal (top-right to bottom-left). Only the aii path is the 'diagonal'.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "kit/8fbe3729719016dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1.5,
+       0
+      ],
+      [
+       0,
+       0.8
+      ]
+     ],
+     "caption": "Diagonal elements a_11 and a_22 scaling the axes"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Diagonal Matrix: Pure Scaling (aij = 0 for i ≠ j)",
+   "gist": "A square matrix where every element outside the main diagonal is zero is a diagonal matrix.",
+   "core": "A diagonal matrix is a specialized square matrix where all entries aij are zero whenever the row index i is not equal to the column index j. The diagonal elements themselves (aii) may be zero or non-zero. If the diagonal elements are all equal, it becomes a 'scalar matrix'. If they are all equal to 1, it is the 'identity matrix'. Diagonal matrices are computationally efficient because their powers and inverses are found by simply applying the operation to each diagonal entry. They represent a transformation that scales each axis independently without any rotation or shearing. This property is used in decoupling differential equations.",
+   "formula": "a_{ij} = 0 \\text{ for all } i \\neq j",
+   "example": "Consider B = [[2, 0], [0, 0.5]]. Since b₁₂ = 0 and b₂₁ = 0 (where i ≠ j), B is a diagonal matrix. The diagonal entries are 2 and 0.5. Check: All off-diagonal elements are zero.",
+   "shortcut": "A diagonal matrix must be square first. If you see any non-zero number off the main diagonal, it's not diagonal.",
+   "insight": "Multiplying a vector by a diagonal matrix is like resizing an image differently in width and height but keeping it straight.",
+   "trap": "Thinking a matrix must have nonzero diagonal entries to count as diagonal; zero diagonal entries are allowed, and the zero matrix is diagonal.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "kit/935317c79287f0a0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0.5
+      ]
+     ],
+     "caption": "A diagonal matrix scaling each dimension independently"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Scalar Matrix: Diagonal with Uniform Elements",
+   "gist": "A diagonal matrix where every entry on the main diagonal is the same constant k, while all others are zero.",
+   "core": "A scalar matrix is a specific type of square matrix where the non-diagonal elements are all zero, satisfying the condition bij = 0 for i ≠ j. Crucially, the diagonal elements must be identical, meaning bij = k for i = j, where k is any constant. This matrix acts as a scaling operator in linear transformations, stretching or shrinking vectors equally in all directions. It can be viewed as the product of a constant k and the Identity matrix. Every scalar matrix is a diagonal matrix, but the converse is only true if all diagonal entries are equal. It is always a square matrix.",
+   "formula": "b_{ij} = k \\text{ if } i=j; 0 \\text{ if } i \\neq j",
+   "example": "Consider a 2×2 scalar matrix with k = 1.5. A = [[1.5, 0], [0, 1.5]]. If we multiply a vector [2, 4] by this matrix, the result is [1.5(2)+0(4), 0(2)+1.5(4)] = [3, 6]. Every component is scaled by 1.5. Check: All diagonal elements are 1.5, non-diagonals are 0.",
+   "shortcut": "A scalar matrix is simply kI. To check if a matrix is scalar, first ensure it is diagonal, then check if all diagonal entries are identical.",
+   "insight": "Multiplying by a scalar matrix is exactly the same as multiplying the entire matrix or vector by a single real number k.",
+   "trap": "Forgetting that a scalar matrix must be square. A non-square matrix cannot have a main diagonal in this context.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "kit/dac2a358f86a98a2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Scalar Matrix: Diagonal with Uniform Elements",
+      "bij = k if i=j; 0 if i ≠ j",
+      "is always a square matrix"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Identity Matrix: The Unit of Matrix Algebra",
+   "gist": "A square matrix with 1s on the main diagonal and 0s elsewhere; denoted by I. It acts as the multiplicative identity.",
+   "core": "The Identity matrix, denoted by Iₙ for order n, is a square matrix where every diagonal element aii is 1 and every off-diagonal element aij (where i ≠ j) is 0. It is a special case of a scalar matrix where the constant k = 1. In matrix multiplication, AI = IA = A, meaning it does not change the matrix it multiplies, analogous to the number 1 in real arithmetic. It is essential for defining the inverse of a matrix. While every identity matrix is a scalar matrix, a scalar matrix is only an identity matrix if its diagonal elements are exactly 1.",
+   "formula": "a_{ij} = 1 \\text{ if } i=j; 0 \\text{ if } i \\neq j",
+   "example": "For a 2×2 identity matrix I = [[1, 0], [0, 1]]. Multiply it by A = [[4, 5], [6, 7]]. Calculation: [[1(4)+0(6), 1(5)+0(7)], [0(4)+1(6), 0(5)+1(7)]] = [[4, 5], [6, 7]]. The matrix A remains unchanged. Check: Resulting matrix matches the original A.",
+   "shortcut": "I is the '1' of matrices. In any order, it always has 1s from top-left to bottom-right and 0s everywhere else.",
+   "insight": "Geometrically, the identity matrix represents a transformation that leaves every point in space exactly where it is.",
+   "trap": "Confusing the 'main diagonal' (top-left to bottom-right) with the 'off-diagonal' (top-right to bottom-left).",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/4aa4e89163d578b9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Identity Matrix: The Unit of Matrix Algebra",
+      "aij = 1 if i=j; 0 if i ≠ j"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s02",
+   "title": "Equality of Matrices: Identical Order and Entries",
+   "gist": "Two matrices A and B are equal if they have the exact same dimensions and every corresponding element is identical.",
+   "core": "Matrix equality requires two strict conditions. First, the matrices must have the same order (m × n), meaning they have the same number of rows and columns. Second, every individual entry at position (i, j) in the first matrix must be equal to the entry at position (i, j) in the second matrix (aij = bij). If even one element differs or the dimensions are mismatched, the matrices are not equal. This principle allows us to solve for unknown variables by setting up a system of equations from corresponding positions. Equality is only defined for matrices of the same size.",
+   "formula": "A = B \\iff a_{ij} = b_{ij} \\, \\forall \\, i, j",
+   "example": "If [[x+3, z+4], [2y-7, -1]] = [[0, 6], [3y-2, -1]], then x+3=0 ⇒ x=-3; z+4=6 ⇒ z=2; 2y-7=3y-2 ⇒ -5=y. Thus, x=-3, y=-5, z=2. Check: Substituting y=-5 gives 2(-5)-7 = -17 and 3(-5)-2 = -17; they match.",
+   "shortcut": "Compare elements position-by-position. If the orders are different, stop immediately; they can never be equal.",
+   "insight": "Equality of matrices is a 'strong' equality; it isn't enough for them to have the same set of numbers; the layout must be identical.",
+   "trap": "Assuming matrices are equal just because they contain the same numbers in different positions.",
+   "ncert": "NCERT Mathematics XII, 3.3 Types of Matrices",
+   "figure": {
+    "key": "kit/43361c23f620d4d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equality of Matrices: Identical Order and Entries",
+      "A = B ⇔ aij = bij ∀ i, j",
+      "Equality is only defined for matrices of the same size"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Scalar Multiplication of a Matrix: kA",
+   "gist": "Multiplying a matrix by a scalar k means multiplying every entry in the matrix by k. It scales the entire matrix uniformly.",
+   "core": "If A is a matrix of order m × n and k is a real number (scalar), the product kA is a matrix obtained by multiplying each element aij of A by k. This operation is defined for any matrix of any order. It follows distributive laws over matrix addition, such that k(A + B) = kA + kB, and also distributive laws over scalar addition, where (k + l)A = kA + lA. Essentially, the scalar 'distributes' to every row and every column. Geometrically, if a matrix represents a transformation, scalar multiplication by k scales the output vectors by that factor. It does not change the order of the matrix.",
+   "formula": "kA = [k a_{ij}]_{m \\times n}",
+   "example": "If A = [[3, -1], [5, 7]] and k = 3, then 3A = [[3×3, 3×(-1)], [3×5, 3×7]] = [[9, -3], [15, 21]]. If we then take 0.5A, the elements become 1.5, -0.5, 2.5, and 3.5 respectively. Check: Every element in the result is exactly k times the original.",
+   "shortcut": "To find kA, just multiply every single number inside the brackets by k. Don't leave any element unchanged.",
+   "insight": "Think of it like zooming into a picture; if you double the scale, every pixel's coordinate value doubles simultaneously.",
+   "trap": "Flipping the sign of only some entries, such as only the positive ones, and leaving negative entries unchanged.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/c583d16952620009.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Scalar Multiplication of a Matrix: kA",
+      "kA = [k aij]m × n",
+      "does not change the order of the matrix"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Negative of a Matrix: -A = (-1)A",
+   "gist": "The negative of a matrix A is obtained by changing the sign of every element in A. It acts as the additive inverse.",
+   "core": "The negative of a matrix A, denoted as -A, is a specific case of scalar multiplication where the scalar k = -1. For every element aij in matrix A, the corresponding element in -A is -aij. This operation results in a matrix of the same order as A. When a matrix and its negative are added (A + (-A)), the result is a zero matrix (O) of the same order. Therefore, -A is known as the additive inverse of A. This concept allows us to define the difference of two matrices A and B as A - B = A + (-B), where subtraction is just adding the negative.",
+   "formula": "-A = (-1)A = [-a_{ij}]_{m \\times n}",
+   "example": "Let A = [[2, -3], [0, 4]]. The negative of A is -A = (-1) × [[2, -3], [0, 4]] = [[-2, 3], [0, -4]]. Adding them gives [[2-2, -3+3], [0+0, 4-4]] = [[0, 0], [0, 0]]. Check: A + (-A) results in a Zero Matrix.",
+   "shortcut": "To find -A, flip the sign of every number: positive becomes negative, negative becomes positive, and zero stays zero.",
+   "insight": "In a vector space of matrices, -A is the 'opposite direction' version of A. It perfectly cancels out the original matrix.",
+   "trap": "Attempting to subtract matrices of different orders, such as a 2×2 from a 2×3. Check row and column counts first.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/98523d087459d51d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Negative of a Matrix: -A = A",
+      "-A = (-1)A = [-aij]m × n",
+      "where subtraction is just adding the negative"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Difference of Matrices: A − B = A + (−1)B",
+   "gist": "The difference A − B is found by subtracting corresponding elements, defined only when both matrices have identical dimensions.",
+   "core": "Subtraction of matrices is defined as the addition of the first matrix to the negative of the second. If A and B are two matrices of order m × n, their difference D = A − B is a matrix of the same order where each element dij = aij − bij. This operation is element-wise, meaning you only subtract numbers at the same row and column index. Consequently, the difference is strictly undefined if the matrices have different dimensions. For example, a 2 × 2 matrix cannot be subtracted from a 2 × 3 matrix. This operation can be viewed as scalar multiplication by −1 followed by matrix addition.",
+   "formula": "D = [a_{ij} - b_{ij}]_{m \\times n}",
+   "example": "Given A = [[3, 5], [1, 2]] and B = [[1, 2], [0, 4]]. Then A − B = [[3−1, 5−2], [1−0, 2−4]] = [[2, 3], [1, −2]]. Step 1: Subtract 1st row (3−1=2, 5−2=3). Step 2: Subtract 2nd row (1−0=1, 2−4=−2). Check: [[2, 3], [1, −2]] + [[1, 2], [0, 4]] = [[3, 5], [1, 2]].",
+   "shortcut": "Treat A − B just like A + B, but replace every element bij with −bij before adding.",
+   "insight": "Matrix subtraction is like comparing two data tables; the difference at each position tells you exactly how much the value changed at that specific spot.",
+   "trap": "Attempting to subtract matrices of different orders. Check the number of rows and columns first!",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/5e0246b4f7e90205.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Difference of Matrices: A − B = A + B",
+      "D = [aij - bij]m × n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Commutativity of Addition: A + B = B + A",
+   "gist": "Matrix addition is commutative, meaning the order in which two matrices are added does not change the resulting sum.",
+   "core": "For any two matrices A and B of the same order m × n, the sum A + B is always equal to B + A. This property arises because matrix addition is performed element-wise, and the addition of real numbers is inherently commutative (x + y = y + x). When we compute the (i, j)th element of A + B, we get aij + bij. Similarly, for B + A, we get bij + aij. Since these individual numerical sums are identical for every possible position (i, j), the resulting matrices are identical. This law only applies to addition; matrix multiplication does not generally follow this rule.",
+   "formula": "A + B = B + A",
+   "example": "Let A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. A + B = [[1+5, 2+6], [3+7, 4+8]] = [[6, 8], [10, 12]]. B + A = [[5+1, 6+2], [7+3, 8+4]] = [[6, 8], [10, 12]]. Both result in the same sum matrix. Check: The top-left element 1+5 = 6 is same as 5+1 = 6.",
+   "shortcut": "Order doesn't matter for + but matters immensely for ×. Always check if addition or multiplication is asked.",
+   "insight": "Think of combining two inventories from different warehouses; it doesn't matter which warehouse's list you start with, the total count remains the same.",
+   "trap": "Assuming matrix multiplication is also commutative (it is usually NOT, i.e., AB ≠ BA).",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "matrices/f51e0ed2ddeb33e8.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "File:Vector addition.svg : Benjamin D. Esham ( bdesham ) File:Vector addition2.s · CC0",
+    "licence": "CC0",
+    "author": "File:Vector addition.svg : Benjamin D. Esham ( bdesham ) File:Vector addition2.s",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vector_addition_commutativity.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Associative Law of Addition: (A + B) + C = A + (B + C)",
+   "gist": "When adding three matrices of the same order, the grouping of the matrices does not affect the final result.",
+   "core": "The Associative Law states that for three matrices A, B, and C of the same order m × n, the sum is independent of how the operations are grouped. Mathematically, (A + B) + C equals A + (B + C). This holds true because matrix addition is defined by the addition of corresponding elements, and the addition of real numbers is associative: (a + b) + c = a + (b + c). Therefore, whether you add the first two matrices first or the last two first, the final entry at each position (i, j) will be the same sum of three numbers. This property is crucial for simplifying complex matrix expressions in linear algebra.",
+   "formula": "(A + B) + C = A + (B + C)",
+   "example": "Let A=[[1]], B=[[2]], C=[[3]]. (A+B)+C = ([[1]+[2]])+[3] = [[3]]+[3] = [[6]]. A+(B+C) = [[1]]+([[2]+[3]]) = [[1]]+[5] = [[6]]. For higher orders like 2x2, the logic applies to each element independently. Check: (1+2)+3 = 6 and 1+(2+3) = 6.",
+   "shortcut": "You can remove parentheses in a string of matrix additions: A + B + C is unambiguous.",
+   "insight": "Adding three piles of coins into one: the final total doesn't depend on which two piles you merge first.",
+   "trap": "Trying to regroup sums where one matrix has a different order than the others, making the addition undefined.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/2545099e65159232.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "caption": "Scalar multiplication kA scaling the entire figure"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Additive Identity: A + O = A",
+   "gist": "The zero matrix O, where every element is zero, acts as the additive identity; adding it to any matrix A leaves A unchanged.",
+   "core": "A zero matrix O (or null matrix) of order m × n is a matrix where every entry is zero. It serves as the additive identity for the set of all m × n matrices. When O is added to any matrix A of the same order, the resulting matrix is simply A because adding zero to any real number does not change its value (aij + 0 = aij). Thus, A + O = O + A = A. This property is analogous to the number zero in scalar arithmetic. In JEE problems, the zero matrix often represents a state of no change or the result of a matrix subtracted from itself.",
+   "formula": "A + O = O + A = A",
+   "example": "Let A = [[5, -2], [3, 1]] and O = [[0, 0], [0, 0]]. A + O = [[5+0, -2+0], [3+0, 1+0]] = [[5, -2], [3, 1]]. Step 1: Add 0 to 5 and -2. Step 2: Add 0 to 3 and 1. The result is identical to A. Check: Every element aij remains aij.",
+   "shortcut": "Whenever you see 'O' in an addition equation, you can treat it as zero and ignore its effect on the sum.",
+   "insight": "Adding a zero matrix is like adding a blank spreadsheet to a filled one; the information stays exactly as it was.",
+   "trap": "Assuming O is the same for all matrices; its dimensions must match the matrix it is being added to.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/1b67b9bef048e6b9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Additive Identity: A + O = A",
+      "A + O = O + A = A"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Additive Inverse of a Matrix: A + (-A) = O",
+   "gist": "For every matrix A, there exists a unique negative matrix -A such that their sum results in a zero matrix of the same order.",
+   "core": "Matrix addition is a binary operation on the set of matrices of the same order. For any matrix A = [aij]ₘₓₙ, we define its negative or additive inverse as -A = (-1)A = [-aij]ₘₓₙ. Adding A to -A results in the zero matrix O, where every element is zero. This property ensures that the set of matrices of a fixed order forms an additive group. The existence of an additive inverse allows us to define the difference of two matrices A and B as A - B = A + (-B). This operation is only defined when A and B have identical dimensions.",
+   "formula": "A + (-A) = O",
+   "example": "Let A = [[2, -3], [5, 0]]. Then -A = [[-2, 3], [-5, 0]]. Their sum is A + (-A) = [[2-2, -3+3], [5-5, 0+0]] = [[0, 0], [0, 0]]. Check: Every element in the final matrix is 0, confirming it is the zero matrix O₂ₓ₂.",
+   "shortcut": "To find the additive inverse, simply flip the sign of every single entry in the matrix.",
+   "insight": "Just as -5 is the inverse of 5 in real numbers, -A is the matrix that 'cancels out' A under addition to reach the identity element, zero.",
+   "trap": "Forgetting to change the sign of zero (which remains zero) or thinking a matrix has an inverse only if it is square.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/8aa944689be906eb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Additive Inverse of a Matrix: A + = O",
+      "A + (-A) = O"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Scalar Distributive Law II: (k + l)A = kA + lA",
+   "gist": "When two scalars add to multiply a matrix, the matrix distributes over the scalars, allowing individual scaling.",
+   "core": "For any matrix A of order m x n and any two scalars k and l, the operation (k + l)A results in the same matrix as kA + lA. This property arises from the distributive property of real numbers applied to each element of the matrix. The (i, j)th entry of (k + l)A is (k + l)aij, which expands to kaij + laij. This perfectly matches the corresponding entry in the matrix kA + lA. This rule allows us to combine like terms when solving matrix equations, similar to how we handle algebraic variables. The order of the matrix remains unchanged throughout these operations.",
+   "formula": "(k + l)A = kA + lA",
+   "example": "Let k = 3, l = 2 and A = [[1], [5]]. Then (k+l)A = 5*[[1], [5]] = [[5], [25]]. Calculating separately: kA = 3*[[1], [5]] = [[3], [15]] and lA = 2*[[1], [5]] = [[2], [10]]. kA + lA = [[3+2], [15+10]] = [[5], [25]]. Check: 5A = 3A + 2A holds true.",
+   "shortcut": "Treat the matrix A like 'x' in basic algebra: 3x + 2x = 5x. Just sum the coefficients.",
+   "insight": "If you have 3 copies of A and add 2 more copies, you naturally end up with 5 copies of A.",
+   "trap": "Mistaking this for matrix multiplication; k and l are just numbers, not matrices.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/88a8c9c3e252a7ef.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Scalar Distributive Law II: A = kA + lA",
+      "(k + l)A = kA + lA"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Solving Matrix Equations: Finding X in AX + B = C",
+   "gist": "Isolate an unknown matrix X by applying the additive identity and inverse properties, treating matrices as algebraic variables.",
+   "core": "Matrix equations like 2A + 3X = 5B are solved by treating X as a variable. First, use the additive inverse of 2A (which is -2A) on both sides to isolate the term with X. This utilizes the property that 2A - 2A = O (zero matrix) and O + 3X = 3X (additive identity). Once 3X = 5B - 2A is obtained, multiply by the scalar reciprocal 1/3 to find X. Matrix addition is commutative, but always ensure all matrices in the equation are of the same order, otherwise the sum or difference is undefined. For JEE, these linear forms are often combined with transpose properties.",
+   "formula": "3X = 5B - 2A \\Rightarrow X = \\frac{1}{3}(5B - 2A)",
+   "example": "Solve 2X + [[1, 2], [3, 4]] = [[5, 6], [7, 8]]. First, 2X = [[5, 6], [7, 8]] - [[1, 2], [3, 4]] = [[4, 4], [4, 4]]. Then X = (1/2)*[[4, 4], [4, 4]] = [[2, 2], [2, 2]]. Check: 2*[[2, 2], [2, 2]] + [[1, 2], [3, 4]] = [[4, 4], [4, 4]] + [[1, 2], [3, 4]] = [[5, 6], [7, 8]].",
+   "shortcut": "Rearrange the equation exactly like 2x + a = b, then perform the matrix arithmetic as the final step.",
+   "insight": "Matrix algebra follows the same structure as scalar algebra for addition and scaling because both are performed element-by-element.",
+   "trap": "Attempting to 'divide' by a matrix; you can only multiply by a scalar or use a matrix inverse if it exists.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/e78ca32b2b30e502.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving Matrix Equations: Finding X in AX + B = C",
+      "3X = 5B - 2A ⇒ X = 1/3(5B - 2A)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Matrix Multiplication Conformability Requirement",
+   "gist": "Two matrices A and B can be multiplied only if the number of columns in A matches the number of rows in B.",
+   "core": "Matrix multiplication is not a simple element-wise operation like addition. For the product AB to exist, the inner dimensions must match. If A has n columns, then B must have n rows. This requirement ensures that as we move across a row of A and down a column of B, we always have a corresponding pair of elements to multiply. If the number of columns in the first matrix differs from the number of rows in the second, the operation is undefined. This condition is strictly directional; if AB is defined, BA may not be defined unless the outer dimensions also satisfy this rule.",
+   "formula": "n(\\text{columns of } A) = n(\\text{rows of } B)",
+   "example": "Let A be a 2 × 3 matrix and B be a 3 × 4 matrix. Since the number of columns in A (3) equals the number of rows in B (3), AB is defined. However, for BA, B has 4 columns and A has 2 rows; since 4 ≠ 2, the product BA is not defined. Check: Inner dimensions match for AB (3=3).",
+   "shortcut": "Check the orders: (m × n) × (n × p). If the 'middle' numbers are identical, the multiplication is possible.",
+   "insight": "Think of it like gears: the 'teeth' (columns) of the first must mesh perfectly with the 'slots' (rows) of the second for the calculation to turn.",
+   "trap": "Assuming AB always exists just because A and B exist. Always verify the inner dimension count before starting any calculation.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/35b3e960909e5477.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Matrix Multiplication Conformability Requirement",
+      "n(columns of A) = n(rows of B)",
+      "condition is strictly directional"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Order of the Product Matrix: (m × n) × (n × p) = (m × p)",
+   "gist": "The product of an m × n matrix and an n × p matrix is a new matrix of order m × p.",
+   "core": "When multiplying matrices, the resulting matrix inherits its row count from the first matrix and its column count from the second matrix. Specifically, if A is of size m × n and B is of size n × p, the product C = AB will have m rows and p columns. The 'inner' dimension n is consumed during the summation process of the dot product, while the 'outer' dimensions m and p define the shape of the output grid. In the case of square matrices of order n, the product is also a square matrix of order n. This rule is essential for determining the total number of entries in the final result.",
+   "example": "If matrix A is 5 × 2 and matrix B is 2 × 3, the product AB is defined. The resulting matrix C will have the rows of A and the columns of B. Thus, the order of C is 5 × 3. Check: Result has 5 rows and 3 columns.",
+   "shortcut": "Write the orders side-by-side: m × [n and n] × p. Delete the identical middle numbers; the remaining outer numbers give the new order.",
+   "insight": "The first matrix provides the 'horizontal' structure (rows) and the second provides the 'vertical' structure (columns) for the new map.",
+   "trap": "Adding the dimensions instead of selecting the outer ones, e.g., thinking (2x2) times (2x2) becomes (4x4).",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/f065a87c58a10286.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Order of the Product Matrix: × =",
+      "the product C = AB will have m rows and p columns"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "The Row-Column Dot Product Rule",
+   "gist": "The element at position (i, j) in the product matrix is the sum of the products of elements from row i of A and column j of B.",
+   "core": "To find a specific entry cij in the product matrix C = AB, we perform a dot-product-like sum. We take the entire i-th row of the first matrix and the j-th column of the second matrix. We multiply their first elements, then their second elements, and so on, finally adding all these products together. Mathematically, cij = Σ (aik * bkj) for k = 1 to n. This process is repeated for every row of A against every column of B. If any row or column is entirely zero, the corresponding entries in the product will also be zero.",
+   "formula": "c_{ik} = \\sum_{j=1}^{n} a_{ij} b_{jk}",
+   "example": "A = [1, 2; 3, 4], B = [5; 6]. Entry c₁₁ = (1×5) + (2×6) = 5 + 12 = 17. Entry c₂₁ = (3×5) + (4×6) = 15 + 24 = 39. Result C = [17; 39]. Check: A is 2x2, B is 2x1, result is 2x1.",
+   "shortcut": "'Go across' the first matrix and 'go down' the second matrix simultaneously.",
+   "insight": "Matrix multiplication is a way of combining linear transformations; each entry represents how one specific input affects one specific output.",
+   "trap": "Multiplying corresponding elements like addition (e.g., [a b] * [c d] = [ac bd]). This is a fundamentally different operation.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/f600d68a98a96212.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Row-Column Dot Product Rule",
+      "cik = Σⱼ₌₁ⁿ aij bjk",
+      "the corresponding entries in the product will also be zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Non-Commutativity of Matrix Multiplication: AB ≠ BA",
+   "gist": "Unlike real numbers, the order of multiplication matters for matrices; AB is generally not equal to BA.",
+   "core": "Matrix multiplication is not commutative. Even if AB and BA are both defined and have the same order, they usually result in different matrices. This happens because the rows of A are paired with columns of B in AB, but rows of B are paired with columns of A in BA. There are special cases where they commute, such as when one is the Identity matrix (AI = IA = A) or when both are diagonal matrices of the same order. However, for a general pair of square matrices, AB ≠ BA. For rectangular matrices, one product might exist while the other is dimensionally impossible.",
+   "example": "A = [1, 0; 0, -1], B = [0, 1; 1, 0]. AB = [0, 1; -1, 0]. BA = [0, -1; 1, 0]. Clearly, [0, 1; -1, 0] ≠ [0, -1; 1, 0]. Check: Signs of elements in the matrices are different.",
+   "shortcut": "Never swap the order of matrices in an equation unless specifically told they commute (like A and A² or A and I).",
+   "insight": "In geometry, a rotation followed by a reflection is rarely the same as a reflection followed by a rotation. Order of operations changes the state.",
+   "trap": "Expanding (A+B)² as A² + 2AB + B². The correct expansion is A² + AB + BA + B² because AB and BA don't cancel/merge.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/3cf1e9a3ea4fd11f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": "AB Calculation",
+     "right": "BA Calculation",
+     "caption": "Changing order pairs different rows and columns"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Commuting Matrices: AB = BA",
+   "gist": "Two square matrices A and B commute if their product is independent of the order of multiplication.",
+   "core": "In matrix algebra, multiplication is generally non-commutative, meaning AB is usually not equal to BA even if both are defined and have the same order. However, specific pairs of matrices do satisfy the condition AB = BA; such matrices are said to commute. For instance, any square matrix A commutes with the Identity matrix I of the same order (AI = IA = A) and with any power of itself. If two matrices satisfy AB = -BA, they are called anti-commuting. Commutativity is a mandatory requirement for applying standard algebraic identities like binomial expansion to matrices. This property is rare for random matrices but standard for diagonal matrices of the same order.",
+   "formula": "AB = BA",
+   "example": "Let A = [[1, 0], [0, 2]] and B = [[3, 0], [0, 4]]. AB = [[1*3, 0], [0, 2*4]] = [[3, 0], [0, 8]]. BA = [[3*1, 0], [0, 4*2]] = [[3, 0], [0, 8]]. Since AB = BA, A and B commute. Check: Both are diagonal matrices, which always commute.",
+   "shortcut": "Diagonal matrices of the same order always commute with each other.",
+   "insight": "Think of commuting matrices as transformations that don't interfere with each other's direction, like scaling x and scaling y separately.",
+   "trap": "Assuming AB = BA is always true because it holds for real numbers. It is the exception, not the rule.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/59bc00c53d0fdf14.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Commuting Matrices: AB = BA",
+      "AB = BA",
+      "property is rare for random matrices"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Zero Product Property: AB = O",
+   "gist": "The product of two non-zero matrices can result in a zero matrix, unlike real numbers where one factor must be zero.",
+   "core": "In real number algebra, if ab = 0, then either a = 0 or b = 0. This 'zero product property' does not hold for matrices. It is entirely possible to have two matrices A and B, neither of which is a zero matrix, such that their product AB is the zero matrix O. This happens when the rows of A are orthogonal to the columns of B in a way that all dot products vanish. Consequently, you cannot conclude that A = O or B = O just because AB = O. Similarly, the cancellation law fails: AB = AC does not imply B = C unless A is invertible. This makes solving matrix equations more subtle than scalar equations.",
+   "formula": "AB = O \\nRightarrow A = O \\text{ or } B = O",
+   "example": "Let A = [[0, -1], [0, 2]] and B = [[3, 5], [0, 0]]. AB = [[0*3+(-1)*0, 0*5+(-1)*0], [0*3+2*0, 0*5+2*0]] = [[0, 0], [0, 0]]. Here A ≠ O and B ≠ O, yet AB = O. Check: Product is a 2x2 null matrix.",
+   "shortcut": "If AB = O, never assume A or B is zero. Check if the matrix is singular (determinant is zero).",
+   "insight": "Matrix multiplication involves a summation of products; individual terms can cancel each other out to yield zero even if the components are large.",
+   "trap": "Canceling a common matrix factor from both sides of an equation (e.g., if AB = AC, concluding B = C).",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/5dcf89cc09c7dbce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Zero Product Property: AB = O",
+      "AB = O nRightarrow A = O or B = O"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Distributive Law for Matrices",
+   "gist": "Matrix multiplication distributes over addition from both the left and the right sides.",
+   "core": "The distributive law states that matrix multiplication is compatible with matrix addition. There are two forms: the left distributive law, A(B + C) = AB + AC, and the right distributive law, (B + C)A = BA + CA. For these to be valid, the matrices being added (B and C) must have the same order, and the dimensions for multiplication with A must be consistent. This property is fundamental for expanding algebraic expressions involving matrices and for factoring out common matrix factors. Unlike scalars, we must be careful to keep the 'multiplier' matrix A on the same side (left or right) after distribution because of the general non-commutativity of matrix multiplication.",
+   "formula": "A(B + C) = AB + AC",
+   "example": "A=[[1,0],[0,1]], B=[[2,1],[0,1]], C=[[1,1],[1,0]]. B+C=[[3,2],[1,1]]. A(B+C)=[[3,2],[1,1]]. Also AB=[[2,1],[0,1]], AC=[[1,1],[1,0]]. AB+AC=[[2+1,1+1],[0+1,1+0]]=[[3,2],[1,1]]. Check: Both results match.",
+   "shortcut": "Always distribute from the same side: A on the left stays on the left; A on the right stays on the right.",
+   "insight": "Distributivity reflects that a linear transformation of a sum is the same as the sum of the transformations.",
+   "trap": "Distributing A(B+C) as AB + CA. The order (left/right) of A must be preserved.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/a76c73d90ab272ea.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distributive Law for Matrices",
+      "A(B + C) = AB + AC"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Identity Multiplication: IA = AI = A",
+   "gist": "The Identity matrix acts as the multiplicative neutral element for square matrices, analogous to the number 1 in scalars.",
+   "core": "For every square matrix A of order n, there exists a unique identity matrix I of the same order such that multiplying A by I from either the left or the right leaves A unchanged. The identity matrix I has 1s on its main diagonal and 0s elsewhere. If A is a rectangular m × n matrix, the identity property still holds but requires identity matrices of different orders: Iₘ A = A and A Iₙ = A. This property confirms that I is the multiplicative identity in the set of all square matrices of a given order. It is the only matrix that commutes with all other square matrices of the same order.",
+   "formula": "IA = AI = A",
+   "example": "Let A = [[1, 2], [3, 4]] and I = [[1, 0], [0, 1]]. IA = [[1*1+0*3, 1*2+0*4], [0*1+1*3, 0*2+1*4]] = [[1, 2], [3, 4]]. Similarly, AI = [[1*1+2*0, 1*0+2*1], [3*1+4*0, 3*0+4*1]] = [[1, 2], [3, 4]]. Check: IA and AI both return the original matrix A.",
+   "shortcut": "Multiplying by I is like multiplying by 1; it never changes the target matrix.",
+   "insight": "The identity matrix represents a transformation that does nothing—it keeps every vector in its original position and magnitude.",
+   "trap": "Using an identity matrix of the wrong order when multiplying a rectangular matrix.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/0ccc3d195f375c73.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "caption": "Identity multiplication IA = A"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Matrix Powers: A² = AA, A³ = AAA",
+   "gist": "Powers of a matrix are defined by repeated multiplication of the matrix by itself, applicable only to square matrices.",
+   "core": "Positive integral powers of a matrix A are defined only when A is a square matrix, as the number of columns must equal the number of rows for the product AA to exist. A² is defined as the product AA, A³ as (A²)A or A(A²), and so on. In general, A^n is the product of A taken n times. If A is not square, its power is undefined. Additionally, we define A⁰ = I, where I is the identity matrix of the same order. Matrix powers are used extensively in finding characteristic equations and in solving systems of linear recurrence relations. A matrix A for which A^k = O for some positive integer k is called nilpotent.",
+   "formula": "A^n = A \\cdot A \\cdot ... \\cdot A \\text{ (n times)}",
+   "example": "Let A = [[1, 2], [0, 1]]. A² = [[1, 2], [0, 1]] [[1, 2], [0, 1]] = [[1*1+2*0, 1*2+2*1], [0*1+1*0, 0*2+1*1]] = [[1, 4], [0, 1]]. Check: For this specific shear matrix, A^n = [[1, 2n], [0, 1]]. For n=2, 2n=4, which is correct.",
+   "shortcut": "For a diagonal matrix, just raise each diagonal element to the power n.",
+   "insight": "While A maps a vector once, A² maps it twice, and A^n represents n successive applications of the same linear transformation.",
+   "trap": "Trying to square a non-square matrix. Only square matrices can be raised to a power.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/4cdf83029a37c0ff.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "caption": "Matrix power A^2 representing a repeated shear"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Power Laws for Square Matrices",
+   "gist": "Square matrices follow the standard laws of exponents for products and nested powers, provided the base matrix is the same.",
+   "core": "If A is a square matrix and m, n are non-negative integers, the following power laws hold: A^m · A^n = A^(m+n) and (A^m)^n = A^(mn). These laws follow directly from the associative property of matrix multiplication. For example, A² · A³ = (AA)(AAA) = AAAAA = A⁵. Note that these laws only apply to powers of the same matrix A. A common mistake is to assume (AB)^n = A^n B^n; this is only true if A and B commute (AB = BA). If they do not commute, (AB)² = ABAB, which cannot be simplified further. These laws are essential for simplifying matrix polynomials.",
+   "formula": "A^m \\cdot A^n = A^{m+n}, (A^m)^n = A^{mn}",
+   "example": "Let A = [[1, 1], [0, 1]]. A² = [[1, 2], [0, 1]]. A³ = A² · A = [[1, 2], [0, 1]] [[1, 1], [0, 1]] = [[1, 3], [0, 1]]. Also A^(2+1) = A³. Check: (A²)² = [[1, 2], [0, 1]] [[1, 2], [0, 1]] = [[1, 4], [0, 1]], which is A⁴ (where 2*2=4).",
+   "shortcut": "Treat powers of the same matrix exactly like powers of x in algebra.",
+   "insight": "Because a matrix always commutes with itself, all powers of A commute with each other, allowing exponent laws to function normally.",
+   "trap": "Writing (AB)² = A²B². This is invalid unless A and B commute.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/c6049bfc9a9c7531.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Power Laws for Square Matrices",
+      "These laws are essential for simplifying matrix polynomials"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Binomial Expansion of (A+B)²",
+   "gist": "The expansion (A+B)² = A² + AB + BA + B² only simplifies to A² + 2AB + B² if the matrices A and B commute.",
+   "core": "In matrix algebra, expanding (A+B)² requires careful distribution: (A+B)(A+B) = A(A+B) + B(A+B) = AA + AB + BA + BB. Because AB is generally not equal to BA, the middle terms cannot be combined into 2AB. The familiar identity (A+B)² = A² + 2AB + B² holds if and only if AB = BA. Similarly, (A-B)(A+B) = A² + AB - BA - B², which simplifies to A² - B² only if A and B commute. When solving JEE problems, always check for commutativity before using scalar-like binomial expansions. This distinction highlights the fundamental difference between matrix and scalar algebra.",
+   "formula": "(A+B)^2 = A^2 + AB + BA + B^2",
+   "example": "Let A = [[1, 0], [0, 0]] and B = [[0, 1], [0, 0]]. AB = [[0, 1], [0, 0]], but BA = [[0, 0], [0, 0]]. A+B = [[1, 1], [0, 0]]. (A+B)² = [[1, 1], [0, 0]]. Note A² = A, B² = O. A²+2AB+B² = [[1, 2], [0, 0]]. Check: (A+B)² ≠ A²+2AB+B² here because AB ≠ BA.",
+   "shortcut": "Always keep AB and BA separate in your expansion unless the question explicitly states AB = BA.",
+   "insight": "The failure of the binomial identity is a direct visual consequence of the fact that the order of operations matters in space transformations.",
+   "trap": "Using A² - B² = (A-B)(A+B) blindly. This only works if AB = BA.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/be1eada84c20e550.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Expansion of ²",
+      "(A+B)² = A² + AB + BA + B²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Scalar Property in Product: k(AB) = (kA)B = A(kB)",
+   "gist": "A scalar k can multiply either matrix in a product or the final result without changing the outcome.",
+   "core": "In matrix algebra, scalar multiplication is highly flexible when combined with matrix multiplication. If k is a real number and A, B are matrices such that AB is defined, then the product k(AB) is equivalent to multiplying A by k first and then by B, or multiplying B by k first and then pre-multiplying by A. This holds because scalar multiplication distributes over every element-wise summation in the dot product calculation. Specifically, for an entry (AB)ij = Σ airbrj, the scalar k simply scales each term in the sum. Note that the order of the matrices A and B must remain fixed.",
+   "formula": "k(AB) = (kA)B = A(kB)",
+   "example": "Let A = [1, 2], B = [[3], [4]], and k = 10. AB = [1(3)+2(4)] = [11]. k(AB) = [110]. (kA)B = [10, 20][[3], [4]] = [30+80] = [110]. A(kB) = [1, 2][[30], [40]] = [30+80] = [110]. Check: Result is a 1×1 matrix [110].",
+   "shortcut": "Pull the scalar out of the product, multiply the matrices first, then scale the final result to simplify arithmetic.",
+   "insight": "A scalar is like a volume knob; you can turn it up at the start for one instrument or at the end for the whole band; the final loudness is the same.",
+   "trap": "Moving the scalar k is fine, but swapping A and B (commutation) is generally illegal.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/da07eb114c096aa1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Scalar Property in Product: k = B = A",
+      "k(AB) = (kA)B = A(kB)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Multiplication Direction: Pre vs Post Multiplication",
+   "gist": "Since AB ≠ BA generally, multiplying from the left (pre) is distinct from multiplying from the right (post).",
+   "core": "Matrix multiplication is non-commutative, meaning the order of factors produces different results. If we wish to multiply an equation A = B by a matrix C, we must do so consistently on both sides. Pre-multiplication results in CA = CB, while post-multiplication results in AC = BC. Geometrically, if A represents a rotation and C a translation, pre-multiplying by C applies the translation last, whereas post-multiplying applies it first. In algebraic manipulations, especially for finding inverses or solving AX = B, placing the operator on the correct side is the most critical step.",
+   "example": "A = [[0, 1], [0, 0]], B = [[1, 0], [0, 0]]. AB = [[0, 0], [0, 0]] (zero matrix). BA = [[0, 1], [0, 0]] = A. Since AB ≠ BA, multiplication order matters.\nCheck: The non-zero result for BA confirms that matrix multiplication is non-commutative in this case.",
+   "shortcut": "Always specify 'Pre-multiply by A' or 'Post-multiply by A' when performing operations on matrix equations.",
+   "insight": "In life, 'putting on socks then shoes' is different from 'putting on shoes then socks'; the order of operations defines the final state.",
+   "trap": "Assuming that because terms cancel in scalar algebra (x*y = y*x), they can be shifted in matrix products.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/abf6338f418047bd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Multiplication Direction: Pre vs Post Multiplication",
+      "especially for finding inverses or solving AX = B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s03",
+   "title": "Product of Diagonal Matrices",
+   "gist": "Multiplying two diagonal matrices results in a new diagonal matrix where elements are simply the products of the originals.",
+   "core": "A diagonal matrix is one where all non-diagonal elements (aij where i ≠ j) are zero. When two such matrices A and B of the same order are multiplied, the resulting matrix C is also diagonal. Each diagonal element cii is simply the product aii × bii. This occurs because in the summation Σ aikbki, the only non-zero term is when k = i. Diagonal matrices are special because their multiplication is commutative (AB = BA), which is not true for matrices in general. This property makes powers of diagonal matrices extremely easy to compute, as Aⁿ involves simply raising each diagonal entry to the power n.",
+   "formula": "[d_i] \\times [e_i] = [d_i e_i]",
+   "example": "Let A = [[2, 0], [0, 0.5]] and B = [[5, 0], [0, 4]]. The product AB = [[2×5, 0], [0, 0.5×4]] = [[10, 0], [0, 2]]. Check: All off-diagonal terms 2(0)+0(4) = 0.",
+   "shortcut": "To multiply diagonal matrices, just multiply their corresponding diagonal entries. No full row-column expansion needed.",
+   "insight": "Since diagonal matrices only scale the axes, multiplying two of them is just scaling each axis twice in a row.",
+   "trap": "Applying this 'element-wise' multiplication shortcut to non-diagonal matrices.",
+   "ncert": "NCERT Mathematics XII, 3.4 Operations on Matrices",
+   "figure": {
+    "key": "kit/00f008313f51af8c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0.5
+      ]
+     ],
+     "caption": "Result of multiplying two diagonal matrices"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Transpose Order Change: Dimensional Flip",
+   "gist": "If matrix A has order m × n, its transpose A' must have order n × m because the count of rows and columns is swapped.",
+   "core": "The order of a matrix indicates its dimensions as (number of rows) × (number of columns). When a transpose operation is applied, every horizontal row is transformed into a vertical column. Consequently, if the original matrix A has 'm' rows and 'n' columns, the resulting matrix A' will inherently possess 'n' rows and 'm' columns. This dimensional flip is crucial when checking the compatibility of matrix addition (A + B) or multiplication (AB) involving transposes. For a square matrix where m = n, the order remains unchanged, though the internal elements may shift. This rule is a direct consequence of the element-wise definition a'ᵢⱼ = aji.",
+   "formula": "O(A) = m \\times n \\implies O(A') = n \\times m",
+   "example": "Let A be a 3 × 2 matrix: [[1, 2], [3, 4], [5, 6]]. It has 3 rows and 2 columns. Transposing it yields A' = [[1, 3, 5], [2, 4, 6]], which has 2 rows and 3 columns. \nCheck: Original order 3 × 2 flips to 2 × 3.",
+   "shortcut": "Always swap the numbers in the order. A 5 × 1 column matrix always becomes a 1 × 5 row matrix.",
+   "insight": "The total number of elements (m × n) stays the same, but the 'shape' of the container changes from vertical to horizontal or vice versa.",
+   "trap": "Forgetting to change the order during calculations, leading to undefined addition A + A' when A is not a square matrix.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/04b8e8a1e42a6044.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Transpose Order Change: Dimensional Flip",
+      "O(A) = m × n ⇒ O(A') = n × m"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Double Transpose Law: (A')' = A",
+   "gist": "Applying the transpose operation twice to any matrix A returns the original matrix A. It is the matrix equivalent of a double reflection.",
+   "core": "The transpose of a matrix A, denoted as A', is created by interchanging its rows with its columns. Specifically, if the element at the i-th row and j-th column of A is aij, then in A', this element occupies the j-th row and i-th column. When we transpose A' to get (A')', we once again swap the rows and columns. This second swap moves the element back from (j, i) to its original position (i, j). Consequently, every element in (A')' is identical to the corresponding element in the original matrix A. This fundamental property holds for any rectangular or square matrix of any dimension m × n. This law is an involution, meaning the operation is its own inverse.",
+   "formula": "(A')' = A",
+   "example": "Let A = [[3, 4], [0, 2], [1, 5]]. Then A' = [[3, 0, 1], [4, 2, 5]]. Transposing A' again: (A')' = [[3, 4], [0, 2], [1, 5]]. This matches A perfectly. Check: Order of A is 3x2, A' is 2x3, (A')' is 3x2.",
+   "shortcut": "Think of transpose as a flip across the main diagonal; flipping it twice brings it back to the starting orientation.",
+   "insight": "In terms of indices, if A = [aij], then A' = [aji]. Therefore, (A')' = [(aji)'] = [aij], which is simply the definition of matrix A.",
+   "trap": "Confusing transpose with inverse; (A')' always equals A, but (A⁻¹)⁻¹ = A only exists when A is non-singular.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/478eed7699fe8284.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "caption": "Transpose interchanging rows and columns (Shear A to A')"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Sum Transpose Law: (A + B)' = A' + B'",
+   "gist": "The transpose of a matrix sum equals the sum of the transposes of the individual matrices. Orders must match for addition.",
+   "core": "The transpose operation involves interchanging the rows and columns of a matrix. If A and B are two matrices of the same order m x n, their sum is defined element-wise. The sum transpose property states that taking the transpose after adding A and B yields the same result as transposing A and B separately and then adding them. Since the (i, j)th element of (A + B) is (aij + bij), it becomes the (j, i)th element in the transpose. Similarly, the (j, i)th element of (A' + B') is the sum of the (j, i)th element of A' and the (j, i)th element of B', which are aij and bij respectively. This law is valid for any number of matrices.",
+   "formula": "(A+B)' = A' + B'",
+   "example": "Let A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Then A+B = [[6, 8], [10, 12]]. So (A+B)' = [[6, 10], [8, 12]]. Separately, A' = [[1, 3], [2, 4]] and B' = [[5, 7], [6, 8]]. A' + B' = [[1+5, 3+7], [2+6, 4+8]] = [[6, 10], [8, 12]]. Check: Both methods result in [[6, 10], [8, 12]].",
+   "shortcut": "Distribute the prime symbol over the plus sign just like a power, but remember the order remains the same (unlike multiplication).",
+   "insight": "Transposing is like flipping the matrix over its main diagonal; the law simply says flipping the whole sum is the same as flipping each piece and then summing.",
+   "trap": "Applying this to multiplication and forgetting the order reverses: (AB)' is B'A', but (A+B)' is simply A' + B'.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/ae3497b36abfcdcc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sum Transpose Law",
+      "law is valid for any number of matrices"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Extended Reversal Law: (ABC)' = C'B'A'",
+   "gist": "The transpose of a product of matrices is the product of their transposes taken in reverse order.",
+   "core": "The reversal law for two matrices, (AB)' = B'A', generalizes to any number of matrices. When you transpose the product ABC, the final result is the product of individual transposes, but the sequence of multiplication is flipped to C'B'A'. This reversal is necessary because the order of rows and columns must remain compatible for multiplication. Specifically, if A is m×n, B is n×p, and C is p×q, then ABC is m×q and its transpose must be q×m. The product C'B'A' results in (q×p)(p×n)(n×m), which correctly gives a q×m matrix. This rule is essential in matrix algebra and linear transformations to maintain consistency between dimensions. It fails if the matrices are not conformable for multiplication.",
+   "formula": "(ABC)^T = C^T B^T A^T",
+   "example": "Let A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. A + B = [[6, 8], [10, 12]], so (A+B)' = [[6, 10], [8, 12]], which equals A' + B'.\nCheck: Adding transposed matrices [[1,3],[2,4]] and [[5,7],[6,8]] yields [[6,10],[8,12]], verifying the identity A'+B'.",
+   "shortcut": "Always flip the order: the 'last' matrix in the original product becomes the 'first' in the transposed product.",
+   "insight": "Transposing swaps the role of rows and columns; since matrix multiplication is 'row-by-column', the sequence must reverse to keep the inner dimensions matching.",
+   "trap": "Applying the transpose without reversing the order, i.e., incorrectly writing (ABC)' = A'B'C'.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/f716cd32d83463bd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Extended Reversal Law: ' = C'B'A'",
+      "fails if the matrices are not conformable for multiplication"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Power Transpose Law: (Aⁿ)' = (A')ⁿ",
+   "gist": "For a square matrix A and natural number n, the transpose of the n-th power equals the n-th power of the transpose.",
+   "core": "This property stems directly from the Reversal Law of transposes. If we consider A² = AA, then (A²)' = (AA)' = A'A' = (A')². By mathematical induction, this logic extends to any positive integer power n. The operation of 'taking the power' and 'transposing' are commutative for square matrices. This identity is highly useful in simplifying expressions involving symmetric matrices, where A = A', because it implies that any power of a symmetric matrix is also symmetric. Note that A must be a square matrix for Aⁿ to be defined. The law provides a shortcut in JEE problems involving large powers of matrices, allowing you to transpose a simpler matrix before performing heavy exponentiation. It holds for all natural numbers n.",
+   "formula": "(A^n)^T = (A^T)^n",
+   "example": "Let A = [[1, 2], [0, 1]]. \nA² = [[1, 4], [0, 1]]. (A²)' = [[1, 0], [4, 1]]. \nNow, A' = [[1, 0], [2, 1]]. \n(A')² = [[1, 0], [2, 1]] [[1, 0], [2, 1]] = [[1, 0], [4, 1]]. \nCheck: (A²)' = (A')² = [[1, 0], [4, 1]].",
+   "shortcut": "If you need the transpose of a high power matrix, transpose the base matrix first, then calculate the power.",
+   "insight": "Since transposing reverses the product order and all matrices in A·A·...·A are identical, the 'reversal' results in the same sequence of A'.",
+   "trap": "Writing (A^n)' as A'^n only works for the transposed base; students often mis-order products like (AB)' as A'B' instead of B'A'.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/54567e808751eef2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Power Transpose Law",
+      "holds for all natural numbers n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Determinant of Transpose: det(A) = det(A′)",
+   "gist": "The determinant of a square matrix remains unchanged even if its rows and columns are interchanged.",
+   "core": "In matrix algebra, transposing a matrix is the operation of switching its row indices with column indices. For any square matrix A of order n, the determinant value calculated along the rows of A is identical to the value calculated along the columns of A′. This symmetry exists because the expansion of a determinant involves all possible products of elements where each element comes from a unique row and a unique column. Consequently, the orientation (row-wise or column-wise) does not alter the sum of these products. This property is fundamental in solving linear equations and finding inverses. It only applies to square matrices as determinants are undefined for rectangular ones.",
+   "example": "Let A = [[1, 2], [3, 4]]. Then det(A) = (1×4) − (2×3) = 4 − 6 = −2. The transpose A′ = [[1, 3], [2, 4]]. Then det(A′) = (1×4) − (3×2) = 4 − 6 = −2. Check: det(A) = det(A′) = −2.",
+   "shortcut": "If you know the determinant of a matrix, you immediately know the determinant of its transpose without further calculation.",
+   "insight": "Geometrically, if a matrix represents a transformation, the transpose represents a 'flipped' transformation that preserves the same volume scaling factor.",
+   "trap": "Trying to compute determinants of rectangular matrices, which are undefined even though their transposes look similar.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/3ae99c0936fb1ad4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant of Transpose: det = det",
+      "For any square matrix A of order n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Trace of Transpose: tr(A) = tr(A′)",
+   "gist": "The sum of the principal diagonal elements of a square matrix is equal to that of its transpose.",
+   "core": "The trace of a square matrix, denoted as tr(A), is the sum of the elements on its main diagonal from top-left to bottom-right. When we transpose a matrix A to get A′, the element at position (i, i) stays at position (i, i) because the row and column indices are the same. Since only the off-diagonal elements swap positions (aij becomes aji), the set of diagonal elements remains entirely unaffected by the transposition process. Therefore, the sum tr(A) is always equal to tr(A′). This invariance is useful in matrix mechanics and coordinate transformations. It is defined only for square matrices.",
+   "formula": "tr(A) = tr(A^T)",
+   "example": "For A = [[1.2, 0.8], [0.3, 0.8]], the diagonal elements are 1.2 and 0.8. Sum = 1.2 + 0.8 = 2.0. The transpose A′ = [[1.2, 0.3], [0.8, 0.8]]. The diagonal elements of A′ are also 1.2 and 0.8. Sum = 1.2 + 0.8 = 2.0. Check: tr(A) = tr(A′) = 2.0.",
+   "shortcut": "Ignore all off-diagonal elements when checking the trace of a transpose; they don't contribute to the sum.",
+   "insight": "The diagonal acts as the 'spine' of the matrix; flipping the matrix around this spine leaves the spine itself untouched.",
+   "trap": "Summing the secondary (anti-)diagonal instead of the main diagonal when computing the trace.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/7bcff282fc5756e1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1.2,
+       0.8
+      ],
+      [
+       0.3,
+       0.8
+      ]
+     ],
+     "caption": "Trace is invariant under transposition (tr(A) = tr(A'))"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Orthogonal Matrix: AA′ = A′A = I",
+   "gist": "A square matrix is orthogonal if its product with its transpose yields the identity matrix.",
+   "core": "A square matrix A is called orthogonal if multiplying it by its transpose results in the identity matrix I. This condition implies that the rows of an orthogonal matrix are mutually perpendicular unit vectors (orthonormal), and the same holds for the columns. Specifically, the dot product of any row with itself is 1, and with any other row is 0. An important consequence is that for such matrices, the transpose is exactly equal to the inverse, A′ = A⁻¹. These matrices represent rigid rotations or reflections in space, preserving lengths and angles. The determinant of an orthogonal matrix is always ±1.",
+   "formula": "AA^T = A^T A = I",
+   "example": "Let A = [[0.6, -0.8], [0.8, 0.6]]. A′ = [[0.6, 0.8], [-0.8, 0.6]]. AA′ = [[(0.36+0.64), (0.48-0.48)], [(0.48-0.48), (0.64+0.36)]] = [[1, 0], [0, 1]]. Check: Result is the identity matrix I.",
+   "shortcut": "Check if the sum of squares of any row is 1 and the dot product of two different rows is 0.",
+   "insight": "Orthogonal matrices act like a rigid frame rotation; they turn the coordinate system without stretching or squishing it.",
+   "trap": "Forgetting that A must be square to be orthogonal.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/d727c9167ed51a42.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       0.6,
+       -0.8
+      ],
+      [
+       0.8,
+       0.6
+      ]
+     ],
+     "caption": "Orthogonal matrix representing a rigid rotation"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Matrix Commutator [A, B] = AB - BA",
+   "gist": "The commutator measures the failure of two matrices to commute under multiplication; if [A, B] = 0, the matrices commute.",
+   "core": "In matrix algebra, multiplication is generally non-commutative, meaning the order of operations matters (AB ≠ BA). The commutator [A, B] is defined as the difference between the product AB and the product BA. If this calculation results in a zero matrix, the matrices are said to commute. This happens for specific pairs, such as a square matrix and its identity matrix, or two diagonal matrices of the same order. The commutator is a linear operator and satisfies the property [A, B] = -[B, A]. It is an essential tool for studying the properties of transformations where the sequence of steps changes the final result. It applies only when both AB and BA are defined.",
+   "formula": "[A, B] = AB - BA",
+   "example": "Let A = [[1, 0], [0, -1]] and B = [[0, 1], [1, 0]]. AB = [[0, 1], [-1, 0]] and BA = [[0, -1], [1, 0]]. Then [A, B] = AB - BA = [[0, 1], [-1, 0]] - [[0, -1], [1, 0]] = [[0, 2], [-2, 0]]. Check: The non-zero result confirms that A and B do not commute.",
+   "shortcut": "If A and B are diagonal matrices of the same order, then [A, B] is always the zero matrix O.",
+   "insight": "In everyday life, 'putting on socks then shoes' does not commute with 'putting on shoes then socks'; the commutator represents this sequence-dependence.",
+   "trap": "Assuming [A, B] is a scalar; it is always a matrix of the same order as AB and BA.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/033a6b25e59c0513.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Matrix Commutator [A, B] = AB - BA",
+      "[A, B] = AB - BA",
+      "applies only when both AB and BA are defined"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Anti-commutator of Matrices {A, B} = AB + BA",
+   "gist": "Anti-commutator {A,B}=AB+BA; it is zero exactly when AB=−BA, i.e. A and B anti-commute.",
+   "core": "In matrix algebra, multiplication is generally non-commutative, meaning AB is not equal to BA. The anti-commutator, denoted by curly braces {A, B}, is defined as the sum AB + BA. This operation produces a single matrix that captures the combined effect of both multiplication sequences. It is an important construction in advanced physics and linear algebra because it is inherently symmetric; switching A and B does not change the result. For two matrices to be conformable for this operation, they must be square matrices of the same order, ensuring both AB and BA are defined and have identical dimensions. The anti-commutator vanishes only if AB = -BA.",
+   "formula": "\\{A, B\\} = AB + BA",
+   "example": "If A = [[1, 0], [0, -1]] and B = [[0, 1], [1, 0]], then AB = [[0, 1], [-1, 0]] and BA = [[0, -1], [1, 0]]. The anti-commutator {A, B} = AB + BA = [[0+0, 1-1], [-1+1, 0+0]] = [[0, 0], [0, 0]]. Check: The result is a 2x2 zero matrix.",
+   "shortcut": "If A and B are symmetric and they anti-commute, their anti-commutator is the zero matrix.",
+   "insight": "While the commutator [A, B] measures the failure of two operations to commute, the anti-commutator measures a specific type of symmetric balance.",
+   "trap": "Confusing the anti-commutator {A, B} with the commutator [A, B] = AB - BA; notice the sign difference.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/332aec07d0c1ba61.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Submatrix: Deleting Rows and Columns",
+   "gist": "A submatrix is formed by removing specific rows and columns from a larger parent matrix while preserving the order of remaining elements.",
+   "core": "A submatrix is a smaller matrix derived from a larger matrix A by selecting a subset of its rows and columns. Formally, if you delete any number of rows (say the i-th row) and any number of columns (say the j-th column), the remaining elements, kept in their original relative positions, form a submatrix. This concept is fundamental for calculating minors and cofactors in determinant theory. A square matrix can have both square and non-square submatrices. In the context of Class 12 NCERT, the most common submatrix used is the one resulting from deleting exactly one row and one column to find the minor of an element. The process is undefined if you attempt to delete all rows or all columns.",
+   "example": "Let A = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. Deleting the 1st row and 1st column leaves the submatrix S = [[5, 6], [8, 9]]. The elements 5, 6, 8, and 9 maintain their relative grid positions. Check: Original order 3x3, new submatrix order 2x2.",
+   "shortcut": "To find a minor for element aij, mentally cross out the i-th row and j-th column; the remaining block is your submatrix.",
+   "insight": "Think of a submatrix as a 'zoom-in' on a specific part of the data grid, discarding irrelevant dimensions to focus on a local property.",
+   "trap": "Mislabelling the submatrix after deleting row 1 and column 1, e.g. writing [[8, 9], [5, 6]] or [[5, 8], [6, 9]] instead of keeping original order [[5, 6], [8, 9]].",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "matrices/817a48c308c6df6d.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Mavaddat · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Mavaddat",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MatrixLabelled.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Block Matrix: Partitioned Sub-matrices",
+   "gist": "A large matrix divided into smaller rectangular sub-matrices called blocks for simplified operations.",
+   "core": "A block matrix is a matrix partitioned into smaller rectangular arrays known as blocks or sub-matrices. This partitioning is done by drawing horizontal and vertical lines between rows and columns. When performing addition or multiplication, these blocks are treated as single elements, provided their dimensions are compatible with the matrix algebra rules. This technique is particularly useful in computational mathematics for handling very large datasets or sparse matrices where many blocks are zero. For multiplication, the column partitioning of the first matrix must match the row partitioning of the second. Block multiplication fails if the inner dimensions of the sub-matrices do not align for the standard product.",
+   "example": "A matrix M = [[1, 2, 0, 0], [3, 4, 0, 0], [0, 0, 5, 6], [0, 0, 7, 8]] can be viewed as blocks A, O, O, B where A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Here O is a 2x2 zero matrix. Check: M is a 4x4 matrix.",
+   "shortcut": "Treat blocks like scalar elements in a matrix to perform calculations, but always verify if sub-matrix multiplication is defined.",
+   "insight": "It is like looking at a library by its sections (Science, Arts) rather than by individual books; the structure remains the same, but the units are larger.",
+   "trap": "Applying block multiplication when the blocks are not of compatible orders for internal matrix products.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "matrices/c9fa53cee15b5bcd.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Quartl · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "Quartl",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Block_matrix_qtl3.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s05",
+   "title": "Symmetric Matrix: A' = A",
+   "gist": "A square matrix is symmetric if it remains unchanged after transposition, meaning aij = aji for all i, j.",
+   "core": "A symmetric matrix is defined only for square matrices. It exhibits a reflection-like symmetry across its main diagonal. Mathematically, a square matrix A is symmetric if A transpose equals A. This implies that the element in the i-th row and j-th column is identical to the element in the j-th row and i-th column. Geometrically, if you reflect the matrix across its principal diagonal, the entries match perfectly. This property is crucial in linear transformations representing stretches along orthogonal axes. Note that symmetry is defined only for square matrices; rectangular matrices cannot satisfy A' = A.",
+   "formula": "A' = A \\implies a_{ij} = a_{ji}",
+   "example": "Consider A = [[1.2, 0.6], [0.6, 1.2]]. Here a₁₂ = 0.6 and a₂₁ = 0.6. Transposing rows to columns gives A' = [[1.2, 0.6], [0.6, 1.2]]. Since A = A', it is symmetric. Check: a₁₂ = a₂₁ holds.",
+   "shortcut": "Check if the elements are 'mirrored' across the main diagonal (the line from top-left to bottom-right).",
+   "insight": "Think of the main diagonal as a mirror. For a symmetric matrix, every element 'sees' its identical twin at the same distance on the other side.",
+   "trap": "Assuming a non-square matrix can be symmetric. Always check the order n x n first.",
+   "ncert": "NCERT Mathematics XII, 3.6 Symmetric and Skew Symmetric Matrices",
+   "figure": {
+    "key": "kit/12a3ecf1928374f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1.2,
+       0.6
+      ],
+      [
+       0.6,
+       1.2
+      ]
+     ],
+     "caption": "Symmetric matrix: reflection-like stretch (a_ij = a_ji)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s05",
+   "title": "Skew-Symmetric Matrix: A' = -A",
+   "gist": "A square matrix is skew-symmetric if its transpose equals its negative, implying aji = -aij for all i, j.",
+   "core": "A square matrix A is called skew-symmetric if swapping its rows and columns results in the negative of the original matrix. For every pair of indices, the element aij must be the additive inverse of aji. This property forces a specific relationship between off-diagonal elements: if one is k, the other must be -k. This structure is common in physics to represent cross products or rotations in infinitesimal form. The property A' = -A must hold for every single entry in the matrix simultaneously. If any aij does not equal -aji, the matrix is not skew-symmetric.",
+   "formula": "A' = -A \\implies a_{ji} = -a_{ij}",
+   "example": "Let A = [[0, 0.8], [-0.8, 0]]. Transpose A' = [[0, -0.8], [0.8, 0]]. Multiplying A by -1 gives -A = [[0, -0.8], [0.8, 0]]. Since A' = -A, the matrix is skew-symmetric. Check: a₁₂ = 0.8 and a₂₁ = -0.8.",
+   "shortcut": "Off-diagonal elements must have opposite signs, and the diagonal elements must be zero.",
+   "insight": "In a skew-symmetric matrix, the 'mirror' reflection across the diagonal doesn't just copy the value; it flips its sign.",
+   "trap": "Forgetting that A' = -A requires ALL elements to flip sign, including zero (which stays zero).",
+   "ncert": "NCERT Mathematics XII, 3.6 Symmetric and Skew Symmetric Matrices",
+   "figure": {
+    "key": "kit/e2c2506dc7643ae8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       0,
+       0.8
+      ],
+      [
+       -0.8,
+       0
+      ]
+     ],
+     "caption": "Skew-symmetric matrix (a_ij = -a_ji)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s05",
+   "title": "Skew-Symmetric Diagonals: aii = 0",
+   "gist": "All diagonal elements of a skew-symmetric matrix must be zero because aii = -aii implies 2aii = 0.",
+   "core": "The definition of a skew-symmetric matrix aji = -aij leads to a rigid constraint on the main diagonal. For diagonal elements, the row index equals the column index (i = j), giving the equation aii = -aii. Adding aii to both sides results in 2aii = 0, which means aii must be 0 for all values of i. Therefore, you can identify that a matrix is not skew-symmetric immediately if any diagonal entry is non-zero. This is a necessary condition for any real or complex square matrix to be skew-symmetric. This property is used frequently in proofs involving matrix traces.",
+   "formula": "a_{ii} = 0",
+   "example": "Matrix A = [[0, 1.2], [-1.2, 0]]. The diagonal elements are a₁₁ = 0 and a₂₂ = 0. Since a₁₂ = 1.2 and a₂₁ = -1.2, it satisfies aji = -aij. Check: a₁₁ = -a₁₁ is 0 = 0.",
+   "shortcut": "In any skew-symmetric matrix, look at the diagonal first; if you see anything other than 0, it's not skew-symmetric.",
+   "insight": "Because the diagonal is its own reflection, and the skew-symmetric rule requires a sign flip, only zero can satisfy being its own negative.",
+   "trap": "Thinking diagonal elements can be any value as long as they are 'equal'. They must specifically be zero.",
+   "ncert": "NCERT Mathematics XII, 3.6 Symmetric and Skew Symmetric Matrices",
+   "figure": {
+    "key": "kit/8d3fca70b859f5e7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       0,
+       1.2
+      ],
+      [
+       -1.2,
+       0
+      ]
+     ],
+     "caption": "Skew-symmetric matrix with zero diagonal elements"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s05",
+   "title": "Sum Decomposition: A = ½(A + A') + ½(A - A')",
+   "gist": "Every square matrix can be uniquely decomposed into the sum of one symmetric matrix and one skew-symmetric matrix.",
+   "core": "This theorem states that any square matrix A can be written as A = P + Q, where P is symmetric and Q is skew-symmetric. By defining P = ½(A + A') and Q = ½(A - A'), the sum P + Q simplifies to ½A + ½A' + ½A - ½A' = A. Since P is a scalar multiple of a symmetric matrix, it remains symmetric; likewise, Q remains skew-symmetric. This decomposition is unique. In advanced mathematics, this is known as the decomposition of a tensor into symmetric and anti-symmetric parts. It allows us to analyze complex linear operators by studying their simpler symmetric and skew-symmetric components separately.",
+   "formula": "A = \\frac{1}{2}(A+A') + \\frac{1}{2}(A-A')",
+   "example": "Express A = [[2, 3], [5, 4]] as a sum. P = ½(A+A') = ½[[4, 8], [8, 8]] = [[2, 4], [4, 4]]. Q = ½(A-A') = ½[[0, -2], [2, 0]] = [[0, -1], [1, 0]]. A = P + Q = [[2, 3], [5, 4]]. Check: P' = P and Q' = -Q.",
+   "shortcut": "The symmetric part P has diagonal elements of A and averages of off-diagonals. The skew-symmetric part Q has 0 on the diagonal.",
+   "insight": "Symmetry survives multiplication only when the two factors commute, because reversing the order in (AB)' swaps A and B.",
+   "trap": "Forgetting the factor of ½ when calculating the symmetric and skew-symmetric components.",
+   "ncert": "NCERT Mathematics XII, 3.6 Symmetric and Skew Symmetric Matrices",
+   "figure": {
+    "key": "kit/65e886151040e12e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": [
+      "Symmetric Part",
+      "1/2(A + A')"
+     ],
+     "right": [
+      "Skew-Symmetric Part",
+      "1/2(A - A')"
+     ],
+     "caption": "Decomposition of a square matrix A"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s05",
+   "title": "Symmetric Product Condition: AB = BA",
+   "gist": "The product of two symmetric matrices A and B is symmetric if and only if A and B commute (AB = BA).",
+   "core": "Given two symmetric matrices A and B of the same order, their product AB is not necessarily symmetric. By definition, AB is symmetric if (AB)' = AB. Using the reversal law of transposes, (AB)' = B'A'. Since A and B are symmetric, B' = B and A' = A, so (AB)' = BA. Therefore, the condition (AB)' = AB is equivalent to BA = AB. This means the symmetry of the product is tied directly to the commutativity of the matrices. In most cases, matrix multiplication is non-commutative, so the product of symmetric matrices is usually not symmetric.",
+   "formula": "(AB)' = AB \\iff AB = BA",
+   "example": "A = [[1, 0], [0, 2]], B = [[3, 0], [0, 4]]. Both are symmetric. AB = [[3, 0], [0, 8]]. BA = [[3, 0], [0, 8]]. Since AB = BA, the product AB is symmetric. Check: (AB)' = [[3, 0], [0, 8]] = AB.",
+   "shortcut": "If A and B are symmetric, just check if AB = BA to see if their product is also symmetric.",
+   "insight": "Symmetry is preserved under multiplication only if the order of transformation doesn't matter.",
+   "trap": "Assuming the product of two symmetric matrices is always symmetric. It's only true if they commute.",
+   "ncert": "NCERT Mathematics XII, 3.6 Symmetric and Skew Symmetric Matrices",
+   "figure": {
+    "key": "kit/489858e5aecdbf5e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": [
+      "Symmetric A, B",
+      "(AB)' = B'A' = BA"
+     ],
+     "right": [
+      "Is AB Symmetric?",
+      "Only if BA = AB"
+     ],
+     "caption": "Condition for product of symmetric matrices to be symmetric"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Inverse Notation and Terminology",
+   "gist": "The unique inverse of a matrix A is represented by the symbol A⁻¹, such that A A⁻¹ = A⁻¹ A = I.",
+   "core": "Once a matrix B is identified as the inverse of A according to the definition AB = BA = I, we assign it the specific notation A⁻¹. It is important to note that A⁻¹ does not mean 1/A in the literal sense of division, as matrix division is not defined. Instead, it signifies the 'multiplicative inverse' within the ring of matrices. If A is invertible, we say A is non-singular. The existence of A⁻¹ allows us to isolate variables in matrix equations, such as solving AX = B by calculating X = A⁻¹B. If a matrix has an inverse, the inverse itself is also invertible.",
+   "example": "If A = [[2, 3], [1, 2]], then its inverse is A⁻¹ = [[2, -3], [-1, 2]]. Multiplying A by A⁻¹ gives [[2(2)+3(-1), 2(-3)+3(2)], [1(2)+2(-1), 1(-3)+2(2)]] = [[1, 0], [0, 1]]. Similarly, A⁻¹ A = I. Check: Both products yield the Identity matrix I₂.",
+   "shortcut": "The notation A⁻¹ always implies that the matrix is square and its determinant is non-zero.",
+   "insight": "Think of A as a transformation; then A⁻¹ is the transformation that perfectly 'undoes' or reverses the effect of A.",
+   "trap": "Writing 1/A instead of A⁻¹. Matrix algebra does not support the fraction bar notation.",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/cefdf799f8460458.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Inverse Notation and Terminology",
+      "the inverse itself is also invertible"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Uniqueness of Matrix Inverse",
+   "gist": "A square matrix can have at most one inverse. If an inverse exists, it is unique.",
+   "core": "Theorem 3 states that for any square matrix A, if an inverse exists, there cannot be two different matrices B and C that both satisfy the inverse condition. We prove this by contradiction or direct substitution: suppose B and C are both inverses. Then AB = BA = I and AC = CA = I. Starting with B, we can write B = BI. Substituting I with (AC), we get B = B(AC). By the associative property of matrix multiplication, B(AC) = (BA)C. Since BA = I, this becomes IC, which equals C. Therefore, B = C. This ensures that the operation of finding an inverse yields a single, well-defined result. Not every square matrix has one, but no matrix has two.",
+   "example": "Consider A = [[1, 0], [0, 1]]. If B = [[1, 0], [0, 1]] is an inverse because AB=I, can there be another matrix C? If AC=I, then [[1, 0], [0, 1]] * [[c1, c2], [c3, c4]] = [[c1, c2], [c3, c4]] = I. Thus C must be identical to B. Check: The result is always a unique matrix.",
+   "shortcut": "In any calculation, if you find a matrix B such that AB=I, you have found the only inverse.",
+   "insight": "In a logical system where multiplication is associative and an identity exists, inverses are mathematically forced to be unique.",
+   "trap": "Searching for a 'second' inverse in complex problems; the algebraic structure of matrices forbids its existence.",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/68f4b162de0b4ecd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Uniqueness of Matrix Inverse",
+      "Not every square matrix has one, but no matrix has two"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹",
+   "gist": "The inverse of a product of two invertible matrices is the product of their inverses taken in the reverse order.",
+   "core": "Theorem 4 establishes that if A and B are invertible matrices of the same order, their product AB is also invertible, and (AB)⁻¹ = B⁻¹A⁻¹. To prove this, consider the product (AB)(B⁻¹A⁻¹). By associativity, this is A(B B⁻¹)A⁻¹ = A(I)A⁻¹ = AA⁻¹ = I. Similarly, (B⁻¹A⁻¹)(AB) = B⁻¹(A⁻¹A)B = B⁻¹(I)B = B⁻¹B = I. This reversal is necessary because matrix multiplication is non-commutative. This rule extends to any number of matrices, such as (ABC)⁻¹ = C⁻¹B⁻¹A⁻¹. The law applies only when A and B are both square and invertible.",
+   "example": "Let A = [[1, 2], [0, 1]] so A⁻¹ = [[1, -2], [0, 1]]. Let B = [[1, 0], [3, 1]] so B⁻¹ = [[1, 0], [-3, 1]]. AB = [[7, 2], [3, 1]], (AB)⁻¹ = [[1, -2], [-3, 7]]. B⁻¹A⁻¹ = [[1, -2], [-3, 6+1]] = [[1, -2], [-3, 7]]. Both sides match.\nCheck: Multiplying (AB) by B-1A-1 results in the identity matrix [[1,0],[0,1]], confirming the inverse calculation is correct.",
+   "shortcut": "Remember 'Shoes and Socks': you put on socks then shoes (AB), but you must take off shoes then socks (B⁻¹A⁻¹).",
+   "insight": "Because A and B don't commute, the inner matrices must 'cancel' each other out first when multiplying the product by its inverse.",
+   "trap": "Distributing the inverse without reversing the order, i.e., incorrectly writing (AB)⁻¹ = A⁻¹B⁻¹.",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/ae7c719bcf7233bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Inverse Reversal Law: ⁻¹ = B⁻¹A⁻¹",
+      "applies only when A and B are both square and invertible"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Inverse and Transpose Commutativity",
+   "gist": "The transpose of the inverse of a matrix is equal to the inverse of its transpose.",
+   "core": "For any invertible square matrix A, the operations of taking the transpose (A') and taking the inverse (A⁻¹) are commutative. This means (A')⁻¹ = (A⁻¹)'. This property arises from the identity (AB)' = B'A'. Taking the transpose of the defining equation AA⁻¹ = I gives (AA⁻¹)' = I', which simplifies to (A⁻¹)'A' = I. This shows that (A⁻¹)' is the matrix which, when multiplied by A', results in the identity. Therefore, (A⁻¹)' must be the inverse of A'. This property is extremely useful in simplifying complex matrix expressions involving symmetric matrices and orthogonal transformations. It holds for all non-singular square matrices.",
+   "example": "Let A = [[1, 2], [0, 1]]. Then A' = [[1, 0], [2, 1]]. Inverse of A' is (A')⁻¹ = [[1, 0], [-2, 1]]. Now, A⁻¹ = [[1, -2], [0, 1]]. The transpose of this inverse is (A⁻¹)' = [[1, 0], [-2, 1]]. Check: Both calculations result in the matrix [[1, 0], [-2, 1]].",
+   "shortcut": "You can swap the 'T' (transpose) and '-1' (inverse) superscripts at any time in an expression.",
+   "insight": "Transposing a matrix flips its geometry across the main diagonal; inverting it reverses the scaling and rotation. These two 'flips' don't interfere with each other.",
+   "trap": "Forgetting to reverse the product order when transposing, even though it doesn't apply to a single matrix like A'.",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/7d2123480507dc64.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Inverse and Transpose Commutativity",
+      "holds for all non-singular square matrices"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Sufficient Condition for Inverse (AB = I)",
+   "gist": "For square matrices A and B of the same order, if AB = I, then BA = I follows, and B is the inverse of A.",
+   "core": "While the formal definition requires checking both AB = I and BA = I, a crucial property of square matrices is that one implies the other. If A and B are square matrices of order n such that AB = I, it can be mathematically proved that BA = I must also hold. This simplifies the verification process significantly: you only need to show the product in one order results in the identity matrix to conclude that the matrices are inverses of each other. This is only true for square matrices. If the matrices are square and the product is I, they commute for that specific product. This property is used frequently in numerical problems to verify an inverse quickly.",
+   "formula": "AB = I \\implies BA = I \\text{ (for square matrices)}",
+   "example": "Let A = [[1, 0], [0, 1]] and B = [[1, 0], [0, 1]]. Calculating AB = [[1(1)+0(0), 1(0)+0(1)], [0(1)+1(0), 0(0)+1(1)]] = [[1, 0], [0, 1]] = I. According to the property, BA must also be I without further calculation. Check: BA = [[1, 0], [0, 1]] * [[1, 0], [0, 1]] = I.",
+   "shortcut": "In exam problems, once you show AB = I for two square matrices, you can state B = A⁻¹ immediately.",
+   "insight": "This is a special property of finite-dimensional linear operators: a left inverse is always a right inverse for square matrices.",
+   "trap": "Applying this to rectangular matrices; for non-square matrices, AB = I does not imply BA = I.",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/ff25c855d60e7b28.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-m-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s06",
+   "title": "Non-Singularity: The Condition det(A) ≠ 0",
+   "gist": "A square matrix A is invertible if and only if its determinant is non-zero (A is non-singular).",
+   "core": "The existence of an inverse A⁻¹ is tied to the determinant of the matrix. If det(A) = 0, the matrix is called singular and it has no inverse. This is because the formula for the inverse involves dividing the adjoint of the matrix by its determinant. If the determinant is zero, the expression becomes undefined. Physically, a zero determinant means the matrix collapses space into a lower dimension (e.g., a 2D plane into a 1D line), making it impossible to uniquely 'unfold' or reverse the transformation. Thus, the non-vanishing of the determinant is a necessary and sufficient condition for the existence of A⁻¹. For a 2x2 matrix [[a, b], [c, d]], the determinant is ad - bc.",
+   "example": "Let A = [[1, 2], [3, 4]]. The determinant det(A) = (1)(4) - (2)(3) = 4 - 6 = -2. Since -2 ≠ 0, the matrix A is non-singular and invertible. If we had A = [[1, 2], [2, 4]], det(A) = 4 - 4 = 0, and no inverse would exist. Check: -2 is non-zero, so A⁻¹ exists.",
+   "shortcut": "Always check det(A) first. If it is zero, you don't need to perform any calculations to find the inverse.",
+   "insight": "The determinant measures the 'volume' change. If the volume becomes zero, the transformation is 'flat' and cannot be reversed.",
+   "trap": "Trying to find an inverse for a matrix where the rows are multiples of each other (which makes det = 0).",
+   "ncert": "NCERT Mathematics XII, 3.7 Invertible Matrices",
+   "figure": {
+    "key": "kit/1213c3c854e02065.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-m-v3-001": {
+   "family": "flow",
+   "steps": [
+    "Order of a Matrix: A = [aij]m × n",
+    "Order = m × n"
+   ]
+  },
+  "wc-math12-m-v3-002": {
+   "family": "flow",
+   "steps": [
+    "Matrix Entry Notation: aij",
+    "A = [aij]m × n"
+   ]
+  },
+  "wc-math12-m-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Coordinate Representation: [x; y]",
+    "we can perform operations like rotation"
+   ]
+  },
+  "wc-math12-m-v3-004": {
+   "family": "flow",
+   "steps": [
+    "Possible Orders for n Elements",
+    "m × k = n, where m, k ∈ mathbbN"
+   ]
+  },
+  "wc-math12-m-v3-005": {
+   "family": "photo"
+  },
+  "wc-math12-m-v3-006": {
+   "family": "matrix",
+   "M": [
+    [
+     1.2,
+     0.4
+    ],
+    [
+     0.3,
+     1.1
+    ]
+   ],
+   "caption": "A 2x2 square matrix mapping the unit square"
+  },
+  "wc-math12-m-v3-007": {
+   "family": "matrix",
+   "M": [
+    [
+     1.5,
+     0
+    ],
+    [
+     0,
+     0.8
+    ]
+   ],
+   "caption": "Diagonal elements a_11 and a_22 scaling the axes"
+  },
+  "wc-math12-m-v3-008": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "caption": "A diagonal matrix scaling each dimension independently"
+  },
+  "wc-math12-m-v3-009": {
+   "family": "flow",
+   "steps": [
+    "Scalar Matrix: Diagonal with Uniform Elements",
+    "bij = k if i=j; 0 if i ≠ j",
+    "is always a square matrix"
+   ]
+  },
+  "wc-math12-m-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Identity Matrix: The Unit of Matrix Algebra",
+    "aij = 1 if i=j; 0 if i ≠ j"
+   ]
+  },
+  "wc-math12-m-v3-011": {
+   "family": "flow",
+   "steps": [
+    "Equality of Matrices: Identical Order and Entries",
+    "A = B ⇔ aij = bij ∀ i, j",
+    "Equality is only defined for matrices of the same size"
+   ]
+  },
+  "wc-math12-m-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Scalar Multiplication of a Matrix: kA",
+    "kA = [k aij]m × n",
+    "does not change the order of the matrix"
+   ]
+  },
+  "wc-math12-m-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Negative of a Matrix: -A = A",
+    "-A = (-1)A = [-aij]m × n",
+    "where subtraction is just adding the negative"
+   ]
+  },
+  "wc-math12-m-v3-014": {
+   "family": "flow",
+   "steps": [
+    "Difference of Matrices: A − B = A + B",
+    "D = [aij - bij]m × n"
+   ]
+  },
+  "wc-math12-m-v3-015": {
+   "family": "photo"
+  },
+  "wc-math12-m-v3-016": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "caption": "Scalar multiplication kA scaling the entire figure"
+  },
+  "wc-math12-m-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Additive Identity: A + O = A",
+    "A + O = O + A = A"
+   ]
+  },
+  "wc-math12-m-v3-018": {
+   "family": "flow",
+   "steps": [
+    "Additive Inverse of a Matrix: A + = O",
+    "A + (-A) = O"
+   ]
+  },
+  "wc-math12-m-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Scalar Distributive Law II: A = kA + lA",
+    "(k + l)A = kA + lA"
+   ]
+  },
+  "wc-math12-m-v3-020": {
+   "family": "flow",
+   "steps": [
+    "Solving Matrix Equations: Finding X in AX + B = C",
+    "3X = 5B - 2A ⇒ X = 1/3(5B - 2A)"
+   ]
+  },
+  "wc-math12-m-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Matrix Multiplication Conformability Requirement",
+    "n(columns of A) = n(rows of B)",
+    "condition is strictly directional"
+   ]
+  },
+  "wc-math12-m-v3-022": {
+   "family": "flow",
+   "steps": [
+    "Order of the Product Matrix: × =",
+    "the product C = AB will have m rows and p columns"
+   ]
+  },
+  "wc-math12-m-v3-023": {
+   "family": "flow",
+   "steps": [
+    "The Row-Column Dot Product Rule",
+    "cik = Σⱼ₌₁ⁿ aij bjk",
+    "the corresponding entries in the product will also be zero"
+   ]
+  },
+  "wc-math12-m-v3-024": {
+   "family": "compare",
+   "left": "AB Calculation",
+   "right": "BA Calculation",
+   "caption": "Changing order pairs different rows and columns"
+  },
+  "wc-math12-m-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Commuting Matrices: AB = BA",
+    "AB = BA",
+    "property is rare for random matrices"
+   ]
+  },
+  "wc-math12-m-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Zero Product Property: AB = O",
+    "AB = O nRightarrow A = O or B = O"
+   ]
+  },
+  "wc-math12-m-v3-027": {
+   "family": "flow",
+   "steps": [
+    "Distributive Law for Matrices",
+    "A(B + C) = AB + AC"
+   ]
+  },
+  "wc-math12-m-v3-028": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "caption": "Identity multiplication IA = A"
+  },
+  "wc-math12-m-v3-029": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "caption": "Matrix power A^2 representing a repeated shear"
+  },
+  "wc-math12-m-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Power Laws for Square Matrices",
+    "These laws are essential for simplifying matrix polynomials"
+   ]
+  },
+  "wc-math12-m-v3-031": {
+   "family": "flow",
+   "steps": [
+    "Binomial Expansion of ²",
+    "(A+B)² = A² + AB + BA + B²"
+   ]
+  },
+  "wc-math12-m-v3-032": {
+   "family": "flow",
+   "steps": [
+    "Scalar Property in Product: k = B = A",
+    "k(AB) = (kA)B = A(kB)"
+   ]
+  },
+  "wc-math12-m-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Multiplication Direction: Pre vs Post Multiplication",
+    "especially for finding inverses or solving AX = B"
+   ]
+  },
+  "wc-math12-m-v3-034": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "caption": "Result of multiplying two diagonal matrices"
+  },
+  "wc-math12-m-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Transpose Order Change: Dimensional Flip",
+    "O(A) = m × n ⇒ O(A') = n × m"
+   ]
+  },
+  "wc-math12-m-v3-036": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "caption": "Transpose interchanging rows and columns (Shear A to A')"
+  },
+  "wc-math12-m-v3-037": {
+   "family": "flow",
+   "steps": [
+    "Sum Transpose Law",
+    "law is valid for any number of matrices"
+   ]
+  },
+  "wc-math12-m-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Extended Reversal Law: ' = C'B'A'",
+    "fails if the matrices are not conformable for multiplication"
+   ]
+  },
+  "wc-math12-m-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Power Transpose Law",
+    "holds for all natural numbers n"
+   ]
+  },
+  "wc-math12-m-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Determinant of Transpose: det = det",
+    "For any square matrix A of order n"
+   ]
+  },
+  "wc-math12-m-v3-041": {
+   "family": "matrix",
+   "M": [
+    [
+     1.2,
+     0.8
+    ],
+    [
+     0.3,
+     0.8
+    ]
+   ],
+   "caption": "Trace is invariant under transposition (tr(A) = tr(A'))"
+  },
+  "wc-math12-m-v3-042": {
+   "family": "matrix",
+   "M": [
+    [
+     0.6,
+     -0.8
+    ],
+    [
+     0.8,
+     0.6
+    ]
+   ],
+   "caption": "Orthogonal matrix representing a rigid rotation"
+  },
+  "wc-math12-m-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Matrix Commutator [A, B] = AB - BA",
+    "[A, B] = AB - BA",
+    "applies only when both AB and BA are defined"
+   ]
+  },
+  "wc-math12-m-v3-044": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "wc-math12-m-v3-045": {
+   "family": "photo"
+  },
+  "wc-math12-m-v3-046": {
+   "family": "photo"
+  },
+  "wc-math12-m-v3-047": {
+   "family": "matrix",
+   "M": [
+    [
+     1.2,
+     0.6
+    ],
+    [
+     0.6,
+     1.2
+    ]
+   ],
+   "caption": "Symmetric matrix: reflection-like stretch (a_ij = a_ji)"
+  },
+  "wc-math12-m-v3-048": {
+   "family": "matrix",
+   "M": [
+    [
+     0,
+     0.8
+    ],
+    [
+     -0.8,
+     0
+    ]
+   ],
+   "caption": "Skew-symmetric matrix (a_ij = -a_ji)"
+  },
+  "wc-math12-m-v3-049": {
+   "family": "matrix",
+   "M": [
+    [
+     0,
+     1.2
+    ],
+    [
+     -1.2,
+     0
+    ]
+   ],
+   "caption": "Skew-symmetric matrix with zero diagonal elements"
+  },
+  "wc-math12-m-v3-050": {
+   "family": "compare",
+   "left": [
+    "Symmetric Part",
+    "1/2(A + A')"
+   ],
+   "right": [
+    "Skew-Symmetric Part",
+    "1/2(A - A')"
+   ],
+   "caption": "Decomposition of a square matrix A"
+  },
+  "wc-math12-m-v3-051": {
+   "family": "compare",
+   "left": [
+    "Symmetric A, B",
+    "(AB)' = B'A' = BA"
+   ],
+   "right": [
+    "Is AB Symmetric?",
+    "Only if BA = AB"
+   ],
+   "caption": "Condition for product of symmetric matrices to be symmetric"
+  },
+  "wc-math12-m-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Inverse Notation and Terminology",
+    "the inverse itself is also invertible"
+   ]
+  },
+  "wc-math12-m-v3-053": {
+   "family": "flow",
+   "steps": [
+    "Uniqueness of Matrix Inverse",
+    "Not every square matrix has one, but no matrix has two"
+   ]
+  },
+  "wc-math12-m-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Inverse Reversal Law: ⁻¹ = B⁻¹A⁻¹",
+    "applies only when A and B are both square and invertible"
+   ]
+  },
+  "wc-math12-m-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Inverse and Transpose Commutativity",
+    "holds for all non-singular square matrices"
+   ]
+  },
+  "wc-math12-m-v3-056": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "wc-math12-m-v3-057": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  }
+ }
+}

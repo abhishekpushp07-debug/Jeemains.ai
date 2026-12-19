@@ -1,0 +1,697 @@
+{
+"specs": {
+"Unsaturation: Bromine in CCl4 decolourises (reddish-orange to colorless) forming vicinal dibromides via addition.": {
+"family": "skeletal",
+"smiles": "BrCCBr",
+"name": "1,2-dibromoethane"
+},
+"Baeyer’s Test: Alkaline KMnO4 decolourises to form vicinal glycols (syn-hydroxylation) and MnO2 precipitate.": {
+"family": "skeletal",
+"smiles": "OCCO",
+"name": "ethane-1,2-diol"
+},
+"Lucas Test: Conc. HCl and anhydrous ZnCl2 distinguish alcohols by the rate of turbidity formation.": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Turbidity",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1",
+"label": "3°"
+},
+{
+"fn": "x/5",
+"label": "2°"
+},
+{
+"fn": "0",
+"label": "1°"
+}
+],
+"caption": "Lucas Test: Alcohol Reactivity"
+},
+"Carbonyl Group: 2,4-DNP (Brady’s reagent) forms yellow or orange crystalline dinitrophenylhydrazone precipitates.": {
+"family": "skeletal",
+"smiles": "CC(=NNc1ccc(N(=O)=O)cc1N(=O)=O)C",
+"name": "acetone 2,4-DNP derivative"
+},
+"Ester Test: Carboxylic acids react with alcohols and H2SO4 to produce fruity-smelling esters.": {
+"family": "skeletal",
+"smiles": "CCOC(=O)C",
+"name": "ethyl acetate"
+},
+"Hinsberg Test: Benzenesulfonyl chloride distinguishes 1°, 2°, and 3° amines based on sulfonamide solubility.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)S(=O)(=O)Cl",
+"CN"
+],
+"products": [
+"c1ccc(cc1)S(=O)(=O)NC"
+],
+"conditions": "KOH",
+"caption": "Hinsberg Test: Primary Amine Reaction"
+},
+"Double Salts: Formed by crystallizing equimolar proportions of two simple salts like FeSO4 and (NH4)2SO4.": {
+"family": "scheme",
+"reactants": [
+"[Fe+2].[O-]S(=O)(=O)[O-]",
+"[NH4+].[NH4+].[O-]S(=O)(=O)[O-]"
+],
+"products": [
+"[Fe+2].[NH4+].[NH4+].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-]"
+],
+"caption": "Synthesis of Mohr's Salt"
+},
+"Mohr's Salt Stability: FeSO4·(NH4)2SO4·6H2O is preferred over FeSO4 because it is stable against air oxidation.": {
+"family": "skeletal",
+"smiles": "[Fe+2].[NH4+].[NH4+].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-]",
+"name": "Mohr's Salt"
+},
+"Acetylation: Aniline reacts with acetic anhydride and glacial acetic acid to produce acetanilide.": {
+"family": "skeletal",
+"smiles": "CC(=O)Nc1ccccc1",
+"name": "acetanilide"
+},
+"Pyridine Role: Acts as a base and catalyst when using acetyl chloride for acetylation.": {
+"family": "scheme",
+"reactants": [
+"c1ccncc1",
+"CC(=O)Cl"
+],
+"products": [
+"CC(=O)[n+]1ccccc1.[Cl-]"
+],
+"conditions": "Pyridine base",
+"caption": "Pyridine Catalyzed Acylation"
+},
+"Nitration Electrophile: The nitrating mixture (conc. HNO3 + H2SO4) generates the nitronium ion (NO2+).": {
+"family": "scheme",
+"reactants": [
+"O=[N+]([O-])O",
+"OS(=O)(=O)O"
+],
+"products": [
+"[N+](=O)=O"
+],
+"conditions": "Nitrating Mixture",
+"caption": "Generation of Nitronium Ion"
+},
+"Para-Selectivity: The acetamido group directs the NO2+ electrophile primarily to the para position.": {
+"family": "skeletal",
+"smiles": "CC(=O)Nc1ccc(cc1)[N+](=O)[O-]",
+"name": "p-nitroacetanilide"
+},
+"Diazo-coupling: Aniline yellow is prepared by coupling benzene diazonium chloride with aniline in acidic medium.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)[N+]#N",
+"Nc2ccccc2"
+],
+"products": [
+"c1ccc(cc1)N=Nc2ccc(N)cc2"
+],
+"conditions": "pH 4-5",
+"caption": "Synthesis of Aniline Yellow"
+},
+"Equivalence Point: The theoretical point in a titration where the reactants are in stoichiometric proportions.": {
+"family": "titration",
+"Ca": 0.1,
+"Va": 25,
+"Cb": 0.1,
+"caption": "Strong Acid-Base Titration Curve"
+},
+"Autocatalysis: Mn2+ ions produced during the titration catalyze the reaction, increasing the rate over time.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "[Mn2+]",
+"min": 0,
+"max": 0.02
+},
+"curves": [
+{
+"fn": "0.02/(1+exp(-0.1*(x-50)))",
+"label": "Autocatalytic rate"
+}
+],
+"caption": "Autocatalysis by Mn2+ Ions"
+},
+"Indicator Selection: Phenolphthalein is suitable for strong acid-strong base titrations; color change at pH 8.3-10.0.": {
+"family": "titration",
+"Ca": 0.1,
+"Va": 25,
+"Cb": 0.1,
+"caption": "Indicator Range (pH 8.3-10)"
+},
+"Anion Group I: Dilute H2SO4 evolves gases for Carbonates, Sulphides, Sulphites, Nitrites, and Acetates.": {
+"family": "scheme",
+"reactants": [
+"[O-]C(=O)[O-]",
+"[H+]"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "Dilute H2SO4",
+"caption": "Carbonate Gas Evolution"
+},
+"Group 0: NH4+ is detected by heating with NaOH and confirming with Nessler’s reagent.": {
+"family": "scheme",
+"reactants": [
+"[NH4+]",
+"[OH-]"
+],
+"products": [
+"N",
+"O"
+],
+"conditions": "NaOH",
+"caption": "Ammonium Ion Detection"
+},
+"W Calculation: Formula W = [Vc(tm - tc) + Vh(tm - th)] * 4.184 / (tm - tc).": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "T (°C)",
+"min": 20,
+"max": 60
+},
+"curves": [
+{
+"fn": "25*(x<3) + 40*(x>=3)",
+"label": "Mixing Curve"
+}
+],
+"caption": "Calorimeter Constant Estimation"
+},
+"Experimental ΔT: Recorded as the maximum temperature change after dissolving the solute in the calorimeter.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "T (°C)",
+"min": 20,
+"max": 30
+},
+"curves": [
+{
+"fn": "25 + 5*(1-exp(-0.05*x))",
+"label": "Dissolution"
+}
+],
+"caption": "Experimental Temperature Change (ΔT)"
+},
+"Enthalpy of Neutralisation: Heat released when 1 mole H+ reacts with 1 mole OH-.": {
+"family": "scheme",
+"reactants": [
+"[H+]",
+"[OH-]"
+],
+"products": [
+"O"
+],
+"conditions": "-57.3 kJ",
+"caption": "Enthalpy of Neutralisation"
+},
+"Weak Species Effect: Lower heat is evolved because energy is consumed to ionize weak acids/bases.": {
+"family": "graph",
+"x": {
+"label": "mol H2O",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ)",
+"min": -60,
+"max": 0
+},
+"curves": [
+{
+"fn": "-57.3*x",
+"label": "Strong"
+},
+{
+"fn": "-50.2*x",
+"label": "Weak"
+}
+],
+"caption": "Neutralisation Energy: Strong vs Weak Acid"
+},
+"Thiosulphate Role: Added S2O3^2- reduces I2 back to I- as fast as it forms.": {
+"family": "scheme",
+"reactants": [
+"II",
+"[O-]S(=O)(=O)[S-]"
+],
+"products": [
+"[I-]",
+"[O-]S(=O)(=O)S-S(=O)(=O)[O-]"
+],
+"conditions": "Clock Reaction",
+"caption": "Thiosulphate Clock Reaction"
+},
+"Rate Dependence: Increasing [I-] decreases the time required for the blue color to appear.": {
+"family": "graph",
+"x": {
+"label": "[I-] (M)",
+"min": 0.01,
+"max": 0.05
+},
+"y": {
+"label": "t (s)",
+"min": 0,
+"max": 200
+},
+"curves": [
+{
+"fn": "2/x",
+"label": "t ∝ 1/[I-]"
+}
+],
+"caption": "Effect of Concentration on Clock Reaction Time"
+},
+"Iodoform Test (Alcohols): Ethanol or methyl-secondary alcohols react with I2/NaOH to form yellow CHI3.": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"I[I]",
+"[OH-]"
+],
+"products": [
+"IC(I)I",
+"[O-]C=O"
+],
+"caption": "Iodoform test reaction on ethanol"
+},
+"Tollen's Test: Aldehydes reduce ammoniacal silver nitrate to form a characteristic metallic silver mirror.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"[Ag+]"
+],
+"products": [
+"CC(=O)[O-]",
+"[Ag]"
+],
+"conditions": "NH3",
+"caption": "Silver mirror formation in Tollen's test"
+},
+"Carboxylic Acid: Sodium bicarbonate (NaHCO3) produces brisk effervescence due to CO2 gas evolution.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"[Na+].[O-]C(=O)O"
+],
+"products": [
+"CC(=O)[O-].[Na+]",
+"O=C=O"
+],
+"caption": "Effervescence of CO2 with sodium bicarbonate"
+},
+"Primary Amines: Carbylamine test using CHCl3 and KOH produces extremely foul-smelling isocyanides.": {
+"family": "scheme",
+"reactants": [
+"CN",
+"ClC(Cl)Cl"
+],
+"products": [
+"C[N+]#[C-]"
+],
+"conditions": "KOH",
+"caption": "Carbylamine test for primary amines"
+},
+"Iodoform from Acetone: Acetone reacts with I2 and NaOH to yield yellow CHI3 crystals.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=O",
+"I[I]",
+"[OH-]"
+],
+"products": [
+"IC(I)I",
+"CC(=O)[O-]"
+],
+"caption": "Yellow iodoform crystals from acetone"
+},
+"Burette Technique: Read the upper meniscus for dark solutions (KMnO4) and lower for colorless ones.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 15.4,
+"caption": "Reading the upper meniscus for KMnO4"
+},
+"Titration Error: The discrepancy between the visible end point and the true stoichiometric equivalence point.": {
+"family": "titration",
+"Ca": 0.1,
+"Va": 25,
+"Cb": 0.1,
+"caption": "Titration curve for equivalence point analysis"
+},
+"Strong Pair Value: For strong acid-base pairs, the enthalpy is constant at approximately -57.1 kJ/mol.": {
+"family": "titration",
+"Ca": 1.0,
+"Va": 50,
+"Cb": 1.0,
+"caption": "Strong acid-strong base pH curve"
+},
+"Clock Reaction: The time for blue color appearance represents a fixed amount of reaction completion.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "[I2]",
+"min": 0,
+"max": 0.1
+},
+"curves": [
+{
+"fn": "0.001*x",
+"label": "I2 production"
+}
+],
+"caption": "Linear increase of [I2] in a clock reaction"
+},
+"Sodium fusion reactions: Na+C+N→NaCN; 2Na+S→Na2S; Na+X→NaX; Na+C+N+S→NaSCN (limited Na).": {
+"family": "skeletal",
+"smiles": "[Na+].[C-]#N",
+"name": "sodium cyanide",
+"caption": "NaCN: Ionizable salt formed in Lassaigne's test"
+},
+"Sulphur Lead Acetate Test: Na2S reacts with lead acetate in acetic acid to form black PbS.": {
+"family": "skeletal",
+"smiles": "CC(=O)[O-].CC(=O)[O-].[Pb+2]",
+"name": "lead(II) acetate",
+"caption": "Lead acetate: Used to detect sulfur as PbS"
+},
+"Nitrogen and Sulphur Together: FeCl3 reacts with NaSCN to form blood-red [Fe(SCN)]2+ coloration.": {
+"family": "skeletal",
+"smiles": "[Na+].[S-]C#N",
+"name": "sodium thiocyanate",
+"caption": "NaSCN: Forms blood-red coloration with Fe3+"
+},
+"Explosion Risk: Never use Chloroform (CHCl3) or CCl4 for Lassaigne’s test due to violent reactions.": {
+"family": "skeletal",
+"smiles": "ClC(Cl)Cl",
+"name": "chloroform",
+"caption": "Chloroform (CHCl3): Danger in Lassaigne's test"
+},
+"Lucas Timing: Tertiary alcohols react instantly; secondary take 1-5 minutes; primary require heat or days.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)O",
+"name": "t-butyl alcohol",
+"caption": "Tertiary alcohol: Instant reaction with Lucas reagent"
+},
+"Fehling’s Test: Aliphatic aldehydes reduce Cu2+ to a red-brown cuprous oxide (Cu2O) precipitate.": {
+"family": "skeletal",
+"smiles": "CCC=O",
+"name": "propanal",
+"caption": "Propanal: Aliphatic aldehyde for Fehling's test"
+},
+"Hydrolysis Prevention: Adding dilute H2SO4 prevents Fe2+ and Al3+ ions from forming insoluble hydroxides.": {
+"family": "skeletal",
+"smiles": "OS(=O)(=O)O",
+"name": "sulfuric acid",
+"caption": "Dilute H2SO4 prevents cation hydrolysis"
+},
+"Purity Assessment: A sharp melting point (114°C for acetanilide) indicates a pure, dry sample.": {
+"family": "skeletal",
+"smiles": "CC(=O)Nc1ccccc1",
+"name": "acetanilide",
+"caption": "Acetanilide: Sharp melting point at 114°C"
+},
+"Safety: Handle acetyl chloride and acetic anhydride carefully; both are potent eye and skin irritants.": {
+"family": "skeletal",
+"smiles": "CC(=O)Cl",
+"name": "acetyl chloride",
+"caption": "Acetyl chloride: Potent eye and skin irritant"
+},
+"Oxalic Acid Heating: The solution must be heated to 60-70°C to initiate the slow redox reaction.": {
+"family": "skeletal",
+"smiles": "OC(=O)C(=O)O",
+"name": "oxalic acid",
+"caption": "Oxalic acid: Needs heating for redox reaction"
+},
+"Mohr’s Salt Titration: Fe2+ is quantitatively oxidized to Fe3+ by MnO4- in acidic solution.": {
+"family": "skeletal",
+"smiles": "[NH4+].[NH4+].[Fe+2].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-]",
+"name": "Mohr's salt",
+"caption": "Mohr's salt: Fe2+ source for KMnO4 titration"
+},
+"Anion Group II: Concentrated H2SO4 evolves gases for Chlorides, Bromides, Iodides, and Nitrates.": {
+"family": "scheme",
+"reactants": [
+"[Cl-]",
+"OS(=O)(=O)O"
+],
+"products": [
+"Cl",
+"[O-]S(=O)(=O)O"
+],
+"conditions": "conc. H2SO4",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+],
+"caption": "Chloride reacting with concentrated sulfuric acid"
+},
+"Common Ion Effect: Added NH4Cl suppresses OH- from NH4OH to selectively precipitate Group III cations.": {
+"family": "skeletal",
+"smiles": "[NH4+].[Cl-]",
+"name": "ammonium chloride",
+"caption": "NH4Cl suppresses NH4OH dissociation"
+},
+"Group I Cations: Pb2+ is precipitated as white PbCl2 using dilute HCl.": {
+"family": "skeletal",
+"smiles": "[Cl-].[Cl-].[Pb+2]",
+"name": "lead(II) chloride",
+"caption": "PbCl2: White precipitate of Group I cations"
+}
+},
+"report": {
+"template_planned": 39,
+"spec_written": 37,
+"code_ok": 32,
+"judged_ok": 47,
+"ideas": 92,
+"template_coverage_after": 0.511,
+"memo_reused": 0,
+"second_pass_added": 23,
+"memo_skipped_failed": 0
+},
+"why": {
+"Sodium fusion reactions: Na+C+N→NaCN; 2Na+S→Na2S; Na+X→NaX; Na+C+N+S→NaSCN (limited Na).": "Incorrect chemical formula and notation for sodium fusion reaction.",
+"Soluble Prussian Blue, NaFe[Fe(CN)6], forms if hexacyanidoferrate(II) ions are present in excess.": "Incorrect formula and stoichiometry for soluble Prussian blue.",
+"Iodoform from Acetone: Acetone reacts with I2 and NaOH to yield yellow CHI3 crystals.": "Formula given as CH2I4 instead of CHI3.",
+"Anion Group II: Concentrated H2SO4 evolves gases for Chlorides, Bromides, Iodides, and Nitrates.": "Incorrect chemical structure and reaction for chloride.",
+"Group IV Cations: Zn2+, Mn2+, Ni2+, Co2+ precipitate as sulphides in an alkaline H2S environment.": "Products side shows reactants reversed or incorrect formula.",
+"Arsenious Sulphide Sol: Prepared by passing H2S gas through a solution of arsenious oxide.": "Chemical structures and formulas are malformed.",
+"Iodide-Peroxide Reaction: 2I- + H2O2 + 2H+ → I2 + 2H2O occurs in acidic medium.": "Garbled reaction equation with overlapping text and wrong products.",
+"Lassaigne’s extract is alkaline because unreacted sodium reacts with water to produce NaOH.": "Incorrect water formula and radical notation on product side.",
+"Nitrogen Test: FeSO4 + NaOH forms Fe(OH)2; CN- ions react to form [Fe(CN)6]4-.": "Incorrect formula and chemical representation for ferrocyanide formation.",
+"Sulphur Nitroprusside Test: Na2S reacts with sodium nitroprusside to produce a deep purple complex.": "Incorrect nitroprusside structure and complex formula notation.",
+"Sulphur Lead Acetate Test: Na2S reacts with lead acetate in acetic acid to form black PbS.": "Nonsensical chemical bonding and formatting for lead sulfide.",
+"Nitrogen and Sulphur Together: FeCl3 reacts with NaSCN to form blood-red [Fe(SCN)]2+ coloration.": "Incorrect thiocyanate structure and ferric thiocyanate formula notation.",
+"Alcoholic -OH: Ceric ammonium nitrate forms a red complex [Ce(NO3)4(ROH)3]; color fades on standing.": "Missing ceric ammonium nitrate complex structure or reagents.",
+"Fehling’s Test: Aliphatic aldehydes reduce Cu2+ to a red-brown cuprous oxide (Cu2O) precipitate.": "Incorrect product representation for Cu2O formation.",
+"Nitration Temperature: The reaction mixture must be kept below 10°C to prevent unwanted dinitration.": "Nitric acid structure shows incorrect formal charges/valency on oxygens.",
+"KMnO4 Self-Indicator: Potassium permanganate acts as its own indicator, turning from colorless to pink.": "Burette setup does not illustrate the KMnO4 self-indicator color change.",
+"Group III Cations: Fe3+ and Al3+ precipitate as hydroxides in the presence of NH4Cl/NH4OH.": "Incorrect chemical formula and naming for ammonium hydroxide.",
+"Neutralisation Heat formula: q = (V_acid + V_base + W) × 4.184 × (t2 - t1).": "Shows titration curve instead of neutralisation heat formula.",
+"Hydrolysis Method: Boiling FeCl3 in water produces a reddish-brown ferric hydroxide sol.": "Shows ionic formula components instead of hydrolysis reaction.",
+"Charge Origin: Colloids adsorb ions preferentially (e.g., Fe(OH)3 adsorbs Fe3+, becoming positively charged).": "Shows simple ion instead of adsorption onto ferric hydroxide sol.",
+"Concentration Constraint: [S2O3^2-] must be kept lower than [I-] for the clock effect to work.": "Incorrect thiosulfate chemical formula label O3S2-2."
+},
+"figplan": {
+"Sodium fusion converts covalent N, S, and halogens into ionizable salts (NaCN, Na2S, NaX).": "concept",
+"Sodium fusion reactions: Na+C+N→NaCN; 2Na+S→Na2S; Na+X→NaX; Na+C+N+S→NaSCN (limited Na).": "skeletal",
+"Lassaigne’s extract is alkaline because unreacted sodium reacts with water to produce NaOH.": "concept",
+"Nitrogen Test: FeSO4 + NaOH forms Fe(OH)2; CN- ions react to form [Fe(CN)6]4-.": "concept",
+"Prussian Blue: Fe4[Fe(CN)6]3 precipitate forms upon adding FeCl3 and acidifying the hexacyanidoferrate(II) solution.": "web:https://commons.wikimedia.org/wiki/File:Idealized%2C_defect-free_Prussian_Blue.svg",
+"If CN- concentration is low, a green solution forms first, depositing blue precipitate later.": "concept",
+"Soluble Prussian Blue, NaFe[Fe(CN)6], forms if hexacyanidoferrate(II) ions are present in excess.": "concept",
+"Sulphur Nitroprusside Test: Na2S reacts with sodium nitroprusside to produce a deep purple complex.": "concept",
+"Sulphur Lead Acetate Test: Na2S reacts with lead acetate in acetic acid to form black PbS.": "skeletal",
+"Nitrogen and Sulphur Together: FeCl3 reacts with NaSCN to form blood-red [Fe(SCN)]2+ coloration.": "skeletal",
+"Explosion Risk: Never use Chloroform (CHCl3) or CCl4 for Lassaigne’s test due to violent reactions.": "skeletal",
+"Unsaturation: Bromine in CCl4 decolourises (reddish-orange to colorless) forming vicinal dibromides via addition.": "skeletal",
+"Baeyer’s Test: Alkaline KMnO4 decolourises to form vicinal glycols (syn-hydroxylation) and MnO2 precipitate.": "skeletal",
+"Alcoholic -OH: Ceric ammonium nitrate forms a red complex [Ce(NO3)4(ROH)3]; color fades on standing.": "concept",
+"Iodoform Test (Alcohols): Ethanol or methyl-secondary alcohols react with I2/NaOH to form yellow CHI3.": "scheme",
+"Lucas Test: Conc. HCl and anhydrous ZnCl2 distinguish alcohols by the rate of turbidity formation.": "graph",
+"Lucas Timing: Tertiary alcohols react instantly; secondary take 1-5 minutes; primary require heat or days.": "skeletal",
+"Carbonyl Group: 2,4-DNP (Brady’s reagent) forms yellow or orange crystalline dinitrophenylhydrazone precipitates.": "skeletal",
+"Tollen's Test: Aldehydes reduce ammoniacal silver nitrate to form a characteristic metallic silver mirror.": "scheme",
+"Fehling’s Test: Aliphatic aldehydes reduce Cu2+ to a red-brown cuprous oxide (Cu2O) precipitate.": "skeletal",
+"Carboxylic Acid: Sodium bicarbonate (NaHCO3) produces brisk effervescence due to CO2 gas evolution.": "scheme",
+"Ester Test: Carboxylic acids react with alcohols and H2SO4 to produce fruity-smelling esters.": "skeletal",
+"Primary Amines: Carbylamine test using CHCl3 and KOH produces extremely foul-smelling isocyanides.": "scheme",
+"Hinsberg Test: Benzenesulfonyl chloride distinguishes 1°, 2°, and 3° amines based on sulfonamide solubility.": "scheme",
+"Double Salts: Formed by crystallizing equimolar proportions of two simple salts like FeSO4 and (NH4)2SO4.": "scheme",
+"Hydrolysis Prevention: Adding dilute H2SO4 prevents Fe2+ and Al3+ ions from forming insoluble hydroxides.": "skeletal",
+"Mohr's Salt Stability: FeSO4·(NH4)2SO4·6H2O is preferred over FeSO4 because it is stable against air oxidation.": "skeletal",
+"Crystallization Technique: Slow cooling without agitation produces large, pure crystals of potash alum or Mohr's salt.": "concept",
+"Acetylation: Aniline reacts with acetic anhydride and glacial acetic acid to produce acetanilide.": "skeletal",
+"Pyridine Role: Acts as a base and catalyst when using acetyl chloride for acetylation.": "scheme",
+"Nitration Electrophile: The nitrating mixture (conc. HNO3 + H2SO4) generates the nitronium ion (NO2+).": "scheme",
+"Para-Selectivity: The acetamido group directs the NO2+ electrophile primarily to the para position.": "skeletal",
+"Nitration Temperature: The reaction mixture must be kept below 10°C to prevent unwanted dinitration.": "concept",
+"Iodoform from Acetone: Acetone reacts with I2 and NaOH to yield yellow CHI3 crystals.": "scheme",
+"Diazo-coupling: Aniline yellow is prepared by coupling benzene diazonium chloride with aniline in acidic medium.": "scheme",
+"Recrystallization: Crude organic products are purified by dissolving in hot solvent and cooling to crystallize.": "photo:purified crystals",
+"Theoretical Yield: The maximum amount of product calculated from the limiting reactant (e.g., aniline).": "concept",
+"Purity Assessment: A sharp melting point (114°C for acetanilide) indicates a pure, dry sample.": "skeletal",
+"Safety: Handle acetyl chloride and acetic anhydride carefully; both are potent eye and skin irritants.": "skeletal",
+"Standard Solution: A solution with a precisely known concentration used as a reference in titrations.": "concept",
+"Molarity (M): The number of moles of solute dissolved in one litre of solution.": "concept",
+"Equivalence Point: The theoretical point in a titration where the reactants are in stoichiometric proportions.": "titration",
+"KMnO4 Self-Indicator: Potassium permanganate acts as its own indicator, turning from colorless to pink.": "concept",
+"H2SO4 Role: Provides H+ for KMnO4 reduction; HCl/HNO3 are avoided due to redox side reactions.": "concept",
+"Oxalic Acid Heating: The solution must be heated to 60-70°C to initiate the slow redox reaction.": "skeletal",
+"Autocatalysis: Mn2+ ions produced during the titration catalyze the reaction, increasing the rate over time.": "graph",
+"Mohr’s Salt Titration: Fe2+ is quantitatively oxidized to Fe3+ by MnO4- in acidic solution.": "skeletal",
+"Stoichiometry: 2 moles of KMnO4 react with 5 moles of oxalic acid or 10 Fe2+.": "concept",
+"Burette Technique: Read the upper meniscus for dark solutions (KMnO4) and lower for colorless ones.": "apparatus",
+"Indicator Selection: Phenolphthalein is suitable for strong acid-strong base titrations; color change at pH 8.3-10.0.": "titration",
+"Titration Error: The discrepancy between the visible end point and the true stoichiometric equivalence point.": "titration",
+"Calculation: M1V1/n1 = M2V2/n2, where n values are stoichiometric coefficients from the balanced equation.": "concept",
+"Qualitative Analysis: Systematic identification of cations (basic radicals) and anions (acidic radicals) in a salt.": "concept",
+"Preliminary Examination: Dry tests (flame, borax bead) provide clues but are not final confirmations.": "concept",
+"Anion Group I: Dilute H2SO4 evolves gases for Carbonates, Sulphides, Sulphites, Nitrites, and Acetates.": "scheme",
+"Anion Group II: Concentrated H2SO4 evolves gases for Chlorides, Bromides, Iodides, and Nitrates.": "scheme",
+"Carbonate Test: Brisk effervescence with dilute acid; evolved CO2 turns lime water milky.": "concept",
+"Solubility Product (Ksp): A salt precipitates when its ionic product exceeds its Ksp value.": "concept",
+"Common Ion Effect: Added NH4Cl suppresses OH- from NH4OH to selectively precipitate Group III cations.": "skeletal",
+"Group 0: NH4+ is detected by heating with NaOH and confirming with Nessler’s reagent.": "scheme",
+"Group I Cations: Pb2+ is precipitated as white PbCl2 using dilute HCl.": "skeletal",
+"Group II Cations: Cu2+ and As3+ are precipitated as sulphides using H2S in acidic medium.": "concept",
+"Group III Cations: Fe3+ and Al3+ precipitate as hydroxides in the presence of NH4Cl/NH4OH.": "concept",
+"Group IV Cations: Zn2+, Mn2+, Ni2+, Co2+ precipitate as sulphides in an alkaline H2S environment.": "concept",
+"Confirmatory Tests: Specific wet reactions (e.g., Potassium Ferrocyanide) verify the presence of a cation.": "concept",
+"Enthalpy of Solution: Enthalpy change when 1 mole of solute dissolves in excess solvent.": "concept",
+"Calorimeter Constant (W): The heat energy absorbed by the calorimeter vessel, stirrer, and thermometer.": "concept",
+"Energy Conservation: Heat lost by hot water equals heat gained by cold water plus the calorimeter.": "concept",
+"W Calculation: Formula W = [Vc(tm - tc) + Vh(tm - th)] * 4.184 / (tm - tc).": "graph",
+"Density-Heat Product: For dilute aqueous solutions, d*Cp is assumed to be 4.184 J/(mL*K).": "concept",
+"Experimental ΔT: Recorded as the maximum temperature change after dissolving the solute in the calorimeter.": "graph",
+"Enthalpy Calculation: ΔH = -(total solution mass + W) × 4.184 × ΔT.": "concept",
+"Molar Enthalpy Conversion: Molar ΔH = (ΔH / mass used) × Molar Mass of solute.": "concept",
+"Insulation Priority: Cardboard covers and cotton wool packing minimize heat loss to the surroundings.": "concept",
+"Error Factors: Heat loss during transfer and slow dissolution rates decrease the accuracy of ΔT.": "concept",
+"Enthalpy of Neutralisation: Heat released when 1 mole H+ reacts with 1 mole OH-.": "scheme",
+"Strong Pair Value: For strong acid-base pairs, the enthalpy is constant at approximately -57.1 kJ/mol.": "titration",
+"Weak Species Effect: Lower heat is evolved because energy is consumed to ionize weak acids/bases.": "graph",
+"Neutralisation Heat formula: q = (V_acid + V_base + W) × 4.184 × (t2 - t1).": "concept",
+"Colloidal Systems: Heterogeneous mixtures with dispersed particles sized between 1 nm and 1000 nm.": "concept",
+"Lyophilic Sols: Solvent-attracting (starch, gum, albumin); stable due to extensive solvation of particles.": "concept",
+"Lyophobic Sols: Solvent-repelling (metal hydroxides); requires charge stabilization to prevent coagulation.": "concept",
+"Preparation (Lyophilic): Formed easily by mixing or boiling dispersed phase with dispersion medium.": "concept",
+"Hydrolysis Method: Boiling FeCl3 in water produces a reddish-brown ferric hydroxide sol.": "concept",
+"Arsenious Sulphide Sol: Prepared by passing H2S gas through a solution of arsenious oxide.": "concept",
+"Charge Origin: Colloids adsorb ions preferentially (e.g., Fe(OH)3 adsorbs Fe3+, becoming positively charged).": "concept",
+"Iodide-Peroxide Reaction: 2I- + H2O2 + 2H+ → I2 + 2H2O occurs in acidic medium.": "concept",
+"Thiosulphate Role: Added S2O3^2- reduces I2 back to I- as fast as it forms.": "scheme",
+"Indicator Mechanism: Starch turns blue only after the thiosulphate is completely consumed by I2.": "concept",
+"Clock Reaction: The time for blue color appearance represents a fixed amount of reaction completion.": "graph",
+"Rate Dependence: Increasing [I-] decreases the time required for the blue color to appear.": "graph",
+"Concentration Constraint: [S2O3^2-] must be kept lower than [I-] for the clock effect to work.": "concept"
+},
+"sp_tried": {
+"Sodium fusion converts covalent N, S, and halogens into ionizable salts (NaCN, Na2S, NaX).": "943d670017",
+"Lassaigne’s extract is alkaline because unreacted sodium reacts with water to produce NaOH.": "943d670017",
+"Nitrogen Test: FeSO4 + NaOH forms Fe(OH)2; CN- ions react to form [Fe(CN)6]4-.": "943d670017",
+"Prussian Blue: Fe4[Fe(CN)6]3 precipitate forms upon adding FeCl3 and acidifying the hexacyanidoferrate(II) solution.": "943d670017",
+"If CN- concentration is low, a green solution forms first, depositing blue precipitate later.": "943d670017",
+"Soluble Prussian Blue, NaFe[Fe(CN)6], forms if hexacyanidoferrate(II) ions are present in excess.": "943d670017",
+"Sulphur Nitroprusside Test: Na2S reacts with sodium nitroprusside to produce a deep purple complex.": "943d670017",
+"Alcoholic -OH: Ceric ammonium nitrate forms a red complex [Ce(NO3)4(ROH)3]; color fades on standing.": "943d670017",
+"Crystallization Technique: Slow cooling without agitation produces large, pure crystals of potash alum or Mohr's salt.": "943d670017",
+"Nitration Temperature: The reaction mixture must be kept below 10°C to prevent unwanted dinitration.": "943d670017",
+"Recrystallization: Crude organic products are purified by dissolving in hot solvent and cooling to crystallize.": "943d670017",
+"Theoretical Yield: The maximum amount of product calculated from the limiting reactant (e.g., aniline).": "943d670017",
+"Standard Solution: A solution with a precisely known concentration used as a reference in titrations.": "943d670017",
+"Molarity (M): The number of moles of solute dissolved in one litre of solution.": "943d670017",
+"KMnO4 Self-Indicator: Potassium permanganate acts as its own indicator, turning from colorless to pink.": "943d670017",
+"H2SO4 Role: Provides H+ for KMnO4 reduction; HCl/HNO3 are avoided due to redox side reactions.": "943d670017",
+"Stoichiometry: 2 moles of KMnO4 react with 5 moles of oxalic acid or 10 Fe2+.": "943d670017",
+"Calculation: M1V1/n1 = M2V2/n2, where n values are stoichiometric coefficients from the balanced equation.": "943d670017",
+"Qualitative Analysis: Systematic identification of cations (basic radicals) and anions (acidic radicals) in a salt.": "943d670017",
+"Preliminary Examination: Dry tests (flame, borax bead) provide clues but are not final confirmations.": "943d670017",
+"Carbonate Test: Brisk effervescence with dilute acid; evolved CO2 turns lime water milky.": "943d670017",
+"Solubility Product (Ksp): A salt precipitates when its ionic product exceeds its Ksp value.": "943d670017",
+"Group II Cations: Cu2+ and As3+ are precipitated as sulphides using H2S in acidic medium.": "943d670017",
+"Group III Cations: Fe3+ and Al3+ precipitate as hydroxides in the presence of NH4Cl/NH4OH.": "943d670017",
+"Group IV Cations: Zn2+, Mn2+, Ni2+, Co2+ precipitate as sulphides in an alkaline H2S environment.": "943d670017",
+"Confirmatory Tests: Specific wet reactions (e.g., Potassium Ferrocyanide) verify the presence of a cation.": "943d670017",
+"Enthalpy of Solution: Enthalpy change when 1 mole of solute dissolves in excess solvent.": "943d670017",
+"Calorimeter Constant (W): The heat energy absorbed by the calorimeter vessel, stirrer, and thermometer.": "943d670017",
+"Energy Conservation: Heat lost by hot water equals heat gained by cold water plus the calorimeter.": "943d670017",
+"Density-Heat Product: For dilute aqueous solutions, d*Cp is assumed to be 4.184 J/(mL*K).": "943d670017",
+"Enthalpy Calculation: ΔH = -(total solution mass + W) × 4.184 × ΔT.": "943d670017",
+"Molar Enthalpy Conversion: Molar ΔH = (ΔH / mass used) × Molar Mass of solute.": "943d670017",
+"Insulation Priority: Cardboard covers and cotton wool packing minimize heat loss to the surroundings.": "943d670017",
+"Error Factors: Heat loss during transfer and slow dissolution rates decrease the accuracy of ΔT.": "943d670017",
+"Neutralisation Heat formula: q = (V_acid + V_base + W) × 4.184 × (t2 - t1).": "943d670017",
+"Colloidal Systems: Heterogeneous mixtures with dispersed particles sized between 1 nm and 1000 nm.": "943d670017",
+"Lyophilic Sols: Solvent-attracting (starch, gum, albumin); stable due to extensive solvation of particles.": "943d670017",
+"Lyophobic Sols: Solvent-repelling (metal hydroxides); requires charge stabilization to prevent coagulation.": "943d670017",
+"Preparation (Lyophilic): Formed easily by mixing or boiling dispersed phase with dispersion medium.": "943d670017",
+"Hydrolysis Method: Boiling FeCl3 in water produces a reddish-brown ferric hydroxide sol.": "943d670017",
+"Arsenious Sulphide Sol: Prepared by passing H2S gas through a solution of arsenious oxide.": "943d670017",
+"Charge Origin: Colloids adsorb ions preferentially (e.g., Fe(OH)3 adsorbs Fe3+, becoming positively charged).": "943d670017",
+"Iodide-Peroxide Reaction: 2I- + H2O2 + 2H+ → I2 + 2H2O occurs in acidic medium.": "943d670017",
+"Indicator Mechanism: Starch turns blue only after the thiosulphate is completely consumed by I2.": "943d670017",
+"Concentration Constraint: [S2O3^2-] must be kept lower than [I-] for the clock effect to work.": "943d670017"
+},
+"famkey": "943d670017",
+"web": {
+"Sodium fusion converts covalent N, S, and halogens into ionizable salts (NaCN, Na2S, NaX).": null,
+"Lassaigne’s extract is alkaline because unreacted sodium reacts with water to produce NaOH.": null,
+"Nitrogen Test: FeSO4 + NaOH forms Fe(OH)2; CN- ions react to form [Fe(CN)6]4-.": null,
+"Prussian Blue: Fe4[Fe(CN)6]3 precipitate forms upon adding FeCl3 and acidifying the hexacyanidoferrate(II) solution.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Idealized%2C_defect-free_Prussian_Blue.svg",
+"licence": "Public domain",
+"author": "Smokefoot",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Idealized%2C_defect-free_Prussian_Blue.svg/330px-Idealized%2C_defect-free_Prussian_Blue.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Idealized%2C_defect-free_Prussian_Blue.svg/960px-Idealized%2C_defect-free_Prussian_Blue.svg.png",
+"title": "Idealized,_defect-free_Prussian_Blue.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+}
+}
+}

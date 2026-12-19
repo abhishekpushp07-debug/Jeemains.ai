@@ -20,14 +20,22 @@ def init(force: bool = False) -> str:
     global _key
     if _key and not force:
         return _key
-    r = requests.post(f"{_url()}/init", json={"emergent_key": os.environ.get("EMERGENT_LLM_KEY")}, timeout=30)
-    r.raise_for_status()
+    import time
+    for attempt in range(3):  # the init endpoint intermittently answers 400 / times out; a moment later it answers 200
+        try:
+            r = requests.post(f"{_url()}/init", json={"emergent_key": os.environ.get("EMERGENT_LLM_KEY")}, timeout=30)
+            r.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
     _key = r.json()["storage_key"]
     return _key
 
 
 def put(path: str, data: bytes, content_type: str = "image/webp") -> str:
-    assert path.startswith(PREFIX)
+    assert path.startswith((PREFIX, "witcards/rf/pictures/"))
     for attempt in (0, 1):
         r = requests.put(f"{_url()}/objects/{path}", headers={"X-Storage-Key": init(force=bool(attempt)), "Content-Type": content_type}, data=data, timeout=120)
         if r.status_code != 404:

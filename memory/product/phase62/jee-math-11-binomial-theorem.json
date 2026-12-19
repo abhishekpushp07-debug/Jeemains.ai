@@ -1,0 +1,3385 @@
+{
+ "plan": {
+  "s01": [
+   "Repeated multiplication is inefficient for calculating high binomial powers like (98)^5 or (101)^6.",
+   "The Binomial Theorem provides an expansion for (a + b)^n where n is any positive integer.",
+   "Any non-zero binomial raised to the power 0, (a + b)^0, is equal to 1.",
+   "The expansion of (a + b)^1 results in the binomial itself, a + b.",
+   "Expansion of (a + b)^2 = a^2 + 2ab + b^2 follows the pattern 1, 2, 1.",
+   "Expansion of (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 follows the pattern 1, 3, 3, 1.",
+   "The expansion of (a + b)^4 results in five terms with coefficients 1, 4, 6, 4, 1.",
+   "Observation: The total number of terms in (a + b)^n is always n + 1.",
+   "Observation: Powers of 'a' decrease by 1 in each successive term from n down to 0.",
+   "Observation: Powers of 'b' increase by 1 in each successive term from 0 up to n.",
+   "Observation: The sum of indices of 'a' and 'b' in any term is always n.",
+   "Pascal’s Triangle is a geometric arrangement of binomial coefficients in rows starting from n=0.",
+   "The row for index n in Pascal's Triangle contains n+1 coefficients.",
+   "Each row in Pascal's Triangle starts and ends with the number 1.",
+   "Interior numbers in Pascal's Triangle are the sum of the two numbers directly above them.",
+   "Pascal's Triangle exhibits vertical symmetry; coefficients are the same from left-to-right and right-to-left.",
+   "The row for n=5 coefficients is 1, 5, 10, 10, 5, 1.",
+   "Example: Expanding (2x + 3y)^5 requires identifying the 6th row of Pascal's Triangle.",
+   "Manually constructing Pascal’s Triangle becomes tedious and slow for very large indices like n=12.",
+   "Combination formula nCr = n! / [r!(n - r)!] calculates the coefficient for any specific term.",
+   "The coefficient of the first term, nC0, is always 1 for any positive integer n.",
+   "The coefficient of the last term, nCn, is always 1 for any positive integer n.",
+   "Pascal's Triangle can be rewritten entirely using nCr notation for each entry.",
+   "Row 7 in combination notation is 7C0, 7C1, 7C2, 7C3, 7C4, 7C5, 7C6, 7C7.",
+   "The Binomial Theorem formula: (a + b)^n = nC0 a^n + nC1 a^(n-1)b + ... + nCn b^n.",
+   "The general summation form of the Binomial Theorem is Σ (k=0 to n) nCk a^(n-k) b^k.",
+   "In the summation notation Σ, k = 0 represents the first term and k = n the last.",
+   "The variable k in the general term nCk a^(n-k) b^k represents the power of 'b'.",
+   "Principle of Mathematical Induction is used to prove the Binomial Theorem for all positive integers.",
+   "Induction Basis: For n = 1, (a + b)^1 = 1C0 a + 1C1 b = a + b.",
+   "Induction Hypothesis: Assume the expansion is true for n = k.",
+   "To prove for n = k + 1, express (a + b)^(k+1) as (a + b) * (a + b)^k.",
+   "Multiplying the k-th expansion by 'a' shifts all powers of 'a' up by 1.",
+   "Multiplying the k-th expansion by 'b' shifts all powers of 'b' up by 1.",
+   "Grouping like terms after multiplication creates sums of consecutive combinations like kCr + kC(r-1).",
+   "The identity kCr + kC(r-1) = (k+1)Cr is the critical step in the induction proof.",
+   "The coefficient kC0 is replaced by (k+1)C0 because both are equal to 1.",
+   "The coefficient kCk is replaced by (k+1)C(k+1) because both are equal to 1.",
+   "The proof concludes that if P(k) is true, then P(k+1) must be true.",
+   "Example expansion (x + 2)^6 yields 7 terms with coefficients scaled by powers of 2.",
+   "The term T_(r+1) in (a + b)^n expansion is defined as nCr * a^(n-r) * b^r.",
+   "Note that 'r' in T_(r+1) is one less than the term's position number.",
+   "Expansion of (a - b)^n is derived by replacing 'b' with '-b' in the standard formula.",
+   "In (a - b)^n, terms alternate in sign: positive, negative, positive, negative...",
+   "The general term of (a - b)^n is (-1)^r * nCr * a^(n-r) * b^r.",
+   "In (a - b)^n, terms with even powers of 'b' are positive; odd powers are negative.",
+   "Expansion of (1 + x)^n = nC0 + nC1 x + nC2 x^2 + ... + nCn x^n.",
+   "The coefficient of x^r in the expansion of (1 + x)^n is simply nCr.",
+   "Expansion of (1 - x)^n = 1 - nC1 x + nC2 x^2 - ... + (-1)^n nCn x^n.",
+   "The coefficient of x^r in (1 - x)^n is (-1)^r * nCr.",
+   "To find the sum of all coefficients in (a + b)^n, substitute a = 1 and b = 1.",
+   "The sum nC0 + nC1 + nC2 + ... + nCn equals 2^n.",
+   "Sum of coefficients of odd-positioned terms equals sum of even-positioned terms: 2^(n-1).",
+   "The middle term depends on whether the index n is even or odd.",
+   "If n is even, there is one middle term: the ((n/2) + 1)-th term.",
+   "If n is odd, there are two middle terms: ((n+1)/2)-th and ((n+3)/2)-th terms.",
+   "The middle term coefficient is the largest binomial coefficient in any given row.",
+   "To find the r-th term from the end of (a + b)^n, expand (b + a)^n.",
+   "Alternatively, r-th term from the end is the (n - r + 2)-th term from the beginning.",
+   "Divisibility check: (1 + x)^n = 1 + nx + [terms containing x^2, x^3...].",
+   "To show 2^(3n) - 7n - 1 is divisible by 49, rewrite 2^(3n) as 8^n = (1 + 7)^n.",
+   "To compare (1.1)^10000 and 1000, expand (1 + 0.1)^10000 and take the first two terms.",
+   "The term independent of x is the term where the net exponent of x is zero.",
+   "To find the independent term, write T_(r+1) and solve for r such that x-power = 0.",
+   "Ratio of consecutive coefficients: nCr / nC(r-1) = (n - r + 1) / r.",
+   "Numerically Greatest Term (NGT) is found using the inequality |T_(r+1) / T_r| ≥ 1.",
+   "The value of nCr increases until r reaches n/2, then decreases due to symmetry.",
+   "Sum of (a + b)^n + (a - b)^n contains only terms where 'b' has even powers.",
+   "(a + b)^n + (a - b)^n = 2 [nC0 a^n + nC2 a^(n-2)b^2 + ...].",
+   "Sum of (a + b)^n - (a - b)^n contains only terms where 'b' has odd powers.",
+   "(a + b)^n - (a - b)^n = 2 [nC1 a^(n-1)b + nC3 a^(n-3)b^3 + ...].",
+   "The number of terms in (a + b)^n + (a - b)^n is (n/2 + 1) for even n.",
+   "The number of terms in (a + b)^n + (a - b)^n is (n+1)/2 for odd n.",
+   "Expansion of trinomials (a + b + c)^n can be done by grouping: ((a+b) + c)^n.",
+   "The total number of terms in (x + y + z)^n is (n+1)(n+2)/2.",
+   "For approximating decimals like (1.01)^5, use the first few terms of the binomial expansion.",
+   "Binomial Theorem can find the last few digits of numbers like 3^400 by using (10-1)^200.",
+   "The constant term in (x + 1/x)^n exists only if n is even.",
+   "Binomial coefficients nC0, nC1, nC2... are often denoted simply as C0, C1, C2...",
+   "The coefficient of x^k in (ax^p + b/x^q)^n is found by setting n*p - r(p+q) = k.",
+   "Relation: n * nC(r-1) = (n-r+1) * nCr is false; check formula nCr = (n/r) * (n-1)C(r-1).",
+   "Property: C1 + 2C2 + 3C3 + ... + nCn = n * 2^(n-1).",
+   "Property: C0 + C1/2 + C2/3 + ... + Cn/(n+1) = (2^(n+1) - 1) / (n+1).",
+   "Integral part 'I' of (√A + B)^n is related to its fractional part 'f' via (I+f)(I-f) logic.",
+   "If (√3 + 1)^(2n) = I + f, then I is always an odd integer.",
+   "The sum of coefficients in any polynomial (ax^2 + bx + c)^n is (a + b + c)^n.",
+   "Greatest coefficient in (1+x)^n is nC(n/2) if n is even.",
+   "In (1+x)^n, if n is odd, the greatest coefficients are nC((n-1)/2) and nC((n+1)/2).",
+   "The product of r consecutive integers is always divisible by r!.",
+   "Using Binomial Theorem for remainders: 5^99 divided by 13 uses 5^2=25=2(13)-1.",
+   "Every term in (a+b)^n except the first is divisible by b.",
+   "Every term in (a+b)^n except the last is divisible by a."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s01",
+   "ideas": 4,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Divisibility Tests via Binomial Expansion",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Fractional Part Logic: (I + f)(I - f) Method",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Parity of Integer Part: (√3 + 1)²ⁿ Case",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Proving n = k + 1 from n = k",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "The General Term in Binomial Expansion: Tᵣ₊₁",
+   "why": [
+    "gist: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "The General Term of (a - b)ⁿ",
+   "why": [
+    "gist: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Sign Alternation in (a - b)ⁿ Expansions",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "The Coefficient of xʳ in (1 + x)ⁿ",
+   "why": [
+    "title: modifier glyph 'ʳ' outside the whitelist",
+    "gist: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Binomial Expansion for (1 - x)ⁿ",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Coefficient of xʳ in (1 - x)ⁿ expansion",
+   "why": [
+    "title: modifier glyph 'ʳ' outside the whitelist",
+    "gist: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "The Term Independent of x",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist",
+    "core: modifier glyph 'ᵖ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Solving for r in the General Term Tᵣ₊₁",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist",
+    "core: modifier glyph 'ᶠ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Ratio of consecutive coefficients in (a+b)ⁿ",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Terms in (a + b)ⁿ + (a - b)ⁿ: Even Powers of b",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Total terms in (x + y + z)ⁿ: (n+1)(n+2)/2",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist",
+    "core: modifier glyph 'ᵖ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Existence of the Constant Term in (x + 1/x)ⁿ",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Finding the Coefficient of a General x^k Term",
+   "why": [
+    "gist: modifier glyph 'ᵖ' outside the whitelist",
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Sum of Weighted Coefficients: Σ r * nCr = n * 2ⁿ⁻¹",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Integral of Binomial Expansion: Σ nCr/(r+1)",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula contains words",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "figure shows 4 ('Left boundary: 4C0 = 3C0 = 1') - not in the card's text",
+  "figure shows 5 ('Inductive leap from row 5 to r') - not in the card's text",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "core 126 words",
+  "core 126 words (90-120)"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 87,
+  "agreed": 81,
+  "disputed": 6,
+  "card_wrong": 3,
+  "verifier_wrong": 3,
+  "changed": 3,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Inefficiency of Repeated Multiplication",
+    "issues": [
+     "fact: complexity of manual multiplication and number of terms (n+1) grow polynomially/linearly, not exponentially."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Claims complexity grows exponentially; number of terms in binomial expansion grows linearly (n+1).",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Limitations of Manual Pascal's Triangle Construction",
+    "issues": [
+     "numeric: total additions for row n=12 is 66, not 78"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Addition count for building up to row 12 is 66, not 78.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The Binomial Theorem Formula: (a + b)ⁿ",
+    "issues": [
+     "numeric: 2^4 is 16, not 81; the sum of coefficients for (x+2)^4 is (1+2)^4 = 3^4 = 81."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The check line's reasoning is confused: the coefficient sum of (x+2)^4 is 81 (= 3^4), and the 'Check' text says 2^4 incorrectly.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Solving for r in the General Term Tᵣ₊₁",
+    "issues": [
+     "fact: the general term and coefficient finding are no longer in NCERT 11 section 7.2"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner claims the general term is not in NCERT 7.2; that is false. The example and formula are correct, but the NCERT reference is misattributed to a section that does cover this, so the examiner's issue is unfounded. Card's own content is accurate, so no rewrite needed for the fact, but the card is not wrong on facts.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Ratio of consecutive coefficients in (a+b)ⁿ",
+    "issues": [
+     "fact: the ratio of consecutive coefficients formula is not part of NCERT 11 section 7.2"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner says the ratio formula is not in NCERT 7.2, but it is a standard derivation within the binomial coefficient material; the card's formula and example are correct.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Numerically Greatest Term (NGT) in (a+b)ⁿ",
+    "issues": [
+     "fact: the numerically greatest term (NGT) concept is not part of NCERT 11 section 7.2"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner says NGT is not in NCERT 7.2, but the card's formula and worked example are mathematically correct; the issue is only about curriculum placement, not a numeric or factual error.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 13,
+  "sample_flagged_cards": 8,
+  "full_check": true,
+  "flags": 57
+ },
+ "dupes": [
+  "Ascending powers of the second term in expansion",
+  "Term count in binomial expansion: n + 1",
+  "The Binomial Theorem Formula: (a + b)ⁿ",
+  "Scaling the Expansion by Second Quantity b",
+  "The Identity: ⁿC₀ + ⁿC₁ + ... + ⁿCₙ = 2ⁿ",
+  "Symmetry and Growth of Binomial Coefficients",
+  "Formula for (a + b)ⁿ + (a - b)ⁿ",
+  "Sum of Coefficients in Polynomials",
+  "Terms in (a + b)ⁿ: Divisibility by the first quantity"
+ ],
+ "retagged": [],
+ "latex_dropped": 16,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Inefficiency of Repeated Multiplication",
+   "key": "kit/1e69493e2287c78d.webp",
+   "pass": true,
+   "why": "Valid non-visual text-box flow correctly representing the card concept.",
+   "round": 1
+  },
+  {
+   "title": "The Binomial Theorem for Positive Integers",
+   "key": "kit/cf959e64ebbfb877.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Binomial Expansion to the Power Zero",
+   "key": "kit/f7a0f016865df0a6.webp",
+   "pass": true,
+   "why": "The diagram correctly illustrates the concept of binomial expansion to the power zero with text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Binomial Expansion for Index n = 1",
+   "key": "kit/60e49720629e85ed.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly presenting the binomial expansion index n = 1 concept.",
+   "round": 1
+  },
+  {
+   "title": "Square of a Binomial: (a + b)² Pattern",
+   "key": "kit/0c8bcbef999d6551.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cube of a Binomial: (a + b)³ Pattern",
+   "key": "kit/bd77e71c070f5889.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Expansion of (a + b)⁴: Five-Term Pattern",
+   "key": "kit/654ca71b393d6077.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Observation: The n + 1 Rule for Terms",
+   "key": "kit/89eb1ccbc8c5474d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Descending powers of the first term in expansion",
+   "key": "kit/9f67a311eb7c571b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Constant sum of indices in binomial terms",
+   "key": "kit/69a2000c2d86981b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Pascal's Triangle: Geometric coefficient array",
+   "key": "kit/5915a0e9afdba0ad.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Boundary values of Pascal's Triangle: Always 1",
+   "key": "kit/92522f5fb87a82af.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Addition rule for interior Pascal numbers",
+   "key": "kit/1f780ca1834cf466.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Symmetry of Binomial Coefficients",
+   "key": "kit/94f0e9d9271f070d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Binomial Row for Index n = 5",
+   "key": "kit/3e9dbb7e11786e9a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Expanding (2x + 3y)⁵ using Pascal's Triangle",
+   "key": "kit/0459eca74b90b76e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Limitations of Manual Pascal's Triangle Construction",
+   "key": "kit/41d7b1a25d40d7bc.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; misses key worked example details like n=12 and 66 additions.",
+   "round": 1
+  },
+  {
+   "title": "The Combination Formula for Binomial Coefficients",
+   "key": "kit/004b15bad8fc57d6.webp",
+   "pass": false,
+   "why": "The diagram introduces extra unverified information about generalized Binomial Theorem not in the card.",
+   "round": 1
+  },
+  {
+   "title": "The First Coefficient nC0 is Always Unity",
+   "key": "kit/e016a85631133da5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Final Coefficient nCn is Always Unity",
+   "key": "kit/9edb2b2aa2cf558f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Representing Pascal's Triangle via Combinations",
+   "key": "kit/6bbb173795367061.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Coefficients of the Seventh Power Expansion",
+   "key": "kit/5f79ee6c46eacc9b.webp",
+   "pass": true,
+   "why": "Accurately displays Pascal's triangle highlighting the n=7 row and 7C2 coefficient.",
+   "round": 1
+  },
+  {
+   "title": "General Summation Form of Binomial Theorem",
+   "key": "kit/6be7e751e0a905ab.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly outlining the condition for the general summation form.",
+   "round": 1
+  },
+  {
+   "title": "Index Bounds in the Summation Notation Σ",
+   "key": "kit/d4e990a674249c87.webp",
+   "pass": true,
+   "why": "Accurately represents the binomial summation index bounds concept clearly in a text flow.",
+   "round": 1
+  },
+  {
+   "title": "Role of Index k in the General Term",
+   "key": "kit/79f9ad7879a77dae.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Proof by Mathematical Induction",
+   "key": "kit/fc32a6ad145c91d1.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly outlining mathematical induction proof steps for the binomial theorem.",
+   "round": 1
+  },
+  {
+   "title": "Induction Basis: The n = 1 Case",
+   "key": "kit/dfb80ff394d40d9a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Induction Hypothesis: Step n = k",
+   "key": "kit/8245410a4852e12c.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the induction hypothesis step.",
+   "round": 1
+  },
+  {
+   "title": "Scaling the Expansion by First Quantity a",
+   "key": "kit/368f0d9c3776fbec.webp",
+   "pass": false,
+   "why": "Diagram shows Pascal's triangle, not the algebraic multiplication of polynomial terms described.",
+   "round": 1
+  },
+  {
+   "title": "Combining Terms: The Origin of Summed Coefficients",
+   "key": "kit/2f29120b29fbe773.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Key Identity: kCr + kC(r-1) = (k+1)Cr",
+   "key": "kit/39fa6f4971ae665e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The First Term Boundary: kC0 = (k+1)C0 = 1",
+   "key": "kit/62916c6c8a8c1998.webp",
+   "pass": false,
+   "why": "Equation typo in box: kC0 = C0 = 1 should be kC0 = (k+1)C0 = 1.",
+   "round": 1
+  },
+  {
+   "title": "The Last Term Boundary: kCk = (k+1)C(k+1) = 1",
+   "key": "kit/0ca71cf25b56fbde.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Completion of the Induction Proof",
+   "key": "kit/4c3c941df8ca0d3a.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly shows the induction proof completion steps.",
+   "round": 1
+  },
+  {
+   "title": "Expansion Example: Calculating (x + 2)^6",
+   "key": "kit/b561ec4b3184879a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Offset Between Term Position and Index 'r'",
+   "key": "kit/c8a535723f914f36.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Expansion of (1 + x)ⁿ for Positive Integer n",
+   "key": "kit/a518fb8395c51bd4.webp",
+   "pass": false,
+   "why": "Diagram shows an arithmetic progression instead of binomial expansion of (1+x)^n.",
+   "round": 1
+  },
+  {
+   "title": "Sum of All Coefficients in (a + b)ⁿ",
+   "key": "kit/343631c7bb76e2c9.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Sum of Odd and Even Positioned Coefficients",
+   "key": "kit/bb2777e08d62338a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determining Middle Terms in (a + b)ⁿ",
+   "key": "kit/02165441e9d0bd44.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Middle Term for Even Index n",
+   "key": "kit/f8249698c2706cb5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Middle Terms for Odd Index n",
+   "key": "kit/1b64cbbf3b803a8c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Central Binomial Coefficient is the Largest",
+   "key": "kit/5eee4e0d9e10cc03.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Term from the End: The Swap Method",
+   "key": "kit/23fc44cca486528a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Index Logic for the r-th Term from the End",
+   "key": "kit/25bff2e9b78303c3.webp",
+   "pass": false,
+   "why": "Example uses (x+y)^9, but diagram uses (a+b)^6 with mismatched numbers.",
+   "round": 1
+  },
+  {
+   "title": "Proving 2³ⁿ - 7n - 1 is Divisible by 49",
+   "key": "kit/61a4b051b3e78af3.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing all the text steps and equations from the card.",
+   "round": 1
+  },
+  {
+   "title": "Comparing Large Powers with Real Numbers",
+   "key": "kit/a2d687de7270d97c.webp",
+   "pass": false,
+   "why": "The image shows only a clipped text fragment, missing the required binomial expansion diagram.",
+   "round": 1
+  },
+  {
+   "title": "Numerically Greatest Term (NGT) in (a+b)ⁿ",
+   "key": "kit/9066cc37bd21fb0c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Terms in (a + b)ⁿ - (a - b)ⁿ: Odd Powers of b",
+   "key": "kit/7687222e31b6ab2d.webp",
+   "pass": false,
+   "why": "The text in the top box is truncated ('n - n' instead of '(a+b)ⁿ - (a-b)ⁿ').",
+   "round": 1
+  },
+  {
+   "title": "Formula for (a + b)ⁿ - (a - b)ⁿ",
+   "key": "kit/df572331b9199225.webp",
+   "pass": false,
+   "why": "The text inside the first box is garbled and incomplete (\\",
+   "round": 1
+  },
+  {
+   "title": "Number of terms in (a + b)ⁿ ± (a - b)ⁿ",
+   "key": "kit/b5fbcbab78a6bdef.webp",
+   "pass": false,
+   "why": "The text inside the box is truncated and missing variables (a + b) and (a - b).",
+   "round": 1
+  },
+  {
+   "title": "Term count in (a+b)ⁿ ± (a−b)ⁿ for odd n",
+   "key": "kit/c5b910d15eb4f24f.webp",
+   "pass": true,
+   "why": "Pascal's triangle correctly illustrates binomial coefficients for n=5 matching the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Expanding Trinomials (a+b+c)ⁿ via Grouping",
+   "key": "kit/bc871bec7ff7a4ea.webp",
+   "pass": false,
+   "why": "The diagram shows a probability tree instead of the trinomial expansion grouping concept.",
+   "round": 1
+  },
+  {
+   "title": "Decimal Approximation using Binomial Theorem",
+   "key": "kit/8ce892038d408fd5.webp",
+   "pass": false,
+   "why": "The diagram incorrectly plots intersecting straight lines with negative slopes instead of binomial expansion curves.",
+   "round": 1
+  },
+  {
+   "title": "Finding Last Digits using the Binomial Theorem",
+   "key": "kit/9ec00613acfc3494.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Simplified Notation for Binomial Coefficients",
+   "key": "kit/b289854c6a04fa85.webp",
+   "pass": false,
+   "why": "The diagram shows vector area / determinant instead of binomial coefficients.",
+   "round": 1
+  },
+  {
+   "title": "The Reduction Rule: nCr = (n/r) × (n-1)C(r-1)",
+   "key": "kit/13802547490df24d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Greatest Coefficient: n is Even",
+   "key": "kit/f736e577a75e340a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Greatest Coefficients: n is Odd",
+   "key": "kit/5c5c3efc11a09c02.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Divisibility of Product of r Consecutive Integers",
+   "key": "kit/dfaf1b7f75c440e2.webp",
+   "pass": false,
+   "why": "Diagram shows a matrix determinant and grid area instead of consecutive integers divisibility.",
+   "round": 1
+  },
+  {
+   "title": "Binomial Theorem for Remainder Calculations",
+   "key": "kit/442a0b100a883ae6.webp",
+   "pass": false,
+   "why": "Diagram shows Pascal's triangle, but card is specifically about remainder calculations using binomial theorem.",
+   "round": 1
+  },
+  {
+   "title": "Terms in (a + b)ⁿ: Divisibility by the second quantity",
+   "key": "kit/7af5d9c5ce73274b.webp",
+   "pass": false,
+   "why": "The card discusses divisibility and remainders of (a+b)^n, not Pascal's triangle coefficients.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 62,
+  "template_planned": 29,
+  "first_pass_ok": 29,
+  "rate": 1.0,
+  "photo_planned": 0,
+  "concept_planned": 30
+ },
+ "photos": [
+  [
+   "The Combination Formula for Binomial Coefficients",
+   "Binomial theorem: Binomial_expansion_with_Pascal's_triangle.",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Proof by Mathematical Induction",
+   "Mathematical_proof_with_a_fatal_error.jpg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 31,
+ "import": {
+  "checked": 62,
+  "imported": 62,
+  "added": 62,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-bt-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Inefficiency of Repeated Multiplication",
+   "gist": "Direct multiplication is impractical for high powers of binomials, necessitating a systematic theorem.",
+   "core": "In elementary algebra, squaring or cubing binomials like (a + b) is manageable through direct expansion. However, as the index n increases to values like 5 or 6, calculating (98)⁵ or (101)⁶ by repeatedly multiplying the base becomes long and prone to arithmetic errors, since each extra multiplication stage adds many partial products. The Binomial Theorem provides a systematic shortcut to expand (a + b)ⁿ for any positive integer n without exhaustive manual multiplication. This allows efficient evaluation of large powers by splitting numbers like 98 into (100 - 2) and using the expansion term by term. It is restricted to positive integral indices in the basic school curriculum, and for non-integer or negative powers an infinite series is needed instead.",
+   "example": "To find (98)², we use (100 - 2)² = 100² - 2(100)(2) + 2² = 10000 - 400 + 4 = 9604. For (98)⁵, the number of steps grows exponentially, making the manual method fail due to complexity. Check: (100-2)² = 9604.",
+   "shortcut": "Break large numbers into (x ± y) where x is a multiple of 10 for easier power calculation.",
+   "insight": "Mathematical theorems often arise to turn 'brute force' arithmetic into structured algebraic patterns.",
+   "trap": "Trying to multiply a binomial 5 times manually instead of using the theorem usually leads to calculation errors.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/1e69493e2287c78d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Inefficiency of Repeated Multiplication",
+      "necessitating a systematic theorem"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Binomial Theorem for Positive Integers",
+   "gist": "A general formula to expand (a + b)ⁿ into a sum involving binomial coefficients nCr.",
+   "core": "The Binomial Theorem provides the expansion of (a + b)ⁿ for any positive integer n. The expansion consists of n + 1 terms where the coefficients follow the pattern of Pascal's Triangle or are calculated using combinations. The general term is given by nCr a^(n-r) b^r. The theorem is proved using the Principle of Mathematical Induction, showing it holds for n=1 and assuming it for k leads to validity for k+1. It is the foundation for algebraic expansions and approximations. The sum of powers of a and b in every term always equals the total index n. This specific form applies only when n is a positive integer.",
+   "formula": "(a+b)^n = \\sum_{r=0}^{n} {}^nC_r a^{n-r} b^r",
+   "example": "Expand (x + 2)⁵. Term 3 is ⁵C₂ x³ 2² = 10 × x³ × 4 = 40x³. The expansion starts with x⁵ and ends with 2⁵ = 32. Total terms = 5 + 1 = 6.",
+   "shortcut": "The coefficients are symmetric; ⁿCᵣ = ⁿCn-r, so you only need to calculate half of them.",
+   "insight": "The theorem links algebra to combinatorics: each term represents the number of ways to pick 'b' from 'r' brackets out of 'n'.",
+   "trap": "Forgetting to raise the numerical constant to its power, e.g. writing 10x³ instead of 40x³ for (x+2)⁵.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/cf959e64ebbfb877.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 2,
+     "caption": "Pascal's Triangle for Binomial Expansion coefficients"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Binomial Expansion to the Power Zero",
+   "gist": "Any non-zero binomial raised to the power of zero equals one, following the identity (a+b)⁰ = 1.",
+   "core": "In the hierarchy of binomial expansions, the simplest case is when the index n is 0. According to the laws of exponents, any non-zero base raised to the power of zero is defined as 1. In the context of the binomial theorem, this corresponds to the very top of Pascal's Triangle (Row 0), which contains only the number 1. This serves as the identity element for the expansion process. It is important to note that the base (a + b) must not be zero, as 0⁰ is an indeterminate form in mathematics. This provides the starting point for the inductive proof of the theorem.",
+   "example": "Given a = 5 and b = -5, (5 + (-5))⁰ is undefined. However, for a = 10, b = 2, (10 + 2)⁰ = 12⁰ = 1. Check: 1 unitless.",
+   "shortcut": "Always 1, regardless of the complexity of the binomial, provided the sum is non-zero.",
+   "insight": "Power 0 represents a single point or a state of existence before any dimensions (powers) are added.",
+   "trap": "Assuming 0⁰ = 1 when the binomial sum is zero, e.g. (5 + (-5))⁰, which is undefined rather than 1.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/f7a0f016865df0a6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Expansion to the Power Zero",
+      "Any non-zero binomial raised to the power of zero equals one"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Binomial Expansion for Index n = 1",
+   "gist": "Raising a binomial to the power of 1 returns the original expression a + b.",
+   "core": "When the index n is 1, the binomial (a + b)¹ results in exactly two terms: a and b. According to the general formula, the terms are ¹C₀ a¹ b⁰ and ¹C₁ a⁰ b¹. Since ¹C₀ = 1 and ¹C₁ = 1, the expression simplifies to 1a + 1b. This matches the first row of Pascal's triangle below the apex, consisting of the coefficients 1 and 1. This linear case confirms that the number of terms is n + 1 = 2. The powers of 'a' decrease from 1 to 0, while powers of 'b' increase from 0 to 1. This is the simplest non-trivial binomial expansion used in mathematics.",
+   "example": "For (2x + 3y)¹, a = 2x and b = 3y. The expansion gives ¹C₀(2x)¹ + ¹C₁(3y)¹ = 1(2x) + 1(3y) = 2x + 3y. Check: (2x+3y)^1 = 2x+3y.",
+   "shortcut": "The power 1 just removes the parentheses without changing any coefficients or exponents.",
+   "insight": "Each coefficient nCr counts the ways to choose which r of the n brackets contribute b, the rest contributing a.",
+   "trap": "Thinking there is only one term; for n=1, there are always two terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/60e49720629e85ed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Expansion for Index n = 1",
+      "the binomial (a + b)¹ results in exactly two terms"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Square of a Binomial: (a + b)² Pattern",
+   "gist": "The square follows the 1, 2, 1 coefficient pattern with three total terms.",
+   "core": "The expansion of (a + b)² is a fundamental identity: a² + 2ab + b². Here, the index n is 2, leading to 2 + 1 = 3 terms. The coefficients are derived from Row 2 of Pascal's Triangle: 1, 2, 1. These correspond to the combinations ²C₀, ²C₁, and ²C₂. The power of 'a' starts at 2 and drops to 0, while the power of 'b' starts at 0 and rises to 2. In every term, the sum of exponents (e.g., in 2a¹b¹, 1+1=2) remains constant at 2. This formula is used extensively for simplifying quadratic expressions and completing the square in coordinate geometry.",
+   "formula": "(a+b)^2 = a^2 + 2ab + b^2",
+   "example": "Expand (3x + 4)². a = 3x, b = 4. Terms: (3x)² + 2(3x)(4) + 4² = 9x² + 24x + 16. Coefficients used are 1, 2, 1 multiplied by values. Check: (3x+4)^2 at x=1 is 7^2=49; 9+24+16=49.",
+   "shortcut": "Square the first, square the last, and double the product for the middle term.",
+   "insight": "Geometrically, this represents the area of a large square divided into two smaller squares and two identical rectangles.",
+   "trap": "Commonly forgetting the middle term 2ab and writing only a² + b².",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/0c8bcbef999d6551.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 2,
+     "r": 1,
+     "caption": "Power 2: (a + b)^2 coefficients follow 1, 2, 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Cube of a Binomial: (a + b)³ Pattern",
+   "gist": "The cubic expansion yields four terms with the specific coefficient sequence 1, 3, 3, 1.",
+   "core": "Expanding (a + b)³ results in a³ + 3a²b + 3ab² + b³. With an index of 3, the total number of terms is 4. The binomial coefficients are ³C₀=1, ³C₁=3, ³C₂=3, and ³C₃=1. As per the theorem's rules, the exponent of 'a' decreases by 1 in each successive term (3, 2, 1, 0), whereas the exponent of 'b' increases (0, 1, 2, 3). The sum of indices in every term (3+0, 2+1, 1+2, 0+3) is always 3. This identity is crucial for solving cubic equations and finding volumes of composite 3D shapes. It holds for all real or complex numbers a and b.",
+   "formula": "(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3",
+   "example": "Expand (3x + 4)². a = 3x, b = 4. Terms: (3x)² + 2(3x)(4) + 4² = 9x² + 24x + 16. Check: at x=1, (7)²=49 and 9+24+16=49.",
+   "shortcut": "Think of the coefficients as 1, 3, 3, 1. The middle terms are always triple the product of squares.",
+   "insight": "The '3' comes from the three ways to pick one 'b' and two 'a's from three identical brackets (a+b)(a+b)(a+b).",
+   "trap": "Applying the wrong coefficients or forgetting the powers of 'b' when 'b' is a constant like (x+2)^3.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/bd77e71c070f5889.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 3,
+     "r": 1,
+     "caption": "Power 3: (a + b)^3 coefficients follow 1, 3, 3, 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Expansion of (a + b)⁴: Five-Term Pattern",
+   "gist": "A fourth-power binomial expands into five terms using the symmetric coefficients 1, 4, 6, 4, 1.",
+   "core": "For the index n = 4, the expansion of (a + b)⁴ involves exactly five terms. The coefficients are taken from the fourth row of Pascal's Triangle (excluding the top 1): 1, 4, 6, 4, 1. Mathematically, these are the combinations ⁴C₀, ⁴C₁, ⁴C₂, ⁴C₃, and ⁴C₄. In this expansion, the power of 'a' starts at 4 and reduces to 0, while 'b' climbs from 0 to 4. Specifically, the middle term is 6a²b², where the coefficient 6 is the sum of the '3's from the previous row. This symmetry (⁴C₁ = ⁴C₃ and ⁴C₀ = ⁴C₄) is a hallmark of all binomial expansions.",
+   "formula": "(a+b)^4 = a^4+4a^3b+6a^2b^2+4ab^3+b^4",
+   "example": "Expand (x + y)⁴. The terms are 1x⁴ + 4x³y + 6x²y² + 4xy³ + 1y⁴. If x=2, y=1, (2+1)⁴ = 81. Sum: 2⁴ + 4(2³)(1) + 6(2²)(1²) + 4(2)(1³) + 1⁴ = 16 + 32 + 24 + 8 + 1 = 81. Check: 81=81.",
+   "shortcut": "The coefficients follow the 1-4-6-4-1 pattern, which is symmetric around the central term.",
+   "insight": "The coefficient '6' for the middle term represents the number of ways to arrange the sequence AABB.",
+   "trap": "Mistaking the number of terms; remember for n=4, there must be 5 terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/654ca71b393d6077.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "caption": "Coefficients for (a + b)^4: 1, 4, 6, 4, 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Observation: The n + 1 Rule for Terms",
+   "gist": "The total count of terms in the expansion of (a + b)ⁿ is always one greater than the index n.",
+   "core": "A vital observation in the Binomial Theorem is the relationship between the exponent n and the number of resulting terms. For any positive integral index n, the expansion of (a + b)ⁿ always results in exactly n + 1 terms. This occurs because the sequence of combinations starts from ⁿC₀ and continues through ⁿC₁, ⁿC₂, all the way to ⁿCⁿ. Since the counting starts at zero (the power of the second term 'b' being 0), there are n + 1 distinct steps in the summation. This rule is a quick way to verify if an expansion is complete. It holds universally for all binomial expansions with positive whole number exponents.",
+   "example": "In the expansion of (x + y)⁴, the index n is 4. According to the rule, the number of terms should be 4 + 1 = 5. Checking the expansion: x⁴, 4x³y, 6x²y², 4xy³, y⁴. These are exactly 5 terms. Check: 5 terms.",
+   "shortcut": "Always add 1 to the power to find the number of terms in the final answer.",
+   "insight": "If you start counting from 0 up to n, the total number of items counted is always n + 1.",
+   "trap": "Assuming an expansion of (a+b)^n has 'n' terms, which leads to missing the last 'b^n' term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/89eb1ccbc8c5474d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 0,
+     "caption": "Row n=4 has n + 1 = 5 terms"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Descending powers of the first term in expansion",
+   "gist": "In (a+b)ⁿ, the power of 'a' starts at n in the first term and decreases by 1 in each subsequent term until it reaches 0.",
+   "core": "When expanding a binomial expression (a+b)ⁿ for a positive integer n, we observe a systematic progression of exponents. The first term in the expansion contains the first quantity 'a' raised to the full power of the index n. As we move from left to right, the power of 'a' is reduced by exactly 1 in each successive term. This continuation follows the pattern n, n-1, n-2, ..., down to 0 in the final term. This rule ensures that the 'a' component of the binomial gradually phases out as the 'b' component takes over. This pattern is valid for all positive integral indices.",
+   "example": "Expand (x + 2)³. The powers of x are: x³ (term 1), x² (term 2), x¹ (term 3), and x⁰ (term 4). The expansion is 1(x³) + 3(x²)(2) + 3(x)(2²) + 1(2³). Check: There are 3+1 = 4 terms.",
+   "shortcut": "Always check that the first term's variable 'a' has a power equal to the total index n.",
+   "insight": "Think of it as a countdown; the first variable starts at full strength and vanishes by the end of the expansion.",
+   "trap": "Forgetting that the last term contains a⁰, which is 1, and mistakenly writing the first variable in every term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/624e8e7b73653204.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Descending powers of the first term in expansion",
+      "pattern is valid for all positive integral indices"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Constant sum of indices in binomial terms",
+   "gist": "In any term of (a+b)ⁿ, the sum of the exponents of 'a' and 'b' is always equal to the total index n.",
+   "core": "A critical observation in the Binomial Theorem is the conservation of the total index. In the expansion of (a+b)ⁿ, every single term is of the form C · a^(n-k) · b^k. If you add the exponent of the first term (n-k) to the exponent of the second term (k), the sum is (n-k) + k = n. This remains true for all terms from k=0 to k=n. This property acts as a powerful dimensional check for any binomial expansion. If any term in your result has exponents that do not sum to the original index n, an error has occurred in the calculation.",
+   "formula": "(n-k) + k = n",
+   "example": "Expand (x + y)⁵. Term 3 is 10x³y². Sum of indices = 3 + 2 = 5. Term 5 is 5xy⁴. Sum of indices = 1 + 4 = 5. Check: Sum is 5 for all 6 terms.",
+   "shortcut": "Quickly verify your expansion by summing the powers in each term; they must always match the original power n.",
+   "insight": "The total 'degree' of each term is fixed; the variables simply exchange their share of the total index.",
+   "trap": "When expanding expressions like (x² + y)³, students often sum the final simplified exponents instead of the binomial indices.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/f060978a9c6491ee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Constant sum of indices in binomial terms",
+      "(n-k) + k = n",
+      "an error has occurred in the calculation"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Pascal's Triangle: Geometric coefficient array",
+   "gist": "Pascal's Triangle is a triangular arrangement of numbers where each row represents the coefficients of (a+b)ⁿ starting from n=0.",
+   "core": "Pascal's Triangle, known in ancient India as Meru Prastara, provides a visual method to find binomial coefficients. The triangle starts with a 1 at the top (index n=0). Each subsequent row corresponds to the coefficients of the expansion of (a+b)ⁿ for n = 1, 2, 3, and so on. The n-th row gives the numerical factors for each term in the expansion. For n=4, the coefficients are 1, 4, 6, 4, 1. This geometric structure allows for the expansion of higher powers without complex algebraic multiplication, provided the previous rows are known.",
+   "example": "For (a+b)⁴, look at the row n=4 in Pascal's Triangle. The coefficients are 1, 4, 6, 4, 1. Expansion: 1a⁴ + 4a³b + 6a²b² + 4ab³ + 1b⁴. Check: Sum of coefficients = 2⁴ = 16.",
+   "shortcut": "The sum of numbers in the n-th row of Pascal's Triangle is always 2ⁿ.",
+   "insight": "Each number in the triangle represents the number of ways to reach that position by moving downwards.",
+   "trap": "Confusing the row number with the number of terms; row n=4 actually has 5 terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/5915a0e9afdba0ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 0,
+     "caption": "Pascal's Triangle structure from row n=0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Boundary values of Pascal's Triangle: Always 1",
+   "gist": "In Pascal's Triangle, every row begins and ends with the number 1, representing the coefficients of aⁿ and bⁿ.",
+   "core": "In any row of Pascal's Triangle, the first and last entries are always 1. These represent the binomial coefficients ⁿC₀ and ⁿCₙ respectively. Since ⁿC₀ = 1 and ⁿCₙ = 1 for any non-negative integer n, the first term (aⁿ) and the last term (bⁿ) of any binomial expansion (a+b)ⁿ will always have a coefficient of 1, regardless of the value of n. This creates the characteristic slanting sides of the triangle made entirely of 1s. This visual boundary holds true for all positive integral indices n.",
+   "formula": "^nC_0 = ^nC_n = 1",
+   "example": "In row n=4 of Pascal's Triangle, the numbers are 1, 4, 6, 4, 1. The first coefficient (⁴C₀) is 1 and the last (⁴C₄) is 1. Check: Expansion of (a+b)⁴ starts with 1a⁴ and ends with 1b⁴.",
+   "shortcut": "Every expansion of (a+b)ⁿ starts with aⁿ and ends with bⁿ (with coefficient 1).",
+   "insight": "The first and last terms are 'pure'—they contain only one of the two binomial quantities, so there is only one way to form them.",
+   "trap": "Assuming the first and last coefficients stay 1 when the binomial terms carry their own coefficients, e.g. (2x+3y)ⁿ, giving 2ⁿxⁿ and 3ⁿyⁿ instead of 1.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/92522f5fb87a82af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 0,
+     "caption": "Every row starts and ends with 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Addition rule for interior Pascal numbers",
+   "gist": "Any interior number in Pascal's Triangle is found by adding the two numbers directly above it in the preceding row.",
+   "core": "The fundamental recursive property of Pascal's Triangle is that each interior number is the sum of the two numbers immediately above it. Mathematically, this reflects the identity ⁿCr + ⁿCr₋₁ = ⁿ⁺¹Cr. To find a coefficient in row n+1, you look at row n and add the adjacent entries. For example, to find the second entry in row 3, you add the first and second entries of row 2 (1 + 2 = 3). This allows for the manual construction of the triangle to any depth without needing the factorial-based combinations formula for every single term.",
+   "formula": "^nC_r + ^nC_{r-1} = ^{n+1}C_r",
+   "example": "In row n=2, numbers are 1, 2, 1. To get row n=3: First is 1. Second is 1+2=3. Third is 2+1=3. Last is 1. Row 3 is 1, 3, 3, 1. Check: 1+2=3 and 2+1=3.",
+   "shortcut": "Sum the two neighbors above to get the current coefficient.",
+   "insight": "This additive property is what creates the binomial pattern through repeated distribution (a+b)(a+b)ⁿ⁻¹.",
+   "trap": "Misaligning the rows when adding, leading to an incorrect sequence of coefficients.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/1f780ca1834cf466.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 3,
+     "r": 1,
+     "caption": "Interior number 3 is the sum of 1 and 2 above it"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Symmetry of Binomial Coefficients",
+   "gist": "Binomial coefficients are symmetric; the coefficient of the r-th term from the beginning is the same as the r-th term from the end.",
+   "core": "Pascal's Triangle exhibits perfect vertical symmetry. This is a direct consequence of the combination property ⁿCr = ⁿCn₋r. In the expansion of (a+b)ⁿ, the coefficient of the first term is equal to the last, the second is equal to the second-to-last, and so on. For example, in row n=4 (1, 4, 6, 4, 1), the first and fifth entries are 1, while the second and fourth are 4. This symmetry simplifies calculations and allows for quick verification of the coefficients. It holds for all positive integral indices n.",
+   "formula": "^nC_r = ^nC_{n-r}",
+   "example": "For (x+y)⁴, the coefficients are 1, 4, 6, 4, 1. The 2nd coefficient (⁴C₁) is 4, which equals the 4th coefficient (⁴C₃). Check: 4 = 4 is true.",
+   "shortcut": "If you find the first half of the coefficients, you can simply write the second half in reverse order.",
+   "insight": "Choosing r items from n is logically equivalent to choosing (n-r) items to leave behind.",
+   "trap": "Forgetting that this symmetry only applies to the binomial coefficients (ⁿCr), not the full terms if 'a' and 'b' are different.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/94f0e9d9271f070d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "caption": "Vertical symmetry in row 4: 1, 4, 6, 4, 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Binomial Row for Index n = 5",
+   "gist": "The coefficients for the expansion of (a+b)⁵ are 1, 5, 10, 10, 5, 1, following a symmetric pattern.",
+   "core": "The binomial theorem provides a systematic way to expand powers of a binomial. For a positive integral index n, the expansion contains n + 1 terms. When n = 5, we have 6 terms. These coefficients are derived from the 6th row of Pascal's triangle. The sequence begins and ends with 1, and the values increase toward the center before decreasing symmetrically. This specific row is generated by adding adjacent elements from the n = 4 row (1, 4, 6, 4, 1). This pattern ensures that the expansion of (a+b)⁵ correctly weights each term according to the combinations of 'a' and 'b' selected. This symmetry holds for all positive integral exponents.",
+   "formula": "(a+b)^5 = \\sum_{k=0}^{5} {}^5C_k a^{5-k} b^k",
+   "example": "Expanding (x + 1)⁵ using these coefficients: 1(x⁵) + 5(x⁴)(1) + 10(x³)(1²) + 10(x²)(1³) + 5(x)(1⁴) + 1(1⁵). Result: x⁵ + 5x⁴ + 10x³ + 10x² + 5x + 1. Check: For x=1, (1+1)⁵ = 32 and 1+5+10+10+5+1 = 32.",
+   "shortcut": "The sum of coefficients in any row 'n' of Pascal's triangle is always 2ⁿ. For n=5, sum = 2⁵ = 32.",
+   "insight": "The symmetry in the coefficients reflects the fact that choosing 'k' objects from 'n' is the same as leaving 'n-k' objects behind.",
+   "trap": "Confusing the number of terms with the index: students write only n terms, or count n+1 coefficients but drop the last one when expanding (a+b)^5, missing the b^5 term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/3e9dbb7e11786e9a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "caption": "Row n=5: 1, 5, 10, 10, 5, 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Expanding (2x + 3y)⁵ using Pascal's Triangle",
+   "gist": "To expand a binomial with specific terms like 2x and 3y, identify the coefficient row and substitute the terms into the general form.",
+   "core": "The expansion of (2x + 3y)⁵ follows the general binomial structure (a + b)ⁿ. First, we identify the coefficients for n = 5 from Pascal's triangle: 1, 5, 10, 10, 5, 1. Next, we replace 'a' with the first term (2x) and 'b' with the second term (3y). As we move from left to right, the power of (2x) decreases from 5 to 0, while the power of (3y) increases from 0 to 5. Each term is the product of the coefficient, the power of the first term, and the power of the second term. The total sum of exponents in every term must remain exactly 5. This method works for any real or complex terms within the binomial.",
+   "formula": "(a+b)^n = \\sum_{k=0}^{n} {}^nC_k a^{n-k} b^k",
+   "example": "Term 2: 5 × (2x)⁴ × (3y)¹ = 5 × 16x⁴ × 3y = 240x⁴y. Term 3: 10 × (2x)³ × (3y)² = 10 × 8x³ × 9y² = 720x³y². Final expansion: 32x⁵ + 240x⁴y + 720x³y² + 1080x²y³ + 810xy⁴ + 243y⁵. Check: Let x=1, y=1; (2+3)⁵ = 3125. Sum: 32+240+720+1080+810+243 = 3125.",
+   "shortcut": "The coefficients from Pascal's triangle are multiplied by the powers of the constants inside the binomial terms.",
+   "insight": "Pascal's triangle gives the number of ways to arrange the factors; the actual terms (2x, 3y) then contribute their own magnitudes.",
+   "trap": "Applying the exponent only to the variable (e.g., writing 2x^5 instead of (2x)^5 = 32x^5), or forgetting to raise the constant 3 to its power.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/0459eca74b90b76e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 0,
+     "caption": "The 6th row of Pascal's Triangle corresponds to n=5"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Limitations of Manual Pascal's Triangle Construction",
+   "gist": "While intuitive, manually drawing Pascal's Triangle becomes inefficient and error-prone for high powers like n = 12 or larger.",
+   "core": "Pascal's Triangle is built additively: each entry is the sum of the two numbers directly above it. To find the coefficients for n = 12, one must first correctly calculate all rows from n = 0 to n = 11. This iterative dependency means a single addition error in an early row propagates through all subsequent calculations. For large indices, the number of entries grows linearly (row n has n+1 entries), and the magnitude of central coefficients grows rapidly. This makes the triangle impractical for quick manual calculation of high-order expansions or for finding a single specific term deep in a large expansion. It is used mostly for small n or conceptual teaching, while nCr is preferred for a single term.",
+   "example": "To find (a+b)¹², you must write 13 rows. The 13th row contains 13 coefficients. The central coefficient ¹²C₆ is 924. Calculating this by addition requires 66 addition steps starting from row 1. Check: Row n sum is 2ⁿ; for n=12, the sum is 4096.",
+   "shortcut": "For high powers, skip the triangle and use the Combination formula nCr directly for the required terms.",
+   "insight": "The triangle is a visual representation of recursion; recursion is great for computers but tedious for human calculation.",
+   "trap": "Mistakenly thinking the n-th row is the n-th line of the triangle; remember the top '1' is the 0-th row.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/41d7b1a25d40d7bc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Limitations of Manual Pascal's Triangle Construction",
+      "Pascal's Triangle is built additively"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Combination Formula for Binomial Coefficients",
+   "gist": "Binomial coefficients are calculated using combinations: nCr represents the number of ways to choose r items from n.",
+   "core": "The coefficient of the (r+1)-th term in the expansion of (a+b)ⁿ is given by the combination formula nCr. This formula is defined as n! divided by the product of r! and (n-r)!. Here, n! (n factorial) is the product of all positive integers up to n. The value r represents the power of the second term 'b' in the expansion. This formula allows us to find any coefficient independently without needing the previous rows of Pascal's triangle. It is valid for non-negative integers n and r, where r ≤ n. The symmetry property nCr = nC(n-r) explains why Pascal's triangle is symmetric. This is the foundation of the generalized Binomial Theorem.",
+   "example": "Calculate the coefficient of the 3rd term for n=5 (which is ⁵C₂). ⁵C₂ = 5! / [2!(5-2)!] = (5 × 4 × 3!) / (2 × 1 × 3!) = 20 / 2 = 10. Check: The coefficients for n=5 are 1, 5, 10, 10, 5, 1; the 3rd is indeed 10.",
+   "shortcut": "nCr = [n × (n-1) × ... (r factors)] / [r × (r-1) × ... × 1]. For ⁵C₂, it is (5 × 4) / (2 × 1) = 10.",
+   "insight": "nCr counts how many different ways we can pick 'b' exactly 'r' times out of 'n' available brackets in the product (a+b)(a+b)...(a+b).",
+   "trap": "Confusing the term number with 'r'. The r-th power of 'b' actually appears in the (r+1)-th term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "binomial-the/90be36e790614b25.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Flexagoon · CC0",
+    "licence": "CC0",
+    "author": "Flexagoon",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Binomial_expansion_with_Pascal%27s_triangle.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The First Coefficient nC0 is Always Unity",
+   "gist": "In any binomial expansion (a+b)ⁿ, the first term's coefficient nC0 is always 1, representing exactly one way to pick only 'a'.",
+   "core": "The first term of a binomial expansion is always aⁿ. Its coefficient is nC0. Using the combination formula, nC0 = n! / [0! (n-0)!]. Since 0! is defined as 1, this simplifies to n! / n!, which equals 1. In terms of selection, this represents the single unique way to choose the term 'a' from every one of the 'n' factors in the product (a+b)(a+b)...(a+b). This holds for all positive integers n. In Pascal's triangle, this corresponds to the leading '1' seen at the start of every row. Consequently, the first term of any (a+b)ⁿ is simply 1 ⋅ aⁿ. This serves as the starting point for all binomial expansions.",
+   "formula": "{}^nC_0 = 1",
+   "example": "For n=4, ⁴C₀ = 4! / (0!4!) = 24 / (1 × 24) = 1. The expansion of (x+y)⁴ starts with 1x⁴. Check: (x+y)¹ starts with 1x, (x+y)² starts with 1x², (x+y)³ starts with 1x³. All lead with 1.",
+   "shortcut": "The first and last coefficients of any binomial expansion are always 1.",
+   "insight": "In a world of choices, there is only one way to choose nothing (or everything of one kind).",
+   "trap": "Thinking nC0 = 0 because r=0; remember that 0! is 1 and nC0 is a count of ways, which cannot be zero here.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/e016a85631133da5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 0,
+     "caption": "The first coefficient nC0 is always 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Final Coefficient nCn is Always Unity",
+   "gist": "The coefficient of the last term in (a+b)ⁿ, which is nCn, is always 1, signifying a single way to pick only 'b'.",
+   "core": "The last term in the expansion of (a+b)ⁿ is bⁿ. Its coefficient is nCn. Mathematically, nCn = n! / [n! (n-n)!] = n! / [n! 0!]. Just as with the first term, because 0! = 1, the fraction reduces to 1. This reflects the physical reality that there is only one way to select the second term 'b' from all 'n' available binomial factors. This property highlights the perfect symmetry of the binomial coefficients: the first and last coefficients are equal (nC0 = nCn = 1). This rule is universal for all positive integral powers n. In Pascal's Triangle, this is represented by the '1' that terminates every row.",
+   "formula": "{}^nC_n = 1",
+   "example": "For n=4, ⁴C₄ = 4! / (4!0!) = 1. The expansion of (x+y)⁴ ends with 1y⁴. Check: Calculate ⁴C₄. 4! = 24. 4! × 0! = 24 × 1 = 24. 24/24 = 1.",
+   "shortcut": "Since 7C3 = 7C4, compute only up to 7C3 and mirror the rest; for odd n the halfway point is between two equal central coefficients.",
+   "insight": "Symmetry is the heart of the binomial theorem; what is true for the 'first' is mirrored by the 'last'.",
+   "trap": "Assuming nCn = n. Note that nC1 = n, but nCn is always 1.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/9edb2b2aa2cf558f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 4,
+     "caption": "The last coefficient nCn is always 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Representing Pascal's Triangle via Combinations",
+   "gist": "Pascal's Triangle can be viewed as an array of nCr values, where each number is a combination of row index n and position r.",
+   "core": "Each entry in Pascal's triangle corresponds to a specific binomial coefficient. The top vertex is ⁰C₀. The next row contains ¹C₀ and ¹C₁. The third row (n=2) contains ²C₀, ²C₁, and ²C₂. This structure shows that any coefficient in the triangle can be calculated using the combination formula without knowing the rest of the triangle. The fundamental property that defines the triangle—adding two adjacent numbers to get the one below—is expressed by the identity: ⁿCr + ⁿC(r-1) = (n+1)Cr. This representation bridges the gap between simple arithmetic addition and the rigorous algebraic formulation of the Binomial Theorem for positive integers.",
+   "formula": "{}^nC_r + {}^nC_{r-1} = {}^{n+1}C_r",
+   "example": "Look at the row n=3: ³C₀=1, ³C₁=3, ³C₂=3, ³C₃=1. To find the middle term of the next row (n=4, r=2): ³C₁ + ³C₂ = 3 + 3 = 6. Using the formula: ⁴C₂ = 4!/(2!2!) = 24/4 = 6. Check: 3+3=6, which is the correct ⁴C₂ value.",
+   "shortcut": "Row 'n' in the triangle corresponds to the coefficients of (a+b)ⁿ and contains n+1 terms.",
+   "insight": "Pascal's Triangle is not just a set of numbers, but a map of all possible combinations of a binary choice over 'n' steps.",
+   "trap": "Starting the 'r' count at 1. In combination notation, the first element of every row is always nC0 (r=0).",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/6bbb173795367061.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 3,
+     "caption": "Pascal's Triangle structure in nCr notation"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Coefficients of the Seventh Power Expansion",
+   "gist": "The coefficients for n = 7 are 7C0 through 7C7, providing the multipliers for the 8 terms in the expansion of (a+b)⁷.",
+   "core": "For the index n = 7, the Binomial Theorem states there will be 7 + 1 = 8 terms. The coefficients are ⁷C₀, ⁷C₁, ⁷C₂, ⁷C₃, ⁷C₄, ⁷C₅, ⁷C₆, and ⁷C₇. Calculating these using the nCr formula or the additive property of Pascal's triangle yields the sequence: 1, 7, 21, 35, 35, 21, 7, 1. Note the symmetry: ⁷C₀=⁷C₇, ⁷C₁=⁷C₆, ⁷C₂=⁷C₅, and ⁷C₃=⁷C₄. These values multiply the decreasing powers of 'a' (a⁷ to a⁰) and increasing powers of 'b' (b⁰ to b⁷). This specific row is used whenever a binomial is raised to the seventh power. The sum of these eight coefficients is 2⁷ = 128.",
+   "formula": "(a+b)^7 = \\sum_{k=0}^{7} {}^7C_k a^{7-k} b^k",
+   "example": "Calculate ⁷C₂: (7 × 6) / (2 × 1) = 21. Calculate ⁷C₃: (7 × 6 × 5) / (3 × 2 × 1) = 35. The expansion of (x+y)⁷ includes terms 21x⁵y² and 35x⁴y³. Check: Sum = 1+7+21+35+35+21+7+1 = 128. 2⁷ is also 128.",
+   "shortcut": "Since ⁷C₃ = ⁷C₄, you only need to calculate up to the halfway point; the rest are mirror images.",
+   "insight": "The maximum value in any row occurs at the center; for n=7, the central coefficients 35 and 35 are the peak.",
+   "trap": "Miscounting the terms and stopping at ⁷C₆; always ensure there are n+1 coefficients.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/389b93f7a32b2122.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Coefficients of the Seventh Power Expansion",
+      "The sum of these eight coefficients is 2⁷ = 128"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "General Summation Form of Binomial Theorem",
+   "gist": "Compactly represents the binomial expansion using sigma notation for any positive integer n.",
+   "core": "The summation notation Σ (sigma) allows us to write the long string of terms in a binomial expansion in a mathematically concise way. The variable k, known as the index of summation, starts at 0 and goes up to n in integer steps. For each value of k, the general term is formed by the product of the binomial coefficient nCk, the first variable raised to (n - k), and the second variable raised to k. This form is particularly useful for finding specific terms or proving properties of the expansion without writing every term. It applies to all cases where n is a non-negative integer.",
+   "example": "For (x + 3)⁵, the general term is 5Ck x^(5-k) 3^k. If k=2, the term is 5C2 x³ 3² = 10 · x³ · 9 = 90x³. Check: the total degree of each term is (5−k)+k = 5.",
+   "shortcut": "The general term Tᵣ₊₁ = nCr a^(n-r) b^r. Note that the subscript of T is one more than the index r.",
+   "insight": "Sigma notation reminds us that the expansion is just a weighted sum of products where the total degree is conserved.",
+   "trap": "Forgetting to include the binomial coefficient nCk in the general term summation.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/6be7e751e0a905ab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "General Summation Form of Binomial Theorem",
+      "applies to all cases where n is a non-negative integer"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Index Bounds in the Summation Notation Σ",
+   "gist": "In the binomial sum, k = 0 yields the first term (aⁿ) and k = n yields the last term (bⁿ).",
+   "core": "In the expression Σ (k=0 to n) nCk a^(n-k) b^k, the lower limit k=0 is crucial because it corresponds to the term where the second variable 'b' has a power of zero. This term is nC0 aⁿ b⁰, which simplifies to aⁿ. As k increases, we traverse through the middle terms. The process stops at the upper limit k=n, which gives the term nCn a⁰ bⁿ, simplifying to bⁿ. There are (n + 1) distinct values for k (0, 1, 2, ..., n), matching the total number of terms in the expansion. This boundary logic ensures no terms are omitted.",
+   "example": "In (x - y)³, k ranges from 0 to 3. For k=0: 3C0 x³(-y)⁰ = x³. For k=1: 3C1 x²(-y)¹ = -3x²y. For k=2: 3C2 x(-y)² = 3xy². For k=3: 3C3 x⁰(-y)³ = -y³. Final: x³ - 3x²y + 3xy² - y³. Check: 3+1 = 4 terms total.",
+   "shortcut": "Always check that your expansion has n+1 terms; if you have n terms, you likely started k at 1.",
+   "insight": "The range of k mirrors the transition of 'influence' from the first term 'a' to the second term 'b'.",
+   "trap": "Stopping at k = n-1, which misses the term containing only the second variable bⁿ.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/d4e990a674249c87.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Index Bounds in the Summation Notation Σ",
+      "boundary logic ensures no terms are omitted"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Role of Index k in the General Term",
+   "gist": "The index k in nCk a^(n-k) b^k represents the exponent of the second term 'b' in the binomial.",
+   "core": "In the general term of a binomial expansion, the variable k serves as the power for the second component of the binomial. Because the sum of exponents must equal n, the first component 'a' must be raised to the power (n - k). The coefficient is then nCk, which is synonymous with nC(n-k) due to symmetry. This relationship allows for the direct calculation of any specific term without needing the terms before it. For example, to find the term containing b⁵, one simply sets k = 5. The value of k also determines the position: the (k+1)th term of the expansion.",
+   "formula": "T_{k+1} = {}^nC_k a^{n-k} b^k",
+   "example": "Find the term with y² in (2x + 5y)⁵. Here b = 5y, so we need k=2. Term = 5C2 (2x)^(5-2) (5y)² = 10 × (2x)³ * (5y)² = 10 × 8x³ * 25y² = 2000 x³y². Check: Sum of powers is 3 + 2 = 5, which matches n=5.",
+   "shortcut": "Power of b = k. Power of a = n - k. Coefficient = nCk.",
+   "insight": "The symmetry nCk = nC(n-k) reflects the fact that (a+b)ⁿ is identical to (b+a)ⁿ.",
+   "trap": "Confusing the term number with the index k. The 5th term has k = 4, not k = 5.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/79f9ad7879a77dae.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 2,
+     "caption": "The value nC2 corresponds to the power b^2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Proof by Mathematical Induction",
+   "gist": "The Binomial Theorem is rigorously proven for all positive integers n using the Principle of Mathematical Induction.",
+   "core": "To prove the Binomial Theorem for all natural numbers, we use Induction. First, we verify the base case n = 1, showing (a + b)¹ = a + b. Next, we assume the statement holds for some integer k, meaning (a + b)^k follows the standard expansion. We then multiply this expansion by (a + b) to derive the form for (k + 1). By distributing terms and using the identity nCr + nC(r-1) = (n+1)Cr, the terms combine to perfectly match the Binomial Theorem for the power k + 1. Since it holds for n=1 and transfers to n=k+1, it is true for all n.",
+   "example": "Using nCr + nC(r-1) = (n+1)Cr: Let n=3, r=2. 3C2 + 3C1 = 3 + 3 = 6. Also, (3+1)C2 = 4C2 = 6. This identity is the engine that merges terms when multiplying (a+b)^k by (a+b) to prove the theorem. Check: 3 + 3 = 6 is correct.",
+   "shortcut": "Pascal's Identity: Two adjacent numbers in a row of Pascal's triangle sum to the number below them.",
+   "insight": "Induction works like a domino effect; once the first falls and the gap is closed, all fall.",
+   "trap": "Mistaking the combination identity; remember the 'n' must be the same and 'r' must be consecutive.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "binomial-the/64e1b5d003bd0522.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Dino · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Dino",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mathematical_proof_with_a_fatal_error.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Induction Basis: The n = 1 Case",
+   "gist": "The starting step of the induction proof verifies the formula for the simplest power, n = 1.",
+   "core": "The Principle of Mathematical Induction requires a starting point, or basis. For the Binomial Theorem, we test n = 1. The formula gives (a + b)¹ = 1C0 a¹b⁰ + 1C1 a⁰b¹. Calculating the coefficients, 1C0 = 1 and 1C1 = 1. This simplifies to 1(a)(1) + 1(1)(b) = a + b. Since the LHS (a + b)¹ equals the RHS (a + b), the theorem is valid for n = 1. This foundation allows us to proceed to the inductive step, where we assume validity for n = k to prove it for n = k + 1.",
+   "formula": "(a + b)^1 = {}^1C_0 a + {}^1C_1 b = a + b",
+   "example": "Verify n=1 coefficients for (x + y)¹. nC0 = 1!/(0!1!) = 1. nC1 = 1!/(1!0!) = 1. So (x+y)¹ = 1x + 1y. Check: The sum of coefficients is 2¹ = 2, and 1 + 1 = 2.",
+   "shortcut": "For n=1, there are 1+1=2 terms, and both coefficients are 1.",
+   "insight": "The basis step ensures the formula isn't just a pattern, but matches the known identity (a+b)¹ = a+b.",
+   "trap": "Assuming the basis must be n=0; NCERT's induction starts at n=1 for natural numbers, and n=0 is handled separately.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/dfb80ff394d40d9a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 1,
+     "r": 0,
+     "caption": "Induction Basis: (a + b)^1 = 1C0 a + 1C1 b"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Induction Hypothesis: Step n = k",
+   "gist": "Assume the binomial expansion formula is true for an arbitrary positive integer k.",
+   "core": "In the second phase of the induction proof, we assume that the theorem holds for a general positive integer k. We write out the full expansion of (a + b)^k as kC0 a^k + kC1 a^k⁻¹b + ... + kCk b^k. This assumption is known as the Inductive Hypothesis. It serves as our primary tool for the next step. We don't need to prove it for k; we simply state that IF it is true for k, we will show it must also be true for k + 1. This step bridges the gap between a single verified case and an infinite sequence.",
+   "example": "Assume (a + b)² = 2C0 a² + 2C1 ab + 2C2 b² is true. We use this to find (a + b)³. (a + b)³ = (a + b)(a² + 2ab + b²) = a³ + 2a²b + ab² + a²b + 2ab² + b³ = a³ + 3a²b + 3ab² + b³. Check: 3C1 + 3C2 + 3C3 + 3C0 = 1+3+3+1 = 8 = 2³.",
+   "shortcut": "The hypothesis is just the standard formula with 'n' replaced by 'k'.",
+   "insight": "The hypothesis is a 'given' that allows us to perform algebraic manipulations for the next power.",
+   "trap": "Trying to prove the hypothesis itself; remember, induction assumes k to prove k+1.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/8245410a4852e12c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Induction Hypothesis: Step n = k",
+      "In the second phase of the induction proof"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Scaling the Expansion by First Quantity a",
+   "gist": "Multiplying the k-th power expansion by 'a' increases every power of 'a' by exactly one.",
+   "core": "The proof of the Binomial Theorem by induction starts by multiplying the known expansion of (a + b)^k by (a + b). First, we distribute 'a' into the sum. Since (a + b)^k = Σ kCr a^(k-r) b^r, multiplying by 'a' gives a * a^(k-r) b^r = a^(k-r+1) b^r. This operation shifts the entire sequence of 'a' indices up by one unit without altering the powers of 'b' or the coefficients. It effectively transforms the leading term from a^k to a^(k+1). This step preserves the total degree of each term relative to the new index. It is the first half of the distributive process for (a+b)^(k+1).",
+   "formula": "a \\cdot (a+b)^k = \\sum_{r=0}^{k} {}^kC_r a^{k-r+1}b^r",
+   "example": "For (a+b)^2 = 1a^2 + 2ab + 1b^2, multiplying by 'a' yields a(a^2 + 2ab + b^2) = a^3 + 2a^2b + ab^2. The powers of 'a' shifted from (2, 1, 0) to (3, 2, 1). Check: Each term now has a total degree of 3.",
+   "shortcut": "Multiplication by 'a' simply adds 1 to the exponent of 'a' in every term of the binomial series.",
+   "insight": "Think of this as a translation of the power sequence; the weights (coefficients) remain attached to their respective terms as they move.",
+   "trap": "Forgetting that the a-shift adds 1 to the power of a in the leading term, which is a^k becoming a^(k+1), and the b^k term picks up no a-shift contribution.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/9f9aca9d3142e9a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "First, we distribute 'a' into the sum"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Combining Terms: The Origin of Summed Coefficients",
+   "gist": "After distributing (a+b), like terms emerge with coefficients formed by the sum kCr + kC(r-1).",
+   "core": "When we expand (a + b)(a + b)^k, we sum the results of the 'a' and 'b' distributions. A specific variable combination, like a^(k-r+1) b^r, appears twice: once from the 'a' multiplication of the kCr a^(k-r) b^r term, and once from the 'b' multiplication of the kC(r-1) a^(k-r+1) b^(r-1) term. To simplify, we factor out the common variable part. This forces the coefficients to add up. This addition is the algebraic reason why Pascal's Triangle is built by adding adjacent numbers in the previous row. This logic applies to all terms except the first and last.",
+   "example": "In (a+b)^3 = a(a+b)^2 + b(a+b)^2, the term a^2b comes from a(2ab) and b(a^2). Its coefficient is 2C1 + 2C0 = 2 + 1 = 3. Check: 3C1 = 3, matching the expansion of (a+b)^3.",
+   "shortcut": "Like terms in the (k+1) expansion always have coefficients that are sums of two adjacent coefficients from the k-th expansion.",
+   "insight": "The overlap of the shifted 'a' and 'b' sequences is what creates the additive property of binomial coefficients.",
+   "trap": "Adding coefficients of terms whose a- and b-exponents differ, or pairing the wrong adjacent coefficients when collecting like terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/e343c9769b51ab7c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Combining Terms: The Origin of Summed Coefficients",
+      "logic applies to all terms except the first and last"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Key Identity: kCr + kC(r-1) = (k+1)Cr",
+   "gist": "This fundamental combination identity proves that the sum of adjacent coefficients yields the next row's coefficient.",
+   "core": "The principle of mathematical induction for the Binomial Theorem relies entirely on the identity kCr + kC(r-1) = (k+1)Cr. During the proof, we group like terms a^(k-r+1) b^r. Their combined coefficient is the sum of two consecutive combinations from the n=k row. By applying the formula nCr = n! / [r!(n-r)!], one can algebraically demonstrate that this sum perfectly matches the combination formula for the index (k+1). This ensures that if the expansion pattern holds for k, it must hold for k+1. This identity is the mathematical heart of the Pascal Triangle's structure and the validity of the theorem for all integers.",
+   "formula": "{}^kC_r + {}^kC_{r-1} = {}^{k+1}C_r",
+   "example": "Let k=4 and r=2. Then 4C2 + 4C1 = [4!/(2!2!)] + [4!/(1!3!)] = 6 + 4 = 10. Also, (4+1)C2 = 5C2 = 5!/(2!3!) = 10. Check: 10 = 10.",
+   "shortcut": "The sum of two adjacent combinations in a row is the combination directly below them in the next row.",
+   "insight": "This is the algebraic 'glue' that allows a power-k formula to evolve into a power-(k+1) formula.",
+   "trap": "Using the wrong r-value; remember the result takes the larger r of the two original terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/c8bdbf23629d8853.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Key Identity: kCr + kC = Cr",
+      "During the proof, we group like terms a^(k-r+1) b^r"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The First Term Boundary: kC0 = (k+1)C0 = 1",
+   "gist": "The leading coefficient is always 1, allowing the induction to substitute kC0 with (k+1)C0.",
+   "core": "Every binomial expansion starts with a^n. In the inductive proof, the first term of (a + b)^(k+1) comes only from the 'a' multiplication of the first term of (a + b)^k. Its coefficient remains kC0. Since kC0 = 1 for any k, and we need the final formula to be in the form of (k+1)Cr, we use the fact that (k+1)C0 is also equal to 1. This substitution is not just a convenience; it is required to show that the general formula P(k+1) holds for r=0. It ensures the '1s' down the left side of Pascal's Triangle are consistent.",
+   "example": "For k=5, 5C0 = 1. In the expansion for n=6, the first coefficient is 6C0 = 1. Check: Both represent the unique way to choose zero items from a set.",
+   "shortcut": "The first coefficient of any (a+b)^n expansion is always 1, regardless of n.",
+   "insight": "The boundary 1s reflect that there is only one way to have all 'a's and no 'b's in the product.",
+   "trap": "Thinking the first coefficient changes with n; it is always 1 regardless of the index.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/62916c6c8a8c1998.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The First Term Boundary: kC0 = C0 = 1",
+      "The leading coefficient is always 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Last Term Boundary: kCk = (k+1)C(k+1) = 1",
+   "gist": "The trailing coefficient remains 1, matching the (k+1) row's final combination value.",
+   "core": "The final term of the (a + b)^(k+1) expansion is b^(k+1), which arises solely from the 'b' multiplication of the b^k term in the previous expansion. Its coefficient is kCk. Because kCk = 1 for any positive integer k, it is identical in value to (k+1)C(k+1). In the proof by induction, we replace kCk with (k+1)C(k+1) to complete the structural form of the theorem for the n=k+1 case. This explains why the right-hand boundary of Pascal's Triangle consists entirely of 1s, mirroring the left-hand side. This identity holds for all non-negative integers n.",
+   "formula": "{}^kC_k = {}^{k+1}C_{k+1} = 1",
+   "example": "In the expansion of (a+b)^4, the last term is 4C4 b^4 = 1b^4. For (a+b)^5, the last term is 5C5 b^5 = 1b^5. Check: 5C5 = 1 and 4C4 = 1.",
+   "shortcut": "The last term of any binomial expansion always has a coefficient of 1.",
+   "insight": "Since (a+b)^n is a product of n brackets, b^n can only be formed by picking 'b' from every single bracket. There is only 1 way to do this.",
+   "trap": "Thinking the last coefficient equals k (or n) instead of kCk = 1, a confusion with the power of b in the term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/0ca71cf25b56fbde.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 5,
+     "caption": "Boundary identity: 5C5 = 4C4 = 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Completion of the Induction Proof",
+   "gist": "If the formula works for index k, it must work for k+1, proving it for all natural numbers.",
+   "core": "The induction proof concludes by showing that the expansion of (a + b)^(k+1) perfectly matches the general Binomial Theorem form. By testing n=1, we establish the base case. Then, by assuming it is true for an arbitrary integer k, we use the distributive property and the identity kCr + kC(r-1) = (k+1)Cr to derive the formula for k+1. Since the truth of P(k) implies the truth of P(k+1), and P(1) is true, the theorem is proven for all positive integers n. This rigorous method eliminates the need for manual multiplication of high-power binomials.",
+   "example": "If (a+b)^2 = 2C0 a^2 + 2C1 ab + 2C2 b^2 is true, the proof ensures (a+b)^3 will follow the 3Cr pattern. Check: (a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3.",
+   "shortcut": "Induction turns a pattern observed in small numbers (0, 1, 2, 3) into a universal law for all n.",
+   "insight": "Induction is like a row of dominoes; the base case knocks the first one, and the P(k) step ensures each one knocks the next.",
+   "trap": "Forgetting the base case n=1; without it, the 'domino chain' never starts.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/4c3c941df8ca0d3a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Completion of the Induction Proof",
+      "proving it for all natural numbers"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Expansion Example: Calculating (x + 2)^6",
+   "gist": "Expanding (x + 2)^6 results in 7 terms where binomial coefficients are multiplied by powers of 2.",
+   "core": "To expand (x + 2)^6, we identify n=6, a=x, and b=2. The expansion has n+1 = 7 terms. We use the 6th row of Pascal's triangle: 1, 6, 15, 20, 15, 6, 1. Each term is of the form 6Cr * x^(6-r) × 2^r. The powers of x decrease from 6 to 0, while powers of 2 increase from 0 to 6. The coefficients 6Cr are scaled by the corresponding power of 2. For instance, the second term is 6C1 * x^5 × 2^1 = 6 × 2 * x^5 = 12x^5. The sum of exponents in every term equals 6.",
+   "formula": "(x+2)^6 = \\sum_{r=0}^{6} {}^6C_r x^{6-r} 2^r",
+   "example": "Term 3 (r=2): 6C2 * x^4 × 2^2 = 15 * x^4 × 4 = 60x^4. Term 4 (r=3): 6C3 * x^3 × 2^3 = 20 * x^3 × 8 = 160x^3. Full result: x^6 + 12x^5 + 60x^4 + 160x^3 + 240x^2 + 192x + 64. Check: x^6 and 2^6 (64) are the first and last terms.",
+   "shortcut": "Always write out the combinations first, then the powers of 'a', then the powers of 'b' before multiplying them.",
+   "insight": "The numerical coefficients grow faster than the combinations because the 'b' value (2) is greater than 1.",
+   "trap": "Forgetting to raise the constant (2) to the power 'r'; students often just multiply by 2 instead of 2^r.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/b561ec4b3184879a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 6,
+     "r": 2,
+     "caption": "Coefficients for (x + 2)^6 expansion (n=6)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Offset Between Term Position and Index 'r'",
+   "gist": "In the expansion (a + b)ⁿ, the index r of the binomial coefficient ⁿCᵣ is always one less than the term's ordinal position.",
+   "core": "The binomial expansion starts with the term ⁿC₀ aⁿ b⁰. Since the first term (T₁) uses r = 0, the second term (T₂) uses r = 1, and so on. This implies a constant shift where r = position - 1. Because of this starting point at zero, an expansion with index n actually contains (n + 1) terms. For example, (a + b)² has 3 terms (r = 0, 1, 2). This counting logic is crucial when identifying specific terms like the 'middle term' or the 'coefficient of x^k'. In competitive exams, this is the most frequent source of calculation errors. The index r must be a non-negative integer less than or equal to n.",
+   "formula": "r = \\text{Term Position} - 1",
+   "example": "In (2x + y)¹⁰, find the value of r for the 7th term. Term position = 7, so r = 7 - 1 = 6. The term is T₇ = ¹⁰C₆ (2x)¹⁰⁻⁶ (y)⁶ = 210 · 16x⁴ · y⁶ = 3360 x⁴y⁶. Check: The subscript in T₇ is 7, and r = 6; 7 = 6 + 1.",
+   "shortcut": "Always remember: Term number starts at 1, but the binomial index 'r' starts at 0.",
+   "insight": "The 'r' represents the power of the second term 'b'. Since the first term has b⁰, the power of 'b' in the 7th term must be 6.",
+   "trap": "Confusing the power of the first variable with r. In Tᵣ₊₁, r is the power of the second variable 'b', not 'a'.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/7c1b0ed4c929ba7f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Offset Between Term Position and Index 'r'",
+      "r = Term Position - 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Expansion of (1 + x)ⁿ for Positive Integer n",
+   "gist": "(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ⁿC₂x² + ... + ⁿCₙxⁿ, where the power of x matches the lower index of the coefficient.",
+   "core": "The expansion of (1 + x)ⁿ is a simplified special case of the Binomial Theorem where a = 1 and b = x. Since any power of 1 is 1, the 'a' terms effectively disappear from the product. This leaves a polynomial in x where the power of x in any term is exactly equal to the 'r' value of the binomial coefficient ⁿCᵣ. This form is widely used in calculus and approximations. It provides a quick way to see that the sum of binomial coefficients ⁿC₀ + ⁿC₁ + ... + ⁿCₙ equals 2ⁿ by setting x = 1.",
+   "formula": "(1+x)^n = \\sum_{r=0}^{n} {}^nC_r x^r",
+   "example": "Expand (1 + 0.01)³. Calculation: ³C₀ + ³C₁(0.01) + ³C₂(0.01)² + ³C₃(0.01)³ = 1 + 3(0.01) + 3(0.0001) + 1(0.000001) = 1 + 0.03 + 0.0003 + 0.000001 = 1.030301. Check: 1.01³ = 1.030301.",
+   "shortcut": "In (1+x)ⁿ, the coefficient of the (r+1)th term is simply ⁿCᵣ.",
+   "insight": "This is the power series representation of a binomial, showing how small changes in x affect the total value.",
+   "trap": "Forgetting the first term ⁿC₀ (which is 1); students often start the expansion with ⁿC₁x.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/2b1ebe5eb1499685.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Expansion of ⁿ for Positive Integer n",
+      "+ ⁿCₙ equals 2ⁿ by setting x = 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Sum of All Coefficients in (a + b)ⁿ",
+   "gist": "To find the sum of all binomial coefficients in (a + b)ⁿ, substitute 1 for all variables.",
+   "core": "The sum of all coefficients in a polynomial expansion is found by setting every variable to 1. In (a + b)ⁿ = ⁿC₀ aⁿ + ⁿC₁ aⁿ⁻¹b + ... + ⁿCₙ bⁿ, if we let a = 1 and b = 1, the right side becomes ⁿC₀ + ⁿC₁ + ... + ⁿCₙ. The left side becomes (1 + 1)ⁿ = 2ⁿ. This logic applies to any binomial or multinomial. If the expression is (x - y)ⁿ, the sum of coefficients is (1 - 1)ⁿ = 0. This method is a powerful tool to verify the correctness of an expansion or to solve JEE problems involving series of coefficients.",
+   "formula": "\\sum_{r=0}^{n} {}^nC_r = 2^n",
+   "example": "Find the sum of coefficients for (x + y)⁴. \nSet x = 1, y = 1. \nSum = (1 + 1)⁴ = 2⁴ = 16. \nVerification: ⁴C₀ + ⁴C₁ + ⁴C₂ + ⁴C₃ + ⁴C₄ = 1 + 4 + 6 + 4 + 1 = 16. \nCheck: 16 = 2⁴.",
+   "shortcut": "Sum of coefficients of (ax + by)ⁿ is (a + b)ⁿ. Just sum the internal constants and raise to power n.",
+   "insight": "Substituting 1 effectively 'erases' the variables, leaving only the numerical weights (coefficients) behind.",
+   "trap": "Forgetting that the sum of coefficients ignores variables and substituting only one variable as 1 (e.g. summing 2ⁿ for (x+y)ⁿ with x=1 only).",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/343631c7bb76e2c9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 0,
+     "caption": "Sum of coefficients for n=4 is 2^4 = 16"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Sum of Odd and Even Positioned Coefficients",
+   "gist": "The sum of odd-indexed coefficients equals the sum of even-indexed coefficients, both being 2ⁿ⁻¹.",
+   "core": "In the expansion of (1 + x)ⁿ, the coefficients are ⁿC₀, ⁿC₁, ⁿC₂, etc. If we set x = -1, we get (1 - 1)ⁿ = 0 = ⁿC₀ - ⁿC₁ + ⁿC₂ - ⁿC₃ + ... . This implies that the sum of terms with even r (ⁿC₀ + ⁿC₂ + ...) equals the sum of terms with odd r (ⁿC₁ + ⁿC₃ + ...). Since the total sum of all coefficients is 2ⁿ, each of these two partial sums must be exactly half of the total, which is 2ⁿ / 2 = 2ⁿ⁻¹. Note that 'even-positioned' usually refers to the index r, but in term numbering (Tᵣ₊₁), r=0 is the 1st (odd) term.",
+   "formula": "S_{odd} = S_{even} = 2^{n-1}",
+   "example": "For n = 4, calculate partial sums. \nEven r: ⁴C₀ + ⁴C₂ + ⁴C₄ = 1 + 6 + 1 = 8. \nOdd r: ⁴C₁ + ⁴C₃ = 4 + 4 = 8. \nTotal: 2⁴⁻¹ = 2³ = 8. \nCheck: 8 + 8 = 16 = 2⁴.",
+   "shortcut": "Sum of ⁿC₀ + ⁿC₂ + ... is always half of the total sum of coefficients.",
+   "insight": "The alternating signs in (1-1)ⁿ create a perfect balance between the two sets of coefficients.",
+   "trap": "Confusing the index r with the term number. ⁿC₀ is the 1st term (odd position) but has an even index (r=0).",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/bb2777e08d62338a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "caption": "Symmetry: Sum of odd and even positioned terms"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Determining Middle Terms in (a + b)ⁿ",
+   "gist": "The middle term is the one where the powers of a and b are most balanced; its position depends on n.",
+   "core": "In the expansion of (a + b)ⁿ, there are always (n + 1) terms. The symmetry of Pascal's triangle ensures that coefficients increase until the middle and then decrease. If the number of terms (n + 1) is odd, there is exactly one middle term. If (n + 1) is even, there are two middle terms with equal coefficients due to the property ⁿCᵣ = ⁿCₙ₋ᵣ. Middle terms have the largest binomial coefficients in the expansion. Identifying middle terms is crucial for finding the term with the maximum value in a binomial expansion when a and b are specific numbers.",
+   "formula": "\\text{Total terms} = n + 1",
+   "example": "Determine the number of middle terms for (x + y)⁴ and (x + y)⁵. \nFor n=4, terms = 5 (odd), so 1 middle term. \nFor n=5, terms = 6 (even), so 2 middle terms. \nCheck: Row 4 is 1 4 6 4 1 (6 is middle); Row 5 is 1 5 10 10 5 1 (10, 10 are middle).",
+   "shortcut": "Even n → 1 middle term. \nOdd n → 2 middle terms.",
+   "insight": "The middle term represents the peak of the 'bell curve' formed by binomial coefficients.",
+   "trap": "Thinking there is only one middle term for every n. Always check if n is odd or even first.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/02165441e9d0bd44.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 2,
+     "caption": "The middle term of the binomial expansion"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Middle Term for Even Index n",
+   "gist": "If n is even, the middle term is the ((n/2) + 1)-th term, which is ⁿCₙ/₂ aⁿ/² bⁿ/².",
+   "core": "When n is even, the total number of terms (n + 1) is odd. In an odd number of items, there is exactly one central item. For example, if n = 4, there are 5 terms (T₁, T₂, T₃, T₄, T₅). The middle term is the 3rd term (T₃). Mathematically, for even n, the middle term is at the position (n/2 + 1). In this term, the power of 'a' and 'b' are equal, both being n/2. The coefficient ⁿCₙ/₂ is the largest coefficient in the entire expansion for that n. This holds only for positive even integers n.",
+   "formula": "T_{n/2 + 1} = {}^nC_{n/2} a^{n/2} b^{n/2}",
+   "example": "Find the middle term of (x + 2)⁴. \nHere n = 4 (even). \nMiddle term = (4/2 + 1) = 3rd term. \nT₃ = ⁴C₂ x⁴⁻² 2² = 6 × x² × 4 = 24x². \nCheck: (x+2)⁴ = x⁴ + 8x³ + 24x² + 32x + 16. Middle is 24x².",
+   "shortcut": "For even n, index r for the middle term is simply half of n.",
+   "insight": "At the middle of an even expansion, the 'tug-of-war' between the powers of a and b is a perfect tie.",
+   "trap": "Calculating n/2 and taking that as the term number. If n=6, the middle term is T₄ (index r=3), not T₃.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/f8249698c2706cb5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 2,
+     "caption": "Single middle term for even n=4 at r=2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Middle Terms for Odd Index n",
+   "gist": "If n is odd, there are two middle terms: the ((n+1)/2)-th and ((n+3)/2)-th terms.",
+   "core": "When n is odd, the number of terms (n + 1) is even. In an even set of terms, there is no single middle term; instead, the two central terms share the 'middle' status. For example, if n = 5, there are 6 terms, and the 3rd and 4th terms are the middle ones. These correspond to the positions (n + 1)/2 and (n + 3)/2. The coefficients for these two terms, ⁿC₍ₙ₋₁₎/₂ and ⁿC₍ₙ₊₁₎/₂, are always equal due to the symmetry ⁿCᵣ = ⁿCₙ₋ᵣ. This case applies whenever n is a positive odd integer.",
+   "example": "Find the middle terms of (x + y)⁵. \nn = 5 (odd). \nMiddle terms are (5+1)/2 = 3rd and (5+3)/2 = 4th. \nT₃ = ⁵C₂ x³y² = 10x³y². \nT₄ = ⁵C₃ x²y³ = 10x²y³. \nCheck: Coefficients ⁵C₂ = 10 and ⁵C₃ = 10 are equal.",
+   "shortcut": "For odd n, the indices r for the two middle terms are (n-1)/2 and (n+1)/2.",
+   "insight": "In odd expansions, the 'peak' is flat because two adjacent terms share the highest coefficient.",
+   "trap": "Finding only one middle term when n is odd. Remember, even number of total terms means two central ones.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/1b64cbbf3b803a8c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 2,
+     "caption": "One of two middle terms for odd n=5"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Central Binomial Coefficient is the Largest",
+   "gist": "In any binomial expansion (a + b)ⁿ, the coefficients ⁿCᵣ increase until the middle and then decrease symmetrically.",
+   "core": "The binomial coefficients ⁿCᵣ represent the number of ways to choose r items from n. For a fixed n, these values follow a unimodal distribution. If n is even, there is a unique middle term at r = n/2, which is the largest coefficient. If n is odd, there are two equal largest coefficients at r = (n-1)/2 and r = (n+1)/2. This symmetry arises because ⁿCᵣ = ⁿCₙ₋ᵣ. In Pascal's triangle, this means the peaks always occur at the center of each row. This property is vital for finding the term with the greatest numerical value in an expansion.",
+   "formula": "^nC_{max} = ^nC_{\\lfloor n/2 \\rfloor}",
+   "example": "In (a + b)⁴, coefficients are ⁴C₀=1, ⁴C₁=4, ⁴C₂=6, ⁴C₃=4, ⁴C₄=1. The index n=4 is even, so the largest value is at r = 4/2 = 2. Thus, ⁴C₂ = 4!/(2!2!) = 6. Check: 6 > 4 and 6 > 1, so it is the maximum.",
+   "shortcut": "For (a+b)ⁿ, the middle term index is n/2 (if n is even) or (n±1)/2 (if n is odd).",
+   "insight": "The triangle is perfectly symmetric. Choosing r objects is the same as leaving behind n-r objects, making the start and end of the row identical.",
+   "trap": "Assuming the largest coefficient always belongs to the term with the highest power of a. It actually belongs to the middle term(s).",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/5eee4e0d9e10cc03.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 2,
+     "caption": "The largest coefficient is at the middle term"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Term from the End: The Swap Method",
+   "gist": "To find the r-th term from the end of (a + b)ⁿ, simply expand (b + a)ⁿ and find the r-th term from the beginning.",
+   "core": "The binomial expansion of (a + b)ⁿ results in n + 1 terms. Because of the inherent symmetry in the binomial theorem, the r-th term counting from the right side of (a + b)ⁿ is identical to the r-th term counting from the left side of (b + a)ⁿ. This is because the powers of 'a' decrease while powers of 'b' increase in the standard expansion. Swapping the positions of the terms essentially reverses the sequence of coefficients and exponents. This method is often the most intuitive way to avoid index calculation errors during exams.",
+   "formula": "T_{r(end)} \\text{ of } (a+b)^n = T_{r} \\text{ of } (b+a)^n",
+   "example": "Find the 2nd term from the end of (a + b)⁵. We find the 2nd term from the beginning of (b + a)⁵. Here T₂ = ⁵C₁ b⁵⁻¹ a¹ = ⁵C₁ b⁴ a = 5b⁴a. Check: In (a+b)⁵, terms are T₁, T₂, T₃, T₄, T₅, T₆. The 2nd from end is T₅ = ⁵C₄ a¹ b⁴ = 5ab⁴. Matches.",
+   "shortcut": "Don't bother with complex index formulas; just flip the binomial and calculate the term normally.",
+   "insight": "Think of the expansion as a string of beads; looking from the back of the string is the same as flipping the string and looking from the front.",
+   "trap": "Forgetting to swap the signs if the binomial is (a - b). It must be treated as ((-b) + a)ⁿ.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/23fc44cca486528a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 4,
+     "caption": "Finding the 2nd term from the end of (a + b)^5"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Index Logic for the r-th Term from the End",
+   "gist": "The r-th term from the end in an expansion of n + 1 terms corresponds to the (n - r + 2)-th term from the start.",
+   "core": "A binomial (a + b)ⁿ has exactly N = n + 1 terms. If we want the r-th term from the end, we are looking for a term that has r - 1 terms following it. Subtracting r - 1 from the total number of terms (n + 1) gives (n + 1) - (r - 1) = n - r + 2. This represents its position from the beginning. For example, in a 10-term sequence, the 3rd from the end is the 10 - 3 + 1 = 8th term. This formula allows direct calculation using the general term formula Tₖ₊₁ = ⁿCₖ aⁿ⁻^k b^k by setting k + 1 = n - r + 2.",
+   "formula": "T_{r(end)} = T_{n-r+2(start)}",
+   "example": "In (x + y)⁹, find the 3rd term from the end. Total terms = 10. Position from start = 10 - 3 + 1 = 8th term. T₈ = T₇₊₁ = ⁹C₇ x² y⁷ = 36x²y⁷. Check: ⁹C₇ = ⁹C₂ = 36.",
+   "shortcut": "Position from start = (Total terms) - r + 1. Since Total = n + 1, it becomes n - r + 2.",
+   "insight": "It is like standing in a line of 10 people. If you are 2nd from the back, there is 1 person behind you, so 8 people are at or before you.",
+   "trap": "Confusing 'n' (the index) with the 'total number of terms'. Always remember there are n + 1 terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/966c55c3cb60a087.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Index Logic for the r-th Term from the End",
+      "Tr(end) = Tn-r+2(start)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Proving 2³ⁿ - 7n - 1 is Divisible by 49",
+   "gist": "Rewrite 2³ⁿ as (2³)ⁿ = 8ⁿ = (1 + 7)ⁿ, then expand to show all terms except '1' and '7n' are multiples of 49.",
+   "core": "To prove divisibility by a square (like 49 = 7²), we use the binomial expansion of (1 + a)ⁿ. Here, 2³ⁿ is 8ⁿ, which we write as (1 + 7)ⁿ. Expanding this: (1 + 7)ⁿ = ⁿC₀ + ⁿC₁(7) + ⁿC₂(7)² + ⁿC₃(7)³ + ... + ⁿCₙ(7)ⁿ. This simplifies to 1 + 7n + [49 × (ⁿC₂ + 7ⁿC₃ + ...)]. When we subtract 7n and 1 from this expansion, we are left only with the terms in the square brackets, all of which are multiples of 49. This logic applies to any expression of the form (1+a)ⁿ - an - 1 being divisible by a².",
+   "formula": "(1+a)^n - an - 1 = a^2 \\cdot K",
+   "example": "For n=2, 2⁶ - 7(2) - 1 = 64 - 14 - 1 = 49. Via (1+7)² = 1 + 14 + 49 = 64, subtracting 14 and 1 leaves 49 = 49·1, a multiple of 49.",
+   "shortcut": "Always look for a base that is 1 more or 1 less than the divisor or its root.",
+   "insight": "The first two terms of the expansion (1+x)ⁿ are 1 and nx. Subtracting them kills the 'non-multiples' of x².",
+   "trap": "Failing to recognize that 2³ⁿ must be converted to 8ⁿ first to get the '7' required for the 49 divisor.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/61a4b051b3e78af3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      {
+       "id": "A",
+       "label": "2³ⁿ"
+      },
+      {
+       "id": "B",
+       "label": "8ⁿ"
+      },
+      {
+       "id": "C",
+       "label": "(1+7)ⁿ"
+      },
+      {
+       "id": "D",
+       "label": "1+7n+49k"
+      }
+     ],
+     "edges": [
+      {
+       "from": "A",
+       "to": "B"
+      },
+      {
+       "from": "B",
+       "to": "C"
+      },
+      {
+       "from": "C",
+       "to": "D"
+      }
+     ],
+     "caption": "Transforming the base for divisibility proof"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Comparing Large Powers with Real Numbers",
+   "gist": "Use the first two terms of the binomial expansion (1 + x)ⁿ ≈ 1 + nx to estimate the magnitude of very large powers.",
+   "core": "Comparing values like (1.1)¹⁰⁰⁰⁰ and 1000 is difficult via multiplication. We write (1.1)¹⁰⁰⁰⁰ as (1 + 0.1)¹⁰⁰⁰⁰. Using the binomial expansion, (1 + 0.1)ⁿ = ⁿC₀ + ⁿC₁(0.1) + ⁿC₂(0.1)² + ... Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x. Calculating just these two terms: 1 + 10000(0.1) = 1 + 1000 = 1001. Since 1001 is already greater than 1000, and we have only added the first two terms, the total sum must be larger. This approximation is highly effective for '1 + small' bases.",
+   "formula": "(1+x)^n > 1 + nx \\text{ for } x > 0, n > 1",
+   "example": "Which is larger, (1.01)¹⁰⁰⁰⁰⁰⁰ or 10,000? (1+0.01)¹⁰⁰⁰⁰⁰⁰ > 1 + 1000000(0.01) = 10001 > 10000, so (1.01)¹⁰⁰⁰⁰⁰⁰ is larger.",
+   "shortcut": "Just check if 1 + nx is already greater than the comparison value.",
+   "insight": "Binomial expansion breaks a terrifying power into a simple sum where the 'growth' is easy to see.",
+   "trap": "This comparison only works easily when x is positive, so all subsequent terms increase the total sum.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/a2d687de7270d97c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": "(1+0.1)^{10000}",
+     "right": "1000",
+     "caption": "Comparing a binomial expansion to a fixed value"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Numerically Greatest Term (NGT) in (a+b)ⁿ",
+   "gist": "The NGT is the term with the largest absolute value, found by solving the inequality |Tᵣ₊₁ / Tᵣ| ≥ 1.",
+   "core": "The Numerically Greatest Term is not necessarily the middle term; it depends on the values of 'a', 'b', and 'n'. We define it as the term Tᵣ₊₁ such that |Tᵣ₊₁| ≥ |Tᵣ| and |Tᵣ₊₁| ≥ |Tᵣ₊₂|. To find it, we solve |(n-r+1)/r * (b/a)| ≥ 1 for r. This gives r ≤ (n+1)|b| / (|a|+|b|). Let the RHS be m. If m is an integer, both Tₘ and Tₘ₊₁ are equal and greatest. If m is not an integer, the NGT is Tᵣ₊₁ where r is the integral part of m. This applies to any real values of a and b.",
+   "formula": "|\\frac{T_{r+1}}{T_r}| \\ge 1",
+   "example": "Find NGT in (1+x)¹⁰ when x=1. Here r ≤ (10+1)(1) / (1+1) = 11/2 = 5.5. The integer part is 5, so r=5. The NGT is T₆. Check: ¹⁰C₅ = 252, ¹⁰C₄ = 210, ¹⁰C₆ = 210. 252 is indeed the largest. Check: unitless ratio.",
+   "shortcut": "Calculate m = (n+1)|b|/(|a|+|b|). If m is fractional, NGT is T_[m]+1. If m is integer, Tₘ and Tₘ₊₁ are both NGT.",
+   "insight": "The NGT is the 'peak' of the expansion's magnitude. It shifts towards the end if |b| > |a| and towards the start if |a| > |b|.",
+   "trap": "Confusing the 'greatest coefficient' with the 'numerically greatest term'. The NGT accounts for the actual values of a and b.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/9066cc37bd21fb0c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       5,
+       6,
+       "[]"
+      ]
+     ],
+     "inequality": "r values for NGT when n=10, x=1",
+     "caption": "Range of r for Numerically Greatest Term"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Terms in (a + b)ⁿ - (a - b)ⁿ: Odd Powers of b",
+   "gist": "Subtracting (a - b)ⁿ from (a + b)ⁿ eliminates terms with even powers of b, leaving only odd-power terms doubled.",
+   "core": "In the subtraction (a + b)ⁿ - (a - b)ⁿ, the terms that are identical in both expansions (those with even powers of b) subtract to zero. The terms that have opposite signs (those with odd powers of b) result in Tᵣ - (-Tᵣ) = 2Tᵣ. Therefore, the result consists of twice the sum of the 2nd, 4th, 6th... terms of the standard binomial expansion. This is a common technique used to isolate terms involving square roots or to simplify expressions where only odd powers are needed. The highest power of b in the result will be n if n is odd, or n-1 if n is even.",
+   "example": "Find (x+1)³ - (x-1)³. Odd powers of 1 are in T₂ and T₄. Result = 2[³C₁x²(1)¹ + ³C₃(1)³] = 2[3x² + 1] = 6x² + 2. Check: At x=2, (3)³ - (1)³ = 27 - 1 = 26. Formula: 6(4)+2 = 26.",
+   "shortcut": "Subtraction = Double the even-positioned terms (2nd, 4th, 6th...).",
+   "insight": "Subtraction acts as a 'parity checker' that only lets through the components that flip sign.",
+   "trap": "Thinking the 'odd powers' refers to the term number; it refers specifically to the exponent of the second term 'b'.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/7687222e31b6ab2d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Terms in ⁿ - ⁿ: Odd Powers of b",
+      "The highest power of b in the result will be n if n is odd"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Formula for (a + b)ⁿ - (a - b)ⁿ",
+   "gist": "(a + b)ⁿ - (a - b)ⁿ = 2 [ⁿC₁ aⁿ⁻¹b + ⁿC₃ aⁿ⁻³b³ + ⁿC₅ aⁿ⁻⁵b⁵ + ...]. Only odd indices of b remain.",
+   "core": "By applying the Binomial Theorem to both (a+b)ⁿ and (a-b)ⁿ and subtracting the latter from the former, we observe that the 1st, 3rd, 5th terms (where r=0, 2, 4...) cancel out. We are left with 2 × (2nd + 4th + 6th...) terms. Mathematically, these are terms where the index r of b is odd. This formula is vital for proving divisibility and approximating values in calculus. It applies for all positive integers n. The number of terms remaining is n/2 if n is even, and (n+1)/2 if n is odd.",
+   "example": "Simplify (1+x)⁵ - (1-x)⁵. Result = 2[⁵C₁x + ⁵C₃x³ + ⁵C₅x⁵] = 2[5x + 10x³ + x⁵] = 10x + 20x³ + 2x⁵. Check: If x=1, 2⁵ - 0 = 32. Formula: 10(1) + 20(1) + 2(1) = 32.",
+   "shortcut": "Only terms with odd powers of the second term survive.",
+   "insight": "Notice how the 'a' powers are always n minus an odd number, which means 'a' powers alternate parity based on n.",
+   "trap": "Using n+1 (the binomial count) instead of (n+1)(n+2)/2 for a three-variable expansion, or using ⁿC₂ instead of ⁿ⁺²C₂.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/df572331b9199225.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Formula for ⁿ - ⁿ",
+      "The number of terms remaining is n/2 if n is even"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Number of terms in (a + b)ⁿ ± (a - b)ⁿ",
+   "gist": "The count of terms after simplification depends on whether n is even or odd, due to the cancellation of half the terms.",
+   "core": "The expansion of (a+b)ⁿ has (n+1) terms. When adding or subtracting (a-b)ⁿ, roughly half the terms cancel. If n is even, (n+1) is odd. In (a+b)ⁿ + (a-b)ⁿ, there are (n/2 + 1) terms remaining (more even-power terms). In (a+b)ⁿ - (a-b)ⁿ, there are n/2 terms. If n is odd, (n+1) is even. In this case, both addition and subtraction result in exactly (n+1)/2 terms surviving. Knowing the number of terms beforehand helps verify expansions and solve summation problems without full calculation. This logic assumes no further like-term combinations between a and b.",
+   "example": "For (x+y)⁵ + (x−y)⁵, n=5 odd gives (5+1)/2 = 3 terms: 2[⁵C₀x⁵ + ⁵C₂x³y² + ⁵C₄xy⁴]. Check: the 1st, 3rd, 5th standard terms survive, giving 3.",
+   "shortcut": "Even n: (n/2)+1 for '+', (n/2) for '-'. Odd n: (n+1)/2 for both.",
+   "insight": "Think of n+1 slots. If n+1 is odd, the 'extra' slot goes to the addition case because b⁰ is always present.",
+   "trap": "Using n instead of n+1 as the starting count for terms in a single binomial expansion.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/b5fbcbab78a6bdef.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Number of terms in ⁿ ± ⁿ",
+      "due to the cancellation of half the terms"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Term count in (a+b)ⁿ ± (a−b)ⁿ for odd n",
+   "gist": "For odd n, both (a+b)ⁿ + (a−b)ⁿ and (a+b)ⁿ − (a−b)ⁿ contain exactly (n+1)/2 terms.",
+   "core": "When expanding (a+b)ⁿ and (a−b)ⁿ for an odd positive integer n, each expansion individually contains n+1 terms, which is an even number. In the sum (a+b)ⁿ + (a−b)ⁿ, the terms involving odd powers of b (like b¹, b³, ...) have opposite signs and cancel out, while even power terms double. Conversely, in the difference (a+b)ⁿ − (a−b)ⁿ, the even power terms of b cancel and odd power terms double. Since there are n+1 total terms and half cancel in either case, the remaining number of terms is exactly (n+1)/2. This symmetry is specific to odd indices where no 'middle' term is left unpaired.",
+   "formula": "\\text{No. of terms} = \\frac{n+1}{2}",
+   "example": "Evaluate the number of terms in (x+y)⁵ + (x−y)⁵. Here n = 5 (odd). Number of terms = (5+1)/2 = 3. The terms are 2[⁵C₀x⁵ + ⁵C₂x³y² + ⁵C₄xy⁴]. Check: 1st, 3rd, and 5th terms of the standard binomial expansion remain, which is 3 terms.",
+   "shortcut": "If n is odd, the number of terms in both the sum and difference of the conjugate binomials is always (n+1)/2.",
+   "insight": "Think of the n+1 terms as pairs. For odd n, there are an even number of terms, so they split perfectly into two equal groups: those that cancel and those that double.",
+   "trap": "Mistakenly using n/2 or (n/2)+1, which only applies when n is even and a middle term might exist.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/d61a10f5691e2412.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Term count in ⁿ ± ⁿ for odd n",
+      "No. of terms = (n+1)/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Expanding Trinomials (a+b+c)ⁿ via Grouping",
+   "gist": "Expand (a+b+c)ⁿ by treating two terms as a single unit, then applying the Binomial Theorem twice.",
+   "core": "The Binomial Theorem is strictly defined for two terms. To expand a trinomial like (a+b+c)ⁿ, we must use the 'associative property' to group any two terms together, such as [(a+b) + c]ⁿ or [a + (b+c)]ⁿ. This transforms the expression into a binomial form (X+Y)ⁿ where X = a+b and Y = c. We apply the standard expansion first, which results in terms containing (a+b) raised to various powers. Each of these terms must then be expanded again using the Binomial Theorem. The total number of terms in the final simplified trinomial expansion is (n+1)(n+2)/2. This method works for any polynomial by repeated grouping.",
+   "formula": "(a+b+c)^n = \\sum_{r=0}^{n} {}^nC_r (a+b)^{n-r} c^r",
+   "example": "Expand (x + y + 1)² using grouping. Let a=x+y and b=1. Expansion: ²C₀(x+y)²(1)⁰ + ²C₁(x+y)¹(1)¹ + ²C₂(x+y)⁰(1)². Solving: 1(x² + 2xy + y²) + 2(x + y) + 1 = x² + y² + 1 + 2xy + 2x + 2y. Check: (2+1)(2+2)/2 = 6 terms, matches count.",
+   "shortcut": "Total terms in (a+b+c)ⁿ = (n+1)(n+2)/2. For (x+y+z)², terms = (3)(4)/2 = 6.",
+   "insight": "Grouping turns a complex problem into nested simpler ones. It's like a recursive function where the Binomial Theorem calls itself.",
+   "trap": "Forgetting to expand the inner binomial power (a+b)^(n-r) and leaving it in parentheses.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/b450c34832c9fc50.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Expanding Trinomials ⁿ via Grouping",
+      "method works for any polynomial by repeated grouping"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Decimal Approximation using Binomial Theorem",
+   "gist": "Evaluate (1 + x)ⁿ for small x by taking the first few terms of the binomial expansion to save time.",
+   "core": "Calculating high powers of decimals like (1.01)¹⁰⁰⁰⁰⁰⁰ is computationally heavy by multiplication. The Binomial Theorem allows us to write (1 + x)ⁿ = 1 + nx + [n(n-1)x²]/2! + ... When x is very small (x << 1), higher-order terms like x², x³, etc., become progressively negligible. For a rough comparison or estimation, even the first two terms (1 + nx) often suffice to show the magnitude. This method is the standard way to prove inequalities in entrance exams, such as showing (1.01)ⁿ > K. The accuracy increases as more terms are included, provided the series converges.",
+   "formula": "(1+x)^n \\approx 1 + nx + \\frac{n(n-1)x^2}{2}",
+   "example": "Compare (1.01)^1000000 and 10,000. Write 1.01 = 1 + 0.01. Then (1.01)^1000000 = 1 + (1,000,000 × 0.01) + (positive terms) = 1 + 10,000 + (positive terms) > 10,000, since all omitted terms are positive.",
+   "shortcut": "For (1+x)ⁿ where nx is large and x is small, the value is roughly 1 + nx. Always check if the next term is significant.",
+   "insight": "Binomial expansion turns a geometric growth problem into a simple additive one for the first-order approximation.",
+   "trap": "Ignoring the 'remaining positive terms' in an inequality proof; you must state they are positive to ensure the '>' sign holds.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/9255dfc9a8840d33.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Decimal Approximation using Binomial Theorem",
+      "(1+x)ⁿ ≈ 1 + nx + (n(n-1)x²)/2",
+      "The accuracy increases as more terms are included"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Finding Last Digits using the Binomial Theorem",
+   "gist": "Find the trailing digits of large powers by splitting the base into a multiple of 10 and a small remainder before expanding.",
+   "core": "The Binomial Theorem allows us to find the last few digits of a large power without full calculation. We rewrite the base as (10k ± a). In the expansion, terms containing high powers of 10 do not affect the last few digits. For example, to find the last two digits of 3⁴⁰⁰, we write it as (3⁴)¹⁰⁰ = 81¹⁰⁰ = (80 + 1)¹⁰⁰. In this expansion, every term except the last two contains at least 80², making them multiples of 100. Thus, only the terms ¹⁰⁰C₉₉(80)(1) + ¹⁰⁰C₁₀₀(1)¹⁰⁰ determine the end. This technique is valid for any positive integral index n.",
+   "formula": "(10k \\pm a)^n = \\sum_{r=0}^{n} {}^nC_r (10k)^{n-r} (\\pm a)^r",
+   "example": "Find the last two digits of 99¹⁰. Write as (100 - 1)¹⁰. The expansion is ¹⁰C₀(100)¹⁰ - ... - ¹⁰C₉(100)(1) + ¹⁰C₁₀(1)¹⁰. All terms except the last two are multiples of 10000. The last two terms are -10(100) + 1 = -1000 + 1. Effectively, the digits are determined by ...0001. Check: 99 ending in 9, squared ends in 81, 99¹⁰ ends in 01.",
+   "shortcut": "To find the last two digits, expand (10k + a)ⁿ and keep only terms where the power of 10 is less than 2.",
+   "insight": "Higher order terms are 'absorbed' into the place value of the digits we aren't looking for, leaving a simple polynomial to solve for the remainder.",
+   "trap": "Forgetting the alternating signs in (a - b)ⁿ expansions, which can lead to a wrong final subtraction from the modulus.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/6fea932670accef3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding Last Digits using the Binomial Theorem",
+      "technique is valid for any positive integral index n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Simplified Notation for Binomial Coefficients",
+   "gist": "Binomial coefficients ⁿCᵣ are frequently written as Cᵣ when the index n is understood from the context of the expansion.",
+   "core": "The coefficients in the expansion of (a + b)ⁿ are ⁿC₀, ⁿC₁, ⁿC₂, ..., ⁿCₙ. In many advanced problems and proofs involving a single fixed index n, the superscript 'n' is dropped for brevity, writing them as C₀, C₁, C₂, ..., Cₙ. It is a standard convention in competitive mathematics. Using this, the sum of coefficients is expressed as C₀ + C₁ + ... + Cₙ = 2ⁿ. This notation is only valid when all coefficients in the expression refer to the same power n. If multiple expansions are involved, the full ⁿCᵣ form must be used to avoid confusion.",
+   "formula": "C_r = {}^nC_r = \\frac{n!}{r!(n-r)!}",
+   "example": "Evaluate C₀ + C₁ + C₂ + C₃ for n=3. C₀ = ³C₀ = 1. C₁ = ³C₁ = 3. C₂ = ³C₂ = 3. C₃ = ³C₃ = 1. Total = 1 + 3 + 3 + 1 = 8. Check: 2³ = 8. All units are dimensionless coefficients.",
+   "shortcut": "Sum of all Cᵣ = 2ⁿ; Sum of odd-indexed Cᵣ = Sum of even-indexed Cᵣ = 2ⁿ⁻¹.",
+   "insight": "The coefficients represent the number of ways to choose 'r' items out of 'n', forming a symmetric distribution known as Pascal's triangle.",
+   "trap": "Using simplified Cᵣ notation when a problem involves two different binomials (e.g., (1+x)¹⁰ and (1+x)²⁰) simultaneously.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/a516a67331e1bfb7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Simplified Notation for Binomial Coefficients",
+      "Cᵣ = ⁿCᵣ = (n!)/(r!(n-r)!)",
+      "the full ⁿCᵣ form must be used to avoid confusion"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "The Reduction Rule: nCr = (n/r) × (n-1)C(r-1)",
+   "gist": "A binomial coefficient can be expressed using a lower-order coefficient by pulling out the factor n/r.",
+   "core": "The formula for nCr is n! / [r!(n-r)!]. By separating the first terms of the factorials, we write n! as n * (n-1)! and r! as r * (r-1)!. This leaves the expression (n/r) * [(n-1)! / {(r-1)!(n-r)!}], which is exactly (n/r) times (n-1)C(r-1). This property is extremely useful for simplifying sums involving binomial coefficients and variable indices. It holds for all positive integers n and r where r is at least 1. The result fails if r is zero as division by zero is undefined.",
+   "formula": "{^n}C_r = \\frac{n}{r} \\cdot {^{n-1}}C_{r-1}",
+   "example": "To find 10C3: Using the rule, 10C3 = (10/3) × 9C2. Since 9C2 = (9*8)/2 = 36, then 10C3 = (10/3) × 36 = 10 × 12 = 120. Calculation by standard formula: (10*9*8)/(3*2*1) = 720/6 = 120. Check: 120 = 120.",
+   "shortcut": "Whenever you see r multiplied by nCr in a summation, use r * nCr = n * (n-1)C(r-1) to eliminate the variable r.",
+   "insight": "This is like choosing a captain first (n ways) then a team (n-1)C(r-1), vs choosing a team first (nCr) then a captain from it (r ways).",
+   "trap": "Applying this reduction when r=0. Always check that the lower index r-1 is non-negative.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/13802547490df24d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "perm",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "perm",
+     "n": 10,
+     "r": 3,
+     "caption": "Formula relation: 10C3 = (10/3) * 9C2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Greatest Coefficient: n is Even",
+   "gist": "When n is even, the central term has the greatest binomial coefficient, given by nC(n/2).",
+   "core": "In the expansion of (1+x)ⁿ, binomial coefficients nCr increase until the middle and then decrease due to the symmetry nCr = nC(n-r). For an even index n, there is exactly one middle term. For example, if n=4, the coefficients are 1, 4, 6, 4, 1. The maximum value is 6, which occurs at r = 4/2 = 2. This term is the (n/2 + 1)th term of the expansion. This property is used in probability and statistics to find the most likely outcome in a binomial trial. The result applies strictly to the coefficients nCr, not the entire term value unless x=1.",
+   "formula": "\\text{Max } {^n}C_r = {^n}C_{n/2}",
+   "example": "For (1+x)⁴, n=4 (even). The coefficients are 4C0=1, 4C1=4, 4C2=6, 4C3=4, 4C4=1. The largest is 4C2 = 6. Calculation: 4!/(2!2!) = 24/4 = 6. Check: 6 > 4 and 1.",
+   "shortcut": "If n is even, the peak of Pascal's triangle row n is at the dead center: r = n/2.",
+   "insight": "Pascal's triangle is perfectly symmetric; an even number of terms in a row (odd n) has two peaks, an odd number (even n) has one.",
+   "trap": "Confusing the 'term number' with 'r'. The greatest coefficient is in the (n/2 + 1)th term.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/f736e577a75e340a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 2,
+     "caption": "Greatest coefficient 4C2 = 6 for even n=4"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Greatest Coefficients: n is Odd",
+   "gist": "When n is odd, the two central terms share the greatest binomial coefficient value: nC((n-1)/2) and nC((n+1)/2).",
+   "core": "For an odd index n, the total number of terms (n+1) is even. This means there is no single middle term; instead, there are two central terms with equal coefficients. In the row n of Pascal's triangle, the coefficients rise to a plateau at the center before falling. Specifically, nCᵣ reaches its maximum when r = (n-1)/2 and r = (n+1)/2. Because of the symmetry nCr = nC(n-r), these two values are mathematically identical. For instance, if n=5, the coefficients are 1, 5, 10, 10, 5, 1. The maximum value 10 appears twice at r=2 and r=3. This holds for any positive odd integer n.",
+   "formula": "\\text{Max } = {^n}C_{\\frac{n-1}{2}} = {^n}C_{\\frac{n+1}{2}}",
+   "example": "For n = 5 (odd), the greatest coefficients are 5C((5-1)/2) and 5C((5+1)/2), which are 5C2 and 5C3. 5C2 = (5*4)/2 = 10. 5C3 = (5*4*3)/(3*2*1) = 10. Check: 10 = 10, both are the largest in the sequence 1, 5, 10, 10, 5, 1.",
+   "shortcut": "For odd n, the two middle coefficients are equal and are the largest.",
+   "insight": "Think of an even number of people in a line; there are two people in the middle, not one.",
+   "trap": "Thinking there is only one greatest coefficient when n is odd. Both central values are equal and maximum.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/5c5c3efc11a09c02.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 5,
+     "r": 2,
+     "caption": "Greatest coefficients 5C2, 5C3 = 10 for odd n=5"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Divisibility of Product of r Consecutive Integers",
+   "gist": "The product of any r successive integers is always divisible by r!, as the result represents r! times a combination value.",
+   "core": "A fundamental property in binomial expansions is that the product n(n-1)(n-2)...(n-r+1) represents the numerator of the combination formula nCr. Since nCr = [n(n-1)...(n-r+1)] / r! must be an integer (as it counts the number of ways to pick objects), the numerator must be exactly divisible by the denominator r!. This property holds for any set of r consecutive integers, even if they are negative or involve zero. In the Binomial Theorem, this ensures that every coefficient nCr is a whole number, maintaining the integrity of the polynomial expansion for positive integral indices. It fails if r is not a positive integer.",
+   "formula": "r! \\mid \\prod_{k=0}^{r-1} (n-k)",
+   "example": "Find the remainder when 5⁹⁹ is divided by 13. Note 5² = 25 = (2 × 13) − 1. So 5⁹⁹ = 5 × (5²)⁴⁹ = 5 × (26 − 1)⁴⁹. Expanding, all terms except the last contain 13; the last is (−1)⁴⁹ = −1. So 5⁹⁹ = 5 × (13k − 1) = 65k − 5 ≡ −5 ≡ 8 (mod 13).",
+   "shortcut": "Product of r consecutive terms is always r! × (some integer). In nCr, the r! in the denominator always cancels out completely.",
+   "insight": "Think of nCr as a counting process; you cannot have a fractional number of ways to choose objects, so the division must always be perfect.",
+   "trap": "Forgetting that the count of integers must match the factorial; the product of 3 integers is not necessarily divisible by 4!.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/849e00c799f4e3ab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Divisibility of Product of r Consecutive Integers",
+      "fails if r is not a positive integer"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-061",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Binomial Theorem for Remainder Calculations",
+   "gist": "To find the remainder of a^n divided by k, express a as (mq ± r) where mq is a multiple of k, then expand.",
+   "core": "The Binomial Theorem simplifies finding remainders for large powers. To find the remainder of x^n divided by d, we rewrite x as (kd + a) or (kd - a), where kd is the nearest multiple of d. Expanding (kd + a)^n results in terms containing kd plus a final term a^n. Since all terms with kd are divisible by d, the remainder of x^n is the same as the remainder of a^n divided by d. This is most effective when a = 1 or -1, as 1^n is simply 1. This technique is a standard JEE method for divisibility proofs and finding the last digits of large numbers. It applies strictly to positive integral powers in this context.",
+   "formula": "(1+a)^n = 1 + na + \\frac{n(n-1)}{2}a^2 ...",
+   "example": "Find the remainder when 5⁹⁹ is divided by 13. Note 5² = 25 = (2 × 13) - 1. So 5⁹⁹ = 5 × (5²)⁴⁹ = 5 × (26 - 1)⁴⁹. Expanding (26 - 1)⁴⁹, all terms have 26 except the last: (-1)⁴⁹ = -1. So 5⁹⁹ = 5 × (13k - 1) = 65k - 5. Remainder is -5 + 13 = 8. Check: 8 is positive and < 13.",
+   "shortcut": "Look for a power of the base that is 1 more or 1 less than a multiple of the divisor.",
+   "insight": "The expansion effectively 'filters out' all multiples of the divisor, leaving only the small 'residual' term to be evaluated.",
+   "trap": "Leaving a negative remainder. In mathematics, if you get -1 mod 13, the actual remainder is 13 - 1 = 12.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/cc58fec3afaeea7f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Theorem for Remainder Calculations",
+      "applies strictly to positive integral powers in this context"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-062",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Terms in (a + b)ⁿ: Divisibility by the second quantity",
+   "gist": "In the expansion of (a + b)ⁿ, every term except the first contains a power of b, making the sum of these terms a multiple of b.",
+   "core": "The binomial theorem expands (a + b)ⁿ into (n + 1) terms. The first term is always aⁿ (or ⁿC₀ aⁿ b⁰), which does not contain b. Every subsequent term, from the second (ⁿC₁ aⁿ⁻¹ b¹) to the last (ⁿCₙ bⁿ), contains b raised to a positive integer power. This means the expansion can be written as aⁿ + k·b, where k is some integer expression. This property is fundamental for finding remainders in division. For instance, to find the remainder of (1 + x)ⁿ when divided by x, we see that all terms except the first are multiples of x. This rule applies only for positive integral indices n.",
+   "formula": "(a+b)^n = a^n + b \\cdot \\sum_{k=1}^n {}^nC_k a^{n-k} b^{k-1}",
+   "example": "To find the remainder when 6ⁿ is divided by 5, write 6ⁿ = (1 + 5)ⁿ. Expanding this, we get 1ⁿ + ⁿC₁·1ⁿ⁻¹·5 + ⁿC₂·1ⁿ⁻²·5² + ... = 1 + 5(ⁿC₁ + 5ⁿC₂ + ...). Since all terms after the first are multiples of 5, 6ⁿ = 5k + 1. Check: For n=2, 6²=36, which is 5(7)+1.",
+   "shortcut": "To prove (x+1)ⁿ leaves remainder 1 when divided by x, expand and group all terms containing x.",
+   "insight": "Think of it as a bucket: the first term is pure 'a', but every other term has at least one 'drop' of 'b' mixed into it.",
+   "trap": "Assuming the first term is also divisible by b. It is only divisible by b if a itself is a multiple of b.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/c5f467c5a01d0568.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Terms in ⁿ: Divisibility by the second quantity",
+      "rule applies only for positive integral indices n"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-bt-v3-001": {
+   "family": "flow",
+   "steps": [
+    "Inefficiency of Repeated Multiplication",
+    "necessitating a systematic theorem"
+   ]
+  },
+  "wc-math11-bt-v3-002": {
+   "family": "pascal",
+   "n": 5,
+   "r": 2,
+   "caption": "Pascal's Triangle for Binomial Expansion coefficients"
+  },
+  "wc-math11-bt-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Binomial Expansion to the Power Zero",
+    "Any non-zero binomial raised to the power of zero equals one"
+   ]
+  },
+  "wc-math11-bt-v3-004": {
+   "family": "flow",
+   "steps": [
+    "Binomial Expansion for Index n = 1",
+    "the binomial (a + b)¹ results in exactly two terms"
+   ]
+  },
+  "wc-math11-bt-v3-005": {
+   "family": "pascal",
+   "n": 2,
+   "r": 1,
+   "caption": "Power 2: (a + b)^2 coefficients follow 1, 2, 1"
+  },
+  "wc-math11-bt-v3-006": {
+   "family": "pascal",
+   "n": 3,
+   "r": 1,
+   "caption": "Power 3: (a + b)^3 coefficients follow 1, 3, 3, 1"
+  },
+  "wc-math11-bt-v3-007": {
+   "family": "pascal",
+   "n": 4,
+   "caption": "Coefficients for (a + b)^4: 1, 4, 6, 4, 1"
+  },
+  "wc-math11-bt-v3-008": {
+   "family": "pascal",
+   "n": 4,
+   "r": 0,
+   "caption": "Row n=4 has n + 1 = 5 terms"
+  },
+  "wc-math11-bt-v3-009": {
+   "family": "flow",
+   "steps": [
+    "Descending powers of the first term in expansion",
+    "pattern is valid for all positive integral indices"
+   ]
+  },
+  "wc-math11-bt-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Constant sum of indices in binomial terms",
+    "(n-k) + k = n",
+    "an error has occurred in the calculation"
+   ]
+  },
+  "wc-math11-bt-v3-011": {
+   "family": "pascal",
+   "n": 4,
+   "r": 0,
+   "caption": "Pascal's Triangle structure from row n=0"
+  },
+  "wc-math11-bt-v3-012": {
+   "family": "pascal",
+   "n": 4,
+   "r": 0,
+   "caption": "Every row starts and ends with 1"
+  },
+  "wc-math11-bt-v3-013": {
+   "family": "pascal",
+   "n": 3,
+   "r": 1,
+   "caption": "Interior number 3 is the sum of 1 and 2 above it"
+  },
+  "wc-math11-bt-v3-014": {
+   "family": "pascal",
+   "n": 4,
+   "caption": "Vertical symmetry in row 4: 1, 4, 6, 4, 1"
+  },
+  "wc-math11-bt-v3-015": {
+   "family": "pascal",
+   "n": 5,
+   "caption": "Row n=5: 1, 5, 10, 10, 5, 1"
+  },
+  "wc-math11-bt-v3-016": {
+   "family": "pascal",
+   "n": 5,
+   "r": 0,
+   "caption": "The 6th row of Pascal's Triangle corresponds to n=5"
+  },
+  "wc-math11-bt-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Limitations of Manual Pascal's Triangle Construction",
+    "Pascal's Triangle is built additively"
+   ]
+  },
+  "wc-math11-bt-v3-018": {
+   "family": "photo"
+  },
+  "wc-math11-bt-v3-019": {
+   "family": "pascal",
+   "n": 4,
+   "r": 0,
+   "caption": "The first coefficient nC0 is always 1"
+  },
+  "wc-math11-bt-v3-020": {
+   "family": "pascal",
+   "n": 4,
+   "r": 4,
+   "caption": "The last coefficient nCn is always 1"
+  },
+  "wc-math11-bt-v3-021": {
+   "family": "pascal",
+   "n": 3,
+   "caption": "Pascal's Triangle structure in nCr notation"
+  },
+  "wc-math11-bt-v3-022": {
+   "family": "flow",
+   "steps": [
+    "The Coefficients of the Seventh Power Expansion",
+    "The sum of these eight coefficients is 2⁷ = 128"
+   ]
+  },
+  "wc-math11-bt-v3-023": {
+   "family": "flow",
+   "steps": [
+    "General Summation Form of Binomial Theorem",
+    "applies to all cases where n is a non-negative integer"
+   ]
+  },
+  "wc-math11-bt-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Index Bounds in the Summation Notation Σ",
+    "boundary logic ensures no terms are omitted"
+   ]
+  },
+  "wc-math11-bt-v3-025": {
+   "family": "pascal",
+   "n": 5,
+   "r": 2,
+   "caption": "The value nC2 corresponds to the power b^2"
+  },
+  "wc-math11-bt-v3-026": {
+   "family": "photo"
+  },
+  "wc-math11-bt-v3-027": {
+   "family": "pascal",
+   "n": 1,
+   "r": 0,
+   "caption": "Induction Basis: (a + b)^1 = 1C0 a + 1C1 b"
+  },
+  "wc-math11-bt-v3-028": {
+   "family": "flow",
+   "steps": [
+    "The Induction Hypothesis: Step n = k",
+    "In the second phase of the induction proof"
+   ]
+  },
+  "wc-math11-bt-v3-029": {
+   "family": "flow",
+   "steps": [
+    "First, we distribute 'a' into the sum"
+   ]
+  },
+  "wc-math11-bt-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Combining Terms: The Origin of Summed Coefficients",
+    "logic applies to all terms except the first and last"
+   ]
+  },
+  "wc-math11-bt-v3-031": {
+   "family": "flow",
+   "steps": [
+    "The Key Identity: kCr + kC = Cr",
+    "During the proof, we group like terms a^(k-r+1) b^r"
+   ]
+  },
+  "wc-math11-bt-v3-032": {
+   "family": "flow",
+   "steps": [
+    "The First Term Boundary: kC0 = C0 = 1",
+    "The leading coefficient is always 1"
+   ]
+  },
+  "wc-math11-bt-v3-033": {
+   "family": "pascal",
+   "n": 5,
+   "r": 5,
+   "caption": "Boundary identity: 5C5 = 4C4 = 1"
+  },
+  "wc-math11-bt-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Completion of the Induction Proof",
+    "proving it for all natural numbers"
+   ]
+  },
+  "wc-math11-bt-v3-035": {
+   "family": "pascal",
+   "n": 6,
+   "r": 2,
+   "caption": "Coefficients for (x + 2)^6 expansion (n=6)"
+  },
+  "wc-math11-bt-v3-036": {
+   "family": "flow",
+   "steps": [
+    "The Offset Between Term Position and Index 'r'",
+    "r = Term Position - 1"
+   ]
+  },
+  "wc-math11-bt-v3-037": {
+   "family": "flow",
+   "steps": [
+    "Expansion of ⁿ for Positive Integer n",
+    "+ ⁿCₙ equals 2ⁿ by setting x = 1"
+   ]
+  },
+  "wc-math11-bt-v3-038": {
+   "family": "pascal",
+   "n": 4,
+   "r": 0,
+   "caption": "Sum of coefficients for n=4 is 2^4 = 16"
+  },
+  "wc-math11-bt-v3-039": {
+   "family": "pascal",
+   "n": 4,
+   "caption": "Symmetry: Sum of odd and even positioned terms"
+  },
+  "wc-math11-bt-v3-040": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2,
+   "caption": "The middle term of the binomial expansion"
+  },
+  "wc-math11-bt-v3-041": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2,
+   "caption": "Single middle term for even n=4 at r=2"
+  },
+  "wc-math11-bt-v3-042": {
+   "family": "pascal",
+   "n": 5,
+   "r": 2,
+   "caption": "One of two middle terms for odd n=5"
+  },
+  "wc-math11-bt-v3-043": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2,
+   "caption": "The largest coefficient is at the middle term"
+  },
+  "wc-math11-bt-v3-044": {
+   "family": "pascal",
+   "n": 5,
+   "r": 4,
+   "caption": "Finding the 2nd term from the end of (a + b)^5"
+  },
+  "wc-math11-bt-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Index Logic for the r-th Term from the End",
+    "Tr(end) = Tn-r+2(start)"
+   ]
+  },
+  "wc-math11-bt-v3-046": {
+   "family": "tree",
+   "nodes": [
+    {
+     "id": "A",
+     "label": "2³ⁿ"
+    },
+    {
+     "id": "B",
+     "label": "8ⁿ"
+    },
+    {
+     "id": "C",
+     "label": "(1+7)ⁿ"
+    },
+    {
+     "id": "D",
+     "label": "1+7n+49k"
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "D"
+    }
+   ],
+   "caption": "Transforming the base for divisibility proof"
+  },
+  "wc-math11-bt-v3-047": {
+   "family": "compare",
+   "left": "(1+0.1)^{10000}",
+   "right": "1000",
+   "caption": "Comparing a binomial expansion to a fixed value"
+  },
+  "wc-math11-bt-v3-048": {
+   "family": "numline",
+   "intervals": [
+    [
+     5,
+     6,
+     "[]"
+    ]
+   ],
+   "inequality": "r values for NGT when n=10, x=1",
+   "caption": "Range of r for Numerically Greatest Term"
+  },
+  "wc-math11-bt-v3-049": {
+   "family": "flow",
+   "steps": [
+    "Terms in ⁿ - ⁿ: Odd Powers of b",
+    "The highest power of b in the result will be n if n is odd"
+   ]
+  },
+  "wc-math11-bt-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Formula for ⁿ - ⁿ",
+    "The number of terms remaining is n/2 if n is even"
+   ]
+  },
+  "wc-math11-bt-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Number of terms in ⁿ ± ⁿ",
+    "due to the cancellation of half the terms"
+   ]
+  },
+  "wc-math11-bt-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Term count in ⁿ ± ⁿ for odd n",
+    "No. of terms = (n+1)/2"
+   ]
+  },
+  "wc-math11-bt-v3-053": {
+   "family": "flow",
+   "steps": [
+    "Expanding Trinomials ⁿ via Grouping",
+    "method works for any polynomial by repeated grouping"
+   ]
+  },
+  "wc-math11-bt-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Decimal Approximation using Binomial Theorem",
+    "(1+x)ⁿ ≈ 1 + nx + (n(n-1)x²)/2",
+    "The accuracy increases as more terms are included"
+   ]
+  },
+  "wc-math11-bt-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Finding Last Digits using the Binomial Theorem",
+    "technique is valid for any positive integral index n"
+   ]
+  },
+  "wc-math11-bt-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Simplified Notation for Binomial Coefficients",
+    "Cᵣ = ⁿCᵣ = (n!)/(r!(n-r)!)",
+    "the full ⁿCᵣ form must be used to avoid confusion"
+   ]
+  },
+  "wc-math11-bt-v3-057": {
+   "family": "perm",
+   "n": 10,
+   "r": 3,
+   "caption": "Formula relation: 10C3 = (10/3) * 9C2"
+  },
+  "wc-math11-bt-v3-058": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2,
+   "caption": "Greatest coefficient 4C2 = 6 for even n=4"
+  },
+  "wc-math11-bt-v3-059": {
+   "family": "pascal",
+   "n": 5,
+   "r": 2,
+   "caption": "Greatest coefficients 5C2, 5C3 = 10 for odd n=5"
+  },
+  "wc-math11-bt-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Divisibility of Product of r Consecutive Integers",
+    "fails if r is not a positive integer"
+   ]
+  },
+  "wc-math11-bt-v3-061": {
+   "family": "flow",
+   "steps": [
+    "Binomial Theorem for Remainder Calculations",
+    "applies strictly to positive integral powers in this context"
+   ]
+  },
+  "wc-math11-bt-v3-062": {
+   "family": "flow",
+   "steps": [
+    "Terms in ⁿ: Divisibility by the second quantity",
+    "rule applies only for positive integral indices n"
+   ]
+  }
+ }
+}

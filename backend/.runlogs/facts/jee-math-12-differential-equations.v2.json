@@ -1,0 +1,1106 @@
+[
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A first order-first degree differential equation is represented by the form dy/dx = F(x, y).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A differential equation is variable separable type if F(x, y) can be expressed as a product g(x)h(y).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general form of a variable separable differential equation is dy/dx = h(y) . g(x).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "If h(y) \u2260 0, the variables can be separated to write 1/h(y) dy = g(x) dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The solution of a variable separable equation is obtained by integrating both sides: \u222b [1/h(y)] dy = \u222b g(x) dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The solution form is H(y) = G(x) + C, where H(y) and G(x) are antiderivatives of 1/h(y) and g(x) respectively.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "C represents the arbitrary constant in the general solution of a differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution of dy/dx = (x + 1) / (2 - y), (y \u2260 2) is x\u00b2 + y\u00b2 + 2x - 4y + C = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution of dy/dx = (1 + y\u00b2) / (1 + x\u00b2) is tan\u207b\u00b9 y = tan\u207b\u00b9 x + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A particular solution is obtained by substituting specific values of x and y to find the value of C.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The particular solution of dy/dx = -4xy\u00b2 with y=1 when x=0 is y = 1 / (2x\u00b2 + 1).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The particular solution of x dy = (2x\u00b2 + 1) dx passing through (1, 1) is y = x\u00b2 + log |x|.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The slope of the tangent to a curve at any point (x, y) is given by dy/dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The equation of the curve with slope 2x/y\u00b2 passing through (-2, 3) is y = (3x\u00b2 + 15)^(1/3).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Leibnitz notation dy/dx allows symbols dy and dx to be treated as ordinary numbers in formal transformations.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Richard Courant and Fritz John authored 'Introduction to Calculus and Analysis', which discusses treating dx and dy as separate entities.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "If principal P increases continuously at 5% per year, the rate of change is dP/dt = 5P/100.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Rs 1000 doubles in a bank at 5% continuous interest in t = 20 loge 2 years.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "For a spherical balloon, volume change rate is constant; radius growth follows differential modeling.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The value of loge 2 is 0.6931.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The value of e^0.5 is 1.648.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In a culture, bacteria growth rate is proportional to the number of bacteria present.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Initial bacteria count is 1,00,000; it increases by 10% in 2 hours.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A function F(x, y) is a homogeneous function of degree n if F(\u03bbx, \u03bby) = \u03bb^n F(x, y) for any nonzero constant \u03bb.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The function F1 (x, y) = y^2 + 2xy is a homogeneous function of degree 2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The function F2 (x, y) = 2x \u2013 3y is a homogeneous function of degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The function F3 (x, y) = cos(y/x) is a homogeneous function of degree 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The function F4 (x, y) = sin x + cos y is not a homogeneous function.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A homogeneous function F(x, y) of degree n can be written as F(x, y) = x^n g(y/x).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A homogeneous function F(x, y) of degree n can be written as F(x, y) = y^n h(x/y).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A differential equation dy/dx = F(x, y) is homogeneous if F(x, y) is a homogeneous function of degree zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "To solve dy/dx = g(y/x), the substitution used is y = vx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differentiating y = vx with respect to x gives dy/dx = v + x(dv/dx).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Substituting dy/dx = v + x(dv/dx) into dy/dx = g(v) results in x(dv/dx) = g(v) \u2013 v.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The variable separation form for solving dy/dx = g(y/x) is dv / (g(v) - v) = dx / x.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "If the homogeneous differential equation is dx/dy = h(x/y), the substitution used is x = vy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differentiating x = vy with respect to y gives dx/dy = v + y(dv/dy).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 10: The equation (x \u2013 y) dy/dx = x + 2y is a homogeneous differential equation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution of (x \u2013 y) dy/dx = x + 2y involves replacing v by y/x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 11: The equation x cos(y/x) (dy/dx) = y cos(y/x) + x is a homogeneous differential equation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution for Example 11 is sin(y/x) = log |Cx|.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 12: The particular solution for 2y e^(x/y) dx + (y - 2x e^(x/y)) dy = 0 at x=0, y=1 is 2e^(x/y) + log |y| = 2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 13: The slope of the tangent at any point (x, y) on a curve is dy/dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The family of curves with slope dy/dx = (x^2 + y^2) / 2xy is given by x^2 \u2013 y^2 = cx.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A first order linear differential equation is of the form dy/dx + Py = Q.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In the form dy/dx + Py = Q, P and Q are constants or functions of x only.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Examples of first order linear differential equations include dy/dx + y = sin x and dy/dx + (1/x)y = e^x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The differential equation dy/dx + y/(x log x) = 1/x is a first order linear differential equation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A second form of first order linear differential equation is dx/dy + P1x = Q1.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In the form dx/dy + P1x = Q1, P1 and Q1 are constants or functions of y only.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Examples of dx/dy + P1x = Q1 include dx/dy + x = cos y and dx/dy - 2x/y = y^2 e^-y.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The function g(x) = e^\u222bPdx is called the Integrating Factor (I.F.) of the differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Multiplying dy/dx + Py = Q by the Integrating Factor makes the L.H.S. a derivative of y * g(x).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution of dy/dx + Py = Q is y(I.F.) = \u222b(Q * I.F.) dx + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Step one to solve LDE: Write the equation in form dy/dx + Py = Q.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Step two to solve LDE: Find the Integrating Factor (I.F) = e^\u222bPdx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Step three to solve LDE: Write the solution as y(I.F) = \u222b(Q * I.F) dx + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "For the form dx/dy + P1x = Q1, the Integrating Factor is I.F = e^\u222bP1dy.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The solution for dx/dy + P1x = Q1 is x(I.F.) = \u222b(Q1 * I.F.) dy + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 14, for dy/dx - y = cos x, P is -1 and Q is cos x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 14, the Integrating Factor (I.F.) is e^-x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution for dy/dx - y = cos x is y = (sin x - cos x)/2 + Ce^x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 15, for x dy/dx + 2y = x^2, dividing by x gives P = 2/x and Q = x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The Integrating Factor for x dy/dx + 2y = x^2 is x^2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution for x dy/dx + 2y = x^2 is y = x^2/4 + C x^-2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 16, y dx - (x + 2y^2) dy = 0 is written as dx/dy - x/y = 2y.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 16, P1 = -1/y and Q1 = 2y, making I.F. = 1/y.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution for y dx - (x + 2y^2) dy = 0 is x = 2y^2 + Cy.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 17, for dy/dx + y cot x = 2x + x^2 cot x, P = cot x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The Integrating Factor for dy/dx + y cot x = 2x + x^2 cot x is sin x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "For Example 17, the constant C is -\u03c0^2/4 when y = 0 and x = \u03c0/2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The particular solution for Example 17 is y = x^2 - (\u03c0^2 / 4 sin x).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "A homogeneous differential equation dx/dy = h(x/y) is solved using the substitution x = vy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Exercise 17 identifies (D) y^2 dx + (x^2 - xy - y^2) dy = 0 as a homogeneous differential equation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The slope of the tangent to a curve at any point (x, y) is defined as dy/dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The differential equation dy/dx - xy = x is a linear differential equation of the type dy/dx + Py = Q.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "For the equation dy/dx - xy = x, P equals -x and Q equals x.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The Integrating Factor (I.F.) for dy/dx - xy = x is e raised to the power of the integral of -x dx, which is e^(-x^2/2).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution for dy/dx - xy = x is y = -1 + Ce^(x^2/2).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "To find a particular solution passing through (0, 1), substitute x = 0 and y = 1 into the general solution.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "For the curve passing through (0, 1) with slope dy/dx = x + xy, the constant C equals 2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The particular solution for the curve through (0, 1) with dy/dx = x + xy is y = 2e^(x^2/2) - 1.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Exercise 9.5 Question 4 specifies the range 0 \u2264 x < \u03c0/2 for the equation (sec x) dy/dx + y = tan x.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Exercise 9.5 Question 8 specifies x \u2260 0 for the equation (1 + x^2) dy + 2xy dx = cot x dx.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Exercise 9.5 Question 12 specifies y > 0 for the equation (x + 3y^2) dy/dx = y.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The Integrating Factor of x dy/dx - y = 2x^2 is 1/x.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The Integrating Factor of (1 - y^2) dx/dy + yx = ay (-1 < y < 1) is 1/sqrt(1 - y^2).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 19 verifies y = c1 e^(ax) cos bx + c2 e^(ax) sin bx is a solution to d^2y/dx^2 - 2a dy/dx + (a^2 + b^2)y = 0.",
+  "type": "experiment"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 20: The differential equation log(dy/dx) = 3x + 4y can be written as dy/dx = e^(3x + 4y).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 20: The particular solution for log(dy/dx) = 3x + 4y given y=0 when x=0 is 4e^(3x) + 3e^(-4y) - 7 = 0.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "In Example 21, the substitution y = vx is used to solve the homogeneous differential equation.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "The general solution of (x dy - y dx) y sin(y/x) = (y dx + x dy) x cos(y/x) is Cxy = sec(y/x).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 22: The equation (tan^-1 y - x) dy = (1 + y^2) dx is a linear differential equation of the form dx/dy + P1x = Q1.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 22: For dx/dy + x/(1+y^2) = (tan^-1 y)/(1+y^2), the Integrating Factor is e^(tan^-1 y).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Example 22: The general solution is x = tan^-1 y - 1 + Ce^(-tan^-1 y).",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Miscellaneous Exercise 1(i): The order is 2 and the degree is 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Miscellaneous Exercise 1(ii): The order is 1 and the degree is 3.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Miscellaneous Exercise 1(iii): The order is 4 and the degree is not defined due to the sin(d^3y/dx^3) term.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differential equation definition: An equation involving derivatives of the dependent variable with respect to independent variable (variables).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Order of a differential equation: The order of the highest order derivative occurring in the differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Degree of a differential equation requirement: It is defined if the differential equation is a polynomial equation in its derivatives.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Degree definition: The highest power (positive integer only) of the highest order derivative in the differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Solution of a differential equation: A function which satisfies the given differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "General solution: A solution which contains as many arbitrary constants as the order of the differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Particular solution: A solution free from arbitrary constants.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Variable separable method: Terms containing y remain with dy and terms containing x remain with dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Homogeneous differential equation form: dy/dx = f(x, y) or dx/dy = g(x, y) where f and g are homogeneous functions of degree zero.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "First order linear differential equation form: dy/dx + Py = Q, where P and Q are constants or functions of x only.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differential equation solution (i): xy = a ex + b e\u2013x + x2 satisfies x(d2y/dx2) + 2(dy/dx) \u2013 xy + x2 \u2013 2 = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differential equation solution (ii): y = ex (a cos x + b sin x) satisfies (d2y/dx2) \u2013 2(dy/dx) + 2y = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differential equation solution (iii): y = x sin 3x satisfies (d2y/dx2) + 9y \u2013 6 cos 3x = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Differential equation solution (iv): x2 = 2y2 log y satisfies (x2 + y2)(dy/dx) \u2013 xy = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "General solution of y dx \u2013 x dy = 0: y = Cx.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "General solution of dx/dy + P1x = Q1: x(e^\u222bP1dy) = \u222b(Q1 e^\u222bP1dy) dy + C.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "General solution of ex dy + (y ex + 2x) dx = 0: y ex + x2 = C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Date of birth of differential equations: November 11, 1675.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Gottfried Wilhelm Freiherr Leibnitz (1646 - 1716): First recorded the identity \u222b y dy = 1/2 y2.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Symbols \u222b and dy: Introduced by Leibnitz in 1675.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Method of separation of variables: Discovered by Leibnitz in 1691.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Method for homogeneous first-order differential equations: Formulated by Leibnitz in 1692.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Term 'integral' for solution: Coined by James Bernoulli (1654 - 1705) in 1690.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Term 'solution': First used by Joseph Louis Lagrange (1736 - 1813) in 1774.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Jules Henri Poincare (1854 - 1912): Strongly advocated the use of the word \u2018solution\u2019 in modern terminology.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Name 'method of separation of variables': Attributed to John Bernoulli (1667 - 1748), younger brother of James Bernoulli.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Solutions of x2 y\u2033 = 2y: John Bernoulli revealed these lead to parabolas, hyperbolas, and cubic curves in 1715.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "9.4",
+  "fact": "Qualitative analysis of differential equations: Investigation of complicated solution natures, prominent since the second half of the twentieth century.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "Solutions of equations x2 + 1 = 0 and sin2 x \u2013 cos x = 0 are real or complex numbers.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The solution of a differential equation is a function \u03c6 that satisfies the equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "In differential equations, y is the dependent variable.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The curve y = \u03c6 (x) is called the solution curve or integral curve of the differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "Function y = a sin (x + b) is a solution of d2y/dx2 + y = 0 for a, b \u2208 R.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "Function y = 2sin (x + \u03c0/4) is a solution of d2y/dx2 + y = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "Arbitrary constants in a function are also called parameters.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The solution of a differential equation which contains arbitrary constants is called the general solution or primitive.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The solution free from arbitrary constants is called a particular solution.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "A particular solution is obtained from the general solution by giving particular values to the arbitrary constants.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The function y = e\u20133x is a solution of the differential equation d2y/dx2 + dy/dx \u2013 6y = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "For y = e\u20133x, the first derivative dy/dx is \u20133e\u20133x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "For y = e\u20133x, the second derivative d2y/dx2 is 9e\u20133x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The function y = a cos x + b sin x is a solution of d2y/dx2 + y = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "For y = a cos x + b sin x, dy/dx equals \u2013 a sin x + b cos x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "For y = a cos x + b sin x, d2y/dx2 equals \u2013 a cos x \u2013 b sin x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = ex + 1 is a solution to the differential equation y\u2033 \u2013 y\u2032 = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = x2 + 2x + C is a solution to the differential equation y\u2032 \u2013 2x \u2013 2 = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = cos x + C is a solution to the differential equation y\u2032 + sin x = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = \u221a(1 + x2) is a solution to y\u2032 = xy / (1 + x2).",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = Ax is a solution to xy\u2032 = y where x \u2260 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = x sin x is a solution to xy\u2032 = y + x\u221a(x2 \u2013 y2) where x \u2260 0 and x > y or x < \u2013 y.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "xy = log y + C is a solution to y\u2032 = y2 / (1 \u2013 xy) where xy \u2260 1.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y \u2013 cos y = x is a solution to (y sin y + cos y + x) y\u2032 = y.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "x + y = tan\u20131y is a solution to y2 y\u2032 + y2 + 1 = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "y = \u221a(a2 \u2013 x2) for x \u2208 (\u2013a, a) is a solution to x + y dy/dx = 0 where y \u2260 0.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The number of arbitrary constants in the general solution of a fourth order differential equation is 4.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "The number of arbitrary constants in the particular solution of any order differential equation, such as third order, is 0.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "9.3",
+  "fact": "Section 9.4 discusses three methods for solving first order first degree differential equations.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Henri Poincare lived from 1854 to 1912.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "An equation involving derivative(s) of dependent variable with respect to independent variable(s) is called a differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Differential equations arise in Physics, Chemistry, Biology, Anthropology, Geology, and Economics.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "An equation involving derivatives of the dependent variable with respect to only one independent variable is an ordinary differential equation.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Partial differential equations involve derivatives with respect to more than one independent variable.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "The notation y', y'', y''' represents dy/dx, d2y/dx2, and d3y/dx3 respectively.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "The notation yn represents the nth order derivative dny/dxn.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Order of a differential equation is the order of the highest order derivative of the dependent variable involved.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Differential equation dy/dx = ex is of order 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Differential equation d2y/dx2 + y = 0 is of order 2.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Differential equation (d3y/dx3)2 + x(d2y/dx2)3 = 0 is of order 3.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "A differential equation must be a polynomial equation in derivatives for its degree to be defined.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Degree is the highest power of the highest order derivative involved when the equation is a polynomial in derivatives.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation (dy/dx) + sin(dy/dx) = 0 is not a polynomial in y' and its degree is not defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "In equation (d3y/dx3) + 2(d2y/dx2)2 - (dy/dx) + y = 0, the order is 3 and degree is 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Order and degree (if defined) of a differential equation are always positive integers.",
+  "type": "boxed text"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "In dy/dx - cos x = 0, the order is 1 and degree is 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "In xy(d2y/dx2) + x(dy/dx)2 - y(dy/dx) = 0, the order is 2 and degree is 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "In y''' + y2 + ey' = 0, the order is 3 and degree is not defined.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation d4y/dx4 + sin(y''') = 0 has order 4 and degree not defined.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation y' + 5y = 0 has order 1 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation (ds/dt)4 + 3s(d2s/dt2) = 0 has order 2 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation (d2y/dx2)2 + cos(dy/dx) = 0 has order 2 and degree not defined.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation d2y/dx2 = cos 3x + sin 3x has order 2 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation (y''')2 + (y'')3 + (y')4 + y5 = 0 has order 3 and degree 2.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation y''' + 2y'' + y' = 0 has order 3 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation y' + y = ex has order 1 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation y'' + (y')2 + 2y = 0 has order 2 and degree 1.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "9.2",
+  "fact": "Equation y'' + 2y' + sin y = 0 has order 2 and degree 1.",
+  "type": "example"
+ }
+]

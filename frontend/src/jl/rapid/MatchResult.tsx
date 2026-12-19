@@ -9,6 +9,7 @@ import { arena, rapidColors as colors } from "@/src/jl/theme";
 import { GameIcon, PhoenixDiamond } from "./Art";
 import { GoldTitle, Panel, RaisedButton, SectionTitle } from "./arena";
 import { RapidDiagram } from "./Diagram";
+import { RapidPicture } from "./Picture";
 import { Confetti, Jelly, Twinkles } from "./juice";
 import { MatchPlayer, Podium, TeamBar, shownName } from "./MatchParts";
 import { Note, PersonRow } from "./parts";
@@ -111,6 +112,7 @@ export function MatchResult({ d, uid, historical, onDone }: { d: any; uid: strin
         <T w="bold" size={11} color={arena.muted}>Card {k + 1} · {c.chapter}</T>
         <RapidText text={c.prompt} size={15} testID={`duel-review-prompt-${k}`} />
         <RapidDiagram diagram={c.diagram} testID={`duel-review-diagram-${k}`} />
+        <RapidPicture picture={(c as any).picture} sourceLabel={(c as any).source_label} testID={`duel-review-picture-${k}`} />
         {c.formula ? <RapidText text={c.formula} size={17} testID={`duel-review-formula-${k}`} /> : null}
         <RapidText testID={`duel-review-chosen-${k}`} size={12} w="regular" color={colors.error} text={!a ? "Not reached" : a.outcome === "incorrect" ? `You chose: ${c.options[a.choice ?? 0]}` : MISS[a.outcome] || "Missed"} />
         <RapidText testID={`duel-review-correct-${k}`} size={12} w="bold" color={colors.success} text={`Correct: ${c.options[c.answer]}`} />

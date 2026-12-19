@@ -1,0 +1,907 @@
+{
+"specs": {
+"Galvanic cell: Device converting chemical energy from spontaneous redox reactions into electrical work.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Galvanic cell converting chemical to electrical energy"
+},
+"Daniell cell: Standard galvanic setup using Zn/Zn²⁺ anode and Cu/Cu²⁺ cathode redox couples.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "The Daniell Cell: Zn-Cu electrochemical setup"
+},
+"IUPAC convention: Standard reduction potentials are designated as the standard electrode potentials.": {
+"family": "eseries",
+"couples": [
+"Li⁺/Li",
+"F₂/F⁻"
+],
+"caption": "IUPAC convention: Potentials as reduction potentials"
+},
+"Cell EMF calculation: E°cell = E°right − E°left (Standard reduction potentials of Cathode minus Anode).": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "E°cell = E°cathode - E°anode = 0.34 - (-0.76) = 1.10 V"
+},
+"Extreme agents: F₂ (highest E°) is strongest oxidant; Li (lowest E°) is strongest reductant.": {
+"family": "eseries",
+"couples": [
+"F₂/F⁻",
+"Li⁺/Li"
+],
+"caption": "F₂ (strongest oxidant) and Li (strongest reductant)"
+},
+"Nernst equation (Single electrode): E = E° − (RT/nF) ln(1/[Mn⁺]) for reduction Mn⁺ + ne⁻ → M.": {
+"family": "nernst",
+"E0": -0.76,
+"n": 2,
+"Q": 10.0,
+"caption": "Nernst equation for Zn²⁺ + 2e⁻ → Zn"
+},
+"Simplified Nernst at 298 K: E = E° − (0.059/n) log(1/[Mn⁺]).": {
+"family": "nernst",
+"E0": 0.8,
+"n": 1,
+"Q": 1.0,
+"caption": "Simplified Nernst at 298 K: 0.059 V factor"
+},
+"Concentration dependence: Ecell increases by raising reactant [ion] or lowering product [ion].": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 0.1,
+"caption": "Ecell increases as reactant concentration rises"
+},
+"Reaction Quotient (Q): Logarithmic term represents [Products]^c / [Reactants]^a in balanced cell reaction.": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 2.0,
+"caption": "Reaction Quotient Q = [Zn²⁺]/[Cu²⁺]"
+},
+"Cell at equilibrium: Cell potential Ecell drops to zero; Q equals equilibrium constant Kc.": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 1.9e+37,
+"caption": "At equilibrium: Ecell = 0 and Q = Kc"
+},
+"Gibbs Energy and Work: Electrical work done equals ΔrG = −nFEcell for reversible conditions.": {
+"family": "graph",
+"x": {
+"label": "E (V)",
+"min": 0,
+"max": 1.2
+},
+"y": {
+"label": "ΔG (kJ)",
+"min": -250,
+"max": 0
+},
+"curves": [
+{
+"fn": "-192.97*x",
+"label": "ΔG = -nFE"
+}
+],
+"caption": "Electrical work as Gibbs Energy change"
+},
+"Standard Gibbs Energy: ΔrG° = −nFE°cell; spontaneous reactions must have positive E°cell.": {
+"family": "graph",
+"x": {
+"label": "E° (V)",
+"min": 0,
+"max": 2.0
+},
+"y": {
+"label": "ΔG° (kJ)",
+"min": -400,
+"max": 0
+},
+"curves": [
+{
+"fn": "-192.97*x",
+"label": "ΔG° = -nFE°"
+}
+],
+"caption": "Spontaneous reaction: Positive E° gives negative ΔG°"
+},
+"Gas pressure in Nernst: For H₂ or Cl₂, include partial pressure (P/1 bar) in log Q.": {
+"family": "nernst",
+"E0": 0.0,
+"n": 2,
+"Q": 1.0,
+"caption": "Including gas partial pressure (P/1 bar) in log Q"
+},
+"Calculating Ecell steps: Identify n, write Q, find E°cell, apply temperature-corrected Nernst formula.": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 0.01,
+"caption": "Applying Nernst formula for cell potential"
+},
+"Equilibrium constant significance: Allows calculation of Kc from E° for reactions difficult to measure.": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 1.9e+37,
+"caption": "Significance of Kc calculation from E°"
+},
+"Electronic conductance: Flow through metals via electrons; decreases as temperature increases.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 500
+},
+"y": {
+"label": "G (S)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "130 - 0.1*x",
+"label": "Metallic"
+}
+],
+"caption": "Electronic conductance decreases with temperature"
+},
+"Electrolytic conductance: Flow via ions in solution; increases as temperature increases.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 500
+},
+"y": {
+"label": "G (S)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.3*x - 70",
+"label": "Electrolytic"
+}
+],
+"caption": "Electrolytic conductance increases with temperature"
+},
+"Molar Conductivity (Λm): Conductance of solution volume containing 1 mole of electrolyte: Λm = κ/c.": {
+"family": "molarcond",
+"caption": "Molar conductivity Λm = κ / c"
+},
+"κ variation with Concentration: Conductivity κ always decreases with dilution (fewer ions per volume).": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "κ (S/m)",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "10*x",
+"label": "κ"
+}
+],
+"caption": "Conductivity κ decreases with dilution"
+},
+"Dissociation constant (Ka): Ka = (c × α²) / (1 − α) for weak electrolytes.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0.001,
+"max": 0.1
+},
+"y": {
+"label": "α",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "sqrt(0.000018/x)",
+"label": "α"
+}
+],
+"caption": "Dissociation α vs concentration c for weak acids"
+},
+"Constant 'A' in Λm = Λ°m - A√c: Depends on stoichiometry (e.g., 1:1, 2:1) and solvent.": {
+"family": "molarcond",
+"caption": "Constant 'A' depends on electrolyte type and solvent"
+},
+"Water conductivity: Pure water has low κ (~3.5 × 10⁻⁵ S m⁻¹) due to H⁺/OH⁻ ions.": {
+"family": "graph",
+"x": {
+"label": "distilled",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "κ (μS/cm)",
+"min": 0,
+"max": 1
+},
+"points": [
+{
+"x": 0.5,
+"y": 0.35,
+"label": "Water"
+}
+],
+"caption": "Conductivity of pure water is very low"
+},
+"Viscosity effect: More viscous solvents hinder ion movement, decreasing conductivity.": {
+"family": "graph",
+"x": {
+"label": "η (mPa·s)",
+"min": 0.5,
+"max": 2.0
+},
+"y": {
+"label": "κ",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "5/x",
+"label": "κ vs η"
+}
+],
+"caption": "Increased viscosity hinders ionic movement"
+},
+"Dielectric constant: Higher dielectric constant solvents promote ion separation and increase conductance.": {
+"family": "graph",
+"x": {
+"label": "ε",
+"min": 1,
+"max": 80
+},
+"y": {
+"label": "κ",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "1.2*x",
+"label": "κ vs ε"
+}
+],
+"caption": "Higher dielectric constant increases conductance"
+},
+"Ionic mobility: Difference in speed between ions (e.g., H⁺ vs Na⁺) affects total κ.": {
+"family": "graph",
+"x": {
+"label": "Ion",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "λ° (S cm²/mol)",
+"min": 0,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 349.6,
+"label": "H⁺"
+},
+{
+"x": 2,
+"y": 50.1,
+"label": "Na⁺"
+}
+],
+"caption": "Ionic mobility: H⁺ has much higher conductivity than Na⁺"
+},
+"Electrolytic Cell: Uses external voltage to force non-spontaneous redox reactions at electrodes.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Electrolytic cell forcing non-spontaneous reactions"
+},
+"Efficiency: Fuel cells are ~70% efficient, outperforming thermal power plants (~40%).": {
+"family": "graph",
+"x": {
+"label": "Plant",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Efficiency (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 70,
+"label": "Fuel Cell"
+},
+{
+"x": 2,
+"y": 40,
+"label": "Thermal"
+}
+],
+"caption": "Efficiency comparison: Fuel cells vs Thermal plants"
+},
+"Standard electrode potential (E°): Potential when concentration of all involved species is exactly unity.": {
+"family": "she",
+"caption": "Standard Hydrogen Electrode defines E° scale"
+},
+"Cell notation: Anode|Electrolyte||Electrolyte|Cathode with vertical lines for phase boundaries.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Cell layout represented by Zn|Zn²⁺||Cu²⁺|Cu notation"
+},
+"Standard Hydrogen Electrode (SHE): Pt(s)|H₂(g, 1 bar)|H⁺(aq, 1 M) assigned zero potential at all temperatures.": {
+"family": "she",
+"caption": "SHE: Reference electrode with potential 0.0 V"
+},
+"Kc from E°cell: log Kc = (n × E°cell) / 0.059 at 298 K.": {
+"family": "graph",
+"x": {
+"label": "E°cell (V)",
+"min": 0,
+"max": 1.5
+},
+"y": {
+"label": "log Kc",
+"min": 0,
+"max": 60
+},
+"curves": [
+{
+"fn": "x*2/0.059",
+"label": "log Kc = nE°/0.059"
+}
+],
+"caption": "Relation between cell potential and equilibrium constant"
+},
+"Stoichiometric powers: Balanced equation coefficients become exponents in the Nernst reaction quotient Q.": {
+"family": "nernst",
+"E0": 1.1,
+"n": 2,
+"Q": 0.01,
+"caption": "Balanced coefficients as powers in reaction quotient Q"
+},
+"Resistance (R): R = ρ(l/A); measured in Ohms (Ω) using a Wheatstone bridge.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 2.0,
+"R_ohm": 1500,
+"c": 0.1,
+"caption": "Measurement of resistance R using a conductivity cell"
+},
+"Resistivity (ρ): Resistance of a unit cube of conductor; unit is Ω m.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 1.0,
+"R_ohm": 500,
+"c": 0.01,
+"caption": "Resistivity ρ: resistance of a 1 cm³ unit cube"
+},
+"Conductance (G): Inverse of resistance (G = 1/R); unit is Siemens (S) or Ω⁻¹.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 2.0,
+"R_ohm": 1000,
+"c": 0.1,
+"caption": "Conductance G = 1/R measured in Siemens (S)"
+},
+"Conductivity (κ): Inverse of resistivity; κ = G × (l/A); units are S m⁻¹ or S cm⁻¹.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 0.5,
+"R_ohm": 250,
+"c": 0.05,
+"caption": "Conductivity κ = G × (l/A) for an electrolyte"
+},
+"Conductivity Cell: Setup with fixed distance 'l' and area 'A' between platinized Pt electrodes.": {
+"family": "condcell",
+"l_cm": 0.8,
+"A_cm2": 1.2,
+"R_ohm": 800,
+"c": 0.01,
+"caption": "Conductivity cell with platinized Pt electrodes"
+},
+"Cell Constant (G*): G* = l/A = R × κ; characteristic of a specific cell setup.": {
+"family": "condcell",
+"l_cm": 1.5,
+"A_cm2": 0.75,
+"R_ohm": 1200,
+"c": 0.1,
+"caption": "Cell constant G* = l/A for a specific setup"
+},
+"Λm variation with Concentration: Molar conductivity increases with dilution due to increasing volume 1/c.": {
+"family": "molarcond",
+"caption": "Molar conductivity increases with dilution (1/c)"
+},
+"Kohlrausch Law: Λ°m (infinite dilution) is sum of independent molar ionic conductivities.": {
+"family": "kohlrausch",
+"ions": [
+[
+"Na⁺",
+1
+],
+[
+"Cl⁻",
+1
+]
+],
+"lambda_m": 120.0,
+"caption": "Kohlrausch Law: Sum of independent ionic conductivities"
+},
+"Finding Λ°m for Strong Electrolytes: Extrapolate Λm vs √c linear plot to zero concentration.": {
+"family": "graph",
+"x": {
+"label": "√c",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "Λm",
+"min": 0,
+"max": 160
+},
+"curves": [
+{
+"fn": "150-80*x",
+"label": ""
+}
+],
+"points": [
+{
+"x": 0,
+"y": 150,
+"label": "Λ°m"
+}
+],
+"caption": "Extrapolation to zero concentration to find Λ°m"
+},
+"Weak Electrolytes: Λm increases steeply at low concentration due to increasing dissociation (α).": {
+"family": "graph",
+"x": {
+"label": "√c",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "Λm",
+"min": 0,
+"max": 500
+},
+"curves": [
+{
+"fn": "20/x",
+"label": "Weak Electrolyte"
+}
+],
+"caption": "Steep increase in Λm for weak electrolytes at low c"
+},
+"Λ°m for Weak Electrolytes: Calculated using Kohlrausch law from Λ°m of strong electrolytes.": {
+"family": "kohlrausch",
+"ions": [
+[
+"H⁺",
+1
+],
+[
+"CH₃COO⁻",
+1
+]
+],
+"lambda_m": 48.0,
+"caption": "Λ°m for weak electrolytes from Kohlrausch sums"
+},
+"Platinized electrodes: Coated with Pt-black to increase surface area and reduce polarization.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 1.0,
+"R_ohm": 500,
+"c": 0.1,
+"caption": "Pt-black coating to increase effective surface area"
+},
+"Calibrating cells: Use standard KCl solutions of known κ to determine G*.": {
+"family": "condcell",
+"l_cm": 1.0,
+"A_cm2": 1.0,
+"R_ohm": 146.9,
+"c": 0.1,
+"caption": "Determining G* using standard 0.1 M KCl solution"
+},
+"Faraday’s First Law: Mass deposited/liberated (m) is directly proportional to charge passed (Q).": {
+"family": "faradaylaw",
+"I": 1.5,
+"t_s": 1000,
+"metals": [
+[
+"Cu",
+2,
+63.5
+]
+],
+"caption": "Faraday's First Law: Mass m proportional to charge Q"
+},
+"Charge calculation: Q = I × t; I is current in Amperes, t is time in seconds.": {
+"family": "faradaylaw",
+"I": 2.0,
+"t_s": 48250,
+"metals": [
+[
+"Ag",
+1,
+108
+]
+],
+"caption": "Charge calculation Q = I × t for Ag deposition"
+},
+"Faraday’s Second Law: Same Q through different cells yields masses proportional to equivalent weights.": {
+"family": "faradaylaw",
+"I": 2.5,
+"t_s": 9650,
+"metals": [
+[
+"Cu",
+2,
+63.5
+],
+[
+"Ag",
+1,
+108
+]
+],
+"caption": "Faraday's Second Law with cells in series"
+},
+"Stoichiometry of electrolysis: n moles of electrons (nF charge) required to reduce one mole Mn⁺.": {
+"family": "faradaylaw",
+"I": 1.0,
+"t_s": 96487,
+"metals": [
+[
+"Cu",
+2,
+63.5
+]
+],
+"caption": "2F charge required to reduce 1 mole of Cu²⁺ ions"
+},
+"Electrolysis of molten NaCl: Na produced at cathode; Cl₂ gas produced at anode.": {
+"family": "electrolysis",
+"electrolyte": "NaCl(l)",
+"caption": "Electrolysis of molten NaCl yielding Na and Cl₂"
+},
+"Aqueous NaCl competition: H₂ produced at cathode instead of Na because E°(H⁺/H₂) is higher.": {
+"family": "electrolysis",
+"electrolyte": "NaCl(aq)",
+"caption": "Aqueous NaCl: H₂ evolution preferred at cathode"
+},
+"Concentration effect on Anode: Concentrated H₂SO₄ gives S₂O₈²⁻; dilute H₂SO₄ gives O₂ gas.": {
+"family": "electrolysis",
+"electrolyte": "H2SO4(conc)",
+"caption": "Conc. H₂SO₄ yields S₂O₈²⁻ at the anode"
+},
+"Primary batteries: Non-rechargeable; chemical reaction occurs once until reactants are exhausted.": {
+"family": "battery",
+"kind": "dry cell",
+"caption": "Primary batteries are single-use chemical cells"
+},
+"Mercury cell: Zn(Hg) anode, HgO cathode; voltage (1.35 V) stays constant during life.": {
+"family": "battery",
+"kind": "mercury cell",
+"caption": "Mercury cell provides constant 1.35 V output"
+},
+"Secondary batteries: Rechargeable by passing current in reverse direction to regenerate reactants.": {
+"family": "battery",
+"kind": "lead storage",
+"caption": "Secondary batteries can be recharged by reversing current"
+},
+"Lead storage battery: Pb anode, PbO₂ cathode; uses 38% H₂SO₄; forms PbSO₄ on discharge.": {
+"family": "battery",
+"kind": "lead storage",
+"caption": "Lead storage battery uses Pb, PbO₂, and H₂SO₄"
+},
+"Overall rusting potential: E°cell = 1.67 V; spontaneous process in air/moisture.": {
+"family": "dgcell",
+"n": 4,
+"E0": 1.67,
+"caption": "Overall potential for rusting of iron (1.67 V)"
+},
+"External potential < 1.1 V: Electrons flow Zn to Cu; current flows Cu to Zn.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34
+},
+"External potential > 1.1 V: Cell acts electrolytically; electrons flow Cu to Zn; Zn deposits.": {
+"family": "cell",
+"anode": "Cu",
+"cathode": "Zn",
+"E_anode": 0.34,
+"E_cathode": -0.76
+},
+"Faraday constant (F): Charge of 1 mole of electrons ≈ 96487 C mol⁻¹.": {
+"family": "faradaylaw",
+"I": 1,
+"t_s": 96487,
+"metals": [
+[
+"Ag",
+1,
+107.87
+]
+]
+},
+"Anodic competition (Aqueous NaCl): Cl₂ preferred over O₂ evolution due to oxygen overpotential.": {
+"family": "electrolysis",
+"electrolyte": "NaCl(aq)"
+},
+"Dry cell (Leclanché): Zn anode, Graphite cathode with MnO₂/C; NH₄Cl/ZnCl₂ paste electrolyte.": {
+"family": "battery",
+"kind": "dry cell"
+},
+"Fuel cells: Galvanic cells converting combustion energy of fuels directly into electricity.": {
+"family": "battery",
+"kind": "fuel cell"
+},
+"H₂-O₂ Fuel Cell: Reacts H₂ and O₂ to form water; used in Apollo program.": {
+"family": "battery",
+"kind": "fuel cell"
+},
+"Sacrificial protection: Coating iron with more active metals like Zn (Galvanization) or Mg.": {
+"family": "eseries",
+"couples": [
+"Mg²⁺/Mg",
+"Zn²⁺/Zn",
+"Fe²⁺/Fe"
+]
+}
+},
+"report": {
+"template_planned": 60,
+"spec_written": 52,
+"code_ok": 47,
+"judged_ok": 65,
+"ideas": 92,
+"template_coverage_after": 0.707,
+"second_pass_added": 38
+},
+"why": {
+"Kc from E°cell: log Kc = (n × E°cell) / 0.059 at 298 K.": "Template identical to #16, does not show Kc equation graph clearly.",
+"Activity of solids: Concentrations of pure solids (e.g., metal electrodes) are taken as unity (1).": "Incorrect axis labels and formula for solid activity concept.",
+"Stoichiometric powers: Balanced equation coefficients become exponents in the Nernst reaction quotient Q.": "Template reused inappropriately for stoichiometric exponents concept.",
+"Λm variation with Concentration: Molar conductivity increases with dilution due to increasing volume 1/c.": "Duplicate full electrolyte comparison graph instead of specific focus.",
+"Strong Electrolytes: Λm increases slowly with dilution; linear graph Λm vs √c.": "Graph shows weak electrolyte curve instead of strong electrolyte linear plot.",
+"Finding Λ°m for Strong Electrolytes: Extrapolate Λm vs √c linear plot to zero concentration.": "Duplicate full electrolyte comparison graph instead of extrapolation detail.",
+"Weak Electrolytes: Λm increases steeply at low concentration due to increasing dissociation (α).": "Duplicate full electrolyte comparison graph instead of weak electrolyte curve.",
+"Degree of dissociation (α): α = Λm / Λ°m at concentration c.": "Shows Kohlrausch's law / alpha instead of alpha definition card.",
+"Faraday’s Second Law: Same Q through different cells yields masses proportional to equivalent weights.": "Duplicate diagram of cell #48, fails Faraday's Second Law setup.",
+"Stoichiometry of electrolysis: n moles of electrons (nF charge) required to reduce one mole Mn⁺.": "Incorrect chemistry: Ag + Ag+ -> Ag + Ag is nonsense.",
+"Electrolysis of molten NaCl: Na produced at cathode; Cl₂ gas produced at anode.": "Incorrect redox equation: Cl- + 2Na+ -> Cl2 + 2Na is wrong.",
+"Aqueous NaCl competition: H₂ produced at cathode instead of Na because E°(H⁺/H₂) is higher.": "Incorrect reduction equation and repeated bottom text.",
+"Anodic competition (Aqueous NaCl): Cl₂ preferred over O₂ evolution due to oxygen overpotential.": "Duplicate tile #30 diagram; anodic competition not highlighted.",
+"Concentration effect on Anode: Concentrated H₂SO₄ gives S₂O₈²⁻; dilute H₂SO₄ gives O₂ gas.": "Shows overall electrolysis equations, not the specific anode concentration effect.",
+"Anodic spot reaction: Fe(s) → Fe²⁺(aq) + 2e⁻ (E° = −0.44 V).": "Shows full rusting redox equations instead of just the anodic spot.",
+"Cathodic spot reaction: O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l) (E° = 1.23 V).": "Shows full rusting redox equations instead of just the cathodic spot.",
+"Overall rusting potential: E°cell = 1.67 V; spontaneous process in air/moisture.": "Incorrect galvanic cell representation for atmospheric rusting of iron.",
+"External potential < 1.1 V: Electrons flow Zn to Cu; current flows Cu to Zn.": "Incorrect standard cell potential calculation label shown.",
+"External potential > 1.1 V: Cell acts electrolytically; electrons flow Cu to Zn; Zn deposits.": "Electrodes reversed incorrectly for electrolytic cell operation.",
+"Salt bridge: Connects solutions internally, maintaining electrical neutrality without mixing electrolytes.": "Generic cell diagram reused instead of salt bridge focus.",
+"Electrode potential: Potential difference at equilibrium interface between metallic electrode and its electrolyte.": "Shows redox reaction equations instead of electrode potential interface.",
+"Anode vs Cathode: Anode (negative potential, oxidation) and Cathode (positive potential, reduction) convention.": "Generic cell diagram reused instead of anode/cathode convention focus.",
+"Dry cell (Leclanché): Zn anode, Graphite cathode with MnO₂/C; NH₄Cl/ZnCl₂ paste electrolyte.": "Duplicate tile #33 diagram; Leclanché specifics not shown.",
+"Fuel cells: Galvanic cells converting combustion energy of fuels directly into electricity.": "Uses general fuel cell reactions instead of general description",
+"H₂-O₂ Fuel Cell: Reacts H₂ and O₂ to form water; used in Apollo program.": "Shows generic fuel cell reactions instead of Apollo context",
+"Fuel Cell Electrodes: Porous carbon with Pt/Pd catalysts for high reaction rates.": "Shows general fuel cell instead of porous electrode focus",
+"Ecological benefit: Pollution-free; water is the only product in H₂ fuel cells.": "Shows general fuel cell reactions instead of ecological water"
+},
+"figplan": {
+"Galvanic cell: Device converting chemical energy from spontaneous redox reactions into electrical work.": "cell",
+"Daniell cell: Standard galvanic setup using Zn/Zn²⁺ anode and Cu/Cu²⁺ cathode redox couples.": "cell",
+"External potential < 1.1 V: Electrons flow Zn to Cu; current flows Cu to Zn.": "cell",
+"External potential = 1.1 V: Equilibrium reached; no flow of electrons, current, or chemical reaction.": "concept",
+"External potential > 1.1 V: Cell acts electrolytically; electrons flow Cu to Zn; Zn deposits.": "cell",
+"Salt bridge: Connects solutions internally, maintaining electrical neutrality without mixing electrolytes.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"Electrode potential: Potential difference at equilibrium interface between metallic electrode and its electrolyte.": "concept",
+"Standard electrode potential (E°): Potential when concentration of all involved species is exactly unity.": "she",
+"IUPAC convention: Standard reduction potentials are designated as the standard electrode potentials.": "eseries",
+"Anode vs Cathode: Anode (negative potential, oxidation) and Cathode (positive potential, reduction) convention.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"Cell notation: Anode|Electrolyte||Electrolyte|Cathode with vertical lines for phase boundaries.": "cell",
+"Standard Hydrogen Electrode (SHE): Pt(s)|H₂(g, 1 bar)|H⁺(aq, 1 M) assigned zero potential at all temperatures.": "she",
+"Cell EMF calculation: E°cell = E°right − E°left (Standard reduction potentials of Cathode minus Anode).": "cell",
+"Standard potential sign: Negative E° indicates a stronger reducing agent than the H⁺/H₂ couple.": "concept",
+"Extreme agents: F₂ (highest E°) is strongest oxidant; Li (lowest E°) is strongest reductant.": "eseries",
+"Inert electrodes (Pt, Au): Provide surface for electron transfer without entering the redox reaction.": "photo:platinum electrode",
+"Nernst equation (Single electrode): E = E° − (RT/nF) ln(1/[Mn⁺]) for reduction Mn⁺ + ne⁻ → M.": "nernst",
+"Simplified Nernst at 298 K: E = E° − (0.059/n) log(1/[Mn⁺]).": "nernst",
+"Concentration dependence: Ecell increases by raising reactant [ion] or lowering product [ion].": "nernst",
+"Reaction Quotient (Q): Logarithmic term represents [Products]^c / [Reactants]^a in balanced cell reaction.": "nernst",
+"Cell at equilibrium: Cell potential Ecell drops to zero; Q equals equilibrium constant Kc.": "nernst",
+"Kc from E°cell: log Kc = (n × E°cell) / 0.059 at 298 K.": "graph",
+"Gibbs Energy and Work: Electrical work done equals ΔrG = −nFEcell for reversible conditions.": "graph",
+"Standard Gibbs Energy: ΔrG° = −nFE°cell; spontaneous reactions must have positive E°cell.": "graph",
+"Activity of solids: Concentrations of pure solids (e.g., metal electrodes) are taken as unity (1).": "concept",
+"Stoichiometric powers: Balanced equation coefficients become exponents in the Nernst reaction quotient Q.": "nernst",
+"Gas pressure in Nernst: For H₂ or Cl₂, include partial pressure (P/1 bar) in log Q.": "nernst",
+"Calculating Ecell steps: Identify n, write Q, find E°cell, apply temperature-corrected Nernst formula.": "nernst",
+"Equilibrium constant significance: Allows calculation of Kc from E° for reactions difficult to measure.": "nernst",
+"Resistance (R): R = ρ(l/A); measured in Ohms (Ω) using a Wheatstone bridge.": "condcell",
+"Resistivity (ρ): Resistance of a unit cube of conductor; unit is Ω m.": "condcell",
+"Conductance (G): Inverse of resistance (G = 1/R); unit is Siemens (S) or Ω⁻¹.": "condcell",
+"Conductivity (κ): Inverse of resistivity; κ = G × (l/A); units are S m⁻¹ or S cm⁻¹.": "condcell",
+"Electronic conductance: Flow through metals via electrons; decreases as temperature increases.": "graph",
+"Electrolytic conductance: Flow via ions in solution; increases as temperature increases.": "graph",
+"Solvation and Size: Highly solvated ions move slower; larger effective size reduces ionic conductance.": "concept",
+"Measurement constraint: AC current prevents electrolysis; DC would change solution composition during measurement.": "concept",
+"Conductivity Cell: Setup with fixed distance 'l' and area 'A' between platinized Pt electrodes.": "condcell",
+"Cell Constant (G*): G* = l/A = R × κ; characteristic of a specific cell setup.": "condcell",
+"Molar Conductivity (Λm): Conductance of solution volume containing 1 mole of electrolyte: Λm = κ/c.": "molarcond",
+"Λm Units: 1 S m² mol⁻¹ = 10⁴ S cm² mol⁻¹; vital for unit consistency.": "concept",
+"κ variation with Concentration: Conductivity κ always decreases with dilution (fewer ions per volume).": "graph",
+"Λm variation with Concentration: Molar conductivity increases with dilution due to increasing volume 1/c.": "molarcond",
+"Strong Electrolytes: Λm increases slowly with dilution; linear graph Λm vs √c.": "concept",
+"Kohlrausch Law: Λ°m (infinite dilution) is sum of independent molar ionic conductivities.": "kohlrausch",
+"Finding Λ°m for Strong Electrolytes: Extrapolate Λm vs √c linear plot to zero concentration.": "graph",
+"Weak Electrolytes: Λm increases steeply at low concentration due to increasing dissociation (α).": "graph",
+"Λ°m for Weak Electrolytes: Calculated using Kohlrausch law from Λ°m of strong electrolytes.": "kohlrausch",
+"Degree of dissociation (α): α = Λm / Λ°m at concentration c.": "concept",
+"Dissociation constant (Ka): Ka = (c × α²) / (1 − α) for weak electrolytes.": "graph",
+"Constant 'A' in Λm = Λ°m - A√c: Depends on stoichiometry (e.g., 1:1, 2:1) and solvent.": "molarcond",
+"Superconductors: Materials having zero resistivity; includes certain metals at low T and ceramics.": "concept",
+"Water conductivity: Pure water has low κ (~3.5 × 10⁻⁵ S m⁻¹) due to H⁺/OH⁻ ions.": "graph",
+"Viscosity effect: More viscous solvents hinder ion movement, decreasing conductivity.": "graph",
+"Dielectric constant: Higher dielectric constant solvents promote ion separation and increase conductance.": "graph",
+"Electronic polymers: Organic materials like polyacetylene that conduct electricity when doped.": "concept",
+"Platinized electrodes: Coated with Pt-black to increase surface area and reduce polarization.": "condcell",
+"Ionic mobility: Difference in speed between ions (e.g., H⁺ vs Na⁺) affects total κ.": "graph",
+"Calibrating cells: Use standard KCl solutions of known κ to determine G*.": "condcell",
+"Electrolytic Cell: Uses external voltage to force non-spontaneous redox reactions at electrodes.": "apparatus",
+"Faraday’s First Law: Mass deposited/liberated (m) is directly proportional to charge passed (Q).": "faradaylaw",
+"Charge calculation: Q = I × t; I is current in Amperes, t is time in seconds.": "faradaylaw",
+"Faraday constant (F): Charge of 1 mole of electrons ≈ 96487 C mol⁻¹.": "faradaylaw",
+"Faraday’s Second Law: Same Q through different cells yields masses proportional to equivalent weights.": "faradaylaw",
+"Stoichiometry of electrolysis: n moles of electrons (nF charge) required to reduce one mole Mn⁺.": "faradaylaw",
+"Electrolysis of molten NaCl: Na produced at cathode; Cl₂ gas produced at anode.": "electrolysis",
+"Aqueous NaCl competition: H₂ produced at cathode instead of Na because E°(H⁺/H₂) is higher.": "electrolysis",
+"Anodic competition (Aqueous NaCl): Cl₂ preferred over O₂ evolution due to oxygen overpotential.": "electrolysis",
+"Concentration effect on Anode: Concentrated H₂SO₄ gives S₂O₈²⁻; dilute H₂SO₄ gives O₂ gas.": "electrolysis",
+"Overpotential: Extra voltage needed beyond E° to overcome kinetic barriers of gas evolution.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68827/index.cnxml",
+"Primary batteries: Non-rechargeable; chemical reaction occurs once until reactants are exhausted.": "battery",
+"Dry cell (Leclanché): Zn anode, Graphite cathode with MnO₂/C; NH₄Cl/ZnCl₂ paste electrolyte.": "battery",
+"Mercury cell: Zn(Hg) anode, HgO cathode; voltage (1.35 V) stays constant during life.": "battery",
+"Secondary batteries: Rechargeable by passing current in reverse direction to regenerate reactants.": "battery",
+"Lead storage battery: Pb anode, PbO₂ cathode; uses 38% H₂SO₄; forms PbSO₄ on discharge.": "battery",
+"Nickel-Cadmium cell: Rechargeable jelly-roll cell; longer life but higher cost than lead-acid.": "concept",
+"Fuel cells: Galvanic cells converting combustion energy of fuels directly into electricity.": "battery",
+"H₂-O₂ Fuel Cell: Reacts H₂ and O₂ to form water; used in Apollo program.": "battery",
+"Fuel Cell Electrodes: Porous carbon with Pt/Pd catalysts for high reaction rates.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68667/index.cnxml",
+"Efficiency: Fuel cells are ~70% efficient, outperforming thermal power plants (~40%).": "graph",
+"Ecological benefit: Pollution-free; water is the only product in H₂ fuel cells.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68667/index.cnxml",
+"Corrosion: Electrochemical oxidation of metal surface (e.g., iron rusting, silver tarnishing).": "photo:corroded iron",
+"Rusting Mechanism: Metal surface acts as anode (Fe oxidation) and cathode (O₂ reduction).": "concept",
+"Anodic spot reaction: Fe(s) → Fe²⁺(aq) + 2e⁻ (E° = −0.44 V).": "concept",
+"Cathodic spot reaction: O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l) (E° = 1.23 V).": "concept",
+"Overall rusting potential: E°cell = 1.67 V; spontaneous process in air/moisture.": "dgcell",
+"Source of H⁺: Dissolved CO₂ in water forms carbonic acid (H₂CO₃), providing ions.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68796/index.cnxml",
+"Rust composition: Fe²⁺ is further oxidized by air to hydrated ferric oxide (Fe₂O₃·xH₂O).": "photo:rust flakes",
+"Barrier protection: Painting or coating (e.g., bisphenol) to block oxygen/moisture contact.": "photo:painted metal",
+"Sacrificial protection: Coating iron with more active metals like Zn (Galvanization) or Mg.": "eseries",
+"Cathodic protection logic: Zn corrodes instead of Fe because Zn has lower E° (more reactive).": "concept",
+"Hydrogen Economy: Concept of using H₂ fuel and fuel cells to eliminate carbon emissions.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68825/index.cnxml"
+},
+"web": {
+"Salt bridge: Connects solutions internally, maintaining electrical neutrality without mixing electrolytes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_Galvanicel.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_Galvanicel.jpg",
+"title": "Galvanic Cells. A galvanic cell based on the spontaneous reaction between copper and silver(I) ions. This figure contains a diagram of an electrochemical cell. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Anode vs Cathode: Anode (negative potential, oxidation) and Cathode (positive potential, reduction) convention.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_Galvanicel.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_Galvanicel.jpg",
+"title": "Galvanic Cells. A galvanic cell based on the spontaneous reaction between copper and silver(I) ions. This figure contains a diagram of an electrochemical cell. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Overpotential: Extra voltage needed beyond E° to overcome kinetic barriers of gas evolution.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68827/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_07_Water.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_07_Water.jpg",
+"title": "Electrolysis. The electrolysis of water produces stoichiometric amounts of oxygen gas at the anode and hydrogen at the cathode. This figure shows an apparatus u",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Fuel Cell Electrodes: Porous carbon with Pt/Pd catalysts for high reaction rates.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68667/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_01_01_FuelCell.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_01_01_FuelCell.jpg",
+"title": "Phases and Classification of Matter. A fuel cell generates electrical energy from hydrogen and oxygen via an electrochemical process and produces only water as ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Ecological benefit: Pollution-free; water is the only product in H₂ fuel cells.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68667/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_01_01_FuelCell.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_01_01_FuelCell.jpg",
+"title": "Phases and Classification of Matter. A fuel cell generates electrical energy from hydrogen and oxygen via an electrochemical process and produces only water as ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Source of H⁺: Dissolved CO₂ in water forms carbonic acid (H₂CO₃), providing ions.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68796/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_13_00_Blood.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_13_00_Blood.jpg",
+"title": "Introduction. Transport of carbon dioxide in the body involves several reversible chemical reactions, including hydrolysis and acid ionization (among others). A",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Hydrogen Economy: Concept of using H₂ fuel and fuel cells to eliminate carbon emissions.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68825/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_05_FuelCell.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_05_FuelCell.jpg",
+"title": "Batteries and Fuel Cells. In this hydrogen fuel cell, oxygen from the air reacts with hydrogen, producing water and electricity. A diagram is shown of a hydroge",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+}
+}
+}

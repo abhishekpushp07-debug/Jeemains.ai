@@ -1,0 +1,720 @@
+{
+"specs": {
+"Circle: Intersection where plane is perpendicular to axis (β = 90°).": {
+"family": "conic",
+"kind": "circle",
+"a": 4,
+"b": 4,
+"caption": "Circle: Plane perpendicular to cone axis (β = 90°)"
+},
+"Ellipse: Intersection where α < β < 90°, cutting across one entire nappe.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse: Intersection with plane at angle α < β < 90°"
+},
+"Parabola: Intersection where plane is parallel to generator line (β = α).": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Parabola: Plane parallel to generator line (β = α)"
+},
+"Hyperbola: Intersection where plane cuts both nappes (0 ≤ β < α).": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Hyperbola: Plane cuts both nappes (0 ≤ β < α)"
+},
+"Circle: Set of points in a plane equidistant from a fixed centre point.": {
+"family": "conic",
+"kind": "circle",
+"a": 5,
+"b": 5,
+"caption": "Circle: Set of points equidistant from a fixed centre"
+},
+"Equation with origin centre: Simplest form x² + y² = r² where centre is (0,0).": {
+"family": "conic",
+"kind": "circle",
+"a": 3,
+"b": 3,
+"caption": "Circle with origin centre: x² + y² = r²"
+},
+"Parabola: Set of points equidistant from a fixed line (directrix) and fixed point (focus).": {
+"family": "conic",
+"kind": "parabola",
+"a": 2,
+"caption": "Parabola: Points equidistant from directrix and focus"
+},
+"Standard equation x² = 4ay: Focus at (0, a), directrix y = -a, opens upwards.": {
+"family": "conic",
+"kind": "parabola",
+"a": 2,
+"caption": "Standard parabola x² = 4ay: opens upwards, focus (0, a)"
+},
+"Standard equation x² = -4ay: Focus at (0, -a), directrix y = a, opens downwards.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1.25,
+"caption": "Standard parabola x² = -4ay: opens downwards"
+},
+"Focal distance: Distance from point P(x, y) to focus F(a, 0) is |x + a|.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1.5,
+"caption": "Focal distance: Distance from point P(x, y) to F(a, 0)"
+},
+"Vertex as midpoint: Vertex O is the midpoint between focus F and directrix point M.": {
+"family": "conic",
+"kind": "parabola",
+"a": 2,
+"caption": "Vertex O as midpoint of focus F and directrix point M"
+},
+"Condition for point P on parabola: Distance to focus equals distance to directrix line.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Point P on parabola: Distance(P,F) = Distance(P, Directrix)"
+},
+"Curve extent: y² = 4ax exists only for x ≥ 0 when a > 0.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -1,
+"max": 5
+},
+"y": {
+"label": "y",
+"min": -5,
+"max": 5
+},
+"curves": [
+{
+"fn": "2*sqrt(x)",
+"label": "y = 2√x"
+},
+{
+"fn": "-2*sqrt(x)",
+"label": "y = -2√x"
+}
+],
+"caption": "Graph of y² = 4ax: exists only for x ≥ 0 when a > 0"
+},
+"Focal chord: Any line segment passing through the focus with endpoints on the parabola.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Focal chord: any line segment passing through the focus"
+},
+"Latus rectum property: Subtends 90 degrees at the vertex for standard parabolas.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Latus rectum subtends 90 degrees at the vertex"
+},
+"Ellipse: Set of points where sum of distances from two foci is constant 2a.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse: Constant sum of distances from two foci PF₁+PF₂"
+},
+"Major axis: The longer line segment passing through both foci, length 2a.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 6,
+"b": 4,
+"caption": "Ellipse Major axis: longer focal segment of length 2a"
+},
+"Minor axis: The shorter segment perpendicular to major axis at centre, length 2b.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse Minor axis: shorter perpendicular segment length 2b"
+},
+"Vertices: The two points where the ellipse intersects the major axis, (±a, 0).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Ellipse vertices: intersections with major axis (±a, 0)"
+},
+"Foci relation: c² = a² - b² where 2c is distance between foci.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse foci relation: c² = a² - b² (where c=4)"
+},
+"Eccentricity (e): Ratio c/a, representing the 'flatness' of the ellipse (0 < e < 1).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 4,
+"caption": "Eccentricity e = c/a: 0.6 for ellipse with a=5, b=4"
+},
+"Standard equation (Horizontal): x²/a² + y²/b² = 1 where a > b.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Horizontal ellipse: x²/a² + y²/b² = 1 where a > b"
+},
+"Standard equation (Vertical): x²/b² + y²/a² = 1 where a > b.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 3,
+"b": 5,
+"caption": "Vertical ellipse: x²/b² + y²/a² = 1 where a > b"
+},
+"Length of major axis: 2a; length of minor axis: 2b.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Ellipse: Length of major axis 2a=8, minor axis 2b=4"
+},
+"Latus rectum length: Formula 2b²/a for the chord through foci perpendicular to major axis.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Latus rectum of ellipse: length 2b²/a = 3.6"
+},
+"Symmetry: Ellipses are symmetric with respect to both coordinate axes and the origin.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 3,
+"b": 2,
+"caption": "Ellipse: Symmetry about coordinate axes and origin"
+},
+"Ellipse derivation: PF₁ + PF₂ = 2a simplified gives x²/a² + y²/b² = 1.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Derivation: PF₁ + PF₂ = 2a leads to ellipse equation"
+},
+"Foci coordinates: (±ae, 0) for horizontal ellipse, (0, ±ae) for vertical ellipse.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 4,
+"caption": "Foci coordinates (±ae, 0) for horizontal ellipse"
+},
+"Degenerate ellipse: If a = b, the ellipse becomes a circle with eccentricity 0.": {
+"family": "conic",
+"kind": "circle",
+"a": 4,
+"b": 4,
+"caption": "Degenerate ellipse: Case where a = b forms a circle"
+},
+"Hyperbola: Set of points where absolute difference of distances from two foci is constant 2a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Hyperbola: Constant difference |PF₁ - PF₂| = 2a"
+},
+"Hyperbola foci relation: c² = a² + b² where 2c is focal distance.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Hyperbola foci relation: c² = a² + b²"
+},
+"Vertices: Intersection points of the hyperbola with the transverse axis, (±a, 0).": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 3,
+"caption": "Hyperbola vertices: Intersection with transverse axis"
+},
+"Eccentricity (e): Ratio e = c/a, always greater than 1 for hyperbolas.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Eccentricity e = c/a: Always greater than 1"
+},
+"Standard equation (Transverse X): x²/a² - y²/b² = 1, foci on x-axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 4,
+"b": 3,
+"caption": "Standard hyperbola x²/a² - y²/b² = 1: Foci on x-axis"
+},
+"Standard equation (Transverse Y): y²/a² - x²/b² = 1, foci on y-axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 5,
+"caption": "Standard hyperbola y²/a² - x²/b² = 1: Foci on y-axis"
+},
+"Hyperbola derivation: |PF₁ - PF₂| = 2a simplified gives x²/a² - y²/b² = 1.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Hyperbola derivation from |PF₁ - PF₂| = 2a"
+},
+"Foci coordinates: (±ae, 0) for transverse axis along x-axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Hyperbola foci coordinates: (±ae, 0) for e = 5/3"
+},
+"Equilateral hyperbola: Case where a = b, resulting in x² - y² = a².": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 4,
+"b": 4,
+"caption": "Equilateral hyperbola: Case a = b, x² - y² = a²"
+},
+"Symmetry: Hyperbolas are symmetric about both axes and the origin.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Symmetry of hyperbola about both axes and the origin"
+},
+"Focal radii: Distances from foci are |ex + a| and |ex - a|.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Focal radii of hyperbola: |ex + a| and |ex - a|"
+},
+"Difference of focal distances: For any point, |PF₁ - PF₂| = Length of transverse axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 5,
+"b": 3,
+"caption": "Difference of focal distances = Length of transverse axis"
+},
+"Conjugate hyperbola: y²/b² - x²/a² = 1 is conjugate to x²/a² - y²/b² = 1.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 4,
+"b": 3,
+"caption": "Conjugate hyperbola: y²/b² - x²/a² = 1"
+},
+"Vertices of y²/a² - x²/b² = 1: Located at (0, ±a) on the y-axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 5,
+"caption": "Vertices of y²/a² - x²/b² = 1: Located at (0, ±a)"
+},
+"Standard equation y² = 4ax: Focus at (a, 0), directrix x = -a, vertex origin.": {
+"family": "conic",
+"kind": "parabola",
+"a": 3
+},
+"Length of latus rectum: Calculated as 4a for all standard parabola forms.": {
+"family": "conic",
+"kind": "parabola",
+"a": 2
+},
+"Trajectory: Path of a projectile under gravity is a parabola (ignoring air resistance).": {
+"family": "fplot",
+"f": "-0.5*x**2 + 2*x",
+"x": [
+0,
+4
+]
+},
+"Kepler’s First Law: Planets travel in elliptical orbits with the Sun at one focus.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 4
+},
+"Transverse axis: The line segment passing through the foci, length 2a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2
+},
+"Conjugate axis: The line segment perpendicular to transverse axis at centre, length 2b.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4
+},
+"Latus rectum length: Chord through focus perpendicular to transverse axis, length 2b²/a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2
+},
+"Asymptotes: Lines y = ±(b/a)x that the hyperbola branches approach infinitely.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2
+},
+"Non-existence region: No part of x²/a² - y²/b² = 1 lies between x = -a and x = a.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-3,
+"(]"
+],
+[
+3,
+"inf",
+"[)"
+]
+],
+"inequality": "x ≤ -3 or x ≥ 3"
+},
+"Identification: The positive term in the equation determines the transverse axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2
+},
+"Eccentricity of rectangular hyperbola: Always equal to √2.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 3
+},
+"Vertex: Point where the parabola intersects its axis of symmetry.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"b": 1,
+"caption": "Vertex: intersection of parabola and its axis"
+},
+"Latus rectum: Chord through focus perpendicular to the axis of the parabola.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"b": 1,
+"caption": "Latus rectum: focal chord perpendicular to axis"
+},
+"Shifted vertex (h, k): Equation becomes (y - k)² = 4a(x - h).": {
+"family": "fplot",
+"f": [
+"3+2*sqrt(x-2)",
+"3-2*sqrt(x-2)"
+],
+"x": [
+2,
+6
+],
+"caption": "Parabola with shifted vertex (h, k) = (2, 3)"
+},
+"Directrix of ellipse: Lines x = ±a/e (horizontal) or y = ±a/e (vertical).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Ellipse directrices x = ±a/e"
+},
+"Centre (h, k): Shifted equation is (x-h)²/a² + (y-k)²/b² = 1.": {
+"family": "fplot",
+"f": [
+"1+sqrt(4-(x-3)**2/4)",
+"1-sqrt(4-(x-3)**2/4)"
+],
+"x": [
+-1,
+7
+],
+"caption": "Shifted ellipse with centre (3, 1)"
+},
+"Identifying major axis: The axis under the larger denominator in standard form.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 2,
+"caption": "Major axis along the x-axis for a > b"
+},
+"Finding equation from vertices: Use vertex (±a, 0) and focus (±c, 0) to find b².": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse with vertices (±5, 0) and foci (±4, 0)"
+},
+"Semi-major axis: Distance 'a' from the centre to a vertex.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 2,
+"caption": "Semi-major axis 'a' from centre to vertex"
+},
+"Centre (h, k): Shifted equation is (x-h)²/a² - (y-k)²/b² = 1.": {
+"family": "fplot",
+"f": [
+"2+0.5*sqrt((x-1)**2-4)",
+"2-0.5*sqrt((x-1)**2-4)"
+],
+"x": [
+3,
+6
+],
+"caption": "Shifted hyperbola with centre (1, 2)"
+},
+"Directrix of hyperbola: Lines x = ±a/e or y = ±a/e.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Hyperbola directrices x = ±a/e"
+},
+"Axis of parabola: Line through focus and perpendicular to the directrix.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Axis of parabola: Line through focus (1,0) and perp to x=-1"
+},
+"Derivation of y² = 4ax: Use PF = PB distance formula between (x,y) and focus/directrix.": {
+"family": "conic",
+"kind": "parabola",
+"a": 2,
+"caption": "Parabola definition: PF=PB for focus (2,0), directrix x=-2"
+},
+"Symmetry: y² terms indicate x-axis symmetry; x² terms indicate y-axis symmetry.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Symmetry: y² = 4x is symmetric about the x-axis"
+},
+"Latus rectum endpoints (y² = 4ax): Coordinates (a, 2a) and (a, -2a).": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"caption": "Latus rectum of y²=4x: endpoints (1, 2) and (1, -2)"
+},
+"Sum of focal distances: For any point on ellipse, PF₁ + PF₂ = 2a.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse: Sum of focal distances PF₁ + PF₂ = 2a = 10"
+},
+"Focal radii: Distances from foci are a + ex and a - ex.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Focal radii of ellipse: distances a ± ex from foci"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 9,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 28,
+"template_coverage_after": 0.214,
+"memo_reused": 64,
+"memo_skipped_failed": 28
+},
+"why": {
+"Reflective property: Light from one focus reflects through the other focus.": "Missing reflective light rays from one focus to the other."
+},
+"figplan": {
+"Double-napped right circular cone: generated by rotating line 'm' around vertical axis 'l' at angle α.": "concept",
+"Plane-axis angle β: angle between the intersecting plane and the vertical axis of the cone.": "concept",
+"Circle: Intersection where plane is perpendicular to axis (β = 90°).": "conic",
+"Ellipse: Intersection where α < β < 90°, cutting across one entire nappe.": "conic",
+"Parabola: Intersection where plane is parallel to generator line (β = α).": "conic",
+"Hyperbola: Intersection where plane cuts both nappes (0 ≤ β < α).": "conic",
+"Circle: Set of points in a plane equidistant from a fixed centre point.": "conic",
+"Standard equation: (x - h)² + (y - k)² = r² for centre (h, k) and radius r.": "concept",
+"Equation with origin centre: Simplest form x² + y² = r² where centre is (0,0).": "conic",
+"General form conversion: Complete the square to find centre (-g, -f) and radius.": "concept",
+"Point position: Point (x,y) is inside, on, or outside circle if distance to centre <, =, > r.": "concept",
+"Parabola: Set of points equidistant from a fixed line (directrix) and fixed point (focus).": "conic",
+"Axis of parabola: Line through focus and perpendicular to the directrix.": "conic",
+"Vertex: Point where the parabola intersects its axis of symmetry.": "conic",
+"Standard equation y² = 4ax: Focus at (a, 0), directrix x = -a, vertex origin.": "conic",
+"Derivation of y² = 4ax: Use PF = PB distance formula between (x,y) and focus/directrix.": "conic",
+"Standard equation y² = -4ax: Focus at (-a, 0), directrix x = a, opens left.": "concept",
+"Standard equation x² = 4ay: Focus at (0, a), directrix y = -a, opens upwards.": "conic",
+"Standard equation x² = -4ay: Focus at (0, -a), directrix y = a, opens downwards.": "conic",
+"Symmetry: y² terms indicate x-axis symmetry; x² terms indicate y-axis symmetry.": "conic",
+"Latus rectum: Chord through focus perpendicular to the axis of the parabola.": "conic",
+"Length of latus rectum: Calculated as 4a for all standard parabola forms.": "conic",
+"Latus rectum endpoints (y² = 4ax): Coordinates (a, 2a) and (a, -2a).": "conic",
+"Focal distance: Distance from point P(x, y) to focus F(a, 0) is |x + a|.": "conic",
+"Vertex as midpoint: Vertex O is the midpoint between focus F and directrix point M.": "conic",
+"Opening direction: Determined by the sign of the coefficient of x or y.": "concept",
+"Degenerate parabola: A straight line through focus perpendicular to directrix if focus is on directrix.": "concept",
+"Finding 'a': Determine 'a' by comparing given equation with standard y² = 4ax form.": "concept",
+"Axis of symmetry: Line y=0 for y²=4ax and x=0 for x²=4ay.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49440/index.cnxml",
+"Shifted vertex (h, k): Equation becomes (y - k)² = 4a(x - h).": "fplot",
+"Parametric form: Points on y² = 4ax can be represented as (at², 2at).": "concept",
+"Condition for point P on parabola: Distance to focus equals distance to directrix line.": "conic",
+"Curve extent: y² = 4ax exists only for x ≥ 0 when a > 0.": "graph",
+"Focal chord: Any line segment passing through the focus with endpoints on the parabola.": "conic",
+"Finding equation from point: Substitute (x,y) into x²=4ay or y²=4ax to solve for 'a'.": "concept",
+"Parabolic mirrors: Parallel rays reflect through the focus, used in headlights and antennas.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49440/index.cnxml",
+"Trajectory: Path of a projectile under gravity is a parabola (ignoring air resistance).": "fplot",
+"Latus rectum property: Subtends 90 degrees at the vertex for standard parabolas.": "conic",
+"Ellipse: Set of points where sum of distances from two foci is constant 2a.": "conic",
+"Major axis: The longer line segment passing through both foci, length 2a.": "conic",
+"Minor axis: The shorter segment perpendicular to major axis at centre, length 2b.": "conic",
+"Vertices: The two points where the ellipse intersects the major axis, (±a, 0).": "conic",
+"Foci relation: c² = a² - b² where 2c is distance between foci.": "conic",
+"Eccentricity (e): Ratio c/a, representing the 'flatness' of the ellipse (0 < e < 1).": "conic",
+"Standard equation (Horizontal): x²/a² + y²/b² = 1 where a > b.": "conic",
+"Standard equation (Vertical): x²/b² + y²/a² = 1 where a > b.": "conic",
+"Length of major axis: 2a; length of minor axis: 2b.": "conic",
+"Latus rectum length: Formula 2b²/a for the chord through foci perpendicular to major axis.": "conic",
+"Symmetry: Ellipses are symmetric with respect to both coordinate axes and the origin.": "conic",
+"Ellipse derivation: PF₁ + PF₂ = 2a simplified gives x²/a² + y²/b² = 1.": "conic",
+"Foci coordinates: (±ae, 0) for horizontal ellipse, (0, ±ae) for vertical ellipse.": "conic",
+"Directrix of ellipse: Lines x = ±a/e (horizontal) or y = ±a/e (vertical).": "conic",
+"Parametric coordinates: x = a cos θ, y = b sin θ where θ is eccentric angle.": "concept",
+"Sum of focal distances: For any point on ellipse, PF₁ + PF₂ = 2a.": "conic",
+"Focal radii: Distances from foci are a + ex and a - ex.": "conic",
+"Degenerate ellipse: If a = b, the ellipse becomes a circle with eccentricity 0.": "conic",
+"Centre (h, k): Shifted equation is (x-h)²/a² + (y-k)²/b² = 1.": "fplot",
+"Identifying major axis: The axis under the larger denominator in standard form.": "conic",
+"Area of ellipse: Total area enclosed is πab.": "concept",
+"Kepler’s First Law: Planets travel in elliptical orbits with the Sun at one focus.": "conic",
+"Reflective property: Light from one focus reflects through the other focus.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49438/index.cnxml",
+"Point position: Inside if x₁²/a² + y₁²/b² < 1, outside if > 1.": "concept",
+"Finding equation from vertices: Use vertex (±a, 0) and focus (±c, 0) to find b².": "conic",
+"Semi-major axis: Distance 'a' from the centre to a vertex.": "conic",
+"Concentric ellipses: Ellipses sharing the same centre point.": "concept",
+"Hyperbola: Set of points where absolute difference of distances from two foci is constant 2a.": "conic",
+"Transverse axis: The line segment passing through the foci, length 2a.": "conic",
+"Conjugate axis: The line segment perpendicular to transverse axis at centre, length 2b.": "conic",
+"Hyperbola foci relation: c² = a² + b² where 2c is focal distance.": "conic",
+"Vertices: Intersection points of the hyperbola with the transverse axis, (±a, 0).": "conic",
+"Eccentricity (e): Ratio e = c/a, always greater than 1 for hyperbolas.": "conic",
+"Standard equation (Transverse X): x²/a² - y²/b² = 1, foci on x-axis.": "conic",
+"Standard equation (Transverse Y): y²/a² - x²/b² = 1, foci on y-axis.": "conic",
+"Latus rectum length: Chord through focus perpendicular to transverse axis, length 2b²/a.": "conic",
+"Hyperbola derivation: |PF₁ - PF₂| = 2a simplified gives x²/a² - y²/b² = 1.": "conic",
+"Foci coordinates: (±ae, 0) for transverse axis along x-axis.": "conic",
+"Equilateral hyperbola: Case where a = b, resulting in x² - y² = a².": "conic",
+"Asymptotes: Lines y = ±(b/a)x that the hyperbola branches approach infinitely.": "conic",
+"Non-existence region: No part of x²/a² - y²/b² = 1 lies between x = -a and x = a.": "numline",
+"Symmetry: Hyperbolas are symmetric about both axes and the origin.": "conic",
+"Parametric form: x = a sec θ, y = b tan θ.": "concept",
+"Focal radii: Distances from foci are |ex + a| and |ex - a|.": "conic",
+"Difference of focal distances: For any point, |PF₁ - PF₂| = Length of transverse axis.": "conic",
+"Centre (h, k): Shifted equation is (x-h)²/a² - (y-k)²/b² = 1.": "fplot",
+"Identification: The positive term in the equation determines the transverse axis.": "conic",
+"Conjugate hyperbola: y²/b² - x²/a² = 1 is conjugate to x²/a² - y²/b² = 1.": "conic",
+"Vertices of y²/a² - x²/b² = 1: Located at (0, ±a) on the y-axis.": "conic",
+"Rectangular hyperbola (Advanced): xy = c² is a hyperbola with asymptotes as axes.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53846/index.cnxml",
+"Eccentricity of rectangular hyperbola: Always equal to √2.": "conic",
+"Application: Sonic booms generate hyperbolic shock waves.": "photo:sonic boom",
+"Directrix of hyperbola: Lines x = ±a/e or y = ±a/e.": "conic",
+"Point position: Inside (containing foci) if x₁²/a² - y₁²/b² > 1.": "concept"
+},
+"sp_tried": {
+"Double-napped right circular cone: generated by rotating line 'm' around vertical axis 'l' at angle α.": "b8686be4ed",
+"Plane-axis angle β: angle between the intersecting plane and the vertical axis of the cone.": "b8686be4ed",
+"Standard equation: (x - h)² + (y - k)² = r² for centre (h, k) and radius r.": "b8686be4ed",
+"General form conversion: Complete the square to find centre (-g, -f) and radius.": "b8686be4ed",
+"Point position: Point (x,y) is inside, on, or outside circle if distance to centre <, =, > r.": "b8686be4ed",
+"Standard equation y² = -4ax: Focus at (-a, 0), directrix x = a, opens left.": "b8686be4ed",
+"Opening direction: Determined by the sign of the coefficient of x or y.": "b8686be4ed",
+"Degenerate parabola: A straight line through focus perpendicular to directrix if focus is on directrix.": "b8686be4ed",
+"Finding 'a': Determine 'a' by comparing given equation with standard y² = 4ax form.": "b8686be4ed",
+"Axis of symmetry: Line y=0 for y²=4ax and x=0 for x²=4ay.": "b8686be4ed",
+"Parametric form: Points on y² = 4ax can be represented as (at², 2at).": "b8686be4ed",
+"Finding equation from point: Substitute (x,y) into x²=4ay or y²=4ax to solve for 'a'.": "b8686be4ed",
+"Parabolic mirrors: Parallel rays reflect through the focus, used in headlights and antennas.": "b8686be4ed",
+"Parametric coordinates: x = a cos θ, y = b sin θ where θ is eccentric angle.": "b8686be4ed",
+"Area of ellipse: Total area enclosed is πab.": "b8686be4ed",
+"Reflective property: Light from one focus reflects through the other focus.": "b8686be4ed",
+"Point position: Inside if x₁²/a² + y₁²/b² < 1, outside if > 1.": "b8686be4ed",
+"Concentric ellipses: Ellipses sharing the same centre point.": "b8686be4ed",
+"Parametric form: x = a sec θ, y = b tan θ.": "b8686be4ed",
+"Rectangular hyperbola (Advanced): xy = c² is a hyperbola with asymptotes as axes.": "b8686be4ed",
+"Application: Sonic booms generate hyperbolic shock waves.": "b8686be4ed",
+"Point position: Inside (containing foci) if x₁²/a² - y₁²/b² > 1.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Double-napped right circular cone: generated by rotating line 'm' around vertical axis 'l' at angle α.": null,
+"Plane-axis angle β: angle between the intersecting plane and the vertical axis of the cone.": null,
+"Standard equation: (x - h)² + (y - k)² = r² for centre (h, k) and radius r.": null,
+"General form conversion: Complete the square to find centre (-g, -f) and radius.": null,
+"Point position: Point (x,y) is inside, on, or outside circle if distance to centre <, =, > r.": null,
+"Standard equation y² = -4ax: Focus at (-a, 0), directrix x = a, opens left.": null,
+"Opening direction: Determined by the sign of the coefficient of x or y.": null,
+"Degenerate parabola: A straight line through focus perpendicular to directrix if focus is on directrix.": null,
+"Finding 'a': Determine 'a' by comparing given equation with standard y² = 4ax form.": null,
+"Axis of symmetry: Line y=0 for y²=4ax and x=0 for x²=4ay.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49440/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_03_003n.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_03_003n.jpg",
+"title": "The Parabola. Key features of the parabola This image displays a parabola on a Cartesian coordinate plane, clearly labeling its fundamental geometric elements. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Parametric form: Points on y² = 4ax can be represented as (at², 2at).": null,
+"Finding equation from point: Substitute (x,y) into x²=4ay or y²=4ax to solve for 'a'.": null,
+"Parabolic mirrors: Parallel rays reflect through the focus, used in headlights and antennas.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49440/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_03_014.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_03_014.jpg",
+"title": "The Parabola. Reflecting property of parabolas A parabolic reflector is shown with its Focus labeled. Rays of sunlight parallel to the Axis of Symmetry all boun",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Parametric coordinates: x = a cos θ, y = b sin θ where θ is eccentric angle.": null,
+"Area of ellipse: Total area enclosed is πab.": null,
+"Reflective property: Light from one focus reflects through the other focus.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49438/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_01_015.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_10_01_015.jpg",
+"title": "The Ellipse.  A horizontal ellipse with rays originating at each focus and going through the other focus.",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Point position: Inside if x₁²/a² + y₁²/b² < 1, outside if > 1.": null,
+"Concentric ellipses: Ellipses sharing the same centre point.": null,
+"Parametric form: x = a sec θ, y = b tan θ.": null,
+"Rectangular hyperbola (Advanced): xy = c² is a hyperbola with asymptotes as axes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_11_05_019.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_11_05_019.jpg",
+"title": "Conic Sections. Graph of the equation x y = 1 ; The red lines indicate the rotated axes. Graph of xy = 1, which has asymptotes at the x and y axes. This hyperbo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Application: Sonic booms generate hyperbolic shock waves.": null,
+"Point position: Inside (containing foci) if x₁²/a² - y₁²/b² > 1.": null
+}
+}

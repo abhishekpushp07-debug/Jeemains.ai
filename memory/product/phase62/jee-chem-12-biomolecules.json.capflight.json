@@ -1,0 +1,1188 @@
+{
+"specs": {
+"Quaternary structure: Spatial arrangement of multiple polypeptide subunits relative to each other.": {
+"family": "protein4",
+"highlight": "Quaternary"
+},
+"Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine/Uracil).": {
+"family": "skeletal",
+"smiles": "Nc1ncnc2ncncc12",
+"name": "Adenine (Purine nitrogenous base)"
+},
+"Saccharides classification depends on hydrolysis behavior: monosaccharides, oligosaccharides (2-10 units), and polysaccharides (>10 units).": {
+"family": "flow",
+"steps": [
+"Monosaccharides: Cannot be hydrolyzed",
+"Oligosaccharides: 2-10 monosaccharide units",
+"Polysaccharides: >10 monosaccharide units"
+],
+"caption": "Classification of Carbohydrates by Hydrolysis"
+},
+"Monosaccharides are the simplest units (e.g., glucose, fructose) that cannot be hydrolyzed further.": {
+"family": "skeletal",
+"smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+"name": "Glucose (Monosaccharide)"
+},
+"Aldose vs Ketose: Classified by the presence of an aldehyde or keto functional group.": {
+"family": "skeletal",
+"resonance": [
+"OCC(O)C=O",
+"OCC(=O)CO"
+],
+"name": "Aldose (Glyceraldehyde) and Ketose (Dihydroxyacetone)"
+},
+"Carbonyl group proof: Glucose reacts with hydroxylamine (oxime) and adds HCN (cyanohydrin).": {
+"family": "skeletal",
+"smiles": "C(C(C(C(C(C=NO)O)O)O)O)O",
+"name": "Glucose Oxime (Carbonyl Group Proof)"
+},
+"Aldehyde group proof: Mild oxidation with bromine water yields gluconic acid (6-carbon carboxylic acid).": {
+"family": "skeletal",
+"smiles": "OC(=O)[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO",
+"name": "Gluconic Acid (Aldehyde Group Proof)"
+},
+"Five -OH groups proof: Acetylation with acetic anhydride yields stable glucose pentaacetate.": {
+"family": "skeletal",
+"smiles": "CC(=O)OC[C@H]1OC(OC(C)=O)[C@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O",
+"name": "Glucose Pentaacetate (Five -OH Groups Proof)"
+},
+"Primary alcohol proof: Oxidation with HNO3 yields saccharic acid (a dicarboxylic acid).": {
+"family": "skeletal",
+"smiles": "OC(=O)[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)C(=O)O",
+"name": "Saccharic Acid (Primary Alcohol Proof)"
+},
+"D/L configuration basis: Relative spatial arrangement compared to (+)-glyceraldehyde's penultimate carbon atom.": {
+"family": "skeletal",
+"smiles": "OC[C@@H](O)C=O",
+"name": "(+)-Glyceraldehyde (D-Configuration Basis)"
+},
+"In Fischer projections, 'D' means the -OH group is on the right of the lowest chiral carbon.": {
+"family": "skeletal",
+"smiles": "O=C[C@@H](O)[C@H](O)[C@@H](O)[C@@H](O)CO",
+"name": "D-Glucose (Fischer Projection)"
+},
+"Anomers: Two cyclic hemiacetal forms (alpha and beta) differing only in C1 configuration.": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+"name": "Alpha-D-Glucopyranose Anomer"
+},
+"Pyranose structure: Six-membered ring (5 carbons, 1 oxygen) resembling pyran.": {
+"family": "skeletal",
+"smiles": "C1=CC=COC=C1",
+"name": "Pyran (Basic six-membered ring structure)"
+},
+"Haworth structures: Representing the cyclic 3D arrangement of glucose anomers.": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+"name": "Beta-D-Glucopyranose (Haworth structure)"
+},
+"Fructose is a ketohexose, also called fruit sugar, naturally occurring as the D(-)-isomer.": {
+"family": "skeletal",
+"smiles": "OCC(=O)[C@H](O)[C@@H](O)[C@@H](O)CO",
+"name": "D-(-)-Fructose (Ketohexose)"
+},
+"Furanose structure: Five-membered ring (4 carbons, 1 oxygen) resembling furan, typical for fructose.": {
+"family": "skeletal",
+"smiles": "C1=COC=C1",
+"name": "Furan (Basic five-membered ring structure)"
+},
+"Glycosidic linkage: Oxide linkage between two monosaccharide units through loss of water.": {
+"family": "skeletal",
+"smiles": "C1OC(CO)C(O)C(O)C1OC2C(CO)OC(O)C(O)C2O",
+"name": "Generic Glycosidic Linkage"
+},
+"Sucrose (C12H22O11): Non-reducing sugar; alpha-D-glucose (C1) linked to beta-D-fructose (C2).": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@@H](O[C@]2(CO)O[C@@H](CO)[C@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+"name": "Sucrose (Alpha-1, Beta-2 Linkage)"
+},
+"Inversion of sugar: Sucrose (dextro) hydrolyzes to glucose (+) and fructose (-), becoming laevorotatory.": {
+"family": "graph",
+"x": {
+"label": "Time",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Specific Rotation [α]",
+"min": -30,
+"max": 70
+},
+"curves": [
+{
+"fn": "66.5*exp(-x) - 19.9*(1-exp(-x))",
+"label": "Inversion: +66.5 to -19.9"
+}
+],
+"caption": "Inversion of Sugar: Specific Rotation vs Time"
+},
+"Optical activity: All alpha-amino acids except glycine (R=H) are optically active.": {
+"family": "skeletal",
+"smiles": "NCC(=O)O",
+"name": "Glycine (Optically Inactive Amino Acid)"
+},
+"L-configuration: Most naturally occurring amino acids have the -NH2 group on the left.": {
+"family": "skeletal",
+"smiles": "N[C@@H](C)C(=O)O",
+"name": "L-Alanine (NH2 on the left)"
+},
+"Peptide linkage: Amide bond (-CO-NH-) formed between -COOH and -NH2 of amino acids.": {
+"family": "skeletal",
+"smiles": "CC(=O)NCC(=O)O",
+"name": "Peptide Linkage (Amide Bond)"
+},
+"Insulin exception: A protein with only 51 amino acids but well-defined conformation.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CC1=CNC=N1)C(=O)N[C@@H](CC2=CC=CC=C2)C(=O)O",
+"name": "Insulin Peptide Fragment (His-Phe)"
+},
+"Alpha-helix: Right-handed screw stabilized by H-bonds between -NH and C=O of 4th residue.": {
+"family": "protein4",
+"highlight": "Secondary",
+"caption": "Alpha-Helix stabilized by Intramolecular H-bonds"
+},
+"Enzymes are highly specific biocatalysts; almost all are globular proteins.": {
+"family": "enzyme",
+"kind": "mm",
+"km": 2,
+"vmax": 10,
+"caption": "Michaelis-Menten Kinetics of Biocatalysts"
+},
+"Water-soluble vitamins: B-complex and C; excreted in urine, must be supplied regularly.": {
+"family": "flow",
+"steps": [
+"Vitamin B-complex",
+"Vitamin C"
+],
+"caption": "Water-Soluble Vitamins (Regular Supply Needed)"
+},
+"Nucleic acids are polynucleotides; the two main types are DNA and RNA.": {
+"family": "dnapair",
+"seq": "ATGCCG",
+"caption": "Polynucleotide Chain (DNA Segment)"
+},
+"Chemical components: Pentose sugar, nitrogenous heterocyclic base, and phosphoric acid.": {
+"family": "skeletal",
+"smiles": "C1(C(C(C(O1)COP(=O)(O)O)O)O)N2C=NC3=C2N=CN=C3N",
+"name": "Nucleotide (Sugar + Base + Phosphate)"
+},
+"Sugars: DNA contains beta-D-2-deoxyribose; RNA contains beta-D-ribose.": {
+"family": "skeletal",
+"resonance": [
+"OC[C@H]1O[C@H](O)[C@H](O)[C@@H]1O",
+"OC[C@H]1O[C@H](O)C[C@@H]1O"
+],
+"name": "Ribose vs 2-Deoxyribose"
+},
+"DNA vs RNA bases: DNA has Thymine (T); RNA has Uracil (U) instead.": {
+"family": "skeletal",
+"resonance": [
+"CC1=CNC(=O)NC1=O",
+"O=C1NC=CC(=O)N1"
+],
+"name": "Thymine (DNA) vs Uracil (RNA)"
+},
+"Nucleoside: Unit formed by base attachment to 1' position of the pentose sugar.": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@H](N2C=NC3=C(N)N=CN=C23)[C@H](O)[C@@H]1O",
+"name": "Nucleoside (Adenosine)"
+},
+"Nucleotide: Formed when phosphoric acid is linked to the 5' position of a nucleoside.": {
+"family": "skeletal",
+"smiles": "NC1=NC=NC2=C1N=CN2[C@@H]3O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]3O",
+"name": "Nucleotide (Adenosine Monophosphate)"
+},
+"Biological functions: DNA stores genetic info; RNA molecules (m, r, t-RNA) synthesize proteins.": {
+"family": "flow",
+"steps": [
+"DNA: Genetic Storage",
+"mRNA: Transcription",
+"Proteins: Translation"
+],
+"caption": "Biological Information Flow"
+},
+"Steroid hormones: Include estrogens, androgens, and adrenal cortex hormones (e.g., cortisol).": {
+"family": "skeletal",
+"smiles": "CC12CCC3C(C1CCC2=O)CCC4=CC(=O)CCC34",
+"name": "Androstenedione (Steroid Hormone Backbone)"
+},
+"Amino acid derivatives: Epinephrine and norepinephrine mediate external stimuli responses.": {
+"family": "skeletal",
+"smiles": "CNC[C@H](O)C1=CC(O)=C(O)C=C1",
+"name": "Epinephrine (Adrenaline)"
+},
+"Blood glucose balance: Insulin lowers glucose; glucagon raises it.": {
+"family": "graph",
+"x": {
+"label": "Time (hr)",
+"min": 0,
+"max": 12
+},
+"y": {
+"label": "Glucose (mg/dL)",
+"min": 50,
+"max": 150
+},
+"curves": [
+{
+"fn": "90 + 30*sin(x-1.5)*exp(-0.2*x)",
+"label": "Blood Glucose Level"
+}
+],
+"caption": "Homeostatic Regulation of Blood Glucose"
+},
+"Carbohydrates are optically active polyhydroxy aldehydes or ketones, or compounds that yield them on hydrolysis.": {
+"family": "skeletal",
+"smiles": "OC[C@@H](O)C=O",
+"name": "D-glyceraldehyde",
+"caption": "D-glyceraldehyde: A polyhydroxy aldehyde"
+},
+"Zwitter ion: Dipolar ion formed by internal proton transfer; neutral but carries charges.": {
+"family": "skeletal",
+"resonance": [
+"[NH3+]CC(=O)[O-]"
+],
+"name": "Zwitterion (Glycine)",
+"caption": "Zwitterionic form of glycine"
+},
+"Tertiary structure: Overall 3D folding of polypeptide chains, determining fibrous or globular shape.": {
+"family": "protein4",
+"highlight": "Tertiary",
+"caption": "Tertiary structure: Overall 3D folding of the chain"
+},
+"Denaturation: Loss of biological activity due to physical/chemical changes (temp, pH).": {
+"family": "flow",
+"steps": [
+"Native Protein",
+"Heat / pH change",
+"Uncoiled chain (Denatured)"
+],
+"caption": "Process of protein denaturation"
+},
+"Efficiency: Enzymes speed up reactions by lowering the activation energy barrier.": {
+"family": "graph",
+"x": {
+"label": "Reaction Coordinate",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "5*exp(-(x-2.5)**2) + 2",
+"label": "Uncatalyzed"
+},
+{
+"fn": "3*exp(-(x-2.5)**2) + 2",
+"label": "Enzyme Catalyzed"
+}
+],
+"caption": "Enzymes lower the activation energy barrier"
+},
+"DNA Double Helix: Two complementary strands wound together, stabilized by base H-bonding.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "DNA Double Helix with complementary strands"
+},
+"Thyroxine: Iodinated tyrosine derivative; low levels cause hypothyroidism (lethargy, obesity).": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1cc(I)c(Oc2cc(I)c(O)c(I)c2)c(I)c1)C(O)=O",
+"name": "Thyroxine (T4)",
+"caption": "Thyroxine: An iodinated tyrosine derivative"
+},
+"Testosterone: Major male hormone for secondary sex characteristics (voice, hair).": {
+"family": "skeletal",
+"smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C",
+"name": "Testosterone",
+"caption": "Chemical structure of testosterone"
+},
+"Amylose: Water-soluble, linear polymer of alpha-D-glucose with C1-C4 linkages (15-20%).": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@H](O[C@@H]2[C@@H](CO)O[C@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@H]1O",
+"name": "Amylose fragment",
+"caption": "Amylose: Linear polymer with alpha-C1-C4 linkages"
+},
+"Amylopectin: Water-insoluble, branched polymer; C1-C4 linear and C1-C6 branch linkages (80-85%).": {
+"family": "skeletal",
+"smiles": "OCC1OC(O)C(O)C(O)C1OC2OC(CO)C(O)C(O)C2O",
+"name": "Amylopectin fragment",
+"caption": "Amylopectin: Branched polymer with C1-C4 and C1-C6 links"
+},
+"Cellulose: Straight chain beta-D-glucose polymer with C1-C4 linkages; structural component of cell walls.": {
+"family": "skeletal",
+"smiles": "O[C@H]1[C@@H](O)[C@H](O[C@@H]2[C@@H](CO)O[C@H](O)[C@H](O)[C@H]2O)[C@@H](CO)OC1O",
+"name": "Cellulose fragment",
+"caption": "Cellulose: beta-D-glucose polymer with C1-C4 linkages"
+},
+"Glycogen: Animal starch; highly branched structure similar to amylopectin, stored in liver/muscles.": {
+"family": "skeletal",
+"smiles": "OCC1OC(O)C(O)C(O)C1OC2OC(CO)C(O)C(O)C2O",
+"name": "Glycogen fragment",
+"caption": "Glycogen: Highly branched animal starch"
+},
+"Alpha-amino acids: Molecules containing both -NH2 and -COOH groups on the same carbon.": {
+"family": "skeletal",
+"smiles": "NCC(O)=O",
+"name": "alpha-amino acid",
+"caption": "Alpha-amino acid: -NH2 and -COOH on the same carbon"
+},
+"Effect of denaturation: 2°, 3°, and 4° structures are destroyed, but 1° structure remains intact.": {
+"family": "flow",
+"steps": [
+"Native Protein (Folded)",
+"Denaturation (Heat/pH)",
+"Unfolded Protein (1° intact)"
+],
+"caption": "Loss of higher-order structure during denaturation"
+},
+"Renaturation: Some proteins regain activity if denaturing conditions are slowly reversed (limited cases).": {
+"family": "flow",
+"steps": [
+"Denatured Protein",
+"Slow Cooling/pI Adjustment",
+"Native Protein Activity"
+],
+"caption": "Renaturation: Reversing denaturation conditions"
+},
+"Phosphodiester linkage: Joins nucleotides between 5' and 3' carbon atoms of sugars.": {
+"family": "skeletal",
+"smiles": "COP(=O)(O)OCC",
+"name": "Phosphodiester bond",
+"caption": "Phosphodiester linkage between 5' and 3' sugar carbons"
+},
+"Complementary base pairing: A=T (2 H-bonds) and G≡C (3 H-bonds) in DNA.": {
+"family": "dnapair",
+"seq": "ATGC",
+"caption": "Complementary base pairing: A=T and G-C bonds"
+},
+"Hormones: Intercellular messengers produced by endocrine glands, transported via blood.": {
+"family": "flow",
+"steps": [
+"Endocrine Gland",
+"Bloodstream",
+"Target Organs"
+],
+"caption": "Transport of hormones as intercellular messengers"
+}
+},
+"report": {
+"template_planned": 60,
+"spec_written": 60,
+"code_ok": 51,
+"judged_ok": 55,
+"ideas": 90,
+"template_coverage_after": 0.598,
+"memo_reused": 2,
+"second_pass_added": 19,
+"memo_skipped_failed": 68
+},
+"why": {
+"Molecular formula C6H12O6 and straight chain proof: Prolonged heating with HI yields n-hexane.": "Formula for n-hexane is C6H14, not C6H12O6",
+"Globular proteins: Chains coil into spherical shapes; water-soluble (e.g., insulin, albumin).": "Uses generic template instead of globular protein visualization.",
+"Primary structure: The specific sequence of amino acids in a polypeptide chain.": "Uses generic protein structure template instead of sequence.",
+"Secondary structure: Regular folding of the backbone (alpha-helix, beta-pleated) via H-bonding.": "Uses generic template instead of alpha-helix/beta-sheet visualization.",
+"Phosphodiester linkage: Joins nucleotides between 5' and 3' carbon atoms of sugars.": "Incorrect formula and fragment structure for phosphodiester linkage.",
+"DNA Double Helix: Two complementary strands wound together, stabilized by base H-bonding.": "Duplicated diagram and text from tile 51.",
+"Complementary base pairing: A=T (2 H-bonds) and G≡C (3 H-bonds) in DNA.": "Incorrect number of hydrogen bonds listed (20 instead of 10).",
+"Polypeptide hormones: Include insulin (blood sugar regulator) and endorphins.": "Structure does not depict insulin or endorphin polypeptide hormone.",
+"Beta-pleated sheet: Polypeptide chains stretched side-by-side, held by intermolecular H-bonds.": "Uses generic template instead of beta-sheet visualization."
+},
+"figplan": {
+"Carbohydrates are optically active polyhydroxy aldehydes or ketones, or compounds that yield them on hydrolysis.": "skeletal",
+"Saccharides classification depends on hydrolysis behavior: monosaccharides, oligosaccharides (2-10 units), and polysaccharides (>10 units).": "flow",
+"Monosaccharides are the simplest units (e.g., glucose, fructose) that cannot be hydrolyzed further.": "skeletal",
+"Oligosaccharides like sucrose and maltose yield a fixed small number of monosaccharide units on hydrolysis.": "web:https://commons.wikimedia.org/wiki/File:Saccharose2.svg",
+"Polysaccharides are non-sugars (not sweet) that yield a large number of monosaccharide units.": "web:https://chem.libretexts.org/Courses/can/CHEM_232_-_Organic_Chemistry_II_(Puenzo)/11%3A_Biomolecules_-_Carbohydrates/11.09%3A_Polysaccharides_and_Their_Synthesis",
+"Reducing sugars reduce Fehling’s or Tollens’ reagent; all monosaccharides (aldoses and ketoses) are reducing.": "web:https://commons.wikimedia.org/wiki/File:D-glucose_lineal.svg",
+"Non-reducing sugars, like sucrose, have glycosidic linkages involving the aldehydic or ketonic groups.": "web:https://commons.wikimedia.org/wiki/File:Sucrose_molecule.svg",
+"Aldose vs Ketose: Classified by the presence of an aldehyde or keto functional group.": "skeletal",
+"Glucose prep from sucrose: Boiling with dilute HCl or H2SO4 in alcoholic solution.": "concept",
+"Commercial glucose prep: Starch hydrolysis at 393 K, 2-3 atm with dilute H2SO4.": "concept",
+"Molecular formula C6H12O6 and straight chain proof: Prolonged heating with HI yields n-hexane.": "web:https://commons.wikimedia.org/wiki/File:D-glucose_chain_%28Fischer%29.svg",
+"Carbonyl group proof: Glucose reacts with hydroxylamine (oxime) and adds HCN (cyanohydrin).": "skeletal",
+"Aldehyde group proof: Mild oxidation with bromine water yields gluconic acid (6-carbon carboxylic acid).": "skeletal",
+"Five -OH groups proof: Acetylation with acetic anhydride yields stable glucose pentaacetate.": "skeletal",
+"Primary alcohol proof: Oxidation with HNO3 yields saccharic acid (a dicarboxylic acid).": "skeletal",
+"D/L configuration basis: Relative spatial arrangement compared to (+)-glyceraldehyde's penultimate carbon atom.": "skeletal",
+"In Fischer projections, 'D' means the -OH group is on the right of the lowest chiral carbon.": "skeletal",
+"The (+) and (-) signs represent dextrorotatory and laevorotatory nature, regardless of D/L configuration.": "web:https://chem.libretexts.org/Ancillary_Materials/Reference/Organic_Chemistry_Glossary/Dextrorotatory",
+"Glucose open-chain fails to explain: Absence of Schiff’s test and 2,4-DNP test reactions.": "concept",
+"Glucose open-chain fails to explain: The pentaacetate does not react with hydroxylamine (no free -CHO).": "concept",
+"Anomers: Two cyclic hemiacetal forms (alpha and beta) differing only in C1 configuration.": "skeletal",
+"Pyranose structure: Six-membered ring (5 carbons, 1 oxygen) resembling pyran.": "skeletal",
+"Haworth structures: Representing the cyclic 3D arrangement of glucose anomers.": "skeletal",
+"Fructose is a ketohexose, also called fruit sugar, naturally occurring as the D(-)-isomer.": "skeletal",
+"Furanose structure: Five-membered ring (4 carbons, 1 oxygen) resembling furan, typical for fructose.": "skeletal",
+"Glycosidic linkage: Oxide linkage between two monosaccharide units through loss of water.": "skeletal",
+"Sucrose (C12H22O11): Non-reducing sugar; alpha-D-glucose (C1) linked to beta-D-fructose (C2).": "skeletal",
+"Inversion of sugar: Sucrose (dextro) hydrolyzes to glucose (+) and fructose (-), becoming laevorotatory.": "graph",
+"Maltose: Reducing sugar; two alpha-D-glucose units linked by C1-C4 glycosidic bond.": "web:https://commons.wikimedia.org/wiki/File:Maltose_is_a_reducing_sugar.jpg",
+"Lactose (Milk sugar): Reducing sugar; beta-D-galactose and beta-D-glucose linked by C1-C4 bond.": "web:https://commons.wikimedia.org/wiki/File:Beta-D-Lactose.svg",
+"Starch: Main storage polysaccharide of plants; consists of amylose and amylopectin.": "web:https://commons.wikimedia.org/wiki/File:Amylopektin_Sessel.svg",
+"Amylose: Water-soluble, linear polymer of alpha-D-glucose with C1-C4 linkages (15-20%).": "skeletal",
+"Amylopectin: Water-insoluble, branched polymer; C1-C4 linear and C1-C6 branch linkages (80-85%).": "skeletal",
+"Cellulose: Straight chain beta-D-glucose polymer with C1-C4 linkages; structural component of cell walls.": "skeletal",
+"Glycogen: Animal starch; highly branched structure similar to amylopectin, stored in liver/muscles.": "skeletal",
+"Biological importance: Carbohydrates serve as primary energy sources and structural materials (cellulose/chitin).": "concept",
+"Alpha-amino acids: Molecules containing both -NH2 and -COOH groups on the same carbon.": "skeletal",
+"Essential amino acids: Cannot be synthesized by the body; must be obtained via diet.": "concept",
+"Zwitter ion: Dipolar ion formed by internal proton transfer; neutral but carries charges.": "skeletal",
+"Amphoteric nature: Amino acids react with both acids and bases due to zwitterionic form.": "web:https://chem.libretexts.org/Courses/can/CHEM_410%3A_Chemistry_for_Health_Science/12%3A_Amino_Acids_Proteins_and_Enzymes_-_An_Introduction/12.02%3A_Structures_of_Amino_Acids",
+"Optical activity: All alpha-amino acids except glycine (R=H) are optically active.": "skeletal",
+"L-configuration: Most naturally occurring amino acids have the -NH2 group on the left.": "skeletal",
+"Peptide linkage: Amide bond (-CO-NH-) formed between -COOH and -NH2 of amino acids.": "skeletal",
+"Polypeptides vs Proteins: Distinction is arbitrary; proteins typically >100 amino acids or mass >10,000u.": "concept",
+"Insulin exception: A protein with only 51 amino acids but well-defined conformation.": "skeletal",
+"Fibrous proteins: Parallel polypeptide chains held by H and disulphide bonds; water-insoluble.": "concept",
+"Globular proteins: Chains coil into spherical shapes; water-soluble (e.g., insulin, albumin).": "concept",
+"Primary structure: The specific sequence of amino acids in a polypeptide chain.": "concept",
+"Secondary structure: Regular folding of the backbone (alpha-helix, beta-pleated) via H-bonding.": "concept",
+"Alpha-helix: Right-handed screw stabilized by H-bonds between -NH and C=O of 4th residue.": "protein4",
+"Beta-pleated sheet: Polypeptide chains stretched side-by-side, held by intermolecular H-bonds.": "concept",
+"Tertiary structure: Overall 3D folding of polypeptide chains, determining fibrous or globular shape.": "protein4",
+"Quaternary structure: Spatial arrangement of multiple polypeptide subunits relative to each other.": "protein4",
+"Stabilizing forces in 3° structure: H-bonds, disulphide linkages, van der Waals, electrostatic forces.": "concept",
+"Denaturation: Loss of biological activity due to physical/chemical changes (temp, pH).": "flow",
+"Effect of denaturation: 2°, 3°, and 4° structures are destroyed, but 1° structure remains intact.": "flow",
+"Renaturation: Some proteins regain activity if denaturing conditions are slowly reversed (limited cases).": "flow",
+"Isoelectric point (pI): pH where amino acid has no net charge and doesn't migrate in electric field.": "concept",
+"Enzymes are highly specific biocatalysts; almost all are globular proteins.": "enzyme",
+"Efficiency: Enzymes speed up reactions by lowering the activation energy barrier.": "graph",
+"Specificity: One enzyme typically catalyzes only one specific reaction or class of reactions.": "concept",
+"Vitamins are accessory food factors required in small amounts for normal metabolic functions.": "photo:vitamin pills",
+"Fat-soluble vitamins: A, D, E, and K; stored in liver and adipose tissues.": "concept",
+"Water-soluble vitamins: B-complex and C; excreted in urine, must be supplied regularly.": "flow",
+"Vitamin B12 exception: The only water-soluble vitamin that can be stored in the body.": "concept",
+"Vitamin C (Ascorbic acid): Found in citrus; deficiency leads to scurvy (bleeding gums).": "photo:citrus fruits",
+"Vitamin D: Synthesized via sunlight; deficiency leads to rickets (children) or osteomalacia (adults).": "concept",
+"Vitamin K: Essential for blood coagulation; deficiency increases blood clotting time.": "concept",
+"Nucleic acids are polynucleotides; the two main types are DNA and RNA.": "dnapair",
+"Chemical components: Pentose sugar, nitrogenous heterocyclic base, and phosphoric acid.": "skeletal",
+"Sugars: DNA contains beta-D-2-deoxyribose; RNA contains beta-D-ribose.": "skeletal",
+"Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine/Uracil).": "skeletal",
+"DNA vs RNA bases: DNA has Thymine (T); RNA has Uracil (U) instead.": "skeletal",
+"Nucleoside: Unit formed by base attachment to 1' position of the pentose sugar.": "skeletal",
+"Nucleotide: Formed when phosphoric acid is linked to the 5' position of a nucleoside.": "skeletal",
+"Phosphodiester linkage: Joins nucleotides between 5' and 3' carbon atoms of sugars.": "skeletal",
+"DNA Double Helix: Two complementary strands wound together, stabilized by base H-bonding.": "dnapair",
+"Complementary base pairing: A=T (2 H-bonds) and G≡C (3 H-bonds) in DNA.": "dnapair",
+"Biological functions: DNA stores genetic info; RNA molecules (m, r, t-RNA) synthesize proteins.": "flow",
+"Hormones: Intercellular messengers produced by endocrine glands, transported via blood.": "flow",
+"Steroid hormones: Include estrogens, androgens, and adrenal cortex hormones (e.g., cortisol).": "skeletal",
+"Polypeptide hormones: Include insulin (blood sugar regulator) and endorphins.": "concept",
+"Amino acid derivatives: Epinephrine and norepinephrine mediate external stimuli responses.": "skeletal",
+"Blood glucose balance: Insulin lowers glucose; glucagon raises it.": "graph",
+"Thyroxine: Iodinated tyrosine derivative; low levels cause hypothyroidism (lethargy, obesity).": "skeletal",
+"Adrenal cortex roles: Glucocorticoids (carbohydrate metabolism) and mineralocorticoids (salt/water balance).": "concept",
+"Addison's disease: Result of adrenal cortex malfunction; fatal without hormone replacement.": "concept",
+"Testosterone: Major male hormone for secondary sex characteristics (voice, hair).": "skeletal",
+"Estradiol and Progesterone: Female hormones for menstrual cycle and pregnancy preparation.": "concept",
+"Hydrolysis of Sucrose yields equal amounts of D(+)-glucose and D(-)-fructose.": "concept",
+"Hydrolysis of Lactose yields beta-D-galactose and beta-D-glucose.": "concept",
+"Hydrolysis of Starch or Cellulose yields n units of D-glucose.": "concept",
+"Carbohydrates: optically active polyhydroxy aldehydes, ketones, or substances yielding these units upon hydrolysis.": "web:https://chem.libretexts.org/Courses/Matanuska-Susitna_College/MatSu_College-CHEM_A104_Introduction_to_Organic_and_Biochemistry/16%3A_Carbohydrates/16.02%3A_Carbohydrates",
+"Reducing sugars: carbohydrates reducing Fehling's or Tollens' reagents; all monosaccharides belong to this class.": "web:https://commons.wikimedia.org/wiki/File:D-glucose_lineal.svg",
+"D(+) Glucose: 'D' denotes configuration relative to glyceraldehyde; '(+)' denotes dextrorotatory optical activity.": "web:https://commons.wikimedia.org/wiki/File:D-glucose_chain_%28Fischer%29.svg",
+"Maltose: reducing disaccharide composed of two alpha-D-glucose units linked by a C1-C4 glycosidic bond.": "web:https://commons.wikimedia.org/wiki/File:Maltose2.svg",
+"Lactose (Milk Sugar): reducing disaccharide composed of beta-D-galactose and beta-D-glucose linked by C1-C4 bond.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68847/index.cnxml",
+"Amino acids: compounds containing both amino (-NH2) and carboxyl (-COOH) functional groups.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"Globular proteins: polypeptide chains folded into spherical shapes; usually water-soluble (e.g., insulin, albumin).": "web:https://commons.wikimedia.org/wiki/File:1GZX_Haemoglobin.png",
+"Tertiary structure: overall folding of the polypeptide chain into a three-dimensional shape (fibrous or globular).": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"Quaternary structure: spatial arrangement of two or more polypeptide chains (subunits) relative to each other.": "web:https://commons.wikimedia.org/wiki/File:Quaternary_structure_of_proteins.png",
+"Naming: enzymes are generally named by adding the suffix '-ase' to the substrate's name.": "web:https://commons.wikimedia.org/wiki/File:Enzymes_Lock_and_Key.png",
+"Invertase: enzyme that catalyzes the hydrolysis of sucrose into glucose and fructose.": "web:https://commons.wikimedia.org/wiki/File:%28%2B%29-sucrose.svg",
+"Pepsin: a digestive enzyme that breaks down proteins into peptides in the stomach.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"Prosthetic groups: non-protein components required by some enzymes for their catalytic function.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"Vitamin A (Retinol): deficiency causes xerophthalmia (hardening of cornea) and night blindness.": "web:https://commons.wikimedia.org/wiki/File:All-trans-Retinol.svg",
+"Vitamin B2 (Riboflavin): deficiency causes cheilosis (fissuring at mouth corners) and digestive disorders.": "web:https://commons.wikimedia.org/wiki/File:Riboflavin_v2.svg",
+"Vitamin B6 (Pyridoxine): its deficiency in the diet can lead to convulsions.": "web:https://commons.wikimedia.org/wiki/File:Pyridoxal2.svg",
+"Vitamin C (Ascorbic acid): found in citrus fruits; deficiency causes scurvy (bleeding gums).": "web:https://commons.wikimedia.org/wiki/File:L-Ascorbic_acid.svg",
+"Vitamin D: produced by skin exposure to sunlight; deficiency causes rickets and osteomalacia.": "web:https://commons.wikimedia.org/wiki/File:Cholecalciferol2.svg",
+"Nomenclature: named 'vitamine' (vital amine) originally, 'e' dropped when many were found non-amines.": "web:https://commons.wikimedia.org/wiki/File:J._C._Drummond%2C_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_%28Vitamins%29%2C_1920.png",
+"Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine, Uracil).": "web:https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"DNA vs RNA bases: DNA contains Thymine (T); RNA contains Uracil (U) instead.": "web:https://commons.wikimedia.org/wiki/File:Difference_DNA_RNA-EN.svg",
+"Nitrogenous Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine, Uracil).": "web:https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"Carbohydrates: Optically active polyhydroxy aldehydes or ketones, or substances yielding them on hydrolysis.": "web:https://chem.libretexts.org/Courses/Matanuska-Susitna_College/MatSu_College-CHEM_A104_Introduction_to_Organic_and_Biochemistry/16%3A_Carbohydrates/16.02%3A_Carbohydrates",
+"Reducing Sugars: Carbohydrates reducing Fehling’s or Tollens’ reagent; all monosaccharides are reducing.": "web:https://commons.wikimedia.org/wiki/File:Maltose_Gleichgewicht.svg",
+"Monosaccharide naming: Based on carbon count and functional group (Aldohexose for glucose).": "web:https://commons.wikimedia.org/wiki/File:DL-Glucose.svg",
+"Optical Rotation (+/-): Glucose is dextrorotatory, denoted as (+), independent of D/L configuration.": "web:https://commons.wikimedia.org/wiki/File:Polarimeter_%28Optical_rotation%29.svg"
+},
+"sp_tried": {
+"Carbohydrates: Optically active polyhydroxy aldehydes or ketones, or substances yielding them on hydrolysis.": "eddb83565d",
+"Oligosaccharides: Yield 2 to 10 monosaccharide units on hydrolysis (e.g., sucrose, maltose).": "eddb83565d",
+"Polysaccharides: Yield large number of monosaccharide units; non-sugars (e.g., starch, cellulose, glycogen).": "eddb83565d",
+"Reducing Sugars: Carbohydrates reducing Fehling’s or Tollens’ reagent; all monosaccharides are reducing.": "eddb83565d",
+"Monosaccharide naming: Based on carbon count and functional group (Aldohexose for glucose).": "eddb83565d",
+"Glucose Prep (Sucrose): Boiling sucrose with dilute HCl/H2SO4 in alcoholic solution yields glucose/fructose.": "eddb83565d",
+"Glucose Prep (Commercial): Starch hydrolysis at 393 K and 2-3 atm pressure.": "eddb83565d",
+"Carbonyl Group Evidence: Glucose reacts with hydroxylamine (oxime) and adds HCN (cyanohydrin).": "eddb83565d",
+"Five Hydroxyl Groups: Acetylation with acetic anhydride yields glucose pentaacetate, suggesting separate carbon attachments.": "eddb83565d",
+"D/L Configuration: Based on relative position of -OH on the lowest asymmetric carbon (Glyceraldehyde reference).": "eddb83565d",
+"Optical Rotation (+/-): Glucose is dextrorotatory, denoted as (+), independent of D/L configuration.": "eddb83565d",
+"Glycosidic Linkage: Oxide linkage connecting two monosaccharide units by losing a water molecule.": "eddb83565d",
+"Lactose Structure: Reducing sugar in milk; β-D-galactose and β-D-glucose linked at C1-C4.": "eddb83565d",
+"Starch Composition: Polymeric mixture of Amylose (15-20%) and Amylopectin (80-85%).": "eddb83565d",
+"Amylose: Water soluble, long unbranched chain of α-D-glucose with C1-C4 linkages.": "eddb83565d",
+"Amylopectin: Water insoluble, branched polymer; C1-C4 linear linkages and C1-C6 branch points.": "eddb83565d",
+"Cellulose: Linear β-D-glucose polymer (C1-C4); most abundant organic compound; plant cell wall structural.": "eddb83565d",
+"Glycogen: Highly branched animal storage carbohydrate; stored in liver, muscles, and brain.": "eddb83565d",
+"Essential Amino Acids: Cannot be synthesised in body; must be obtained via diet (e.g., Valine).": "eddb83565d",
+"Acidic/Basic Classification: Based on relative number of -NH2 vs -COOH groups in side chain.": "eddb83565d",
+"Zwitterion Formation: Dipolar ion where carboxyl loses H+ to amino group; amphoteric behavior.": "eddb83565d",
+"Peptide Bond: Amide linkage -CO-NH- formed between C-terminal of one and N-terminal of another.": "eddb83565d",
+"Polypeptides vs Proteins: Polypeptides >10 residues; Proteins usually >100 residues (Insulin is a 51-residue exception).": "eddb83565d",
+"Fibrous Proteins: Parallel polypeptide chains; H-bonds/disulfide links; water-insoluble (e.g., Keratin, Myosin).": "eddb83565d",
+"Globular Proteins: Spherical coiling of chains; water-soluble (e.g., Insulin, Albumin).": "eddb83565d",
+"Primary Structure: Specific sequence of amino acid residues; defines identity of the protein.": "eddb83565d",
+"Secondary Structure - α-Helix: Right-handed screw stabilized by intramolecular H-bonds between N-H and C=O.": "eddb83565d",
+"Secondary Structure - β-Sheet: Polypeptide chains stretched side-by-side; held by intermolecular H-bonds.": "eddb83565d",
+"Biocatalysts: Enzymes are globular proteins that catalyse specific biochemical reactions with high efficiency.": "eddb83565d",
+"Selectivity: Enzymes catalyze only one specific reaction for one specific substrate.": "eddb83565d",
+"Active Site: Specific region on enzyme where substrate molecules bind and undergo reaction.": "eddb83565d",
+"Lock and Key Model: Substrate fits precisely into the pre-shaped active site of enzyme.": "eddb83565d",
+"Induced Fit: Active site undergoes conformational change to bind the substrate more tightly.": "eddb83565d",
+"Co-enzymes: Non-protein organic molecules required by some enzymes for catalytic activity.": "eddb83565d",
+"Cofactors/Activators: Inorganic metal ions (e.g., Na+, Zn2+) that enhance enzyme activity.": "eddb83565d",
+"Feedback Inhibition: End-product of a metabolic pathway inhibits an enzyme early in the sequence.": "eddb83565d",
+"Nomenclature: Generally named by adding suffix '-ase' to the substrate (e.g., Maltase for Maltose).": "eddb83565d",
+"Biomedical Role: Enzyme deficiencies lead to metabolic disorders (e.g., Urease for urea hydrolysis).": "eddb83565d",
+"Vitamins: Essential organic compounds required in small diet amounts for normal metabolic functions.": "eddb83565d",
+"Etymology: Named from 'Vital Amine'; 'e' was dropped as most lack amino groups.": "eddb83565d",
+"Fat Soluble Vitamins: A, D, E, K; stored in liver and adipose tissues; water-insoluble.": "eddb83565d",
+"Water Soluble Vitamins: B-complex and C; excreted in urine; require regular dietary supply.": "eddb83565d",
+"Vitamin B12 Exception: The only water-soluble vitamin that can be stored in the body.": "eddb83565d",
+"Vitamin B1 (Thiamine): Found in yeast/milk; deficiency causes Beri-beri (loss of appetite).": "eddb83565d",
+"Vitamin B2 (Riboflavin): Found in milk/egg white; deficiency causes Cheilosis (fissured lips).": "eddb83565d",
+"Vitamin B6 (Pyridoxine): Found in yeast/cereals; deficiency leads to convulsions.": "eddb83565d",
+"Vitamin B12: Found in meat/fish/curd; deficiency causes Pernicious anaemia (RBC hemoglobin deficiency).": "eddb83565d",
+"Vitamin D: Sourced from sunlight/egg yolk; deficiency causes Rickets (children) and Osteomalacia (adults).": "eddb83565d",
+"Vitamin E: Found in wheat germ oil; deficiency causes increased RBC fragility and weakness.": "eddb83565d",
+"Vitamin K: Found in green leafy vegetables; essential for blood clotting; deficiency increases clotting time.": "eddb83565d",
+"Nucleic Acids: Long chain polymers (polynucleotides) found in chromosomes; responsible for heredity.": "eddb83565d",
+"Chemical Composition: Complete hydrolysis yields pentose sugar, phosphoric acid, and nitrogenous bases.": "eddb83565d",
+"Sugar Moieties: β-D-ribose in RNA; β-D-2-deoxyribose in DNA (lacks -OH at C2).": "eddb83565d",
+"Base Distribution: DNA has A, G, C, T; RNA has A, G, C, U (Uracil replaces Thymine).": "eddb83565d",
+"Phosphodiester Linkage: Joins nucleotides between 5' and 3' carbon atoms of adjacent pentose sugars.": "eddb83565d",
+"DNA Primary Structure: The specific linear sequence of nucleotides in the nucleic acid chain.": "eddb83565d",
+"RNA Structure: Usually single-stranded; may fold back; does not strictly follow Chargaff's parity rules.": "eddb83565d",
+"RNA Types: Messenger RNA (mRNA), Ribosomal RNA (rRNA), and Transfer RNA (tRNA).": "eddb83565d",
+"Replication: Process by which DNA makes identical copies to pass genetic info to daughter cells.": "eddb83565d",
+"Hormones: Chemical messengers from endocrine glands; transported by blood to target organs.": "eddb83565d",
+"Thyroxine: Thyroid hormone regulating metabolism; deficiency causes hypothyroidism, obesity, and goiter.": "eddb83565d",
+"Insulin: Pancreatic peptide hormone; maintains blood glucose levels; deficiency causes diabetes mellitus.": "eddb83565d",
+"Glucocorticoids: Adrenal cortex hormones; control carbohydrate metabolism and modulate inflammatory stress reactions.": "eddb83565d",
+"Mineralocorticoids: Adrenal cortex hormones; control excretion of water and salts by kidneys.": "eddb83565d",
+"Estradiol and Progesterone: Female hormones; control menstrual cycle and prepare uterus for pregnancy.": "eddb83565d",
+"Hydrolysis of Sucrose: Yields an equimolar mixture of D-(+)-glucose and D-(-)-fructose.": "eddb83565d",
+"Hydrolysis of Lactose: Yields one molecule of D-(+)-galactose and one molecule of D-(+)-glucose.": "eddb83565d",
+"Hydrolysis of Maltose: Yields two molecules of D-(+)-glucose only.": "eddb83565d",
+"Oligosaccharides like sucrose and maltose yield a fixed small number of monosaccharide units on hydrolysis.": "eddb83565d",
+"Reducing sugars reduce Fehling’s or Tollens’ reagent; all monosaccharides (aldoses and ketoses) are reducing.": "eddb83565d",
+"Non-reducing sugars, like sucrose, have glycosidic linkages involving the aldehydic or ketonic groups.": "eddb83565d",
+"Glucose prep from sucrose: Boiling with dilute HCl or H2SO4 in alcoholic solution.": "eddb83565d",
+"Commercial glucose prep: Starch hydrolysis at 393 K, 2-3 atm with dilute H2SO4.": "eddb83565d",
+"Molecular formula C6H12O6 and straight chain proof: Prolonged heating with HI yields n-hexane.": "eddb83565d",
+"The (+) and (-) signs represent dextrorotatory and laevorotatory nature, regardless of D/L configuration.": "eddb83565d",
+"Glucose open-chain fails to explain: Absence of Schiff’s test and 2,4-DNP test reactions.": "eddb83565d",
+"Glucose open-chain fails to explain: The pentaacetate does not react with hydroxylamine (no free -CHO).": "eddb83565d",
+"Maltose: Reducing sugar; two alpha-D-glucose units linked by C1-C4 glycosidic bond.": "eddb83565d",
+"Lactose (Milk sugar): Reducing sugar; beta-D-galactose and beta-D-glucose linked by C1-C4 bond.": "eddb83565d",
+"Starch: Main storage polysaccharide of plants; consists of amylose and amylopectin.": "eddb83565d",
+"Biological importance: Carbohydrates serve as primary energy sources and structural materials (cellulose/chitin).": "eddb83565d",
+"Essential amino acids: Cannot be synthesized by the body; must be obtained via diet.": "eddb83565d",
+"Amphoteric nature: Amino acids react with both acids and bases due to zwitterionic form.": "eddb83565d",
+"Polypeptides vs Proteins: Distinction is arbitrary; proteins typically >100 amino acids or mass >10,000u.": "eddb83565d",
+"Fibrous proteins: Parallel polypeptide chains held by H and disulphide bonds; water-insoluble.": "eddb83565d",
+"Globular proteins: Chains coil into spherical shapes; water-soluble (e.g., insulin, albumin).": "eddb83565d",
+"Primary structure: The specific sequence of amino acids in a polypeptide chain.": "eddb83565d",
+"Secondary structure: Regular folding of the backbone (alpha-helix, beta-pleated) via H-bonding.": "eddb83565d",
+"Beta-pleated sheet: Polypeptide chains stretched side-by-side, held by intermolecular H-bonds.": "eddb83565d",
+"Stabilizing forces in 3° structure: H-bonds, disulphide linkages, van der Waals, electrostatic forces.": "eddb83565d",
+"Isoelectric point (pI): pH where amino acid has no net charge and doesn't migrate in electric field.": "eddb83565d",
+"Specificity: One enzyme typically catalyzes only one specific reaction or class of reactions.": "eddb83565d",
+"Vitamins are accessory food factors required in small amounts for normal metabolic functions.": "eddb83565d",
+"Fat-soluble vitamins: A, D, E, and K; stored in liver and adipose tissues.": "eddb83565d",
+"Vitamin B12 exception: The only water-soluble vitamin that can be stored in the body.": "eddb83565d",
+"Vitamin C (Ascorbic acid): Found in citrus; deficiency leads to scurvy (bleeding gums).": "eddb83565d",
+"Vitamin D: Synthesized via sunlight; deficiency leads to rickets (children) or osteomalacia (adults).": "eddb83565d",
+"Vitamin K: Essential for blood coagulation; deficiency increases blood clotting time.": "eddb83565d",
+"Polypeptide hormones: Include insulin (blood sugar regulator) and endorphins.": "eddb83565d",
+"Adrenal cortex roles: Glucocorticoids (carbohydrate metabolism) and mineralocorticoids (salt/water balance).": "eddb83565d",
+"Addison's disease: Result of adrenal cortex malfunction; fatal without hormone replacement.": "eddb83565d",
+"Estradiol and Progesterone: Female hormones for menstrual cycle and pregnancy preparation.": "eddb83565d",
+"Hydrolysis of Sucrose yields equal amounts of D(+)-glucose and D(-)-fructose.": "eddb83565d",
+"Hydrolysis of Lactose yields beta-D-galactose and beta-D-glucose.": "eddb83565d",
+"Hydrolysis of Starch or Cellulose yields n units of D-glucose.": "eddb83565d"
+},
+"famkey": "eddb83565d",
+"web": {
+"Carbohydrates: optically active polyhydroxy aldehydes, ketones, or substances yielding these units upon hydrolysis.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/Matanuska-Susitna_College/MatSu_College-CHEM_A104_Introduction_to_Organic_and_Biochemistry/16%3A_Carbohydrates/16.02%3A_Carbohydrates",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/128202/clipboard_e4a2a9d0cc9f44c2c90f9e0e0710a457d.png?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/128202/clipboard_e4a2a9d0cc9f44c2c90f9e0e0710a457d.png?revision=1",
+"title": "16.02%3A_Carbohydrates",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/128202/clipboard_e4a2a9d0cc9f44c2c90f9e0e0710a457d.png?revision=1",
+"total": 8.8
+},
+"Monosaccharides: simplest units that cannot be further hydrolysed into smaller carbohydrate units.": null,
+"Oligosaccharides: carbohydrates yielding two to ten monosaccharide units upon hydrolysis (e.g., disaccharides).": null,
+"Reducing sugars: carbohydrates reducing Fehling's or Tollens' reagents; all monosaccharides belong to this class.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:D-glucose_lineal.svg",
+"licence": "CC0",
+"author": "Qohelet12",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/D-glucose_lineal.svg/330px-D-glucose_lineal.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/D-glucose_lineal.svg/960px-D-glucose_lineal.svg.png",
+"title": "Reducing sugar: D-glucose_lineal.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Non-reducing sugars: carbohydrates where reducing groups of monosaccharides are involved in glycosidic linkage (e.g., sucrose).": null,
+"D(+) Glucose: 'D' denotes configuration relative to glyceraldehyde; '(+)' denotes dextrorotatory optical activity.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:D-glucose_chain_%28Fischer%29.svg",
+"licence": "Public domain",
+"author": "Hmxhmx at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/D-glucose_chain_%28Fischer%29.svg/330px-D-glucose_chain_%28Fischer%29.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/D-glucose_chain_%28Fischer%29.svg/960px-D-glucose_chain_%28Fischer%29.svg.png",
+"title": "Glucose: D-glucose_chain_(Fischer).svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Anomeric carbon: the C1 carbon in cyclic glucose where configuration of -OH differs (alpha/beta).": null,
+"Fructose: a ketohexose obtained with glucose by sucrose hydrolysis; it is naturally levorotatory.": null,
+"Maltose: reducing disaccharide composed of two alpha-D-glucose units linked by a C1-C4 glycosidic bond.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Maltose2.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Maltose2.svg/330px-Maltose2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Maltose2.svg/960px-Maltose2.svg.png",
+"title": "Maltose: Maltose2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Lactose (Milk Sugar): reducing disaccharide composed of beta-D-galactose and beta-D-glucose linked by C1-C4 bond.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68847/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_02_sugars.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_02_sugars.jpg",
+"title": "Alcohols and Ethers. The illustrations show the molecular structures of fructose, a five-carbon monosaccharide, and of lactose, a disaccharide composed of two i",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Amino acids: compounds containing both amino (-NH2) and carboxyl (-COOH) functional groups.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_peptide.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_peptide.jpg",
+"title": "Amines and Amides. This condensation reaction forms a dipeptide from two amino acids and leads to the formation of water. This figure shows two amino acid molec",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Essential amino acids: those that cannot be synthesised by the body and must be consumed.": null,
+"Fibrous proteins: parallel polypeptide chains held by H-bonds/disulphide bonds; insoluble in water (e.g., keratin).": null,
+"Globular proteins: polypeptide chains folded into spherical shapes; usually water-soluble (e.g., insulin, albumin).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:1GZX_Haemoglobin.png",
+"licence": "CC BY-SA 3.0",
+"author": "Zephyris at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/1GZX_Haemoglobin.png/330px-1GZX_Haemoglobin.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/3d/1GZX_Haemoglobin.png",
+"title": "Globular protein: 1GZX_Haemoglobin.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Secondary structure: folding of the backbone due to H-bonding between C=O and N-H groups.": null,
+"alpha-Helix: right-handed screw structure stabilized by intramolecular H-bonds between N-H and C=O groups.": null,
+"beta-Pleated sheet: side-by-side polypeptide chains held by intermolecular H-bonds, resembling folded drapery.": null,
+"Tertiary structure: overall folding of the polypeptide chain into a three-dimensional shape (fibrous or globular).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"title": "Amines and Amides. A computer rendering shows the three-dimensional structure of the enzyme phenylalanine hydroxylase. In the disease phenylketonuria, a defect ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Quaternary structure: spatial arrangement of two or more polypeptide chains (subunits) relative to each other.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Quaternary_structure_of_proteins.png",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Quaternary_structure_of_proteins.png/330px-Quaternary_structure_of_proteins.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Quaternary_structure_of_proteins.png",
+"title": "Quaternary_structure_of_proteins.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Chemical nature: almost all enzymes are globular proteins.": null,
+"Naming: enzymes are generally named by adding the suffix '-ase' to the substrate's name.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Enzymes_Lock_and_Key.png",
+"licence": "CC BY-SA 4.0",
+"author": "Biologyteach1066",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Enzymes_Lock_and_Key.png/330px-Enzymes_Lock_and_Key.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Enzymes_Lock_and_Key.png",
+"title": "Enzymes_Lock_and_Key.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Invertase: enzyme that catalyzes the hydrolysis of sucrose into glucose and fructose.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:%28%2B%29-sucrose.svg",
+"licence": "CC0",
+"author": "Michael D. Turnbull",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/%28%2B%29-sucrose.svg/330px-%28%2B%29-sucrose.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/%28%2B%29-sucrose.svg/960px-%28%2B%29-sucrose.svg.png",
+"title": "Invertase: (+)-sucrose.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Maltase: enzyme specific for the hydrolysis of maltose into two glucose units.": null,
+"Pepsin: a digestive enzyme that breaks down proteins into peptides in the stomach.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"title": "Amines and Amides. A computer rendering shows the three-dimensional structure of the enzyme phenylalanine hydroxylase. In the disease phenylketonuria, a defect ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Prosthetic groups: non-protein components required by some enzymes for their catalytic function.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68849/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_04_PhenylH_img.jpg",
+"title": "Amines and Amides. A computer rendering shows the three-dimensional structure of the enzyme phenylalanine hydroxylase. In the disease phenylketonuria, a defect ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Vitamins: organic compounds required in small amounts for healthy growth and maintenance of life.": null,
+"Fat-soluble vitamins: Vitamins A, D, E, and K; stored in liver and adipose tissues.": null,
+"Water-soluble vitamins: B group and Vitamin C; must be supplied regularly as they are excreted.": null,
+"Vitamin B12 exception: a water-soluble vitamin that can be stored in the body.": null,
+"Vitamin A (Retinol): deficiency causes xerophthalmia (hardening of cornea) and night blindness.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:All-trans-Retinol.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/All-trans-Retinol.svg/330px-All-trans-Retinol.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/All-trans-Retinol.svg/960px-All-trans-Retinol.svg.png",
+"title": "Retinol: All-trans-Retinol.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Vitamin B1 (Thiamine): deficiency leads to Beri-beri, characterized by loss of appetite and retarded growth.": null,
+"Vitamin B2 (Riboflavin): deficiency causes cheilosis (fissuring at mouth corners) and digestive disorders.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Riboflavin_v2.svg",
+"licence": "Public domain",
+"author": "User:Innerstream",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Riboflavin_v2.svg/330px-Riboflavin_v2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Riboflavin_v2.svg/960px-Riboflavin_v2.svg.png",
+"title": "Riboflavin: Riboflavin_v2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Vitamin B6 (Pyridoxine): its deficiency in the diet can lead to convulsions.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Pyridoxal2.svg",
+"licence": "Public domain",
+"author": "NEUROtiker ⇌",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Pyridoxal2.svg/330px-Pyridoxal2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Pyridoxal2.svg/960px-Pyridoxal2.svg.png",
+"title": "Vitamin B6: Pyridoxal2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.8
+},
+"Vitamin C (Ascorbic acid): found in citrus fruits; deficiency causes scurvy (bleeding gums).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:L-Ascorbic_acid.svg",
+"licence": "Public domain",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/L-Ascorbic_acid.svg/330px-L-Ascorbic_acid.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/L-Ascorbic_acid.svg/960px-L-Ascorbic_acid.svg.png",
+"title": "L-Ascorbic_acid.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Vitamin D: produced by skin exposure to sunlight; deficiency causes rickets and osteomalacia.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cholecalciferol2.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cholecalciferol2.svg/330px-Cholecalciferol2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cholecalciferol2.svg/960px-Cholecalciferol2.svg.png",
+"title": "Vitamin D: Cholecalciferol2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Vitamin E: deficiency leads to increased fragility of red blood cells and muscular weakness.": null,
+"Vitamin K: essential for blood coagulation; deficiency increases blood clotting time.": null,
+"Pernicious anaemia: a deficiency disease caused by the lack of Vitamin B12.": null,
+"Nomenclature: named 'vitamine' (vital amine) originally, 'e' dropped when many were found non-amines.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:J._C._Drummond%2C_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_%28Vitamins%29%2C_1920.png",
+"licence": "Public domain",
+"author": "Jack Drummond",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/J._C._Drummond%2C_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_%28Vitamins%29%2C_1920.png/330px-J._C._Drummond%2C_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_%28Vitamins%29%2C_1920.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e3/J._C._Drummond%2C_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_%28Vitamins%29%2C_1920.png",
+"title": "J._C._Drummond,_The_Nomenclature_of_the_So-called_Accessory_Food_Factors_(Vitamins),_1920.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine, Uracil).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"DNA vs RNA bases: DNA contains Thymine (T); RNA contains Uracil (U) instead.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Difference_DNA_RNA-EN.svg",
+"licence": "CC BY-SA 3.0",
+"author": "File:Difference DNA RNA-DE.svg : Sponk / *translation: Sponk",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Difference_DNA_RNA-EN.svg/330px-Difference_DNA_RNA-EN.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Difference_DNA_RNA-EN.svg/960px-Difference_DNA_RNA-EN.svg.png",
+"title": "Difference_DNA_RNA-EN.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"DNA Secondary Structure: double strand helix held by hydrogen bonds between complementary base pairs.": null,
+"Nitrogenous Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine, Uracil).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Carbohydrates: Optically active polyhydroxy aldehydes or ketones, or substances yielding them on hydrolysis.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/Matanuska-Susitna_College/MatSu_College-CHEM_A104_Introduction_to_Organic_and_Biochemistry/16%3A_Carbohydrates/16.02%3A_Carbohydrates",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/128201/clipboard_e757b932c62154514efb886391045816a.png?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/128201/clipboard_e757b932c62154514efb886391045816a.png?revision=1",
+"title": "16.02%3A_Carbohydrates",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/128201/clipboard_e757b932c62154514efb886391045816a.png?revision=1",
+"total": 9.2
+},
+"Oligosaccharides: Yield 2 to 10 monosaccharide units on hydrolysis (e.g., sucrose, maltose).": null,
+"Polysaccharides: Yield large number of monosaccharide units; non-sugars (e.g., starch, cellulose, glycogen).": null,
+"Reducing Sugars: Carbohydrates reducing Fehling’s or Tollens’ reagent; all monosaccharides are reducing.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Maltose_Gleichgewicht.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Maltose_Gleichgewicht.svg/330px-Maltose_Gleichgewicht.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Maltose_Gleichgewicht.svg/960px-Maltose_Gleichgewicht.svg.png",
+"title": "Reducing sugar: Maltose_Gleichgewicht.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Monosaccharide naming: Based on carbon count and functional group (Aldohexose for glucose).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:DL-Glucose.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/DL-Glucose.svg/330px-DL-Glucose.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/DL-Glucose.svg/960px-DL-Glucose.svg.png",
+"title": "Monosaccharide: DL-Glucose.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 6.4
+},
+"Glucose Prep (Sucrose): Boiling sucrose with dilute HCl/H2SO4 in alcoholic solution yields glucose/fructose.": null,
+"Glucose Prep (Commercial): Starch hydrolysis at 393 K and 2-3 atm pressure.": null,
+"Carbonyl Group Evidence: Glucose reacts with hydroxylamine (oxime) and adds HCN (cyanohydrin).": null,
+"Five Hydroxyl Groups: Acetylation with acetic anhydride yields glucose pentaacetate, suggesting separate carbon attachments.": null,
+"D/L Configuration: Based on relative position of -OH on the lowest asymmetric carbon (Glyceraldehyde reference).": null,
+"Optical Rotation (+/-): Glucose is dextrorotatory, denoted as (+), independent of D/L configuration.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Polarimeter_%28Optical_rotation%29.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Kaidor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Polarimeter_%28Optical_rotation%29.svg/330px-Polarimeter_%28Optical_rotation%29.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Polarimeter_%28Optical_rotation%29.svg/960px-Polarimeter_%28Optical_rotation%29.svg.png",
+"title": "Optical rotation: Polarimeter_(Optical_rotation).svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Thymine/Uracil).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Saccharides classification depends on hydrolysis behavior: monosaccharides, oligosaccharides (2-10 units), and polysaccharides (>10 units).": null,
+"Oligosaccharides like sucrose and maltose yield a fixed small number of monosaccharide units on hydrolysis.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Saccharose2.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Saccharose2.svg/330px-Saccharose2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Saccharose2.svg/960px-Saccharose2.svg.png",
+"title": "Sucrose: Saccharose2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Polysaccharides are non-sugars (not sweet) that yield a large number of monosaccharide units.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/can/CHEM_232_-_Organic_Chemistry_II_(Puenzo)/11%3A_Biomolecules_-_Carbohydrates/11.09%3A_Polysaccharides_and_Their_Synthesis",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/26100/16.9.jpg?revision=1&amp;size=bestfit&amp;width=492&amp;height=346",
+"big": "https://chem.libretexts.org/@api/deki/files/26100/16.9.jpg?revision=1&amp;size=bestfit&amp;width=492&amp;height=346",
+"title": "11.09%3A_Polysaccharides_and_Their_Synthesis",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/26100/16.9.jpg?revision=1&amp;size=bestfit&amp;width=492&amp;height=346",
+"total": 8.6
+},
+"Reducing sugars reduce Fehling’s or Tollens’ reagent; all monosaccharides (aldoses and ketoses) are reducing.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:D-glucose_lineal.svg",
+"licence": "CC0",
+"author": "Qohelet12",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/D-glucose_lineal.svg/330px-D-glucose_lineal.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/D-glucose_lineal.svg/960px-D-glucose_lineal.svg.png",
+"title": "Reducing sugar: D-glucose_lineal.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"Non-reducing sugars, like sucrose, have glycosidic linkages involving the aldehydic or ketonic groups.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sucrose_molecule.svg",
+"licence": "CC BY-SA 4.0",
+"author": "",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sucrose_molecule.svg/330px-Sucrose_molecule.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sucrose_molecule.svg/960px-Sucrose_molecule.svg.png",
+"title": "Disaccharide: Sucrose_molecule.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Glucose prep from sucrose: Boiling with dilute HCl or H2SO4 in alcoholic solution.": null,
+"Commercial glucose prep: Starch hydrolysis at 393 K, 2-3 atm with dilute H2SO4.": null,
+"Molecular formula C6H12O6 and straight chain proof: Prolonged heating with HI yields n-hexane.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:D-glucose_chain_%28Fischer%29.svg",
+"licence": "Public domain",
+"author": "Hmxhmx at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/D-glucose_chain_%28Fischer%29.svg/330px-D-glucose_chain_%28Fischer%29.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/D-glucose_chain_%28Fischer%29.svg/960px-D-glucose_chain_%28Fischer%29.svg.png",
+"title": "Glucose: D-glucose_chain_(Fischer).svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"The (+) and (-) signs represent dextrorotatory and laevorotatory nature, regardless of D/L configuration.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Ancillary_Materials/Reference/Organic_Chemistry_Glossary/Dextrorotatory",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/56074/dextrorotatory.png?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/56074/dextrorotatory.png?revision=1",
+"title": "Dextrorotatory",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/56074/dextrorotatory.png?revision=1",
+"total": 6.8
+},
+"Glucose open-chain fails to explain: Absence of Schiff’s test and 2,4-DNP test reactions.": null,
+"Glucose open-chain fails to explain: The pentaacetate does not react with hydroxylamine (no free -CHO).": null,
+"Maltose: Reducing sugar; two alpha-D-glucose units linked by C1-C4 glycosidic bond.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Maltose_is_a_reducing_sugar.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Maltose_is_a_reducing_sugar.jpg/330px-Maltose_is_a_reducing_sugar.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Maltose_is_a_reducing_sugar.jpg",
+"title": "Maltose_is_a_reducing_sugar.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Lactose (Milk sugar): Reducing sugar; beta-D-galactose and beta-D-glucose linked by C1-C4 bond.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Beta-D-Lactose.svg",
+"licence": "Public domain",
+"author": "Yikrazuul",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Beta-D-Lactose.svg/330px-Beta-D-Lactose.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Beta-D-Lactose.svg/960px-Beta-D-Lactose.svg.png",
+"title": "Lactose: Beta-D-Lactose.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Starch: Main storage polysaccharide of plants; consists of amylose and amylopectin.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Amylopektin_Sessel.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Amylopektin_Sessel.svg/330px-Amylopektin_Sessel.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Amylopektin_Sessel.svg/960px-Amylopektin_Sessel.svg.png",
+"title": "Starch: Amylopektin_Sessel.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Biological importance: Carbohydrates serve as primary energy sources and structural materials (cellulose/chitin).": null,
+"Essential amino acids: Cannot be synthesized by the body; must be obtained via diet.": null,
+"Amphoteric nature: Amino acids react with both acids and bases due to zwitterionic form.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/can/CHEM_410%3A_Chemistry_for_Health_Science/12%3A_Amino_Acids_Proteins_and_Enzymes_-_An_Introduction/12.02%3A_Structures_of_Amino_Acids",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/459009/fa9c9030e91c016258e709e1f9f37372458a1c89?revision=1&amp;size=bestfit&amp;width=838&amp;height=254",
+"big": "https://chem.libretexts.org/@api/deki/files/459009/fa9c9030e91c016258e709e1f9f37372458a1c89?revision=1&amp;size=bestfit&amp;width=838&amp;height=254",
+"title": "12.02%3A_Structures_of_Amino_Acids",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/459009/fa9c9030e91c016258e709e1f9f37372458a1c89?revision=1&amp;size=bestfit&amp;width=838&amp;height=254",
+"total": 9.6
+}
+},
+"text_fallback": {
+"Polysaccharides are non-sugars (not sweet) that yield a large number of monosaccharide units.": {
+"family": "flow",
+"steps": [
+"Polysaccharide",
+"Hydrolysis (H2O / H+)",
+"Large number of monosaccharides"
+],
+"caption": "Hydrolysis of polysaccharides into many units"
+}
+}
+}

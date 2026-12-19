@@ -1,0 +1,1046 @@
+{
+"specs": {
+"F1 (Filial 1) generation progeny always resemble only one of the two parental traits.": {
+"family": "punnett",
+"p1": "TT",
+"p2": "tt",
+"caption": "F1 Generation: All Offspring Resemble Tall Parent"
+},
+"Self-pollinating F1 plants produces the F2 generation, where the previously hidden 'dwarf' trait reappears.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 Generation: Reappearance of the Dwarf Trait"
+},
+"The F2 phenotypic ratio for a monohybrid cross is 3/4 tall to 1/4 dwarf (3:1).": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 Monohybrid Cross: 3:1 Phenotypic Ratio"
+},
+"A monohybrid cross involves parents that differ in only one specific character or trait pair.": {
+"family": "punnett",
+"p1": "TT",
+"p2": "tt",
+"caption": "Monohybrid Cross: Parents Differ in One Trait Pair"
+},
+"Reginald C. Punnett developed the Punnett Square to calculate all possible genotypes of offspring.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "Punnett Square: Calculating Offspring Genotypes"
+},
+"Punnett Squares represent gametes on two sides and zygotic combinations in the grid boxes.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "Gametes on Sides and Zygotic Combinations in Grid"
+},
+"The genotypic ratio of the F2 monohybrid generation is 1 (TT) : 2 (Tt) : 1 (tt).": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 Genotypic Ratio: 1 (TT) : 2 (Tt) : 1 (tt)"
+},
+"Incomplete dominance: F1 phenotype (Pink) is intermediate between parents (Red and White) in Snapdragons.": {
+"family": "dominance",
+"kind": "incomplete",
+"caption": "Incomplete Dominance: Pink Flower in Snapdragons"
+},
+"Antirrhinum (Snapdragon) F2 phenotypic and genotypic ratios are both identical at 1:2:1.": {
+"family": "dominance",
+"kind": "incomplete",
+"caption": "Snapdragon F2: 1:2:1 Genotypic and Phenotypic Ratios"
+},
+"Co-dominance: Both alleles in a heterozygote are fully expressed, as seen in AB blood group.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "IBi",
+"caption": "Co-dominance in the AB Blood Group"
+},
+"ABO blood groups are controlled by Gene I, which has three alleles: IA, IB, and i.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "IBi",
+"caption": "ABO Blood Group: Three Alleles (IA, IB, i)"
+},
+"Alleles IA and IB produce different sugars, while allele i produces no sugar on RBCs.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "ii",
+"caption": "Sugar Production Controlled by Gene I Alleles"
+},
+"IA and IB are co-dominant to each other, but both are completely dominant over i.": {
+"family": "abo",
+"p1": "IAIB",
+"p2": "ii",
+"caption": "Dominance Hierarchy of IA, IB, and i Alleles"
+},
+"Polygenic traits are controlled by three or more genes, showing a phenotypic gradient instead of alternatives.": {
+"family": "graph",
+"x": {
+"label": "Phenotype Gradient",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "Frequency",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*exp(-((x-3)**2)/2)",
+"label": "Polygenic Distribution"
+}
+],
+"caption": "Polygenic Inheritance: Phenotypic Gradient"
+},
+"In polygenic inheritance, the effect of each allele is additive, contributing to the total phenotype.": {
+"family": "graph",
+"x": {
+"label": "Number of Dominant Alleles",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "Phenotypic Effect",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*exp(-((x-3)**2)/2)",
+"label": "Additive Effect"
+}
+],
+"caption": "Additive Effect of Alleles in Polygenic Traits"
+},
+"Human skin color involves three genes (A,B,C); AABBCC is darkest and aabbcc is lightest.": {
+"family": "graph",
+"x": {
+"label": "Skin Color Genotype Score",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "Frequency",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*exp(-((x-3)**2)/2)",
+"label": "Population Variation"
+}
+],
+"caption": "Inheritance of Human Skin Color (3 Genes)"
+},
+"XO sex determination: Males have only one X (XO), while females have two (XX).": {
+"family": "sexdet",
+"kind": "XO",
+"caption": "XO Sex Determination: XX Female and XO Male"
+},
+"XY sex determination: Found in mammals and Drosophila; males have one X and one Y.": {
+"family": "sexdet",
+"kind": "XY",
+"caption": "XY Sex Determination: XX Female and XY Male"
+},
+"Male heterogamety: Males produce two different gamete types (X and Y, or X and O).": {
+"family": "sexdet",
+"kind": "XY",
+"caption": "Male Heterogamety: Production of X and Y Sperm"
+},
+"Female heterogamety: In birds, females are ZW (heterogametic) while males are ZZ (homogametic).": {
+"family": "sexdet",
+"kind": "ZW",
+"caption": "Female Heterogamety in Birds (ZW/ZZ)"
+},
+"Haplodiploid system: In honey bees, females (32 chromosomes) are diploid and males (16) are haploid.": {
+"family": "sexdet",
+"kind": "haplodiploid",
+"caption": "Haplodiploid System in Honey Bees"
+},
+"Mutation results in DNA sequence alterations, changing the genotype and phenotype of an organism.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "DNA Sequence Subject to Mutation"
+},
+"Phenylketonuria (PKU) is an autosomal recessive deficiency of the enzyme phenylalanine hydroxylase.": {
+"family": "flow",
+"steps": [
+"Recessive PAH Gene Mutation",
+"Phenylalanine Hydroxylase Deficiency",
+"Phenylketonuria (PKU)"
+],
+"caption": "Inheritance and Enzyme Deficiency in PKU"
+},
+"Accumulated phenylalanine in PKU converts to phenylpyruvic acid, causing severe mental retardation.": {
+"family": "flow",
+"steps": [
+"Phenylalanine Accumulation",
+"Conversion to Phenylpyruvic Acid",
+"Mental Retardation"
+],
+"caption": "Metabolic Consequences of Phenylketonuria"
+},
+"Mendel used 14 true-breeding pea varieties, showing stable trait inheritance through continuous self-pollination.": {
+"family": "tree",
+"root": "Garden Pea (Pisum sativum)",
+"children": [
+{
+"label": "7 Characters",
+"children": [
+"14 True-breeding Varieties"
+]
+}
+],
+"caption": "Mendel's 14 True-Breeding Pea Varieties"
+},
+"Factors (now called genes) are stable units passed unchanged from parents to offspring via gametes.": {
+"family": "flow",
+"steps": [
+"Parental Factors (Genes)",
+"Gamete Formation",
+"Unchanged Transfer to Offspring"
+],
+"caption": "Stability of Factors Across Generations"
+},
+"Law of Segregation: Alleles separate during meiosis so each gamete receives only one allele.": {
+"family": "divstrip",
+"division": "meiosis",
+"n2": 2,
+"caption": "Law of Segregation During Meiosis"
+},
+"F2 phenotypic ratio of a dihybrid cross is 9 (Round-Yellow) : 3 (Wrinkled-Yellow) : 3 (Round-Green) : 1 (Wrinkled-Green).": {
+"family": "punnett",
+"p1": "RrYy",
+"p2": "RrYy",
+"caption": "F2 Dihybrid Phenotypic Ratio 9:3:3:1"
+},
+"During meiosis, RrYy plants produce four gamete types (RY, Ry, rY, ry) with 25% frequency each.": {
+"family": "tree",
+"root": "RrYy Meiosis",
+"children": [
+{
+"label": "25% RY"
+},
+{
+"label": "25% Ry"
+},
+{
+"label": "25% rY"
+},
+{
+"label": "25% ry"
+}
+],
+"caption": "Four Types of Gametes Produced by Dihybrid"
+},
+"Phenylketonuria (PKU) mutation causes mental retardation alongside reduction in hair and skin pigmentation.": {
+"family": "tree",
+"root": "PKU Mutation",
+"children": [
+{
+"label": "Mental Retardation"
+},
+{
+"label": "Reduced Hair Pigmentation"
+},
+{
+"label": "Reduced Skin Pigmentation"
+}
+],
+"caption": "Multiple Phenotypic Expressions in PKU"
+},
+"In grasshoppers, sex depends on whether the egg is fertilized by an X-bearing or O-bearing sperm.": {
+"family": "sexdet",
+"kind": "XO",
+"caption": "XO Sex Determination in Grasshoppers"
+},
+"Bee drones develop via parthenogenesis, produce sperm by mitosis, and lack fathers and sons.": {
+"family": "sexdet",
+"kind": "haplodiploid",
+"caption": "Haplodiploid Sex Determination in Honey Bees"
+},
+"Point mutation is a change in a single base pair, such as in sickle-cell anemia.": {
+"family": "dogma",
+"coding": "GAG",
+"reverse": false,
+"caption": "Point Mutation: Single Base Pair Substitution"
+},
+"Pedigree analysis traces the inheritance of specific traits or diseases across multiple family generations.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"M",
+0
+],
+[
+"F",
+1
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "Pedigree Chart Tracing Inherited Trait"
+},
+"Sickle-cell anemia is an autosome-linked recessive trait requiring both parents to be carriers.": {
+"family": "punnett",
+"p1": "AS",
+"p2": "AS",
+"caption": "Sickle-Cell Anemia: Carrier Parent Cross"
+},
+"Molecular cause: A single base substitution at the sixth codon of the beta-globin gene (GAG to GUG).": {
+"family": "dogma",
+"coding": "GAG",
+"reverse": false,
+"caption": "Molecular Cause: GAG to GUG Codon Substitution"
+},
+"Amino acid change: Glutamic acid is replaced by Valine at the sixth position of beta-globin.": {
+"family": "dogma",
+"coding": "GTG",
+"reverse": false,
+"caption": "Amino Acid Shift: Glutamic Acid (GAG) to Valine (GTG)"
+},
+"In the F1 stage, the trait of the other parent is completely suppressed.": {
+"family": "punnett",
+"p1": "TT",
+"p2": "tt",
+"caption": "F1 generation: suppression of the recessive trait"
+},
+"Traits show no blending; offspring are always either tall or dwarf, never an intermediate height.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 generation: tall or dwarf, no intermediate height"
+},
+"Genes are the units of inheritance containing information required to express a particular trait.": {
+"family": "dogma",
+"coding": "ATGTTTGGCTAA",
+"caption": "Gene as a unit containing info for a specific trait"
+},
+"Law of Dominance: In a dissimilar pair of factors, one dominates the other.": {
+"family": "punnett",
+"p1": "TT",
+"p2": "tt",
+"caption": "Law of Dominance: F1 expresses only the dominant trait"
+},
+"Segregation is random; there is a 50% chance a gamete contains either allele from a heterozygote.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "50% chance of inheriting either allele (T or t)"
+},
+"A test cross determines the genotype of a dominant phenotype plant by crossing with recessive.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "tt",
+"caption": "Test cross: Unknown dominant (Tt) x recessive (tt)"
+},
+"Test cross result: If the unknown is heterozygous, the progeny shows a 1:1 phenotype ratio.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "tt",
+"caption": "Test cross results in 1:1 phenotype ratio"
+},
+"Dihybrid cross: A cross between plants differing in two traits, like seed shape and color.": {
+"family": "punnett",
+"p1": "RrYy",
+"p2": "RrYy",
+"caption": "Dihybrid cross: Seed shape (R/r) and color (Y/y)"
+},
+"Law of Independent Assortment: Segregation of one trait pair is independent of the other pair.": {
+"family": "punnett",
+"p1": "RrYy",
+"p2": "RrYy",
+"caption": "Independent Assortment shown in a dihybrid cross"
+},
+"The 16-square Punnett grid for a dihybrid cross reveals 9 distinct genotypes and 4 phenotypes.": {
+"family": "punnett",
+"p1": "RrYy",
+"p2": "RrYy",
+"caption": "Dihybrid grid: 16 squares, 9 genotypes, 4 phenotypes"
+},
+"Chromosomes were identified as 'colored bodies' in the nucleus that double and divide before division.": {
+"family": "divstrip",
+"division": "mitosis",
+"n2": 4,
+"caption": "Chromosomes doubling and dividing during mitosis"
+},
+"Chromosomal Theory of Inheritance: Chromosome movement parallels the behavior of Mendelian genes.": {
+"family": "divstrip",
+"division": "meiosis",
+"n2": 4,
+"caption": "Chromosomal movement during meiosis"
+},
+"Sutton and Boveri argued that the pairing and separation of chromosomes cause factor segregation.": {
+"family": "divstrip",
+"division": "meiosis",
+"n2": 4,
+"caption": "Separation of chromosomes leads to factor segregation"
+},
+"Henking (1891) discovered the 'X body' during spermatogenesis in insects, later identified as the X-chromosome.": {
+"family": "sexdet",
+"kind": "XO",
+"caption": "XO sex determination discovered in insects"
+},
+"Humans have 22 pairs of autosomes and one pair of sex chromosomes (XX or XY).": {
+"family": "sexdet",
+"kind": "XY",
+"caption": "Human sex determination: 22 pairs + XX/XY"
+},
+"In humans, the genetic makeup of the sperm determines the sex of the offspring.": {
+"family": "sexdet",
+"kind": "XY",
+"caption": "Sperm (X or Y) determines the offspring's sex"
+},
+"Every pregnancy carries an equal 50% probability of being either a male or female child.": {
+"family": "sexdet",
+"kind": "XY",
+"caption": "Equal probability (50%) of male or female offspring"
+},
+"Standard symbols: Squares represent males, circles represent females, and shaded shapes denote affected individuals.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"M",
+0
+],
+[
+"F",
+0
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "Pedigree chart: Square (M), Circle (F), Shaded (Affected)"
+},
+"Mendelian disorders are determined by mutation in a single gene and follow Mendelian inheritance patterns.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"M",
+0
+],
+[
+"F",
+1
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "Inheritance pattern of a Mendelian disorder"
+},
+"X-linked recessive traits typically transmit from carrier females to their male progeny.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"M",
+0
+],
+[
+"F",
+1
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "X-linked recessive: Carrier mother to affected son"
+}
+},
+"report": {
+"template_planned": 43,
+"spec_written": 41,
+"code_ok": 41,
+"judged_ok": 61,
+"ideas": 92,
+"template_coverage_after": 0.663,
+"memo_reused": 0,
+"second_pass_added": 35,
+"memo_skipped_failed": 0
+},
+"why": {
+"In the F1 stage, the trait of the other parent is completely suppressed.": "Duplicate cross diagram used for F1 suppression concept.",
+"Genotypic ratios are consistent across all seven characters Mendel studied in the pea plant.": "Duplicate Punnett square of monohybrid cross, not binomial or consistent characters.",
+"A test cross determines the genotype of a dominant phenotype plant by crossing with recessive.": "Incorrect Punnett square dimensions, shows 2x1 instead of 2x2 test cross.",
+"Test cross result: If the unknown is heterozygous, the progeny shows a 1:1 phenotype ratio.": "Duplicate Punnett square dimensions, should show 2x2 matrix for test cross.",
+"Dihybrid cross: A cross between plants differing in two traits, like seed shape and color.": "Incorrect dihybrid cross dimensions, shows 1x1 grid instead of 4x4 matrix.",
+"In grasshoppers, sex depends on whether the egg is fertilized by an X-bearing or O-bearing sperm.": "Grasshopper description incorrectly uses XO type wording matching tile 29.",
+"Humans have 22 pairs of autosomes and one pair of sex chromosomes (XX or XY).": "Duplicate generic XY diagram instead of human karyotype details.",
+"In humans, the genetic makeup of the sperm determines the sex of the offspring.": "Uses generic XY diagram instead of sperm-specific determination.",
+"Every pregnancy carries an equal 50% probability of being either a male or female child.": "Uses generic XY diagram instead of 50% probability cross.",
+"Law of Dominance: In a dissimilar pair of factors, one dominates the other.": "Duplicate Punnett square used for Law of Dominance.",
+"The dominant factor is expressed in the F1 heterozygote; the recessive factor is masked.": "Identical duplicate of card 6, fails distinct idea requirement.",
+"The F2 genotype distribution follows the binomial expansion: (1/2 T + 1/2 t)².": "Duplicate Punnett square, should show binomial expansion formula calculation.",
+"The disease is controlled by HbA and HbS alleles; only HbS homozygotes show the phenotype.": "Incorrect alleles and codominance ratio for sickle-cell anemia.",
+"Capital letters denote dominant traits expressed in F1; small letters denote the recessive traits.": "Uses F2 Punnett square instead of focus on notation.",
+"Homozygous individuals have identical allelic pairs (TT or tt) for a specific character.": "Shows F1 cross (Tt) instead of homozygous parents.",
+"Heterozygous individuals (Tt) have two different alleles for a character, making them hybrids.": "Shows F2 cross (Tt x Tt) instead of individual.",
+"Recombination: The generation of non-parental gene combinations due to crossing over during meiosis.": "Recombination diagram identical to chromosome segregation without crossing over.",
+"Turner’s Syndrome (45, XO) results in sterile females with rudimentary ovaries and lack of secondary traits.": "Incorrectly labels XO as male instead of Turner's female."
+},
+"figplan": {
+"Mendel conducted hybridisation experiments on garden peas (Pisum sativum) for seven years between 1856 and 1863.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66486/index.cnxml",
+"His work first applied statistical analysis and mathematical logic to solve biological inheritance problems.": "concept",
+"Mendel used 14 true-breeding pea varieties, showing stable trait inheritance through continuous self-pollination.": "tree",
+"F1 (Filial 1) generation progeny always resemble only one of the two parental traits.": "punnett",
+"In the F1 stage, the trait of the other parent is completely suppressed.": "punnett",
+"Self-pollinating F1 plants produces the F2 generation, where the previously hidden 'dwarf' trait reappears.": "punnett",
+"The F2 phenotypic ratio for a monohybrid cross is 3/4 tall to 1/4 dwarf (3:1).": "punnett",
+"Traits show no blending; offspring are always either tall or dwarf, never an intermediate height.": "punnett",
+"Factors (now called genes) are stable units passed unchanged from parents to offspring via gametes.": "flow",
+"Genes are the units of inheritance containing information required to express a particular trait.": "dogma",
+"Alleles are slightly different forms of the same gene coding for a pair of contrasting traits.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"Capital letters denote dominant traits expressed in F1; small letters denote the recessive traits.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"Genotype refers to the genetic makeup (TT, Tt, tt), while phenotype is the observable trait.": "web:https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Genotype.png",
+"Homozygous individuals have identical allelic pairs (TT or tt) for a specific character.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"Heterozygous individuals (Tt) have two different alleles for a character, making them hybrids.": "web:https://commons.wikimedia.org/wiki/File:Heterozygous.jpg",
+"Law of Dominance: In a dissimilar pair of factors, one dominates the other.": "punnett",
+"The dominant factor is expressed in the F1 heterozygote; the recessive factor is masked.": "concept",
+"A monohybrid cross involves parents that differ in only one specific character or trait pair.": "punnett",
+"Law of Segregation: Alleles separate during meiosis so each gamete receives only one allele.": "divstrip",
+"Segregation is random; there is a 50% chance a gamete contains either allele from a heterozygote.": "punnett",
+"Reginald C. Punnett developed the Punnett Square to calculate all possible genotypes of offspring.": "punnett",
+"Punnett Squares represent gametes on two sides and zygotic combinations in the grid boxes.": "punnett",
+"The genotypic ratio of the F2 monohybrid generation is 1 (TT) : 2 (Tt) : 1 (tt).": "punnett",
+"Genotypic ratios are consistent across all seven characters Mendel studied in the pea plant.": "concept",
+"The F2 genotype distribution follows the binomial expansion: (1/2 T + 1/2 t)².": "concept",
+"A test cross determines the genotype of a dominant phenotype plant by crossing with recessive.": "punnett",
+"Test cross result: If the unknown is heterozygous, the progeny shows a 1:1 phenotype ratio.": "punnett",
+"Incomplete dominance: F1 phenotype (Pink) is intermediate between parents (Red and White) in Snapdragons.": "dominance",
+"Antirrhinum (Snapdragon) F2 phenotypic and genotypic ratios are both identical at 1:2:1.": "dominance",
+"Co-dominance: Both alleles in a heterozygote are fully expressed, as seen in AB blood group.": "abo",
+"ABO blood groups are controlled by Gene I, which has three alleles: IA, IB, and i.": "abo",
+"Alleles IA and IB produce different sugars, while allele i produces no sugar on RBCs.": "abo",
+"IA and IB are co-dominant to each other, but both are completely dominant over i.": "abo",
+"Dihybrid cross: A cross between plants differing in two traits, like seed shape and color.": "punnett",
+"F1 dihybrid seeds are always yellow and round, proving these traits are dominant.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66488/index.cnxml",
+"F2 phenotypic ratio of a dihybrid cross is 9 (Round-Yellow) : 3 (Wrinkled-Yellow) : 3 (Round-Green) : 1 (Wrinkled-Green).": "punnett",
+"Derivation: The 9:3:3:1 ratio is the product of two independent 3:1 monohybrid phenotypic ratios.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66488/index.cnxml",
+"Law of Independent Assortment: Segregation of one trait pair is independent of the other pair.": "punnett",
+"During meiosis, RrYy plants produce four gamete types (RY, Ry, rY, ry) with 25% frequency each.": "tree",
+"The 16-square Punnett grid for a dihybrid cross reveals 9 distinct genotypes and 4 phenotypes.": "punnett",
+"Mendel's work (1865) was rediscovered in 1900 by de Vries, Correns, and von Tschermak.": "web:https://commons.wikimedia.org/wiki/File:Gregor_Mendel_2.jpg",
+"Mendel’s math and discrete factor concept were originally rejected by contemporary biologists.": "concept",
+"Chromosomes were identified as 'colored bodies' in the nucleus that double and divide before division.": "divstrip",
+"Chromosomal Theory of Inheritance: Chromosome movement parallels the behavior of Mendelian genes.": "divstrip",
+"Both genes and chromosomes occur in pairs in diploid organisms.": "concept",
+"Allele pairs are located on specific homologous sites on homologous chromosomes.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66483/index.cnxml",
+"Meiotic anaphase I provides the physical basis for the law of independent assortment.": "concept",
+"Sutton and Boveri argued that the pairing and separation of chromosomes cause factor segregation.": "divstrip",
+"Thomas Hunt Morgan used Drosophila melanogaster to provide experimental verification of the chromosomal theory.": "concept",
+"Drosophila are ideal because they grow on simple media and have a short two-week lifecycle.": "photo:Drosophila melanogaster",
+"Linkage: The physical association of genes on the same chromosome, preventing independent assortment.": "concept",
+"Recombination: The generation of non-parental gene combinations due to crossing over during meiosis.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66483/index.cnxml",
+"Linkage strength is determined by the physical distance between genes on a chromosome.": "concept",
+"Polygenic traits are controlled by three or more genes, showing a phenotypic gradient instead of alternatives.": "graph",
+"In polygenic inheritance, the effect of each allele is additive, contributing to the total phenotype.": "graph",
+"Human skin color involves three genes (A,B,C); AABBCC is darkest and aabbcc is lightest.": "graph",
+"Pleiotropy occurs when a single gene exhibits multiple phenotypic expressions across different traits.": "web:https://commons.wikimedia.org/wiki/File:SimpleGenotypePhenotypeMap.jpg",
+"Pleiotropy usually results from a gene's effect on a metabolic pathway affecting multiple organs.": "web:https://commons.wikimedia.org/wiki/File:SimpleGenotypePhenotypeMap.jpg",
+"Phenylketonuria (PKU) mutation causes mental retardation alongside reduction in hair and skin pigmentation.": "tree",
+"Henking (1891) discovered the 'X body' during spermatogenesis in insects, later identified as the X-chromosome.": "sexdet",
+"XO sex determination: Males have only one X (XO), while females have two (XX).": "sexdet",
+"In grasshoppers, sex depends on whether the egg is fertilized by an X-bearing or O-bearing sperm.": "sexdet",
+"XY sex determination: Found in mammals and Drosophila; males have one X and one Y.": "sexdet",
+"Male heterogamety: Males produce two different gamete types (X and Y, or X and O).": "sexdet",
+"Female heterogamety: In birds, females are ZW (heterogametic) while males are ZZ (homogametic).": "sexdet",
+"Humans have 22 pairs of autosomes and one pair of sex chromosomes (XX or XY).": "sexdet",
+"In humans, the genetic makeup of the sperm determines the sex of the offspring.": "sexdet",
+"Every pregnancy carries an equal 50% probability of being either a male or female child.": "sexdet",
+"Haplodiploid system: In honey bees, females (32 chromosomes) are diploid and males (16) are haploid.": "sexdet",
+"Bee drones develop via parthenogenesis, produce sperm by mitosis, and lack fathers and sons.": "sexdet",
+"Mutation results in DNA sequence alterations, changing the genotype and phenotype of an organism.": "dnapair",
+"Chromosomal aberrations, like deletions or insertions of DNA segments, are common in cancer cells.": "concept",
+"Point mutation is a change in a single base pair, such as in sickle-cell anemia.": "dogma",
+"Pedigree analysis traces the inheritance of specific traits or diseases across multiple family generations.": "pedigree",
+"Standard symbols: Squares represent males, circles represent females, and shaded shapes denote affected individuals.": "pedigree",
+"Mendelian disorders are determined by mutation in a single gene and follow Mendelian inheritance patterns.": "pedigree",
+"X-linked recessive traits typically transmit from carrier females to their male progeny.": "pedigree",
+"Color blindness is an X-linked recessive defect in red or green eye cone pigments.": "concept",
+"Color blindness affects 8% of males but only 0.4% of females due to X-linkage.": "concept",
+"Haemophilia is an X-linked recessive disorder affecting the protein cascade involved in blood clotting.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"Affected haemophiliacs can bleed non-stop from simple cuts; Queen Victoria was a famous carrier.": "photo:Queen Victoria",
+"Sickle-cell anemia is an autosome-linked recessive trait requiring both parents to be carriers.": "punnett",
+"The disease is controlled by HbA and HbS alleles; only HbS homozygotes show the phenotype.": "concept",
+"Molecular cause: A single base substitution at the sixth codon of the beta-globin gene (GAG to GUG).": "dogma",
+"Amino acid change: Glutamic acid is replaced by Valine at the sixth position of beta-globin.": "dogma",
+"Under low oxygen tension, mutant hemoglobin polymerizes, turning biconcave RBCs into elongated sickle shapes.": "concept",
+"Phenylketonuria (PKU) is an autosomal recessive deficiency of the enzyme phenylalanine hydroxylase.": "flow",
+"Accumulated phenylalanine in PKU converts to phenylpyruvic acid, causing severe mental retardation.": "flow",
+"Chromosomal disorders result from aneuploidy: the gain or loss of chromosomes due to non-segregation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66520/index.cnxml",
+"Down’s Syndrome is caused by trisomy of chromosome 21, resulting in short stature and retardation.": "concept",
+"Klinefelter’s Syndrome (47, XXY) results in sterile males with feminine features like gynaecomastia.": "web:https://commons.wikimedia.org/wiki/File:Klinefelter%27s_Syndrome_XXY_DNA.jpg",
+"Turner’s Syndrome (45, XO) results in sterile females with rudimentary ovaries and lack of secondary traits.": "concept"
+},
+"sp_tried": {
+"Mendel applied statistical analysis and mathematical logic to biological problems for the first time.": "b56d60b1be",
+"Monohybrid cross: Crossing tall and dwarf pea plants to study one gene's inheritance.": "b56d60b1be",
+"F1 generation (Filial 1): All offspring resemble only one parent's trait.": "b56d60b1be",
+"F1 progeny for height: All plants are tall; the dwarf trait is not seen.": "b56d60b1be",
+"Factors (now called genes): Discrete units stably passed unchanged from parents to offspring.": "b56d60b1be",
+"Alleles: Slightly different forms of the same gene coding for contrasting traits.": "b56d60b1be",
+"Alphabetical symbols: Capital for F1-expressed (dominant) trait, lowercase for recessive trait.": "b56d60b1be",
+"Symbol conventions: Use T for tall and t for dwarf to show allelic relationship.": "b56d60b1be",
+"Homozygous: Identical allelic pair for a character (e.g., TT or tt).": "b56d60b1be",
+"Heterozygous: Dissimilar allelic pair for a character (e.g., Tt).": "b56d60b1be",
+"Genotype: The genetic makeup (TT, Tt, tt) vs Phenotype: The physical expression (tall, dwarf).": "b56d60b1be",
+"Law of Dominance: In a pair of dissimilar factors, one dominates the other.": "b56d60b1be",
+"Dominant vs Recessive: F1 heterozygote Tt appears identical to the TT dominant parent.": "b56d60b1be",
+"Randomness of Segregation: 50 percent chance for a gamete to contain either allele.": "b56d60b1be",
+"F2 genotypic ratio: 1/4 TT : 1/2 Tt : 1/4 tt (1:2:1).": "b56d60b1be",
+"Co-dominance: F1 generation resembles both parents simultaneously (e.g., ABO blood groups).": "b56d60b1be",
+"ABO Gene I: Three alleles (IA, IB, i) control RBC surface sugar antigens.": "b56d60b1be",
+"Multiple Allelism: Presence of more than two alleles for a single gene in a population.": "b56d60b1be",
+"Dihybrid cross: Crossing plants differing in two characters, like seed color and shape.": "b56d60b1be",
+"Dihybrid F1: Crossing RRYY (round-yellow) and rryy (wrinkled-green) yields all RrYy progeny.": "b56d60b1be",
+"Dihybrid dominance: Yellow is dominant over green; Round is dominant over wrinkled.": "b56d60b1be",
+"Ratio derivation: The 9:3:3:1 ratio is a combination of two 3:1 monohybrid ratios.": "b56d60b1be",
+"Law of Independent Assortment: Segregation of one trait pair is independent of another pair.": "b56d60b1be",
+"Frequency of each gamete type: 25 percent (1/4th) for each of the four combinations.": "b56d60b1be",
+"Rediscovery: de Vries, Correns, and von Tschermak independently verified Mendel’s results in 1900.": "b56d60b1be",
+"Chromosomes: Stained 'colored bodies' in the nucleus that double and divide during cell division.": "b56d60b1be",
+"Chromosomal Theory of Inheritance: Walter Sutton and Theodore Boveri parallel gene and chromosome behavior.": "b56d60b1be",
+"Parallelism: Both genes and chromosomes occur in pairs on homologous sites.": "b56d60b1be",
+"Segregation timing: Homologous chromosomes separate during meiosis to explain Mendel's laws.": "b56d60b1be",
+"Experimental verification: T.H. Morgan used Drosophila melanogaster to prove the chromosomal theory.": "b56d60b1be",
+"Linkage: Physical association of genes on the same chromosome, preventing independent assortment.": "b56d60b1be",
+"Recombination: Generation of non-parental gene combinations due to crossing over.": "b56d60b1be",
+"Additive effect: Each dominant allele contributes to the intensity of the phenotype.": "b56d60b1be",
+"Human skin color: Controlled by three genes (A, B, C); AABBCC is darkest, aabbcc lightest.": "b56d60b1be",
+"Henking's X-body: A nuclear structure found in only 50 percent of insect sperm.": "b56d60b1be",
+"XO sex determination: Males have one X (XO), females have two (XX) (e.g., grasshoppers).": "b56d60b1be",
+"Autosomes vs Sex Chromosomes: Autosomes are identical in both sexes; sex chromosomes differ.": "b56d60b1be",
+"XY system: Males have X and Y (heterogametic); females have two X (homogametic).": "b56d60b1be",
+"Human Sex: 22 pairs of autosomes plus one pair of sex chromosomes (XX or XY).": "b56d60b1be",
+"Pedigree Symbol (Sex): Square for male, circle for female, diamond for unspecified.": "b56d60b1be",
+"X-linked recessive inheritance: Pattern showing transmission from carrier female to male progeny.": "b56d60b1be",
+"Autosomal dominant vs recessive: Dominant appears in every generation; recessive may skip.": "b56d60b1be",
+"Color Blindness: Sex-linked recessive disorder affecting red or green cone cells in the eye.": "b56d60b1be",
+"Color Blindness Logic: Females only affected if father is blind and mother is carrier.": "b56d60b1be",
+"Haemophilia Symptom: A simple cut results in non-stop bleeding in affected individuals.": "b56d60b1be",
+"Sickle-cell codon change: Mutation of GAG to GUG at the sixth position.": "b56d60b1be",
+"Polymerisation: Under low oxygen tension, mutant haemoglobin changes RBC shape to sickle-like.": "b56d60b1be",
+"Mendel selected 14 true-breeding varieties as pairs with 7 distinct contrasting characters.": "100ece0667",
+"F1 generation (Filial1): All offspring resemble only one parent for the studied character.": "100ece0667",
+"Non-blending inheritance: Offspring in F1 and F2 are either tall or dwarf, never intermediate.": "100ece0667",
+"Factors (Genes): Discrete units stably passed from parent to offspring through gametes.": "100ece0667",
+"Alleles: Slightly different forms of the same gene that code for a pair of contrasting traits.": "100ece0667",
+"Symbolism: Capital letters for dominant traits (T) and small letters for recessive traits (t).": "100ece0667",
+"Homozygous: An individual possessing identical alleles (TT or tt) for a specific character.": "100ece0667",
+"Heterozygous: An individual possessing dissimilar alleles (Tt) for a specific character.": "100ece0667",
+"Genotype vs Phenotype: The genetic constitution (TT/Tt) vs the observable physical expression (Tall).": "100ece0667",
+"Law of Dominance: In a dissimilar pair of factors, one dominates (dominant) and the other is suppressed (recessive).": "100ece0667",
+"Random Segregation: There is a 50% chance of a gamete containing either allele from a heterozygote.": "100ece0667",
+"Snapdragon (Antirrhinum): Red (RR) crossed with White (rr) produces Pink (Rr) F1 flowers.": "100ece0667",
+"RBC Surface Sugars: IA and IB produce different sugars; i produces no sugar.": "100ece0667",
+"Multiple Alleles: More than two alleles exist for a gene, identifiable only in population studies.": "100ece0667",
+"Dihybrid Cross: A cross involving two pairs of contrasting traits simultaneously (e.g., seed shape and color).": "100ece0667",
+"Dominant Dihybrid Traits: Round (R) is dominant to wrinkled (r); Yellow (Y) to green (y).": "100ece0667",
+"Law of Independent Assortment: Segregation of one pair of characters is independent of another pair.": "100ece0667",
+"F2 Phenotypic Ratio: 9 (Round-Yellow) : 3 (Wrinkled-Yellow) : 3 (Round-Green) : 1 (Wrinkled-Green).": "100ece0667",
+"Dihybrid Derivation: The 9:3:3:1 ratio is the product of two (3:1) monohybrid phenotypic series.": "100ece0667",
+"1900 Rediscovery: Mendel's laws were independently rediscovered by de Vries, Correns, and von Tschermak.": "100ece0667",
+"Mendel's Neglect: Work ignored due to poor communication, mathematical approach, and discrete factor concept.": "100ece0667",
+"Chromosomes: Nuclear structures that double and divide before cell division, visualized by staining.": "100ece0667",
+"Parallelism: Chromosomes and genes both occur in pairs and segregate during gamete formation.": "100ece0667",
+"Homologous Sites: Alleles of a gene pair are located on homologous sites of homologous chromosomes.": "100ece0667",
+"Independent Alignment: Orientation of one chromosome pair at metaphase is independent of other pairs.": "100ece0667",
+"Linkage: Physical association of genes on the same chromosome that prevents independent assortment.": "100ece0667",
+"Recombination: Generation of non-parental gene combinations due to crossing over during meiosis.": "100ece0667",
+"Environmental Influence: Phenotypic expression in polygenic traits is significantly affected by external conditions.": "100ece0667",
+"Autosomes: Chromosomes that are identical in both males and females, not determining sex.": "100ece0667",
+"Pedigree Symbols: Square for male, circle for female, shaded for affected individuals.": "100ece0667",
+"Color Blindness: Sex-linked recessive disorder causing failure to distinguish red and green colors.": "100ece0667",
+"Color Blindness Stats: Affects 8% of males but only 0.4% of females (X-linked).": "100ece0667",
+"Haemophilia: Sex-linked recessive disease where a blood-clotting protein is defective, causing non-stop bleeding.": "100ece0667",
+"Sickle-cell Anemia: Autosome-linked recessive trait controlled by alleles HbA and HbS.": "100ece0667",
+"Sickle-cell Genotypes: Only homozygous HbS individuals are diseased; heterozygotes are unaffected carriers.": "100ece0667",
+"Molecular Basis: Single base substitution in beta-globin gene from GAG to GUG.": "100ece0667",
+"Amino Acid Change: Glutamic acid is replaced by Valine at the 6th position of beta-globin.": "100ece0667",
+"Sickle RBC Pathology: Low oxygen causes mutant hemoglobin to polymerize, distorting RBC shape.": "100ece0667",
+"Thalassemia: Autosomal recessive; quantitative defect causing reduced synthesis of globin chains.": "100ece0667",
+"Aneuploidy: Gain or loss of chromosomes due to failure of chromatid segregation during division.": "100ece0667",
+"Polyploidy: Increase in whole set of chromosomes, common in plants (failure of cytokinesis).": "100ece0667",
+"Down’s Syndrome: Trisomy of chromosome 21 (47 chromosomes); causes mental retardation and furrowed tongue.": "100ece0667",
+"Klinefelter’s Syndrome: XXY karyotype (47 chromosomes); sterile males with feminine features (gynaecomastia).": "100ece0667",
+"Turner’s Syndrome: XO karyotype (45 chromosomes); sterile females with rudimentary ovaries and short stature.": "100ece0667",
+"His work first applied statistical analysis and mathematical logic to solve biological inheritance problems.": "0e7f84a2da",
+"Alleles are slightly different forms of the same gene coding for a pair of contrasting traits.": "0e7f84a2da",
+"Capital letters denote dominant traits expressed in F1; small letters denote the recessive traits.": "0e7f84a2da",
+"Genotype refers to the genetic makeup (TT, Tt, tt), while phenotype is the observable trait.": "0e7f84a2da",
+"Homozygous individuals have identical allelic pairs (TT or tt) for a specific character.": "0e7f84a2da",
+"Heterozygous individuals (Tt) have two different alleles for a character, making them hybrids.": "0e7f84a2da",
+"The dominant factor is expressed in the F1 heterozygote; the recessive factor is masked.": "0e7f84a2da",
+"Genotypic ratios are consistent across all seven characters Mendel studied in the pea plant.": "0e7f84a2da",
+"The F2 genotype distribution follows the binomial expansion: (1/2 T + 1/2 t)².": "0e7f84a2da",
+"F1 dihybrid seeds are always yellow and round, proving these traits are dominant.": "0e7f84a2da",
+"Derivation: The 9:3:3:1 ratio is the product of two independent 3:1 monohybrid phenotypic ratios.": "0e7f84a2da",
+"Mendel’s math and discrete factor concept were originally rejected by contemporary biologists.": "0e7f84a2da",
+"Both genes and chromosomes occur in pairs in diploid organisms.": "0e7f84a2da",
+"Allele pairs are located on specific homologous sites on homologous chromosomes.": "0e7f84a2da",
+"Meiotic anaphase I provides the physical basis for the law of independent assortment.": "0e7f84a2da",
+"Thomas Hunt Morgan used Drosophila melanogaster to provide experimental verification of the chromosomal theory.": "0e7f84a2da",
+"Drosophila are ideal because they grow on simple media and have a short two-week lifecycle.": "0e7f84a2da",
+"Linkage: The physical association of genes on the same chromosome, preventing independent assortment.": "0e7f84a2da",
+"Recombination: The generation of non-parental gene combinations due to crossing over during meiosis.": "0e7f84a2da",
+"Linkage strength is determined by the physical distance between genes on a chromosome.": "0e7f84a2da",
+"Chromosomal aberrations, like deletions or insertions of DNA segments, are common in cancer cells.": "0e7f84a2da",
+"Color blindness is an X-linked recessive defect in red or green eye cone pigments.": "0e7f84a2da",
+"Color blindness affects 8% of males but only 0.4% of females due to X-linkage.": "0e7f84a2da",
+"Haemophilia is an X-linked recessive disorder affecting the protein cascade involved in blood clotting.": "0e7f84a2da",
+"Affected haemophiliacs can bleed non-stop from simple cuts; Queen Victoria was a famous carrier.": "0e7f84a2da",
+"The disease is controlled by HbA and HbS alleles; only HbS homozygotes show the phenotype.": "0e7f84a2da",
+"Under low oxygen tension, mutant hemoglobin polymerizes, turning biconcave RBCs into elongated sickle shapes.": "0e7f84a2da",
+"Chromosomal disorders result from aneuploidy: the gain or loss of chromosomes due to non-segregation.": "0e7f84a2da",
+"Down’s Syndrome is caused by trisomy of chromosome 21, resulting in short stature and retardation.": "0e7f84a2da",
+"Klinefelter’s Syndrome (47, XXY) results in sterile males with feminine features like gynaecomastia.": "0e7f84a2da",
+"Turner’s Syndrome (45, XO) results in sterile females with rudimentary ovaries and lack of secondary traits.": "0e7f84a2da"
+},
+"famkey": "0e7f84a2da",
+"web": {
+"Mendel conducted hybridisation experiments on garden peas (Pisum sativum) for seven years between 1856 and 1863.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66486/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_01_02.jpg",
+"title": "Mendel’s Experiments and the Laws of Probability. In one of his experiments on inheritance patterns, Mendel crossed plants that were true-breeding for violet fl",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"His work first applied statistical analysis and mathematical logic to solve biological inheritance problems.": null,
+"Mendel used 14 true-breeding pea varieties, showing stable trait inheritance through continuous self-pollination.": null,
+"Factors (now called genes) are stable units passed unchanged from parents to offspring via gametes.": null,
+"Alleles are slightly different forms of the same gene coding for a pair of contrasting traits.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_05.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_05.jpg",
+"title": "Characteristics and Traits. Four different alleles exist for the rabbit coat color ( C ) gene. This illustration shows the four different variants for coat colo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Capital letters denote dominant traits expressed in F1; small letters denote the recessive traits.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_02.png",
+"title": "Characteristics and Traits. In the P generation, pea plants that are true-breeding for the dominant yellow phenotype are crossed with plants with the recessive ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Genotype refers to the genetic makeup (TT, Tt, tt), while phenotype is the observable trait.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Genotype.png",
+"licence": "CC BY 4.0",
+"author": "explorebiology",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/XBio_illustration_%E2%80%93_Genotype.png/330px-XBio_illustration_%E2%80%93_Genotype.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a1/XBio_illustration_%E2%80%93_Genotype.png",
+"title": "XBio_illustration_–_Genotype.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Homozygous individuals have identical allelic pairs (TT or tt) for a specific character.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_02_02.png",
+"title": "Characteristics and Traits. In the P generation, pea plants that are true-breeding for the dominant yellow phenotype are crossed with plants with the recessive ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Heterozygous individuals (Tt) have two different alleles for a character, making them hybrids.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Heterozygous.jpg",
+"licence": "Public domain",
+"author": "Darryl Leja, National Human Genome Research Institute",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Heterozygous.jpg/330px-Heterozygous.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/47/Heterozygous.jpg",
+"title": "Heterozygous.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"The dominant factor is expressed in the F1 heterozygote; the recessive factor is masked.": null,
+"Genotypic ratios are consistent across all seven characters Mendel studied in the pea plant.": null,
+"The F2 genotype distribution follows the binomial expansion: (1/2 T + 1/2 t)².": null,
+"F1 dihybrid seeds are always yellow and round, proving these traits are dominant.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66488/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_03_02-0fc5.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_03_02-0fc5.png",
+"title": "Laws of Inheritance. This dihybrid cross of pea plants involves the genes for seed color and texture. This illustration shows a dihybrid cross between pea plant",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Derivation: The 9:3:3:1 ratio is the product of two independent 3:1 monohybrid phenotypic ratios.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66488/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_03_02-0fc5.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_12_03_02-0fc5.png",
+"title": "Laws of Inheritance. This dihybrid cross of pea plants involves the genes for seed color and texture. This illustration shows a dihybrid cross between pea plant",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"During meiosis, RrYy plants produce four gamete types (RY, Ry, rY, ry) with 25% frequency each.": null,
+"Mendel's work (1865) was rediscovered in 1900 by de Vries, Correns, and von Tschermak.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel_2.jpg",
+"licence": "Public domain",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Gregor_Mendel_2.jpg/330px-Gregor_Mendel_2.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Gregor_Mendel_2.jpg",
+"title": "Gregor Mendel: Gregor_Mendel_2.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Mendel’s math and discrete factor concept were originally rejected by contemporary biologists.": null,
+"Both genes and chromosomes occur in pairs in diploid organisms.": null,
+"Allele pairs are located on specific homologous sites on homologous chromosomes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66483/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_11_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_11_01_02.jpg",
+"title": "The Process of Meiosis. Crossover occurs between nonsister chromatids of homologous chromosomes. The result is an exchange of genetic material between homologou",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Meiotic anaphase I provides the physical basis for the law of independent assortment.": null,
+"Thomas Hunt Morgan used Drosophila melanogaster to provide experimental verification of the chromosomal theory.": null,
+"Linkage: The physical association of genes on the same chromosome, preventing independent assortment.": null,
+"Recombination: The generation of non-parental gene combinations due to crossing over during meiosis.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66483/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_11_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_11_01_02.jpg",
+"title": "The Process of Meiosis. Crossover occurs between nonsister chromatids of homologous chromosomes. The result is an exchange of genetic material between homologou",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Linkage strength is determined by the physical distance between genes on a chromosome.": null,
+"Pleiotropy occurs when a single gene exhibits multiple phenotypic expressions across different traits.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:SimpleGenotypePhenotypeMap.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Alphillips6",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/SimpleGenotypePhenotypeMap.jpg/330px-SimpleGenotypePhenotypeMap.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/47/SimpleGenotypePhenotypeMap.jpg",
+"title": "Pleiotropy: SimpleGenotypePhenotypeMap.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Pleiotropy usually results from a gene's effect on a metabolic pathway affecting multiple organs.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:SimpleGenotypePhenotypeMap.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Alphillips6",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/SimpleGenotypePhenotypeMap.jpg/330px-SimpleGenotypePhenotypeMap.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/47/SimpleGenotypePhenotypeMap.jpg",
+"title": "Pleiotropy: SimpleGenotypePhenotypeMap.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Phenylketonuria (PKU) mutation causes mental retardation alongside reduction in hair and skin pigmentation.": null,
+"Chromosomal aberrations, like deletions or insertions of DNA segments, are common in cancer cells.": null,
+"Color blindness is an X-linked recessive defect in red or green eye cone pigments.": null,
+"Color blindness affects 8% of males but only 0.4% of females due to X-linkage.": null,
+"Haemophilia is an X-linked recessive disorder affecting the protein cascade involved in blood clotting.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66487/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_13_01_05-1b57.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_13_01_05-1b57.jpg",
+"title": "Characteristics and Traits. The male offspring of a person who is a carrier of a recessive X-linked disorder will have a 50 percent chance of being affected. A ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"The disease is controlled by HbA and HbS alleles; only HbS homozygotes show the phenotype.": null,
+"Under low oxygen tension, mutant hemoglobin polymerizes, turning biconcave RBCs into elongated sickle shapes.": null,
+"Phenylketonuria (PKU) is an autosomal recessive deficiency of the enzyme phenylalanine hydroxylase.": null,
+"Accumulated phenylalanine in PKU converts to phenylpyruvic acid, causing severe mental retardation.": null,
+"Chromosomal disorders result from aneuploidy: the gain or loss of chromosomes due to non-segregation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66520/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_18_02_06.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_18_02_06.png",
+"title": "Formation of New Species. Aneuploidy results when the gametes have too many or too few chromosomes due to nondisjunction during meiosis. In this example, the re",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Down’s Syndrome is caused by trisomy of chromosome 21, resulting in short stature and retardation.": null,
+"Klinefelter’s Syndrome (47, XXY) results in sterile males with feminine features like gynaecomastia.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Klinefelter%27s_Syndrome_XXY_DNA.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "No machine-readable author provided. The cat~commonswiki assumed (based on copyr",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Klinefelter%27s_Syndrome_XXY_DNA.jpg/330px-Klinefelter%27s_Syndrome_XXY_DNA.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Klinefelter%27s_Syndrome_XXY_DNA.jpg",
+"title": "Klinefelter's_Syndrome_XXY_DNA.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Turner’s Syndrome (45, XO) results in sterile females with rudimentary ovaries and lack of secondary traits.": null
+},
+"text_fallback": {
+"Mendel conducted hybridisation experiments on garden peas (Pisum sativum) for seven years between 1856 and 1863.": {
+"family": "timeline",
+"events": [
+{
+"t": "1856",
+"label": "Mendel starts pea hybridization"
+},
+{
+"t": "1863",
+"label": "Mendel ends pea hybridization"
+}
+],
+"caption": "Timeline of Mendel's Experiments"
+},
+"Mendel's work (1865) was rediscovered in 1900 by de Vries, Correns, and von Tschermak.": {
+"family": "timeline",
+"events": [
+{
+"t": "1865",
+"label": "Mendel's Laws"
+},
+{
+"t": "1900",
+"label": "Rediscovery"
+}
+],
+"caption": "History of Mendelian Genetics"
+},
+"Pleiotropy occurs when a single gene exhibits multiple phenotypic expressions across different traits.": {
+"family": "tree",
+"root": "Pleiotropic Gene",
+"children": [
+{
+"label": "Trait A"
+},
+{
+"label": "Trait B"
+},
+{
+"label": "Trait C"
+}
+],
+"caption": "Pleiotropy: Single Gene, Multiple Phenotypes"
+},
+"Pleiotropy usually results from a gene's effect on a metabolic pathway affecting multiple organs.": {
+"family": "flow",
+"steps": [
+"Single Pleiotropic Gene",
+"Metabolic Pathway Altered",
+"Multiple Organ Systems Affected"
+],
+"caption": "Mechanism of Pleiotropy"
+}
+}
+}

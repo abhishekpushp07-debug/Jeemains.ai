@@ -30,7 +30,10 @@ def test_live_batch2_figures_pass_every_gate_and_show_family():
         ch = "jee-phy-11-" + c
         specs = json.load(open(f"/app/memory/product/phase62/{ch}.json"))["specs"]
         for d in W.find({"chapter_id": ch, "hidden": {"$ne": True}, "figure.key": {"$exists": True}}, {"_id": 0}):
-            assert d["figure"].get("family") == specs[d["id"]]["family"], d["id"]
+            if d["id"] not in specs:  # iteration 100: a later top-up / depth card has no batch-2 spec; the app-wide postgate gates cover it
+                continue
+            if d["figure"].get("lane") != "webimg":  # 17 Dec: a web image may replace the drawn one (its drawing is kept as figure_prev)
+                assert d["figure"].get("family") == specs[d["id"]]["family"], d["id"]
             assert not kit.card_figure_problems(dict(d, figure=specs[d["id"]])), d["id"]
 
 

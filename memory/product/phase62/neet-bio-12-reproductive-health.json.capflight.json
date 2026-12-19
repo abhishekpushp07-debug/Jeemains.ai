@@ -1,0 +1,591 @@
+{
+"specs": {
+"World population surged from 2 billion (1900) to 7.2 billion (2011); India crossed 1.2 billion (2011).": {
+"family": "graph",
+"x": {
+"label": "Years since 1900",
+"min": 0,
+"max": 120
+},
+"y": {
+"label": "Population (billions)",
+"min": 0,
+"max": 8
+},
+"curves": [
+{
+"fn": "2 * exp(0.0115 * x)",
+"label": "World Pop"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 2,
+"label": "1900: 2B"
+},
+{
+"x": 111,
+"y": 7.2,
+"label": "2011: 7.2B"
+},
+{
+"x": 111,
+"y": 1.2,
+"label": "India: 1.2B"
+}
+],
+"caption": "World and India Population Growth (1900-2011)"
+},
+"ZIFT (Zygote Intra Fallopian Transfer): Zygote or early embryo is transferred specifically into the Fallopian tube.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "ZIFT: Embryo Transfer to the Fallopian Tube"
+},
+"ZIFT threshold: The embryo must be at a stage up to 8 blastomeres for tube transfer.": {
+"family": "divstrip",
+"division": "mitosis",
+"n2": 46,
+"caption": "Early Embryo Stage (up to 8 Blastomeres) for ZIFT"
+},
+"IUT (Intra Uterine Transfer): Embryos beyond the 8 blastomere stage are transferred directly into the uterus.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "IUT: Embryo Transfer to the Uterus"
+},
+"IUT site: Transfer occurs into the uterus to complete further development of the late embryo.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "Site of Intra Uterine Transfer (IUT)"
+},
+"GIFT (Gamete Intra Fallopian Transfer): Transfer of an ovum collected from a donor into the tube.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "GIFT: Donor Ovum Transfer to the Fallopian Tube"
+},
+"GIFT requirement: The recipient female must have at least one healthy and patent Fallopian tube.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "Requirement of Patent Fallopian Tubes for GIFT"
+},
+"AI procedure: Semen from husband or healthy donor is artificially introduced into the vagina.": {
+"family": "femalerep",
+"highlight": "Vagina",
+"caption": "Artificial Insemination (AI) into the Vagina"
+},
+"IUI (Intra Uterine Insemination): A form of AI where semen is introduced directly into the uterus.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "Intra Uterine Insemination (IUI) Site"
+},
+"ZIFT vs IUT: ZIFT involves Fallopian tubes (early stage), IUT involves the uterus (late stage).": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "ZIFT (Tube) vs IUT (Uterus) Transfer Sites"
+},
+"IUI vs Vagina AI: IUI places sperm closer to the tubes, bypassing vaginal acidity.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "IUI vs Vaginal AI: Bypassing Vaginal Acidity"
+},
+"GIFT fertilisation: Unlike IVF, fertilisation in GIFT happens naturally inside the Fallopian tube.": {
+"family": "femalerep",
+"highlight": "ampulla",
+"caption": "Natural Fertilisation in the Ampulla during GIFT"
+},
+"Fallopian tube function: In GIFT, the tube provides the site for the sperm-ovum encounter.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "Fallopian Tube as the Fertilisation Site in GIFT"
+},
+"Uterine receptivity: Essential for successful implantation after IUT or natural migration from the tube.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "Uterine Receptivity for Embryo Implantation"
+},
+"Sperm motility: Critical for GIFT and AI, but less critical for ICSI.": {
+"family": "sperm",
+"highlight": "tail",
+"caption": "Sperm Tail Motility: Essential for AI and GIFT"
+},
+"Patent tubes: Open and functional Fallopian tubes are mandatory for GIFT to work.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "Functional Patent Tubes mandatory for GIFT"
+},
+"Vaginal insemination: The simplest form of AI, depositing sperm at the cervix.": {
+"family": "femalerep",
+"highlight": "Vagina",
+"caption": "Semen Deposition in Vaginal Artificial Insemination"
+},
+"Uterine insemination (IUI): Requires specialized catheters to pass through the cervical canal.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "IUI Procedure using Uterine Catheters"
+},
+"Cleavage: The rapid mitotic divisions of the zygote used to define ET timing.": {
+"family": "divstrip",
+"division": "mitosis",
+"n2": 46,
+"caption": "Rapid Mitotic Cleavage of the Zygote"
+},
+"Tube bypass: IUT is the only option if both Fallopian tubes are blocked.": {
+"family": "femalerep",
+"highlight": "Uterus",
+"caption": "IUT: Bypassing Blocked Fallopian Tubes"
+},
+"Tube utility: ZIFT utilizes the Fallopian tube for the embryo's natural journey to the uterus.": {
+"family": "femalerep",
+"highlight": "Fallopian tube",
+"caption": "Natural Embryo Migration via the Fallopian Tube"
+},
+"Immunological infertility: Situation where the body produces antibodies against its own or partner's gametes.": {
+"family": "antibody"
+},
+"Oocyte retrieval: The surgical process of collecting eggs for IVF or GIFT.": {
+"family": "follicle",
+"highlight": "Graafian"
+},
+"MTP safety: Considered relatively safe during the first trimester (12 weeks); risk increases significantly in second.": {
+"family": "timeline",
+"events": [
+{
+"t": "0",
+"label": "Conception"
+},
+{
+"t": "12",
+"label": "1st Trimester (Safe)"
+},
+{
+"t": "24",
+"label": "2nd Trimester (Risky)"
+}
+],
+"caption": "Safety of MTP across Trimesters (weeks)"
+},
+"STIs/STDs/VDs/RTIs: Infections transmitted sexually, via shared needles, blood transfusion, or from mother to foetus.": {
+"family": "flow",
+"steps": [
+"Sexual Intercourse",
+"Shared Needles",
+"Blood Transfusion",
+"Mother to Foetus"
+],
+"caption": "Transmission Routes of STIs/STDs"
+},
+"Embryo Transfer (ET): The laboratory-formed embryo is transferred into the female reproductive tract.": {
+"family": "flow",
+"steps": [
+"IVF (Lab)",
+"Zygote/Embryo",
+"Transfer to Female"
+],
+"caption": "Flow of Embryo Transfer (ET) Procedure"
+},
+"2-year rule: Standard clinical definition for diagnosing a couple as infertile.": {
+"family": "timeline",
+"events": [
+{
+"t": "0",
+"label": "Marriage/Coitus Start"
+},
+{
+"t": "2",
+"label": "Infertility Diagnosis"
+}
+],
+"caption": "Clinical Timeline for Infertility Diagnosis (Years)"
+}
+},
+"report": {
+"template_planned": 35,
+"spec_written": 34,
+"code_ok": 32,
+"judged_ok": 23,
+"ideas": 92,
+"template_coverage_after": 0.25,
+"memo_reused": 0,
+"second_pass_added": 2,
+"memo_skipped_failed": 0
+},
+"why": {
+"Zygote stage: The single-cell stage immediately following fertilisation, suitable for ZIFT.": "Shows generic fertilization and embryogenesis flowchart instead of single-cell zygote.",
+"Morula stage: An embryo with 8-16 cells, typically transferred via IUT.": "Shows generic fertilization and embryogenesis flowchart instead of morula stage.",
+"Blastocyst stage: Advanced embryo stage (~100 cells), occasionally used for uterine transfer.": "Shows generic fertilization and embryogenesis flowchart instead of blastocyst stage.",
+"Oocyte retrieval: The surgical process of collecting eggs for IVF or GIFT.": "Missing needle or aspiration apparatus for oocyte retrieval.",
+"Embryo Transfer (ET): The laboratory-formed embryo is transferred into the female reproductive tract.": "Shows fertilization steps instead of Embryo Transfer process.",
+"GIFT indication: For females who cannot produce ova but can provide environment for fertilisation/development.": "Shows female reproductive tract instead of GIFT indication.",
+"ICSI (Intra Cytoplasmic Sperm Injection): Specialized lab procedure to form an embryo by direct injection.": "Shows fertilization steps instead of ICSI procedure.",
+"Artificial Insemination (AI): Technique used when the male partner cannot inseminate the female naturally.": "Shows female reproductive tract instead of Artificial Insemination.",
+"Embryo development: Blastomeres result from the cleavage of the zygote before transfer.": "Shows fertilization steps instead of embryo cleavage stages.",
+"Sperm injection target: In ICSI, the needle must penetrate the zona pellucida and oolemma.": "Shows generic fertilization and embryogenesis flowchart instead of ICSI needle target.",
+"Blastomere count (8): The critical cutoff point for deciding between ZIFT and IUT.": "Shows generic fertilization and embryogenesis flowchart instead of 8-cell blastomere cutoff.",
+"Hormonal priming: The female often receives hormones to prepare the uterus for ET.": "Shows menstrual cycle hormone levels, not specific hormonal priming for ET."
+},
+"figplan": {
+"India initiated national Family Planning in 1951, currently operating as Reproductive and Child Health (RCH) programmes.": "concept",
+"Amniocentesis: Analyzes amniotic fluid fetal cells for genetic disorders (Down syndrome, haemophilia), but banned for sex-determination.": "concept",
+"Saheli: A non-steroidal, once-a-week oral contraceptive developed by CDRI, Lucknow; high efficacy, minimal side effects.": "concept",
+"World population surged from 2 billion (1900) to 7.2 billion (2011); India crossed 1.2 billion (2011).": "graph",
+"Population explosion causes: Rapidly declining death rate, MMR, IMR, and increased population in the reproductive age.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Ideal contraceptive traits: User-friendly, easily available, effective, reversible, minimal side effects, and no interference with sexual drive.": "concept",
+"Medical Termination of Pregnancy (MTP): Voluntary termination before full term; ~45-50 million performed annually worldwide.": "web:https://commons.wikimedia.org/wiki/File:UK_abortion_by_gestational_age_2019_histogram.svg",
+"Legalization: India legalized MTP in 1971 with strict conditions to prevent misuse for female foeticide.": "concept",
+"MTP safety: Considered relatively safe during the first trimester (12 weeks); risk increases significantly in second.": "timeline",
+"STIs/STDs/VDs/RTIs: Infections transmitted sexually, via shared needles, blood transfusion, or from mother to foetus.": "flow",
+"Incurable STIs: Hepatitis-B, HIV, and Genital Herpes are not curable; others are curable if detected early.": "concept",
+"STI complications: Pelvic inflammatory diseases (PID), abortion, stillbirths, ectopic pregnancy, infertility, or cancer of reproductive tract.": "concept",
+"Infertility: Inability to conceive or produce children after 2 years of unprotected sexual cohabitation.": "concept",
+"Societal bias: In India, the female is often wrongly blamed for a couple being childless.": "concept",
+"Infertility causes: Can be physical, congenital, diseases, drugs, immunological, or even psychological factors.": "web:https://commons.wikimedia.org/wiki/File:Infertility_causes.png",
+"Diagnostic role: Specialized infertility clinics can diagnose and treat many disorders to enable conception.": "concept",
+"ART (Assisted Reproductive Technology): Specialized techniques used when clinical treatments fail to achieve pregnancy.": "web:https://commons.wikimedia.org/wiki/File:Blausen_0060_AssistedReproductiveTechnology.png",
+"IVF (In Vitro Fertilisation): Fertilisation occurs outside the body in simulated laboratory conditions.": "web:https://commons.wikimedia.org/wiki/File:InVitroFertilization.jpg",
+"Test-tube baby: Popular term for children born via IVF and subsequent embryo transfer (ET).": "web:https://commons.wikimedia.org/wiki/File:Test_Tube_Baby_-_The_Noun_Project.svg",
+"IVF gamete sources: Can use wife's ovum or donor ovum and husband's sperm or donor sperm.": "concept",
+"Embryo Transfer (ET): The laboratory-formed embryo is transferred into the female reproductive tract.": "flow",
+"ZIFT (Zygote Intra Fallopian Transfer): Zygote or early embryo is transferred specifically into the Fallopian tube.": "femalerep",
+"ZIFT threshold: The embryo must be at a stage up to 8 blastomeres for tube transfer.": "divstrip",
+"IUT (Intra Uterine Transfer): Embryos beyond the 8 blastomere stage are transferred directly into the uterus.": "femalerep",
+"IUT site: Transfer occurs into the uterus to complete further development of the late embryo.": "femalerep",
+"In vivo fertilisation: Fertilisation within the female; embryos can be recovered for transfer to others.": "concept",
+"In vivo ET utility: Used to help females who can conceive but cannot carry a pregnancy.": "concept",
+"GIFT (Gamete Intra Fallopian Transfer): Transfer of an ovum collected from a donor into the tube.": "femalerep",
+"GIFT indication: For females who cannot produce ova but can provide environment for fertilisation/development.": "concept",
+"GIFT requirement: The recipient female must have at least one healthy and patent Fallopian tube.": "femalerep",
+"ICSI (Intra Cytoplasmic Sperm Injection): Specialized lab procedure to form an embryo by direct injection.": "concept",
+"ICSI mechanic: A single sperm is directly injected into the cytoplasm of the ovum.": "photo:ICSI injection",
+"Artificial Insemination (AI): Technique used when the male partner cannot inseminate the female naturally.": "concept",
+"Oligospermia: Very low sperm count in the ejaculate; a primary indication for using AI.": "concept",
+"AI procedure: Semen from husband or healthy donor is artificially introduced into the vagina.": "femalerep",
+"IUI (Intra Uterine Insemination): A form of AI where semen is introduced directly into the uterus.": "femalerep",
+"ART precision: These techniques require extremely high precision handling by specialized professionals.": "concept",
+"ART infrastructure: Requires expensive instrumentation, limiting availability to very few specialized centers.": "concept",
+"Social barriers: Emotional, religious, and social factors often prevent couples from adopting ART.": "concept",
+"Ultimate Goal: The primary objective of all ART techniques is to enable parenthood for couples.": "concept",
+"Legal Adoption: A legally valid and compassionate option for couples seeking to raise children.": "concept",
+"Male factor: Male partners contribute to infertility as often as female partners do.": "concept",
+"ZIFT vs IUT: ZIFT involves Fallopian tubes (early stage), IUT involves the uterus (late stage).": "femalerep",
+"Donor sperm: Used in AI/IVF when the husband is sterile or has genetic issues.": "concept",
+"Donor ovum: Used in GIFT/IVF when the wife cannot produce viable eggs.": "concept",
+"In vitro vs In vivo: In vitro is lab-based; In vivo occurs within the living body.": "web:https://commons.wikimedia.org/wiki/File:InVitroFertilization.jpg",
+"Simulated conditions: IVF labs must precisely mimic the temperature and pH of the body.": "concept",
+"Embryo development: Blastomeres result from the cleavage of the zygote before transfer.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66577/index.cnxml",
+"2-year rule: Standard clinical definition for diagnosing a couple as infertile.": "timeline",
+"Unprotected cohabitation: Conception failure despite regular sexual intercourse without contraception is required for diagnosis.": "concept",
+"Corrective treatment: Not all infertility requires ART; some are cured by simple medical intervention.": "concept",
+"Immunological infertility: Situation where the body produces antibodies against its own or partner's gametes.": "antibody",
+"Congenital infertility: Infertility present from birth due to structural or genetic abnormalities.": "concept",
+"Psychological infertility: Stress or mental health issues affecting the physiological reproductive cycle.": "concept",
+"Drug-induced infertility: Certain medications or recreational drugs can temporarily or permanently impair fertility.": "concept",
+"Sperm injection target: In ICSI, the needle must penetrate the zona pellucida and oolemma.": "web:https://commons.wikimedia.org/wiki/File:Icsi.JPG",
+"Sperm count impact: AI concentrates sperm to overcome the hurdles of natural insemination.": "concept",
+"IUI vs Vagina AI: IUI places sperm closer to the tubes, bypassing vaginal acidity.": "femalerep",
+"Blastomere count (8): The critical cutoff point for deciding between ZIFT and IUT.": "concept",
+"GIFT fertilisation: Unlike IVF, fertilisation in GIFT happens naturally inside the Fallopian tube.": "femalerep",
+"Fallopian tube function: In GIFT, the tube provides the site for the sperm-ovum encounter.": "femalerep",
+"Uterine receptivity: Essential for successful implantation after IUT or natural migration from the tube.": "femalerep",
+"Lab embryo growth: Embryos are typically cultured for 2-5 days before transfer in IVF.": "concept",
+"Micro-manipulation: The high-tech category of instruments used for performing ICSI.": "concept",
+"Semen collection: Semen for AI must be processed to remove debris and concentrate sperm.": "concept",
+"Zygote stage: The single-cell stage immediately following fertilisation, suitable for ZIFT.": "web:https://commons.wikimedia.org/wiki/File:Zygote1.jpg",
+"Morula stage: An embryo with 8-16 cells, typically transferred via IUT.": "web:https://commons.wikimedia.org/wiki/File:Segmentation_of_Zygote._Morula_Stage.png",
+"Blastocyst stage: Advanced embryo stage (~100 cells), occasionally used for uterine transfer.": "concept",
+"In vivo embryo recovery: Flushed from the donor's uterus after natural or artificial insemination.": "concept",
+"Surrogacy context: In vivo embryos can be transferred to a surrogate (implied by 'other' females).": "concept",
+"Success rate limitation: Even with ART, success is not 100% and depends on many factors.": "concept",
+"Cost constraint: High expense makes ART inaccessible for a large section of the population.": "concept",
+"Adoption legality: In India, secular and religious laws govern the legal process of adoption.": "concept",
+"Procreation right: ART and adoption both serve the human desire for biological or social offspring.": "concept",
+"Fertilisation site (IVF): The petri dish acts as the artificial Fallopian tube.": "photo:petri dish",
+"Gamete handling: Gametes must be kept at body temperature to maintain viability during ART.": "concept",
+"Oocyte retrieval: The surgical process of collecting eggs for IVF or GIFT.": "follicle",
+"Sperm motility: Critical for GIFT and AI, but less critical for ICSI.": "sperm",
+"Patent tubes: Open and functional Fallopian tubes are mandatory for GIFT to work.": "femalerep",
+"Vaginal insemination: The simplest form of AI, depositing sperm at the cervix.": "femalerep",
+"Uterine insemination (IUI): Requires specialized catheters to pass through the cervical canal.": "femalerep",
+"Cleavage: The rapid mitotic divisions of the zygote used to define ET timing.": "divstrip",
+"Embryo viability: Only healthy-looking embryos with regular cleavage are selected for transfer.": "concept",
+"Hormonal priming: The female often receives hormones to prepare the uterus for ET.": "concept",
+"Multiple births: ART often involves transferring multiple embryos, increasing the risk of twins/triplets.": "web:https://commons.wikimedia.org/wiki/File:Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg",
+"Sperm donor screening: Donors for AI are screened for diseases and genetic traits.": "concept",
+"Anonymity: Professional ethics often require donor anonymity in gamete donation.": "concept",
+"Age factor: Maternal age significantly affects the success rate of IVF and GIFT.": "concept",
+"Tube bypass: IUT is the only option if both Fallopian tubes are blocked.": "femalerep",
+"Tube utility: ZIFT utilizes the Fallopian tube for the embryo's natural journey to the uterus.": "femalerep",
+"Natural insemination failure: AI overcomes mechanical issues like erectile dysfunction or retrograde ejaculation.": "concept",
+"Medical ethics: ART practitioners must balance technology with the emotional needs of the couple.": "concept"
+},
+"sp_tried": {
+"India initiated national Family Planning in 1951, currently operating as Reproductive and Child Health (RCH) programmes.": "ccb673b694",
+"Amniocentesis: Analyzes amniotic fluid fetal cells for genetic disorders (Down syndrome, haemophilia), but banned for sex-determination.": "ccb673b694",
+"Saheli: A non-steroidal, once-a-week oral contraceptive developed by CDRI, Lucknow; high efficacy, minimal side effects.": "ccb673b694",
+"Population explosion causes: Rapidly declining death rate, MMR, IMR, and increased population in the reproductive age.": "ccb673b694",
+"Ideal contraceptive traits: User-friendly, easily available, effective, reversible, minimal side effects, and no interference with sexual drive.": "ccb673b694",
+"Medical Termination of Pregnancy (MTP): Voluntary termination before full term; ~45-50 million performed annually worldwide.": "ccb673b694",
+"Legalization: India legalized MTP in 1971 with strict conditions to prevent misuse for female foeticide.": "ccb673b694",
+"Incurable STIs: Hepatitis-B, HIV, and Genital Herpes are not curable; others are curable if detected early.": "ccb673b694",
+"STI complications: Pelvic inflammatory diseases (PID), abortion, stillbirths, ectopic pregnancy, infertility, or cancer of reproductive tract.": "ccb673b694",
+"Infertility: Inability to conceive or produce children after 2 years of unprotected sexual cohabitation.": "ccb673b694",
+"Societal bias: In India, the female is often wrongly blamed for a couple being childless.": "ccb673b694",
+"Infertility causes: Can be physical, congenital, diseases, drugs, immunological, or even psychological factors.": "ccb673b694",
+"Diagnostic role: Specialized infertility clinics can diagnose and treat many disorders to enable conception.": "ccb673b694",
+"ART (Assisted Reproductive Technology): Specialized techniques used when clinical treatments fail to achieve pregnancy.": "ccb673b694",
+"IVF (In Vitro Fertilisation): Fertilisation occurs outside the body in simulated laboratory conditions.": "ccb673b694",
+"Test-tube baby: Popular term for children born via IVF and subsequent embryo transfer (ET).": "ccb673b694",
+"IVF gamete sources: Can use wife's ovum or donor ovum and husband's sperm or donor sperm.": "ccb673b694",
+"In vivo fertilisation: Fertilisation within the female; embryos can be recovered for transfer to others.": "ccb673b694",
+"In vivo ET utility: Used to help females who can conceive but cannot carry a pregnancy.": "ccb673b694",
+"GIFT indication: For females who cannot produce ova but can provide environment for fertilisation/development.": "ccb673b694",
+"ICSI (Intra Cytoplasmic Sperm Injection): Specialized lab procedure to form an embryo by direct injection.": "ccb673b694",
+"ICSI mechanic: A single sperm is directly injected into the cytoplasm of the ovum.": "ccb673b694",
+"Artificial Insemination (AI): Technique used when the male partner cannot inseminate the female naturally.": "ccb673b694",
+"Oligospermia: Very low sperm count in the ejaculate; a primary indication for using AI.": "ccb673b694",
+"ART precision: These techniques require extremely high precision handling by specialized professionals.": "ccb673b694",
+"ART infrastructure: Requires expensive instrumentation, limiting availability to very few specialized centers.": "ccb673b694",
+"Social barriers: Emotional, religious, and social factors often prevent couples from adopting ART.": "ccb673b694",
+"Ultimate Goal: The primary objective of all ART techniques is to enable parenthood for couples.": "ccb673b694",
+"Legal Adoption: A legally valid and compassionate option for couples seeking to raise children.": "ccb673b694",
+"Male factor: Male partners contribute to infertility as often as female partners do.": "ccb673b694",
+"Donor sperm: Used in AI/IVF when the husband is sterile or has genetic issues.": "ccb673b694",
+"Donor ovum: Used in GIFT/IVF when the wife cannot produce viable eggs.": "ccb673b694",
+"In vitro vs In vivo: In vitro is lab-based; In vivo occurs within the living body.": "ccb673b694",
+"Simulated conditions: IVF labs must precisely mimic the temperature and pH of the body.": "ccb673b694",
+"Embryo development: Blastomeres result from the cleavage of the zygote before transfer.": "ccb673b694",
+"Unprotected cohabitation: Conception failure despite regular sexual intercourse without contraception is required for diagnosis.": "ccb673b694",
+"Corrective treatment: Not all infertility requires ART; some are cured by simple medical intervention.": "ccb673b694",
+"Congenital infertility: Infertility present from birth due to structural or genetic abnormalities.": "ccb673b694",
+"Psychological infertility: Stress or mental health issues affecting the physiological reproductive cycle.": "ccb673b694",
+"Drug-induced infertility: Certain medications or recreational drugs can temporarily or permanently impair fertility.": "ccb673b694",
+"Sperm injection target: In ICSI, the needle must penetrate the zona pellucida and oolemma.": "ccb673b694",
+"Sperm count impact: AI concentrates sperm to overcome the hurdles of natural insemination.": "ccb673b694",
+"Blastomere count (8): The critical cutoff point for deciding between ZIFT and IUT.": "ccb673b694",
+"Lab embryo growth: Embryos are typically cultured for 2-5 days before transfer in IVF.": "ccb673b694",
+"Micro-manipulation: The high-tech category of instruments used for performing ICSI.": "ccb673b694",
+"Semen collection: Semen for AI must be processed to remove debris and concentrate sperm.": "ccb673b694",
+"Zygote stage: The single-cell stage immediately following fertilisation, suitable for ZIFT.": "ccb673b694",
+"Morula stage: An embryo with 8-16 cells, typically transferred via IUT.": "ccb673b694",
+"Blastocyst stage: Advanced embryo stage (~100 cells), occasionally used for uterine transfer.": "ccb673b694",
+"In vivo embryo recovery: Flushed from the donor's uterus after natural or artificial insemination.": "ccb673b694",
+"Surrogacy context: In vivo embryos can be transferred to a surrogate (implied by 'other' females).": "ccb673b694",
+"Success rate limitation: Even with ART, success is not 100% and depends on many factors.": "ccb673b694",
+"Cost constraint: High expense makes ART inaccessible for a large section of the population.": "ccb673b694",
+"Adoption legality: In India, secular and religious laws govern the legal process of adoption.": "ccb673b694",
+"Procreation right: ART and adoption both serve the human desire for biological or social offspring.": "ccb673b694",
+"Fertilisation site (IVF): The petri dish acts as the artificial Fallopian tube.": "ccb673b694",
+"Gamete handling: Gametes must be kept at body temperature to maintain viability during ART.": "ccb673b694",
+"Embryo viability: Only healthy-looking embryos with regular cleavage are selected for transfer.": "ccb673b694",
+"Hormonal priming: The female often receives hormones to prepare the uterus for ET.": "ccb673b694",
+"Multiple births: ART often involves transferring multiple embryos, increasing the risk of twins/triplets.": "ccb673b694",
+"Sperm donor screening: Donors for AI are screened for diseases and genetic traits.": "ccb673b694",
+"Anonymity: Professional ethics often require donor anonymity in gamete donation.": "ccb673b694",
+"Age factor: Maternal age significantly affects the success rate of IVF and GIFT.": "ccb673b694",
+"Natural insemination failure: AI overcomes mechanical issues like erectile dysfunction or retrograde ejaculation.": "ccb673b694",
+"Medical ethics: ART practitioners must balance technology with the emotional needs of the couple.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"India initiated national Family Planning in 1951, currently operating as Reproductive and Child Health (RCH) programmes.": null,
+"Amniocentesis: Analyzes amniotic fluid fetal cells for genetic disorders (Down syndrome, haemophilia), but banned for sex-determination.": null,
+"Population explosion causes: Rapidly declining death rate, MMR, IMR, and increased population in the reproductive age.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Medical Termination of Pregnancy (MTP): Voluntary termination before full term; ~45-50 million performed annually worldwide.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:UK_abortion_by_gestational_age_2019_histogram.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Omegatron",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/UK_abortion_by_gestational_age_2019_histogram.svg/330px-UK_abortion_by_gestational_age_2019_histogram.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/UK_abortion_by_gestational_age_2019_histogram.svg/960px-UK_abortion_by_gestational_age_2019_histogram.svg.png",
+"title": "Late termination of pregnancy: UK_abortion_by_gestational_age_2019_histogram.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Legalization: India legalized MTP in 1971 with strict conditions to prevent misuse for female foeticide.": null,
+"MTP safety: Considered relatively safe during the first trimester (12 weeks); risk increases significantly in second.": null,
+"STIs/STDs/VDs/RTIs: Infections transmitted sexually, via shared needles, blood transfusion, or from mother to foetus.": null,
+"STI complications: Pelvic inflammatory diseases (PID), abortion, stillbirths, ectopic pregnancy, infertility, or cancer of reproductive tract.": null,
+"Infertility: Inability to conceive or produce children after 2 years of unprotected sexual cohabitation.": null,
+"Infertility causes: Can be physical, congenital, diseases, drugs, immunological, or even psychological factors.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Infertility_causes.png",
+"licence": "Public domain",
+"author": "Mikael Häggström . When using this image in external works, it may be cited as: ",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Infertility_causes.png/330px-Infertility_causes.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/79/Infertility_causes.png",
+"title": "Infertility_causes.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Diagnostic role: Specialized infertility clinics can diagnose and treat many disorders to enable conception.": null,
+"ART (Assisted Reproductive Technology): Specialized techniques used when clinical treatments fail to achieve pregnancy.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Blausen_0060_AssistedReproductiveTechnology.png",
+"licence": "CC BY 3.0",
+"author": "BruceBlaus . When using this image in external sources it can be cited as: Blaus",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Blausen_0060_AssistedReproductiveTechnology.png/330px-Blausen_0060_AssistedReproductiveTechnology.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/db/Blausen_0060_AssistedReproductiveTechnology.png",
+"title": "Assisted reproductive technology: Blausen_0060_AssistedReproductiveTechnology.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"IVF (In Vitro Fertilisation): Fertilisation occurs outside the body in simulated laboratory conditions.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:InVitroFertilization.jpg",
+"licence": "Public domain",
+"author": "US Government Owned Photo",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/InVitroFertilization.jpg/330px-InVitroFertilization.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/93/InVitroFertilization.jpg",
+"title": "In vitro fertilisation: InVitroFertilization.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Test-tube baby: Popular term for children born via IVF and subsequent embryo transfer (ET).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Test_Tube_Baby_-_The_Noun_Project.svg",
+"licence": "CC0",
+"author": "Timothy Dilich",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Test_Tube_Baby_-_The_Noun_Project.svg/330px-Test_Tube_Baby_-_The_Noun_Project.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Test_Tube_Baby_-_The_Noun_Project.svg/960px-Test_Tube_Baby_-_The_Noun_Project.svg.png",
+"title": "Test_Tube_Baby_-_The_Noun_Project.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Embryo Transfer (ET): The laboratory-formed embryo is transferred into the female reproductive tract.": null,
+"In vivo fertilisation: Fertilisation within the female; embryos can be recovered for transfer to others.": null,
+"GIFT indication: For females who cannot produce ova but can provide environment for fertilisation/development.": null,
+"ICSI (Intra Cytoplasmic Sperm Injection): Specialized lab procedure to form an embryo by direct injection.": null,
+"ART infrastructure: Requires expensive instrumentation, limiting availability to very few specialized centers.": null,
+"Male factor: Male partners contribute to infertility as often as female partners do.": null,
+"Donor sperm: Used in AI/IVF when the husband is sterile or has genetic issues.": null,
+"In vitro vs In vivo: In vitro is lab-based; In vivo occurs within the living body.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:InVitroFertilization.jpg",
+"licence": "Public domain",
+"author": "US Government Owned Photo",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/InVitroFertilization.jpg/330px-InVitroFertilization.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/93/InVitroFertilization.jpg",
+"title": "In vitro fertilisation: InVitroFertilization.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Embryo development: Blastomeres result from the cleavage of the zygote before transfer.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66577/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_27_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_27_01_03.jpg",
+"title": "Features of the Animal Kingdom. Development of a simple embryo. During embryonic development, the zygote undergoes a series of mitotic cell divisions, or cleava",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"2-year rule: Standard clinical definition for diagnosing a couple as infertile.": null,
+"Corrective treatment: Not all infertility requires ART; some are cured by simple medical intervention.": null,
+"Congenital infertility: Infertility present from birth due to structural or genetic abnormalities.": null,
+"Psychological infertility: Stress or mental health issues affecting the physiological reproductive cycle.": null,
+"Drug-induced infertility: Certain medications or recreational drugs can temporarily or permanently impair fertility.": null,
+"Sperm injection target: In ICSI, the needle must penetrate the zona pellucida and oolemma.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Icsi.JPG",
+"licence": "Public domain",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Icsi.JPG/330px-Icsi.JPG",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/79/Icsi.JPG",
+"title": "Icsi.JPG",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Sperm count impact: AI concentrates sperm to overcome the hurdles of natural insemination.": null,
+"Blastomere count (8): The critical cutoff point for deciding between ZIFT and IUT.": null,
+"Lab embryo growth: Embryos are typically cultured for 2-5 days before transfer in IVF.": null,
+"Semen collection: Semen for AI must be processed to remove debris and concentrate sperm.": null,
+"Zygote stage: The single-cell stage immediately following fertilisation, suitable for ZIFT.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Zygote1.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Niña Sesina",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Zygote1.jpg/330px-Zygote1.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Zygote1.jpg",
+"title": "Zygote: Zygote1.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Morula stage: An embryo with 8-16 cells, typically transferred via IUT.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Segmentation_of_Zygote._Morula_Stage.png",
+"licence": "Public domain",
+"author": "Cunningham, D. J. (Daniel John), 1850-1909; Robinson, Arthur, b. 1862, ed",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Segmentation_of_Zygote._Morula_Stage.png/330px-Segmentation_of_Zygote._Morula_Stage.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Segmentation_of_Zygote._Morula_Stage.png",
+"title": "Segmentation_of_Zygote._Morula_Stage.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Blastocyst stage: Advanced embryo stage (~100 cells), occasionally used for uterine transfer.": null,
+"In vivo embryo recovery: Flushed from the donor's uterus after natural or artificial insemination.": null,
+"Surrogacy context: In vivo embryos can be transferred to a surrogate (implied by 'other' females).": null,
+"Success rate limitation: Even with ART, success is not 100% and depends on many factors.": null,
+"Cost constraint: High expense makes ART inaccessible for a large section of the population.": null,
+"Adoption legality: In India, secular and religious laws govern the legal process of adoption.": null,
+"Embryo viability: Only healthy-looking embryos with regular cleavage are selected for transfer.": null,
+"Multiple births: ART often involves transferring multiple embryos, increasing the risk of twins/triplets.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg",
+"licence": "CC BY-SA 2.5",
+"author": "Photo by and ©2006 Dustin M. Ramsey ( Kralizec! )",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg/330px-Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg",
+"title": "Multiple birth: Being_a_twin_means_you_always_have_a_pillow_or_blanket_handy.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Sperm donor screening: Donors for AI are screened for diseases and genetic traits.": null,
+"Age factor: Maternal age significantly affects the success rate of IVF and GIFT.": null
+}
+}

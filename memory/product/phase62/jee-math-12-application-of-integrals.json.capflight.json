@@ -1,0 +1,760 @@
+{
+"specs": {
+"Definite integrals represent the area bounded by a curve, the x-axis, and two vertical ordinates.": {
+"family": "area",
+"f": "x**2 + 1",
+"g": "0",
+"a": 1,
+"b": 3,
+"caption": "Area bounded by y = x² + 1, x-axis, x = 1 and x = 3"
+},
+"The elementary area dA of a vertical strip is expressed as y dx, where y=f(x).": {
+"family": "area",
+"f": "x**2",
+"g": "0",
+"a": 1.5,
+"b": 1.6,
+"caption": "Elementary vertical strip dA = y dx for y = x²"
+},
+"Symbolically, area A is the integral of f(x) with respect to x from a to b.": {
+"family": "area",
+"f": "x",
+"g": "0",
+"a": 0,
+"b": 2,
+"caption": "Integral of f(x) = x from 0 to 2"
+},
+"Area relative to the y-axis uses a horizontal elementary strip of length x and width dy.": {
+"family": "area",
+"f": "x**0.5",
+"g": "0",
+"a": 0,
+"b": 4,
+"caption": "Horizontal strips mapped to y-axis area for x = y²"
+},
+"The elementary area dA of a horizontal strip is x dy, where x=g(y).": {
+"family": "area",
+"f": "x**0.5",
+"g": "0",
+"a": 0,
+"b": 4,
+"caption": "Elementary horizontal strip dA = x dy for x = y²"
+},
+"Total area bounded by a curve and y-axis is the integral of g(y) from c to d.": {
+"family": "area",
+"f": "x**2",
+"g": "0",
+"a": 0,
+"b": 2,
+"caption": "Area bounded by curve x = g(y) and the y-axis"
+},
+"Area of a circle x² + y² = a² is four times the first quadrant area.": {
+"family": "conic",
+"kind": "circle",
+"a": 2,
+"b": 2,
+"caption": "Circle x² + y² = 4: Total area is 4 * quadrant area"
+},
+"In the first quadrant of a circle, y is positive: y = sqrt(a² - x²).": {
+"family": "conic",
+"kind": "circle",
+"a": 3,
+"b": 3,
+"caption": "Positive upper branch y = sqrt(9 - x²) in first quadrant"
+},
+"Formula: Integral of sqrt(a² - x²) is (x/2)sqrt(a² - x²) + (a²/2)arcsin(x/a).": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.5,
+"caption": "Principal branch of arcsin(x) in area formula"
+},
+"Total area of circle with radius 'a' is 4 * (πa²/4) = πa².": {
+"family": "conic",
+"kind": "circle",
+"a": 5,
+"b": 5,
+"caption": "Total area of circle with radius a = 5 is 25π"
+},
+"Area of ellipse x²/a² + y²/b² = 1 is four times its first quadrant area.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Ellipse x²/16 + y²/4 = 1 symmetry in four quadrants"
+},
+"For an ellipse, solve for y: y = (b/a) * sqrt(a² - x²).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Solving for y = (3/5) * sqrt(25 - x²) for ellipse"
+},
+"The area of an ellipse is given by 4 * (b/a) * integral from 0 to a of sqrt(a²-x²)dx.": {
+"family": "area",
+"f": "0.75 * (16 - x**2)**0.5",
+"g": "0",
+"a": 0,
+"b": 4,
+"caption": "First quadrant area integral for x²/16 + y²/9 = 1"
+},
+"Resulting area of an ellipse with semi-axes a and b is πab.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 3,
+"b": 2,
+"caption": "Ellipse with semi-axes a = 3, b = 2, Area = 6π"
+},
+"If a = b in an ellipse, the area formula πab correctly reduces to circle area πa².": {
+"family": "conic",
+"kind": "ellipse",
+"a": 3,
+"b": 3,
+"caption": "Ellipse reduces to circle when a = b = 3"
+},
+"In Example 2, vertical strips are integrated from x=0 to x=a to find ellipse area.": {
+"family": "area",
+"f": "2 * (1 - (x/3)**2)**0.5",
+"g": "0",
+"a": 0,
+"b": 3,
+"caption": "Vertical strips integrated from 0 to a for ellipse"
+},
+"Area for y² = 4x from y=0 to y=3 is the integral of (y²/4) dy.": {
+"family": "area",
+"f": "x**2 / 4",
+"g": "0",
+"a": 0,
+"b": 3,
+"caption": "Horizontal strip integral ∫(y²/4) dy from 0 to 3"
+},
+"Exercise 8.1, Q1: Area of x²/16 + y²/9 = 1 is π * 4 * 3 = 12π.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 3,
+"caption": "Ellipse x²/16 + y²/9 = 1 area = 12π"
+},
+"Exercise 8.1, Q2: Area of x²/4 + y²/9 = 1 is π * 2 * 3 = 6π.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 2,
+"b": 3,
+"caption": "Ellipse x²/4 + y²/9 = 1 area = 6π"
+},
+"Circle x² + y² = 4 in first quadrant from x=0 to x=2 area is π(2)²/4 = π.": {
+"family": "area",
+"f": "(4 - x**2)**0.5",
+"g": "0",
+"a": 0,
+"b": 2,
+"caption": "First quadrant area of circle x² + y² = 4"
+},
+"Example 4: To find area of y = cos x from 0 to 2π, identify roots.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Roots of y = cos x in interval [0, 2π]"
+},
+"The curve y = cos x crosses the x-axis at π/2 and 3π/2 in [0, 2π].": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Cos x crosses x-axis at π/2 and 3π/2"
+},
+"Region 1 of cos x: 0 to π/2 (above axis, positive).": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Region 1: cos x from 0 to π/2 (positive)"
+},
+"For parabolas y² = 4ax, the upper branch is y = 2 * sqrt(ax).": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"b": 0,
+"caption": "Upper branch y = 2 * sqrt(x) of parabola y² = 4x"
+},
+"Standard parabola y² = 4ax is symmetric about the x-axis (y replaces -y).": {
+"family": "conic",
+"kind": "parabola",
+"a": 2,
+"b": 0,
+"caption": "Parabola y² = 8x is symmetric about the x-axis"
+},
+"Finding area between y² = 4ax and its latus rectum x=a uses vertical strips 0 to a.": {
+"family": "area",
+"f": "2 * x**0.5",
+"g": "0",
+"a": 0,
+"b": 1,
+"caption": "Area between y² = 4x and its latus rectum x = 1"
+},
+"The latus rectum area is twice the area of the upper parabolic segment.": {
+"family": "conic",
+"kind": "parabola",
+"a": 1,
+"b": 0,
+"caption": "Latus rectum of parabola y² = 4ax"
+},
+"JEE Tip: Area between y²=4ax and x²=4by is (16/3)ab.": {
+"family": "area",
+"f": "2*x**0.5",
+"g": "x**2/4",
+"a": 0,
+"b": 4,
+"caption": "Area between y² = 4ax and x² = 4ay is (16/3)ab"
+},
+"Area under y=x² from 0 to 1 is 1/3 square units.": {
+"family": "area",
+"f": "x**2",
+"g": "0",
+"a": 0,
+"b": 1,
+"caption": "Area under y = x² from 0 to 1 is 1/3 units²"
+},
+"Check for periodicity in trigonometric functions to simplify area calculations over large intervals.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodicity of sin x simplifies area calculations"
+},
+"Area of a region bounded by y=f(x), y=g(x), x=a, x=b is Integral |f(x)-g(x)| dx.": {
+"family": "area",
+"f": "x",
+"g": "x**2",
+"a": 0,
+"b": 1,
+"caption": "Area between curves y = f(x) and y = g(x)"
+},
+"The integral from 0 to a of sqrt(a²-x²) dx is exactly one-quarter of a circle's area.": {
+"family": "area",
+"f": "(4 - x**2)**0.5",
+"g": "0",
+"a": 0,
+"b": 2,
+"caption": "Integral of sqrt(a² - x²) as quarter circle area"
+},
+"When y²=x, the area from x=0 to x=4 is Integral of sqrt(x) from 0 to 4.": {
+"family": "area",
+"f": "x**0.5",
+"g": "0",
+"a": 0,
+"b": 4,
+"caption": "Area under y = sqrt(x) from x = 0 to x = 4"
+},
+"Shifting the origin does not change the total area enclosed by a curve.": {
+"family": "shiftorigin",
+"h": 2,
+"k": 1,
+"P": [
+5,
+4
+],
+"caption": "Area is invariant under origin shift to (2, 1)"
+},
+"Area between y=x and y=x² in the first quadrant is 1/2 - 1/3 = 1/6.": {
+"family": "area",
+"f": "x",
+"g": "x**2",
+"a": 0,
+"b": 1,
+"caption": "Area between y = x and y = x² is 1/6 units²"
+},
+"Integration of a constant function y=c from a to b yields a rectangle area c(b-a).": {
+"family": "area",
+"f": "3",
+"g": "0",
+"a": 2,
+"b": 6,
+"caption": "Area of constant function y = 3 from x = 2 to x = 6"
+},
+"Total area A is the summation of elementary areas from lower limit a to upper limit b.": {
+"family": "area",
+"f": "x",
+"a": 1,
+"b": 3,
+"caption": "Total area as summation of elementary strips"
+},
+"Choose vertical strips if the region is naturally bounded by x-limits; horizontal if by y-limits.": {
+"family": "area",
+"f": "x**2",
+"a": 0,
+"b": 2,
+"caption": "Vertical strips for regions bounded by x-limits"
+},
+"If a curve f(x) is below the x-axis, the definite integral results in a negative value.": {
+"family": "area",
+"f": "x-2",
+"a": 0,
+"b": 1,
+"caption": "Negative integral for curve below the x-axis"
+},
+"Geometric area is always positive; take the absolute value of the integral if f(x) < 0.": {
+"family": "area",
+"f": "x-2",
+"a": 0,
+"b": 1,
+"caption": "Area is the absolute value of the integral"
+},
+"Total area for crossing curves is |A1| + A2, where A1 is below and A2 above.": {
+"family": "area",
+"f": "x-1",
+"a": 0,
+"b": 2,
+"caption": "Total area as the sum of magnitudes |A1| + A2"
+},
+"Symmetry about both axes allows calculating area in one quadrant and multiplying by four.": {
+"family": "area",
+"f": "sqrt(4-x**2)",
+"a": 0,
+"b": 2,
+"caption": "Symmetry allows calculating area in one quadrant"
+},
+"The standard integral for circle/ellipse area is the integral of sqrt(a² - x²) dx.": {
+"family": "conic",
+"kind": "circle",
+"a": 2,
+"caption": "Standard integral for circle or ellipse area"
+},
+"Evaluating (a²/2)arcsin(x/a) from 0 to a yields (a²/2)(π/2) = πa²/4.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 1,
+"caption": "Evaluating arcsin(x/a) from 0 to a"
+},
+"Horizontal strips for a circle: Integral of sqrt(a² - y²) dy from 0 to a.": {
+"family": "conic",
+"kind": "circle",
+"a": 2,
+"caption": "Horizontal strips for circle area calculation"
+},
+"Alternatively, horizontal strips for an ellipse integrate x = (a/b) * sqrt(b² - y²) from 0 to b.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 3,
+"b": 2,
+"caption": "Horizontal strips for ellipse area calculation"
+},
+"Ellipse area 4 * (a/b) * (πb²/4) simplifies to πab, consistent with vertical strip results.": {
+"family": "area",
+"f": "2*sqrt(1-(x/3)**2)",
+"a": 0,
+"b": 3,
+"caption": "Ellipse area simplified to πab"
+},
+"The region bounded by y² = 4x, y-axis, and y=3 uses horizontal strips x = y²/4.": {
+"family": "area",
+"f": "2*sqrt(x)",
+"a": 0,
+"b": 2.25,
+"caption": "Region bounded by y²=4x, y-axis, and y=3"
+},
+"The integral of y²/4 is y³/12; evaluated from 0 to 3, area is 27/12 = 9/4.": {
+"family": "area",
+"f": "x**2/4",
+"a": 0,
+"b": 3,
+"caption": "Integral of y²/4 evaluated from 0 to 3"
+},
+"Portion from -2/3 to 1 of y = 3x + 2 is above the x-axis (positive integral).": {
+"family": "fplot",
+"f": "3*x+2",
+"x": [
+-0.66,
+1
+],
+"caption": "Curve portion above the x-axis (positive integral)"
+},
+"Summing the two triangular areas for y=3x+2 gives 1/6 + 25/6 = 13/3 square units.": {
+"family": "fplot",
+"f": "3*x+2",
+"x": [
+-1,
+1
+],
+"caption": "Sum of two triangular areas for y = 3x + 2"
+},
+"Total area of cos x is |Int(0, π/2)| + |Int(π/2, 3π/2)| + |Int(3π/2, 2π)|.": {
+"family": "area",
+"f": "cos(x)",
+"a": 0,
+"b": 6.28,
+"caption": "Total area of cos x from 0 to 2π"
+},
+"Similarly, total area of y = sin x over one full period [0, 2π] is 4 units.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Total area of y = sin x over one period"
+},
+"In sketching, always label intersection points of the curve with the axes.": {
+"family": "fplot",
+"f": "x**2-4",
+"x": [
+-3,
+3
+],
+"caption": "Labeling intersection points of curve and axes"
+},
+"The 'y' in the vertical strip integral y dx must be expressed as y = f(x).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+0,
+2
+],
+"caption": "Expressing y as f(x) for vertical strip integration"
+},
+"Absolute value in integrals |Integral f(x) dx| vs Integral |f(x)| dx: they represent the same area.": {
+"family": "area",
+"f": "x-1",
+"a": 0,
+"b": 2,
+"caption": "Absolute value of integral vs integral of magnitude"
+},
+"First step in any application of integrals problem: Sketch the bounded region.": {
+"family": "area",
+"f": "x",
+"g": "x**2",
+"a": 0,
+"b": 1,
+"caption": "Sketch of the bounded region for area calculation"
+},
+"Constants like 'a' or 'b' in ellipse/circle equations are typically positive lengths.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Constants a and b in ellipse/circle equations"
+},
+"Area of y=sqrt(x) from 0 to 4 is [ (2/3)x^(3/2) ] from 0 to 4 = 16/3.": {
+"family": "area",
+"f": "sqrt(x)",
+"a": 0,
+"b": 4,
+"caption": "Area of y = sqrt(x) from x=0 to x=4"
+},
+"Scaling the x-axis by factor 'k' scales the total area by factor 'k'.": {
+"family": "area",
+"f": "2*x",
+"a": 0,
+"b": 2,
+"caption": "Scaling the x-axis scales the total area"
+},
+"Definite integral represents 'net signed area'; 'Area' problems ask for 'total unsigned area'.": {
+"family": "area",
+"f": "x-1",
+"a": 0,
+"b": 2,
+"caption": "Net signed area vs total unsigned area"
+},
+"Points where f(x)=0 are critical for splitting integrals to find total area.": {
+"family": "area",
+"f": "x*(x-1)",
+"a": 0,
+"b": 1,
+"caption": "Splitting integrals at points where f(x)=0"
+},
+"Area under y = 1/x from x=1 to x=e is exactly 1 square unit.": {
+"family": "area",
+"f": "1/x",
+"a": 1,
+"b": 2.718,
+"caption": "Area under y = 1/x from x=1 to x=e"
+},
+"Area of a triangle with vertices (0,0), (a,0), (0,b) is 1/2 * a * b.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+3,
+0
+],
+[
+0,
+4
+]
+],
+"caption": "Triangle area with vertices at origin and axes"
+},
+"The area between a curve and the x-axis is zero if the curve is the x-axis.": {
+"family": "area",
+"f": "0",
+"a": 0,
+"b": 5,
+"caption": "Zero area for a curve that is the x-axis"
+},
+"In the circle example, the positive square root is chosen for the first quadrant.": {
+"family": "unitcircle",
+"deg": 30,
+"caption": "Positive root for first quadrant circle area"
+},
+"Final area answers should always include 'square units' unless it is a pure ratio.": {
+"family": "area",
+"f": "x",
+"a": 0,
+"b": 1,
+"caption": "Final area answers in square units"
+},
+"Total area of y = cos x from 0 to 2π is 1 + 2 + 1 = 4 units.": {
+"family": "area",
+"f": "cos(x)",
+"g": "0",
+"a": 0,
+"b": 6.283
+},
+"Standard parabola x² = 4ay is symmetric about the y-axis (x replaces -x).": {
+"family": "fplot",
+"f": "x**2/4",
+"x": [
+-4,
+4
+]
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 3,
+"code_ok": 1,
+"judged_ok": 0,
+"ideas": 22,
+"template_coverage_after": 0.0,
+"memo_reused": 69,
+"memo_skipped_failed": 22
+},
+"why": {
+"Total area for Example 3 is |Integral from -1 to -2/3| + Integral from -2/3 to 1.": "Integration bounds -1 to 1 do not match given limits."
+},
+"figplan": {
+"Definite integrals represent the area bounded by a curve, the x-axis, and two vertical ordinates.": "area",
+"A vertical elementary strip at position x has a height y and a small width dx.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53643/index.cnxml",
+"The elementary area dA of a vertical strip is expressed as y dx, where y=f(x).": "area",
+"Total area A is the summation of elementary areas from lower limit a to upper limit b.": "area",
+"Symbolically, area A is the integral of f(x) with respect to x from a to b.": "area",
+"Area relative to the y-axis uses a horizontal elementary strip of length x and width dy.": "area",
+"The elementary area dA of a horizontal strip is x dy, where x=g(y).": "area",
+"Total area bounded by a curve and y-axis is the integral of g(y) from c to d.": "area",
+"Choose vertical strips if the region is naturally bounded by x-limits; horizontal if by y-limits.": "area",
+"Ordinates x=a and x=b represent vertical lines perpendicular to the x-axis.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"Horizontal lines y=c and y=d are used as limits for integration along the y-axis.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"If a curve f(x) is below the x-axis, the definite integral results in a negative value.": "area",
+"Geometric area is always positive; take the absolute value of the integral if f(x) < 0.": "area",
+"For a curve crossing the x-axis, calculate areas of individual portions separately using magnitudes.": "concept",
+"Total area for crossing curves is |A1| + A2, where A1 is below and A2 above.": "area",
+"Area of a circle x² + y² = a² is four times the first quadrant area.": "conic",
+"Symmetry about both axes allows calculating area in one quadrant and multiplying by four.": "area",
+"In the first quadrant of a circle, y is positive: y = sqrt(a² - x²).": "conic",
+"The standard integral for circle/ellipse area is the integral of sqrt(a² - x²) dx.": "conic",
+"Formula: Integral of sqrt(a² - x²) is (x/2)sqrt(a² - x²) + (a²/2)arcsin(x/a).": "invtrig",
+"Limits for a circle of radius 'a' on the x-axis are 0 to a.": "concept",
+"Evaluating (a²/2)arcsin(x/a) from 0 to a yields (a²/2)(π/2) = πa²/4.": "invtrig",
+"Total area of circle with radius 'a' is 4 * (πa²/4) = πa².": "conic",
+"Horizontal strips for a circle: Integral of sqrt(a² - y²) dy from 0 to a.": "conic",
+"Area of ellipse x²/a² + y²/b² = 1 is four times its first quadrant area.": "conic",
+"For an ellipse, solve for y: y = (b/a) * sqrt(a² - x²).": "conic",
+"The area of an ellipse is given by 4 * (b/a) * integral from 0 to a of sqrt(a²-x²)dx.": "area",
+"Resulting area of an ellipse with semi-axes a and b is πab.": "conic",
+"If a = b in an ellipse, the area formula πab correctly reduces to circle area πa².": "conic",
+"In Example 2, vertical strips are integrated from x=0 to x=a to find ellipse area.": "area",
+"Alternatively, horizontal strips for an ellipse integrate x = (a/b) * sqrt(b² - y²) from 0 to b.": "conic",
+"Ellipse area 4 * (a/b) * (πb²/4) simplifies to πab, consistent with vertical strip results.": "area",
+"The region bounded by y² = 4x, y-axis, and y=3 uses horizontal strips x = y²/4.": "area",
+"Area for y² = 4x from y=0 to y=3 is the integral of (y²/4) dy.": "area",
+"The integral of y²/4 is y³/12; evaluated from 0 to 3, area is 27/12 = 9/4.": "area",
+"Exercise 8.1, Q1: Area of x²/16 + y²/9 = 1 is π * 4 * 3 = 12π.": "conic",
+"Exercise 8.1, Q2: Area of x²/4 + y²/9 = 1 is π * 2 * 3 = 6π.": "conic",
+"Circle x² + y² = 4 in first quadrant from x=0 to x=2 area is π(2)²/4 = π.": "area",
+"Example 3: Line y = 3x + 2 crosses the x-axis at x = -2/3.": "concept",
+"Area of y = 3x + 2 from x = -1 to x = 1 requires splitting at x = -2/3.": "concept",
+"Portion from -1 to -2/3 of y = 3x + 2 is below the x-axis (negative integral).": "concept",
+"Portion from -2/3 to 1 of y = 3x + 2 is above the x-axis (positive integral).": "fplot",
+"Total area for Example 3 is |Integral from -1 to -2/3| + Integral from -2/3 to 1.": "concept",
+"Integral of 3x + 2 is (3/2)x² + 2x.": "concept",
+"Summing the two triangular areas for y=3x+2 gives 1/6 + 25/6 = 13/3 square units.": "fplot",
+"Example 4: To find area of y = cos x from 0 to 2π, identify roots.": "trigplot",
+"The curve y = cos x crosses the x-axis at π/2 and 3π/2 in [0, 2π].": "trigplot",
+"Region 1 of cos x: 0 to π/2 (above axis, positive).": "trigplot",
+"Region 2 of cos x: π/2 to 3π/2 (below axis, negative).": "concept",
+"Region 3 of cos x: 3π/2 to 2π (above axis, positive).": "concept",
+"Total area of cos x is |Int(0, π/2)| + |Int(π/2, 3π/2)| + |Int(3π/2, 2π)|.": "area",
+"Integral of cos x is sin x; each 90-degree quadrant yields 1 unit of area.": "concept",
+"Total area of y = cos x from 0 to 2π is 1 + 2 + 1 = 4 units.": "area",
+"Similarly, total area of y = sin x over one full period [0, 2π] is 4 units.": "trigplot",
+"In sketching, always label intersection points of the curve with the axes.": "fplot",
+"The 'x' in the horizontal strip integral x dy must be expressed as x = g(y).": "concept",
+"The 'y' in the vertical strip integral y dx must be expressed as y = f(x).": "fplot",
+"For parabolas y² = 4ax, the upper branch is y = 2 * sqrt(ax).": "conic",
+"Standard parabola y² = 4ax is symmetric about the x-axis (y replaces -y).": "conic",
+"Standard parabola x² = 4ay is symmetric about the y-axis (x replaces -x).": "fplot",
+"Finding area between y² = 4ax and its latus rectum x=a uses vertical strips 0 to a.": "area",
+"The latus rectum area is twice the area of the upper parabolic segment.": "conic",
+"JEE Tip: Area between y²=4ax and x²=4by is (16/3)ab.": "area",
+"Area under y=x² from 0 to 1 is 1/3 square units.": "area",
+"Check for periodicity in trigonometric functions to simplify area calculations over large intervals.": "trigplot",
+"Absolute value in integrals |Integral f(x) dx| vs Integral |f(x)| dx: they represent the same area.": "area",
+"The limit of the sum of rectangular strips is the definition of the definite integral.": "web:https://commons.wikimedia.org/wiki/File:Riemann_sum_convergence.svg",
+"First step in any application of integrals problem: Sketch the bounded region.": "area",
+"Identify which variable (x or y) is easier to integrate to choose the strip orientation.": "concept",
+"Constants like 'a' or 'b' in ellipse/circle equations are typically positive lengths.": "conic",
+"Symmetry about the origin exists if f(x,y)=0 is unchanged when (x,y) becomes (-x,-y).": "concept",
+"Area of a region bounded by y=f(x), y=g(x), x=a, x=b is Integral |f(x)-g(x)| dx.": "area",
+"For parametric curves x=f(t), y=g(t), area = Integral g(t) f'(t) dt.": "concept",
+"Integral of sqrt(a²-x²) from 0 to a/2 covers a 30-degree sector plus triangle.": "concept",
+"The integral from 0 to a of sqrt(a²-x²) dx is exactly one-quarter of a circle's area.": "area",
+"When y²=x, the area from x=0 to x=4 is Integral of sqrt(x) from 0 to 4.": "area",
+"Area of y=sqrt(x) from 0 to 4 is [ (2/3)x^(3/2) ] from 0 to 4 = 16/3.": "area",
+"Shifting the origin does not change the total area enclosed by a curve.": "shiftorigin",
+"Scaling the x-axis by factor 'k' scales the total area by factor 'k'.": "area",
+"Area between y=x and y=x² in the first quadrant is 1/2 - 1/3 = 1/6.": "area",
+"Definite integral represents 'net signed area'; 'Area' problems ask for 'total unsigned area'.": "area",
+"Vertical lines x=k have no area themselves (width is zero).": "concept",
+"Horizontal strips are useful for curves like x = ln(y) or x = e^y.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53640/index.cnxml",
+"Points where f(x)=0 are critical for splitting integrals to find total area.": "area",
+"Area under y = 1/x from x=1 to x=e is exactly 1 square unit.": "area",
+"Area of a triangle with vertices (0,0), (a,0), (0,b) is 1/2 * a * b.": "detarea",
+"Integration of a constant function y=c from a to b yields a rectangle area c(b-a).": "area",
+"The area between a curve and the x-axis is zero if the curve is the x-axis.": "area",
+"In the circle example, the positive square root is chosen for the first quadrant.": "unitcircle",
+"The width dx is a differential, representing an infinitely small change in x.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53605/index.cnxml",
+"Final area answers should always include 'square units' unless it is a pure ratio.": "area"
+},
+"sp_tried": {
+"A vertical elementary strip at position x has a height y and a small width dx.": "b8686be4ed",
+"Ordinates x=a and x=b represent vertical lines perpendicular to the x-axis.": "b8686be4ed",
+"Horizontal lines y=c and y=d are used as limits for integration along the y-axis.": "b8686be4ed",
+"For a curve crossing the x-axis, calculate areas of individual portions separately using magnitudes.": "b8686be4ed",
+"Limits for a circle of radius 'a' on the x-axis are 0 to a.": "b8686be4ed",
+"Example 3: Line y = 3x + 2 crosses the x-axis at x = -2/3.": "b8686be4ed",
+"Area of y = 3x + 2 from x = -1 to x = 1 requires splitting at x = -2/3.": "b8686be4ed",
+"Portion from -1 to -2/3 of y = 3x + 2 is below the x-axis (negative integral).": "b8686be4ed",
+"Total area for Example 3 is |Integral from -1 to -2/3| + Integral from -2/3 to 1.": "b8686be4ed",
+"Integral of 3x + 2 is (3/2)x² + 2x.": "b8686be4ed",
+"Region 2 of cos x: π/2 to 3π/2 (below axis, negative).": "b8686be4ed",
+"Region 3 of cos x: 3π/2 to 2π (above axis, positive).": "b8686be4ed",
+"Integral of cos x is sin x; each 90-degree quadrant yields 1 unit of area.": "b8686be4ed",
+"The 'x' in the horizontal strip integral x dy must be expressed as x = g(y).": "b8686be4ed",
+"The limit of the sum of rectangular strips is the definition of the definite integral.": "b8686be4ed",
+"Identify which variable (x or y) is easier to integrate to choose the strip orientation.": "b8686be4ed",
+"Symmetry about the origin exists if f(x,y)=0 is unchanged when (x,y) becomes (-x,-y).": "b8686be4ed",
+"For parametric curves x=f(t), y=g(t), area = Integral g(t) f'(t) dt.": "b8686be4ed",
+"Integral of sqrt(a²-x²) from 0 to a/2 covers a 30-degree sector plus triangle.": "b8686be4ed",
+"Vertical lines x=k have no area themselves (width is zero).": "b8686be4ed",
+"Horizontal strips are useful for curves like x = ln(y) or x = e^y.": "b8686be4ed",
+"The width dx is a differential, representing an infinitely small change in x.": "b8686be4ed"
+},
+"web": {
+"A vertical elementary strip at position x has a height y and a small width dx.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53643/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_03_012.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_03_012.jpg",
+"title": "Volumes of Revolution: Cylindrical Shells. (a) Make a vertical cut in a representative shell. (b) Open the shell up to form a flat plate. This figure has two im",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Ordinates x=a and x=b represent vertical lines perpendicular to the x-axis.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_010.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_010.jpg",
+"title": "Arc Length of a Curve and Surface Area. (a) The graph of f ( x ) . (b) The surface of revolution. This figure has two graphs. The first is the curve f(x)=square",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"Horizontal lines y=c and y=d are used as limits for integration along the y-axis.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_011.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_011.jpg",
+"title": "Arc Length of a Curve and Surface Area. (a) The graph of g ( y ) . (b) The surface of revolution. This figure has two graphs. The first is the curve g(y)=1/3y^3",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"For a curve crossing the x-axis, calculate areas of individual portions separately using magnitudes.": null,
+"Limits for a circle of radius 'a' on the x-axis are 0 to a.": null,
+"Example 3: Line y = 3x + 2 crosses the x-axis at x = -2/3.": null,
+"Area of y = 3x + 2 from x = -1 to x = 1 requires splitting at x = -2/3.": null,
+"Portion from -1 to -2/3 of y = 3x + 2 is below the x-axis (negative integral).": null,
+"Total area for Example 3 is |Integral from -1 to -2/3| + Integral from -2/3 to 1.": null,
+"Integral of 3x + 2 is (3/2)x² + 2x.": null,
+"Region 2 of cos x: π/2 to 3π/2 (below axis, negative).": null,
+"Region 3 of cos x: 3π/2 to 2π (above axis, positive).": null,
+"Integral of cos x is sin x; each 90-degree quadrant yields 1 unit of area.": null,
+"The 'x' in the horizontal strip integral x dy must be expressed as x = g(y).": null,
+"The limit of the sum of rectangular strips is the definition of the definite integral.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Riemann_sum_convergence.svg",
+"licence": "CC0",
+"author": "Brad219",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Riemann_sum_convergence.svg/330px-Riemann_sum_convergence.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Riemann_sum_convergence.svg/960px-Riemann_sum_convergence.svg.png",
+"title": "Riemann sum: Riemann_sum_convergence.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Identify which variable (x or y) is easier to integrate to choose the strip orientation.": null,
+"Symmetry about the origin exists if f(x,y)=0 is unchanged when (x,y) becomes (-x,-y).": null,
+"For parametric curves x=f(t), y=g(t), area = Integral g(t) f'(t) dt.": null,
+"Integral of sqrt(a²-x²) from 0 to a/2 covers a 30-degree sector plus triangle.": null,
+"Vertical lines x=k have no area themselves (width is zero).": null,
+"Horizontal strips are useful for curves like x = ln(y) or x = e^y.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53640/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_01_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_01_009.jpg",
+"title": "Areas between Curves. (a) Approximating the area between the graphs of two functions, u ( y ) and v ( y ) , with rectangles. (b) The area of a typical rectangle",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"The width dx is a differential, representing an infinitely small change in x.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53605/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_02_005.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_02_005.jpg",
+"title": "Linear Approximations and Differentials. The differential d y = f ′ ( a ) d x is used to approximate the actual change in y if x increases from a to a + d x . A",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+}
+}
+}

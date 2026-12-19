@@ -1,0 +1,778 @@
+{
+"specs": {
+"Geometric Vertices: Multiple points (vertices of a figure) can be grouped as columns in one matrix.": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+0,
+1
+]
+],
+"caption": "Transformed vertices as matrix columns"
+},
+"Square Matrix: A matrix where the number of rows equals the number of columns (m = n).": {
+"family": "matrix",
+"M": [
+[
+1.2,
+0.4
+],
+[
+0.3,
+1.1
+]
+],
+"caption": "A 2x2 square matrix mapping the unit square"
+},
+"Diagonal Elements: In a square matrix, elements a_ii (where row index equals column index) form the diagonal.": {
+"family": "matrix",
+"M": [
+[
+1.5,
+0
+],
+[
+0,
+0.8
+]
+],
+"caption": "Diagonal elements a_11 and a_22 scaling the axes"
+},
+"Diagonal Matrix: A square matrix where all non-diagonal elements are zero (a_ij = 0 for i ≠ j).": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+0.5
+]
+],
+"caption": "A diagonal matrix scaling each dimension independently"
+},
+"Scalar Matrix: A diagonal matrix where all diagonal elements are equal to the same constant k.": {
+"family": "matrix",
+"M": [
+[
+1.5,
+0
+],
+[
+0,
+1.5
+]
+],
+"caption": "A scalar matrix performing uniform scaling"
+},
+"Identity Matrix: A square matrix with 1s on the diagonal and 0s elsewhere; denoted by I.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"caption": "The Identity matrix I leaves the square unchanged"
+},
+"Scalar Multiplication: Multiplying a matrix by k means multiplying every individual element by k.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Scalar multiplication kA scaling the entire figure"
+},
+"Additive Identity: The zero matrix O acts as the identity such that A + O = A.": {
+"family": "matrix",
+"M": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"caption": "The zero matrix O mapping all points to the origin"
+},
+"Identity Multiplication: For a square matrix A, IA = AI = A.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"caption": "Identity multiplication IA = A"
+},
+"Matrix Powers: A² = AA, A³ = AAA; defined only for square matrices.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+0,
+1
+]
+],
+"caption": "Matrix power A^2 representing a repeated shear"
+},
+"Mapping Property: A 2×2 matrix transforms the unit square; determinant is the area scaling factor.": {
+"family": "matrix",
+"M": [
+[
+1.2,
+0.5
+],
+[
+0.2,
+0.8
+]
+],
+"caption": "Mapping of the unit square to a parallelogram"
+},
+"Product of Diagonal Matrices: Multiplying two diagonal matrices results in a diagonal matrix.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+0.5
+]
+],
+"caption": "Result of multiplying two diagonal matrices"
+},
+"Transpose Definition: Obtained by interchanging rows and columns; denoted by A' or A^T.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+1,
+1
+]
+],
+"caption": "Transpose interchanging rows and columns (Shear A to A')"
+},
+"Trace of Transpose: tr(A) = tr(A').": {
+"family": "matrix",
+"M": [
+[
+1.2,
+0.8
+],
+[
+0.3,
+0.8
+]
+],
+"caption": "Trace is invariant under transposition (tr(A) = tr(A'))"
+},
+"Orthogonal Matrix: A square matrix A is orthogonal if AA' = A'A = I.": {
+"family": "matrix",
+"M": [
+[
+0.6,
+-0.8
+],
+[
+0.8,
+0.6
+]
+],
+"caption": "Orthogonal matrix representing a rigid rotation"
+},
+"Hermitian Matrix: A square matrix where A* = A; diagonal elements must be real.": {
+"family": "matrix",
+"M": [
+[
+1.5,
+0.5
+],
+[
+0.5,
+1.2
+]
+],
+"caption": "Symmetric matrix (Hermitian for real matrices)"
+},
+"Skew-Hermitian Matrix: A square matrix where A* = -A; diagonal elements are 0 or purely imaginary.": {
+"family": "matrix",
+"M": [
+[
+0,
+1
+],
+[
+-1,
+0
+]
+],
+"caption": "Skew-symmetric matrix (Skew-Hermitian for real matrices)"
+},
+"Lower Triangular Matrix: Square matrix where all elements above the diagonal are zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0.8,
+1
+]
+],
+"caption": "Lower triangular matrix (zero above diagonal)"
+},
+"Upper Triangular Matrix: Square matrix where all elements below the diagonal are zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+0.8
+],
+[
+0,
+1
+]
+],
+"caption": "Upper triangular matrix (zero below diagonal)"
+},
+"Triangular Transpose Property: The transpose of an upper triangular matrix is lower triangular.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0.5,
+1
+]
+],
+"caption": "Transpose of an upper triangular matrix"
+},
+"Symmetric Matrix: A square matrix A is symmetric if A' = A (a_ij = a_ji).": {
+"family": "matrix",
+"M": [
+[
+1.2,
+0.6
+],
+[
+0.6,
+1.2
+]
+],
+"caption": "Symmetric matrix: reflection-like stretch (a_ij = a_ji)"
+},
+"Skew-Symmetric Matrix: A square matrix A is skew-symmetric if A' = -A (a_ij = -a_ji).": {
+"family": "matrix",
+"M": [
+[
+0,
+0.8
+],
+[
+-0.8,
+0
+]
+],
+"caption": "Skew-symmetric matrix (a_ij = -a_ji)"
+},
+"Skew-Symmetric Diagonals: In a skew-symmetric matrix, all diagonal elements a_ii must be zero.": {
+"family": "matrix",
+"M": [
+[
+0,
+1.2
+],
+[
+-1.2,
+0
+]
+],
+"caption": "Skew-symmetric matrix with zero diagonal elements"
+},
+"Invertible Matrix Definition: Square matrix A is invertible if there exists B such that AB = BA = I.": {
+"family": "matrix",
+"M": [
+[
+2,
+0.5
+],
+[
+0.5,
+1
+]
+],
+"caption": "Invertible matrix with non-zero determinant"
+},
+"Idempotent Matrix: A square matrix A is idempotent if A² = A.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+0
+]
+]
+},
+"Involutary Matrix: A square matrix A is involutary if A² = I.": {
+"family": "matrix",
+"M": [
+[
+0,
+1
+],
+[
+1,
+0
+]
+]
+},
+"Nilpotent Matrix: A matrix A is nilpotent if A^k = O for some integer k.": {
+"family": "matrix",
+"M": [
+[
+0,
+1
+],
+[
+0,
+0
+]
+]
+},
+"Conjugate Matrix: Matrix obtained by replacing each element with its complex conjugate.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": true
+},
+"Periodic Matrix: A square matrix such that A^(k+1) = A for some integer k.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0
+},
+"Singular Matrix: A square matrix whose determinant is zero.": {
+"family": "matrix",
+"M": [
+[
+1,
+1
+],
+[
+1,
+1
+]
+]
+},
+"Non-Singular Matrix: A square matrix whose determinant is non-zero.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+2
+]
+]
+},
+"Rank Definition: The maximum number of linearly independent rows or columns in a matrix.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+1,
+2,
+3
+],
+"b": [
+2,
+4,
+6
+]
+},
+"Sufficient Condition: For square matrices, if AB = I, then BA = I is automatically satisfied.": {
+"family": "matrix",
+"M": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+]
+},
+"Non-Singularity: A square matrix A is invertible if and only if det(A) ≠ 0.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+]
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 0,
+"ideas": 58,
+"template_coverage_after": 0.0,
+"memo_reused": 34,
+"memo_skipped_failed": 58
+},
+"why": {
+"Matrix: An ordered rectangular array of numbers or functions, denoted by capital letters like A, B.": "Shows vector components instead of matrix definition.",
+"Trace of a Matrix: The sum of elements on the main diagonal of a square matrix.": "Shows geometric area/determinant instead of matrix trace."
+},
+"figplan": {
+"Matrix: An ordered rectangular array of numbers or functions, denoted by capital letters like A, B.": "concept",
+"Rows and Columns: Horizontal lines are called rows; vertical lines are called columns.": "web:https://commons.wikimedia.org/wiki/File:Hexham_station%2C_rows_of_columns_-_geograph.org.uk_-_6420346.jpg",
+"Order of a Matrix: A matrix with m rows and n columns has order m × n.": "concept",
+"Element Count: The total number of elements in an m × n matrix is the product mn.": "concept",
+"Entry Notation: a_ij represents the element located in the i-th row and j-th column.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53949/index.cnxml",
+"Coordinate Representation: A point (x, y) can be expressed as a column matrix [x; y].": "concept",
+"Geometric Vertices: Multiple points (vertices of a figure) can be grouped as columns in one matrix.": "matrix",
+"Possible Orders: For n elements, possible orders are all integer factor pairs (m, k) where mk=n.": "concept",
+"Column and Row Matrices: Matrices having only one column (m × 1) or one row (1 × n).": "concept",
+"Square Matrix: A matrix where the number of rows equals the number of columns (m = n).": "matrix",
+"Diagonal Elements: In a square matrix, elements a_ii (where row index equals column index) form the diagonal.": "matrix",
+"Diagonal Matrix: A square matrix where all non-diagonal elements are zero (a_ij = 0 for i ≠ j).": "matrix",
+"Scalar Matrix: A diagonal matrix where all diagonal elements are equal to the same constant k.": "matrix",
+"Identity Matrix: A square matrix with 1s on the diagonal and 0s elsewhere; denoted by I.": "matrix",
+"Equality of Matrices: Two matrices are equal if they have the same order and identical corresponding elements.": "concept",
+"Matrix Addition: Defined only for matrices of the same order by adding corresponding entries.": "web:https://commons.wikimedia.org/wiki/File:Matrix_addition_qtl2.svg",
+"Addition Undefined: If matrices have different orders, their sum is not defined.": "concept",
+"Scalar Multiplication: Multiplying a matrix by k means multiplying every individual element by k.": "matrix",
+"Negative of a Matrix: -A is defined as the scalar product (-1)A.": "concept",
+"Difference of Matrices: A - B is calculated as A + (-B); orders must be identical.": "concept",
+"Commutativity of Addition: Matrix addition follows A + B = B + A.": "concept",
+"Associativity of Addition: Matrix addition follows (A + B) + C = A + (B + C).": "concept",
+"Additive Identity: The zero matrix O acts as the identity such that A + O = A.": "matrix",
+"Additive Inverse: For every matrix A, there exists -A such that A + (-A) = O.": "concept",
+"Scalar Distributive Law I: k(A + B) = kA + kB for any scalar k.": "concept",
+"Scalar Distributive Law II: (k + l)A = kA + lA for scalars k and l.": "concept",
+"Solving Matrix Equations: Treat matrices as variables; isolate X using addition/subtraction properties.": "concept",
+"Multiplication Requirement: AB is defined only if columns of A equal rows of B.": "concept",
+"Product Order: Multiplying (m × n) by (n × p) results in a matrix of order m × p.": "web:https://commons.wikimedia.org/wiki/File:Matrix_multiplication_qtl1.svg",
+"Dot Product Rule: Entry (i, j) of AB is the sum of products of A's row i and B's column j.": "concept",
+"Non-Commutativity: Generally, AB ≠ BA, even if both products are defined and have the same order.": "concept",
+"Commuting Matrices: A and B commute if AB = BA; they anti-commute if AB = -BA.": "concept",
+"Zero Product Property: AB = O does not necessarily imply that A = O or B = O.": "web:https://commons.wikimedia.org/wiki/File:Zero_product_property.svg",
+"Multiplication Associativity: (AB)C = A(BC) provided all products are defined.": "concept",
+"Distributive Law: A(B + C) = AB + AC and (B + C)A = BA + CA.": "concept",
+"Identity Multiplication: For a square matrix A, IA = AI = A.": "matrix",
+"Matrix Powers: A² = AA, A³ = AAA; defined only for square matrices.": "matrix",
+"Power Laws: A^m · A^n = A^(m+n) and (A^m)^n = A^(mn) for square A.": "concept",
+"Binomial Expansion: (A+B)² = A² + AB + BA + B²; simplifies only if A and B commute.": "concept",
+"Scalar Property in Product: k(AB) = (kA)B = A(kB).": "concept",
+"Multiplication Direction: Pre-multiplication (from left) and post-multiplication (from right) are distinct operations.": "concept",
+"Trace of a Matrix: The sum of elements on the main diagonal of a square matrix.": "concept",
+"Trace Addition: tr(A + B) = tr(A) + tr(B).": "concept",
+"Trace of Product: tr(AB) = tr(BA), even if AB ≠ BA.": "concept",
+"Mapping Property: A 2×2 matrix transforms the unit square; determinant is the area scaling factor.": "matrix",
+"Product of Diagonal Matrices: Multiplying two diagonal matrices results in a diagonal matrix.": "matrix",
+"Transpose Definition: Obtained by interchanging rows and columns; denoted by A' or A^T.": "matrix",
+"Transpose Order Change: If A is m × n, then A' is n × m.": "concept",
+"Double Transpose Law: (A')' = A.": "concept",
+"Scalar Transpose Law: (kA)' = kA' for any scalar k.": "concept",
+"Sum Transpose Law: (A + B)' = A' + B'.": "concept",
+"Product Transpose (Reversal Law): (AB)' = B'A'.": "concept",
+"Extended Reversal Law: (ABC)' = C'B'A'.": "concept",
+"Power Transpose Law: (A^n)' = (A')^n for any natural number n.": "concept",
+"Determinant of Transpose: det(A) = det(A') for any square matrix A.": "concept",
+"Trace of Transpose: tr(A) = tr(A').": "matrix",
+"Orthogonal Matrix: A square matrix A is orthogonal if AA' = A'A = I.": "matrix",
+"Idempotent Matrix: A square matrix A is idempotent if A² = A.": "matrix",
+"Involutary Matrix: A square matrix A is involutary if A² = I.": "matrix",
+"Nilpotent Matrix: A matrix A is nilpotent if A^k = O for some integer k.": "matrix",
+"Index of Nilpotency: The smallest positive integer k such that A^k = O.": "concept",
+"Conjugate Matrix: Matrix obtained by replacing each element with its complex conjugate.": "argand",
+"Hermitian Transpose (Tranjugate): The transpose of the conjugate matrix, denoted A* or A^θ.": "concept",
+"Hermitian Matrix: A square matrix where A* = A; diagonal elements must be real.": "matrix",
+"Skew-Hermitian Matrix: A square matrix where A* = -A; diagonal elements are 0 or purely imaginary.": "matrix",
+"Lower Triangular Matrix: Square matrix where all elements above the diagonal are zero.": "matrix",
+"Upper Triangular Matrix: Square matrix where all elements below the diagonal are zero.": "matrix",
+"Triangular Transpose Property: The transpose of an upper triangular matrix is lower triangular.": "matrix",
+"Periodic Matrix: A square matrix such that A^(k+1) = A for some integer k.": "trigplot",
+"Singular Matrix: A square matrix whose determinant is zero.": "matrix",
+"Non-Singular Matrix: A square matrix whose determinant is non-zero.": "matrix",
+"Commutator: The matrix [A, B] = AB - BA.": "concept",
+"Anti-commutator: The matrix {A, B} = AB + BA.": "concept",
+"Submatrix: A matrix formed by deleting specific rows or columns from a larger matrix.": "concept",
+"Block Matrix: A matrix partitioned into smaller rectangular sub-matrices called blocks.": "web:https://commons.wikimedia.org/wiki/File:Block_diagonal_plus_correction.png",
+"Property of I-A: If A is idempotent, then I - A is also idempotent.": "concept",
+"Rank Definition: The maximum number of linearly independent rows or columns in a matrix.": "vecalg",
+"Symmetric Matrix: A square matrix A is symmetric if A' = A (a_ij = a_ji).": "matrix",
+"Skew-Symmetric Matrix: A square matrix A is skew-symmetric if A' = -A (a_ij = -a_ji).": "matrix",
+"Skew-Symmetric Diagonals: In a skew-symmetric matrix, all diagonal elements a_ii must be zero.": "matrix",
+"Standard Constructions: For any square matrix A, A + A' is symmetric and A - A' is skew-symmetric.": "concept",
+"Sum Decomposition: Any square matrix can be uniquely expressed as Sum of Symmetric and Skew-Symmetric matrices.": "concept",
+"Symmetric Product Condition: AB is symmetric if and only if A and B commute (AB = BA).": "concept",
+"Invertible Matrix Definition: Square matrix A is invertible if there exists B such that AB = BA = I.": "matrix",
+"Inverse Notation: The unique matrix B is called the inverse of A, denoted A⁻¹.": "web:https://commons.wikimedia.org/wiki/File:Inverse_Functions_Domain_and_Range.png",
+"Uniqueness of Inverse: If the inverse of a square matrix exists, it is unique.": "concept",
+"Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹ for invertible matrices A and B.": "concept",
+"Inverse and Transpose: (A')⁻¹ = (A⁻¹)'; inverse and transpose operations commute.": "concept",
+"Non-square Matrices: Rectangular matrices cannot be invertible as AB=BA=I requires squareness.": "concept",
+"Sufficient Condition: For square matrices, if AB = I, then BA = I is automatically satisfied.": "matrix",
+"Non-Singularity: A square matrix A is invertible if and only if det(A) ≠ 0.": "matrix",
+"Cancellation Law: If A is invertible, AB = AC implies B = C.": "concept"
+},
+"sp_tried": {
+"Matrix: An ordered rectangular array of numbers or functions, denoted by capital letters like A, B.": "b8686be4ed",
+"Rows and Columns: Horizontal lines are called rows; vertical lines are called columns.": "b8686be4ed",
+"Order of a Matrix: A matrix with m rows and n columns has order m × n.": "b8686be4ed",
+"Element Count: The total number of elements in an m × n matrix is the product mn.": "b8686be4ed",
+"Entry Notation: a_ij represents the element located in the i-th row and j-th column.": "b8686be4ed",
+"Coordinate Representation: A point (x, y) can be expressed as a column matrix [x; y].": "b8686be4ed",
+"Possible Orders: For n elements, possible orders are all integer factor pairs (m, k) where mk=n.": "b8686be4ed",
+"Column and Row Matrices: Matrices having only one column (m × 1) or one row (1 × n).": "b8686be4ed",
+"Equality of Matrices: Two matrices are equal if they have the same order and identical corresponding elements.": "b8686be4ed",
+"Matrix Addition: Defined only for matrices of the same order by adding corresponding entries.": "b8686be4ed",
+"Addition Undefined: If matrices have different orders, their sum is not defined.": "b8686be4ed",
+"Negative of a Matrix: -A is defined as the scalar product (-1)A.": "b8686be4ed",
+"Difference of Matrices: A - B is calculated as A + (-B); orders must be identical.": "b8686be4ed",
+"Commutativity of Addition: Matrix addition follows A + B = B + A.": "b8686be4ed",
+"Associativity of Addition: Matrix addition follows (A + B) + C = A + (B + C).": "b8686be4ed",
+"Additive Inverse: For every matrix A, there exists -A such that A + (-A) = O.": "b8686be4ed",
+"Scalar Distributive Law I: k(A + B) = kA + kB for any scalar k.": "b8686be4ed",
+"Scalar Distributive Law II: (k + l)A = kA + lA for scalars k and l.": "b8686be4ed",
+"Solving Matrix Equations: Treat matrices as variables; isolate X using addition/subtraction properties.": "b8686be4ed",
+"Multiplication Requirement: AB is defined only if columns of A equal rows of B.": "b8686be4ed",
+"Product Order: Multiplying (m × n) by (n × p) results in a matrix of order m × p.": "b8686be4ed",
+"Dot Product Rule: Entry (i, j) of AB is the sum of products of A's row i and B's column j.": "b8686be4ed",
+"Non-Commutativity: Generally, AB ≠ BA, even if both products are defined and have the same order.": "b8686be4ed",
+"Commuting Matrices: A and B commute if AB = BA; they anti-commute if AB = -BA.": "b8686be4ed",
+"Zero Product Property: AB = O does not necessarily imply that A = O or B = O.": "b8686be4ed",
+"Multiplication Associativity: (AB)C = A(BC) provided all products are defined.": "b8686be4ed",
+"Distributive Law: A(B + C) = AB + AC and (B + C)A = BA + CA.": "b8686be4ed",
+"Power Laws: A^m · A^n = A^(m+n) and (A^m)^n = A^(mn) for square A.": "b8686be4ed",
+"Binomial Expansion: (A+B)² = A² + AB + BA + B²; simplifies only if A and B commute.": "b8686be4ed",
+"Scalar Property in Product: k(AB) = (kA)B = A(kB).": "b8686be4ed",
+"Multiplication Direction: Pre-multiplication (from left) and post-multiplication (from right) are distinct operations.": "b8686be4ed",
+"Trace of a Matrix: The sum of elements on the main diagonal of a square matrix.": "b8686be4ed",
+"Trace Addition: tr(A + B) = tr(A) + tr(B).": "b8686be4ed",
+"Trace of Product: tr(AB) = tr(BA), even if AB ≠ BA.": "b8686be4ed",
+"Transpose Order Change: If A is m × n, then A' is n × m.": "b8686be4ed",
+"Double Transpose Law: (A')' = A.": "b8686be4ed",
+"Scalar Transpose Law: (kA)' = kA' for any scalar k.": "b8686be4ed",
+"Sum Transpose Law: (A + B)' = A' + B'.": "b8686be4ed",
+"Product Transpose (Reversal Law): (AB)' = B'A'.": "b8686be4ed",
+"Extended Reversal Law: (ABC)' = C'B'A'.": "b8686be4ed",
+"Power Transpose Law: (A^n)' = (A')^n for any natural number n.": "b8686be4ed",
+"Determinant of Transpose: det(A) = det(A') for any square matrix A.": "b8686be4ed",
+"Index of Nilpotency: The smallest positive integer k such that A^k = O.": "b8686be4ed",
+"Hermitian Transpose (Tranjugate): The transpose of the conjugate matrix, denoted A* or A^θ.": "b8686be4ed",
+"Commutator: The matrix [A, B] = AB - BA.": "b8686be4ed",
+"Anti-commutator: The matrix {A, B} = AB + BA.": "b8686be4ed",
+"Submatrix: A matrix formed by deleting specific rows or columns from a larger matrix.": "b8686be4ed",
+"Block Matrix: A matrix partitioned into smaller rectangular sub-matrices called blocks.": "b8686be4ed",
+"Property of I-A: If A is idempotent, then I - A is also idempotent.": "b8686be4ed",
+"Standard Constructions: For any square matrix A, A + A' is symmetric and A - A' is skew-symmetric.": "b8686be4ed",
+"Sum Decomposition: Any square matrix can be uniquely expressed as Sum of Symmetric and Skew-Symmetric matrices.": "b8686be4ed",
+"Symmetric Product Condition: AB is symmetric if and only if A and B commute (AB = BA).": "b8686be4ed",
+"Inverse Notation: The unique matrix B is called the inverse of A, denoted A⁻¹.": "b8686be4ed",
+"Uniqueness of Inverse: If the inverse of a square matrix exists, it is unique.": "b8686be4ed",
+"Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹ for invertible matrices A and B.": "b8686be4ed",
+"Inverse and Transpose: (A')⁻¹ = (A⁻¹)'; inverse and transpose operations commute.": "b8686be4ed",
+"Non-square Matrices: Rectangular matrices cannot be invertible as AB=BA=I requires squareness.": "b8686be4ed",
+"Cancellation Law: If A is invertible, AB = AC implies B = C.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Matrix: An ordered rectangular array of numbers or functions, denoted by capital letters like A, B.": null,
+"Rows and Columns: Horizontal lines are called rows; vertical lines are called columns.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Hexham_station%2C_rows_of_columns_-_geograph.org.uk_-_6420346.jpg",
+"licence": "CC BY-SA 2.0",
+"author": "Stephen Craven",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Hexham_station%2C_rows_of_columns_-_geograph.org.uk_-_6420346.jpg/330px-Hexham_station%2C_rows_of_columns_-_geograph.org.uk_-_6420346.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Hexham_station%2C_rows_of_columns_-_geograph.org.uk_-_6420346.jpg",
+"title": "Hexham_station,_rows_of_columns_-_geograph.org.uk_-_6420346.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 6.8
+},
+"Order of a Matrix: A matrix with m rows and n columns has order m × n.": null,
+"Element Count: The total number of elements in an m × n matrix is the product mn.": null,
+"Entry Notation: a_ij represents the element located in the i-th row and j-th column.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53949/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_01_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_01_002.jpg",
+"title": "Double Integrals over Rectangular Regions. Rectangle R is divided into small rectangles R i j , each with area Δ A . In the xy plane, there is a rectangle with ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Coordinate Representation: A point (x, y) can be expressed as a column matrix [x; y].": null,
+"Possible Orders: For n elements, possible orders are all integer factor pairs (m, k) where mk=n.": null,
+"Column and Row Matrices: Matrices having only one column (m × 1) or one row (1 × n).": null,
+"Equality of Matrices: Two matrices are equal if they have the same order and identical corresponding elements.": null,
+"Matrix Addition: Defined only for matrices of the same order by adding corresponding entries.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Matrix_addition_qtl2.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Quartl",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Matrix_addition_qtl2.svg/330px-Matrix_addition_qtl2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Matrix_addition_qtl2.svg/960px-Matrix_addition_qtl2.svg.png",
+"title": "Matrix_addition_qtl2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Addition Undefined: If matrices have different orders, their sum is not defined.": null,
+"Negative of a Matrix: -A is defined as the scalar product (-1)A.": null,
+"Difference of Matrices: A - B is calculated as A + (-B); orders must be identical.": null,
+"Commutativity of Addition: Matrix addition follows A + B = B + A.": null,
+"Associativity of Addition: Matrix addition follows (A + B) + C = A + (B + C).": null,
+"Additive Inverse: For every matrix A, there exists -A such that A + (-A) = O.": null,
+"Scalar Distributive Law I: k(A + B) = kA + kB for any scalar k.": null,
+"Scalar Distributive Law II: (k + l)A = kA + lA for scalars k and l.": null,
+"Solving Matrix Equations: Treat matrices as variables; isolate X using addition/subtraction properties.": null,
+"Multiplication Requirement: AB is defined only if columns of A equal rows of B.": null,
+"Product Order: Multiplying (m × n) by (n × p) results in a matrix of order m × p.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Matrix_multiplication_qtl1.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Quartl",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Matrix_multiplication_qtl1.svg/330px-Matrix_multiplication_qtl1.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Matrix_multiplication_qtl1.svg/960px-Matrix_multiplication_qtl1.svg.png",
+"title": "Matrix multiplication: Matrix_multiplication_qtl1.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Dot Product Rule: Entry (i, j) of AB is the sum of products of A's row i and B's column j.": null,
+"Non-Commutativity: Generally, AB ≠ BA, even if both products are defined and have the same order.": null,
+"Commuting Matrices: A and B commute if AB = BA; they anti-commute if AB = -BA.": null,
+"Zero Product Property: AB = O does not necessarily imply that A = O or B = O.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Zero_product_property.svg",
+"licence": "CC0",
+"author": "TealComet",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Zero_product_property.svg/330px-Zero_product_property.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Zero_product_property.svg/960px-Zero_product_property.svg.png",
+"title": "Zero_product_property.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.0
+},
+"Multiplication Associativity: (AB)C = A(BC) provided all products are defined.": null,
+"Distributive Law: A(B + C) = AB + AC and (B + C)A = BA + CA.": null,
+"Power Laws: A^m · A^n = A^(m+n) and (A^m)^n = A^(mn) for square A.": null,
+"Binomial Expansion: (A+B)² = A² + AB + BA + B²; simplifies only if A and B commute.": null,
+"Scalar Property in Product: k(AB) = (kA)B = A(kB).": null,
+"Multiplication Direction: Pre-multiplication (from left) and post-multiplication (from right) are distinct operations.": null,
+"Trace of a Matrix: The sum of elements on the main diagonal of a square matrix.": null,
+"Trace Addition: tr(A + B) = tr(A) + tr(B).": null,
+"Trace of Product: tr(AB) = tr(BA), even if AB ≠ BA.": null,
+"Transpose Order Change: If A is m × n, then A' is n × m.": null,
+"Double Transpose Law: (A')' = A.": null,
+"Scalar Transpose Law: (kA)' = kA' for any scalar k.": null,
+"Sum Transpose Law: (A + B)' = A' + B'.": null,
+"Product Transpose (Reversal Law): (AB)' = B'A'.": null,
+"Extended Reversal Law: (ABC)' = C'B'A'.": null,
+"Power Transpose Law: (A^n)' = (A')^n for any natural number n.": null,
+"Determinant of Transpose: det(A) = det(A') for any square matrix A.": null,
+"Index of Nilpotency: The smallest positive integer k such that A^k = O.": null,
+"Hermitian Transpose (Tranjugate): The transpose of the conjugate matrix, denoted A* or A^θ.": null,
+"Commutator: The matrix [A, B] = AB - BA.": null,
+"Anti-commutator: The matrix {A, B} = AB + BA.": null,
+"Submatrix: A matrix formed by deleting specific rows or columns from a larger matrix.": null,
+"Block Matrix: A matrix partitioned into smaller rectangular sub-matrices called blocks.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Block_diagonal_plus_correction.png",
+"licence": "CC BY-SA 3.0",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Block_diagonal_plus_correction.png/330px-Block_diagonal_plus_correction.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Block_diagonal_plus_correction.png",
+"title": "Block_diagonal_plus_correction.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Property of I-A: If A is idempotent, then I - A is also idempotent.": null,
+"Standard Constructions: For any square matrix A, A + A' is symmetric and A - A' is skew-symmetric.": null,
+"Sum Decomposition: Any square matrix can be uniquely expressed as Sum of Symmetric and Skew-Symmetric matrices.": null,
+"Symmetric Product Condition: AB is symmetric if and only if A and B commute (AB = BA).": null,
+"Inverse Notation: The unique matrix B is called the inverse of A, denoted A⁻¹.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Inverse_Functions_Domain_and_Range.png",
+"licence": "Public domain",
+"author": "Jim.belk at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Inverse_Functions_Domain_and_Range.png/330px-Inverse_Functions_Domain_and_Range.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Inverse_Functions_Domain_and_Range.png",
+"title": "Inverse function: Inverse_Functions_Domain_and_Range.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Uniqueness of Inverse: If the inverse of a square matrix exists, it is unique.": null,
+"Inverse Reversal Law: (AB)⁻¹ = B⁻¹A⁻¹ for invertible matrices A and B.": null,
+"Inverse and Transpose: (A')⁻¹ = (A⁻¹)'; inverse and transpose operations commute.": null,
+"Non-square Matrices: Rectangular matrices cannot be invertible as AB=BA=I requires squareness.": null,
+"Cancellation Law: If A is invertible, AB = AC implies B = C.": null
+}
+}

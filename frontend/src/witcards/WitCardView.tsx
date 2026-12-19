@@ -160,6 +160,14 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
           {subtopic ? <View style={[styles.dot, { backgroundColor: colors.hairline }]} /> : null}
           {subtopic ? <T testID="witcard-subtopic" variant="eyebrow" numberOfLines={2} style={[styles.subtopic, { color: colors.textSecondary }]}>{subtopic.toUpperCase()}</T> : null}
         </View>
+        {card.beyond_ncert || card.not_in_neet ? <View style={styles.flags}>
+          {card.beyond_ncert ? <View testID="witcard-view-beyond-ncert" style={[styles.flag, { borderColor: colors.borderStrong, backgroundColor: colors.brandTertiary }]}>
+            <T variant="caption" numberOfLines={1} style={{ color: colors.onBrandTertiary }}>Beyond NCERT</T>
+          </View> : null}
+          {card.not_in_neet ? <View testID="witcard-view-not-in-neet" style={[styles.flag, { borderColor: colors.border, backgroundColor: colors.surfaceSecondary }]}>
+            <T variant="caption" numberOfLines={1} style={{ color: colors.muted }}>Not in NEET 2026 syllabus</T>
+          </View> : null}
+        </View> : null}
         <PressScale testID="witcard-star" accessibilityRole="button" accessibilityLabel={starred ? "Remove from favourites" : "Add to favourites"} onPress={onStar} style={styles.star}>
           <BounceIcon on={starred}><Icon name="star" size={20} color={starred ? colors.text : colors.iconMuted} strokeWidth={starred ? 2 : 1.6} filled={starred} /></BounceIcon>
         </PressScale>
@@ -179,10 +187,13 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
         </View>
       ) : null}
       <T testID="witcard-core" variant="body" style={{ color: colors.textSecondary }}>{card.core}</T>
-      {card.example ? <Labelled testID="witcard-example" icon="formula" label="WORKED EXAMPLE" text={card.example} hue={h.sky} water={onWater} /> : null}
+      {card.example ? (/^Illustrative( example| only)?\s*:\s*/i.test(card.example)
+        ? <Labelled testID="witcard-example" icon="formula" label="ILLUSTRATIVE EXAMPLE" text={card.example.replace(/^Illustrative( example| only)?\s*:\s*/i, "")} hue={h.sky} water={onWater} />
+        : <Labelled testID="witcard-example" icon="formula" label="WORKED EXAMPLE" text={card.example} hue={h.sky} water={onWater} />) : null}
       <Labelled testID="witcard-shortcut" icon="bolt" label="EXAM SHORTCUT" text={card.shortcut} hue={h.green} water={onWater} />
       <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} water={onWater} />
       {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} water={onWater} /> : null}
+      {card.asked_in?.length ? <T testID="witcard-asked-in" variant="caption" tone="secondary">Asked in {[...new Set(card.asked_in.map((q) => q.label))].join(" · ")}</T> : null}
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
     </Shell>
   );
@@ -191,7 +202,7 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
 /** Phase 61: a stored figure (Figure Kit / Commons / AI) at its own aspect, with its credit; AI figures get the code-drawn labels. */
 function StoryFigure({ fig, title, width }: { fig: NonNullable<WitCard["figure"]>; title: string; width: number }) {
   const ar = fig.w && fig.h ? fig.h / fig.w : 0.75;
-  const credit = fig.kind === "kit" ? "" : fig.kind === "ai" ? "AI figure" : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  const credit = fig.kind === "kit" ? "" : fig.kind === "ai" ? "AI figure" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
   return <View style={{ width, gap: 6 }}>
     {/* keyed by the figure itself: a new card never shows the previous card's figure while its own loads (no recycled view) */}
     <Image key={fig.url} recyclingKey={fig.url} source={{ uri: fig.url }} placeholder={null} style={{ width, height: Math.round(width * ar), borderRadius: 12 }} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />
@@ -210,6 +221,8 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: -4 },
   meta: { flex: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingRight: 8 },
   count: { flexShrink: 0 },
+  flags: { flexDirection: "row", gap: 8, marginTop: 8 },
+  flag: { flexShrink: 0, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
   dot: { width: 3, height: 3, borderRadius: 1.5 },
   subtopic: { flexShrink: 1, letterSpacing: 1.1 },
   star: { width: 44, height: 44, alignItems: "flex-end", justifyContent: "center" },

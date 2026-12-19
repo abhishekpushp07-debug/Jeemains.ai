@@ -1,0 +1,1030 @@
+{
+"specs": {
+"Species inventories are more complete in temperate countries than in tropical ones.": {
+"family": "graph",
+"x": {
+"label": "Latitude",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Inventory Completeness (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 90,
+"label": "Temperate"
+},
+{
+"x": 2,
+"y": 40,
+"label": "Tropical"
+}
+]
+},
+"Robert May's scientifically sound global species diversity estimate: 7 million.": {
+"family": "graph",
+"x": {
+"label": "Estimate",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Species (millions)",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 7,
+"label": "Robert May's 7M"
+}
+]
+},
+"Animals make up more than 70 percent of all recorded species.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percentage (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 70,
+"label": "Animals"
+},
+{
+"x": 2,
+"y": 30,
+"label": "Others"
+}
+]
+},
+"Plants (including algae, fungi, bryophytes, gymnosperms, angiosperms) comprise <=22 percent.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Percentage (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 22,
+"label": "Plants (incl. Fungi)"
+}
+]
+},
+"Out of every 10 animals on Earth, 7 are insects.": {
+"family": "graph",
+"x": {
+"label": "Animal Sample",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Insect Count",
+"min": 0,
+"max": 10
+},
+"points": [
+{
+"x": 10,
+"y": 7,
+"label": "7 Insects per 10 Animals"
+}
+]
+},
+"Global fungi species exceed the combined total of fishes, amphibians, reptiles, and mammals.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Species Richness",
+"min": 0,
+"max": 100000
+},
+"bars": [
+{
+"x": 1,
+"y": 72000,
+"label": "Fungi"
+},
+{
+"x": 2,
+"y": 60000,
+"label": "Vertebrates (Combined)"
+}
+]
+},
+"India's global land area share is 2.4 percent.": {
+"family": "graph",
+"x": {
+"label": "Region",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Global Land Share (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 2.4,
+"label": "India"
+}
+]
+},
+"India's share of global species diversity is an impressive 8.1 percent.": {
+"family": "graph",
+"x": {
+"label": "Region",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Global Diversity Share (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 8.1,
+"label": "India"
+}
+]
+},
+"Recorded species in India: ~45,000 plants and twice as many (~90,000) animals.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Count (thousands)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 45,
+"label": "Plants"
+},
+{
+"x": 2,
+"y": 90,
+"label": "Animals"
+}
+]
+},
+"Tropical environments are less seasonal, more constant, and predictable.": {
+"family": "graph",
+"x": {
+"label": "Month",
+"min": 0,
+"max": 12
+},
+"y": {
+"label": "Environment Temp",
+"min": 0,
+"max": 40
+},
+"curves": [
+{
+"fn": "27 + 2*sin(x)",
+"label": "Tropical (Constant)"
+},
+{
+"fn": "15 + 15*sin(x)",
+"label": "Temperate (Seasonal)"
+}
+]
+},
+"Alexander von Humboldt observed species richness increases with explored area (to a limit).": {
+"family": "graph",
+"x": {
+"label": "Area (A)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Richness (S)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "5 * x**0.4",
+"label": "S = C*A^Z"
+}
+]
+},
+"Species-Area relationship equation: log S = log C + Z log A.": {
+"family": "graph",
+"x": {
+"label": "log Area",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "log Richness",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "0.6*x + 1",
+"label": "log S = log C + Z log A"
+}
+]
+},
+"Species-Area variables: S=Richness, A=Area, Z=slope (regression coefficient), C=Y-intercept.": {
+"family": "graph",
+"x": {
+"label": "log A",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "log S",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "0.5*x + 1",
+"label": ""
+}
+],
+"points": [
+{
+"x": 0,
+"y": 1,
+"label": "C (intercept)"
+},
+{
+"x": 3,
+"y": 2.5,
+"label": "Z (slope)"
+}
+]
+},
+"Value of Z (slope) for most taxa in small regions: 0.1 to 0.2.": {
+"family": "graph",
+"x": {
+"label": "log A",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "log S",
+"min": 0,
+"max": 3
+},
+"curves": [
+{
+"fn": "0.1*x + 0.5",
+"label": "Z=0.1"
+},
+{
+"fn": "0.2*x + 0.5",
+"label": "Z=0.2"
+}
+]
+},
+"Z value for very large areas (entire continents): 0.6 to 1.2.": {
+"family": "graph",
+"x": {
+"label": "log A",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "log S",
+"min": 0,
+"max": 8
+},
+"curves": [
+{
+"fn": "0.6*x + 1",
+"label": "Z=0.6"
+},
+{
+"fn": "1.2*x + 1",
+"label": "Z=1.2"
+}
+]
+},
+"Z value for frugivorous birds and mammals in tropical forests: 1.15.": {
+"family": "graph",
+"x": {
+"label": "log Area",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "log Richness",
+"min": 0,
+"max": 8
+},
+"curves": [
+{
+"fn": "1.15*x + 1",
+"label": "Z=1.15"
+}
+]
+},
+"David Tilman's long-term experiments: plots with more species show less year-to-year variation.": {
+"family": "graph",
+"x": {
+"label": "Species Number",
+"min": 0,
+"max": 30
+},
+"y": {
+"label": "Biomass Variation",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "100/(x+10)",
+"label": "Tilman's Plot Stability"
+}
+]
+},
+"Tilman showed increased diversity contributes to higher total biomass.": {
+"family": "graph",
+"x": {
+"label": "Species Richness",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "Total Biomass",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "2*x + 10",
+"label": "Biomass Contribution"
+}
+]
+},
+"Current species extinction rates are 100-1,000 times faster than pre-human rates.": {
+"family": "graph",
+"x": {
+"label": "Timeline",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Extinction Rate",
+"min": 0,
+"max": 1200
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "Pre-human"
+},
+{
+"x": 2,
+"y": 1000,
+"label": "Current"
+}
+]
+},
+"Tropical rainforests: once 14% of land, now cover less than 6%.": {
+"family": "graph",
+"x": {
+"label": "Time Period",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Forest Cover (%)",
+"min": 0,
+"max": 20
+},
+"bars": [
+{
+"x": 1,
+"y": 14,
+"label": "Historical"
+},
+{
+"x": 2,
+"y": 6,
+"label": "Current"
+}
+]
+},
+"Only 22 percent of total estimated global species have been recorded.": {
+"family": "graph",
+"x": {
+"label": "Status",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percent of Global (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 100,
+"label": "Estimated Total"
+},
+{
+"x": 2,
+"y": 22,
+"label": "Recorded"
+}
+],
+"caption": "Only 22% of estimated global species are recorded."
+},
+"Estimated undiscovered species in India: >1,00,000 plants and >3,00,000 animals.": {
+"family": "graph",
+"x": {
+"label": "Taxon",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Undiscovered Count",
+"min": 0,
+"max": 400000
+},
+"bars": [
+{
+"x": 1,
+"y": 100000,
+"label": "Plants"
+},
+{
+"x": 2,
+"y": 300000,
+"label": "Animals"
+}
+],
+"caption": "Estimated undiscovered species in India."
+},
+"Latitudinal gradients: species diversity is not uniform and decreases toward the poles.": {
+"family": "graph",
+"x": {
+"label": "Latitude (deg)",
+"min": -90,
+"max": 90
+},
+"y": {
+"label": "Species Richness",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100 * cos(x * pi / 180)",
+"label": "S"
+}
+],
+"caption": "Species richness decreases from equator to poles."
+},
+"Tropical forests (e.g., Ecuador) have 10x vascular plant species as temperate (Midwest USA).": {
+"family": "graph",
+"x": {
+"label": "Location",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Vascular Plant Ratio",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 10,
+"label": "Ecuador (Tropical)"
+},
+{
+"x": 2,
+"y": 1,
+"label": "Midwest (Temperate)"
+}
+],
+"caption": "10x vascular plant species in tropics vs temperate."
+},
+"Amazon diversity: >40,000 plants, 3,000 fishes, 1,300 birds.": {
+"family": "graph",
+"x": {
+"label": "Taxon",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Species Count",
+"min": 0,
+"max": 45000
+},
+"bars": [
+{
+"x": 1,
+"y": 40000,
+"label": "Plants"
+},
+{
+"x": 2,
+"y": 3000,
+"label": "Fishes"
+},
+{
+"x": 3,
+"y": 1300,
+"label": "Birds"
+}
+],
+"caption": "Amazonian diversity: Plants, Fishes, and Birds."
+},
+"Amazon diversity: 427 mammals, 427 amphibians, 378 reptiles, >1,25,000 invertebrates.": {
+"family": "graph",
+"x": {
+"label": "Taxon",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Species Count",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 1,
+"y": 427,
+"label": "Mammals"
+},
+{
+"x": 2,
+"y": 427,
+"label": "Amphibians"
+},
+{
+"x": 3,
+"y": 378,
+"label": "Reptiles"
+}
+],
+"caption": "Amazonian diversity: Mammals, Amphibians, Reptiles."
+},
+"Medicinal importance: >25% of global drugs are derived from plants.": {
+"family": "graph",
+"x": {
+"label": "Source",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percent of Drugs (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 25,
+"label": "Plant Derived"
+},
+{
+"x": 2,
+"y": 75,
+"label": "Other"
+}
+],
+"caption": "Over 25% of drugs are derived from plants."
+},
+"Hotspot efficiency: <2% land area but protects against 30% mass extinctions.": {
+"family": "graph",
+"x": {
+"label": "Criterion",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percentage (%)",
+"min": 0,
+"max": 40
+},
+"bars": [
+{
+"x": 1,
+"y": 2,
+"label": "Land Area"
+},
+{
+"x": 2,
+"y": 30,
+"label": "Extinction Reduction"
+}
+],
+"caption": "Hotspots: High extinction protection in small area."
+},
+"Bird diversity: Colombia (equator) ~1,400 species; New York (41°N) 105 species.": {
+"family": "graph",
+"x": {
+"label": "Latitude (°N)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "Bird Species",
+"min": 0,
+"max": 1500
+},
+"points": [
+{
+"x": 0,
+"y": 1400,
+"label": "Colombia (0°)"
+},
+{
+"x": 41,
+"y": 105,
+"label": "New York (41°)"
+}
+]
+},
+"Current species loss rates could destroy millions of years of evolution in <2 centuries.": {
+"family": "timeline",
+"events": [
+{
+"t": "-2000000",
+"label": "Evolutionary Build-up"
+},
+{
+"t": "1824",
+"label": "Start of Recent Era"
+},
+{
+"t": "2024",
+"label": "Mass Extinction Crisis"
+}
+]
+},
+"Speciation time: Tropics remained undisturbed (no glaciation) for millions of years.": {
+"family": "timeline",
+"events": [
+{
+"t": "-5000000",
+"label": "Stable Tropical Era"
+},
+{
+"t": "-20000",
+"label": "Temperate Glaciation Pulse"
+}
+]
+},
+"'The Evil Quartet': Habitat loss, Over-exploitation, Alien species, Co-extinctions.": {
+"family": "tree",
+"root": "The Evil Quartet",
+"children": [
+{
+"label": "Habitat Loss"
+},
+{
+"label": "Over-exploitation"
+},
+{
+"label": "Alien Species"
+},
+{
+"label": "Co-extinctions"
+}
+]
+}
+},
+"report": {
+"template_planned": 30,
+"spec_written": 30,
+"code_ok": 25,
+"judged_ok": 29,
+"ideas": 92,
+"template_coverage_after": 0.315,
+"memo_reused": 0,
+"second_pass_added": 9,
+"memo_skipped_failed": 0
+},
+"why": {
+"Latitudinal gradients: species diversity is not uniform and decreases toward the poles.": "Species diversity peaks at the equator, not as a sharp central triangle.",
+"In last 20 years, 27 species have gone extinct.": "Missing extinction count of 27 species on the axis."
+},
+"figplan": {
+"Edward Wilson popularised the term 'biodiversity' to describe combined biological diversity.": "concept",
+"Biodiversity levels range from macromolecules within cells to global biomes.": "concept",
+"Genetic diversity involves variation within a single species over its range.": "concept",
+"Rauwolfia vomitoria in Himalayas shows genetic variation in reserpine production.": "concept",
+"Genetic variation parameters for Rauwolfia: active chemical potency and concentration.": "concept",
+"India has over 50,000 genetically different strains of rice.": "concept",
+"India possesses more than 1,000 varieties of mango.": "concept",
+"Species diversity measures variation at the species level of organisation.": "web:https://commons.wikimedia.org/wiki/File:Diversity_of_plums.webp",
+"Western Ghats have higher amphibian species diversity than Eastern Ghats.": "concept",
+"Ecological diversity occurs at the ecosystem level (e.g., India's deserts vs mangroves).": "concept",
+"India's ecosystem types: deserts, rainforests, mangroves, coral reefs, wetlands, estuaries, alpine meadows.": "concept",
+"India has greater ecosystem diversity than Scandinavian countries like Norway.": "concept",
+"Current species loss rates could destroy millions of years of evolution in <2 centuries.": "timeline",
+"IUCN (2004) total plant and animal species described: slightly >1.5 million.": "concept",
+"Species inventories are more complete in temperate countries than in tropical ones.": "graph",
+"Discovery extrapolation: use temperate-tropical insect ratios for other taxonomic groups.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66707/index.cnxml",
+"Global species estimates range from extreme (20-50 million) to conservative.": "concept",
+"Robert May's scientifically sound global species diversity estimate: 7 million.": "graph",
+"Animals make up more than 70 percent of all recorded species.": "graph",
+"Plants (including algae, fungi, bryophytes, gymnosperms, angiosperms) comprise <=22 percent.": "graph",
+"Insects are the most species-rich taxonomic group among animals.": "concept",
+"Out of every 10 animals on Earth, 7 are insects.": "graph",
+"Global fungi species exceed the combined total of fishes, amphibians, reptiles, and mammals.": "graph",
+"Prokaryotes are excluded from global biodiversity estimates due to taxonomic difficulty.": "concept",
+"Conventional taxonomic methods and lab cultures cannot identify many microbial species.": "concept",
+"Biochemical/molecular criteria might reveal millions of prokaryotic species.": "concept",
+"India's global land area share is 2.4 percent.": "graph",
+"India's share of global species diversity is an impressive 8.1 percent.": "graph",
+"India is one of the 12 mega diversity countries of the world.": "concept",
+"Recorded species in India: ~45,000 plants and twice as many (~90,000) animals.": "graph",
+"Only 22 percent of total estimated global species have been recorded.": "graph",
+"Estimated undiscovered species in India: >1,00,000 plants and >3,00,000 animals.": "graph",
+"Inventory bottleneck: limited trained taxonomists and high time requirements.": "concept",
+"'Biological library burning': species face extinction before discovery or cataloguing.": "concept",
+"Latitudinal gradients: species diversity is not uniform and decreases toward the poles.": "graph",
+"Bird diversity: Colombia (equator) ~1,400 species; New York (41°N) 105 species.": "graph",
+"Bird diversity: Greenland (71°N) 56 species; India (tropical) >1,200 species.": "concept",
+"Tropical forests (e.g., Ecuador) have 10x vascular plant species as temperate (Midwest USA).": "graph",
+"Amazonian rain forest (S. America) has the greatest biodiversity on Earth.": "concept",
+"Amazon diversity: >40,000 plants, 3,000 fishes, 1,300 birds.": "graph",
+"Amazon diversity: 427 mammals, 427 amphibians, 378 reptiles, >1,25,000 invertebrates.": "graph",
+"Speciation time: Tropics remained undisturbed (no glaciation) for millions of years.": "timeline",
+"Tropical environments are less seasonal, more constant, and predictable.": "graph",
+"Predictable tropical environments promote niche specialisation and higher species diversity.": "concept",
+"Higher solar energy in tropics contributes to higher productivity and diversity.": "concept",
+"Alexander von Humboldt observed species richness increases with explored area (to a limit).": "graph",
+"Species-Area relationship equation: log S = log C + Z log A.": "graph",
+"Species-Area variables: S=Richness, A=Area, Z=slope (regression coefficient), C=Y-intercept.": "graph",
+"Value of Z (slope) for most taxa in small regions: 0.1 to 0.2.": "graph",
+"Z value for very large areas (entire continents): 0.6 to 1.2.": "graph",
+"Z value for frugivorous birds and mammals in tropical forests: 1.15.": "graph",
+"David Tilman's long-term experiments: plots with more species show less year-to-year variation.": "graph",
+"Tilman showed increased diversity contributes to higher total biomass.": "graph",
+"Paul Ehrlich’s 'Rivet Popper hypothesis' explains ecosystem stability using plane analogy.": "concept",
+"Rivet Popper: Ecosystem = Plane; Species = Rivets; Extinction = Popping rivets.": "concept",
+"Losing 'key species' (rivets on wings) is more dangerous than losing minor ones.": "concept",
+"Recent extinctions: Dodo (Mauritius), Quagga (Africa), Thylacine (Australia).": "concept",
+"Recent extinctions: Steller’s Sea Cow (Russia), three subspecies of tiger (Bali, Javan, Caspian).": "concept",
+"In last 20 years, 27 species have gone extinct.": "concept",
+"Amphibians appear to be more vulnerable to extinction than other groups.": "concept",
+"Current species extinction rates are 100-1,000 times faster than pre-human rates.": "graph",
+"'The Evil Quartet': Habitat loss, Over-exploitation, Alien species, Co-extinctions.": "tree",
+"Habitat loss and fragmentation is the most important cause of extinction.": "concept",
+"Tropical rainforests: once 14% of land, now cover less than 6%.": "graph",
+"Amazon 'Lungs of the planet' is being cleared for soya beans/beef cattle.": "photo:cleared forest",
+"Over-exploitation: Steller’s sea cow and Passenger pigeon became extinct due to humans.": "concept",
+"Co-extinction: When a host becomes extinct, its unique parasites also perish.": "concept",
+"Narrowly utilitarian: direct economic benefits like food, firewood, fiber, and construction material.": "concept",
+"Industrial products from biodiversity: tannins, lubricants, dyes, resins, and perfumes.": "concept",
+"Medicinal importance: >25% of global drugs are derived from plants.": "graph",
+"Traditional medicine: 25,000 plant species used by native peoples worldwide.": "web:https://commons.wikimedia.org/wiki/File:Market_Pharmacy_Tana_MS5179.jpg",
+"Bioprospecting: exploring molecular/genetic/species diversity for products of economic value.": "concept",
+"Broadly utilitarian: ecosystem services like Amazon's 20% global oxygen production.": "photo:Amazon rainforest",
+"Pollination: service provided by bees, bumblebees, birds, and bats at no cost.": "photo:bee pollination",
+"Aesthetic benefits: pleasure from woods, flowers, and bird songs (intangible).": "concept",
+"Ethical argument: every species has intrinsic value regardless of economic worth.": "concept",
+"Moral duty: care for species' well-being and preserve biological legacy for future.": "concept",
+"In situ (on-site) conservation: protecting the whole ecosystem to save species.": "web:https://commons.wikimedia.org/wiki/File:Blackiston_Falls_Upper%2C_Waterton_National_Park.jpg",
+"Ex situ (off-site) conservation: urgent measures for endangered organisms in special settings.": "web:https://commons.wikimedia.org/wiki/File:Entrance_to_the_Seed_Vault_%28cropped%29.jpg",
+"Biodiversity Hotspots: regions with extreme species richness and high endemism.": "concept",
+"Endemism: species confined to a specific region and found nowhere else.": "concept",
+"Hotspot count: 34 globally (initially 25, plus 9 added later).": "concept",
+"Hotspot efficiency: <2% land area but protects against 30% mass extinctions.": "graph",
+"Indian hotspots: Western Ghats/Sri Lanka, Indo-Burma, and Himalaya.": "concept",
+"India's legal protection: 14 biosphere reserves, 90 national parks, 448 sanctuaries.": "concept",
+"Sacred groves: tracts of forest protected through religious and cultural traditions.": "concept",
+"Meghalaya sacred groves: Khasi and Jaintia Hills; refuges for rare plants.": "concept",
+"Rajasthan sacred groves: Aravalli Hills; examples of cultural nature protection.": "photo:Aravalli hills",
+"Other sacred groves: Western Ghats (Karnataka/Maharashtra) and MP (Sarguja/Chanda/Bastar).": "web:https://commons.wikimedia.org/wiki/File:Ancient_monoliths_in_Mawphlang_sacred_grove.jpg",
+"Ex situ sites: zoological parks, botanical gardens, and wildlife safari parks.": "concept",
+"Advanced ex situ: cryopreservation for gametes, in vitro fertilisation, and tissue culture.": "web:https://commons.wikimedia.org/wiki/File:Cryopreservation_USDA_Gene_Bank.jpg",
+"Seed banks: long-term storage for genetic strains of commercially important plants.": "photo:seed bank"
+},
+"sp_tried": {
+"Edward Wilson popularised the term 'biodiversity' to describe combined biological diversity.": "ccb673b694",
+"Biodiversity levels range from macromolecules within cells to global biomes.": "ccb673b694",
+"Genetic diversity involves variation within a single species over its range.": "ccb673b694",
+"Rauwolfia vomitoria in Himalayas shows genetic variation in reserpine production.": "ccb673b694",
+"Genetic variation parameters for Rauwolfia: active chemical potency and concentration.": "ccb673b694",
+"India has over 50,000 genetically different strains of rice.": "ccb673b694",
+"India possesses more than 1,000 varieties of mango.": "ccb673b694",
+"Species diversity measures variation at the species level of organisation.": "ccb673b694",
+"Western Ghats have higher amphibian species diversity than Eastern Ghats.": "ccb673b694",
+"Ecological diversity occurs at the ecosystem level (e.g., India's deserts vs mangroves).": "ccb673b694",
+"India's ecosystem types: deserts, rainforests, mangroves, coral reefs, wetlands, estuaries, alpine meadows.": "ccb673b694",
+"India has greater ecosystem diversity than Scandinavian countries like Norway.": "ccb673b694",
+"IUCN (2004) total plant and animal species described: slightly >1.5 million.": "ccb673b694",
+"Discovery extrapolation: use temperate-tropical insect ratios for other taxonomic groups.": "ccb673b694",
+"Global species estimates range from extreme (20-50 million) to conservative.": "ccb673b694",
+"Insects are the most species-rich taxonomic group among animals.": "ccb673b694",
+"Prokaryotes are excluded from global biodiversity estimates due to taxonomic difficulty.": "ccb673b694",
+"Conventional taxonomic methods and lab cultures cannot identify many microbial species.": "ccb673b694",
+"Biochemical/molecular criteria might reveal millions of prokaryotic species.": "ccb673b694",
+"India is one of the 12 mega diversity countries of the world.": "ccb673b694",
+"Inventory bottleneck: limited trained taxonomists and high time requirements.": "ccb673b694",
+"'Biological library burning': species face extinction before discovery or cataloguing.": "ccb673b694",
+"Bird diversity: Greenland (71°N) 56 species; India (tropical) >1,200 species.": "ccb673b694",
+"Amazonian rain forest (S. America) has the greatest biodiversity on Earth.": "ccb673b694",
+"Predictable tropical environments promote niche specialisation and higher species diversity.": "ccb673b694",
+"Higher solar energy in tropics contributes to higher productivity and diversity.": "ccb673b694",
+"Paul Ehrlich’s 'Rivet Popper hypothesis' explains ecosystem stability using plane analogy.": "ccb673b694",
+"Rivet Popper: Ecosystem = Plane; Species = Rivets; Extinction = Popping rivets.": "ccb673b694",
+"Losing 'key species' (rivets on wings) is more dangerous than losing minor ones.": "ccb673b694",
+"Recent extinctions: Dodo (Mauritius), Quagga (Africa), Thylacine (Australia).": "ccb673b694",
+"Recent extinctions: Steller’s Sea Cow (Russia), three subspecies of tiger (Bali, Javan, Caspian).": "ccb673b694",
+"In last 20 years, 27 species have gone extinct.": "ccb673b694",
+"Amphibians appear to be more vulnerable to extinction than other groups.": "ccb673b694",
+"Habitat loss and fragmentation is the most important cause of extinction.": "ccb673b694",
+"Amazon 'Lungs of the planet' is being cleared for soya beans/beef cattle.": "ccb673b694",
+"Over-exploitation: Steller’s sea cow and Passenger pigeon became extinct due to humans.": "ccb673b694",
+"Co-extinction: When a host becomes extinct, its unique parasites also perish.": "ccb673b694",
+"Narrowly utilitarian: direct economic benefits like food, firewood, fiber, and construction material.": "ccb673b694",
+"Industrial products from biodiversity: tannins, lubricants, dyes, resins, and perfumes.": "ccb673b694",
+"Traditional medicine: 25,000 plant species used by native peoples worldwide.": "ccb673b694",
+"Bioprospecting: exploring molecular/genetic/species diversity for products of economic value.": "ccb673b694",
+"Broadly utilitarian: ecosystem services like Amazon's 20% global oxygen production.": "ccb673b694",
+"Pollination: service provided by bees, bumblebees, birds, and bats at no cost.": "ccb673b694",
+"Aesthetic benefits: pleasure from woods, flowers, and bird songs (intangible).": "ccb673b694",
+"Ethical argument: every species has intrinsic value regardless of economic worth.": "ccb673b694",
+"Moral duty: care for species' well-being and preserve biological legacy for future.": "ccb673b694",
+"In situ (on-site) conservation: protecting the whole ecosystem to save species.": "ccb673b694",
+"Ex situ (off-site) conservation: urgent measures for endangered organisms in special settings.": "ccb673b694",
+"Biodiversity Hotspots: regions with extreme species richness and high endemism.": "ccb673b694",
+"Endemism: species confined to a specific region and found nowhere else.": "ccb673b694",
+"Hotspot count: 34 globally (initially 25, plus 9 added later).": "ccb673b694",
+"Indian hotspots: Western Ghats/Sri Lanka, Indo-Burma, and Himalaya.": "ccb673b694",
+"India's legal protection: 14 biosphere reserves, 90 national parks, 448 sanctuaries.": "ccb673b694",
+"Sacred groves: tracts of forest protected through religious and cultural traditions.": "ccb673b694",
+"Meghalaya sacred groves: Khasi and Jaintia Hills; refuges for rare plants.": "ccb673b694",
+"Rajasthan sacred groves: Aravalli Hills; examples of cultural nature protection.": "ccb673b694",
+"Other sacred groves: Western Ghats (Karnataka/Maharashtra) and MP (Sarguja/Chanda/Bastar).": "ccb673b694",
+"Ex situ sites: zoological parks, botanical gardens, and wildlife safari parks.": "ccb673b694",
+"Advanced ex situ: cryopreservation for gametes, in vitro fertilisation, and tissue culture.": "ccb673b694",
+"Seed banks: long-term storage for genetic strains of commercially important plants.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Biodiversity levels range from macromolecules within cells to global biomes.": null,
+"Genetic diversity involves variation within a single species over its range.": null,
+"Rauwolfia vomitoria in Himalayas shows genetic variation in reserpine production.": null,
+"Genetic variation parameters for Rauwolfia: active chemical potency and concentration.": null,
+"India has over 50,000 genetically different strains of rice.": null,
+"India possesses more than 1,000 varieties of mango.": null,
+"Species diversity measures variation at the species level of organisation.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Diversity_of_plums.webp",
+"licence": "Public domain",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Diversity_of_plums.webp/330px-Diversity_of_plums.webp",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Diversity_of_plums.webp",
+"title": "Diversity_of_plums.webp",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Ecological diversity occurs at the ecosystem level (e.g., India's deserts vs mangroves).": null,
+"India's ecosystem types: deserts, rainforests, mangroves, coral reefs, wetlands, estuaries, alpine meadows.": null,
+"India has greater ecosystem diversity than Scandinavian countries like Norway.": null,
+"Current species loss rates could destroy millions of years of evolution in <2 centuries.": null,
+"IUCN (2004) total plant and animal species described: slightly >1.5 million.": null,
+"Discovery extrapolation: use temperate-tropical insect ratios for other taxonomic groups.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66707/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_47_01_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_47_01_02.jpg",
+"title": "The Biodiversity Crisis. This map illustrates the number of amphibian species across the globe and shows the trend toward higher biodiversity at lower latitudes",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Global species estimates range from extreme (20-50 million) to conservative.": null,
+"India is one of the 12 mega diversity countries of the world.": null,
+"Bird diversity: Greenland (71°N) 56 species; India (tropical) >1,200 species.": null,
+"Higher solar energy in tropics contributes to higher productivity and diversity.": null,
+"Paul Ehrlich’s 'Rivet Popper hypothesis' explains ecosystem stability using plane analogy.": null,
+"Rivet Popper: Ecosystem = Plane; Species = Rivets; Extinction = Popping rivets.": null,
+"In last 20 years, 27 species have gone extinct.": null,
+"Amphibians appear to be more vulnerable to extinction than other groups.": null,
+"Industrial products from biodiversity: tannins, lubricants, dyes, resins, and perfumes.": null,
+"Traditional medicine: 25,000 plant species used by native peoples worldwide.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Market_Pharmacy_Tana_MS5179.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Marco Schmidt [1]",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Market_Pharmacy_Tana_MS5179.jpg/330px-Market_Pharmacy_Tana_MS5179.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Market_Pharmacy_Tana_MS5179.jpg",
+"title": "Traditional medicine: Market_Pharmacy_Tana_MS5179.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Bioprospecting: exploring molecular/genetic/species diversity for products of economic value.": null,
+"Aesthetic benefits: pleasure from woods, flowers, and bird songs (intangible).": null,
+"In situ (on-site) conservation: protecting the whole ecosystem to save species.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Blackiston_Falls_Upper%2C_Waterton_National_Park.jpg",
+"licence": "Public domain",
+"author": "GabrielVelasquez",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Blackiston_Falls_Upper%2C_Waterton_National_Park.jpg/330px-Blackiston_Falls_Upper%2C_Waterton_National_Park.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/76/Blackiston_Falls_Upper%2C_Waterton_National_Park.jpg",
+"title": "In-situ conservation: Blackiston_Falls_Upper,_Waterton_National_Park.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Ex situ (off-site) conservation: urgent measures for endangered organisms in special settings.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Seed_Vault_%28cropped%29.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Subiet",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Entrance_to_the_Seed_Vault_%28cropped%29.jpg/330px-Entrance_to_the_Seed_Vault_%28cropped%29.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/97/Entrance_to_the_Seed_Vault_%28cropped%29.jpg",
+"title": "Ex situ conservation: Entrance_to_the_Seed_Vault_(cropped).jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Hotspot count: 34 globally (initially 25, plus 9 added later).": null,
+"India's legal protection: 14 biosphere reserves, 90 national parks, 448 sanctuaries.": null,
+"Other sacred groves: Western Ghats (Karnataka/Maharashtra) and MP (Sarguja/Chanda/Bastar).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Ancient_monoliths_in_Mawphlang_sacred_grove.jpg",
+"licence": "CC BY 2.0",
+"author": "Arshiya Urveeja Bose",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ancient_monoliths_in_Mawphlang_sacred_grove.jpg/330px-Ancient_monoliths_in_Mawphlang_sacred_grove.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ancient_monoliths_in_Mawphlang_sacred_grove.jpg",
+"title": "Sacred grove: Ancient_monoliths_in_Mawphlang_sacred_grove.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Advanced ex situ: cryopreservation for gametes, in vitro fertilisation, and tissue culture.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cryopreservation_USDA_Gene_Bank.jpg",
+"licence": "CC0",
+"author": "USDA Gene Bank",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Cryopreservation_USDA_Gene_Bank.jpg/330px-Cryopreservation_USDA_Gene_Bank.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/95/Cryopreservation_USDA_Gene_Bank.jpg",
+"title": "Cryoconservation of animal genetic resources: Cryopreservation_USDA_Gene_Bank.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+}
+}
+}

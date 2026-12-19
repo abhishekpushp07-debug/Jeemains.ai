@@ -5,10 +5,10 @@ CH = ["jee-phy-11-laws-of-motion", "jee-chem-11-some-basic-concepts-of-chemistry
 
 def test_counts_both_exams():
     j = httpx.get(f"{API}/witcards/counts", params={"exam": "JEE"}).json()
-    assert j.get("jee-phy-11-laws-of-motion") >= 120 and j.get("jee-math-12-integrals") == 10  # Phase 60: lom is the engine pilot
+    assert j.get("jee-phy-11-laws-of-motion") >= 60 and j.get("jee-math-12-integrals") >= 60  # phase 62: every live chapter meets the 60-card floor
     n = httpx.get(f"{API}/witcards/counts", params={"exam": "NEET"}).json()
     cell = [k for k in n if "cell" in k]
-    assert cell and n[cell[0]] == 10, n
+    assert cell and n[cell[0]] >= 60, n
     assert httpx.get(f"{API}/witcards/counts", params={"exam": "X"}).status_code == 400
 
 
@@ -20,7 +20,7 @@ def test_chapter_payloads_and_etag():
         r = httpx.get(f"{API}/witcards/chapter/{ch}")
         assert r.status_code == 200, ch
         cards = r.json()["cards"]
-        assert (len(cards) >= 120 if "laws-of-motion" in ch else len(cards) == 10), (ch, len(cards))  # Phase 60 pilot
+        assert len(cards) >= 60, (ch, len(cards))  # phase 62: the 60-card floor
         for c in cards:
             for k in ("title", "core", "shortcut", "insight", "subtopic_id"):
                 assert c.get(k), (c["id"], k)

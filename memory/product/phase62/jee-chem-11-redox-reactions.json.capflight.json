@@ -1,0 +1,994 @@
+{
+"specs": {
+"Reactivity table: Metals are ranked by their relative tendency to release electrons to other species.": {
+"family": "eseries",
+"couples": [
+"Li+/Li",
+"Zn2+/Zn",
+"H+/H2",
+"Cu2+/Cu",
+"F2/F-"
+],
+"caption": "Reactivity Series: Relative electrode potentials"
+},
+"Rule 2 Application: Alkaline earth metals are always +2 in their chemical compounds.": {
+"family": "oxnum",
+"formula": "MgCl2",
+"charge": 0,
+"caption": "Rule 2: Alkaline earth metal Mg is +2 in MgCl2"
+},
+"Rule 3 Exception: Oxygen in peroxides (H2O2, Na2O2) is assigned an O.N. of -1.": {
+"family": "oxnum",
+"formula": "H2O2",
+"charge": 0,
+"caption": "Rule 3: Oxygen in peroxides is -1"
+},
+"Rule 3 Exception: Oxygen in superoxides (KO2, RbO2) is assigned an O.N. of -1/2.": {
+"family": "oxnum",
+"formula": "KO2",
+"charge": 0,
+"caption": "Rule 3: Oxygen in superoxides is -1/2"
+},
+"Rule 3 Rare Exception: Oxygen bonded to fluorine in OF2 has an O.N. of +2.": {
+"family": "oxnum",
+"formula": "OF2",
+"charge": 0,
+"caption": "Rule 3: Oxygen bonded to Fluorine is +2"
+},
+"Rule 4 Exception: Hydrogen O.N. is -1 in binary metallic hydrides (LiH, NaH).": {
+"family": "oxnum",
+"formula": "NaH",
+"charge": 0,
+"caption": "Rule 4: Hydrogen in metallic hydrides is -1"
+},
+"Rule 5: Fluorine always has an oxidation number of -1 in all its compounds.": {
+"family": "oxnum",
+"formula": "NaF",
+"charge": 0,
+"caption": "Rule 5: Fluorine is always -1 in all compounds"
+},
+"Rule 6: The algebraic sum of O.N. of all atoms in a neutral compound is zero.": {
+"family": "oxnum",
+"formula": "KMnO4",
+"charge": 0,
+"caption": "Rule 6: Sum of O.N. in KMnO4 is zero"
+},
+"Periodic Trend: Highest O.N. of representative elements equals Group No. or (Group No. - 10).": {
+"family": "graph",
+"x": {
+"label": "Group Number",
+"min": 0,
+"max": 18
+},
+"y": {
+"label": "Max O.N.",
+"min": 0,
+"max": 8
+},
+"points": [
+{
+"x": 1,
+"y": 1,
+"label": "G1"
+},
+{
+"x": 2,
+"y": 2,
+"label": "G2"
+},
+{
+"x": 13,
+"y": 3,
+"label": "G13"
+},
+{
+"x": 14,
+"y": 4,
+"label": "G14"
+},
+{
+"x": 15,
+"y": 5,
+"label": "G15"
+},
+{
+"x": 16,
+"y": 6,
+"label": "G16"
+},
+{
+"x": 17,
+"y": 7,
+"label": "G17"
+}
+],
+"caption": "Periodic Trend: Max O.N. vs Group Number"
+},
+"Transition Elements: Typically display multiple positive oxidation states due to d-electrons.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Oxidation States",
+"min": 0,
+"max": 8
+},
+"points": [
+{
+"x": 1,
+"y": 2,
+"label": "Mn+2"
+},
+{
+"x": 1,
+"y": 3,
+"label": "Mn+3"
+},
+{
+"x": 1,
+"y": 4,
+"label": "Mn+4"
+},
+{
+"x": 1,
+"y": 6,
+"label": "Mn+6"
+},
+{
+"x": 1,
+"y": 7,
+"label": "Mn+7"
+}
+],
+"caption": "Multiple O.N. of Mn due to d-electrons"
+},
+"Indirect electron transfer: Separating oxidation and reduction sites to convert chemical energy to electrical.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Galvanic Cell: Converting chemical to electrical energy"
+},
+"Daniell Cell: Galvanic cell using Zn/Zn2+ and Cu/Cu2+ couples connected by a wire.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Daniell Cell: Standard Zn/Zn2+ and Cu/Cu2+ cell"
+},
+"Electrical Flow: Electrons move from zinc anode to copper cathode through the external wire.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Electron Flow: From Zn anode to Cu cathode"
+},
+"Standard Electrode Potential (E°): Potential measured at 298K, 1M concentration, and 1 atm pressure.": {
+"family": "eseries",
+"couples": [
+"H+/H2"
+],
+"caption": "SHE: Standard Hydrogen Electrode (E° = 0.00 V)"
+},
+"Sign Convention: Negative E° indicates a stronger reducing agent than the H+/H2 couple.": {
+"family": "eseries",
+"couples": [
+"Zn2+/Zn",
+"H+/H2"
+],
+"caption": "Negative E°: Zn is a stronger reducer than H2"
+},
+"Sign Convention: Positive E° indicates a weaker reducing agent (stronger oxidant) than H+/H2.": {
+"family": "eseries",
+"couples": [
+"H+/H2",
+"Cu2+/Cu"
+],
+"caption": "Positive E°: Cu2+ is a stronger oxidant than H+"
+},
+"Broadened oxidation includes the removal of hydrogen from a substance (e.g., H2S to S).": {
+"family": "onchange",
+"reactants": [
+"H₂S",
+"Cl₂"
+],
+"products": [
+"S",
+"HCl"
+],
+"caption": "Oxidation as removal of hydrogen from H2S"
+},
+"The term 'Redox' signifies that oxidation and reduction always occur simultaneously in a reaction.": {
+"family": "onchange",
+"reactants": [
+"H₂S",
+"Cl₂"
+],
+"products": [
+"S",
+"HCl"
+],
+"caption": "Redox: simultaneous oxidation and reduction"
+},
+"Identifying oxidation: Addition of electronegative Cl to H2S or removal of electropositive H.": {
+"family": "onchange",
+"reactants": [
+"H₂S",
+"Cl₂"
+],
+"products": [
+"S",
+"HCl"
+],
+"caption": "Identifying oxidation: H2S to S (H removal)"
+},
+"Identifying reduction: Removal of oxygen from metallic oxides like Fe3O4 in thermite reactions.": {
+"family": "onchange",
+"reactants": [
+"Fe₃O₄",
+"Al"
+],
+"products": [
+"Fe",
+"Al₂O₃"
+],
+"caption": "Identifying reduction: removal of O from iron oxide"
+},
+"Redox in ionic terms: Formation of NaCl involves transfer of electrons between atoms.": {
+"family": "kossel",
+"metal": "Na",
+"nonmetal": "Cl",
+"caption": "Electron transfer in NaCl formation"
+},
+"Half-reaction: The specific component of a redox reaction showing only loss or gain of electrons.": {
+"family": "halfrxn",
+"ox": [
+"Fe²⁺",
+"Fe³⁺",
+1
+],
+"red": [
+"Cu²⁺",
+"Cu",
+2
+],
+"caption": "Redox reaction split into two half-reactions"
+},
+"Modern Oxidation: The process involving the loss of electron(s) by any chemical species.": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"2H⁺",
+"H₂",
+2
+],
+"caption": "Oxidation: loss of electrons by zinc"
+},
+"Spontaneity: Zn + Cu2+ favors products, while Cu + Zn2+ shows no visible reaction.": {
+"family": "eseries",
+"couples": [
+"Zn²⁺/Zn",
+"Cu²⁺/Cu"
+],
+"caption": "Spontaneity: Zn can reduce Cu2+ but not vice versa"
+},
+"Rule 1: Oxidation number of atoms in their free or uncombined state is zero.": {
+"family": "oxnum",
+"formula": "O₂",
+"charge": 0,
+"caption": "Rule 1: Oxidation number of free elements is zero"
+},
+"Rule 2: For monoatomic ions, the oxidation number equals the magnitude and sign of charge.": {
+"family": "oxnum",
+"formula": "Mg²⁺",
+"charge": 2,
+"caption": "Rule 2: O.N. of monoatomic ion equals its charge"
+},
+"Rule 2 Application: Alkali metals are always +1 in their chemical compounds.": {
+"family": "oxnum",
+"formula": "NaCl",
+"charge": 0,
+"caption": "Alkali metals: Always +1 in compounds"
+},
+"Rule 2 Application: Aluminium is always assigned an oxidation number of +3 in compounds.": {
+"family": "oxnum",
+"formula": "AlCl₃",
+"charge": 0,
+"caption": "Aluminium: Always assigned O.N. of +3"
+},
+"Rule 3: Oxygen oxidation number is generally -2 in most common oxides.": {
+"family": "oxnum",
+"formula": "MgO",
+"charge": 0,
+"caption": "Rule 3: Oxygen O.N. is -2 in common oxides"
+},
+"Rule 5: Halogens (Cl, Br, I) are -1 as halides but positive with oxygen.": {
+"family": "oxnum",
+"formula": "KBr",
+"charge": 0,
+"caption": "Halogens O.N. is -1 in halides"
+},
+"Rule 6: The sum of O.N. of atoms in polyatomic ions equals the ion's charge.": {
+"family": "oxnum",
+"formula": "SO₄²⁻",
+"charge": -2,
+"caption": "Rule 6: Sum of O.N. equals polyatomic ion charge"
+},
+"Calculation: Finding O.N. of C in (CO3)2- by setting sum to -2.": {
+"family": "oxnum",
+"formula": "CO₃²⁻",
+"charge": -2,
+"caption": "Calculating carbon O.N. in carbonate ion"
+},
+"Stock Notation: Indicating the oxidation state of a metal using Roman numerals in parentheses.": {
+"family": "oxnum",
+"formula": "Fe₂O₃",
+"charge": 0,
+"caption": "Stock notation: Iron(III) oxide"
+},
+"Fractional Oxidation Numbers: Often represent an average of different actual oxidation states within a species.": {
+"family": "oxnum",
+"formula": "Fe₃O₄",
+"charge": 0,
+"caption": "Average oxidation number of Fe in Fe3O4"
+},
+"S4O6 2- Paradox: Central S atoms are 0, terminal S atoms are +5; average +2.5.": {
+"family": "oxnum",
+"formula": "S₄O₆²⁻",
+"charge": -2,
+"caption": "S4O6 2- Paradox: Average O.N. is +2.5"
+},
+"Disproportionation: A reaction where the same element is simultaneously oxidized and reduced.": {
+"family": "onchange",
+"reactants": [
+"P₄",
+"OH⁻",
+"H₂O"
+],
+"products": [
+"PH₃",
+"H₂PO₂⁻"
+],
+"caption": "Disproportionation of phosphorus in alkali"
+},
+"Phosphorus Disproportionation: P4 in alkaline medium forms PH3 (-3) and H2PO2- (+1).": {
+"family": "onchange",
+"reactants": [
+"P₄",
+"OH⁻",
+"H₂O"
+],
+"products": [
+"PH₃",
+"H₂PO₂⁻"
+],
+"caption": "Phosphorus disproportionation: O.N. 0 to -3 and +1"
+},
+"Sulphur Disproportionation: S8 in alkaline medium forms S2- (-2) and S2O3 2- (+2).": {
+"family": "onchange",
+"reactants": [
+"S₈",
+"OH⁻"
+],
+"products": [
+"S²⁻",
+"S₂O₃²⁻"
+],
+"caption": "Sulphur disproportionation in alkaline medium"
+},
+"Chlorine in Cold Alkali: Cl2 forms Cl- (-1) and hypochlorite ClO- (+1).": {
+"family": "onchange",
+"reactants": [
+"Cl₂",
+"OH⁻"
+],
+"products": [
+"Cl⁻",
+"ClO⁻"
+],
+"caption": "Chlorine in cold alkali: forms Cl- and ClO-"
+},
+"Chlorine in Hot Alkali: Cl2 forms Cl- (-1) and chlorate ClO3- (+5).": {
+"family": "onchange",
+"reactants": [
+"Cl₂",
+"OH⁻"
+],
+"products": [
+"Cl⁻",
+"ClO₃⁻"
+],
+"caption": "Chlorine in hot alkali: forms Cl- and ClO3-"
+},
+"Balancing Step: Write skeletal ionic equation and identify elements changing oxidation number.": {
+"family": "onchange",
+"reactants": [
+"Cr₂O₇²⁻",
+"SO₃²⁻"
+],
+"products": [
+"Cr³⁺",
+"SO₄²⁻"
+],
+"caption": "Skeletal equation for balancing redox reaction"
+},
+"Balancing Step: Calculate increase/decrease in O.N. per atom and equalize for total change.": {
+"family": "onchange",
+"reactants": [
+"Cr₂O₇²⁻",
+"3SO₃²⁻"
+],
+"products": [
+"2Cr³⁺",
+"3SO₄²⁻"
+],
+"caption": "Equalizing total O.N. change in balancing"
+},
+"Balancing Step: Balance net charge by adding H+ (acidic) or OH- (basic) ions.": {
+"family": "onchange",
+"reactants": [
+"MnO₄⁻",
+"I⁻",
+"H₂O"
+],
+"products": [
+"MnO₂",
+"I₂",
+"OH⁻"
+],
+"caption": "Balancing charge with OH- in basic medium"
+},
+"Balancing Step: Balance hydrogen atoms by adding water molecules to the appropriate side.": {
+"family": "onchange",
+"reactants": [
+"MnO₄⁻",
+"I⁻",
+"4H⁺"
+],
+"products": [
+"MnO₂",
+"I₂",
+"2H₂O"
+],
+"caption": "Balancing hydrogen with water molecules"
+},
+"Half-Reaction Step: Split reaction into oxidation and reduction halves showing electrons.": {
+"family": "halfrxn",
+"ox": [
+"Fe²⁺",
+"Fe³⁺",
+1
+],
+"red": [
+"MnO₄⁻",
+"Mn²⁺",
+5
+],
+"caption": "Splitting redox into oxidation and reduction halves"
+},
+"Half-Reaction Step: Balance all atoms except oxygen and hydrogen first.": {
+"family": "halfrxn",
+"ox": [
+"2I⁻",
+"I₂",
+2
+],
+"red": [
+"Cr₂O₇²⁻",
+"2Cr³⁺",
+6
+],
+"caption": "Balancing main atoms in half-reactions"
+},
+"Half-Reaction Step: Add H2O to balance oxygen and H+ to balance hydrogen atoms.": {
+"family": "halfrxn",
+"ox": [
+"Fe²⁺",
+"Fe³⁺",
+1
+],
+"red": [
+"MnO₄⁻",
+"Mn²⁺",
+5
+],
+"caption": "Adding H2O and H+ to balance O and H atoms"
+},
+"Half-Reaction Step: Equalize electrons in both halves by multiplication before final addition.": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"2Ag⁺",
+"2Ag",
+2
+],
+"caption": "Equalizing electrons before adding half-reactions"
+},
+"Redox Couple: The pair of oxidized and reduced forms of a substance (e.g., Cu2+/Cu).": {
+"family": "eseries",
+"couples": [
+"Cu²⁺/Cu"
+],
+"caption": "Redox Couple: oxidized and reduced forms"
+},
+"Salt Bridge: U-tube with electrolyte jelly providing electrical contact and maintaining solution neutrality.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Galvanic cell with salt bridge maintaining neutrality"
+},
+"Electrode Potential: The electric potential developed at the interface of a metal and its solution.": {
+"family": "she",
+"caption": "Standard Hydrogen Electrode potential measurement"
+},
+"Oxidation Number: A practical bookkeeping tool for tracking electron shifts in covalent compounds.": {
+"family": "oxnum",
+"formula": "NH₃",
+"charge": 0,
+"caption": "Oxidation number as a bookkeeping tool in NH3."
+},
+"Rule 4: Hydrogen O.N. is +1 when bonded to non-metals.": {
+"family": "oxnum",
+"formula": "HCl",
+"charge": 0,
+"caption": "Hydrogen O.N. is +1 when bonded to non-metal Cl."
+},
+"Periodic Trend: Max O.N. generally increases across a period (e.g., Na +1 to Cl +7).": {
+"family": "oxnum",
+"formula": "HClO₄",
+"charge": 0,
+"caption": "Chlorine reaching its maximum O.N. of +7 in HClO4."
+},
+"Oxidation (O.N. context): A chemical change where the oxidation number of an element increases.": {
+"family": "onchange",
+"reactants": [
+"Mg",
+"O₂"
+],
+"products": [
+"MgO"
+],
+"caption": "Oxidation: O.N. of Mg increases from 0 to +2."
+},
+"Reduction (O.N. context): A chemical change where the oxidation number of an element decreases.": {
+"family": "onchange",
+"reactants": [
+"CuO",
+"H₂"
+],
+"products": [
+"Cu",
+"H₂O"
+],
+"caption": "Reduction: O.N. of Cu decreases from +2 to 0."
+},
+"Oxidising Agent (O.N.): A substance that contains an element whose O.N. decreases in reaction.": {
+"family": "onchange",
+"reactants": [
+"CuO",
+"H₂"
+],
+"products": [
+"Cu",
+"H₂O"
+],
+"caption": "Oxidising agent: O.N. of Cu in CuO decreases."
+},
+"Reducing Agent (O.N.): A substance that contains an element whose O.N. increases in reaction.": {
+"family": "onchange",
+"reactants": [
+"CH₄",
+"O₂"
+],
+"products": [
+"CO₂",
+"H₂O"
+],
+"caption": "Reducing agent: O.N. of C in CH4 increases."
+},
+"Combination Reaction: A + B -> C, where A and B are elements (Redox).": {
+"family": "onchange",
+"reactants": [
+"C",
+"O₂"
+],
+"products": [
+"CO₂"
+],
+"caption": "Redox combination: C + O2 -> CO2."
+},
+"Decomposition Reaction: Breakdown of a compound into two or more components (at least one element).": {
+"family": "onchange",
+"reactants": [
+"H₂O"
+],
+"products": [
+"H₂",
+"O₂"
+],
+"caption": "Redox decomposition: 2H2O -> 2H2 + O2."
+},
+"Decomposition Exception: Calcium carbonate to calcium oxide and CO2 is not a redox reaction.": {
+"family": "onchange",
+"reactants": [
+"CaCO₃"
+],
+"products": [
+"CaO",
+"CO₂"
+],
+"caption": "Non-redox decomposition of calcium carbonate."
+},
+"Disproportionation Condition: Reacting element must exist in at least three different oxidation states.": {
+"family": "onchange",
+"reactants": [
+"Cl₂",
+"OH⁻"
+],
+"products": [
+"Cl⁻",
+"ClO₃⁻"
+],
+"caption": "Disproportionation of Cl2 into -1 and +5 states."
+},
+"Disproportionation of H2O2: Oxygen in peroxide (-1) goes to O2 (0) and H2O (-2).": {
+"family": "onchange",
+"reactants": [
+"H₂O₂"
+],
+"products": [
+"H₂O",
+"O₂"
+],
+"caption": "Disproportionation: Oxygen in H2O2 goes to -2 and 0."
+},
+"Oxidation also applies to the addition of electronegative elements like fluorine, chlorine, or sulfur.": {
+"family": "onchange",
+"reactants": [
+"Mg",
+"F2"
+],
+"products": [
+"MgF2"
+],
+"caption": "Oxidation: addition of electronegative fluorine to Mg"
+},
+"Reduction originally defined as the removal of oxygen from a compound (e.g., HgO to Hg).": {
+"family": "onchange",
+"reactants": [
+"HgO"
+],
+"products": [
+"Hg",
+"O2"
+],
+"caption": "Reduction: removal of oxygen from mercury(II) oxide"
+},
+"Removal of electropositive elements like potassium from ferrocyanide is classified as an oxidation process.": {
+"family": "onchange",
+"reactants": [
+"2K₄[Fe(CN)₆]",
+"H₂O₂"
+],
+"products": [
+"2K₃[Fe(CN)₆]",
+"2KOH"
+],
+"caption": "Oxidation of ferrocyanide to ferricyanide"
+},
+"Broadened reduction includes removal of electronegative elements or addition of hydrogen/electropositive elements.": {
+"family": "onchange",
+"reactants": [
+"2HgCl₂",
+"SnCl₂"
+],
+"products": [
+"Hg₂Cl₂",
+"SnCl₄"
+],
+"caption": "Reduction via removal of electronegative chlorine"
+},
+"Ionic products like Na+Cl- and (Na+)2O2- suggest charge development through electron shift.": {
+"family": "kossel",
+"metal": "Na",
+"nonmetal": "Cl",
+"caption": "Electron transfer from Sodium to Chlorine"
+},
+"Modern Reduction: The process involving the gain of electron(s) by any chemical species.": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"Cu²⁺",
+"Cu",
+2
+],
+"caption": "Reduction as the gain of electrons"
+},
+"Reducing Agent (Reductant): A species that donates electrons, thereby becoming oxidized.": {
+"family": "onchange",
+"reactants": [
+"Zn",
+"Cu²⁺"
+],
+"products": [
+"Zn²⁺",
+"Cu"
+],
+"caption": "Zinc as a reducing agent (electron donor)"
+},
+"Oxidising Agent (Oxidant): A species that accepts electrons, thereby becoming reduced.": {
+"family": "onchange",
+"reactants": [
+"Cu²⁺",
+"Zn"
+],
+"products": [
+"Cu",
+"Zn²⁺"
+],
+"caption": "Copper(II) as an oxidising agent (electron acceptor)"
+},
+"Assumption: Electrons in a covalent bond belong entirely to the more electronegative atom.": {
+"family": "oxnum",
+"formula": "HCl",
+"charge": 0,
+"caption": "O.N. assignment based on electronegativity"
+},
+"Basic Medium Adjustment: Add OH- to both sides equal to H+ count to form water.": {
+"family": "halfrxn",
+"ox": [
+"2I⁻",
+"I₂",
+2
+],
+"red": [
+"MnO₄⁻ + 2H₂O",
+"MnO₂ + 4OH⁻",
+3
+],
+"caption": "Balancing MnO4- reduction in basic medium using OH-"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 6,
+"judged_ok": 1,
+"ideas": 20,
+"template_coverage_after": 0.05,
+"memo_reused": 72,
+"memo_skipped_failed": 20
+},
+"why": {},
+"figplan": {
+"Oxidation originally defined as the addition of oxygen to an element or a compound.": "photo:burning magnesium",
+"Broadened oxidation includes the removal of hydrogen from a substance (e.g., H2S to S).": "onchange",
+"Oxidation also applies to the addition of electronegative elements like fluorine, chlorine, or sulfur.": "onchange",
+"Removal of electropositive elements like potassium from ferrocyanide is classified as an oxidation process.": "onchange",
+"Reduction originally defined as the removal of oxygen from a compound (e.g., HgO to Hg).": "onchange",
+"Broadened reduction includes removal of electronegative elements or addition of hydrogen/electropositive elements.": "onchange",
+"The term 'Redox' signifies that oxidation and reduction always occur simultaneously in a reaction.": "onchange",
+"Identifying oxidation: Addition of electronegative Cl to H2S or removal of electropositive H.": "onchange",
+"Identifying reduction: Removal of oxygen from metallic oxides like Fe3O4 in thermite reactions.": "onchange",
+"Redox in ionic terms: Formation of NaCl involves transfer of electrons between atoms.": "kossel",
+"Ionic products like Na+Cl- and (Na+)2O2- suggest charge development through electron shift.": "kossel",
+"Half-reaction: The specific component of a redox reaction showing only loss or gain of electrons.": "halfrxn",
+"Modern Oxidation: The process involving the loss of electron(s) by any chemical species.": "halfrxn",
+"Modern Reduction: The process involving the gain of electron(s) by any chemical species.": "halfrxn",
+"Reducing Agent (Reductant): A species that donates electrons, thereby becoming oxidized.": "onchange",
+"Oxidising Agent (Oxidant): A species that accepts electrons, thereby becoming reduced.": "onchange",
+"Zinc in copper nitrate: Metallic zinc loses electrons to form Zn2+, displacing reddish copper.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"Spontaneity: Zn + Cu2+ favors products, while Cu + Zn2+ shows no visible reaction.": "eseries",
+"Copper in silver nitrate: Copper oxidizes to blue Cu2+, reducing Ag+ to silver metal.": "photo:silver on copper rod",
+"Equilibrium competition: Cobalt in nickel sulfate shows moderate concentrations of both reactant and product ions.": "concept",
+"Reactivity table: Metals are ranked by their relative tendency to release electrons to other species.": "eseries",
+"Oxidation Number: A practical bookkeeping tool for tracking electron shifts in covalent compounds.": "oxnum",
+"Assumption: Electrons in a covalent bond belong entirely to the more electronegative atom.": "oxnum",
+"Rule 1: Oxidation number of atoms in their free or uncombined state is zero.": "oxnum",
+"Rule 2: For monoatomic ions, the oxidation number equals the magnitude and sign of charge.": "oxnum",
+"Rule 2 Application: Alkali metals are always +1 in their chemical compounds.": "oxnum",
+"Rule 2 Application: Alkaline earth metals are always +2 in their chemical compounds.": "oxnum",
+"Rule 2 Application: Aluminium is always assigned an oxidation number of +3 in compounds.": "oxnum",
+"Rule 3: Oxygen oxidation number is generally -2 in most common oxides.": "oxnum",
+"Rule 3 Exception: Oxygen in peroxides (H2O2, Na2O2) is assigned an O.N. of -1.": "oxnum",
+"Rule 3 Exception: Oxygen in superoxides (KO2, RbO2) is assigned an O.N. of -1/2.": "oxnum",
+"Rule 3 Rare Exception: Oxygen bonded to fluorine in OF2 has an O.N. of +2.": "oxnum",
+"Rule 3 Rare Exception: Oxygen bonded to fluorine in O2F2 has an O.N. of +1.": "concept",
+"Rule 4: Hydrogen O.N. is +1 when bonded to non-metals.": "oxnum",
+"Rule 4 Exception: Hydrogen O.N. is -1 in binary metallic hydrides (LiH, NaH).": "oxnum",
+"Rule 5: Fluorine always has an oxidation number of -1 in all its compounds.": "oxnum",
+"Rule 5: Halogens (Cl, Br, I) are -1 as halides but positive with oxygen.": "oxnum",
+"Rule 6: The algebraic sum of O.N. of all atoms in a neutral compound is zero.": "oxnum",
+"Rule 6: The sum of O.N. of atoms in polyatomic ions equals the ion's charge.": "oxnum",
+"Calculation: Finding O.N. of C in (CO3)2- by setting sum to -2.": "oxnum",
+"Periodic Trend: Highest O.N. of representative elements equals Group No. or (Group No. - 10).": "graph",
+"Periodic Trend: Max O.N. generally increases across a period (e.g., Na +1 to Cl +7).": "oxnum",
+"Transition Elements: Typically display multiple positive oxidation states due to d-electrons.": "graph",
+"Stock Notation: Indicating the oxidation state of a metal using Roman numerals in parentheses.": "oxnum",
+"Fractional Oxidation Numbers: Often represent an average of different actual oxidation states within a species.": "oxnum",
+"S4O6 2- Paradox: Central S atoms are 0, terminal S atoms are +5; average +2.5.": "oxnum",
+"Br3O8 Paradox: Two Br atoms are +6, one Br atom is +4; average +16/3.": "concept",
+"C3O2 Paradox: Terminal carbons are +2, the central carbon atom is 0; average +4/3.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"CrO5 Structure: Cr is +6 due to four oxygen atoms in two peroxide linkages.": "web:https://commons.wikimedia.org/wiki/File:CrO5L.svg",
+"H2SO5 (Caro's acid): Sulfur is +6, including two oxygens in a peroxide bond.": "web:https://commons.wikimedia.org/wiki/File:Peroxomonoschwefels%C3%A4ure.svg",
+"Oxidation (O.N. context): A chemical change where the oxidation number of an element increases.": "onchange",
+"Reduction (O.N. context): A chemical change where the oxidation number of an element decreases.": "onchange",
+"Oxidising Agent (O.N.): A substance that contains an element whose O.N. decreases in reaction.": "onchange",
+"Reducing Agent (O.N.): A substance that contains an element whose O.N. increases in reaction.": "onchange",
+"Combination Reaction: A + B -> C, where A and B are elements (Redox).": "onchange",
+"Decomposition Reaction: Breakdown of a compound into two or more components (at least one element).": "onchange",
+"Decomposition Exception: Calcium carbonate to calcium oxide and CO2 is not a redox reaction.": "onchange",
+"Displacement Reaction: X + YZ -> XZ + Y, involves substitution of one ion/atom.": "web:https://commons.wikimedia.org/wiki/File:Single_displacement_reaction_example.png",
+"Metal Displacement: A metal in uncombined state displaces another metal from its compound.": "concept",
+"Hydrogen Displacement: Highly reactive metals (Na, Ca) displace H2 from cold water.": "web:https://commons.wikimedia.org/wiki/File:Sodium_and_Water.png",
+"Hydrogen Displacement: Less active metals (Mg, Fe) displace H2 from steam.": "concept",
+"Hydrogen Displacement: Many metals displace hydrogen from acidic solutions (e.g., Zn + HCl).": "concept",
+"Halogen Displacement: F2 is the strongest oxidant, displacing Cl-, Br-, and I- from solutions.": "concept",
+"Halogen Displacement Order: Cl2 displaces Br- and I-; Br2 displaces only I-.": "photo:bromine in chloroform",
+"Fluorine Paradox: F2 cannot be prepared by displacing F- from halides with other halogens.": "concept",
+"Disproportionation: A reaction where the same element is simultaneously oxidized and reduced.": "onchange",
+"Disproportionation Condition: Reacting element must exist in at least three different oxidation states.": "onchange",
+"Disproportionation of H2O2: Oxygen in peroxide (-1) goes to O2 (0) and H2O (-2).": "onchange",
+"Phosphorus Disproportionation: P4 in alkaline medium forms PH3 (-3) and H2PO2- (+1).": "onchange",
+"Sulphur Disproportionation: S8 in alkaline medium forms S2- (-2) and S2O3 2- (+2).": "onchange",
+"Chlorine in Cold Alkali: Cl2 forms Cl- (-1) and hypochlorite ClO- (+1).": "onchange",
+"Chlorine in Hot Alkali: Cl2 forms Cl- (-1) and chlorate ClO3- (+5).": "onchange",
+"Fluorine Limitation: F cannot disproportionate because it lacks positive oxidation states.": "concept",
+"Balancing Step: Write skeletal ionic equation and identify elements changing oxidation number.": "onchange",
+"Balancing Step: Calculate increase/decrease in O.N. per atom and equalize for total change.": "onchange",
+"Balancing Step: Balance net charge by adding H+ (acidic) or OH- (basic) ions.": "onchange",
+"Balancing Step: Balance hydrogen atoms by adding water molecules to the appropriate side.": "onchange",
+"Half-Reaction Step: Split reaction into oxidation and reduction halves showing electrons.": "halfrxn",
+"Half-Reaction Step: Balance all atoms except oxygen and hydrogen first.": "halfrxn",
+"Half-Reaction Step: Add H2O to balance oxygen and H+ to balance hydrogen atoms.": "halfrxn",
+"Half-Reaction Step: Equalize electrons in both halves by multiplication before final addition.": "halfrxn",
+"Basic Medium Adjustment: Add OH- to both sides equal to H+ count to form water.": "halfrxn",
+"Indirect electron transfer: Separating oxidation and reduction sites to convert chemical energy to electrical.": "cell",
+"Redox Couple: The pair of oxidized and reduced forms of a substance (e.g., Cu2+/Cu).": "eseries",
+"Daniell Cell: Galvanic cell using Zn/Zn2+ and Cu/Cu2+ couples connected by a wire.": "cell",
+"Salt Bridge: U-tube with electrolyte jelly providing electrical contact and maintaining solution neutrality.": "cell",
+"Electrical Flow: Electrons move from zinc anode to copper cathode through the external wire.": "cell",
+"Electrode Potential: The electric potential developed at the interface of a metal and its solution.": "she",
+"Standard Electrode Potential (E°): Potential measured at 298K, 1M concentration, and 1 atm pressure.": "eseries",
+"Standard Hydrogen Electrode (SHE): The universal reference electrode assigned a potential of 0.00 Volts.": "photo:platinum electrode",
+"Sign Convention: Negative E° indicates a stronger reducing agent than the H+/H2 couple.": "eseries",
+"Sign Convention: Positive E° indicates a weaker reducing agent (stronger oxidant) than H+/H2.": "eseries"
+},
+"sp_tried": {
+"Oxidation originally defined as the addition of oxygen to an element or a compound.": "6b50ad3dd1",
+"Zinc in copper nitrate: Metallic zinc loses electrons to form Zn2+, displacing reddish copper.": "6b50ad3dd1",
+"Copper in silver nitrate: Copper oxidizes to blue Cu2+, reducing Ag+ to silver metal.": "6b50ad3dd1",
+"Equilibrium competition: Cobalt in nickel sulfate shows moderate concentrations of both reactant and product ions.": "6b50ad3dd1",
+"Rule 3 Rare Exception: Oxygen bonded to fluorine in O2F2 has an O.N. of +1.": "6b50ad3dd1",
+"Br3O8 Paradox: Two Br atoms are +6, one Br atom is +4; average +16/3.": "6b50ad3dd1",
+"C3O2 Paradox: Terminal carbons are +2, the central carbon atom is 0; average +4/3.": "6b50ad3dd1",
+"CrO5 Structure: Cr is +6 due to four oxygen atoms in two peroxide linkages.": "6b50ad3dd1",
+"H2SO5 (Caro's acid): Sulfur is +6, including two oxygens in a peroxide bond.": "6b50ad3dd1",
+"Displacement Reaction: X + YZ -> XZ + Y, involves substitution of one ion/atom.": "6b50ad3dd1",
+"Metal Displacement: A metal in uncombined state displaces another metal from its compound.": "6b50ad3dd1",
+"Hydrogen Displacement: Highly reactive metals (Na, Ca) displace H2 from cold water.": "6b50ad3dd1",
+"Hydrogen Displacement: Less active metals (Mg, Fe) displace H2 from steam.": "6b50ad3dd1",
+"Hydrogen Displacement: Many metals displace hydrogen from acidic solutions (e.g., Zn + HCl).": "6b50ad3dd1",
+"Halogen Displacement: F2 is the strongest oxidant, displacing Cl-, Br-, and I- from solutions.": "6b50ad3dd1",
+"Halogen Displacement Order: Cl2 displaces Br- and I-; Br2 displaces only I-.": "6b50ad3dd1",
+"Fluorine Paradox: F2 cannot be prepared by displacing F- from halides with other halogens.": "6b50ad3dd1",
+"Fluorine Limitation: F cannot disproportionate because it lacks positive oxidation states.": "6b50ad3dd1",
+"Standard Hydrogen Electrode (SHE): The universal reference electrode assigned a potential of 0.00 Volts.": "6b50ad3dd1"
+},
+"web": {
+"Zinc in copper nitrate: Metallic zinc loses electrons to form Zn2+, displacing reddish copper.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68822/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_CuAg.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_17_02_CuAg.jpg",
+"title": "Galvanic Cells. A copper wire and an aqueous solution of silver nitrate (left) are brought into contact (center) and a spontaneous transfer of electrons occurs,",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Equilibrium competition: Cobalt in nickel sulfate shows moderate concentrations of both reactant and product ions.": null,
+"Rule 3 Rare Exception: Oxygen bonded to fluorine in O2F2 has an O.N. of +1.": null,
+"Br3O8 Paradox: Two Br atoms are +6, one Br atom is +4; average +16/3.": null,
+"C3O2 Paradox: Terminal carbons are +2, the central carbon atom is 0; average +4/3.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_COandO2.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_COandO2.jpg",
+"title": "Collision Theory. Illustrated are two collisions that might take place between carbon monoxide and oxygen molecules. The orientation of the colliding molecules ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"CrO5 Structure: Cr is +6 due to four oxygen atoms in two peroxide linkages.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:CrO5L.svg",
+"licence": "CC BY 4.0",
+"author": "Smokefoot",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/CrO5L.svg/330px-CrO5L.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/CrO5L.svg/960px-CrO5L.svg.png",
+"title": "Chromium(VI) oxide peroxide: CrO5L.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"H2SO5 (Caro's acid): Sulfur is +6, including two oxygens in a peroxide bond.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Peroxomonoschwefels%C3%A4ure.svg",
+"licence": "Public domain",
+"author": "NEUROtiker",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Peroxomonoschwefels%C3%A4ure.svg/330px-Peroxomonoschwefels%C3%A4ure.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Peroxomonoschwefels%C3%A4ure.svg/960px-Peroxomonoschwefels%C3%A4ure.svg.png",
+"title": "Peroxymonosulfuric acid: Peroxomonoschwefelsäure.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Displacement Reaction: X + YZ -> XZ + Y, involves substitution of one ion/atom.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Single_displacement_reaction_example.png",
+"licence": "Public domain",
+"author": "Honeyhuyue",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Single_displacement_reaction_example.png/330px-Single_displacement_reaction_example.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/38/Single_displacement_reaction_example.png",
+"title": "Single_displacement_reaction_example.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Metal Displacement: A metal in uncombined state displaces another metal from its compound.": null,
+"Hydrogen Displacement: Highly reactive metals (Na, Ca) displace H2 from cold water.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sodium_and_Water.png",
+"licence": "CC BY-SA 3.0",
+"author": "Naatriumi_reaktsioon_veega_purustab_klaasist_anuma.jpg : Tavoromann derivative w",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sodium_and_Water.png/330px-Sodium_and_Water.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sodium_and_Water.png",
+"title": "Single displacement reaction: Sodium_and_Water.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Hydrogen Displacement: Less active metals (Mg, Fe) displace H2 from steam.": null,
+"Hydrogen Displacement: Many metals displace hydrogen from acidic solutions (e.g., Zn + HCl).": null,
+"Halogen Displacement: F2 is the strongest oxidant, displacing Cl-, Br-, and I- from solutions.": null,
+"Halogen Displacement Order: Cl2 displaces Br- and I-; Br2 displaces only I-.": null,
+"Fluorine Paradox: F2 cannot be prepared by displacing F- from halides with other halogens.": null,
+"Fluorine Limitation: F cannot disproportionate because it lacks positive oxidation states.": null
+}
+}

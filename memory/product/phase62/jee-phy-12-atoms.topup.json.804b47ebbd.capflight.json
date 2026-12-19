@@ -1,0 +1,50 @@
+{
+"specs": {
+"The Bohr model fails to describe atoms with two or more electrons, including helium.": {
+"family": "bohr",
+"ni": 2,
+"nf": 1,
+"Z": 2,
+"caption": "Bohr model transition for Helium ion (Z=2)"
+},
+"Bohr’s model cannot explain the varying relative intensities of frequencies in the emission spectrum.": {
+"family": "hseries",
+"series": "balmer",
+"from": [
+3,
+4,
+5,
+6
+],
+"caption": "Visible Balmer series lines in Hydrogen spectrum"
+},
+"Hydrogenic atoms consist of a nucleus with charge +Ze and exactly one orbiting electron.": {
+"family": "bohr",
+"Z": 1,
+"caption": "Bohr orbits for a hydrogenic atom with Z=1"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 4,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 12,
+"template_coverage_after": 0.25
+},
+"why": {},
+"figplan": {
+"Louis de Broglie explained Bohr’s angular momentum quantization postulate in 1923.": "concept",
+"Bohr proposed his atomic model in 1913, a decade before de Broglie's wave-nature explanation.": "concept",
+"Davisson and Germer experimentally verified the wave nature of electrons in 1927.": "concept",
+"The Bohr model fails to describe atoms with two or more electrons, including helium.": "bohr",
+"Bohr’s model ignores inter-electron electrical forces, which are critical in multi-electron atoms.": "concept",
+"Bohr’s model cannot explain the varying relative intensities of frequencies in the emission spectrum.": "hseries",
+"Observations show some atomic transitions are more favoured, resulting in higher spectral line intensities.": "concept",
+"Complex atoms require Quantum Mechanics for a complete and accurate description of atomic structure.": "concept",
+"Hydrogenic atoms consist of a nucleus with charge +Ze and exactly one orbiting electron.": "bohr",
+"In the nuclear charge term +Ze, Z denotes the proton number of the atom.": "concept",
+"Examples of hydrogenic atoms include neutral hydrogen, singly ionised helium (He⁺), and Li²⁺.": "concept",
+"Hydrogenic atoms are characterized by the total absence of complex electron-electron interactions.": "concept"
+}
+}

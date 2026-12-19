@@ -1,0 +1,830 @@
+{
+ "plan": {
+  "at": "2026-12-17T19:57:42+00:00",
+  "source": "github",
+  "commit": {
+   "sha": "d4806c5a778711172b38b83f11257f984c702927",
+   "date": "2026-12-14T07:30:52Z",
+   "label": "abhishekpushp07-debug/Jeemains.ai@Wit-circle"
+  },
+  "deep": false,
+  "had_state": true,
+  "files": {
+   "card_files": 226,
+   "read": 0,
+   "gone": []
+  },
+  "calls": {
+   "listing": 5,
+   "file": 0,
+   "cached": 1
+  },
+  "new": [],
+  "changed": [],
+  "unchanged": 23761,
+  "removed": [],
+  "secondary_copies": 0,
+  "flagged": [],
+  "rank": [
+   {
+    "file": "bitsat_cutoffs.json",
+    "blob_sha": "99452ee4447ced98221beaa54cbf31c928ef98c4",
+    "ours_blob_sha": "99452ee4447ced98221beaa54cbf31c928ef98c4",
+    "status": "unchanged"
+   },
+   {
+    "file": "comedk_2026.json",
+    "blob_sha": "9cb08328a795544d2fa6d75444d42c8baa128b3c",
+    "ours_blob_sha": "9cb08328a795544d2fa6d75444d42c8baa128b3c",
+    "status": "unchanged"
+   },
+   {
+    "file": "fonts/FreeSans.ttf",
+    "blob_sha": "7c09d284907dab5c8accf871b6f53b8bcbbf1ae5",
+    "ours_blob_sha": "7c09d284907dab5c8accf871b6f53b8bcbbf1ae5",
+    "status": "unchanged"
+   },
+   {
+    "file": "fonts/FreeSansBold.ttf",
+    "blob_sha": "50d68ca52d3648a0cf351178b3f348c7bc34d843",
+    "ours_blob_sha": "50d68ca52d3648a0cf351178b3f348c7bc34d843",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_adv_2026.json.gz",
+    "blob_sha": "194ce11de5d931d33af072892bb010ac27a88384",
+    "ours_blob_sha": "194ce11de5d931d33af072892bb010ac27a88384",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2025_close.json.gz",
+    "blob_sha": "01db48972dcc5bb251f4b7afbcc264d5abe4f093",
+    "ours_blob_sha": "01db48972dcc5bb251f4b7afbcc264d5abe4f093",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2026.json.gz",
+    "blob_sha": "6b4da791dd9e29835a9ee8d604377e3d419e41ca",
+    "ours_blob_sha": "6b4da791dd9e29835a9ee8d604377e3d419e41ca",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2026_seat_matrix.json",
+    "blob_sha": "5902eda69441ef4898c3ce68b49daef2131b954e",
+    "ours_blob_sha": "5902eda69441ef4898c3ce68b49daef2131b954e",
+    "status": "unchanged"
+   },
+   {
+    "file": "wbjee_2026.json.gz",
+    "blob_sha": "30129939c41c9004c7bc4eca55fdf556de72f85e",
+    "ours_blob_sha": "30129939c41c9004c7bc4eca55fdf556de72f85e",
+    "status": "unchanged"
+   }
+  ],
+  "hold": {
+   "listed": 59,
+   "ids": [
+    "029a3102-5939-40cf-828f-43015cae829e",
+    "050f3d99-9b9f-452c-85d6-c6023705d74f",
+    "122b0e5f-ff0d-481e-a9f9-6d4d91caff47",
+    "14a28391-75da-4144-9c51-c52edea62229",
+    "1fd6e706-3438-4114-818f-494cb5475aec",
+    "2458b048-7ea4-4e88-ae4e-64922be49071",
+    "2ca70b87-e785-4679-8cfc-93d4441a2911",
+    "4ba453c1-2f8a-4dae-b349-56edb177beb9",
+    "4c41bd80-d7b7-4b8c-85ec-c955a93dd6a1",
+    "4fecbcc0-17b5-4144-833a-7a4573060ad4",
+    "5aec749c-10ba-4d47-8f0e-a8bb00a34c89",
+    "601fa5eb-d140-4e42-adf1-2cd7e36e33f9",
+    "6915f320-5680-4daf-bb90-2cec4e049c3a",
+    "6c4cf57f-7db9-461a-98c7-0527c8502385",
+    "726e3bc2-8f01-48c3-8d7b-3ec615c571f5",
+    "74da2fdb-7d96-4394-bc34-033f3bb15fc5",
+    "74e54b6b-cf40-4127-82d0-c5aa64cf5d19",
+    "75db9899-310d-4c86-9101-54af1ba932ea",
+    "7dc08e35-8a8b-44d5-9d27-964ef4a07ef7",
+    "816aa1bf-831d-44f7-85fa-0be7538a24fe",
+    "918e06a1-6ac2-4d88-815b-f2112019ee7b",
+    "95834b20-9289-4387-93a4-797fd17e217d",
+    "965eb879-3739-47aa-bb08-01c8b607dc5a",
+    "a78796b9-42fa-49fb-be85-e758a24bb283",
+    "be44cd70-e46f-490c-a620-73a7efe55762",
+    "c3f5fca6-4af0-40ed-8009-c58aa6c8c6db",
+    "db534578-61dc-4259-b532-6cbcac55a47c",
+    "f2bc7e05-ccdb-45ff-ba17-b0abe6e94f64",
+    "fad9fa25-55d8-4744-b2d5-64e8fd23bbd2",
+    "neet-00537848-ff84-4ad6-9bac-a8ee31dd8623",
+    "neet-0f52d97c-9691-4fa6-b55c-c595a9eaa6ca",
+    "neet-146a2ea5-0507-4fc5-94de-933f7014a360",
+    "neet-157685ba-6791-458b-82dd-b249424833be",
+    "neet-2cd6d3e7-c774-4347-9f3b-ef985312d8ef",
+    "neet-3ef7995f-6ad0-43cf-bee9-3397b2fcf233",
+    "neet-457f395d-2216-40bf-b0f0-3f5d2abb1e2b",
+    "neet-46f31510-5782-49fe-a49e-c2279c1cd872",
+    "neet-4d623eff-b926-4f43-bc89-3a536501bf02",
+    "neet-56bb1de9-fdd7-4088-be20-8f1f921efd7f",
+    "neet-57d07627-c483-4e17-9a4d-3237e7c91293",
+    "neet-682ab39a-8c60-4b51-a70d-0f6c470cbf28",
+    "neet-98bcd99c-3119-43f9-9c5d-96c5b52dcafb",
+    "neet-9ebfed37-a31a-42ca-8fc3-878ce3cd2eef",
+    "neet-a3207c81-52f7-4d9c-8bb1-5e26c1326414",
+    "neet-a7160b5e-7c1d-42c6-aada-64ebf9193971",
+    "neet-aad63139-e036-4338-a740-4fa6276b679a",
+    "neet-af0909d0-22cb-4bbe-bf82-a6d656f5607c",
+    "neet-b5e28923-c044-4a50-9a94-65d53c293de6",
+    "neet-c0cbd573-7134-40ef-8108-e8ecd155ff10",
+    "neet-c1d25847-d76d-4e0b-bfd2-6042c47b2a3f",
+    "neet-c4dd34be-810b-471f-8035-fd6083e8cdaa",
+    "neet-c50cf09c-ed64-4f13-bff1-407f7a6bdaf7",
+    "neet-d21af773-8805-4818-9217-9dee4ad30db0",
+    "neet-df650f73-3b6d-4b5b-996d-66ddfbe355c8",
+    "neet-e567b95c-b9cd-4874-8848-3792f256de7e",
+    "neet-ea22bbae-5dbf-4c02-aaf1-0d89b6f137d0",
+    "neet-efadbf09-3517-4cda-90f7-3c43b46e936f",
+    "neet-f9f234df-383e-421a-83db-af61f7b2b29d",
+    "neet-fa2dc0c0-3ea1-4abd-aaab-30af848f5ba4"
+   ],
+   "hold": [
+    "029a3102-5939-40cf-828f-43015cae829e",
+    "050f3d99-9b9f-452c-85d6-c6023705d74f",
+    "122b0e5f-ff0d-481e-a9f9-6d4d91caff47",
+    "14a28391-75da-4144-9c51-c52edea62229",
+    "1fd6e706-3438-4114-818f-494cb5475aec",
+    "2458b048-7ea4-4e88-ae4e-64922be49071",
+    "2ca70b87-e785-4679-8cfc-93d4441a2911",
+    "4ba453c1-2f8a-4dae-b349-56edb177beb9",
+    "4c41bd80-d7b7-4b8c-85ec-c955a93dd6a1",
+    "4fecbcc0-17b5-4144-833a-7a4573060ad4",
+    "5aec749c-10ba-4d47-8f0e-a8bb00a34c89",
+    "601fa5eb-d140-4e42-adf1-2cd7e36e33f9",
+    "6915f320-5680-4daf-bb90-2cec4e049c3a",
+    "6c4cf57f-7db9-461a-98c7-0527c8502385",
+    "726e3bc2-8f01-48c3-8d7b-3ec615c571f5",
+    "74da2fdb-7d96-4394-bc34-033f3bb15fc5",
+    "74e54b6b-cf40-4127-82d0-c5aa64cf5d19",
+    "75db9899-310d-4c86-9101-54af1ba932ea",
+    "7dc08e35-8a8b-44d5-9d27-964ef4a07ef7",
+    "816aa1bf-831d-44f7-85fa-0be7538a24fe",
+    "918e06a1-6ac2-4d88-815b-f2112019ee7b",
+    "95834b20-9289-4387-93a4-797fd17e217d",
+    "965eb879-3739-47aa-bb08-01c8b607dc5a",
+    "a78796b9-42fa-49fb-be85-e758a24bb283",
+    "be44cd70-e46f-490c-a620-73a7efe55762",
+    "c3f5fca6-4af0-40ed-8009-c58aa6c8c6db",
+    "db534578-61dc-4259-b532-6cbcac55a47c",
+    "f2bc7e05-ccdb-45ff-ba17-b0abe6e94f64",
+    "fad9fa25-55d8-4744-b2d5-64e8fd23bbd2",
+    "neet-00537848-ff84-4ad6-9bac-a8ee31dd8623",
+    "neet-0f52d97c-9691-4fa6-b55c-c595a9eaa6ca",
+    "neet-146a2ea5-0507-4fc5-94de-933f7014a360",
+    "neet-157685ba-6791-458b-82dd-b249424833be",
+    "neet-2cd6d3e7-c774-4347-9f3b-ef985312d8ef",
+    "neet-3ef7995f-6ad0-43cf-bee9-3397b2fcf233",
+    "neet-457f395d-2216-40bf-b0f0-3f5d2abb1e2b",
+    "neet-46f31510-5782-49fe-a49e-c2279c1cd872",
+    "neet-4d623eff-b926-4f43-bc89-3a536501bf02",
+    "neet-56bb1de9-fdd7-4088-be20-8f1f921efd7f",
+    "neet-57d07627-c483-4e17-9a4d-3237e7c91293",
+    "neet-682ab39a-8c60-4b51-a70d-0f6c470cbf28",
+    "neet-98bcd99c-3119-43f9-9c5d-96c5b52dcafb",
+    "neet-9ebfed37-a31a-42ca-8fc3-878ce3cd2eef",
+    "neet-a3207c81-52f7-4d9c-8bb1-5e26c1326414",
+    "neet-a7160b5e-7c1d-42c6-aada-64ebf9193971",
+    "neet-aad63139-e036-4338-a740-4fa6276b679a",
+    "neet-af0909d0-22cb-4bbe-bf82-a6d656f5607c",
+    "neet-b5e28923-c044-4a50-9a94-65d53c293de6",
+    "neet-c0cbd573-7134-40ef-8108-e8ecd155ff10",
+    "neet-c1d25847-d76d-4e0b-bfd2-6042c47b2a3f",
+    "neet-c4dd34be-810b-471f-8035-fd6083e8cdaa",
+    "neet-c50cf09c-ed64-4f13-bff1-407f7a6bdaf7",
+    "neet-d21af773-8805-4818-9217-9dee4ad30db0",
+    "neet-df650f73-3b6d-4b5b-996d-66ddfbe355c8",
+    "neet-e567b95c-b9cd-4874-8848-3792f256de7e",
+    "neet-ea22bbae-5dbf-4c02-aaf1-0d89b6f137d0",
+    "neet-efadbf09-3517-4cda-90f7-3c43b46e936f",
+    "neet-f9f234df-383e-421a-83db-af61f7b2b29d",
+    "neet-fa2dc0c0-3ea1-4abd-aaab-30af848f5ba4"
+   ],
+   "release": [],
+   "unknown": []
+  },
+  "tree": {
+   "BITSAT|English|Adjectives & Adverbs": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Antonyms": {
+    "unchanged": 84
+   },
+   "BITSAT|English|Articles & Determiners": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Idioms & Phrases": {
+    "unchanged": 88
+   },
+   "BITSAT|English|Linkers & Connectives": {
+    "unchanged": 75
+   },
+   "BITSAT|English|Modals": {
+    "unchanged": 75
+   },
+   "BITSAT|English|One-Word Substitution": {
+    "unchanged": 85
+   },
+   "BITSAT|English|Parallel Construction": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Phrasal Verbs & Collocations": {
+    "unchanged": 87
+   },
+   "BITSAT|English|Prepositions": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Question Tags": {
+    "unchanged": 64
+   },
+   "BITSAT|English|Relative Pronouns & Clauses": {
+    "unchanged": 55
+   },
+   "BITSAT|English|Sentence Rearrangement": {
+    "unchanged": 67
+   },
+   "BITSAT|English|Spelling & Homophones": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Subject-Verb Agreement": {
+    "unchanged": 47
+   },
+   "BITSAT|English|Synonyms": {
+    "unchanged": 90
+   },
+   "BITSAT|English|Time & Tense": {
+    "unchanged": 63
+   },
+   "BITSAT|English|Voice & Narration": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Word Analogy & Odd Word": {
+    "unchanged": 80
+   },
+   "BITSAT|Logical Reasoning|Blood Relations": {
+    "unchanged": 76
+   },
+   "BITSAT|Logical Reasoning|Classification (Odd One Out)": {
+    "unchanged": 74
+   },
+   "BITSAT|Logical Reasoning|Coding-Decoding": {
+    "unchanged": 63
+   },
+   "BITSAT|Logical Reasoning|Direction Sense": {
+    "unchanged": 90
+   },
+   "BITSAT|Logical Reasoning|Letter & Alphanumeric Series": {
+    "unchanged": 73
+   },
+   "BITSAT|Logical Reasoning|Number & Letter Analogy": {
+    "unchanged": 83
+   },
+   "BITSAT|Logical Reasoning|Number Series": {
+    "unchanged": 80
+   },
+   "BITSAT|Logical Reasoning|Ranking & Order": {
+    "unchanged": 65
+   },
+   "BITSAT|Logical Reasoning|Rule Detection": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Statements & Conclusions": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Syllogisms": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Verbal Analogy": {
+    "unchanged": 101
+   },
+   "JEE|Chemistry|Alcohols Phenols & Ethers": {
+    "unchanged": 191
+   },
+   "JEE|Chemistry|Aldehydes Ketones & Carboxylic Acids": {
+    "unchanged": 203
+   },
+   "JEE|Chemistry|Amines": {
+    "unchanged": 184
+   },
+   "JEE|Chemistry|Atomic Structure": {
+    "unchanged": 218
+   },
+   "JEE|Chemistry|Biomolecules": {
+    "unchanged": 230
+   },
+   "JEE|Chemistry|Chemical Bonding": {
+    "unchanged": 226
+   },
+   "JEE|Chemistry|Chemical Equilibrium": {
+    "unchanged": 176
+   },
+   "JEE|Chemistry|Chemical Kinetics": {
+    "unchanged": 166
+   },
+   "JEE|Chemistry|Chemical Thermodynamics": {
+    "unchanged": 176
+   },
+   "JEE|Chemistry|Coordination Compounds": {
+    "unchanged": 207
+   },
+   "JEE|Chemistry|Electrochemistry": {
+    "unchanged": 192
+   },
+   "JEE|Chemistry|General Organic Chemistry": {
+    "unchanged": 193
+   },
+   "JEE|Chemistry|Haloalkanes & Haloarenes": {
+    "unchanged": 188
+   },
+   "JEE|Chemistry|Hydrocarbons": {
+    "unchanged": 214
+   },
+   "JEE|Chemistry|Ionic Equilibrium": {
+    "unchanged": 164
+   },
+   "JEE|Chemistry|Mole Concept": {
+    "unchanged": 168
+   },
+   "JEE|Chemistry|Periodic Properties": {
+    "unchanged": 213
+   },
+   "JEE|Chemistry|Practical Chemistry": {
+    "unchanged": 242
+   },
+   "JEE|Chemistry|Purification & Characterisation": {
+    "unchanged": 168
+   },
+   "JEE|Chemistry|Redox Reactions": {
+    "unchanged": 205
+   },
+   "JEE|Chemistry|Solutions": {
+    "unchanged": 169
+   },
+   "JEE|Chemistry|d & f Block": {
+    "unchanged": 181
+   },
+   "JEE|Chemistry|p-Block": {
+    "unchanged": 218
+   },
+   "JEE|Mathematics|3D Geometry": {
+    "unchanged": 168
+   },
+   "JEE|Mathematics|Application of Derivatives": {
+    "unchanged": 150
+   },
+   "JEE|Mathematics|Area under Curves": {
+    "unchanged": 86
+   },
+   "JEE|Mathematics|Binomial Theorem": {
+    "unchanged": 151
+   },
+   "JEE|Mathematics|Circle": {
+    "unchanged": 166
+   },
+   "JEE|Mathematics|Complex Numbers": {
+    "unchanged": 160
+   },
+   "JEE|Mathematics|Continuity & Differentiability": {
+    "unchanged": 185
+   },
+   "JEE|Mathematics|Definite Integration": {
+    "unchanged": 140
+   },
+   "JEE|Mathematics|Differential Equations": {
+    "unchanged": 154
+   },
+   "JEE|Mathematics|Ellipse": {
+    "unchanged": 157
+   },
+   "JEE|Mathematics|Hyperbola": {
+    "unchanged": 144
+   },
+   "JEE|Mathematics|Indefinite Integration": {
+    "unchanged": 144
+   },
+   "JEE|Mathematics|Inverse Trigonometric Functions": {
+    "unchanged": 170
+   },
+   "JEE|Mathematics|Limits": {
+    "unchanged": 165
+   },
+   "JEE|Mathematics|Logarithms": {
+    "unchanged": 146
+   },
+   "JEE|Mathematics|Matrices and Determinants": {
+    "unchanged": 192
+   },
+   "JEE|Mathematics|Parabola": {
+    "unchanged": 151
+   },
+   "JEE|Mathematics|Permutations and Combinations": {
+    "unchanged": 158
+   },
+   "JEE|Mathematics|Probability": {
+    "unchanged": 141
+   },
+   "JEE|Mathematics|Quadratic Equations": {
+    "unchanged": 131
+   },
+   "JEE|Mathematics|Sequences & Series": {
+    "unchanged": 169
+   },
+   "JEE|Mathematics|Sets Relations & Functions": {
+    "unchanged": 162
+   },
+   "JEE|Mathematics|Statistics": {
+    "unchanged": 141
+   },
+   "JEE|Mathematics|Straight Lines": {
+    "unchanged": 171
+   },
+   "JEE|Mathematics|Trigonometry": {
+    "unchanged": 177
+   },
+   "JEE|Mathematics|Vectors": {
+    "unchanged": 167
+   },
+   "JEE|Physics|Alternating Current": {
+    "unchanged": 179
+   },
+   "JEE|Physics|Atoms": {
+    "unchanged": 171
+   },
+   "JEE|Physics|Capacitance": {
+    "unchanged": 187
+   },
+   "JEE|Physics|Centre of Mass & Collisions": {
+    "unchanged": 148
+   },
+   "JEE|Physics|Circular Motion": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Current Electricity": {
+    "unchanged": 177
+   },
+   "JEE|Physics|Dual Nature": {
+    "unchanged": 161
+   },
+   "JEE|Physics|Elasticity": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Electromagnetic Induction": {
+    "unchanged": 199
+   },
+   "JEE|Physics|Electromagnetic Waves": {
+    "unchanged": 165
+   },
+   "JEE|Physics|Electrostatics": {
+    "unchanged": 195
+   },
+   "JEE|Physics|Experimental Skills": {
+    "unchanged": 90
+   },
+   "JEE|Physics|Fluid Mechanics": {
+    "unchanged": 180
+   },
+   "JEE|Physics|Gravitation": {
+    "unchanged": 170
+   },
+   "JEE|Physics|Kinematics": {
+    "unchanged": 183
+   },
+   "JEE|Physics|Kinetic Theory": {
+    "unchanged": 162
+   },
+   "JEE|Physics|Laws of Motion": {
+    "unchanged": 180
+   },
+   "JEE|Physics|Magnetic Effects of Current": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Magnetism & Matter": {
+    "unchanged": 192
+   },
+   "JEE|Physics|Nuclei": {
+    "unchanged": 177
+   },
+   "JEE|Physics|Oscillations": {
+    "unchanged": 164
+   },
+   "JEE|Physics|Ray Optics": {
+    "unchanged": 187
+   },
+   "JEE|Physics|Rotational Motion": {
+    "unchanged": 193
+   },
+   "JEE|Physics|Semiconductors": {
+    "unchanged": 193
+   },
+   "JEE|Physics|Thermal Properties": {
+    "unchanged": 194
+   },
+   "JEE|Physics|Thermodynamics": {
+    "unchanged": 172
+   },
+   "JEE|Physics|Units & Measurements": {
+    "unchanged": 215
+   },
+   "JEE|Physics|Wave Optics": {
+    "unchanged": 175
+   },
+   "JEE|Physics|Waves": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Work Energy Power": {
+    "unchanged": 171
+   },
+   "NEET|Biology|Anatomy of Flowering Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Animal Kingdom": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biodiversity and Conservation": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biological Classification": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biomolecules": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biotechnology and its Applications": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biotechnology: Principles and Processes": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Body Fluids and Circulation": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Breathing and Exchange of Gases": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Cell Cycle and Cell Division": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Cell: The Unit of Life": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Chemical Coordination and Integration": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Ecosystem": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Evolution": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Excretory Products and their Elimination": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Human Health and Disease": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Human Reproduction": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Locomotion and Movement": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Microbes in Human Welfare": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Molecular Basis of Inheritance": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Morphology of Flowering Plants": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Neural Control and Coordination": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Organisms and Populations": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Photosynthesis in Higher Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Plant Growth and Development": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Plant Kingdom": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Principles of Inheritance and Variation": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Reproductive Health": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Respiration in Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Sexual Reproduction in Flowering Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Structural Organisation in Animals": {
+    "unchanged": 90
+   },
+   "NEET|Biology|The Living World": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Alcohols Phenols & Ethers": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Aldehydes Ketones & Carboxylic Acids": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Amines": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Atomic Structure": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Biomolecules": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Bonding": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Equilibrium": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Kinetics": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Thermodynamics": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Coordination Compounds": {
+    "unchanged": 100
+   },
+   "NEET|Chemistry|Electrochemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|General Organic Chemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Haloalkanes & Haloarenes": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Hydrocarbons": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Ionic Equilibrium": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Mole Concept": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Periodic Properties": {
+    "unchanged": 95
+   },
+   "NEET|Chemistry|Practical Chemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Purification & Characterisation": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Redox Reactions": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Solutions": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|d & f Block": {
+    "unchanged": 97
+   },
+   "NEET|Chemistry|p-Block": {
+    "unchanged": 93
+   },
+   "NEET|Physics|Alternating Current": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Atoms": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Capacitance": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Centre of Mass & Collisions": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Circular Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Current Electricity": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Dual Nature": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Elasticity": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electromagnetic Induction": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electromagnetic Waves": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electrostatics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Fluid Mechanics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Gravitation": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Kinematics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Kinetic Theory": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Laws of Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Magnetic Effects of Current": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Magnetism & Matter": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Nuclei": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Oscillations": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Ray Optics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Rotational Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Semiconductors": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Thermal Properties": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Thermodynamics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Units & Measurements": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Wave Optics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Waves": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Work Energy Power": {
+    "unchanged": 90
+   }
+  }
+ },
+ "applied": {
+  "done": {
+   "held": 59
+  },
+  "rank_staged": [],
+  "bundle": {
+   "count": 23761,
+   "sha256": "00642f3f7ac5aac3aeac159538199bc29bd21d5a86a48b7233ce7666714f1726"
+  },
+  "served": {
+   "JEE": 13830,
+   "NEET": 13093,
+   "BITSAT": 2328
+  },
+  "history": {
+   "at": "2026-12-17T19:57:42+00:00",
+   "source": "github",
+   "commit": "d4806c5a778711172b38b83f11257f984c702927",
+   "new": 0,
+   "changed": 0,
+   "removed": 0,
+   "unchanged": 23761,
+   "flagged": 0,
+   "rank_staged": 0,
+   "hold_listed": 59,
+   "held": 59,
+   "served": {
+    "JEE": 13830,
+    "NEET": 13093,
+    "BITSAT": 2328
+   },
+   "bundle_sha256": "00642f3f7ac5aac3aeac159538199bc29bd21d5a86a48b7233ce7666714f1726"
+  }
+ }
+}

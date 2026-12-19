@@ -25,7 +25,7 @@ def test_chapter_etag_gzip():
     r = requests.get(f"{BASE}/witcards/chapter/{CH}", headers={"Accept-Encoding": "gzip"})
     assert r.status_code == 200
     d = r.json()
-    assert d["chapter_id"] == CH and len(d["cards"]) >= 120  # Phase 60: Laws of Motion is the engine pilot
+    assert d["chapter_id"] == CH and len(d["cards"]) >= 117  # Phase 60 pilot (120); 3 duplicates retired + aliased in the final audit
     c = d["cards"][0]
     for k in ("id", "title", "shortcut", "insight", "ncert", "subtopic_key"):
         assert c.get(k), k
@@ -45,9 +45,9 @@ def test_chapter_unknown():
 # counts
 def test_counts():
     j = requests.get(f"{BASE}/witcards/counts?exam=JEE").json()
-    assert j.get(CH) >= 120 and j.get("jee-math-12-integrals") == 10  # Phase 60 pilot
+    assert j.get(CH) >= 117 and j.get("jee-math-12-integrals") >= 60  # phase 62: rebuilt, 60-card floor
     n = requests.get(f"{BASE}/witcards/counts?exam=NEET").json()
-    assert n.get("neet-bio-11-cell-the-unit-of-life") == 10
+    assert n.get("neet-bio-11-cell-the-unit-of-life") >= 70  # Phase 62: Cell drafted (v3), was the 10-card seed
     assert not n.get("neet-bio-11-plant-kingdom")
     bad = requests.get(f"{BASE}/witcards/counts?exam=XYZ")
     print("bad exam", bad.status_code)

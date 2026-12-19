@@ -1,0 +1,19 @@
+# Iteration 94 fixes (all $0; no reserve used)
+
+Audit: `AUDIT {} 68 4952`, 0 null figures. Text-box share (TEXT_FAMILIES incl. cardface): Physics 0.217, Chemistry 0.315, Maths 0.368, Biology 0.361, overall 0.292.
+
+1. **Cut flow / tree / cycle / compare steps**: gold._dangling was rebuilt as a $0 stop-list + last-token heuristic. A step fails if it:
+   - ends on a possessive ('function's'), or on an article, preposition, conjunction, auxiliary, determiner or wh-word;
+   - ends on an adjective or transitive verb with no object ('represent dominant'), unless a copula comes before it ('rates are equal');
+   - is a bare prepositional phrase with no verb and no second subject ('For three events', 'In the human respiratory control system');
+   - is a standalone subordinate clause ('Even though…', 'followed by…');
+   - has an unbalanced quote ("the event 'A and B"). Primes (A', f'(x)) and single-letter maths variables ('t = a') are exempt.
+
+   The scan covered every subject and every text family. Pass 1 found 147 cut steps, pass 2 found 42 (incl. 24 unbalanced quotes), then 2, 4 and 2. Each was rebuilt from the card's own text: `trim_steps` drops only the bad steps where the family minimum still holds, otherwise concept_figure, then title+gist cardface, then title-only cardface. The fixer never removes a figure any more. All 6 named cards are now whole clauses.
+2. **wc-math11-p-v3-040**: the Wikimedia "Independent and Non-independent Probability Events" image is blocked app-wide (`webimg_block`, source URL and stored key). webimg.candidates now skips blocked images, so it can never be picked again. The card now has a code Venn (`venn2` probability mode) that shades A − B, labels it "A but not B", and computes P(A − B) = 0.4 − 0.1 = 0.3. I re-checked the other images with "independent" or "mutually exclusive" in title or caption: p-015 (Mutually Exclusive / Not Mutually Exclusive) and p-016 (Disjoint sets) are correct. Three Physics images (wave / force / path independence) are not about probability.
+3. **wc-math12-d-v3-022**: new `minor` family. Code strikes out row i and column j, highlights what's left and computes the minor (a 2×2 gives M₁₁ = 4; a 3×3 is tested too: M₂₃ = −6).
+4. **Label wider than its box**: new gate in kit.collisions, using the measured width of every label, title and sub-label against the box it sits in (text-box rects ≤ 260×80). `_chain` / `_ring` (kit_bio3) now fit box text with real font metrics, shrinking to 7 px or wrapping to two lines. 25 live figures had failed (calvin 8, rdna 5, crossbridge 4, others); all re-rendered with 0 left. `rerender.py` re-rendered 258 live kit figures whose image had changed; each passed every gate.
+5. **Deep link**: `?card=` without `?sub=` resolves the card's own topic. epate-v3-018 opens "Card 3 / 15 · Topic 2 / 8 · 16.2 Urine Formation", and lad-v3-055 opens at Card 9/36, Topic 4/4. The page text also includes the neighbouring topic's face, which the cube preloads for the turn. Read the active place from `testID=chapter-story-place`.
+6. **Kidney**: the 'cortex' label is now inside the organ, in the outer band. 5 live kidney figures were re-rendered.
+7. **wc-bio11-pihp-v3-025**: the claim was right (690 nm is past P680's 680 nm peak, so mainly PS I is excited: the red drop). The wording is now precise: P680 / P700 peaks, slowed water splitting and non-cyclic flow, and Emerson enhancement when light below 680 nm is added.
+8. **Old p62 tests**: the drafted counts now subtract the duplicates retired under the Phase 61 rule (hidden, alias_of): Units & Measurement 63 − 3 and Work, Energy and Power 74 − 1. Rotational motion = 71 (3 top-up cards for 6.4, 17 Dec). The per-batch 15 / 25 % text caps are retired, superseded by root's iteration-93 decisions: honest text boxes and zero null figures. The new targets are: no chapter above 45 % (Physics), the app at or under 30 %, and every card has a figure. New `tests/test_iter94_gates.py`.

@@ -1,0 +1,1583 @@
+{
+"specs": {
+"Nitrogenous bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Uracil, Thymine).": {
+"family": "skeletal",
+"smiles": "Nc1ncnc2ncncc12",
+"name": "Adenine (Purine nitrogenous base)"
+},
+"Quaternary structure: the spatial arrangement of multiple polypeptide subunits into a larger complex.": {
+"family": "protein4",
+"highlight": "Quaternary"
+},
+"Silicon is a major component of Earth's crust (27.7%) but is negligible in human bodies.": {
+"family": "graph",
+"x": {
+"label": "Source",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "% Silicon",
+"min": 0,
+"max": 30
+},
+"bars": [
+{
+"x": 0,
+"y": 27.7,
+"label": "Crust"
+},
+{
+"x": 1,
+"y": 0.01,
+"label": "Human"
+}
+],
+"caption": "Silicon abundance: Crust vs Human body"
+},
+"Proteins: linear polypeptide chains of amino acids linked by covalent peptide bonds.": {
+"family": "protein4",
+"highlight": "Primary",
+"caption": "Primary structure: Linear polypeptide chain"
+},
+"Nucleotides: building blocks of nucleic acids containing a heterocyclic base, monosaccharide, and phosphate.": {
+"family": "nucleotide",
+"type": "Nucleotide",
+"caption": "Structure of a nucleotide building block"
+},
+"Reaction rate: calculated as the amount of product (P) formed per unit time (t).": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "P (mol)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "x",
+"label": "Rate v = dP/dt"
+}
+],
+"caption": "Reaction rate as product formation over time"
+},
+"Q10 Rule: the rate of reaction doubles or halves for every 10°C change in temperature.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 40
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 16
+},
+"curves": [
+{
+"fn": "2**(x/10)",
+"label": "Q10 = 2"
+}
+],
+"caption": "Q10 Rule: Rate doubling per 10°C increase"
+},
+"Metabolic pathway: a series of multi-step reactions where each step is enzyme-catalysed.": {
+"family": "glycolysis",
+"caption": "Multi-step enzyme-catalyzed metabolic pathway"
+},
+"Glycolysis: a pathway converting glucose to pyruvic acid via ten different enzyme-catalysed steps.": {
+"family": "glycolysis",
+"caption": "Glycolytic pathway converting glucose to pyruvate"
+},
+"Pathway divergence: pyruvic acid can form lactic acid, ethanol, or CO2 depending on conditions.": {
+"family": "ferment",
+"caption": "Anaerobic pathways: Lactic acid and Ethanol fermentation"
+},
+"Transition state: the unstable, high-energy intermediate structure formed during the chemical transformation.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "5+7*exp(-(x-5)**2/2)-0.3*x",
+"label": "E"
+}
+],
+"points": [
+{
+"x": 5,
+"y": 10.5,
+"label": "Transition State"
+}
+],
+"caption": "High-energy unstable transition state"
+},
+"Stability vs. Energy: lower potential energy indicates higher molecular stability; transition states are high-energy.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"points": [
+{
+"x": 1,
+"y": 5,
+"label": "Stable S"
+},
+{
+"x": 5,
+"y": 12,
+"label": "Unstable TS"
+}
+],
+"caption": "Stability vs Potential Energy in chemical reactions"
+},
+"Activation Energy: the energy barrier that must be overcome for substrate to reach transition state.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "5+7*exp(-(x-5)**2/3)",
+"label": "E"
+}
+],
+"points": [
+{
+"x": 3,
+"y": 10,
+"label": "Ea Barrier"
+}
+],
+"caption": "Activation Energy required to reach transition state"
+},
+"Enzyme mechanism: lowers the activation energy required, allowing more molecules to react faster.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "5+7*exp(-(x-5)**2/2)",
+"label": "Uncatalysed"
+},
+{
+"fn": "5+3*exp(-(x-5)**2/2)",
+"label": "Catalysed"
+}
+],
+"caption": "Enzyme mechanism lowering the Activation Energy barrier"
+},
+"Exothermic reaction: the potential energy of the product (P) is lower than the substrate (S).": {
+"family": "graph",
+"x": {
+"label": "Reaction Coordinate",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "5+7*exp(-(x-5)**2/2)-0.4*x",
+"label": "Exothermic"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 5,
+"label": "S"
+},
+{
+"x": 9,
+"y": 2,
+"label": "P"
+}
+],
+"caption": "Exothermic reaction: Product energy lower than Substrate"
+},
+"Endothermic reaction: the potential energy of the product (P) is higher than the substrate (S).": {
+"family": "graph",
+"x": {
+"label": "Reaction Coordinate",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "2+7*exp(-(x-5)**2/2)+0.4*x",
+"label": "Endothermic"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 2,
+"label": "S"
+},
+{
+"x": 9,
+"y": 5,
+"label": "P"
+}
+],
+"caption": "Endothermic reaction: Product energy higher than Substrate"
+},
+"Filtration: cheesecloth separates tissue slurry into acid-soluble filtrate and acid-insoluble retentate.": {
+"family": "acidsol",
+"caption": "Filtration of tissue slurry into two fractions"
+},
+"Serine: a proteinaceous amino acid where the variable R group is a hydroxy methyl (-CH2OH).": {
+"family": "skeletal",
+"smiles": "N[C@@H](CO)C(=O)O",
+"name": "Serine",
+"caption": "Serine: R group is a hydroxy methyl group"
+},
+"Lipids: water-insoluble molecules including fatty acids with a carboxyl group attached to an R chain.": {
+"family": "skeletal",
+"smiles": "CCCCCCCCCCCCCCCC(=O)O",
+"name": "Palmitic acid",
+"caption": "Fatty acid structure: Carboxyl + R chain"
+},
+"Polysaccharides are sugar polymers: Cellulose (glucose), Starch (glucose storage), Glycogen (animal storage), Inulin (fructose).": {
+"family": "polysacch",
+"caption": "Examples of polysaccharides (Starch, Glycogen)"
+},
+"pH effect: enzymes show a bell-shaped activity curve, peaking at an optimum pH.": {
+"family": "enzyme",
+"kind": "ph",
+"caption": "Enzyme activity curve peaking at optimum pH"
+},
+"Low temperature: preserves the enzyme in a temporarily inactive state without denaturing it.": {
+"family": "enzyme",
+"kind": "temp",
+"caption": "Temporary inactivity of enzymes at low temperature"
+},
+"Competitive Inhibition: inhibitor mimics the substrate, competing for the active site (e.g., Malonate vs Succinate).": {
+"family": "enzyme",
+"kind": "mm",
+"km": 4,
+"vmax": 1,
+"caption": "Competitive inhibition (Malonate vs Succinate)"
+},
+"Elemental analysis identifies the presence of hydrogen, oxygen, carbon, nitrogen, sulphur, sodium, and others.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "% Weight in Earth's Crust",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 46.6,
+"label": "O"
+},
+{
+"x": 2,
+"y": 27.7,
+"label": "Si"
+},
+{
+"x": 3,
+"y": 8.1,
+"label": "Al"
+},
+{
+"x": 4,
+"y": 5.0,
+"label": "Fe"
+}
+],
+"caption": "Elemental composition of the Earth's crust"
+},
+"Oxygen is the most abundant element by weight in both the Earth’s crust and humans.": {
+"family": "graph",
+"x": {
+"label": "Source",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "% Oxygen",
+"min": 0,
+"max": 80
+},
+"bars": [
+{
+"x": 1,
+"y": 46.6,
+"label": "Earth's Crust"
+},
+{
+"x": 2,
+"y": 65.0,
+"label": "Human Body"
+}
+],
+"caption": "Oxygen abundance by weight in Crust vs Human"
+},
+"Amino acids are substituted methanes with an alpha-carbon, amino, carboxyl, hydrogen, and variable R group.": {
+"family": "skeletal",
+"smiles": "N[C@@H](C)C(=O)O",
+"name": "General Amino Acid",
+"caption": "Structure of an amino acid showing the R group"
+},
+"Glycine: the simplest proteinaceous amino acid where the variable R group is a single Hydrogen.": {
+"family": "skeletal",
+"smiles": "NCC(=O)O",
+"name": "Glycine",
+"caption": "Glycine: the simplest amino acid where R is Hydrogen"
+},
+"Alanine: a proteinaceous amino acid where the variable R group is a methyl (-CH3) group.": {
+"family": "skeletal",
+"smiles": "N[C@@H](C)C(=O)O",
+"name": "Alanine",
+"caption": "Alanine: an amino acid where the R group is Methyl"
+},
+"Chain polarity: in a polysaccharide like glycogen, the right end is reducing, left is non-reducing.": {
+"family": "polysacch",
+"caption": "Polarity in glycogen: reducing and non-reducing ends"
+},
+"Iodine test: starch helices hold I2 molecules (blue color); cellulose lacks helices and cannot hold I2.": {
+"family": "polysacch",
+"caption": "Starch helices holding I2 molecules vs cellulose"
+},
+"Sugar types: nucleic acids contain either ribose (RNA) or 2' deoxyribose (DNA).": {
+"family": "nucleotide",
+"caption": "Sugar types: Ribose in RNA and 2' Deoxyribose in DNA"
+},
+"Haemoglobin: an assembly of four subunits (two alpha and two beta chains) forming quaternary structure.": {
+"family": "protein4",
+"highlight": "Quaternary",
+"caption": "Quaternary structure: assembly of subunits in Haemoglobin"
+},
+"Thermal stability: inorganic catalysts withstand high T; most enzymes denature above 40°C.": {
+"family": "graph",
+"x": {
+"label": "Temperature (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Activity",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(-0.01*(x-37)**2)",
+"label": "Enzyme"
+},
+{
+"fn": "0.01*x + 0.1",
+"label": "Inorganic"
+}
+],
+"caption": "Thermal stability: Enzymes vs Inorganic catalysts"
+},
+"Thermophilic enzymes: isolated from hot-vent organisms, these remain stable and active up to 90°C.": {
+"family": "graph",
+"x": {
+"label": "Temperature (°C)",
+"min": 0,
+"max": 110
+},
+"y": {
+"label": "Activity",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(-0.01*(x-90)**2)",
+"label": "Thermophilic"
+}
+],
+"caption": "Thermophilic enzyme activity peaking at 90°C"
+},
+"Chemical reaction: a transformation where existing chemical bonds break and new bonds form.": {
+"family": "scheme",
+"reactants": [
+"CBr",
+"[OH-]"
+],
+"products": [
+"CO",
+"[Br-]"
+],
+"caption": "A chemical reaction: bonds breaking and forming"
+},
+"Temperature effect: activity peaks at an optimum; high temperature causes permanent denaturation.": {
+"family": "graph",
+"x": {
+"label": "Temperature (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Activity",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(-0.01*(x-37)**2) * (x < 50)",
+"label": "Denaturation"
+}
+],
+"caption": "Permanent denaturation of enzymes at high temperature"
+},
+"Inhibition: specific chemicals bind to enzymes and shut off their catalytic activity.": {
+"family": "enzyme",
+"kind": "mm",
+"km": 2.0,
+"vmax": 5.0,
+"caption": "Enzyme inhibition reducing catalytic activity"
+}
+},
+"report": {
+"template_planned": 57,
+"spec_written": 47,
+"code_ok": 35,
+"judged_ok": 37,
+"ideas": 90,
+"template_coverage_after": 0.402,
+"memo_reused": 2,
+"second_pass_added": 21,
+"memo_skipped_failed": 0
+},
+"why": {
+"Chemical analysis: grind living tissue in trichloroacetic acid (Cl3CCOOH) using mortar and pestle to form slurry.": "Idea 0 is about grinding tissue, but diagram shows filtration setup.",
+"Filtration: cheesecloth separates tissue slurry into acid-soluble filtrate and acid-insoluble retentate.": "Tiles #0, #1, and #2 use identical filtration diagrams; shows all steps together.",
+"The acid-soluble pool contains thousands of small organic compounds with molecular weights under 800 Daltons.": "Idea 1 is about acid-soluble pool (<800 Da), but diagram shows filtration setup with <1000 Da.",
+"Elemental analysis identifies the presence of hydrogen, oxygen, carbon, nitrogen, sulphur, sodium, and others.": "Incorrect chemical composition data and labels for Earth's crust elemental analysis.",
+"Living organisms contain significantly higher relative abundance of Carbon and Hydrogen than the Earth's crust.": "Incorrect comparative bar heights and labeling for relative abundance of C and H.",
+"Oxygen is the most abundant element by weight in both the Earth’s crust and humans.": "Bar chart lacks labels or meaningful quantitative values.",
+"Acid-soluble pool: comprises micromolecules with molecular weights ranging from 18 to approximately 800 Daltons.": "Diagram shows filtration setup instead of acid-soluble pool definition.",
+"Acid-insoluble fraction: contains proteins, nucleic acids, polysaccharides, and lipids (macromolecular fraction).": "Diagram shows generic filtration instead of acid-insoluble fraction definition.",
+"The acid-soluble pool represents cytoplasm; the acid-insoluble fraction represents organelles and membrane components.": "Diagram shows generic filtration instead of cytoplasm vs organelles comparison.",
+"Polysaccharides are sugar polymers: Cellulose (glucose), Starch (glucose storage), Glycogen (animal storage), Inulin (fructose).": "Diagram reused from another card, lacks specific polysaccharides focus.",
+"Chain polarity: in a polysaccharide like glycogen, the right end is reducing, left is non-reducing.": "Incorrect diagram; shows polysaccharides instead of glycogen polarity.",
+"Complex polysaccharides: Chitin forms arthropod exoskeletons using amino-sugars like N-acetyl glucosamine.": "Diagram reused from another card, lacks chitin or N-acetyl glucosamine.",
+"Sugar types: nucleic acids contain either ribose (RNA) or 2' deoxyribose (DNA).": "Diagram reused from nucleotide card, lacks ribose vs deoxyribose structure.",
+"Primary structure: the linear sequence of amino acids with N-terminal (first) and C-terminal (last) ends.": "Diagram shows full protein structural hierarchy instead of primary sequence alone.",
+"Secondary structure: folding into right-handed alpha-helices or beta-pleated sheets via hydrogen bonding.": "Diagram shows full protein structural hierarchy instead of secondary structure alone.",
+"Tertiary structure: folding of the chain into a 3D woolen-ball shape, creating active sites.": "Diagram shows full protein structural hierarchy instead of tertiary structure alone.",
+"Biological activity: the tertiary structure is absolutely necessary for the many biological functions of proteins.": "Diagram shows full protein structural hierarchy instead of biological activity alone.",
+"Haemoglobin: an assembly of four subunits (two alpha and two beta chains) forming quaternary structure.": "Shows four levels of protein structure instead of haemoglobin quaternary structure.",
+"Biologist's view: protein structure is described at four levels (1°, 2°, 3°, 4°).": "Diagram duplicates #18 instead of showing the four protein levels.",
+"Enzyme classification: organized into six classes based on the type of reaction they catalyse.": "Only 4 classes shown instead of six major enzyme classes.",
+"Amino acids are substituted methanes with an alpha-carbon, amino, carboxyl, hydrogen, and variable R group.": "Caption says Alanine instead of general amino acid structure.",
+"Glycine: the simplest proteinaceous amino acid where the variable R group is a single Hydrogen.": "Structure shown is incorrect for Glycine.",
+"Alanine: a proteinaceous amino acid where the variable R group is a methyl (-CH3) group.": "Structure drawn is identical to tile 3, incorrect for Alanine.",
+"Zwitterionic form: amino acids exist as internal salts with ionized -NH3+ and -COO- at specific pH.": "Incorrect formula and structure for Serine instead of Alanine.",
+"Thermal stability: inorganic catalysts withstand high T; most enzymes denature above 40°C.": "Shows enzyme activity vs temperature, but inorganic catalyst comparison is missing.",
+"Thermophilic enzymes: isolated from hot-vent organisms, these remain stable and active up to 90°C.": "Shows normal enzyme optimum 37°C instead of thermophilic enzyme up to 90°C.",
+"Temperature effect: activity peaks at an optimum; high temperature causes permanent denaturation.": "Shows normal temperature optimum curve instead of permanent high-temperature denaturation.",
+"Substrate concentration ([S]): velocity (V) increases until all active sites are saturated (Vmax).": "Shows competitive inhibition curves instead of simple Michaelis-Menten kinetics.",
+"Saturation: Vmax is reached when adding more substrate cannot increase rate as enzymes are occupied.": "Shows competitive inhibition curves instead of saturation kinetics alone.",
+"Inhibition: specific chemicals bind to enzymes and shut off their catalytic activity.": "Shows competitive inhibition instead of general inhibition."
+},
+"figplan": {
+"Chemical analysis: grind living tissue in trichloroacetic acid (Cl3CCOOH) using mortar and pestle to form slurry.": "concept",
+"Filtration: cheesecloth separates tissue slurry into acid-soluble filtrate and acid-insoluble retentate.": "acidsol",
+"The acid-soluble pool contains thousands of small organic compounds with molecular weights under 800 Daltons.": "concept",
+"Biomolecules are all carbon-containing compounds obtained specifically from living tissues.": "concept",
+"Tissue weights: 'Wet weight' is fresh tissue; 'Dry weight' is the residue after water evaporates.": "concept",
+"Ash analysis: burning dry tissue removes carbon as CO2/water vapor, leaving inorganic elements behind.": "concept",
+"Elemental analysis identifies the presence of hydrogen, oxygen, carbon, nitrogen, sulphur, sodium, and others.": "graph",
+"Living organisms contain significantly higher relative abundance of Carbon and Hydrogen than the Earth's crust.": "concept",
+"Oxygen is the most abundant element by weight in both the Earth’s crust and humans.": "graph",
+"Silicon is a major component of Earth's crust (27.7%) but is negligible in human bodies.": "graph",
+"Inorganic constituents in tissues include ions like Na+, K+, Ca++ and compounds like NaCl, CaCO3.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66434/index.cnxml",
+"Biological classification: carbon compounds are identified as amino acids, nucleotide bases, and fatty acids.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Amino acids are substituted methanes with an alpha-carbon, amino, carboxyl, hydrogen, and variable R group.": "skeletal",
+"Proteinaceous amino acids: only twenty specific types of amino acids occur in proteins.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Glycine: the simplest proteinaceous amino acid where the variable R group is a single Hydrogen.": "skeletal",
+"Alanine: a proteinaceous amino acid where the variable R group is a methyl (-CH3) group.": "skeletal",
+"Serine: a proteinaceous amino acid where the variable R group is a hydroxy methyl (-CH2OH).": "skeletal",
+"Classification: amino acids are acidic (Glutamic acid), basic (Lysine), or neutral (Valine) based on groups.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Aromatic amino acids: this category includes Tyrosine, Phenylalanine, and Tryptophan.": "concept",
+"Zwitterionic form: amino acids exist as internal salts with ionized -NH3+ and -COO- at specific pH.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Lipids: water-insoluble molecules including fatty acids with a carboxyl group attached to an R chain.": "skeletal",
+"Primary metabolites: biomolecules with identifiable functions in normal physiological processes, like sugars and amino acids.": "concept",
+"Secondary metabolites: plant/fungal products like alkaloids and flavonoids whose host functions are often unknown.": "web:https://commons.wikimedia.org/wiki/File:Plant_secondary_metabolite_biosynthesis.png",
+"Human welfare: secondary metabolites provide rubber, drugs (vinblastin), spices, scents, and pigments.": "concept",
+"Ecological importance: compounds like toxins (abrin, ricin) and lectins (concanavalin A) serve ecological roles.": "concept",
+"Acid-soluble pool: comprises micromolecules with molecular weights ranging from 18 to approximately 800 Daltons.": "concept",
+"Acid-insoluble fraction: contains proteins, nucleic acids, polysaccharides, and lipids (macromolecular fraction).": "concept",
+"True macromolecules: compounds with molecular weights of ten thousand Daltons and above.": "concept",
+"Biomacromolecules classification: micromolecules (solubles) vs. macromolecules (insolubles with weight > 1000 Da).": "concept",
+"Lipid paradox: lipids weigh < 800 Da but stay in the insoluble fraction as membrane vesicles.": "concept",
+"Lipids are not strictly macromolecules because they are not polymers and have low molecular weights.": "concept",
+"The acid-soluble pool represents cytoplasm; the acid-insoluble fraction represents organelles and membrane components.": "concept",
+"Cell composition: Water (70-90%), Proteins (10-15%), Nucleic acids (5-7%), Carbohydrates (3%), Lipids (2%), Ions (1%).": "concept",
+"Proteins: linear polypeptide chains of amino acids linked by covalent peptide bonds.": "protein4",
+"Heteropolymer: proteins are polymers of 20 different amino acids, never a single repeating monomer.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Essential amino acids: those not synthesized by the body that must be supplied through diet.": "concept",
+"Diverse functions: proteins act as transporters (GLUT-4), enzymes (Trypsin), hormones (Insulin), and antibodies.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66665/index.cnxml",
+"Abundance: Collagen is the most abundant animal protein; RuBisCO is most abundant in the biosphere.": "concept",
+"Polysaccharides are sugar polymers: Cellulose (glucose), Starch (glucose storage), Glycogen (animal storage), Inulin (fructose).": "polysacch",
+"Chain polarity: in a polysaccharide like glycogen, the right end is reducing, left is non-reducing.": "polysacch",
+"Iodine test: starch helices hold I2 molecules (blue color); cellulose lacks helices and cannot hold I2.": "polysacch",
+"Complex polysaccharides: Chitin forms arthropod exoskeletons using amino-sugars like N-acetyl glucosamine.": "concept",
+"Nucleotides: building blocks of nucleic acids containing a heterocyclic base, monosaccharide, and phosphate.": "nucleotide",
+"Nitrogenous bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Uracil, Thymine).": "skeletal",
+"Sugar types: nucleic acids contain either ribose (RNA) or 2' deoxyribose (DNA).": "nucleotide",
+"Primary structure: the linear sequence of amino acids with N-terminal (first) and C-terminal (last) ends.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Secondary structure: folding into right-handed alpha-helices or beta-pleated sheets via hydrogen bonding.": "concept",
+"Tertiary structure: folding of the chain into a 3D woolen-ball shape, creating active sites.": "web:https://commons.wikimedia.org/wiki/File:Predicted_Tertiary_Structure_of_TMEM132B_Protein.png",
+"Biological activity: the tertiary structure is absolutely necessary for the many biological functions of proteins.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Quaternary structure: the spatial arrangement of multiple polypeptide subunits into a larger complex.": "protein4",
+"Haemoglobin: an assembly of four subunits (two alpha and two beta chains) forming quaternary structure.": "protein4",
+"Biologist's view: protein structure is described at four levels (1°, 2°, 3°, 4°).": "concept",
+"Ribozymes: specific nucleic acids that function as enzymes, proving not all enzymes are proteins.": "web:https://commons.wikimedia.org/wiki/File:Ribozymes.png",
+"Active site: a crevice or pocket in an enzyme's tertiary structure where substrates bind.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Thermal stability: inorganic catalysts withstand high T; most enzymes denature above 40°C.": "graph",
+"Thermophilic enzymes: isolated from hot-vent organisms, these remain stable and active up to 90°C.": "graph",
+"Physical change: a change in the state of matter or shape without bond breaking.": "concept",
+"Chemical reaction: a transformation where existing chemical bonds break and new bonds form.": "scheme",
+"Reaction rate: calculated as the amount of product (P) formed per unit time (t).": "graph",
+"Q10 Rule: the rate of reaction doubles or halves for every 10°C change in temperature.": "graph",
+"Catalytic power: Carbonic anhydrase increases H2CO3 formation 10 million times compared to uncatalysed rates.": "concept",
+"Metabolic pathway: a series of multi-step reactions where each step is enzyme-catalysed.": "glycolysis",
+"Glycolysis: a pathway converting glucose to pyruvic acid via ten different enzyme-catalysed steps.": "glycolysis",
+"Pathway divergence: pyruvic acid can form lactic acid, ethanol, or CO2 depending on conditions.": "ferment",
+"Substrate (S) to Product (P): the substrate must bind to the enzyme's active site.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"ES Complex: an obligatory, transient intermediate formed when substrate binds to the active site.": "concept",
+"Transition state: the unstable, high-energy intermediate structure formed during the chemical transformation.": "graph",
+"Stability vs. Energy: lower potential energy indicates higher molecular stability; transition states are high-energy.": "graph",
+"Activation Energy: the energy barrier that must be overcome for substrate to reach transition state.": "graph",
+"Enzyme mechanism: lowers the activation energy required, allowing more molecules to react faster.": "graph",
+"Exothermic reaction: the potential energy of the product (P) is lower than the substrate (S).": "graph",
+"Endothermic reaction: the potential energy of the product (P) is higher than the substrate (S).": "graph",
+"Binding Step 1: the substrate diffuses into and binds with the enzyme's active site.": "concept",
+"Binding Step 2: binding induces the enzyme to change shape, wrapping tightly around the substrate.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Binding Step 3: proximity of groups in the active site breaks/makes bonds, forming product.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Binding Step 4: the product is released, and the free enzyme is ready for another cycle.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"pH effect: enzymes show a bell-shaped activity curve, peaking at an optimum pH.": "enzyme",
+"Temperature effect: activity peaks at an optimum; high temperature causes permanent denaturation.": "graph",
+"Low temperature: preserves the enzyme in a temporarily inactive state without denaturing it.": "enzyme",
+"Substrate concentration ([S]): velocity (V) increases until all active sites are saturated (Vmax).": "web:https://commons.wikimedia.org/wiki/File:Dependence_of_velocity_on_substrate_concentration.svg",
+"Saturation: Vmax is reached when adding more substrate cannot increase rate as enzymes are occupied.": "concept",
+"Inhibition: specific chemicals bind to enzymes and shut off their catalytic activity.": "enzyme",
+"Competitive Inhibition: inhibitor mimics the substrate, competing for the active site (e.g., Malonate vs Succinate).": "enzyme",
+"Enzyme classification: organized into six classes based on the type of reaction they catalyse.": "concept",
+"Oxidoreductases (Class 1): catalyse oxidation-reduction reactions between two substrates, S and S'.": "concept",
+"Transferases (Class 2): catalyse the transfer of a group (G) between two substrates.": "concept",
+"Hydrolases (Class 3): catalyse the hydrolysis of ester, ether, peptide, or glycosidic bonds.": "concept",
+"Lyases (Class 4): remove groups from substrates leaving double bonds (mechanisms other than hydrolysis).": "concept",
+"Isomerases (Class 5): catalyse interconversion of optical, geometric, or positional isomers.": "concept",
+"Ligases (Class 6): catalyse the linking of two compounds, joining C-O, C-S, or C-N bonds.": "concept",
+"Cofactors: non-protein components required for activity; the protein part is called the apoenzyme.": "concept",
+"Cofactor types: Prosthetic groups (tightly bound), Co-enzymes (transient organic), and Metal ions (coordination).": "concept",
+"Nitrogenous bases include substituted purines (Adenine, Guanine) and substituted pyrimidines (Cytosine, Thymine, Uracil).": "web:https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"Amino acids are classified as acidic (Glutamic acid), basic (Lysine), or neutral (Valine).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Primary metabolites have identifiable functions and play known roles in normal physiological processes (e.g., sugars).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66440/index.cnxml",
+"DNA contains 2'-deoxyribose sugar, while RNA contains ribose sugar; both are pentose monosaccharides.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"Primary structure: The linear sequence of amino acids providing positional information (N-terminal to C-terminal).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"The active site of an enzyme is a crevice formed by the tertiary folding of the chain.": "web:https://commons.wikimedia.org/wiki/File:Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg",
+"The active site is a pocket in the tertiary structure where the substrate binds for catalysis.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"A chemical reaction occurs when bonds are broken and new bonds are formed during transformation.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66438/index.cnxml",
+"Carbonic anhydrase speeds H2CO3 formation 10 million times, from 200/hour to 600,000/second.": "web:https://commons.wikimedia.org/wiki/File:Human_carbonic_anhydrase_II_PDB%3D6LUX.png",
+"A metabolic pathway is a multistep reaction where each step is catalyzed by specific enzymes.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Cycle 1: Substrate binds to the active site, fitting into the specific cleft.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Cycle 2: Binding induces the enzyme to change shape, wrapping tightly around the substrate.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Cycle 4: Enzyme releases products; the free enzyme is ready to bind another substrate.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Sulfa drugs control bacterial pathogens by competitively inhibiting enzymes that use PABA as substrate.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Hydrolases (Class 3) catalyze bond cleavage (ester, peptide, glycosidic) through the addition of water.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66501/index.cnxml",
+"Purines (Adenine, Guanine) have double-ring skeletons; Pyrimidines (Cytosine, Uracil, Thymine) have single-ring skeletons": "web:https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"Burning dry tissue oxidises carbon to CO2; remaining 'ash' contains inorganic elements": "web:https://commons.wikimedia.org/wiki/File:Burning_dry_leaves_outdoors_in_Nigeria_03.jpg",
+"Lecithin is a phospholipid containing phosphorus and a phosphorylated organic compound in membranes": "web:https://commons.wikimedia.org/wiki/File:1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png",
+"Primary metabolites (amino acids, sugars) have identifiable roles in normal physiological processes": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Primary structure is the amino acid sequence with N-terminal (left) and C-terminal (right)": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"Tertiary structure is a 3D fold, resembling a hollow woolen ball, essential for activity": "web:https://commons.wikimedia.org/wiki/File:Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png",
+"Folding in tertiary structure creates the active site crevices where substrates bind": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"The active site is a crevice in the tertiary structure where the substrate fits": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Step 1: Substrate diffuses and binds to the enzyme's active site": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Step 2: Binding induces the enzyme to change shape, fitting the substrate tighter": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Catalytic Step 4: Enzyme releases products and returns to its original free state": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Velocity increases with substrate concentration until Vmax is reached (enzyme saturation)": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"Michaelis constant (Km) is the substrate concentration at which velocity is half Vmax": "web:https://commons.wikimedia.org/wiki/File:MM-curve.jpg",
+"Co-enzymes (e.g., NAD, NADP) are transient organic cofactors, often derived from vitamins like Niacin": "web:https://commons.wikimedia.org/wiki/File:NAD%2B.svg"
+},
+"sp_tried": {
+"The acid-soluble pool contains thousands of organic compounds with molecular weights from 18 to 800 Daltons.": "872568f0bf",
+"Biomolecules are defined as all carbon-containing compounds found in living tissues.": "872568f0bf",
+"Wet weight is fresh tissue weight; dry weight is the weight after all water evaporates.": "872568f0bf",
+"Silicon is abundant in the Earth’s crust (27.7%) but is present in negligible amounts in humans.": "872568f0bf",
+"The alpha-carbon is the central carbon to which both the amino and acidic groups are attached.": "872568f0bf",
+"Proteinaceous amino acids are limited to twenty types, distinguished by their variable R-group nature.": "872568f0bf",
+"Amino acids are classified as acidic (Glutamic acid), basic (Lysine), or neutral (Valine).": "872568f0bf",
+"Categories of secondary metabolites include Toxins (Abrin, Ricin), Lectins (Concanavalin A), and Drugs (Vinblastin).": "872568f0bf",
+"Many secondary metabolites are useful for human welfare (spices, scents) or have ecological importance.": "872568f0bf",
+"Biomicromolecules are compounds in the acid-soluble pool with molecular weights between 18 and 800 Da.": "872568f0bf",
+"Biomacromolecules are the acid-insoluble fraction with molecular weights usually exceeding ten thousand Daltons.": "872568f0bf",
+"Lipids are not strictly macromolecules because they are not polymeric substances.": "872568f0bf",
+"The acid-soluble pool roughly represents the cytoplasmic composition of the living cell.": "872568f0bf",
+"The acid-insoluble fraction contains macromolecules originating from both the cytoplasm and organelles.": "872568f0bf",
+"Water is the most abundant chemical in cells (70-90%), followed by proteins (10-15%).": "872568f0bf",
+"Proteins are always heteropolymers; homopolymers (single repeating monomer) do not exist in protein science.": "872568f0bf",
+"Essential amino acids must be obtained from diet; non-essential amino acids are synthesized by the body.": "872568f0bf",
+"Diverse protein functions: GLUT-4 transports glucose; Collagen provides ground substance; Rubisco fixes carbon.": "872568f0bf",
+"Abundance: Collagen is the most abundant animal protein; RuBisCO is the most abundant biosphere protein.": "872568f0bf",
+"Starch (plants) and glycogen (animals) are glucose homopolymers serving as energy storehouses.": "872568f0bf",
+"Starch forms secondary helices that trap iodine (blue); cellulose lacks these helices and cannot hold iodine.": "872568f0bf",
+"DNA contains 2'-deoxyribose sugar, while RNA contains ribose sugar; both are pentose monosaccharides.": "872568f0bf",
+"Primary structure: The linear sequence of amino acids providing positional information (N-terminal to C-terminal).": "872568f0bf",
+"The active site of an enzyme is a crevice formed by the tertiary folding of the chain.": "872568f0bf",
+"Enzymes are protein catalysts; ribozymes are specific nucleic acids that exhibit catalytic behavior.": "872568f0bf",
+"The active site is a pocket in the tertiary structure where the substrate binds for catalysis.": "872568f0bf",
+"Thermophilic enzymes (from hot vents) remain stable and catalytic at temperatures up to 80-90°C.": "872568f0bf",
+"A chemical reaction occurs when bonds are broken and new bonds are formed during transformation.": "872568f0bf",
+"Carbonic anhydrase speeds H2CO3 formation 10 million times, from 200/hour to 600,000/second.": "872568f0bf",
+"Vmax represents the maximum velocity where all enzyme active sites are saturated with substrate.": "872568f0bf",
+"Sulfa drugs control bacterial pathogens by competitively inhibiting enzymes that use PABA as substrate.": "872568f0bf",
+"Enzymes are classified into 6 classes: Oxidoreductases, Transferases, Hydrolases, Lyases, Isomerases, and Ligases.": "872568f0bf",
+"Oxidoreductases (Class 1) catalyze oxidation-reduction reactions between two substrates, S and S'.": "872568f0bf",
+"Transferases (Class 2) catalyze the transfer of a group (excluding hydrogen) between substrates.": "872568f0bf",
+"Hydrolases (Class 3) catalyze bond cleavage (ester, peptide, glycosidic) through the addition of water.": "872568f0bf",
+"Lyases (Class 4) remove groups by non-hydrolytic mechanisms, typically resulting in double bond formation.": "872568f0bf",
+"Grind living tissue in trichloroacetic acid (Cl3CCOOH) using mortar and pestle to create slurry": "8dd8a8e87d",
+"All carbon compounds obtained from living tissues are collectively defined as biomolecules": "8dd8a8e87d",
+"Tissue dry weight is measured after evaporating all water from living tissue": "8dd8a8e87d",
+"Burning dry tissue oxidises carbon to CO2; remaining 'ash' contains inorganic elements": "8dd8a8e87d",
+"Inorganic compounds like sulphate and phosphate are found specifically in the acid-soluble fraction": "8dd8a8e87d",
+"Living organisms contain significantly more Carbon and Hydrogen by weight % than Earth's crust": "8dd8a8e87d",
+"Amino acids are substituted methanes with four substituents on the alpha-carbon": "8dd8a8e87d",
+"The four alpha-carbon substituents are Hydrogen, Carboxyl group, Amino group, and variable R group": "8dd8a8e87d",
+"Only twenty types of amino acids occur in proteins, differing by their R group": "8dd8a8e87d",
+"Zwitterionic form occurs because amino and carboxyl groups can ionise depending on solution pH": "8dd8a8e87d",
+"Lecithin is a phospholipid containing phosphorus and a phosphorylated organic compound in membranes": "8dd8a8e87d",
+"Primary metabolites (amino acids, sugars) have identifiable roles in normal physiological processes": "8dd8a8e87d",
+"Secondary metabolites are found in plants, fungi, and microbes, but not animal tissues": "8dd8a8e87d",
+"Secondary metabolites like alkaloids, toxins, and lectins often serve ecological roles or human welfare": "8dd8a8e87d",
+"Micromolecules in the acid-soluble pool have molecular weights ranging from 18 to 800 Daltons": "8dd8a8e87d",
+"Grinding tissue breaks cell membranes into water-insoluble vesicles that separate with the retentate": "8dd8a8e87d",
+"Water is the most abundant cellular component (70-90%), followed by proteins (10-15%)": "8dd8a8e87d",
+"A homopolymer repeats one monomer; proteins are heteropolymers because they use 20 amino acids": "8dd8a8e87d",
+"Essential amino acids cannot be made by the body and must be supplied by diet": "8dd8a8e87d",
+"Collagen is the most abundant protein found in the animal world": "8dd8a8e87d",
+"RuBisCO is the most abundant protein in the entire biosphere": "8dd8a8e87d",
+"Purines (Adenine, Guanine) have double-ring skeletons; Pyrimidines (Cytosine, Uracil, Thymine) have single-ring skeletons": "8dd8a8e87d",
+"Primary structure is the amino acid sequence with N-terminal (left) and C-terminal (right)": "8dd8a8e87d",
+"Secondary structure involves folding into right-handed alpha-helices or beta-pleated sheets via H-bonds": "8dd8a8e87d",
+"Tertiary structure is a 3D fold, resembling a hollow woolen ball, essential for activity": "8dd8a8e87d",
+"Adult human haemoglobin consists of four subunits: two alpha and two beta types": "8dd8a8e87d",
+"A protein thread's first amino acid is the N-terminal; the last is C-terminal": "8dd8a8e87d",
+"Folding in tertiary structure creates the active site crevices where substrates bind": "8dd8a8e87d",
+"Ribozymes are nucleic acids that behave like enzymes": "8dd8a8e87d",
+"The active site is a crevice in the tertiary structure where the substrate fits": "8dd8a8e87d",
+"Enzyme catalysts denature at high temperatures (>40°C), unlike inorganic catalysts": "8dd8a8e87d",
+"Thermophilic enzymes (from hot springs) remain stable at 80-90°C": "8dd8a8e87d",
+"Physical processes change shape or state; chemical reactions involve breaking and making bonds": "8dd8a8e87d",
+"Reaction rate is product formed per unit time; velocity is rate with direction": "8dd8a8e87d",
+"Carbonic anhydrase increases reaction rate 10 million times, forming 600,000 molecules per second": "8dd8a8e87d",
+"A metabolic pathway is a multi-step reaction where each step is enzyme-catalysed": "8dd8a8e87d",
+"Substrates (S) convert to Products (P) by binding to enzyme (E) active sites": "8dd8a8e87d",
+"Formation of the ES complex is a transient and obligatory phenomenon in catalysis": "8dd8a8e87d",
+"Catalytic Step 1: Substrate diffuses and binds to the enzyme's active site": "8dd8a8e87d",
+"Catalytic Step 2: Binding induces the enzyme to change shape, fitting the substrate tighter": "8dd8a8e87d",
+"Catalytic Step 3: Active site proximity breaks old bonds and forms new product bonds": "8dd8a8e87d",
+"Catalytic Step 4: Enzyme releases products and returns to its original free state": "8dd8a8e87d",
+"Velocity increases with substrate concentration until Vmax is reached (enzyme saturation)": "8dd8a8e87d",
+"At Vmax, all enzyme active sites are occupied; further substrate increase doesn't raise rate": "8dd8a8e87d",
+"Michaelis constant (Km) is the substrate concentration at which velocity is half Vmax": "8dd8a8e87d",
+"Inhibition of succinate dehydrogenase by malonate is a classic competitive inhibition example": "8dd8a8e87d",
+"Enzymes are classified into six classes, each assigned a four-digit code number": "8dd8a8e87d",
+"Class 1: Oxidoreductases/Dehydrogenases catalyse oxidation-reduction between two substrates": "8dd8a8e87d",
+"Class 2: Transferases catalyse transfer of a group (excluding hydrogen) between substrates": "8dd8a8e87d",
+"Class 3: Hydrolases catalyse bond cleavage (ester, peptide, etc.) using water": "8dd8a8e87d",
+"Class 4: Lyases remove groups without hydrolysis, often leaving double bonds": "8dd8a8e87d",
+"Class 5: Isomerases catalyse optical, geometric, or positional structural rearrangements": "8dd8a8e87d",
+"Class 6: Ligases link two compounds together, usually powered by ATP hydrolysis": "8dd8a8e87d",
+"Cofactors are non-protein components required for the catalytic activity of apoenzymes": "8dd8a8e87d",
+"Holoenzyme is the catalytically active complex of an apoenzyme and its cofactor": "8dd8a8e87d",
+"Prosthetic groups are organic cofactors permanently and tightly bound to the apoenzyme": "8dd8a8e87d",
+"Co-enzymes (e.g., NAD, NADP) are transient organic cofactors, often derived from vitamins like Niacin": "8dd8a8e87d",
+"Metal ions (e.g., Zinc for carboxypeptidase) coordinate with the active site and substrate": "8dd8a8e87d",
+"Chemical analysis: grind living tissue in trichloroacetic acid (Cl3CCOOH) using mortar and pestle to form slurry.": "2af76bf53d",
+"The acid-soluble pool contains thousands of small organic compounds with molecular weights under 800 Daltons.": "2af76bf53d",
+"Biomolecules are all carbon-containing compounds obtained specifically from living tissues.": "2af76bf53d",
+"Tissue weights: 'Wet weight' is fresh tissue; 'Dry weight' is the residue after water evaporates.": "2af76bf53d",
+"Ash analysis: burning dry tissue removes carbon as CO2/water vapor, leaving inorganic elements behind.": "2af76bf53d",
+"Living organisms contain significantly higher relative abundance of Carbon and Hydrogen than the Earth's crust.": "2af76bf53d",
+"Inorganic constituents in tissues include ions like Na+, K+, Ca++ and compounds like NaCl, CaCO3.": "2af76bf53d",
+"Biological classification: carbon compounds are identified as amino acids, nucleotide bases, and fatty acids.": "2af76bf53d",
+"Proteinaceous amino acids: only twenty specific types of amino acids occur in proteins.": "2af76bf53d",
+"Classification: amino acids are acidic (Glutamic acid), basic (Lysine), or neutral (Valine) based on groups.": "2af76bf53d",
+"Aromatic amino acids: this category includes Tyrosine, Phenylalanine, and Tryptophan.": "2af76bf53d",
+"Zwitterionic form: amino acids exist as internal salts with ionized -NH3+ and -COO- at specific pH.": "2af76bf53d",
+"Primary metabolites: biomolecules with identifiable functions in normal physiological processes, like sugars and amino acids.": "2af76bf53d",
+"Human welfare: secondary metabolites provide rubber, drugs (vinblastin), spices, scents, and pigments.": "2af76bf53d",
+"Ecological importance: compounds like toxins (abrin, ricin) and lectins (concanavalin A) serve ecological roles.": "2af76bf53d",
+"Acid-soluble pool: comprises micromolecules with molecular weights ranging from 18 to approximately 800 Daltons.": "2af76bf53d",
+"Acid-insoluble fraction: contains proteins, nucleic acids, polysaccharides, and lipids (macromolecular fraction).": "2af76bf53d",
+"True macromolecules: compounds with molecular weights of ten thousand Daltons and above.": "2af76bf53d",
+"Biomacromolecules classification: micromolecules (solubles) vs. macromolecules (insolubles with weight > 1000 Da).": "2af76bf53d",
+"Lipid paradox: lipids weigh < 800 Da but stay in the insoluble fraction as membrane vesicles.": "2af76bf53d",
+"Lipids are not strictly macromolecules because they are not polymers and have low molecular weights.": "2af76bf53d",
+"The acid-soluble pool represents cytoplasm; the acid-insoluble fraction represents organelles and membrane components.": "2af76bf53d",
+"Cell composition: Water (70-90%), Proteins (10-15%), Nucleic acids (5-7%), Carbohydrates (3%), Lipids (2%), Ions (1%).": "2af76bf53d",
+"Heteropolymer: proteins are polymers of 20 different amino acids, never a single repeating monomer.": "2af76bf53d",
+"Essential amino acids: those not synthesized by the body that must be supplied through diet.": "2af76bf53d",
+"Diverse functions: proteins act as transporters (GLUT-4), enzymes (Trypsin), hormones (Insulin), and antibodies.": "2af76bf53d",
+"Abundance: Collagen is the most abundant animal protein; RuBisCO is most abundant in the biosphere.": "2af76bf53d",
+"Complex polysaccharides: Chitin forms arthropod exoskeletons using amino-sugars like N-acetyl glucosamine.": "2af76bf53d",
+"Primary structure: the linear sequence of amino acids with N-terminal (first) and C-terminal (last) ends.": "2af76bf53d",
+"Secondary structure: folding into right-handed alpha-helices or beta-pleated sheets via hydrogen bonding.": "2af76bf53d",
+"Tertiary structure: folding of the chain into a 3D woolen-ball shape, creating active sites.": "2af76bf53d",
+"Biological activity: the tertiary structure is absolutely necessary for the many biological functions of proteins.": "2af76bf53d",
+"Biologist's view: protein structure is described at four levels (1°, 2°, 3°, 4°).": "2af76bf53d",
+"Ribozymes: specific nucleic acids that function as enzymes, proving not all enzymes are proteins.": "2af76bf53d",
+"Active site: a crevice or pocket in an enzyme's tertiary structure where substrates bind.": "2af76bf53d",
+"Physical change: a change in the state of matter or shape without bond breaking.": "2af76bf53d",
+"Catalytic power: Carbonic anhydrase increases H2CO3 formation 10 million times compared to uncatalysed rates.": "2af76bf53d",
+"Substrate (S) to Product (P): the substrate must bind to the enzyme's active site.": "2af76bf53d",
+"ES Complex: an obligatory, transient intermediate formed when substrate binds to the active site.": "2af76bf53d",
+"Binding Step 1: the substrate diffuses into and binds with the enzyme's active site.": "2af76bf53d",
+"Binding Step 2: binding induces the enzyme to change shape, wrapping tightly around the substrate.": "2af76bf53d",
+"Binding Step 3: proximity of groups in the active site breaks/makes bonds, forming product.": "2af76bf53d",
+"Binding Step 4: the product is released, and the free enzyme is ready for another cycle.": "2af76bf53d",
+"Substrate concentration ([S]): velocity (V) increases until all active sites are saturated (Vmax).": "2af76bf53d",
+"Saturation: Vmax is reached when adding more substrate cannot increase rate as enzymes are occupied.": "2af76bf53d",
+"Enzyme classification: organized into six classes based on the type of reaction they catalyse.": "2af76bf53d",
+"Oxidoreductases (Class 1): catalyse oxidation-reduction reactions between two substrates, S and S'.": "2af76bf53d",
+"Transferases (Class 2): catalyse the transfer of a group (G) between two substrates.": "2af76bf53d",
+"Hydrolases (Class 3): catalyse the hydrolysis of ester, ether, peptide, or glycosidic bonds.": "2af76bf53d",
+"Lyases (Class 4): remove groups from substrates leaving double bonds (mechanisms other than hydrolysis).": "2af76bf53d",
+"Isomerases (Class 5): catalyse interconversion of optical, geometric, or positional isomers.": "2af76bf53d",
+"Ligases (Class 6): catalyse the linking of two compounds, joining C-O, C-S, or C-N bonds.": "2af76bf53d",
+"Cofactors: non-protein components required for activity; the protein part is called the apoenzyme.": "2af76bf53d",
+"Cofactor types: Prosthetic groups (tightly bound), Co-enzymes (transient organic), and Metal ions (coordination).": "2af76bf53d"
+},
+"famkey": "2af76bf53d",
+"web": {
+"Nitrogenous bases include substituted purines (Adenine, Guanine) and substituted pyrimidines (Cytosine, Thymine, Uracil).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Straining slurry through cheesecloth separates the acid-soluble pool (filtrate) from the acid-insoluble fraction (retentate).": null,
+"The acid-soluble pool contains thousands of organic compounds with molecular weights from 18 to 800 Daltons.": null,
+"The acid-insoluble fraction contains four types of organic compounds: proteins, nucleic acids, polysaccharides, and lipids.": null,
+"Analytical techniques isolate and purify compounds to determine their molecular formula and probable chemical structure.": null,
+"Inorganic analysis involves burning dried tissue (destructive experiment) to remove carbon as CO2 and water.": null,
+"Wet weight is fresh tissue weight; dry weight is the weight after all water evaporates.": null,
+"Ash is the inorganic residue remaining after combustion, containing elements like Calcium and Magnesium.": null,
+"Inorganic compounds like sulfate and phosphate are found specifically in the acid-soluble fraction.": null,
+"Silicon is abundant in the Earth’s crust (27.7%) but is present in negligible amounts in humans.": null,
+"Amino acids are classified as acidic (Glutamic acid), basic (Lysine), or neutral (Valine).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"title": "Proteins. There are 20 common amino acids commonly found in proteins, each with a different R group (variant group) that determines its chemical nature. The mol",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Primary metabolites have identifiable functions and play known roles in normal physiological processes (e.g., sugars).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66440/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_02_01-40f7.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_02_01-40f7.jpg",
+"title": "Carbohydrates. Scientists classify monosaccharides based on the position of their carbonyl group and the number of carbons in the backbone. Aldoses have a carbo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Biomicromolecules are compounds in the acid-soluble pool with molecular weights between 18 and 800 Da.": null,
+"During tissue grinding, cell membranes break into water-insoluble vesicles that separate with the macromolecular fraction.": null,
+"The acid-soluble pool roughly represents the cytoplasmic composition of the living cell.": null,
+"The acid-insoluble fraction contains macromolecules originating from both the cytoplasm and organelles.": null,
+"Water is the most abundant chemical in cells (70-90%), followed by proteins (10-15%).": null,
+"Diverse protein functions: GLUT-4 transports glucose; Collagen provides ground substance; Rubisco fixes carbon.": null,
+"Starch forms secondary helices that trap iodine (blue); cellulose lacks these helices and cannot hold iodine.": null,
+"DNA contains 2'-deoxyribose sugar, while RNA contains ribose sugar; both are pentose monosaccharides.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66443/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_05_01-d787.jpg",
+"title": "Nucleic Acids. Three components comprise a nucleotide: a nitrogenous base, a pentose sugar, and one or more phosphate groups. Carbon residues in the pentose are",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Primary structure: The linear sequence of amino acids providing positional information (N-terminal to C-terminal).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"title": "Proteins. Bovine serum insulin is a protein hormone comprised of two peptide chains, A (21 amino acids long) and B (30 amino acids long). In each chain, three-l",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"The active site of an enzyme is a crevice formed by the tertiary folding of the chain.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg/330px-Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg",
+"title": "Substrate_Binding_to_the_Active_Site_of_an_Enzyme.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Enzymes are protein catalysts; ribozymes are specific nucleic acids that exhibit catalytic behavior.": null,
+"The active site is a pocket in the tertiary structure where the substrate binds for catalysis.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Thermophilic enzymes (from hot vents) remain stable and catalytic at temperatures up to 80-90°C.": null,
+"Physical processes involve changes in shape or state (e.g., ice melting) without breaking chemical bonds.": null,
+"A chemical reaction occurs when bonds are broken and new bonds are formed during transformation.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66438/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_01_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_01_01.jpg",
+"title": "Synthesis of Biological Macromolecules. In the dehydration synthesis reaction above, two glucose molecules link to form the disaccharide maltose. In the process",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Carbonic anhydrase speeds H2CO3 formation 10 million times, from 200/hour to 600,000/second.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Human_carbonic_anhydrase_II_PDB%3D6LUX.png",
+"licence": "CC0",
+"author": "Deposition authors: Kim, C.U., Kim, J.K.; Visualization author: Synpath",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Human_carbonic_anhydrase_II_PDB%3D6LUX.png/330px-Human_carbonic_anhydrase_II_PDB%3D6LUX.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Human_carbonic_anhydrase_II_PDB%3D6LUX.png",
+"title": "Human_carbonic_anhydrase_II_PDB=6LUX.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"A metabolic pathway is a multistep reaction where each step is catalyzed by specific enzymes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 6.6
+},
+"The substrate (S) is the specific chemical converted by an enzyme into a product (P).": null,
+"ES Complex formation is an obligatory, transient phenomenon during the enzyme-substrate interaction.": null,
+"Catalytic Cycle 1: Substrate binds to the active site, fitting into the specific cleft.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Catalytic Cycle 2: Binding induces the enzyme to change shape, wrapping tightly around the substrate.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Catalytic Cycle 3: Active site proximity breaks old chemical bonds and forms new product bonds.": null,
+"Catalytic Cycle 4: Enzyme releases products; the free enzyme is ready to bind another substrate.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Vmax represents the maximum velocity where all enzyme active sites are saturated with substrate.": null,
+"Sulfa drugs control bacterial pathogens by competitively inhibiting enzymes that use PABA as substrate.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_04.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_04.png",
+"title": "Enzymes. Competitive and noncompetitive inhibition affect the reaction's rate differently. Competitive inhibitors affect the initial rate but do not affect the ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Enzymes are classified into 6 classes: Oxidoreductases, Transferases, Hydrolases, Lyases, Isomerases, and Ligases.": null,
+"Oxidoreductases (Class 1) catalyze oxidation-reduction reactions between two substrates, S and S'.": null,
+"Transferases (Class 2) catalyze the transfer of a group (excluding hydrogen) between substrates.": null,
+"Hydrolases (Class 3) catalyze bond cleavage (ester, peptide, glycosidic) through the addition of water.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66501/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_05_01-3c2f.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_15_05_01-3c2f.jpg",
+"title": "Ribosomes and Protein Synthesis. A peptide bond links the carboxyl end of one amino acid with the amino end of another, producing one water molecule during the ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Lyases (Class 4) remove groups by non-hydrolytic mechanisms, typically resulting in double bond formation.": null,
+"Cofactors: Essential non-protein components (Prosthetic groups, Co-enzymes, Metal ions) required for enzyme activity.": null,
+"Purines (Adenine, Guanine) have double-ring skeletons; Pyrimidines (Cytosine, Uracil, Thymine) have single-ring skeletons": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Burning dry tissue oxidises carbon to CO2; remaining 'ash' contains inorganic elements": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Burning_dry_leaves_outdoors_in_Nigeria_03.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Zmu'az4Z",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Burning_dry_leaves_outdoors_in_Nigeria_03.jpg/330px-Burning_dry_leaves_outdoors_in_Nigeria_03.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/28/Burning_dry_leaves_outdoors_in_Nigeria_03.jpg",
+"title": "Burning_dry_leaves_outdoors_in_Nigeria_03.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Inorganic compounds like sulphate and phosphate are found specifically in the acid-soluble fraction": null,
+"Living organisms contain significantly more Carbon and Hydrogen by weight % than Earth's crust": null,
+"Only twenty types of amino acids occur in proteins, differing by their R group": null,
+"Lecithin is a phospholipid containing phosphorus and a phosphorylated organic compound in membranes": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png",
+"licence": "Public domain",
+"author": "Jü",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png/330px-1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/8d/1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png",
+"title": "Lecithin: 1-Oleoyl-2-almitoyl-phosphatidylcholine_Structural_Formulae_V.1.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Primary metabolites (amino acids, sugars) have identifiable roles in normal physiological processes": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_01.png",
+"title": "Proteins. Amino acids have a central asymmetric carbon to which an amino group, a carboxyl group, a hydrogen atom, and a side chain (R group) are attached. The ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Micromolecules in the acid-soluble pool have molecular weights ranging from 18 to 800 Daltons": null,
+"Grinding tissue breaks cell membranes into water-insoluble vesicles that separate with the retentate": null,
+"Water is the most abundant cellular component (70-90%), followed by proteins (10-15%)": null,
+"A homopolymer repeats one monomer; proteins are heteropolymers because they use 20 amino acids": null,
+"Primary structure is the amino acid sequence with N-terminal (left) and C-terminal (right)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"title": "Proteins. Bovine serum insulin is a protein hormone comprised of two peptide chains, A (21 amino acids long) and B (30 amino acids long). In each chain, three-l",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Secondary structure involves folding into right-handed alpha-helices or beta-pleated sheets via H-bonds": null,
+"Tertiary structure is a 3D fold, resembling a hollow woolen ball, essential for activity": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png",
+"licence": "CC BY 4.0",
+"author": "AlphaFold through Google",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png/330px-Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png",
+"title": "Predicted_FAM200C_Tertiary_Structure_using_AlphaFold.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Folding in tertiary structure creates the active site crevices where substrates bind": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_08.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_08.jpg",
+"title": "Proteins. A variety of chemical interactions determine the proteins' tertiary structure. These include hydrophobic interactions, ionic bonding, hydrogen bonding",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Ribozymes are nucleic acids that behave like enzymes": null,
+"The active site is a crevice in the tertiary structure where the substrate fits": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Enzyme catalysts denature at high temperatures (>40°C), unlike inorganic catalysts": null,
+"Thermophilic enzymes (from hot springs) remain stable at 80-90°C": null,
+"Physical processes change shape or state; chemical reactions involve breaking and making bonds": null,
+"Reaction rate is product formed per unit time; velocity is rate with direction": null,
+"Carbonic anhydrase increases reaction rate 10 million times, forming 600,000 molecules per second": null,
+"A metabolic pathway is a multi-step reaction where each step is enzyme-catalysed": null,
+"Substrates (S) convert to Products (P) by binding to enzyme (E) active sites": null,
+"Catalytic Step 1: Substrate diffuses and binds to the enzyme's active site": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Catalytic Step 2: Binding induces the enzyme to change shape, fitting the substrate tighter": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Catalytic Step 3: Active site proximity breaks old bonds and forms new product bonds": null,
+"Catalytic Step 4: Enzyme releases products and returns to its original free state": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Velocity increases with substrate concentration until Vmax is reached (enzyme saturation)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_04.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_04.png",
+"title": "Enzymes. Competitive and noncompetitive inhibition affect the reaction's rate differently. Competitive inhibitors affect the initial rate but do not affect the ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"At Vmax, all enzyme active sites are occupied; further substrate increase doesn't raise rate": null,
+"Michaelis constant (Km) is the substrate concentration at which velocity is half Vmax": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:MM-curve.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Athel cb",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/MM-curve.jpg/330px-MM-curve.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/22/MM-curve.jpg",
+"title": "Michaelis–Menten kinetics: MM-curve.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Enzymes are classified into six classes, each assigned a four-digit code number": null,
+"Class 1: Oxidoreductases/Dehydrogenases catalyse oxidation-reduction between two substrates": null,
+"Class 2: Transferases catalyse transfer of a group (excluding hydrogen) between substrates": null,
+"Class 3: Hydrolases catalyse bond cleavage (ester, peptide, etc.) using water": null,
+"Class 4: Lyases remove groups without hydrolysis, often leaving double bonds": null,
+"Class 5: Isomerases catalyse optical, geometric, or positional structural rearrangements": null,
+"Class 6: Ligases link two compounds together, usually powered by ATP hydrolysis": null,
+"Cofactors are non-protein components required for the catalytic activity of apoenzymes": null,
+"Holoenzyme is the catalytically active complex of an apoenzyme and its cofactor": null,
+"Prosthetic groups are organic cofactors permanently and tightly bound to the apoenzyme": null,
+"Co-enzymes (e.g., NAD, NADP) are transient organic cofactors, often derived from vitamins like Niacin": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:NAD%2B.svg",
+"licence": "Public domain",
+"author": "Wesalius",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NAD%2B.svg/330px-NAD%2B.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NAD%2B.svg/960px-NAD%2B.svg.png",
+"title": "Nicotinamide adenine dinucleotide: NAD+.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Metal ions (e.g., Zinc for carboxypeptidase) coordinate with the active site and substrate": null,
+"Nitrogenous bases: Purines (Adenine, Guanine) and Pyrimidines (Cytosine, Uracil, Thymine).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg/330px-Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"title": "Nitrogenous_bases_found_in_nucleotides_are_classified_as_pyrimidines_or_purines.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Chemical analysis: grind living tissue in trichloroacetic acid (Cl3CCOOH) using mortar and pestle to form slurry.": null,
+"The acid-soluble pool contains thousands of small organic compounds with molecular weights under 800 Daltons.": null,
+"Tissue weights: 'Wet weight' is fresh tissue; 'Dry weight' is the residue after water evaporates.": null,
+"Ash analysis: burning dry tissue removes carbon as CO2/water vapor, leaving inorganic elements behind.": null,
+"Living organisms contain significantly higher relative abundance of Carbon and Hydrogen than the Earth's crust.": null,
+"Inorganic constituents in tissues include ions like Na+, K+, Ca++ and compounds like NaCl, CaCO3.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66434/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_02_02_03-096d.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_02_02_03-096d.jpg",
+"title": "Water. When we mix table salt (NaCl) in water, it forms spheres of hydration around the ions. When sodium chloride dissolves in water, the positively charged so",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Biological classification: carbon compounds are identified as amino acids, nucleotide bases, and fatty acids.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_01.png",
+"title": "Proteins. Amino acids have a central asymmetric carbon to which an amino group, a carboxyl group, a hydrogen atom, and a side chain (R group) are attached. The ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Proteinaceous amino acids: only twenty specific types of amino acids occur in proteins.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"title": "Proteins. There are 20 common amino acids commonly found in proteins, each with a different R group (variant group) that determines its chemical nature. The mol",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Classification: amino acids are acidic (Glutamic acid), basic (Lysine), or neutral (Valine) based on groups.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"title": "Proteins. There are 20 common amino acids commonly found in proteins, each with a different R group (variant group) that determines its chemical nature. The mol",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Zwitterionic form: amino acids exist as internal salts with ionized -NH3+ and -COO- at specific pH.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_02-fd30.jpg",
+"title": "Proteins. There are 20 common amino acids commonly found in proteins, each with a different R group (variant group) that determines its chemical nature. The mol",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Primary metabolites: biomolecules with identifiable functions in normal physiological processes, like sugars and amino acids.": null,
+"Secondary metabolites: plant/fungal products like alkaloids and flavonoids whose host functions are often unknown.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Plant_secondary_metabolite_biosynthesis.png",
+"licence": "CC BY 4.0",
+"author": "Rahmatullah Jan, Sajjad Asaf, Muhammad Numan, Lubna, Kyung-Min Kim",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Plant_secondary_metabolite_biosynthesis.png/330px-Plant_secondary_metabolite_biosynthesis.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/19/Plant_secondary_metabolite_biosynthesis.png",
+"title": "Plant_secondary_metabolite_biosynthesis.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Acid-soluble pool: comprises micromolecules with molecular weights ranging from 18 to approximately 800 Daltons.": null,
+"Biomacromolecules classification: micromolecules (solubles) vs. macromolecules (insolubles with weight > 1000 Da).": null,
+"Lipid paradox: lipids weigh < 800 Da but stay in the insoluble fraction as membrane vesicles.": null,
+"The acid-soluble pool represents cytoplasm; the acid-insoluble fraction represents organelles and membrane components.": null,
+"Cell composition: Water (70-90%), Proteins (10-15%), Nucleic acids (5-7%), Carbohydrates (3%), Lipids (2%), Ions (1%).": null,
+"Heteropolymer: proteins are polymers of 20 different amino acids, never a single repeating monomer.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"title": "Proteins. Bovine serum insulin is a protein hormone comprised of two peptide chains, A (21 amino acids long) and B (30 amino acids long). In each chain, three-l",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Diverse functions: proteins act as transporters (GLUT-4), enzymes (Trypsin), hormones (Insulin), and antibodies.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66665/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_42_03_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_42_03_02.jpg",
+"title": "Antibodies. Immunoglobulins have different functions, but all are composed of light and heavy chains that form a Y-shaped structure. Table shows the structure a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Complex polysaccharides: Chitin forms arthropod exoskeletons using amino-sugars like N-acetyl glucosamine.": null,
+"Primary structure: the linear sequence of amino acids with N-terminal (first) and C-terminal (last) ends.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_04.jpg",
+"title": "Proteins. Bovine serum insulin is a protein hormone comprised of two peptide chains, A (21 amino acids long) and B (30 amino acids long). In each chain, three-l",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Secondary structure: folding into right-handed alpha-helices or beta-pleated sheets via hydrogen bonding.": null,
+"Tertiary structure: folding of the chain into a 3D woolen-ball shape, creating active sites.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Predicted_Tertiary_Structure_of_TMEM132B_Protein.png",
+"licence": "CC0",
+"author": "Unknown author Unknown author",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Predicted_Tertiary_Structure_of_TMEM132B_Protein.png/330px-Predicted_Tertiary_Structure_of_TMEM132B_Protein.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Predicted_Tertiary_Structure_of_TMEM132B_Protein.png",
+"title": "Predicted_Tertiary_Structure_of_TMEM132B_Protein.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Biological activity: the tertiary structure is absolutely necessary for the many biological functions of proteins.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66442/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_08.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_03_04_08.jpg",
+"title": "Proteins. A variety of chemical interactions determine the proteins' tertiary structure. These include hydrophobic interactions, ionic bonding, hydrogen bonding",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Biologist's view: protein structure is described at four levels (1°, 2°, 3°, 4°).": null,
+"Ribozymes: specific nucleic acids that function as enzymes, proving not all enzymes are proteins.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Ribozymes.png",
+"licence": "CC BY 2.5",
+"author": "Robinson R",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Ribozymes.png/330px-Ribozymes.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Ribozymes.png",
+"title": "Ribozymes.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Active site: a crevice or pocket in an enzyme's tertiary structure where substrates bind.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Physical change: a change in the state of matter or shape without bond breaking.": null,
+"Catalytic power: Carbonic anhydrase increases H2CO3 formation 10 million times compared to uncatalysed rates.": null,
+"Substrate (S) to Product (P): the substrate must bind to the enzyme's active site.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"ES Complex: an obligatory, transient intermediate formed when substrate binds to the active site.": null,
+"Binding Step 1: the substrate diffuses into and binds with the enzyme's active site.": null,
+"Binding Step 2: binding induces the enzyme to change shape, wrapping tightly around the substrate.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Binding Step 3: proximity of groups in the active site breaks/makes bonds, forming product.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Binding Step 4: the product is released, and the free enzyme is ready for another cycle.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66463/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_06_05_03.jpg",
+"title": "Enzymes. According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Substrate concentration ([S]): velocity (V) increases until all active sites are saturated (Vmax).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Dependence_of_velocity_on_substrate_concentration.svg",
+"licence": "Public domain",
+"author": "Zlir'a",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Dependence_of_velocity_on_substrate_concentration.svg/330px-Dependence_of_velocity_on_substrate_concentration.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Dependence_of_velocity_on_substrate_concentration.svg/960px-Dependence_of_velocity_on_substrate_concentration.svg.png",
+"title": "Dependence_of_velocity_on_substrate_concentration.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Saturation: Vmax is reached when adding more substrate cannot increase rate as enzymes are occupied.": null,
+"Enzyme classification: organized into six classes based on the type of reaction they catalyse.": null,
+"Oxidoreductases (Class 1): catalyse oxidation-reduction reactions between two substrates, S and S'.": null,
+"Transferases (Class 2): catalyse the transfer of a group (G) between two substrates.": null,
+"Hydrolases (Class 3): catalyse the hydrolysis of ester, ether, peptide, or glycosidic bonds.": null,
+"Lyases (Class 4): remove groups from substrates leaving double bonds (mechanisms other than hydrolysis).": null,
+"Isomerases (Class 5): catalyse interconversion of optical, geometric, or positional isomers.": null,
+"Ligases (Class 6): catalyse the linking of two compounds, joining C-O, C-S, or C-N bonds.": null,
+"Cofactors: non-protein components required for activity; the protein part is called the apoenzyme.": null,
+"Cofactor types: Prosthetic groups (tightly bound), Co-enzymes (transient organic), and Metal ions (coordination).": null
+},
+"text_fallback": {
+"Secondary metabolites: plant/fungal products like alkaloids and flavonoids whose host functions are often unknown.": {
+"family": "tree",
+"root": "Secondary Metabolites",
+"children": [
+{
+"label": "Alkaloids"
+},
+{
+"label": "Flavonoids"
+},
+{
+"label": "Terpenoids"
+},
+{
+"label": "Essential Oils"
+}
+],
+"caption": "Examples of plant secondary metabolites"
+}
+}
+}

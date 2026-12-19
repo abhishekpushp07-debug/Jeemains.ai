@@ -1,0 +1,347 @@
+{
+ "plan": {
+  "s07": [
+   "NCERT Figure 12.6 illustrates the metabolic interrelationships between fats, carbohydrates, and proteins during respiratory breakdown."
+  ],
+  "s05": [],
+  "s04": [
+   "Complete oxidation of one glucose molecule yields eight NADH + H+ and two FADH2 through glycolysis and Krebs cycle.",
+   "A single glucose molecule yields exactly two molecules of ATP (or GTP) directly via TCA cycle substrate-level phosphorylation.",
+   "For every ATP molecule produced by ATP synthase, four protons (4H+) pass through the F0 channel."
+  ],
+  "s03": [
+   "Aerobic respiration, requiring oxygen for complete substrate oxidation, is the most prevalent form in higher organisms.",
+   "Figure 12.2 illustrates the two major anaerobic pathways: lactic acid fermentation and alcoholic fermentation.",
+   "In the fermentation pathway (Figure 12.2), 3-phosphoglyceric acid is eventually converted into phosphoenol pyruvic acid."
+  ],
+  "s02": [
+   "Glycolysis is a cytoplasmic sequence of ten distinct enzyme-controlled reactions that convert glucose into pyruvate."
+  ],
+  "s01": [
+   "Plants perform gaseous exchange for respiration, requiring an intake of O2 and releasing CO2."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s07",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 8,
+  "agreed": 8,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 4
+ },
+ "dupes": [
+  "Proton Requirement for ATP Synthesis: 4H⁺ per ATP",
+  "Glycolysis: The 10-Step Cytoplasmic Glucose Splitting"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Metabolic Interrelationships: The Amphibolic Pathway",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Glucose Oxidation: Total NADH and FADH₂ Yield",
+   "key": "kit/6a59a8b46d53d4e7.webp",
+   "pass": true,
+   "why": "Accurately depicts TCA cycle intermediates, yields, and cofactor production matching card requirements.",
+   "round": 1
+  },
+  {
+   "title": "Substrate Level Phosphorylation in the TCA Cycle",
+   "key": "kit/7937c5f407186257.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, showing only a single line of text with cut off edges.",
+   "round": 1
+  },
+  {
+   "title": "Aerobic Respiration: Oxygen for Complete Oxidation",
+   "key": "kit/28c3a16054808c23.webp",
+   "pass": true,
+   "why": "The diagram clearly outlines the aerobic pathway stages, ATP yields, and mass balance consistent with the card.",
+   "round": 1
+  },
+  {
+   "title": "Anaerobic Pathways: Lactic Acid and Ethanol",
+   "key": "kit/9ebf5091a018cec3.webp",
+   "pass": false,
+   "why": "Text overlaps box border in Lactic acid branch; aerobic pathway included unnecessarily.",
+   "round": 1
+  },
+  {
+   "title": "Glycolytic Intermediate: 3-PGA to PEP",
+   "key": "kit/e158948b8644951c.webp",
+   "pass": false,
+   "why": "Diagram shows full glycolysis pathway instead of focusing specifically on the 3-PGA to PEP conversion.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 5,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [
+  [
+   "Glycolytic Intermediate: 3-PGA to PEP",
+   "Glycolysis: Glycolysis_metabolic_pathway_3.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 5,
+  "imported": 5,
+  "added": 5,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio11-rip-v3-103",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-respiration-in-plants",
+   "subtopic_id": "neet-bio-11-respiration-in-plants-s04",
+   "title": "Glucose Oxidation: Total NADH and FADH₂ Yield",
+   "gist": "One glucose molecule produces 8 NADH + H⁺ and 2 FADH₂ during the transition reaction and the Tricarboxylic Acid (TCA) cycle.",
+   "core": "Aerobic respiration begins with glycolysis in the cytosol, producing 2 pyruvate molecules. These enter the mitochondrial matrix for oxidative decarboxylation, yielding 2 NADH (1 per pyruvate) and 2 Acetyl CoA. Each Acetyl CoA then enters the Krebs cycle (TCA cycle). A single turn of the TCA cycle generates 3 NADH and 1 FADH₂. Since one glucose produces two Acetyl CoA, the total yield from the matrix reactions is 8 NADH (2 from link reaction + 6 from two TCA cycles) and 2 FADH₂. These reduced coenzymes store energy that is later used in the Electron Transport System (ETS) to generate a proton gradient. This count excludes the 2 NADH formed during cytoplasmic glycolysis.",
+   "formula": "\\text{Total Matrix Yield} = 8\\text{NADH} + 2\\text{FADH}_2",
+   "example": "Starting with 1 mole of glucose, glycolysis yields 2 pyruvates. Link reaction: 2 Pyruvate → 2 Acetyl CoA + 2 NADH. Krebs cycle (2 turns): 2 Acetyl CoA → 6 NADH + 2 FADH₂. Summing these: 2 + 6 = 8 NADH and 0 + 2 = 2 FADH₂. Check: 10 total reduced cofactors including glycolysis.",
+   "shortcut": "Link reaction = 1 NADH per pyruvate. Krebs = 3 NADH + 1 FADH₂ per Acetyl CoA. Double these values for one glucose.",
+   "insight": "Think of NADH and FADH₂ as high-energy 'coupons' that must be 'cashed in' at the mitochondrial inner membrane to receive the 'currency' of ATP.",
+   "trap": "Forgetting to double the Krebs cycle products; remember one glucose splits into two 3-carbon units (pyruvate).",
+   "ncert": "NCERT Biology XI, 12.4 Aerobic Respiration",
+   "figure": {
+    "key": "kit/938f2bc827442f2e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Glucose Oxidation: Total NADH and FADH₂ Yield",
+      "Total Matrix Yield = 8NADH + 2FADH₂"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-rip-v3-104",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-respiration-in-plants",
+   "subtopic_id": "neet-bio-11-respiration-in-plants-s04",
+   "title": "Substrate Level Phosphorylation in the TCA Cycle",
+   "gist": "Each glucose molecule produces exactly two molecules of ATP (or GTP) directly within the mitochondrial matrix via the TCA cycle.",
+   "core": "In the Tricarboxylic Acid (TCA) cycle, energy is released during the conversion of Succinyl-CoA to Succinic acid. This energy is sufficient to directly link an inorganic phosphate to GDP, forming GTP. This specific step is termed substrate-level phosphorylation because the phosphate transfer occurs directly from a metabolic intermediate without involving an electron transport chain. In a subsequent coupled reaction, GTP transfers its terminal phosphate to ADP, resulting in the formation of ATP. Because one glucose molecule provides two Acetyl CoA molecules, the cycle turns twice per glucose. Thus, two molecules of ATP/GTP are generated directly in the matrix. This represents the only direct high-energy phosphate gain in aerobic matrix metabolism.",
+   "formula": "\\text{Net ATP}_{SLP} = 2 \\text{ molecules/glucose}",
+   "example": "In a sample where 5 glucose molecules undergo complete aerobic respiration, the substrate-level phosphorylation in the TCA cycle will produce 5 × 2 = 10 GTP molecules. These are equivalent to 10 ATP molecules. Check: 10 ATP/GTP units.",
+   "shortcut": "1 Acetyl CoA = 1 GTP in Krebs. 1 Glucose = 2 Acetyl CoA = 2 GTP.",
+   "insight": "Substrate-level phosphorylation is 'instant' energy, unlike oxidative phosphorylation which requires the complex machinery of the ETS and a membrane gradient.",
+   "trap": "Confusing the direct ATP/GTP yield with the total ATP yield (which includes the 34-36 ATP from ETS).",
+   "ncert": "NCERT Biology XI, 12.4 Aerobic Respiration",
+   "figure": {
+    "key": "kit/7937c5f407186257.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "cycle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "cycle",
+     "caption": "Substrate level phosphorylation: Succinyl-CoA to Succinate"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-rip-v3-105",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-respiration-in-plants",
+   "subtopic_id": "neet-bio-11-respiration-in-plants-s03",
+   "title": "Aerobic Respiration: Oxygen for Complete Oxidation",
+   "gist": "Aerobic respiration involves the total oxidation of organic substrates using oxygen, releasing CO2, water, and high energy.",
+   "core": "Aerobic respiration is the most common metabolic pathway in higher organisms. It requires molecular oxygen (O2) to act as the terminal electron acceptor, facilitating the complete breakdown of respiratory substrates into CO2 and H2O. In eukaryotes, the initial step of glycolysis occurs in the cytoplasm, while the subsequent aerobic stages take place within the mitochondria. This process extracts a significantly larger amount of energy compared to anaerobic pathways. The energy released is trapped in the form of numerous ATP molecules. It occurs only when oxygen is available in sufficient quantities to support the mitochondrial electron transport system.",
+   "example": "In aerobic respiration, 1 mole of glucose (180 g) reacts with 6 moles of O2 (192 g) to produce 6 moles of CO2 (264 g) and 6 moles of H2O (108 g), yielding roughly 36-38 ATP. Check: The mass of reactants (372 g) equals the mass of products (372 g).",
+   "shortcut": "Aerobic = Complete oxidation + Mitochondrial location + High ATP yield.",
+   "insight": "Think of aerobic respiration as a high-efficiency power plant that requires a constant supply of 'air' (oxygen) to burn fuel completely without leaving soot.",
+   "trap": "Assuming aerobic respiration occurs in the cytoplasm only. Only glycolysis is cytoplasmic; the rest is mitochondrial.",
+   "ncert": "NCERT Biology XI, 12.3 Fermentation",
+   "figure": {
+    "key": "kit/d4b19b8f070e9cc6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Aerobic Respiration: Oxygen for Complete Oxidation",
+      "the initial step of glycolysis occurs in the cytoplasm"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-rip-v3-106",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-respiration-in-plants",
+   "subtopic_id": "neet-bio-11-respiration-in-plants-s03",
+   "title": "Anaerobic Pathways: Lactic Acid and Ethanol",
+   "gist": "Fermentation involves partial glucose oxidation under anaerobic conditions, producing either lactic acid or ethanol and CO2.",
+   "core": "When oxygen is absent or limited, cells resort to fermentation. In yeast, pyruvic acid undergoes decarboxylation and reduction to form ethanol and CO2, catalyzed by pyruvic acid decarboxylase and alcohol dehydrogenase. In contrast, certain bacteria and overworked animal muscle cells reduce pyruvic acid directly to lactic acid using lactate dehydrogenase. Both pathways share a critical step: the reoxidation of NADH + H+ back to NAD+, which allows glycolysis to continue. These processes are energetically inefficient, releasing less than 7% of the energy stored in glucose. They occur in the cytoplasm and do not involve the Krebs cycle or ETS.",
+   "example": "During intense exercise, muscle cells convert 1 glucose molecule into 2 molecules of lactic acid. While this yields only 2 net ATP, it allows for rapid energy production when O2 is scarce. Check: Lactic acid (C3H6O3) has exactly half the atoms of glucose (C6H12O6).",
+   "shortcut": "Alcohol fermentation produces CO2; Lactic acid fermentation does not. Both consume NADH to regenerate NAD+.",
+   "insight": "Fermentation is like an emergency generator; it's inefficient and produces 'smoke' (acid/alcohol), but it keeps the lights on when the main power (O2) fails.",
+   "trap": "Believing that lactic acid fermentation releases CO2. Only alcoholic fermentation releases CO2.",
+   "ncert": "NCERT Biology XI, 12.3 Fermentation",
+   "figure": {
+    "key": "kit/012dd4af84a6d1a8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Anaerobic Pathways: Lactic Acid and Ethanol",
+      "producing either lactic acid or ethanol and CO2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-rip-v3-107",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-respiration-in-plants",
+   "subtopic_id": "neet-bio-11-respiration-in-plants-s03",
+   "title": "Glycolytic Intermediate: 3-PGA to PEP",
+   "gist": "In the fermentation-linked glycolytic pathway, 3-phosphoglyceric acid (3-PGA) is converted stepwise into phosphoenolpyruvate (PEP).",
+   "core": "During the energy-payoff phase of glycolysis, which precedes fermentation, 3-phosphoglyceric acid (3-PGA) is first converted into 2-phosphoglycerate. This is followed by a dehydration reaction that produces phosphoenolpyruvate (PEP). This specific sequence prepares the molecule for the final step where a high-energy phosphate is transferred to ADP, forming ATP and pyruvic acid. In anaerobic conditions, this pyruvic acid then enters fermentation. The conversion of 3-PGA to PEP is essential for regenerating ATP. This sequence is universal in both aerobic and anaerobic organisms. It occurs in the cytosol of the cell.",
+   "example": "One glucose gives 2 molecules of 3-PGA, which eventually give 2 molecules of PEP. Each PEP yields 1 ATP when converted to pyruvate, so the PEP step gives 2 ATP per glucose. (Separately, the 1,3-BPG to 3-PGA step gives another 2 ATP per glucose.)",
+   "shortcut": "PGA to PEP is the 'pre-pyruvate' sequence: 3-PGA -> 2-PGA -> PEP -> Pyruvate.",
+   "insight": "Dehydrating 2-phosphoglycerate removes water and forms an enol phosphate, which has a high phosphoryl-transfer potential. This makes PEP's phosphate bond high-energy, enabling ATP synthesis.",
+   "trap": "Students often forget that 3-PGA must first be isomerised to 2-PGA before dehydration to PEP, or misplace the ATP-yielding step.",
+   "ncert": "NCERT Biology XI, 12.3 Fermentation",
+   "figure": {
+    "key": "respiration-/69cdbb9f10f70af5.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Thomas Shafee · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "Thomas Shafee",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Glycolysis_metabolic_pathway_3.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio11-rip-v3-103": {
+   "family": "flow",
+   "steps": [
+    "Glucose Oxidation: Total NADH and FADH₂ Yield",
+    "Total Matrix Yield = 8NADH + 2FADH₂"
+   ]
+  },
+  "wc-bio11-rip-v3-104": {
+   "family": "cycle",
+   "caption": "Substrate level phosphorylation: Succinyl-CoA to Succinate"
+  },
+  "wc-bio11-rip-v3-105": {
+   "family": "flow",
+   "steps": [
+    "Aerobic Respiration: Oxygen for Complete Oxidation",
+    "the initial step of glycolysis occurs in the cytoplasm"
+   ]
+  },
+  "wc-bio11-rip-v3-106": {
+   "family": "flow",
+   "steps": [
+    "Anaerobic Pathways: Lactic Acid and Ethanol",
+    "producing either lactic acid or ethanol and CO2"
+   ]
+  },
+  "wc-bio11-rip-v3-107": {
+   "family": "photo"
+  }
+ }
+}

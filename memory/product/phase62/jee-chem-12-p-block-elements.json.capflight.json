@@ -1,0 +1,951 @@
+{
+"specs": {
+"Group 15 configuration ns² np³ features extra stability due to exactly half-filled p-orbital subshells.": {
+"family": "grouptrend",
+"property": "IE1",
+"group": "15",
+"caption": "Ionization enthalpy trend in Group 15"
+},
+"Ionization enthalpy of G15 is significantly higher than G14 because of the stable half-filled configuration.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period2",
+"caption": "IE1 comparison: N (Group 15) vs C (Group 14)"
+},
+"Ionization enthalpy decreases down the group; Oxygen's value is lower than Nitrogen's due to p-electron repulsion.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period2",
+"caption": "Ionization enthalpy discontinuity: Nitrogen vs Oxygen"
+},
+"Halogen configuration ns² np⁵; high electronegativity and most negative electron gain enthalpy in respective periods.": {
+"family": "grouptrend",
+"property": "EN",
+"group": "17",
+"caption": "Electronegativity of Halogens (Group 17)"
+},
+"Electron gain enthalpy: Chlorine is more negative than Fluorine due to less inter-electronic repulsion.": {
+"family": "ptrend",
+"property": "EA",
+"series": "group17",
+"caption": "Electron gain enthalpy trend: F vs Cl anomaly"
+},
+"Noble gases exhibit very high ionization enthalpies and large positive electron gain enthalpies.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period3",
+"caption": "Ionization enthalpy: Argon vs other Period 3 elements"
+},
+"Atomic radii (van der Waals) increase down the group as new shells are added.": {
+"family": "ptrend",
+"property": "radius",
+"series": "group17",
+"caption": "Van der Waals radii trend down the halogen group"
+},
+"Inert pair effect: Stability of lower oxidation states (+1 G13, +2 G14) increases down groups.": {
+"family": "graph",
+"x": {
+"label": "Period number",
+"min": 2,
+"max": 6
+},
+"y": {
+"label": "Stability index",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "12-2*x",
+"label": "+3 state"
+},
+{
+"fn": "2*x-4",
+"label": "+1 state"
+}
+],
+"caption": "Stability of +1 vs +3 oxidation states in Group 13"
+},
+"Maximum covalence: Second period elements limited to four; heavier elements expand octet using d-orbitals.": {
+"family": "skeletal",
+"smiles": "F[B-](F)(F)F",
+"name": "tetrafluoroborate",
+"caption": "Boron covalency limit in BF4- ion"
+},
+"Nitrogen dioxide (NO₂) dimerizes to N₂O₄ to pair its odd valence electron, becoming colorless.": {
+"family": "skeletal",
+"smiles": "O=[N+]([O-])[N+](=O)[O-]",
+"name": "nitrogen tetroxide",
+"caption": "Dimerization of NO2 to colorless N2O4"
+},
+"Carbon dioxide: sp hybridized, linear, no dipole moment; solid form is 'dry ice' refrigerant.": {
+"family": "skeletal",
+"smiles": "O=C=O",
+"name": "carbon dioxide",
+"caption": "Linear structure of CO2 (sp hybridized)"
+},
+"PCl₃ has a pyramidal shape (sp³); hydrolyses in moisture to give fumes of HCl.": {
+"family": "skeletal",
+"smiles": "ClP(Cl)Cl",
+"name": "phosphorus trichloride",
+"caption": "Pyramidal PCl3 (sp3 hybridized)"
+},
+"PCl₅ gas: Trigonal bipyramidal; axial bonds are longer than equatorial bonds due to higher repulsion.": {
+"family": "skeletal",
+"smiles": "ClP(Cl)(Cl)(Cl)Cl",
+"name": "phosphorus pentachloride",
+"caption": "Trigonal bipyramidal PCl5 in gas phase"
+},
+"In solid state, PCl₅ exists as [PCl₄]⁺ [PCl₆]⁻ containing tetrahedral and octahedral ions.": {
+"family": "skeletal",
+"smiles": "Cl[P+](Cl)(Cl)Cl.Cl[P-](Cl)(Cl)(Cl)(Cl)Cl",
+"name": "solid PCl5",
+"caption": "Solid state ions: [PCl4]+ and [PCl6]-"
+},
+"Electrolysis of water produces hydrogen at the cathode and oxygen at the anode.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Electrolysis of water producing O2 at the anode"
+},
+"Amphoteric oxides (e.g., Al₂O₃) react with both acids and alkalies; neutral oxides (CO, NO) neither.": {
+"family": "oxides",
+"oxide": "Al2O3",
+"caption": "Al2O3: An amphoteric period-3 oxide"
+},
+"Ozone molecule is angular with identical O-O bond lengths (128 pm), a resonance hybrid.": {
+"family": "skeletal",
+"resonance": [
+"[O-][O+]=O",
+"O=[O+][O-]"
+],
+"caption": "Resonance hybrid structure of the ozone molecule"
+},
+"Sulphur allotropes: Rhombic (yellow, stable at 298K) and Monoclinic; transition temperature is 369K.": {
+"family": "skeletal",
+"smiles": "S1SSSSSSS1",
+"name": "cyclooctasulphur",
+"caption": "Crown shape of S8 in Rhombic sulphur"
+},
+"Contact Process: Catalytic oxidation of SO₂ to SO₃ using V₂O₅ is the key industrial step.": {
+"family": "scheme",
+"reactants": [
+"O=S=O",
+"O=O"
+],
+"products": [
+"O=S(=O)=O"
+],
+"conditions": "V2O5 catalyst, 720K",
+"arrows": [],
+"caption": "Contact Process: Catalytic oxidation of SO2"
+},
+"Reaction with alkali: Cold/dilute gives NaClO; hot/concentrated gives NaClO₃ (sodium chlorate).": {
+"family": "scheme",
+"reactants": [
+"ClCl",
+"[OH-]"
+],
+"products": [
+"Cl[O-]",
+"[Cl-]"
+],
+"conditions": "cold, dilute NaOH",
+"arrows": [],
+"caption": "Chlorine reacting with cold dilute alkali"
+},
+"HCl preparation: Heating sodium chloride with concentrated sulphuric acid at 420K.": {
+"family": "scheme",
+"reactants": [
+"[Na+].[Cl-]",
+"OS(=O)(=O)O"
+],
+"products": [
+"Cl",
+"[Na+].[O-]S(=O)(=O)[O-]"
+],
+"conditions": "420K",
+"arrows": [],
+"caption": "Laboratory preparation of Hydrogen Chloride"
+},
+"Interhalogen geometry: ClF₃ is T-shaped, BrF₅ is square pyramidal, IF₇ is pentagonal bipyramidal.": {
+"family": "vsepr",
+"bp": 7,
+"lp": 0,
+"A": "I",
+"X": "F",
+"formula": "IF7",
+"caption": "Pentagonal bipyramidal geometry of IF7"
+},
+"Hydrolysis of XX'ₙ yields halide ion (smaller X') and oxyhalide anion (larger X).": {
+"family": "scheme",
+"reactants": [
+"[I]Cl",
+"O"
+],
+"products": [
+"Cl",
+"OI"
+],
+"conditions": "hydrolysis",
+"arrows": [],
+"caption": "Hydrolysis of ICl to give HCl and HOI"
+},
+"Group 16 (chalcogens) configuration is ns² np⁴; Oxygen has lowest Electron Gain Enthalpy due to repulsion.": {
+"family": "grouptrend",
+"property": "egain",
+"group": "16",
+"caption": "Electron gain enthalpy trend in Group 16 chalcogens"
+},
+"Electronegativity is highest for Oxygen (3.5) after Fluorine, decreasing sharply down to Polonium.": {
+"family": "grouptrend",
+"property": "EN",
+"group": "16",
+"caption": "Electronegativity trend from Oxygen to Polonium"
+},
+"F-F bond dissociation enthalpy is lower than Cl-Cl because of large lone pair repulsions.": {
+"family": "grouptrend",
+"property": "bde",
+"group": "17",
+"caption": "Bond dissociation enthalpy anomaly: Cl-Cl > F-F"
+},
+"White Phosphorus: P₄ tetrahedral structure, highly reactive, poisonous, insoluble in water, glows in dark.": {
+"family": "skeletal",
+"smiles": "P12P3P1P23",
+"name": "White Phosphorus (P4)",
+"caption": "Tetrahedral structure of white phosphorus molecule"
+},
+"Red Phosphorus: Polymeric chain of P₄ tetrahedra, non-poisonous, stable, does not show chemiluminescence.": {
+"family": "skeletal",
+"smiles": "P-P-P-P",
+"name": "Red Phosphorus fragment",
+"caption": "Polymeric chain fragment of red phosphorus"
+},
+"Phosphine properties: Colorless gas, rotten fish smell, highly poisonous; acts as a weak Lewis base.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 1,
+"A": "P",
+"X": "H",
+"formula": "PH3",
+"caption": "Pyramidal structure of phosphine with lone pair"
+},
+"Atomic radius anomaly: Gallium (135pm) is smaller than Aluminium (143pm) due to poor d-electron shielding.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Radius (pm)",
+"min": 0,
+"max": 160
+},
+"bars": [
+{
+"x": 1,
+"y": 143,
+"label": "Al"
+},
+{
+"x": 2,
+"y": 135,
+"label": "Ga"
+}
+]
+},
+"Ionization enthalpy doesn't decrease smoothly; Ga and Tl show discontinuities from poor d/f orbital shielding.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "IE1 (kJ/mol)",
+"min": 500,
+"max": 900
+},
+"bars": [
+{
+"x": 1,
+"y": 801,
+"label": "B"
+},
+{
+"x": 2,
+"y": 577,
+"label": "Al"
+},
+{
+"x": 3,
+"y": 579,
+"label": "Ga"
+},
+{
+"x": 4,
+"y": 558,
+"label": "In"
+},
+{
+"x": 5,
+"y": 589,
+"label": "Tl"
+}
+]
+},
+"Group 14 configuration is ns² np²; covalent radius increases sharply C-Si, then slowly Si-Pb.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "Radius (pm)",
+"min": 0,
+"max": 160
+},
+"bars": [
+{
+"x": 1,
+"y": 77,
+"label": "C"
+},
+{
+"x": 2,
+"y": 118,
+"label": "Si"
+},
+{
+"x": 3,
+"y": 122,
+"label": "Ge"
+},
+{
+"x": 4,
+"y": 140,
+"label": "Sn"
+},
+{
+"x": 5,
+"y": 146,
+"label": "Pb"
+}
+]
+},
+"Atomic radius increase is large N to P, but small As to Bi due to d/f-electrons.": {
+"family": "grouptrend",
+"property": "radius",
+"group": "15"
+},
+"Purest dinitrogen is prepared by the thermal decomposition of sodium or barium azides.": {
+"family": "scheme",
+"reactants": [
+"[Ba+2].[N-]=[N+]=[N-].[N-]=[N+]=[N-]"
+],
+"products": [
+"[Ba]",
+"N#N"
+],
+"conditions": "Δ"
+},
+"At high temperatures, dinitrogen reacts with metals to form ionic nitrides like Li₃N and Mg₃N₂.": {
+"family": "scheme",
+"reactants": [
+"[Li]",
+"N#N"
+],
+"products": [
+"[Li+].[Li+].[Li+].[N-3]"
+]
+},
+"Boric acid is a weak monobasic Lewis acid; it accepts OH⁻ from water, releasing H⁺.": {
+"family": "scheme",
+"reactants": [
+"OB(O)O",
+"O"
+],
+"products": [
+"[B-](O)(O)(O)O",
+"[H+]"
+]
+},
+"N₂O₅ is a colorous acidic solid prepared by dehydrating Nitric Acid with Phosphorus Pentoxide.": {
+"family": "scheme",
+"reactants": [
+"O=[N+]([O-])O",
+"O=P12OP3(=O)OP(=O)(O1)OP(=O)(O2)O3"
+],
+"products": [
+"O=[N+]([O-])O[N+](=O)[O-]",
+"OP(O)(O)O"
+]
+},
+"Ostwald process: Ammonia is catalytically oxidized by atmospheric oxygen over Pt/Rh gauge to NO.": {
+"family": "scheme",
+"reactants": [
+"N",
+"O=O"
+],
+"products": [
+"[N]=O",
+"O"
+],
+"conditions": "Pt/Rh gauge, 500K"
+},
+"Phosphine preparation: White phosphorus heated with concentrated NaOH solution in an inert atmosphere.": {
+"family": "scheme",
+"reactants": [
+"P12P3P1P23",
+"[OH-]",
+"O"
+],
+"products": [
+"P",
+"[O-]P(=O)O"
+]
+},
+"Oxoacid basicity depends on P-OH bonds: H₃PO₂ (monobasic), H₃PO₃ (dibasic), H₃PO₄ (tribasic).": {
+"family": "oxoacid",
+"acid": "H₃PO₃"
+},
+"P-H bonds (not P-OH) are responsible for strong reducing properties in acids like H₃PO₂.": {
+"family": "oxoacid",
+"acid": "H₃PO₂"
+},
+"Orthophosphorous acid (H₃PO₃) disproportionates on heating to orthophosphoric acid (H₃PO₄) and phosphine (PH₃).": {
+"family": "scheme",
+"reactants": [
+"OP(O)(O)O"
+],
+"products": [
+"OP(O)(O)O",
+"P"
+],
+"conditions": "Δ"
+},
+"Acidic oxides (e.g., SO₂, CO₂) combine with water to form acids; non-metal oxides are generally acidic.": {
+"family": "scheme",
+"reactants": [
+"O=S=O",
+"O"
+],
+"products": [
+"OS(=O)O"
+]
+},
+"Basic oxides (e.g., Na₂O, CaO) form bases with water; generally formed by metals.": {
+"family": "scheme",
+"reactants": [
+"[Na+].[Na+].[O-2]",
+"O"
+],
+"products": [
+"[Na+].[OH-]"
+]
+},
+"Ozone (O₃) is prepared by passing silent electrical discharge through oxygen (endothermic process).": {
+"family": "scheme",
+"reactants": [
+"O=O"
+],
+"products": [
+"[O-][O+]=O"
+],
+"conditions": "Silent Discharge"
+},
+"Ozone is a powerful oxidizer; it oxidizes PbS to PbSO₄ and I⁻ to I₂.": {
+"family": "scheme",
+"reactants": [
+"[Pb+2].[S-2]",
+"[O-][O+]=O"
+],
+"products": [
+"[Pb+2].[O-]S(=O)(=O)[O-]",
+"O=O"
+]
+},
+"H₂SO₄ is a moderately strong oxidizing agent; it oxidizes metals like Cu to CuSO₄.": {
+"family": "scheme",
+"reactants": [
+"[Cu]",
+"OS(=O)(=O)O"
+],
+"products": [
+"[Cu+2].[O-]S(=O)(=O)[O-]",
+"O=S=O",
+"O"
+]
+},
+"Chlorine preparation: Deacon's process oxidizes HCl gas with oxygen using CuCl₂ catalyst.": {
+"family": "scheme",
+"reactants": [
+"Cl",
+"O=O"
+],
+"products": [
+"ClCl",
+"O"
+],
+"conditions": "CuCl2, 723K"
+},
+"Aqua regia (3 HCl : 1 HNO₃) dissolves gold and platinum by forming chlorometallate complexes.": {
+"family": "scheme",
+"reactants": [
+"[Au]",
+"Cl",
+"O=[N+]([O-])O"
+],
+"products": [
+"[Au+3].[Cl-].[Cl-].[Cl-].[Cl-]",
+"[N]=O",
+"O"
+]
+},
+"HCl reacts with iron to form FeCl₂ (not FeCl₃) as liberated H₂ prevents oxidation.": {
+"family": "scheme",
+"reactants": [
+"[Fe]",
+"Cl"
+],
+"products": [
+"[Fe+2].[Cl-].[Cl-]",
+"[H][H]"
+]
+},
+"Interhalogens (XX') are covalent, diamagnetic, and generally more reactive than halogens (except F₂).": {
+"family": "vsepr",
+"bp": 3,
+"lp": 2,
+"A": "Cl",
+"X": "F",
+"formula": "ClF₃"
+},
+"Noble gases have ns² np⁶ (He: 1s²) configuration; closed shells result in chemical inertness.": {
+"family": "grouptrend",
+"property": "IE1",
+"group": "18",
+"caption": "Trend of First Ionization Enthalpy in Group 18"
+},
+"Oxidation state +5 stability decreases down Group 15; Bi(V) is a strong oxidizing agent.": {
+"family": "graph",
+"x": {
+"label": "Period",
+"min": 0,
+"max": 7
+},
+"y": {
+"label": "Stability Index",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "exp(3-x)",
+"label": "Stability of +5 state"
+}
+],
+"caption": "Stability of +5 oxidation state in Group 15"
+},
+"Lewis acid strength: Trihalides of Group 13 are electron deficient; BF₃ reacts easily with NH₃.": {
+"family": "skeletal",
+"smiles": "F[B-](F)(F)[NH3+]",
+"caption": "Lewis acid-base adduct of BF3 and NH3"
+},
+"Sulphur dioxide (SO₂) is angular; resonance between two canonical forms; used for bleaching and refining.": {
+"family": "skeletal",
+"resonance": [
+"O=S=O",
+"O=[S+][O-]",
+"[O-][S+]=O"
+],
+"caption": "Resonance structures of the angular SO₂ molecule"
+},
+"Sulphurous acid (H₂SO₃) and Sulphuric acid (H₂SO₄) are common; S-S bonds exist in thiosulphuric acid.": {
+"family": "oxoacid",
+"acid": "H₂SO₃",
+"caption": "Structure of sulphurous acid (H₂SO₃)"
+}
+},
+"report": {
+"template_planned": 19,
+"spec_written": 7,
+"code_ok": 4,
+"judged_ok": 2,
+"ideas": 38,
+"template_coverage_after": 0.053,
+"memo_reused": 54,
+"memo_skipped_failed": 38
+},
+"why": {
+"Peroxodisulphuric acid (H₂S₂O₈, Marshall's acid) contains a peroxide linkage (O-O) between two S atoms.": "Shows H3PO3 instead of peroxodisulphuric acid (Marshall's acid).",
+"Pyrosulphuric acid (H₂S₂O₇, Oleum) is formed by dissolving SO₃ in concentrated sulphuric acid.": "Shows H3PO3 instead of pyrosulphuric acid (Oleum)."
+},
+"figplan": {
+"Group 13 configuration is ns² np¹; Ga and In include filled d¹⁰, Tl has f¹⁴ d¹⁰.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68734/index.cnxml",
+"Atomic radius anomaly: Gallium (135pm) is smaller than Aluminium (143pm) due to poor d-electron shielding.": "graph",
+"Ionization enthalpy doesn't decrease smoothly; Ga and Tl show discontinuities from poor d/f orbital shielding.": "graph",
+"Group 14 configuration is ns² np²; covalent radius increases sharply C-Si, then slowly Si-Pb.": "graph",
+"Ionization enthalpy: G14 is higher than G13; slight increase Sn to Pb from 4f shielding.": "concept",
+"Electronegativity: G14 elements (Si to Pb) have nearly identical values (~1.8) due to size discrepancies.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68738/index.cnxml",
+"Group 15 configuration ns² np³ features extra stability due to exactly half-filled p-orbital subshells.": "grouptrend",
+"Atomic radius increase is large N to P, but small As to Bi due to d/f-electrons.": "grouptrend",
+"Ionization enthalpy of G15 is significantly higher than G14 because of the stable half-filled configuration.": "ptrend",
+"Metallic character increases down the group; Nitrogen/Phosphorus are non-metals, Arsenic/Antimony metalloids, Bismuth a metal.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68695/index.cnxml",
+"Group 16 (chalcogens) configuration is ns² np⁴; Oxygen has lowest Electron Gain Enthalpy due to repulsion.": "grouptrend",
+"Ionization enthalpy decreases down the group; Oxygen's value is lower than Nitrogen's due to p-electron repulsion.": "ptrend",
+"Electronegativity is highest for Oxygen (3.5) after Fluorine, decreasing sharply down to Polonium.": "grouptrend",
+"Halogen configuration ns² np⁵; high electronegativity and most negative electron gain enthalpy in respective periods.": "grouptrend",
+"Electron gain enthalpy: Chlorine is more negative than Fluorine due to less inter-electronic repulsion.": "ptrend",
+"F-F bond dissociation enthalpy is lower than Cl-Cl because of large lone pair repulsions.": "grouptrend",
+"Color of halogens arises from absorption of visible light, causing excitation of outer electrons.": "photo:halogen jars",
+"Noble gases have ns² np⁶ (He: 1s²) configuration; closed shells result in chemical inertness.": "grouptrend",
+"Noble gases exhibit very high ionization enthalpies and large positive electron gain enthalpies.": "ptrend",
+"Low melting/boiling points result from weak dispersion forces; Helium has the lowest boiling point (4.2K).": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68761/index.cnxml",
+"Atomic radii (van der Waals) increase down the group as new shells are added.": "ptrend",
+"Inert pair effect: Stability of lower oxidation states (+1 G13, +2 G14) increases down groups.": "graph",
+"Maximum covalence: Second period elements limited to four; heavier elements expand octet using d-orbitals.": "skeletal",
+"Metallic character increases down a group and decreases across a period towards the halogens.": "web:https://chem.libretexts.org/Courses/Modesto_Junior_College/Chemistry_142%3A_Pre-General_Chemistry_(Brzezinski)/04%3A_Atoms_and_Elements/4.06%3A_Periodic_Trends-_Atomic_Radius/4.6.02%3A_Metallic_and_Nonmetallic_Character",
+"Oxidation state +5 stability decreases down Group 15; Bi(V) is a strong oxidizing agent.": "graph",
+"First elements form pπ-pπ multiple bonds; heavier elements (P, Si, S) cannot overlap effectively.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68744/index.cnxml",
+"Nitrogen exists as N≡N gas; phosphorus and heavier congeners form P-P single bonds in solids.": "concept",
+"Small size and high electronegativity of N, O, F enable strong intermolecular hydrogen bonding.": "concept",
+"Anomalous behavior arises from small size, high ionization enthalpy, and absence of valence d-orbitals.": "concept",
+"Lewis acid strength: Trihalides of Group 13 are electron deficient; BF₃ reacts easily with NH₃.": "skeletal",
+"Boron covalence is limited to four; Al can reach six in [Al(H₂O)₆]³⁺ using d-orbitals.": "concept",
+"Aluminium chloride exists as a dimer (Al₂Cl₆) through halogen bridging to complete octets.": "web:https://commons.wikimedia.org/wiki/File:Aluminium-trichloride-dimer-3D-balls.png",
+"Dinitrogen is chemically inert at room temperature due to its extremely high bond enthalpy.": "photo:liquid nitrogen",
+"Purest dinitrogen is prepared by the thermal decomposition of sodium or barium azides.": "scheme",
+"At high temperatures, dinitrogen reacts with metals to form ionic nitrides like Li₃N and Mg₃N₂.": "scheme",
+"Borax bead test: Heating borax with transition metal oxides forms characteristic colored metaborate beads.": "photo:borax bead test",
+"Boric acid is a weak monobasic Lewis acid; it accepts OH⁻ from water, releasing H⁺.": "scheme",
+"Diborane (B₂H₆) contains two 3-center-2-electron bridge bonds (banana bonds) and four terminal 2c-2e bonds.": "web:https://commons.wikimedia.org/wiki/File:Lipscomb_diborane_b2h6_atomic_diagram.png",
+"Boron-10 isotope has high neutron absorption cross-section; used as control rods in nuclear reactors.": "photo:nuclear reactor",
+"Aluminium's high electrical conductivity-to-weight ratio makes it ideal for long-distance power transmission cables.": "photo:power lines",
+"Boron fibers are used in bullet-proof vests and advanced composite materials for aircraft.": "web:https://commons.wikimedia.org/wiki/File:An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg",
+"Nitrogen oxides: N₂O and NO are neutral; N₂O₃, NO₂, N₂O₄, N₂O₅ are acidic.": "concept",
+"Nitrogen dioxide (NO₂) dimerizes to N₂O₄ to pair its odd valence electron, becoming colorless.": "skeletal",
+"N₂O₅ is a colorous acidic solid prepared by dehydrating Nitric Acid with Phosphorus Pentoxide.": "scheme",
+"Ostwald process: Ammonia is catalytically oxidized by atmospheric oxygen over Pt/Rh gauge to NO.": "scheme",
+"Nitric acid oxidizes metals: Dilute HNO₃ with Cu yields NO; concentrated HNO₃ yields NO₂.": "concept",
+"Brown ring test: Fe²⁺ reduces nitrate to NO, forming the brown complex [Fe(H₂O)₅(NO)]²⁺.": "concept",
+"White Phosphorus: P₄ tetrahedral structure, highly reactive, poisonous, insoluble in water, glows in dark.": "skeletal",
+"Red Phosphorus: Polymeric chain of P₄ tetrahedra, non-poisonous, stable, does not show chemiluminescence.": "skeletal",
+"Black Phosphorus: Alpha and Beta forms; the most stable and least reactive phosphorus allotropes.": "web:https://commons.wikimedia.org/wiki/File:Black_phosphorus.png",
+"Diamond: Each carbon is sp³ hybridized; 3D network of covalent bonds makes it extremely hard.": "web:https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_A_Molecular_Approach_(Tro)/12%3A_Solids_and_Modern_Materials/12.06%3A_Network_Covalent_Atomic_Solids-_Carbon_and_Silicates",
+"Graphite: sp² hybridized; layered structure held by van der Waals forces; conducts electricity via delocalized electrons.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68770/index.cnxml",
+"Fullerenes: Prepared by heating graphite in electric arc; C₆₀ (Buckminsterfullerene) has 20 hexagons and 12 pentagons.": "concept",
+"Phosphine preparation: White phosphorus heated with concentrated NaOH solution in an inert atmosphere.": "scheme",
+"Phosphine properties: Colorless gas, rotten fish smell, highly poisonous; acts as a weak Lewis base.": "vsepr",
+"Holme's signals: Uses spontaneous combustion of PH₃ and C₂H₂ from calcium phosphide and carbide.": "concept",
+"Carbon monoxide: Powerful reducing agent; forms 300x more stable complex with hemoglobin than oxygen.": "concept",
+"Carbon dioxide: sp hybridized, linear, no dipole moment; solid form is 'dry ice' refrigerant.": "skeletal",
+"Producer gas (CO + N₂) and Water gas (CO + H₂) are vital industrial fuels.": "concept",
+"PCl₃ has a pyramidal shape (sp³); hydrolyses in moisture to give fumes of HCl.": "skeletal",
+"PCl₅ gas: Trigonal bipyramidal; axial bonds are longer than equatorial bonds due to higher repulsion.": "skeletal",
+"In solid state, PCl₅ exists as [PCl₄]⁺ [PCl₆]⁻ containing tetrahedral and octahedral ions.": "skeletal",
+"Oxoacid basicity depends on P-OH bonds: H₃PO₂ (monobasic), H₃PO₃ (dibasic), H₃PO₄ (tribasic).": "oxoacid",
+"P-H bonds (not P-OH) are responsible for strong reducing properties in acids like H₃PO₂.": "oxoacid",
+"Orthophosphorous acid (H₃PO₃) disproportionates on heating to orthophosphoric acid (H₃PO₄) and phosphine (PH₃).": "scheme",
+"Dioxygen preparation: Thermal decomposition of oxygen-rich salts (KClO₃, KNO₃) or oxides (Ag₂O, PbO₂).": "concept",
+"Dioxygen is paramagnetic despite even electrons; bond dissociation enthalpy is high (493.4 kJ/mol).": "concept",
+"Electrolysis of water produces hydrogen at the cathode and oxygen at the anode.": "apparatus",
+"Acidic oxides (e.g., SO₂, CO₂) combine with water to form acids; non-metal oxides are generally acidic.": "scheme",
+"Basic oxides (e.g., Na₂O, CaO) form bases with water; generally formed by metals.": "scheme",
+"Amphoteric oxides (e.g., Al₂O₃) react with both acids and alkalies; neutral oxides (CO, NO) neither.": "oxides",
+"Ozone (O₃) is prepared by passing silent electrical discharge through oxygen (endothermic process).": "scheme",
+"Ozone is a powerful oxidizer; it oxidizes PbS to PbSO₄ and I⁻ to I₂.": "scheme",
+"Ozone molecule is angular with identical O-O bond lengths (128 pm), a resonance hybrid.": "skeletal",
+"Sulphur allotropes: Rhombic (yellow, stable at 298K) and Monoclinic; transition temperature is 369K.": "skeletal",
+"In vapor state (~1000 K), Sulphur exists as paramagnetic S₂ molecules like O₂.": "concept",
+"Sulphur dioxide (SO₂) is angular; resonance between two canonical forms; used for bleaching and refining.": "skeletal",
+"Sulphurous acid (H₂SO₃) and Sulphuric acid (H₂SO₄) are common; S-S bonds exist in thiosulphuric acid.": "oxoacid",
+"Peroxodisulphuric acid (H₂S₂O₈, Marshall's acid) contains a peroxide linkage (O-O) between two S atoms.": "concept",
+"Pyrosulphuric acid (H₂S₂O₇, Oleum) is formed by dissolving SO₃ in concentrated sulphuric acid.": "concept",
+"Contact Process: Catalytic oxidation of SO₂ to SO₃ using V₂O₅ is the key industrial step.": "scheme",
+"Concentrated H₂SO₄ is a strong dehydrating agent; it chars carbohydrates by removing water molecules.": "photo:charred sugar",
+"H₂SO₄ is a moderately strong oxidizing agent; it oxidizes metals like Cu to CuSO₄.": "scheme",
+"Chlorine preparation: Deacon's process oxidizes HCl gas with oxygen using CuCl₂ catalyst.": "scheme",
+"Reaction with alkali: Cold/dilute gives NaClO; hot/concentrated gives NaClO₃ (sodium chlorate).": "scheme",
+"Chlorine's permanent bleaching action is due to oxidation of colored substances by nascent oxygen.": "concept",
+"HCl preparation: Heating sodium chloride with concentrated sulphuric acid at 420K.": "scheme",
+"Aqua regia (3 HCl : 1 HNO₃) dissolves gold and platinum by forming chlorometallate complexes.": "scheme",
+"HCl reacts with iron to form FeCl₂ (not FeCl₃) as liberated H₂ prevents oxidation.": "scheme",
+"Interhalogens (XX') are covalent, diamagnetic, and generally more reactive than halogens (except F₂).": "vsepr",
+"Interhalogen geometry: ClF₃ is T-shaped, BrF₅ is square pyramidal, IF₇ is pentagonal bipyramidal.": "vsepr",
+"Hydrolysis of XX'ₙ yields halide ion (smaller X') and oxyhalide anion (larger X).": "scheme"
+},
+"sp_tried": {
+"Valence configuration ns2 np3 with half-filled p-orbitals provides extra stability and higher ionization enthalpy.": "92e8650e28",
+"Fluorine exhibits only -1 oxidation state; other halogens show +1, +3, +5, and +7.": "92e8650e28",
+"Boiling points are exceptionally low (He: 4.2 K) because interatomic forces are only weak dispersion forces.": "92e8650e28",
+"Bartlett prepared Xe+PtF6- after noticing Xe and O2 have nearly identical first ionization enthalpies.": "92e8650e28",
+"Metallic character increases down p-block groups as ionization enthalpy decreases and atomic size increases.": "92e8650e28",
+"Max covalence of second period elements is 4; heavier elements exceed this using vacant d-orbitals.": "92e8650e28",
+"First elements (N, O, F) differ due to small size, high electronegativity, and absence of d-orbitals.": "92e8650e28",
+"Aluminium chloride exists as a dimer (Al2Cl6) with halogen bridges to achieve octet completion.": "92e8650e28",
+"Dinitrogen is chemically inert at room temperature due to the extremely high bond enthalpy of N triple bond N.": "92e8650e28",
+"Very pure dinitrogen is obtained by the thermal decomposition of sodium or barium azide.": "92e8650e28",
+"Borax bead test: Heating transition metals with borax forms colored metaborates (e.g., Blue for Cobalt).": "92e8650e28",
+"Diborane (B2H6) contains four terminal 2c-2e bonds and two bridging 3c-2e B-H-B 'banana bonds'.": "92e8650e28",
+"Boron-10 isotope has a high neutron-absorbing capacity; metal borides are used as nuclear reactor control rods.": "92e8650e28",
+"Borax and boric acid are crucial in manufacturing heat-resistant glasses (Pyrex) and glass-wool.": "92e8650e28",
+"Aluminium’s electrical conductivity is twice that of copper per unit weight, making it ideal for cables.": "92e8650e28",
+"N2O and NO are neutral oxides; N2O3, NO2, N2O4, and N2O5 are acidic.": "92e8650e28",
+"Ostwald process: NH3 is catalytically oxidized to NO, then NO2, which dissolves in water to form HNO3.": "92e8650e28",
+"Dilute HNO3 with Copper yields Nitric Oxide (NO); concentrated HNO3 with Copper yields Nitrogen Dioxide (NO2).": "92e8650e28",
+"Brown ring test: Fe2+ reduces nitrate to NO, forming the brown complex [Fe(H2O)5(NO)]2+.": "92e8650e28",
+"Red phosphorus: polymeric chains of P4 tetrahedra; less reactive, non-poisonous, and does not glow.": "92e8650e28",
+"Black phosphorus: alpha and beta forms are the most thermodynamically stable allotropes of phosphorus.": "92e8650e28",
+"Diamond: sp3 hybridized carbon atoms form a rigid 3D network, making it the hardest substance.": "92e8650e28",
+"Graphite: sp2 hybridized layers held by van der Waals forces; mobile electrons allow electrical conductivity.": "92e8650e28",
+"Fullerenes (C60): soccer-ball shaped molecules with 20 hexagons and 12 pentagons; only pure form of carbon.": "92e8650e28",
+"Phosphine prep: White phosphorus heated with concentrated NaOH in an inert atmosphere of CO2.": "92e8650e28",
+"Holme's signals use the spontaneous combustion of phosphine and acetylene to produce marine signals.": "92e8650e28",
+"Silica (SiO2) is a 3D network covalent solid; each silicon is tetrahedrally coordinated to four oxygens.": "92e8650e28",
+"Orthophosphorous acid (H3PO3) is dibasic and disproportionates on heating into H3PO4 and PH3.": "92e8650e28",
+"Dioxygen prep: Thermal decomposition of oxygen-rich salts (KClO3) or catalytic decomposition of H2O2.": "92e8650e28",
+"Industrial dioxygen is obtained via fractional distillation of liquefied air after removing CO2 and water.": "92e8650e28",
+"O2 is paramagnetic (two unpaired electrons), which is uniquely explained by Molecular Orbital Theory.": "92e8650e28",
+"Oxides are acidic (non-metals, e.g., SO2), basic (metals, e.g., CaO), or neutral (CO, NO, N2O).": "92e8650e28",
+"High oxidation state transition metal oxides (e.g., Mn2O7, CrO3) exhibit acidic character.": "92e8650e28",
+"Ozone prep: Passing dry oxygen through a silent electrical discharge to prevent endothermic decomposition.": "92e8650e28",
+"Ozone is a powerful oxidizer; it liberates nascent oxygen, oxidizing PbS to PbSO4 and I- to I2.": "92e8650e28",
+"NO from supersonic jets and Freons (CFCs) deplete the ozone layer by catalytic reactions.": "92e8650e28",
+"Sulphur dioxide is an angular molecule (119.5 degrees) and acts as a resonance hybrid.": "92e8650e28",
+"SO2 acts as a reducing agent in moist conditions, decoloring acidified KMnO4 (test for SO2).": "92e8650e28",
+"SO2 reacts with NaOH to form sodium sulphite, then sodium hydrogen sulphite (similar to CO2).": "92e8650e28",
+"Sulphuric acid is a strong dibasic acid; Ka1 is very large while Ka2 is much smaller.": "92e8650e28",
+"Deacon's Process: Chlorine is manufactured by oxidation of HCl gas with oxygen using CuCl2 catalyst.": "92e8650e28",
+"Cl2 + Cold dilute NaOH yields NaOCl; Cl2 + Hot concentrated NaOH yields NaClO3.": "92e8650e28",
+"Chlorine bleaching is permanent and occurs via oxidation; it requires moisture to produce nascent oxygen.": "92e8650e28",
+"Aqua regia (3 HCl : 1 HNO3) dissolves noble metals (Au, Pt) by forming soluble chloro-complexes.": "92e8650e28",
+"Hydrolysis of XX' always yields halide of smaller halogen and oxohalite of larger halogen.": "92e8650e28",
+"Group 13 configuration is ns² np¹; Ga and In include filled d¹⁰, Tl has f¹⁴ d¹⁰.": "ab50fc3a1d",
+"Ionization enthalpy: G14 is higher than G13; slight increase Sn to Pb from 4f shielding.": "ab50fc3a1d",
+"Electronegativity: G14 elements (Si to Pb) have nearly identical values (~1.8) due to size discrepancies.": "ab50fc3a1d",
+"Metallic character increases down the group; Nitrogen/Phosphorus are non-metals, Arsenic/Antimony metalloids, Bismuth a metal.": "ab50fc3a1d",
+"Color of halogens arises from absorption of visible light, causing excitation of outer electrons.": "ab50fc3a1d",
+"Low melting/boiling points result from weak dispersion forces; Helium has the lowest boiling point (4.2K).": "ab50fc3a1d",
+"Metallic character increases down a group and decreases across a period towards the halogens.": "ab50fc3a1d",
+"First elements form pπ-pπ multiple bonds; heavier elements (P, Si, S) cannot overlap effectively.": "ab50fc3a1d",
+"Nitrogen exists as N≡N gas; phosphorus and heavier congeners form P-P single bonds in solids.": "ab50fc3a1d",
+"Small size and high electronegativity of N, O, F enable strong intermolecular hydrogen bonding.": "ab50fc3a1d",
+"Anomalous behavior arises from small size, high ionization enthalpy, and absence of valence d-orbitals.": "ab50fc3a1d",
+"Boron covalence is limited to four; Al can reach six in [Al(H₂O)₆]³⁺ using d-orbitals.": "ab50fc3a1d",
+"Aluminium chloride exists as a dimer (Al₂Cl₆) through halogen bridging to complete octets.": "ab50fc3a1d",
+"Dinitrogen is chemically inert at room temperature due to its extremely high bond enthalpy.": "ab50fc3a1d",
+"Borax bead test: Heating borax with transition metal oxides forms characteristic colored metaborate beads.": "ab50fc3a1d",
+"Diborane (B₂H₆) contains two 3-center-2-electron bridge bonds (banana bonds) and four terminal 2c-2e bonds.": "ab50fc3a1d",
+"Boron-10 isotope has high neutron absorption cross-section; used as control rods in nuclear reactors.": "ab50fc3a1d",
+"Aluminium's high electrical conductivity-to-weight ratio makes it ideal for long-distance power transmission cables.": "ab50fc3a1d",
+"Boron fibers are used in bullet-proof vests and advanced composite materials for aircraft.": "ab50fc3a1d",
+"Nitrogen oxides: N₂O and NO are neutral; N₂O₃, NO₂, N₂O₄, N₂O₅ are acidic.": "ab50fc3a1d",
+"Nitric acid oxidizes metals: Dilute HNO₃ with Cu yields NO; concentrated HNO₃ yields NO₂.": "ab50fc3a1d",
+"Brown ring test: Fe²⁺ reduces nitrate to NO, forming the brown complex [Fe(H₂O)₅(NO)]²⁺.": "ab50fc3a1d",
+"Black Phosphorus: Alpha and Beta forms; the most stable and least reactive phosphorus allotropes.": "ab50fc3a1d",
+"Diamond: Each carbon is sp³ hybridized; 3D network of covalent bonds makes it extremely hard.": "ab50fc3a1d",
+"Graphite: sp² hybridized; layered structure held by van der Waals forces; conducts electricity via delocalized electrons.": "ab50fc3a1d",
+"Fullerenes: Prepared by heating graphite in electric arc; C₆₀ (Buckminsterfullerene) has 20 hexagons and 12 pentagons.": "ab50fc3a1d",
+"Holme's signals: Uses spontaneous combustion of PH₃ and C₂H₂ from calcium phosphide and carbide.": "ab50fc3a1d",
+"Carbon monoxide: Powerful reducing agent; forms 300x more stable complex with hemoglobin than oxygen.": "ab50fc3a1d",
+"Producer gas (CO + N₂) and Water gas (CO + H₂) are vital industrial fuels.": "ab50fc3a1d",
+"Dioxygen preparation: Thermal decomposition of oxygen-rich salts (KClO₃, KNO₃) or oxides (Ag₂O, PbO₂).": "ab50fc3a1d",
+"Dioxygen is paramagnetic despite even electrons; bond dissociation enthalpy is high (493.4 kJ/mol).": "ab50fc3a1d",
+"In vapor state (~1000 K), Sulphur exists as paramagnetic S₂ molecules like O₂.": "ab50fc3a1d",
+"Peroxodisulphuric acid (H₂S₂O₈, Marshall's acid) contains a peroxide linkage (O-O) between two S atoms.": "ab50fc3a1d",
+"Pyrosulphuric acid (H₂S₂O₇, Oleum) is formed by dissolving SO₃ in concentrated sulphuric acid.": "ab50fc3a1d",
+"Concentrated H₂SO₄ is a strong dehydrating agent; it chars carbohydrates by removing water molecules.": "ab50fc3a1d",
+"Chlorine's permanent bleaching action is due to oxidation of colored substances by nascent oxygen.": "ab50fc3a1d"
+},
+"famkey": "ab50fc3a1d",
+"web": {
+"Group 13 configuration is ns² np¹; Ga and In include filled d¹⁰, Tl has f¹⁴ d¹⁰.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68734/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_06_04_Ptableconf.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_06_04_Ptableconf.jpg",
+"title": "Electronic Structure of Atoms (Electron Configurations). This version of the periodic table shows the outer-shell electron configuration of each element. Note t",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Ionization enthalpy: G14 is higher than G13; slight increase Sn to Pb from 4f shielding.": null,
+"Electronegativity: G14 elements (Si to Pb) have nearly identical values (~1.8) due to size discrepancies.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68738/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_07_02_ENTable.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_07_02_ENTable.jpg",
+"title": "Covalent Bonding. The electronegativity values derived by Pauling follow predictable periodic trends, with the higher electronegativities toward the upper right",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Metallic character increases down the group; Nitrogen/Phosphorus are non-metals, Arsenic/Antimony metalloids, Bismuth a metal.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68695/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_02_05_PerTable1.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_02_05_PerTable1.jpg",
+"title": "The Periodic Table. Elements in the periodic table are organized according to their properties. The Periodic Table of Elements is shown. The 18 columns are labe",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Color of halogens arises from absorption of visible light, causing excitation of outer electrons.": null,
+"Low melting/boiling points result from weak dispersion forces; Helium has the lowest boiling point (4.2K).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68761/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_01_DispForces.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_01_DispForces.jpg",
+"title": "Intermolecular Forces. Dispersion forces result from the formation of temporary dipoles, as illustrated here for two nonpolar diatomic molecules. Two pairs of m",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Metallic character increases down a group and decreases across a period towards the halogens.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/Modesto_Junior_College/Chemistry_142%3A_Pre-General_Chemistry_(Brzezinski)/04%3A_Atoms_and_Elements/4.06%3A_Periodic_Trends-_Atomic_Radius/4.6.02%3A_Metallic_and_Nonmetallic_Character",
+"licence": "Public Domain",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/78171/CK12_Screenshot_6-21-2.png?revision=1&amp;size=bestfit&amp;width=504&amp;height=296",
+"big": "https://chem.libretexts.org/@api/deki/files/78171/CK12_Screenshot_6-21-2.png?revision=1&amp;size=bestfit&amp;width=504&amp;height=296",
+"title": "4.6.02%3A_Metallic_and_Nonmetallic_Character",
+"blob": null,
+"tier": 1,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/78171/CK12_Screenshot_6-21-2.png?revision=1&amp;size=bestfit&amp;width=504&amp;height=296",
+"total": 8.8
+},
+"First elements form pπ-pπ multiple bonds; heavier elements (P, Si, S) cannot overlap effectively.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68744/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_01_pi.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_01_pi.jpg",
+"title": "Valence Bond Theory. Pi (π) bonds form from the side-by-side overlap of two p orbitals. The dots indicate the location of the nuclei. Two peanut-shaped orbitals",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Nitrogen exists as N≡N gas; phosphorus and heavier congeners form P-P single bonds in solids.": null,
+"Small size and high electronegativity of N, O, F enable strong intermolecular hydrogen bonding.": null,
+"Anomalous behavior arises from small size, high ionization enthalpy, and absence of valence d-orbitals.": null,
+"Boron covalence is limited to four; Al can reach six in [Al(H₂O)₆]³⁺ using d-orbitals.": null,
+"Aluminium chloride exists as a dimer (Al₂Cl₆) through halogen bridging to complete octets.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Aluminium-trichloride-dimer-3D-balls.png",
+"licence": "Public domain",
+"author": "Benjah-bmm27",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Aluminium-trichloride-dimer-3D-balls.png/330px-Aluminium-trichloride-dimer-3D-balls.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Aluminium-trichloride-dimer-3D-balls.png",
+"title": "Aluminium chloride: Aluminium-trichloride-dimer-3D-balls.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Dinitrogen is chemically inert at room temperature due to its extremely high bond enthalpy.": null,
+"Borax bead test: Heating borax with transition metal oxides forms characteristic colored metaborate beads.": null,
+"Diborane (B₂H₆) contains two 3-center-2-electron bridge bonds (banana bonds) and four terminal 2c-2e bonds.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Lipscomb_diborane_b2h6_atomic_diagram.png",
+"licence": "Public domain",
+"author": "William N. Lipscomb, Jr.",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lipscomb_diborane_b2h6_atomic_diagram.png/330px-Lipscomb_diborane_b2h6_atomic_diagram.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/90/Lipscomb_diborane_b2h6_atomic_diagram.png",
+"title": "Lipscomb_diborane_b2h6_atomic_diagram.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Boron fibers are used in bullet-proof vests and advanced composite materials for aircraft.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg",
+"licence": "CC BY 4.0",
+"author": "Dr Anatoly",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg/330px-An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/95/An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg",
+"title": "An_electron_micrograph_of_the_fibers_obtained_from_the_tailings_industrial_processing_of_boron.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Nitrogen oxides: N₂O and NO are neutral; N₂O₃, NO₂, N₂O₄, N₂O₅ are acidic.": null,
+"Nitric acid oxidizes metals: Dilute HNO₃ with Cu yields NO; concentrated HNO₃ yields NO₂.": null,
+"Brown ring test: Fe²⁺ reduces nitrate to NO, forming the brown complex [Fe(H₂O)₅(NO)]²⁺.": null,
+"Black Phosphorus: Alpha and Beta forms; the most stable and least reactive phosphorus allotropes.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Black_phosphorus.png",
+"licence": "CC BY-SA 4.0",
+"author": "Martin Uhrin",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Black_phosphorus.png/330px-Black_phosphorus.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Black_phosphorus.png",
+"title": "Black_phosphorus.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Diamond: Each carbon is sp³ hybridized; 3D network of covalent bonds makes it extremely hard.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_A_Molecular_Approach_(Tro)/12%3A_Solids_and_Modern_Materials/12.06%3A_Network_Covalent_Atomic_Solids-_Carbon_and_Silicates",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/41619/250px-Diamond_cubic_animation.gif?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/41619/250px-Diamond_cubic_animation.gif?revision=1",
+"title": "12.06%3A_Network_Covalent_Atomic_Solids-_Carbon_and_Silicates",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/41619/250px-Diamond_cubic_animation.gif?revision=1",
+"total": 9.0
+},
+"Graphite: sp² hybridized; layered structure held by van der Waals forces; conducts electricity via delocalized electrons.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68770/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_05_NtwrkSolid.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_05_NtwrkSolid.jpg",
+"title": "The Solid State of Matter. A covalent crystal contains a three-dimensional network of covalent bonds, as illustrated by the structures of diamond, silicon dioxi",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Fullerenes: Prepared by heating graphite in electric arc; C₆₀ (Buckminsterfullerene) has 20 hexagons and 12 pentagons.": null,
+"Holme's signals: Uses spontaneous combustion of PH₃ and C₂H₂ from calcium phosphide and carbide.": null,
+"Carbon monoxide: Powerful reducing agent; forms 300x more stable complex with hemoglobin than oxygen.": null,
+"Producer gas (CO + N₂) and Water gas (CO + H₂) are vital industrial fuels.": null,
+"Dioxygen preparation: Thermal decomposition of oxygen-rich salts (KClO₃, KNO₃) or oxides (Ag₂O, PbO₂).": null,
+"Dioxygen is paramagnetic despite even electrons; bond dissociation enthalpy is high (493.4 kJ/mol).": null,
+"In vapor state (~1000 K), Sulphur exists as paramagnetic S₂ molecules like O₂.": null
+}
+}

@@ -1,0 +1,623 @@
+{
+"specs": {
+"Chemosynthetic autotrophs oxidize inorganic substances like nitrates and ammonia to produce ATP.": {
+"family": "ncycle",
+"highlight": "Nitrosomonas",
+"caption": "ATP production via inorganic oxidation (Nitrification)"
+},
+"Chemosynthetic bacteria recycle nutrients including nitrogen, phosphorus, iron, and sulphur.": {
+"family": "ncycle",
+"highlight": "Nitrobacter",
+"caption": "Chemosynthetic bacteria recycling Nitrogen"
+},
+"Protistan cells contain a well-defined nucleus and membrane-bound organelles; some have flagella or cilia.": {
+"family": "procyte",
+"caption": "Protistan Cell: Eukaryotic with defined nucleus"
+},
+"Diatoms serve as the chief producers in the ocean ecosystems.": {
+"family": "foodchain",
+"chain": [
+"Diatoms",
+"Zooplankton",
+"Small Fish",
+"Large Fish"
+],
+"E0": 10000,
+"caption": "Marine Energy Flow: Diatoms as Chief Producers"
+},
+"Kingdom Plantae consists of eukaryotic, chlorophyll-containing organisms with cellulosic cell walls.": {
+"family": "procyte",
+"caption": "Plant Cell: Eukaryotic with Cellulosic Wall"
+},
+"Animals exhibit holozoic nutrition (ingestion) and store food as glycogen or fat.": {
+"family": "digestive",
+"highlight": "pepsin",
+"caption": "Holozoic Nutrition and Storage in Animals"
+},
+"Higher animals possess elaborate sensory and neuromotor mechanisms and follow definite growth patterns.": {
+"family": "neuron",
+"myelinated": true,
+"highlight": "ranvier",
+"caption": "Sensory and Neuromotor Mechanism in Animals"
+},
+"Kingdom Animalia contains multicellular, heterotrophic eukaryotes that lack cell walls.": {
+"family": "bcell",
+"kind": "animal",
+"caption": "Animal cell: eukaryotic structure without a cell wall"
+},
+"Bacteriophages, viruses that infect bacteria, are usually double-stranded DNA viruses.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "Double-stranded DNA (dsDNA) of a bacteriophage"
+},
+"Kingdom Protista includes all single-celled eukaryotes, but its taxonomic boundaries are loosely defined.": {
+"family": "bcell",
+"kind": "animal",
+"caption": "Protista: Single-celled eukaryotic cell organization"
+},
+"Fungal cell walls are composed of chitin and polysaccharides.": {
+"family": "polysacch",
+"caption": "Chitin: Structural polysaccharide of fungal cell walls"
+},
+"Protists are primarily aquatic and link plants, animals, and fungi.": {
+"family": "tree",
+"root": "Ancestral Protist",
+"children": [
+{
+"label": "Plants"
+},
+{
+"label": "Animals"
+},
+{
+"label": "Fungi"
+},
+{
+"label": "Modern Protists"
+}
+],
+"caption": "Protista as an evolutionary link"
+},
+"Protists reproduce asexually and sexually through cell fusion and zygote formation.": {
+"family": "cycle",
+"steps": [
+"Asexual Reproduction",
+"Cell Fusion",
+"Zygote Formation",
+"Meiosis"
+],
+"caption": "Protistan Reproduction Cycle"
+},
+"Protozoans are heterotrophic predators or parasites classified into four major groups.": {
+"family": "tree",
+"root": "Protozoans",
+"children": [
+{
+"label": "Amoeboid"
+},
+{
+"label": "Flagellated"
+},
+{
+"label": "Ciliated"
+},
+{
+"label": "Sporozoans"
+}
+],
+"caption": "Four Major Groups of Protozoans"
+},
+"Karyogamy is the fusion of two nuclei following plasmogamy.": {
+"family": "cycle",
+"steps": [
+"Plasmogamy",
+"Nuclear Fusion",
+"Karyogamy",
+"Diploid Zygote"
+],
+"caption": "Fungal Sexual Cycle: Karyogamy"
+},
+"Meiosis in the zygote results in the production of haploid spores.": {
+"family": "cycle",
+"steps": [
+"Zygote (2n)",
+"Meiosis",
+"Haploid Spores (n)",
+"Mycelium"
+],
+"caption": "Zygotic Meiosis to Haploid Spores"
+},
+"In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs before karyogamy.": {
+"family": "cycle",
+"steps": [
+"Plasmogamy",
+"Dikaryotic Stage (n+n)",
+"Karyogamy",
+"Zygote (2n)"
+],
+"caption": "Intervening Dikaryophase in Higher Fungi"
+},
+"Fungi are classified by mycelium morphology, spore formation mode, and fruiting body types.": {
+"family": "tree",
+"root": "Kingdom Fungi",
+"children": [
+{
+"label": "Phycomycetes"
+},
+{
+"label": "Ascomycetes"
+},
+{
+"label": "Basidiomycetes"
+},
+{
+"label": "Deuteromycetes"
+}
+],
+"caption": "Classification of Fungi based on Morphology"
+},
+"Plantae encompasses Algae, Bryophytes, Pteridophytes, Gymnosperms, and Angiosperms.": {
+"family": "tree",
+"root": "Kingdom Plantae",
+"children": [
+{
+"label": "Algae"
+},
+{
+"label": "Bryophytes"
+},
+{
+"label": "Pteridophytes"
+},
+{
+"label": "Gymnosperms"
+},
+{
+"label": "Angiosperms"
+}
+],
+"caption": "Phylogeny of Plant Groups"
+},
+"The length and independence (free-living vs dependent) of life cycle phases vary by group.": {
+"family": "cycle",
+"steps": [
+"Free-living Phase",
+"Dependent Phase",
+"Gametophytic Dominance",
+"Sporophytic Dominance"
+],
+"caption": "Varying Life Cycle Phases in Plants"
+},
+"Dmitri Ivanowsky recognized TMV; Beijerinck named 'Contagium vivum fluidum' (infectious living fluid).": {
+"family": "timeline",
+"events": [
+{
+"t": "1892",
+"label": "D. Ivanowsky identifies TMV"
+},
+{
+"t": "1898",
+"label": "M. Beijerinck: Contagium vivum fluidum"
+}
+],
+"caption": "Historical Milestones in Virology"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 25,
+"code_ok": 25,
+"judged_ok": 11,
+"ideas": 92,
+"template_coverage_after": 0.12,
+"memo_reused": 0,
+"second_pass_added": 4,
+"memo_skipped_failed": 0
+},
+"why": {
+"Archaebacteria survive harsh conditions (halophiles, thermoacidophiles, methanogens) due to a unique cell wall.": "Uses generic prokaryote/eukaryote comparison instead of archaebacterial cell wall.",
+"Eubacteria (true bacteria) possess a rigid cell wall and a flagellum if motile.": "Diagram shows eukaryotic cell comparison instead of eubacteria structure.",
+"Mycoplasmas lack cell walls, are the smallest living cells, and survive without oxygen.": "Uses generic cell diagram instead of showing mycoplasma lacking cell wall.",
+"Plasmogamy is the fusion of protoplasms between two compatible gametes.": "Fungal sexual cycle diagram used instead of protistan plasmogamy concept.",
+"The viral protein coat (capsid) is made of subunits called capsomeres.": "Shows protein structure hierarchy instead of viral capsid and capsomeres.",
+"Prions are abnormally folded proteins causing neurological diseases like BSE (Mad Cow) and Cr-Jacob.": "Shows protein structure hierarchy instead of prion misfolding mechanism.",
+"Bacteria are the most abundant microorganisms and the sole members of Kingdom Monera.": "Diagram shows eukaryotic cell comparison instead of Monera/bacteria abundance.",
+"Bacterial structure is simple, but they exhibit complex behavior and extensive metabolic diversity.": "Diagram shows eukaryotic cell comparison instead of bacterial behavior.",
+"Cyanobacteria (blue-green algae) are photosynthetic autotrophs containing chlorophyll a similar to plants.": "Absorption spectrum graph is chemically/biologically incorrect.",
+"Nostoc and Anabaena fix atmospheric nitrogen in specialized cells called heterocysts.": "Diagram shows general nitrogen cycle instead of Nostoc heterocysts.",
+"Heterotrophic bacteria function as important decomposers and assist in curd and antibiotic production.": "Diagram shows general fermentation pathways instead of curd production.",
+"Dinoflagellates are mostly marine, photosynthetic, and exhibit colors based on their specific pigments.": "Diagram identical to #8, shows pigment absorption curves.",
+"Euglenoid pigments are identical to those found in higher plants.": "Diagram identical to #7, shows pigment absorption curves.",
+"Yeasts are unicellular fungi used for baking and brewing; others like Penicillium provide antibiotics.": "Flowchart includes aerobic and lactic acid pathways incorrectly.",
+"Meiosis in the zygote results in the production of haploid spores.": "Incorrect ploidy and chromosome counts during fungal zygotic meiosis.",
+"Plantae encompasses Algae, Bryophytes, Pteridophytes, Gymnosperms, and Angiosperms.": "Diagram shows plant cell structure instead of Plantae plant groups."
+},
+"figplan": {
+"Bacteria are the most abundant microorganisms and the sole members of Kingdom Monera.": "concept",
+"Bacteria thrive in extreme habitats like hot springs, deserts, snow, and deep oceans.": "concept",
+"Bacteria are categorized by shape: Coccus (spherical), Bacillus (rod-shaped), Vibrium (comma-shaped), and Spirillum (spiral).": "concept",
+"Bacterial structure is simple, but they exhibit complex behavior and extensive metabolic diversity.": "concept",
+"Most bacteria are heterotrophs, depending on other organisms or dead organic matter for food.": "concept",
+"Archaebacteria survive harsh conditions (halophiles, thermoacidophiles, methanogens) due to a unique cell wall.": "concept",
+"Methanogens in ruminant guts produce methane (biogas) from animal dung.": "concept",
+"Eubacteria (true bacteria) possess a rigid cell wall and a flagellum if motile.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"Cyanobacteria (blue-green algae) are photosynthetic autotrophs containing chlorophyll a similar to plants.": "concept",
+"Cyanobacteria may be unicellular, colonial, or filamentous, often surrounded by a gelatinous sheath.": "web:https://commons.wikimedia.org/wiki/File:Different_forms_of_cyanobacteria.webp",
+"Nostoc and Anabaena fix atmospheric nitrogen in specialized cells called heterocysts.": "concept",
+"Cyanobacteria can form massive, oxygen-depleting blooms in polluted water bodies.": "photo:algal bloom",
+"Chemosynthetic autotrophs oxidize inorganic substances like nitrates and ammonia to produce ATP.": "ncycle",
+"Chemosynthetic bacteria recycle nutrients including nitrogen, phosphorus, iron, and sulphur.": "ncycle",
+"Heterotrophic bacteria function as important decomposers and assist in curd and antibiotic production.": "concept",
+"Pathogenic bacteria cause diseases such as cholera, typhoid, tetanus, and citrus canker.": "concept",
+"Bacteria primarily reproduce by fission; spores form under unfavorable conditions.": "concept",
+"Mycoplasmas lack cell walls, are the smallest living cells, and survive without oxygen.": "concept",
+"Kingdom Protista includes all single-celled eukaryotes, but its taxonomic boundaries are loosely defined.": "bcell",
+"Protists are primarily aquatic and link plants, animals, and fungi.": "tree",
+"Protistan cells contain a well-defined nucleus and membrane-bound organelles; some have flagella or cilia.": "procyte",
+"Protists reproduce asexually and sexually through cell fusion and zygote formation.": "cycle",
+"Chrysophytes include diatoms and golden algae (desmids) found in fresh and marine environments.": "concept",
+"Diatoms are planktonic, floating passively in water currents.": "concept",
+"Diatom cell walls consist of two overlapping silica shells fitting together like a soap box.": "photo:diatom shell",
+"Silica-embedded walls make diatoms indestructible, leaving massive 'diatomaceous earth' deposits over time.": "photo:diatomaceous earth",
+"Diatomaceous earth is utilized for polishing and the filtration of oils and syrups.": "web:https://commons.wikimedia.org/wiki/File:Diatomaceous_Earth.jpg",
+"Diatoms serve as the chief producers in the ocean ecosystems.": "foodchain",
+"Dinoflagellates are mostly marine, photosynthetic, and exhibit colors based on their specific pigments.": "concept",
+"Dinoflagellate cells are armored with stiff cellulose plates on their outer surface.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66555/index.cnxml",
+"Most dinoflagellates have two flagella: one longitudinal and one transverse in a wall furrow.": "concept",
+"Red tides (e.g., Gonyaulax) involve rapid multiplication and toxins that can kill marine life.": "photo:red tide",
+"Euglenoids are freshwater organisms with a protein-rich pellicle that provides body flexibility.": "concept",
+"Euglenoids possess two unequal flagella: one short and one long.": "concept",
+"Euglenoids are mixotrophic: photosynthetic in sunlight, heterotrophic predators in darkness.": "concept",
+"Euglenoid pigments are identical to those found in higher plants.": "concept",
+"Slime moulds are saprophytic protists that engulf organic material from decaying twigs and leaves.": "web:https://commons.wikimedia.org/wiki/File:Slime_mould%2C_Baltasound_-_geograph.org.uk_-_5556603.jpg",
+"In favorable conditions, slime moulds form an aggregate called plasmodium that grows several feet.": "concept",
+"Unfavorable conditions trigger plasmodium to form fruiting bodies with resistant, air-dispersed spores.": "photo:slime mould spores",
+"Protozoans are heterotrophic predators or parasites classified into four major groups.": "tree",
+"Fungi are uniquely heterotrophic organisms showing immense diversity in morphology and habitat.": "web:https://commons.wikimedia.org/wiki/File:Fungi_collage.jpg",
+"Fungi are cosmopolitan, thriving in air, water, soil, and on organic matter.": "concept",
+"Puccinia causes wheat rust, while Albugo is a parasitic fungus on mustard leaves.": "concept",
+"Yeasts are unicellular fungi used for baking and brewing; others like Penicillium provide antibiotics.": "concept",
+"Fungi are filamentous (except yeast), composed of thread-like hyphae.": "concept",
+"A network of hyphae is called a mycelium.": "concept",
+"Coenocytic hyphae are continuous tubes filled with multinucleated cytoplasm.": "concept",
+"Septate hyphae possess cross-walls or septae.": "concept",
+"Fungal cell walls are composed of chitin and polysaccharides.": "polysacch",
+"Most fungi are saprophytes, absorbing soluble organic matter from dead substrates.": "concept",
+"Fungi can be symbiotic: as lichens with algae or mycorrhiza with plant roots.": "concept",
+"Vegetative reproduction occurs via fragmentation, fission, and budding.": "web:https://commons.wikimedia.org/wiki/File:Bryophyllum_daigremontianum_nahaufnahme1.jpg",
+"Asexual reproduction uses spores like conidia, sporangiospores, or zoospores.": "concept",
+"Sexual reproduction involves oospores, ascospores, or basidiospores produced in fruiting bodies.": "concept",
+"Plasmogamy is the fusion of protoplasms between two compatible gametes.": "concept",
+"Karyogamy is the fusion of two nuclei following plasmogamy.": "cycle",
+"Meiosis in the zygote results in the production of haploid spores.": "cycle",
+"In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs before karyogamy.": "cycle",
+"The dikaryophase is a condition where two nuclei exist per cell (dikaryon).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66558/index.cnxml",
+"Fungi are classified by mycelium morphology, spore formation mode, and fruiting body types.": "tree",
+"Phycomycetes live in aquatic habitats or as obligate parasites on plants.": "concept",
+"Phycomycetes mycelium is aseptate and coenocytic.": "concept",
+"Asexual spores in Phycomycetes are produced endogenously within a sporangium.": "concept",
+"Phycomycetes sexual reproduction forms a zygospore through isogamous or anisogamous gamete fusion.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66559/index.cnxml",
+"Ascomycetes, or sac-fungi, are mostly multicellular (e.g., Aspergillus) or unicellular (yeast).": "concept",
+"Ascomycetes can be coprophilous, meaning they grow specifically on dung.": "concept",
+"Ascomycetes produce asexual conidia exogenously on special structures called conidiophores.": "web:https://commons.wikimedia.org/wiki/File:Conidia_Formation_Image.png",
+"Sexual ascospores are produced endogenously in sac-like asci within ascocarps.": "concept",
+"Neurospora (Ascomycete) is essential for biochemical and genetic research.": "concept",
+"Basidiomycetes (mushrooms, puffballs) produce four exogenous basidiospores on a basidium.": "concept",
+"Deuteromycetes are 'imperfect fungi' because only their asexual or vegetative phases are known.": "concept",
+"Kingdom Plantae consists of eukaryotic, chlorophyll-containing organisms with cellulosic cell walls.": "procyte",
+"Some plants are partially heterotrophic, including insectivorous plants (Venus flytrap) and parasites (Cuscuta).": "concept",
+"Plantae encompasses Algae, Bryophytes, Pteridophytes, Gymnosperms, and Angiosperms.": "tree",
+"The plant life cycle features alternation of generations between diploid sporophyte and haploid gametophyte.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66573/index.cnxml",
+"The length and independence (free-living vs dependent) of life cycle phases vary by group.": "cycle",
+"Kingdom Animalia contains multicellular, heterotrophic eukaryotes that lack cell walls.": "bcell",
+"Animals exhibit holozoic nutrition (ingestion) and store food as glycogen or fat.": "digestive",
+"Higher animals possess elaborate sensory and neuromotor mechanisms and follow definite growth patterns.": "neuron",
+"Viruses, viroids, prions, and lichens are acellular and omitted from Whittaker's five-kingdom classification.": "concept",
+"Viruses are non-cellular, consisting of an inert crystalline structure outside of a living host.": "concept",
+"Dmitri Ivanowsky recognized TMV; Beijerinck named 'Contagium vivum fluidum' (infectious living fluid).": "timeline",
+"W.M. Stanley demonstrated that viruses could be crystallized and consist largely of proteins.": "photo:virus crystal",
+"Viruses are nucleoproteins containing either DNA or RNA, but never both.": "concept",
+"Plant-infecting viruses typically have single-stranded RNA (ssRNA).": "concept",
+"Animal viruses contain ssRNA, dsRNA, or double-stranded DNA (dsDNA).": "concept",
+"Bacteriophages, viruses that infect bacteria, are usually double-stranded DNA viruses.": "dnapair",
+"The viral protein coat (capsid) is made of subunits called capsomeres.": "concept",
+"Viral symptoms in plants include mosaic formation, leaf rolling, yellowing, and stunted growth.": "concept",
+"Viroids are smaller than viruses, consisting of free infectious RNA without a protein coat.": "concept",
+"Prions are abnormally folded proteins causing neurological diseases like BSE (Mad Cow) and Cr-Jacob.": "concept",
+"Lichens are mutualistic associations between algae (phycobiont) and fungi (mycobiont); they indicate low pollution.": "concept"
+},
+"sp_tried": {
+"Bacteria are the most abundant microorganisms and the sole members of Kingdom Monera.": "ccb673b694",
+"Bacteria thrive in extreme habitats like hot springs, deserts, snow, and deep oceans.": "ccb673b694",
+"Bacteria are categorized by shape: Coccus (spherical), Bacillus (rod-shaped), Vibrium (comma-shaped), and Spirillum (spiral).": "ccb673b694",
+"Bacterial structure is simple, but they exhibit complex behavior and extensive metabolic diversity.": "ccb673b694",
+"Most bacteria are heterotrophs, depending on other organisms or dead organic matter for food.": "ccb673b694",
+"Archaebacteria survive harsh conditions (halophiles, thermoacidophiles, methanogens) due to a unique cell wall.": "ccb673b694",
+"Methanogens in ruminant guts produce methane (biogas) from animal dung.": "ccb673b694",
+"Eubacteria (true bacteria) possess a rigid cell wall and a flagellum if motile.": "ccb673b694",
+"Cyanobacteria (blue-green algae) are photosynthetic autotrophs containing chlorophyll a similar to plants.": "ccb673b694",
+"Cyanobacteria may be unicellular, colonial, or filamentous, often surrounded by a gelatinous sheath.": "ccb673b694",
+"Nostoc and Anabaena fix atmospheric nitrogen in specialized cells called heterocysts.": "ccb673b694",
+"Cyanobacteria can form massive, oxygen-depleting blooms in polluted water bodies.": "ccb673b694",
+"Heterotrophic bacteria function as important decomposers and assist in curd and antibiotic production.": "ccb673b694",
+"Pathogenic bacteria cause diseases such as cholera, typhoid, tetanus, and citrus canker.": "ccb673b694",
+"Bacteria primarily reproduce by fission; spores form under unfavorable conditions.": "ccb673b694",
+"Mycoplasmas lack cell walls, are the smallest living cells, and survive without oxygen.": "ccb673b694",
+"Chrysophytes include diatoms and golden algae (desmids) found in fresh and marine environments.": "ccb673b694",
+"Diatoms are planktonic, floating passively in water currents.": "ccb673b694",
+"Diatom cell walls consist of two overlapping silica shells fitting together like a soap box.": "ccb673b694",
+"Silica-embedded walls make diatoms indestructible, leaving massive 'diatomaceous earth' deposits over time.": "ccb673b694",
+"Diatomaceous earth is utilized for polishing and the filtration of oils and syrups.": "ccb673b694",
+"Dinoflagellates are mostly marine, photosynthetic, and exhibit colors based on their specific pigments.": "ccb673b694",
+"Dinoflagellate cells are armored with stiff cellulose plates on their outer surface.": "ccb673b694",
+"Most dinoflagellates have two flagella: one longitudinal and one transverse in a wall furrow.": "ccb673b694",
+"Red tides (e.g., Gonyaulax) involve rapid multiplication and toxins that can kill marine life.": "ccb673b694",
+"Euglenoids are freshwater organisms with a protein-rich pellicle that provides body flexibility.": "ccb673b694",
+"Euglenoids possess two unequal flagella: one short and one long.": "ccb673b694",
+"Euglenoids are mixotrophic: photosynthetic in sunlight, heterotrophic predators in darkness.": "ccb673b694",
+"Euglenoid pigments are identical to those found in higher plants.": "ccb673b694",
+"Slime moulds are saprophytic protists that engulf organic material from decaying twigs and leaves.": "ccb673b694",
+"In favorable conditions, slime moulds form an aggregate called plasmodium that grows several feet.": "ccb673b694",
+"Unfavorable conditions trigger plasmodium to form fruiting bodies with resistant, air-dispersed spores.": "ccb673b694",
+"Fungi are uniquely heterotrophic organisms showing immense diversity in morphology and habitat.": "ccb673b694",
+"Fungi are cosmopolitan, thriving in air, water, soil, and on organic matter.": "ccb673b694",
+"Puccinia causes wheat rust, while Albugo is a parasitic fungus on mustard leaves.": "ccb673b694",
+"Yeasts are unicellular fungi used for baking and brewing; others like Penicillium provide antibiotics.": "ccb673b694",
+"Fungi are filamentous (except yeast), composed of thread-like hyphae.": "ccb673b694",
+"A network of hyphae is called a mycelium.": "ccb673b694",
+"Coenocytic hyphae are continuous tubes filled with multinucleated cytoplasm.": "ccb673b694",
+"Septate hyphae possess cross-walls or septae.": "ccb673b694",
+"Most fungi are saprophytes, absorbing soluble organic matter from dead substrates.": "ccb673b694",
+"Fungi can be symbiotic: as lichens with algae or mycorrhiza with plant roots.": "ccb673b694",
+"Vegetative reproduction occurs via fragmentation, fission, and budding.": "ccb673b694",
+"Asexual reproduction uses spores like conidia, sporangiospores, or zoospores.": "ccb673b694",
+"Sexual reproduction involves oospores, ascospores, or basidiospores produced in fruiting bodies.": "ccb673b694",
+"Plasmogamy is the fusion of protoplasms between two compatible gametes.": "ccb673b694",
+"Phycomycetes live in aquatic habitats or as obligate parasites on plants.": "ccb673b694",
+"Phycomycetes mycelium is aseptate and coenocytic.": "ccb673b694",
+"Asexual spores in Phycomycetes are produced endogenously within a sporangium.": "ccb673b694",
+"Ascomycetes, or sac-fungi, are mostly multicellular (e.g., Aspergillus) or unicellular (yeast).": "ccb673b694",
+"Ascomycetes can be coprophilous, meaning they grow specifically on dung.": "ccb673b694",
+"Ascomycetes produce asexual conidia exogenously on special structures called conidiophores.": "ccb673b694",
+"Sexual ascospores are produced endogenously in sac-like asci within ascocarps.": "ccb673b694",
+"Neurospora (Ascomycete) is essential for biochemical and genetic research.": "ccb673b694",
+"Basidiomycetes (mushrooms, puffballs) produce four exogenous basidiospores on a basidium.": "ccb673b694",
+"Deuteromycetes are 'imperfect fungi' because only their asexual or vegetative phases are known.": "ccb673b694",
+"Some plants are partially heterotrophic, including insectivorous plants (Venus flytrap) and parasites (Cuscuta).": "ccb673b694",
+"Viruses, viroids, prions, and lichens are acellular and omitted from Whittaker's five-kingdom classification.": "ccb673b694",
+"Viruses are non-cellular, consisting of an inert crystalline structure outside of a living host.": "ccb673b694",
+"W.M. Stanley demonstrated that viruses could be crystallized and consist largely of proteins.": "ccb673b694",
+"Viruses are nucleoproteins containing either DNA or RNA, but never both.": "ccb673b694",
+"Plant-infecting viruses typically have single-stranded RNA (ssRNA).": "ccb673b694",
+"Animal viruses contain ssRNA, dsRNA, or double-stranded DNA (dsDNA).": "ccb673b694",
+"The viral protein coat (capsid) is made of subunits called capsomeres.": "ccb673b694",
+"Viral symptoms in plants include mosaic formation, leaf rolling, yellowing, and stunted growth.": "ccb673b694",
+"Viroids are smaller than viruses, consisting of free infectious RNA without a protein coat.": "ccb673b694",
+"Prions are abnormally folded proteins causing neurological diseases like BSE (Mad Cow) and Cr-Jacob.": "ccb673b694",
+"Lichens are mutualistic associations between algae (phycobiont) and fungi (mycobiont); they indicate low pollution.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Bacteria are the most abundant microorganisms and the sole members of Kingdom Monera.": null,
+"Bacteria are categorized by shape: Coccus (spherical), Bacillus (rod-shaped), Vibrium (comma-shaped), and Spirillum (spiral).": null,
+"Bacterial structure is simple, but they exhibit complex behavior and extensive metabolic diversity.": null,
+"Most bacteria are heterotrophs, depending on other organisms or dead organic matter for food.": null,
+"Archaebacteria survive harsh conditions (halophiles, thermoacidophiles, methanogens) due to a unique cell wall.": null,
+"Eubacteria (true bacteria) possess a rigid cell wall and a flagellum if motile.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_22_02_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_22_02_02.jpg",
+"title": "Structure of Prokaryotes: Bacteria and Archaea. The features of a typical prokaryotic cell. Flagella, capsules, and pili are not found in all prokaryotes. In th",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Cyanobacteria may be unicellular, colonial, or filamentous, often surrounded by a gelatinous sheath.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Different_forms_of_cyanobacteria.webp",
+"licence": "CC BY-SA 4.0",
+"author": "Malihe Mehdizadeh Allaf & Hassan Peerhossaini",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Different_forms_of_cyanobacteria.webp/330px-Different_forms_of_cyanobacteria.webp",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Different_forms_of_cyanobacteria.webp",
+"title": "Different_forms_of_cyanobacteria.webp",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Nostoc and Anabaena fix atmospheric nitrogen in specialized cells called heterocysts.": null,
+"Heterotrophic bacteria function as important decomposers and assist in curd and antibiotic production.": null,
+"Mycoplasmas lack cell walls, are the smallest living cells, and survive without oxygen.": null,
+"Protists reproduce asexually and sexually through cell fusion and zygote formation.": null,
+"Diatomaceous earth is utilized for polishing and the filtration of oils and syrups.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Diatomaceous_Earth.jpg",
+"licence": "CC0",
+"author": "SprocketRocket",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Diatomaceous_Earth.jpg/330px-Diatomaceous_Earth.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/5/53/Diatomaceous_Earth.jpg",
+"title": "Diatomaceous_Earth.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Dinoflagellate cells are armored with stiff cellulose plates on their outer surface.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66555/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_23_03_04.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_23_03_04.jpg",
+"title": "Groups of Protists. Dinoflagellates. The dinoflagellates exhibit great diversity in shape. Many are encased in cellulose armor and have two flagella that fit in",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Euglenoids are freshwater organisms with a protein-rich pellicle that provides body flexibility.": null,
+"Slime moulds are saprophytic protists that engulf organic material from decaying twigs and leaves.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Slime_mould%2C_Baltasound_-_geograph.org.uk_-_5556603.jpg",
+"licence": "CC BY-SA 2.0",
+"author": "Mike Pennington",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Slime_mould%2C_Baltasound_-_geograph.org.uk_-_5556603.jpg/330px-Slime_mould%2C_Baltasound_-_geograph.org.uk_-_5556603.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/43/Slime_mould%2C_Baltasound_-_geograph.org.uk_-_5556603.jpg",
+"title": "Slime_mould,_Baltasound_-_geograph.org.uk_-_5556603.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Protozoans are heterotrophic predators or parasites classified into four major groups.": null,
+"Fungi are uniquely heterotrophic organisms showing immense diversity in morphology and habitat.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Fungi_collage.jpg",
+"licence": "CC BY-SA 2.5",
+"author": "BorgQueen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Fungi_collage.jpg/330px-Fungi_collage.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Fungi_collage.jpg",
+"title": "Fungus: Fungi_collage.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Fungi are cosmopolitan, thriving in air, water, soil, and on organic matter.": null,
+"Yeasts are unicellular fungi used for baking and brewing; others like Penicillium provide antibiotics.": null,
+"Coenocytic hyphae are continuous tubes filled with multinucleated cytoplasm.": null,
+"Septate hyphae possess cross-walls or septae.": null,
+"Most fungi are saprophytes, absorbing soluble organic matter from dead substrates.": null,
+"Fungi can be symbiotic: as lichens with algae or mycorrhiza with plant roots.": null,
+"Vegetative reproduction occurs via fragmentation, fission, and budding.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Bryophyllum_daigremontianum_nahaufnahme1.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Photographer: CrazyD , 26 Octobre 2005",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Bryophyllum_daigremontianum_nahaufnahme1.jpg/330px-Bryophyllum_daigremontianum_nahaufnahme1.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/36/Bryophyllum_daigremontianum_nahaufnahme1.jpg",
+"title": "Vegetative reproduction: Bryophyllum_daigremontianum_nahaufnahme1.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Asexual reproduction uses spores like conidia, sporangiospores, or zoospores.": null,
+"Sexual reproduction involves oospores, ascospores, or basidiospores produced in fruiting bodies.": null,
+"Plasmogamy is the fusion of protoplasms between two compatible gametes.": null,
+"Karyogamy is the fusion of two nuclei following plasmogamy.": null,
+"Meiosis in the zygote results in the production of haploid spores.": null,
+"In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs before karyogamy.": null,
+"The dikaryophase is a condition where two nuclei exist per cell (dikaryon).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66558/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B24_01_07.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B24_01_07.png",
+"title": "Characteristics of Fungi. Generalized fungal life cycle. Fungi may have both asexual and sexual stages of reproduction. The asexual and sexual stages of reprodu",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Fungi are classified by mycelium morphology, spore formation mode, and fruiting body types.": null,
+"Phycomycetes sexual reproduction forms a zygospore through isogamous or anisogamous gamete fusion.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66559/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B24_02_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B24_02_02.jpg",
+"title": "Classifications of Fungi. Zygomycete life cycle. Zygomycetes have asexual and sexual phases in their life cycles. In the asexual phase, spores are produced from",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Ascomycetes, or sac-fungi, are mostly multicellular (e.g., Aspergillus) or unicellular (yeast).": null,
+"Ascomycetes produce asexual conidia exogenously on special structures called conidiophores.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Conidia_Formation_Image.png",
+"licence": "CC BY-SA 4.0",
+"author": "Zeeshan 93",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Conidia_Formation_Image.png/330px-Conidia_Formation_Image.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Conidia_Formation_Image.png",
+"title": "Ascomycota: Conidia_Formation_Image.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Neurospora (Ascomycete) is essential for biochemical and genetic research.": null,
+"Deuteromycetes are 'imperfect fungi' because only their asexual or vegetative phases are known.": null,
+"The plant life cycle features alternation of generations between diploid sporophyte and haploid gametophyte.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66573/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_26_02_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_26_02_01.png",
+"title": "Gymnosperms. Conifer life cycle. This image shows the life cycle of a conifer. Pollen from male cones blows up into upper branches, where it fertilizes female c",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"The length and independence (free-living vs dependent) of life cycle phases vary by group.": null,
+"Viruses, viroids, prions, and lichens are acellular and omitted from Whittaker's five-kingdom classification.": null,
+"Viruses are non-cellular, consisting of an inert crystalline structure outside of a living host.": null,
+"Viruses are nucleoproteins containing either DNA or RNA, but never both.": null,
+"Plant-infecting viruses typically have single-stranded RNA (ssRNA).": null,
+"Animal viruses contain ssRNA, dsRNA, or double-stranded DNA (dsDNA).": null,
+"Viral symptoms in plants include mosaic formation, leaf rolling, yellowing, and stunted growth.": null,
+"Viroids are smaller than viruses, consisting of free infectious RNA without a protein coat.": null
+},
+"text_fallback": {
+"The dikaryophase is a condition where two nuclei exist per cell (dikaryon).": {
+"family": "cycle",
+"steps": [
+"Hyphal Fusion",
+"Two Nuclei per Cell",
+"Dikaryophase",
+"Karyogamy"
+],
+"caption": "Dikaryon: A Stable Two-Nuclei Condition"
+},
+"Phycomycetes sexual reproduction forms a zygospore through isogamous or anisogamous gamete fusion.": {
+"family": "cycle",
+"steps": [
+"Gamete Fusion",
+"Isogamy/Anisogamy",
+"Zygospore Formation",
+"Meiosis"
+],
+"caption": "Sexual Reproduction in Phycomycetes"
+},
+"The plant life cycle features alternation of generations between diploid sporophyte and haploid gametophyte.": {
+"family": "cycle",
+"steps": [
+"Sporophyte (2n)",
+"Meiosis / Spores",
+"Gametophyte (n)",
+"Syngamy / Zygote"
+],
+"caption": "Alternation of Generations in Plants"
+}
+}
+}

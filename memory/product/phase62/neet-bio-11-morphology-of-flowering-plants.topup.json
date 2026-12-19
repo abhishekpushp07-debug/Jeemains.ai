@@ -1,0 +1,439 @@
+{
+ "plan": {
+  "s92": [
+   "In Solanum nigrum (Figure 5.17), label (e) represents the carpel."
+  ],
+  "s91": [
+   "In Solanum nigrum (Figure 5.17), label (e) represents the carpel."
+  ],
+  "s09": [
+   "In Solanum nigrum (Figure 5.17), label (e) represents the carpel."
+  ],
+  "s08": [
+   "Stems are positively phototropic in nature."
+  ],
+  "s07": [
+   "Seeds with food storing endosperm, like castor, are called endospermic seeds."
+  ],
+  "s04": [
+   "China rose is an example of Alternate phyllotaxy (Figure 5.6a)."
+  ],
+  "s03": [
+   "Neem is an example of a plant with pinnately compound leaves.",
+   "Silk cotton is an example of a plant with palmately compound leaves."
+  ],
+  "s01": [
+   "Root functions: water/mineral absorption, anchorage, food storage, and synthesis of plant growth regulators.",
+   "The region of elongation is located proximal to the region of meristematic activity.",
+   "Cells in the region of elongation undergo rapid elongation and enlargement.",
+   "The region of elongation is responsible for the growth of the root in length.",
+   "In the maturation region, elongation zone cells gradually differentiate and mature.",
+   "Root hairs are delicate, thread-like structures formed by epidermal cells of the maturation region."
+  ],
+  "s05": [
+   "Seeds vary in shape, size and period of viability."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s92",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s91",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s09",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s08",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s07",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Root Zone of Maturation",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Root Zone of Elongation",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 5.2 is The Stem; root zones are in 5.1."
+   ]
+  },
+  {
+   "title": "Origin and Function of Root Hairs",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 5.2 is The Stem; root hairs are in 5.1.",
+    "other: figure shows stomata instead of root hairs.",
+    "numeric: 6.28-fold increase rounded to 'six-fold' exceeds 2% tolerance."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: unknown family 'concept'",
+  "unknown family 'concept'",
+  "figure shows 3 ('Node 3: Left Leaf') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 8,
+  "agreed": 6,
+  "disputed": 2,
+  "card_wrong": 0,
+  "verifier_wrong": 2,
+  "changed": 0,
+  "dropped": 2,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Root Zone of Elongation",
+    "issues": [
+     "fact: Section 5.2 describes the stem; root zones are in section 5.1."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section cited is wrong; root zones appear in 5.1, not 5.2 (which covers stem).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 5.2 is The Stem; root zones are in 5.1."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Origin and Function of Root Hairs",
+    "issues": [
+     "fact: Section 5.2 describes the stem; root hairs are in section 5.1.",
+     "other: Figure 'stomata' is incorrect; root hairs are not related to stomata."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section cited is wrong; root hairs are in 5.1 not 5.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 5.2 is The Stem; root hairs are in 5.1.",
+      "other: figure shows stomata instead of root hairs.",
+      "numeric: 6.28-fold increase rounded to 'six-fold' exceeds 2% tolerance."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Pinnately Compound Leaves: Neem (Azadirachta)",
+  "Region of Elongation: The Motor of Root Growth"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "The Shoot System: Stems are Positively Phototropic",
+   "key": "kit/9c37219fd533d9af.webp",
+   "pass": true,
+   "why": "The text boxes correctly outline the shoot system concept and plant axis definition clearly.",
+   "round": 1
+  },
+  {
+   "title": "Phyllotaxy Patterns: Alternate Arrangement in China Rose",
+   "key": "kit/c457adb34e4713f7.webp",
+   "pass": true,
+   "why": "Clear text flow correctly representing alternate phyllotaxy concepts from the card.",
+   "round": 1
+  },
+  {
+   "title": "Primary Roles of the Root System",
+   "key": "kit/08e945e837c94c7b.webp",
+   "pass": false,
+   "why": "The diagram is incomplete and lacks any functional roles or carrot plant details.",
+   "round": 1
+  },
+  {
+   "title": "Zonation of the Root: Region of Elongation",
+   "key": "kit/2a5bde34fc66ce04.webp",
+   "pass": false,
+   "why": "Diagram shows meiosis stages instead of root zonation and elongation.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 4,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 1,
+  "concept_planned": 3
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 4,
+  "imported": 4,
+  "added": 4,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio11-mofp-v3-186",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-morphology-of-flowering-plants",
+   "subtopic_id": "neet-bio-11-morphology-of-flowering-plants-s08",
+   "title": "The Shoot System: Stems are Positively Phototropic",
+   "gist": "Stems grow toward light (positive phototropism) and away from gravity (negative geotropism) to optimize photosynthesis.",
+   "core": "The stem is the ascending part of the plant axis, developing from the plumule of the embryo. It exhibits positive phototropism, meaning it grows in the direction of the light source. This movement is mediated by the differential distribution of auxins, which accumulate on the shaded side, causing those cells to elongate faster than those on the lit side, resulting in a bend toward the light. Simultaneously, stems are negatively geotropic and positively aerotropic. This ensures that leaves are positioned in the upper canopy for maximum light absorption. The primary function remains the conduction of water, minerals, and photosynthates between roots and leaves. This orientation fails in dark environments where plants undergo etiolation.",
+   "example": "A potted plant placed near a window with light coming from one side shows bending. If the light intensity provides a differential of 2:1 auxin concentration between shaded and sunny sides, the shaded side cells might elongate by 10% while sunny cells elongate by 5%, creating a visible curve toward the window. Check: The bend is towards the light source.",
+   "shortcut": "Stems: +ve Phototropic, -ve Geotropic. Roots: -ve Phototropic, +ve Geotropic.",
+   "insight": "Think of the stem as a solar tracker; it adjusts its growth to ensure the leaves, which are the plant's solar panels, are never in the dark.",
+   "trap": "Confusing the tropism of roots and stems; remember stems 'climb' toward the sun (photo = light).",
+   "ncert": "NCERT Biology XI, 5.8 Semi-technical Description of a Typical Flowering Plant",
+   "figure": {
+    "key": "kit/9c37219fd533d9af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Shoot System: Stems are Positively Phototropic",
+      "The stem is the ascending part of the plant axis"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-mofp-v3-187",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-morphology-of-flowering-plants",
+   "subtopic_id": "neet-bio-11-morphology-of-flowering-plants-s04",
+   "title": "Phyllotaxy Patterns: Alternate Arrangement in China Rose",
+   "gist": "Alternate phyllotaxy is a pattern where a single leaf arises at each node in a spiraling or staggered sequence along the stem.",
+   "core": "Phyllotaxy defines how leaves are spatially organized on the stem to ensure maximum light interception. In the alternate type, the shoot apical meristem produces only one leaf at every successive node. These leaves are typically arranged in a way that they do not shade one another directly. This is the most common pattern in flowering plants. Apart from China rose, this is famously seen in mustard and sunflower plants. The arrangement follows a genetic program that regulates the positioning of leaf primordia. It differs from opposite phyllotaxy, where a pair of leaves exists at each node, or whorled, where more than two leaves emerge.",
+   "example": "In a China rose branch with 10 nodes, if the phyllotaxy is strictly alternate, there will be exactly 10 leaves, with each node bearing only 1 leaf. If the distance between nodes is 2 cm, the total leaf-bearing length of the stem is 18 cm. Check: 1 leaf per node is the defining ratio for alternate phyllotaxy.",
+   "shortcut": "Alternate = Single leaf per node. Examples: CMS (China rose, Mustard, Sunflower).",
+   "insight": "Think of a spiral staircase; each step is a node, and placing one leaf on each step prevents them from blocking the sun for the leaves below.",
+   "trap": "Confusing alternate with opposite phyllotaxy; remember that in alternate, no two leaves share the same horizontal plane at a node.",
+   "ncert": "NCERT Biology XI, 5.4 The Inflorescence",
+   "figure": {
+    "key": "kit/c457adb34e4713f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Phyllotaxy Patterns: Alternate Arrangement in China Rose",
+      "This is the most common pattern in flowering plants"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-mofp-v3-188",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-morphology-of-flowering-plants",
+   "subtopic_id": "neet-bio-11-morphology-of-flowering-plants-s01",
+   "title": "Primary Roles of the Root System",
+   "gist": "Roots absorb water and minerals, provide firm anchorage, store reserve food materials, and synthesize plant growth regulators.",
+   "core": "The root system is the underground axis of a plant, primarily specialized for nutrient uptake and structural stability. Its foremost task is the absorption of water and dissolved minerals from the soil to sustain photosynthesis and cell turgidity. Beyond uptake, it provides mechanical anchorage, ensuring the plant remains fixed in the substrate against environmental forces. Many species use roots as reservoirs for storing concentrated food reserves. Critically, roots are biochemical hubs where Plant Growth Regulators (PGRs) or hormones are synthesized, which coordinate overall plant development and stress responses. These functions generally hold for most dicots and monocots, though aquatic plants show significant reductions in root complexity.",
+   "example": "In a carrot plant, the fleshy taproot stores large amounts of carbohydrates (mainly sugars and starch) and holds a high proportion of water, making it a classic storage root. Check: food stored in the root is a reserve, not a source of new photosynthetic output, so the taproot's stored food is available for later use such as flowering.",
+   "shortcut": "Remember AS-PGR: Absorption, Storage, Support (Anchorage), and PGR synthesis.",
+   "insight": "Think of the root as a plant's 'anchor and laboratory'; it doesn't just hold the plant down, it actively builds the chemicals that tell the plant how to grow.",
+   "trap": "Thinking roots only absorb water; they are essential chemical factories for growth hormones like cytokinins.",
+   "ncert": "NCERT Biology XI, 5.2 The Stem",
+   "figure": {
+    "key": "kit/08e945e837c94c7b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      "Root System",
+      "Absorption",
+      "Anchorage",
+      "Storage",
+      "PGR Synthesis"
+     ],
+     "edges": [
+      [
+       "Root System",
+       "Absorption"
+      ],
+      [
+       "Root System",
+       "Anchorage"
+      ],
+      [
+       "Root System",
+       "Storage"
+      ],
+      [
+       "Root System",
+       "PGR Synthesis"
+      ]
+     ],
+     "caption": "Functional diversity of the plant root system"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-mofp-v3-189",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-morphology-of-flowering-plants",
+   "subtopic_id": "neet-bio-11-morphology-of-flowering-plants-s01",
+   "title": "Zonation of the Root: Region of Elongation",
+   "gist": "The region of elongation lies just above the meristematic zone; its cells undergo rapid stretching to increase root length.",
+   "core": "A root is organized into distinct functional zones. The region of meristematic activity is at the very tip, characterized by small, thin-walled cells with dense protoplasm that divide repeatedly. Immediately proximal (above) to this is the region of elongation. Here, cells stop dividing and instead undergo massive enlargement and stretching. This specific zone is responsible for the actual longitudinal growth of the root into the soil. Once cells here reach their maximum size, they differentiate into specialized tissues in the maturation zone. The elongation zone is highly sensitive and lacks root hairs. This sequence is strictly preserved in all growing terrestrial roots.",
+   "example": "A root tip grows 2 cm in 24 hours. If the meristematic zone is 1 mm long and the elongation zone is 5 mm long, the 2 cm increase is almost entirely due to the 5 mm zone stretching. Check: 20 mm growth / 5 mm zone = 4x expansion factor.",
+   "shortcut": "Sequence from tip to base: Root Cap -> Meristem -> Elongation -> Maturation (RAM-EM).",
+   "insight": "The meristem provides the 'bricks' (new cells), but the elongation zone provides the 'stretch' that actually pushes the root deeper into the earth.",
+   "trap": "Confusing 'proximal' with 'distal'; the elongation region is proximal to the meristem, meaning it is closer to the stem base.",
+   "ncert": "NCERT Biology XI, 5.2 The Stem",
+   "figure": {
+    "key": "kit/b0f7eef6788ab398.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Zonation of the Root: Region of Elongation",
+      "its cells undergo rapid stretching to increase root length"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio11-mofp-v3-186": {
+   "family": "flow",
+   "steps": [
+    "The Shoot System: Stems are Positively Phototropic",
+    "The stem is the ascending part of the plant axis"
+   ]
+  },
+  "wc-bio11-mofp-v3-187": {
+   "family": "flow",
+   "steps": [
+    "Phyllotaxy Patterns: Alternate Arrangement in China Rose",
+    "This is the most common pattern in flowering plants"
+   ]
+  },
+  "wc-bio11-mofp-v3-188": {
+   "family": "tree",
+   "nodes": [
+    "Root System",
+    "Absorption",
+    "Anchorage",
+    "Storage",
+    "PGR Synthesis"
+   ],
+   "edges": [
+    [
+     "Root System",
+     "Absorption"
+    ],
+    [
+     "Root System",
+     "Anchorage"
+    ],
+    [
+     "Root System",
+     "Storage"
+    ],
+    [
+     "Root System",
+     "PGR Synthesis"
+    ]
+   ],
+   "caption": "Functional diversity of the plant root system"
+  },
+  "wc-bio11-mofp-v3-189": {
+   "family": "flow",
+   "steps": [
+    "Zonation of the Root: Region of Elongation",
+    "its cells undergo rapid stretching to increase root length"
+   ]
+  }
+ }
+}

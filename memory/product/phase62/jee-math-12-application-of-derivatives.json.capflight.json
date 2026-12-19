@@ -1,0 +1,1010 @@
+{
+"specs": {
+"Extreme value: A value that is either a maximum or a minimum of the function.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Extreme values: Local max and min of f(x) = x³ - 3x"
+},
+"Chain Rule for related rates: dy/dx = (dy/dt) / (dx/dt) provided dx/dt is non-zero.": {
+"family": "rates",
+"shape": "circle",
+"x": 5,
+"dxdt": 2,
+"caption": "Circle radius r=5 increasing at dr/dt=2"
+},
+"To find dS/dt, use the chain rule dS/dt = (dS/dx) * (dx/dt).": {
+"family": "rates",
+"shape": "sphere",
+"x": 3,
+"dxdt": 0.5,
+"caption": "Sphere radius r=3 increasing at dr/dt=0.5"
+},
+"Rectangle area change: dA/dt = x(dy/dt) + y(dx/dt) via the product rule for derivatives.": {
+"family": "rates",
+"shape": "rectangle",
+"x": 4,
+"dxdt": 1,
+"y": 3,
+"dydt": 2,
+"caption": "Rectangle area change with dx/dt=1 and dy/dt=2"
+},
+"Critical points divide the domain into intervals where the sign of f'(x) is constant.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+1,
+"()"
+],
+[
+1,
+3,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "Critical points x=1 and x=3 divide the domain",
+"caption": "Intervals created by critical points"
+},
+"Wavy curve method: determining the sign of f'(x) across factors to find monotonicity intervals.": {
+"family": "numline",
+"intervals": [
+[
+1,
+2,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "(x-1)(x-2)(x-3) > 0",
+"caption": "Wavy curve method for monotonicity"
+},
+"Trigonometric monotonicity: f(x) = cos x decreases in (0, π) and increases in (π, 2π).": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "cos x decreasing on (0, pi), increasing on (pi, 2pi)"
+},
+"Local Maximum: f(c) is larger than all nearby values in a small interval (c-h, c+h).": {
+"family": "extrema",
+"coeffs": [
+-1,
+0,
+3,
+0
+],
+"caption": "Local maximum at x=1 for f(x) = -x^3 + 3x"
+},
+"Algorithm for Absolute Extrema: Check f(x) at all critical points and interval endpoints.": {
+"family": "numline",
+"intervals": [
+[
+0,
+5,
+"[]"
+]
+],
+"inequality": "Check endpoints x=0, 5 and crit point x=2",
+"caption": "Candidates for absolute extrema on [0, 5]"
+},
+"Non-differentiable extrema: f(x)=|x| has a local minimum at x=0 where f'(x) is undefined.": {
+"family": "fplot",
+"f": "abs(x)",
+"x": [
+-2,
+2
+],
+"caption": "Local minimum of |x| at x=0 where f'(x) is undefined"
+},
+"Maximize f(x) = sin x + cos x: Peak occurs at x = π/4.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1.414,
+"B": 1,
+"C": 0.785,
+"caption": "Max value of sin x + cos x at x = pi/4"
+},
+"Norman Window: Maximizing light area given a fixed perimeter of rectangle + semicircle.": {
+"family": "area",
+"f": "2 + sqrt(1-x**2)",
+"g": "0",
+"a": -1,
+"b": 1,
+"caption": "Maximizing light area for a Norman Window"
+},
+"Maximum area of a triangle with sides a and b is ab/2 when θ=90°.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+4,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Max triangle area when base=4 and height=3 (theta=90)"
+},
+"Domain verification: Always check if the calculated critical point x is physically possible.": {
+"family": "numline",
+"intervals": [
+[
+0,
+"inf",
+"()"
+]
+],
+"inequality": "x > 0",
+"caption": "Verification of physical domain"
+},
+"Local extrema vs Absolute extrema: Local max is not necessarily the absolute max.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Local maximum is not the absolute maximum for a cubic"
+},
+"Concavity: f''(x) < 0 implies the curve is concave down (hill-shaped).": {
+"family": "fplot",
+"f": "-x**2",
+"x": [
+-2,
+2
+],
+"caption": "Concave down curve (f'' < 0)"
+},
+"Concavity: f''(x) > 0 implies the curve is concave up (valley-shaped).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Concave up curve (f'' > 0)"
+},
+"Extrema of sin x and cos x: Use periodic nature to identify multiple critical points.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodic local extrema of sin x"
+},
+"Inflection point example: f(x) = x^3 at x=0; f'(0)=0 but no extremum exists.": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+],
+"caption": "Inflection point at x=0; f'(0)=0 but no extremum"
+},
+"Area of sector with fixed perimeter: Maximum area occurs when radius r = P/4.": {
+"family": "area",
+"f": "sqrt(25-x**2)",
+"g": "0",
+"a": 0,
+"b": 5,
+"caption": "Area of a sector (quarter circle r=5)"
+},
+"Checking end-points is critical for functions defined on closed domains like [0, 10].": {
+"family": "numline",
+"intervals": [
+[
+0,
+10,
+"[]"
+]
+],
+"inequality": "0 <= x <= 10",
+"caption": "Endpoints of a closed domain"
+},
+"The derivative of a function at an absolute extremum must be zero or undefined.": {
+"family": "tangent",
+"f": "4-x**2",
+"x0": 0,
+"caption": "Horizontal tangent (f'=0) at absolute maximum"
+},
+"Derivative dy/dx represents the instantaneous rate of change of y with respect to x.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"caption": "Instantaneous rate of change as slope of tangent"
+},
+"Convention: dy/dx is positive if y increases with x, and negative if y decreases with x.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"caption": "Positive slope indicates an increasing function"
+},
+"Marginal Cost (MC) is the instantaneous rate of change of total cost C(x) per unit x.": {
+"family": "tangent",
+"f": "0.1*x**3 - 2*x**2 + 10*x + 5",
+"x0": 5,
+"caption": "Marginal Cost as the slope of the Cost curve"
+},
+"Marginal Revenue (MR) is the rate of change of total revenue R(x) per unit sold x.": {
+"family": "tangent",
+"f": "-x**2 + 20*x",
+"x0": 5,
+"caption": "Marginal Revenue as the slope of the Revenue curve"
+},
+"A function f is increasing on interval I if x1 < x2 implies f(x1) <= f(x2).": {
+"family": "extrema",
+"coeffs": [
+1,
+0
+],
+"caption": "Increasing: x1 < x2 implies f(x1) <= f(x2)"
+},
+"A function f is strictly increasing on I if x1 < x2 implies f(x1) < f(x2).": {
+"family": "extrema",
+"coeffs": [
+1,
+0
+],
+"caption": "Strictly increasing: f'(x) > 0"
+},
+"A function f is decreasing on I if x1 < x2 implies f(x1) >= f(x2).": {
+"family": "extrema",
+"coeffs": [
+-1,
+0
+],
+"caption": "Decreasing: x1 < x2 implies f(x1) >= f(x2)"
+},
+"A function f is strictly decreasing on I if x1 < x2 implies f(x1) > f(x2).": {
+"family": "extrema",
+"coeffs": [
+-1,
+0
+],
+"caption": "Strictly decreasing: f'(x) < 0"
+},
+"Strictly increasing at a point x0 means f'(x0) > 0 in a local neighborhood.": {
+"family": "extrema",
+"coeffs": [
+1,
+0
+],
+"caption": "Strictly increasing at point x0"
+},
+"Functions can be neither increasing nor decreasing over an interval containing both behaviors.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Function that is neither increasing nor decreasing"
+},
+"Continuity at endpoints: If f is continuous at a, it's included in the monotonicity interval.": {
+"family": "numline",
+"intervals": [
+[
+0,
+5,
+"[]"
+]
+],
+"inequality": "0 ≤ x ≤ 5",
+"caption": "Monotonicity interval including endpoint"
+},
+"Sum of two strictly increasing functions on an interval is also strictly increasing.": {
+"family": "extrema",
+"coeffs": [
+2,
+0
+],
+"caption": "Sum of two strictly increasing functions"
+},
+"Maximum value: f(c) is the maximum in interval I if f(c) >= f(x) for all x.": {
+"family": "fplot",
+"f": "-x**2 + 4",
+"x": [
+-2,
+2
+],
+"caption": "Maximum value of f(x) in an interval"
+},
+"Minimum value: f(c) is the minimum in interval I if f(c) <= f(x) for all x.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Minimum value of f(x) in an interval"
+},
+"Turning points: Points on a graph where the function changes from increasing to decreasing.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Turning points: where f'(x) changes sign"
+},
+"Fermat's Theorem: If f has local extrema at c and is differentiable, then f'(c)=0.": {
+"family": "extrema",
+"coeffs": [
+-1,
+0,
+3,
+0
+],
+"caption": "Fermat's Theorem: f'(c) = 0 at local extrema"
+},
+"Converse warning: f'(c)=0 is necessary but not sufficient for local extrema (e.g., x^3).": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+0,
+0
+],
+"caption": "f'(c) = 0 is not sufficient for an extremum"
+},
+"First Derivative Test (Local Max): f'(x) changes sign from positive to negative at c.": {
+"family": "extrema",
+"coeffs": [
+-1,
+0,
+4,
+0
+],
+"caption": "1st Derivative Test: sign change + to -"
+},
+"Point of Inflection: A critical point where f'(x) does not change its sign.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+0,
+0
+],
+"caption": "Point of inflection: f'(x) does not change sign"
+},
+"Second Derivative Test: If f'(c)=0 and f''(c) < 0, then c is a local maximum.": {
+"family": "extrema",
+"coeffs": [
+-1,
+0,
+4,
+0
+],
+"caption": "2nd Derivative Test: f''(c) < 0 for local maximum"
+},
+"SDT Failure: If f''(c)=0, the test is inconclusive; use First Derivative Test instead.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+0,
+0,
+0
+],
+"caption": "SDT failure: f''(c) = 0 is inconclusive"
+},
+"Absolute Maximum: The overall highest value of f on its entire domain.": {
+"family": "extrema",
+"coeffs": [
+-1,
+0,
+4,
+2
+],
+"caption": "Absolute maximum on a domain"
+},
+"Extreme Value Theorem: Continuous functions on closed intervals [a,b] always have absolute extrema.": {
+"family": "extrema",
+"coeffs": [
+1,
+-2,
+1
+],
+"caption": "Extreme Value Theorem on [a, b]"
+},
+"A monotonic function on [a,b] attains its absolute extrema only at the endpoints.": {
+"family": "extrema",
+"coeffs": [
+1,
+1
+],
+"caption": "Monotonic function extrema at endpoints"
+},
+"Open interval extrema: f(x)=x on (0,1) has neither maximum nor minimum values.": {
+"family": "fplot",
+"f": "x",
+"x": [
+0,
+1
+],
+"caption": "No extrema for f(x) = x on open interval (0, 1)"
+},
+"Geometrically, local maxima occur at 'peaks' and local minima occur at 'valleys'.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Local maximum at a peak, local minimum at a valley"
+},
+"Shortest distance from point (x0, y0) to a curve: Occurs along the normal line.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": true,
+"caption": "Shortest distance to a curve along the normal"
+},
+"Distance minimization trick: Minimizing the square of the distance D^2 simplifies the derivative.": {
+"family": "extrema",
+"coeffs": [
+1,
+-4,
+5
+],
+"caption": "Minimizing square of distance D^2"
+},
+"Point on a curve nearest to a fixed point: Solved by minimizing d^2(x).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Point on a curve nearest to a fixed point"
+},
+"Trigonometric extrema: f(x) = sin^4 x + cos^4 x has max at x=0, min at x=π/4.": {
+"family": "fplot",
+"f": "sin(x)**4 + cos(x)**4",
+"x": [
+0,
+1.57
+],
+"caption": "Extrema of f(x) = sin^4 x + cos^4 x"
+},
+"Turning point analysis is essential for accurate sketching of polynomial graphs.": {
+"family": "fplot",
+"f": "x**3 - 3*x + 2",
+"x": [
+-2,
+2
+],
+"caption": "Sketching polynomials using turning points"
+},
+"Rate of change at a specific point x0 is denoted by dy/dx evaluated at x=x0.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false
+},
+"Constraint substitution: Use physical constraints to write the target function in one variable.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10-x",
+"label": "y = 10 - x"
+}
+]
+},
+"Local Minimum: f(c) is smaller than all nearby values in a small interval (c-h, c+h).": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Local minimum of f(x) = x³ - 3x at x = 1"
+},
+"First Derivative Test (Local Min): f'(x) changes sign from negative to positive at c.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 0,
+"caption": "Horizontal tangent at x=0 where f'(x) changes sign"
+},
+"A local minimum can sometimes be larger than a local maximum of the same function.": {
+"family": "extrema",
+"coeffs": [
+0.2,
+0,
+-1.67,
+0,
+4,
+0
+],
+"caption": "Local min at x=2 is larger than local max at x=-2"
+},
+"Absolute extrema on infinite intervals: Check limits of f(x) as x approaches ±infinity.": {
+"family": "limit",
+"f": "1/(x**2 + 1)",
+"a": 100,
+"caption": "Checking the limit as x approaches infinity"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 37,
+"template_coverage_after": 0.108,
+"memo_reused": 55,
+"memo_skipped_failed": 37
+},
+"why": {},
+"figplan": {
+"Derivative dy/dx represents the instantaneous rate of change of y with respect to x.": "tangent",
+"Rate of change at a specific point x0 is denoted by dy/dx evaluated at x=x0.": "tangent",
+"Chain Rule for related rates: dy/dx = (dy/dt) / (dx/dt) provided dx/dt is non-zero.": "rates",
+"Convention: dy/dx is positive if y increases with x, and negative if y decreases with x.": "tangent",
+"Area of a circle changes at rate dA/dr = 2πr relative to its radius r.": "web:https://commons.wikimedia.org/wiki/File:Differential_change_in_area_and_radius_of_circle.svg",
+"Surface area S of a cube changes relative to side x as dS/dx = 12x.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"To find dS/dt, use the chain rule dS/dt = (dS/dx) * (dx/dt).": "rates",
+"Volume V of a cube changes relative to side x as dV/dx = 3x^2.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"Instantaneous velocity is the derivative of displacement s with respect to time t.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53495/index.cnxml",
+"Marginal Cost (MC) is the instantaneous rate of change of total cost C(x) per unit x.": "tangent",
+"Marginal Revenue (MR) is the rate of change of total revenue R(x) per unit sold x.": "tangent",
+"In circular wave problems, dA/dt = 2πr(dr/dt) where dr/dt is the wave speed.": "photo:water ripples",
+"Rectangle area change: dA/dt = x(dy/dt) + y(dx/dt) via the product rule for derivatives.": "rates",
+"A function f is increasing on interval I if x1 < x2 implies f(x1) <= f(x2).": "extrema",
+"A function f is strictly increasing on I if x1 < x2 implies f(x1) < f(x2).": "extrema",
+"A function f is decreasing on I if x1 < x2 implies f(x1) >= f(x2).": "extrema",
+"A function f is strictly decreasing on I if x1 < x2 implies f(x1) > f(x2).": "extrema",
+"Constant function: f'(x) = 0 for all x in the interval; f(x1) = f(x2) always.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49304/index.cnxml",
+"Theorem: f is increasing in [a,b] if f'(x) > 0 for all x in (a,b).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"Theorem: f is decreasing in [a,b] if f'(x) < 0 for all x in (a,b).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"Strictly increasing at a point x0 means f'(x0) > 0 in a local neighborhood.": "extrema",
+"Critical points divide the domain into intervals where the sign of f'(x) is constant.": "numline",
+"Wavy curve method: determining the sign of f'(x) across factors to find monotonicity intervals.": "numline",
+"Example x^2: Strictly decreasing on (-inf, 0) and strictly increasing on (0, inf).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53480/index.cnxml",
+"Trigonometric monotonicity: f(x) = cos x decreases in (0, π) and increases in (π, 2π).": "trigplot",
+"Functions can be neither increasing nor decreasing over an interval containing both behaviors.": "extrema",
+"Continuity at endpoints: If f is continuous at a, it's included in the monotonicity interval.": "numline",
+"Sum of two strictly increasing functions on an interval is also strictly increasing.": "extrema",
+"Maximum value: f(c) is the maximum in interval I if f(c) >= f(x) for all x.": "fplot",
+"Minimum value: f(c) is the minimum in interval I if f(c) <= f(x) for all x.": "fplot",
+"Extreme value: A value that is either a maximum or a minimum of the function.": "extrema",
+"Local Maximum: f(c) is larger than all nearby values in a small interval (c-h, c+h).": "extrema",
+"Local Minimum: f(c) is smaller than all nearby values in a small interval (c-h, c+h).": "extrema",
+"Turning points: Points on a graph where the function changes from increasing to decreasing.": "extrema",
+"Critical Point: A point c where f'(c) = 0 or f is not differentiable.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"Fermat's Theorem: If f has local extrema at c and is differentiable, then f'(c)=0.": "extrema",
+"Converse warning: f'(c)=0 is necessary but not sufficient for local extrema (e.g., x^3).": "extrema",
+"First Derivative Test (Local Max): f'(x) changes sign from positive to negative at c.": "extrema",
+"First Derivative Test (Local Min): f'(x) changes sign from negative to positive at c.": "tangent",
+"Point of Inflection: A critical point where f'(x) does not change its sign.": "extrema",
+"Second Derivative Test: If f'(c)=0 and f''(c) < 0, then c is a local maximum.": "extrema",
+"Second Derivative Test: If f'(c)=0 and f''(c) > 0, then c is a local minimum.": "web:https://commons.wikimedia.org/wiki/File:Second_derivative_local_min_el.svg",
+"SDT Failure: If f''(c)=0, the test is inconclusive; use First Derivative Test instead.": "extrema",
+"Absolute Maximum: The overall highest value of f on its entire domain.": "extrema",
+"Absolute Minimum: The overall lowest value of f on its entire domain.": "concept",
+"Extreme Value Theorem: Continuous functions on closed intervals [a,b] always have absolute extrema.": "extrema",
+"Algorithm for Absolute Extrema: Check f(x) at all critical points and interval endpoints.": "numline",
+"A monotonic function on [a,b] attains its absolute extrema only at the endpoints.": "extrema",
+"Open interval extrema: f(x)=x on (0,1) has neither maximum nor minimum values.": "fplot",
+"Non-differentiable extrema: f(x)=|x| has a local minimum at x=0 where f'(x) is undefined.": "fplot",
+"Geometrically, local maxima occur at 'peaks' and local minima occur at 'valleys'.": "extrema",
+"Profit Maximization: Occurs at a production level where Marginal Revenue equals Marginal Cost.": "web:https://commons.wikimedia.org/wiki/File:Profit_max_marginal_small.svg",
+"Shortest distance from point (x0, y0) to a curve: Occurs along the normal line.": "tangent",
+"Distance minimization trick: Minimizing the square of the distance D^2 simplifies the derivative.": "extrema",
+"For a fixed perimeter, a rectangle has maximum area when it is a square.": "concept",
+"For a fixed area, a rectangle has minimum perimeter when it is a square.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"Constraint substitution: Use physical constraints to write the target function in one variable.": "graph",
+"Optimizing cylinder volume in a sphere: Express dimensions in terms of sphere radius R.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53967/index.cnxml",
+"The largest rectangle inscribed in a circle is always a square.": "concept",
+"Wire cutting: Dividing wire to minimize area of square + circle combination.": "concept",
+"Maximum height of a projectile: Found by setting the vertical velocity component to zero.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53930/index.cnxml",
+"Maximize f(x) = sin x + cos x: Peak occurs at x = π/4.": "trigplot",
+"Norman Window: Maximizing light area given a fixed perimeter of rectangle + semicircle.": "area",
+"Box from sheet: To maximize volume, cut out squares of side x from corners.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"Surface area of closed cylinder with fixed volume is minimal when height equals diameter.": "photo:tin can",
+"Cone of max volume for fixed slant height l: Semi-vertical angle is tan⁻¹(√2).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m54004/index.cnxml",
+"Cone of max volume in a sphere of radius R: Altitude is 4R/3.": "concept",
+"Maximum area of a triangle with sides a and b is ab/2 when θ=90°.": "detarea",
+"Domain verification: Always check if the calculated critical point x is physically possible.": "numline",
+"Local extrema vs Absolute extrema: Local max is not necessarily the absolute max.": "extrema",
+"Concavity: f''(x) < 0 implies the curve is concave down (hill-shaped).": "fplot",
+"Concavity: f''(x) > 0 implies the curve is concave up (valley-shaped).": "fplot",
+"A local minimum can sometimes be larger than a local maximum of the same function.": "extrema",
+"Extrema of sin x and cos x: Use periodic nature to identify multiple critical points.": "trigplot",
+"Minimize sum of squares: x^2 + y^2 given x + y = S is minimal at x=y=S/2.": "concept",
+"Maximizing product x^a * y^b: Occurs when x/a = y/b for a fixed sum.": "concept",
+"Inflection point example: f(x) = x^3 at x=0; f'(0)=0 but no extremum exists.": "fplot",
+"Absolute extrema on infinite intervals: Check limits of f(x) as x approaches ±infinity.": "limit",
+"Open tank with square base: Fixed volume V, surface area minimized when h = b/2.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"Cone with fixed surface area: Maximum volume occurs when height h = 3r.": "web:https://commons.wikimedia.org/wiki/File:Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg",
+"Area of sector with fixed perimeter: Maximum area occurs when radius r = P/4.": "area",
+"Point on a curve nearest to a fixed point: Solved by minimizing d^2(x).": "fplot",
+"Checking end-points is critical for functions defined on closed domains like [0, 10].": "numline",
+"Profit P(x) is maximized when the first derivative P'(x) = 0 and P''(x) < 0.": "web:https://commons.wikimedia.org/wiki/File:Profit_max_marginal_small.svg",
+"Volume of largest cone inscribed in a sphere is 8/27 of the sphere's volume.": "concept",
+"Semi-vertical angle of a cone of given volume and minimum surface area is tan⁻¹(√2).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"Cylinder of max volume in a cone: Its height is 1/3 the cone's height.": "concept",
+"The derivative of a function at an absolute extremum must be zero or undefined.": "tangent",
+"Trigonometric extrema: f(x) = sin^4 x + cos^4 x has max at x=0, min at x=π/4.": "fplot",
+"Maximum revenue R(x) = x*p(x) occurs when the elasticity of demand is unity.": "concept",
+"Geometric symmetry: Extrema in geometric problems often result in highly symmetric shapes.": "web:https://commons.wikimedia.org/wiki/File:Geometric_symmetry_problem_example.svg",
+"Turning point analysis is essential for accurate sketching of polynomial graphs.": "fplot"
+},
+"sp_tried": {
+"Area of a circle changes at rate dA/dr = 2πr relative to its radius r.": "b8686be4ed",
+"Surface area S of a cube changes relative to side x as dS/dx = 12x.": "b8686be4ed",
+"Volume V of a cube changes relative to side x as dV/dx = 3x^2.": "b8686be4ed",
+"Instantaneous velocity is the derivative of displacement s with respect to time t.": "b8686be4ed",
+"In circular wave problems, dA/dt = 2πr(dr/dt) where dr/dt is the wave speed.": "b8686be4ed",
+"Constant function: f'(x) = 0 for all x in the interval; f(x1) = f(x2) always.": "b8686be4ed",
+"Theorem: f is increasing in [a,b] if f'(x) > 0 for all x in (a,b).": "b8686be4ed",
+"Theorem: f is decreasing in [a,b] if f'(x) < 0 for all x in (a,b).": "b8686be4ed",
+"Example x^2: Strictly decreasing on (-inf, 0) and strictly increasing on (0, inf).": "b8686be4ed",
+"Critical Point: A point c where f'(c) = 0 or f is not differentiable.": "b8686be4ed",
+"Second Derivative Test: If f'(c)=0 and f''(c) > 0, then c is a local minimum.": "b8686be4ed",
+"Absolute Minimum: The overall lowest value of f on its entire domain.": "b8686be4ed",
+"Profit Maximization: Occurs at a production level where Marginal Revenue equals Marginal Cost.": "b8686be4ed",
+"For a fixed perimeter, a rectangle has maximum area when it is a square.": "b8686be4ed",
+"For a fixed area, a rectangle has minimum perimeter when it is a square.": "b8686be4ed",
+"Optimizing cylinder volume in a sphere: Express dimensions in terms of sphere radius R.": "b8686be4ed",
+"The largest rectangle inscribed in a circle is always a square.": "b8686be4ed",
+"Wire cutting: Dividing wire to minimize area of square + circle combination.": "b8686be4ed",
+"Maximum height of a projectile: Found by setting the vertical velocity component to zero.": "b8686be4ed",
+"Box from sheet: To maximize volume, cut out squares of side x from corners.": "b8686be4ed",
+"Surface area of closed cylinder with fixed volume is minimal when height equals diameter.": "b8686be4ed",
+"Cone of max volume for fixed slant height l: Semi-vertical angle is tan⁻¹(√2).": "b8686be4ed",
+"Cone of max volume in a sphere of radius R: Altitude is 4R/3.": "b8686be4ed",
+"Minimize sum of squares: x^2 + y^2 given x + y = S is minimal at x=y=S/2.": "b8686be4ed",
+"Maximizing product x^a * y^b: Occurs when x/a = y/b for a fixed sum.": "b8686be4ed",
+"Open tank with square base: Fixed volume V, surface area minimized when h = b/2.": "b8686be4ed",
+"Cone with fixed surface area: Maximum volume occurs when height h = 3r.": "b8686be4ed",
+"Profit P(x) is maximized when the first derivative P'(x) = 0 and P''(x) < 0.": "b8686be4ed",
+"Volume of largest cone inscribed in a sphere is 8/27 of the sphere's volume.": "b8686be4ed",
+"Semi-vertical angle of a cone of given volume and minimum surface area is tan⁻¹(√2).": "b8686be4ed",
+"Cylinder of max volume in a cone: Its height is 1/3 the cone's height.": "b8686be4ed",
+"Maximum revenue R(x) = x*p(x) occurs when the elasticity of demand is unity.": "b8686be4ed",
+"Geometric symmetry: Extrema in geometric problems often result in highly symmetric shapes.": "b8686be4ed"
+},
+"web": {
+"Area of a circle changes at rate dA/dr = 2πr relative to its radius r.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Differential_change_in_area_and_radius_of_circle.svg",
+"licence": "CC0",
+"author": "Guy vandegrift",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Differential_change_in_area_and_radius_of_circle.svg/330px-Differential_change_in_area_and_radius_of_circle.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Differential_change_in_area_and_radius_of_circle.svg/960px-Differential_change_in_area_and_radius_of_circle.svg.png",
+"title": "Differential_change_in_area_and_radius_of_circle.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Surface area S of a cube changes relative to side x as dS/dx = 12x.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"title": "Applied Optimization Problems. We want to minimize the surface area of a square-based box with a given volume. A box with square base is shown. The base has sid",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Volume V of a cube changes relative to side x as dV/dx = 3x^2.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"title": "Applied Optimization Problems. We want to minimize the surface area of a square-based box with a given volume. A box with square base is shown. The base has sid",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Instantaneous velocity is the derivative of displacement s with respect to time t.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53495/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_01_007.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_01_007.jpg",
+"title": "Defining the Derivative. The slope of the secant line is the average velocity over the interval [ a , t ] . The slope of the tangent line is the instantaneous v",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Constant function: f'(x) = 0 for all x in the interval; f(x1) = f(x2) always.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49304/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_01_02_011-7288.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_01_02_011-7288.jpg",
+"title": "Domain and Range. For the constant function f ( x ) = c , the domain consists of all real numbers; there are no restrictions on the input. The only output value",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Theorem: f is increasing in [a,b] if f'(x) > 0 for all x in (a,b).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_002.jpg",
+"title": "Derivatives and the Shape of a Graph. The function f has four critical points: a , b , c , and d . The function f has local maxima at a and d , and a local mini",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Theorem: f is decreasing in [a,b] if f'(x) < 0 for all x in (a,b).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_005.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_005.jpg",
+"title": "Derivatives and the Shape of a Graph. Consider a twice-differentiable function f over an open interval I . If f ′ ( x ) > 0 for all x ∈ I , the function is incr",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Example x^2: Strictly decreasing on (-inf, 0) and strictly increasing on (0, inf).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53480/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_04_012.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_04_012.jpg",
+"title": "Inverse Functions. (a) For g ( x ) = x 2 restricted to [ 0 , ∞ ) , g −1 ( x ) = x . (b) For h ( x ) = x 2 restricted to ( − ∞ , 0 ] , h −1 ( x ) = − x . An imag",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Critical Point: A point c where f'(c) = 0 or f is not differentiable.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53613/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_05_002.jpg",
+"title": "Derivatives and the Shape of a Graph. The function f has four critical points: a , b , c , and d . The function f has local maxima at a and d , and a local mini",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Second Derivative Test: If f'(c)=0 and f''(c) > 0, then c is a local minimum.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Second_derivative_local_min_el.svg",
+"licence": "CC0",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Second_derivative_local_min_el.svg/330px-Second_derivative_local_min_el.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Second_derivative_local_min_el.svg/960px-Second_derivative_local_min_el.svg.png",
+"title": "Second_derivative_local_min_el.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Absolute Minimum: The overall lowest value of f on its entire domain.": null,
+"Profit Maximization: Occurs at a production level where Marginal Revenue equals Marginal Cost.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Profit_max_marginal_small.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Perfect_competition_in_the_short_run.svg : Perfect_competition_in_the_short_run.",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Profit_max_marginal_small.svg/330px-Profit_max_marginal_small.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Profit_max_marginal_small.svg/960px-Profit_max_marginal_small.svg.png",
+"title": "Profit_max_marginal_small.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"For a fixed perimeter, a rectangle has maximum area when it is a square.": null,
+"For a fixed area, a rectangle has minimum perimeter when it is a square.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"title": "Applied Optimization Problems. We want to minimize the surface area of a square-based box with a given volume. A box with square base is shown. The base has sid",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Optimizing cylinder volume in a sphere: Express dimensions in terms of sphere radius R.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53967/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_05_003.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_05_003.jpg",
+"title": "Triple Integrals in Cylindrical and Spherical Coordinates. Setting up a triple integral in cylindrical coordinates over a cylindrical region. In polar coordinat",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"The largest rectangle inscribed in a circle is always a square.": null,
+"Wire cutting: Dividing wire to minimize area of square + circle combination.": null,
+"Maximum height of a projectile: Found by setting the vertical velocity component to zero.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53930/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_13_04_006.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_13_04_006.jpg",
+"title": "Motion in Space. Projectile motion when the object is thrown upward at an angle θ . The horizontal motion is at constant velocity and the vertical motion is at ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Box from sheet: To maximize volume, cut out squares of side x from corners.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_003.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_003.jpg",
+"title": "Applied Optimization Problems. A square with side length x inches is removed from each corner of the piece of cardboard. The remaining flaps are folded to form ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Surface area of closed cylinder with fixed volume is minimal when height equals diameter.": null,
+"Cone of max volume for fixed slant height l: Semi-vertical angle is tan⁻¹(√2).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m54004/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_16_06_012.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_16_06_012.jpg",
+"title": "Surface Integrals. The right circular cone with radius r = kh and height h has parameterization s ( u , v ) = 〈 k v cos u , k v sin u , v 〉 , 0 ≤ u < 2 π , 0 ≤ ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Cone of max volume in a sphere of radius R: Altitude is 4R/3.": null,
+"Minimize sum of squares: x^2 + y^2 given x + y = S is minimal at x=y=S/2.": null,
+"Maximizing product x^a * y^b: Occurs when x/a = y/b for a fixed sum.": null,
+"Open tank with square base: Fixed volume V, surface area minimized when h = b/2.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53614/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_07_008.jpg",
+"title": "Applied Optimization Problems. We want to minimize the surface area of a square-based box with a given volume. A box with square base is shown. The base has sid",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Cone with fixed surface area: Maximum volume occurs when height h = 3r.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Tivadar2",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg/330px-Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg/960px-Cone_with_labeled_Radius%2C_Height%2C_Angle_and_Side_v2.svg.png",
+"title": "Cone: Cone_with_labeled_Radius,_Height,_Angle_and_Side_v2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Profit P(x) is maximized when the first derivative P'(x) = 0 and P''(x) < 0.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Profit_max_marginal_small.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Perfect_competition_in_the_short_run.svg : Perfect_competition_in_the_short_run.",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Profit_max_marginal_small.svg/330px-Profit_max_marginal_small.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Profit_max_marginal_small.svg/960px-Profit_max_marginal_small.svg.png",
+"title": "Profit_max_marginal_small.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Volume of largest cone inscribed in a sphere is 8/27 of the sphere's volume.": null,
+"Semi-vertical angle of a cone of given volume and minimum surface area is tan⁻¹(√2).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53644/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_007.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_06_04_007.jpg",
+"title": "Arc Length of a Curve and Surface Area. The lateral surface area of the cone is given by π r s . This figure is a cone. The cone has radius r, height h, and len",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Cylinder of max volume in a cone: Its height is 1/3 the cone's height.": null,
+"Maximum revenue R(x) = x*p(x) occurs when the elasticity of demand is unity.": null,
+"Geometric symmetry: Extrema in geometric problems often result in highly symmetric shapes.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Geometric_symmetry_problem_example.svg",
+"licence": "CC BY-SA 4.0",
+"author": "GreatStellatedDodecahedron",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Geometric_symmetry_problem_example.svg/330px-Geometric_symmetry_problem_example.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Geometric_symmetry_problem_example.svg/960px-Geometric_symmetry_problem_example.svg.png",
+"title": "Geometric_symmetry_problem_example.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+}
+}
+}

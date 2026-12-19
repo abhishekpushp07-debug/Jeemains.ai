@@ -30,8 +30,9 @@ def prof(uid):
 
 
 def account():
+    rng = random.SystemRandom()  # iteration 93: never the global generator (another module's random.seed made this repeat run after run)
     for _ in range(50):
-        p = f"600000{random.randint(2000, 9999):04d}"
+        p = f"600000{rng.randint(2000, 9999):04d}"
         if not M.accounts.find_one({"phone": p, "deleted_at": None}):
             break
     hdr = {"X-Forwarded-For": f"10.{random.randint(1, 250)}.{random.randint(1, 250)}.{random.randint(1, 250)}"}

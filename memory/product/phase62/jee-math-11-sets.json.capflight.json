@@ -1,0 +1,509 @@
+{
+"specs": {
+"Open Interval (a, b): Set of real numbers x such that a < x < b.": {
+"family": "numline",
+"intervals": [
+[
+2,
+5,
+"()"
+]
+],
+"inequality": "2 < x < 5",
+"caption": "Open interval (2, 5)"
+},
+"Closed Interval [a, b]: Set of real numbers x such that a ≤ x ≤ b.": {
+"family": "numline",
+"intervals": [
+[
+-1,
+3,
+"[]"
+]
+],
+"inequality": "-1 ≤ x ≤ 3",
+"caption": "Closed interval [-1, 3]"
+},
+"Semi-open Intervals: [a, b) includes 'a' only; (a, b] includes 'b' only.": {
+"family": "numline",
+"intervals": [
+[
+0,
+4,
+"[)"
+]
+],
+"inequality": "0 ≤ x < 4",
+"caption": "Semi-open interval [0, 4)"
+},
+"Union (A ∪ B): The set of elements that are in A, or in B, or both.": {
+"family": "venn2",
+"op": "union",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Union of sets A and B (A ∪ B)"
+},
+"Intersection (A ∩ B): The set of elements common to both A and B.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Intersection of sets A and B (A ∩ B)"
+},
+"Disjoint Sets: Two sets A and B are disjoint if A ∩ B = φ.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 15,
+"nB": 10,
+"nAB": 0,
+"nU": 40,
+"caption": "Disjoint sets: A ∩ B = ∅"
+},
+"Difference (A - B): Set of elements belonging to A but not to B.": {
+"family": "venn2",
+"op": "difference",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Set difference: A - B"
+},
+"Symmetric Difference (JEE): (A - B) ∪ (B - A) represents elements in exactly one set.": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Symmetric Difference (A - B) ∪ (B - A)"
+},
+"De Morgan's Law I: Complement of union equals intersection of complements: (A ∪ B)' = A' ∩ B'.": {
+"family": "venn2",
+"op": "complement",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "De Morgan's Law I: (A ∪ B)'"
+},
+"Inequality Complement: If A = {x : x ≥ 7}, then A' = {x : x < 7}.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+7,
+"()"
+]
+],
+"inequality": "x < 7",
+"caption": "Complement of x ≥ 7 is x < 7"
+},
+"De Morgan's visualization: Shading (A ∪ B)' and A' ∩ B' shows identical Venn regions.": {
+"family": "venn2",
+"op": "complement",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "De Morgan's Law visualization: (A ∪ B)'"
+},
+"Non-membership (∉): 'b ∉ A' means 'b' does not belong to set A.": {
+"family": "venn",
+"a_title": "A",
+"a": "",
+"both": "",
+"b_title": "B",
+"b": "b"
+},
+"Range-based Set-Builder: {x : x ∈ N and 3 < x < 10} equals {4, 5, 6, 7, 8, 9}.": {
+"family": "numline",
+"intervals": [
+[
+4,
+9,
+"[]"
+]
+],
+"inequality": "3 < x < 10, x ∈ N"
+},
+"Identity Law: A ∪ φ = A; φ is the identity for union.": {
+"family": "venn2",
+"op": "union",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 20
+},
+"Dominance Law: U ∪ A = U and φ ∩ A = φ.": {
+"family": "venn2",
+"op": "union",
+"nA": 20,
+"nB": 10,
+"nAB": 10,
+"nU": 20
+},
+"Mutually Disjoint Regions: (A - B), (A ∩ B), and (B - A) never overlap.": {
+"family": "venn",
+"a_title": "A-B",
+"both": "A∩B",
+"b_title": "B-A",
+"a": "",
+"b": ""
+},
+"Difference is not commutative: A - B is generally not equal to B - A.": {
+"family": "venn2",
+"op": "difference",
+"nA": 12,
+"nB": 8,
+"nAB": 4,
+"nU": 25
+},
+"Complement (A'): Set of all elements in U that are not in A (A' = U - A).": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Logical Complement: x ∈ A' ⇔ x ∉ A.": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Double Complement Law: The complement of the complement is the set itself, (A')' = A.": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Complement Laws: A ∪ A' = U and A ∩ A' = φ.": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Null and Universal Complements: φ' = U and U' = φ.": {
+"family": "venn2",
+"op": "complement",
+"nA": 0,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Complement in Venn: The region shaded inside the rectangle but outside the circle A.": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Set Difference Identity: A - B can be expressed as A ∩ B'.": {
+"family": "venn2",
+"op": "difference",
+"nA": 10,
+"nB": 8,
+"nAB": 3,
+"nU": 25
+},
+"Cardinality of Complement: n(A') = n(U) - n(A).": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 50
+},
+"Intersection with complement: A ∩ (A ∪ B)' = φ because A ∩ A' = φ.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Universal Set property: A ∪ A' must cover the entire area of the Venn rectangle U.": {
+"family": "venn2",
+"op": "complement",
+"nA": 10,
+"nB": 0,
+"nAB": 0,
+"nU": 30
+},
+"Positive subsets: Z+, Q+, R+ denote strictly positive elements of those sets.": {
+"family": "venn",
+"a_title": "R",
+"b_title": "R+",
+"a": "R-",
+"both": "R+",
+"b": ""
+},
+"Infinite Set: A set where the number of elements is not finite (e.g., points on line).": {
+"family": "line2d",
+"lines": [
+[
+1,
+2
+]
+],
+"point": null
+},
+"Subset (A ⊂ B): Every element of A is also an element of B.": {
+"family": "venn",
+"a_title": "A",
+"b_title": "B",
+"a": "",
+"both": "A",
+"b": "B-A"
+},
+"Proper Subset: A ⊂ B where A ≠ B; B is then the superset of A.": {
+"family": "venn",
+"a_title": "A",
+"b_title": "B",
+"a": "",
+"both": "A",
+"b": "x"
+},
+"Interval Length: Defined as (b - a) for any interval with endpoints a and b.": {
+"family": "numline",
+"intervals": [
+[
+2,
+5,
+"[]"
+]
+],
+"inequality": "Length = 5 - 2 = 3"
+}
+},
+"report": {
+"template_planned": 23,
+"spec_written": 17,
+"code_ok": 15,
+"judged_ok": 32,
+"ideas": 92,
+"template_coverage_after": 0.348,
+"memo_reused": 0,
+"second_pass_added": 21,
+"memo_skipped_failed": 0
+},
+"why": {
+"Set Inclusion: By definition, all sets A, B, C in a context are subsets of U.": "Missing universal set rectangle and sets B, C properly.",
+"Venn Diagram Geometry: Universal set as a rectangle; subsets as closed curves (usually circles).": "Missing universal set rectangle.",
+"Subset Visualization: A circle B entirely inside circle A represents B ⊂ A.": "Shows overlapping circles, not B entirely inside A.",
+"Difference is not commutative: A - B is generally not equal to B - A.": "Diagram shows intersection region incorrectly shaded for A - B.",
+"Infinite Set: A set where the number of elements is not finite (e.g., points on line).": "Shows coordinate geometry line distance instead of infinite set.",
+"Equal Sets: Two sets A and B having exactly the same elements (A = B).": "Shows Venn diagram with numbers instead of equal sets.",
+"Subset (A ⊂ B): Every element of A is also an element of B.": "Shows Venn diagram cardinality instead of subset A subset B.",
+"Logical Implication: A ⊂ B if x ∈ A implies x ∈ B (x ∈ A ⇒ x ∈ B).": "Shows Venn diagram cardinality instead of logical implication.",
+"Proper Subset: A ⊂ B where A ≠ B; B is then the superset of A.": "Diagram shows set difference card with n(A-B)=10, not proper subset.",
+"Trivial Subsets: Every set A is a subset of itself (A ⊂ A) and φ ⊂ A.": "Diagram shows union formula, not trivial subsets concept.",
+"Equality via Subsets: A = B if and only if (iff) A ⊂ B and B ⊂ A.": "Diagram shows intersection n(A intersection B)=10, not equality via subsets.",
+"Number Subsets: N ⊂ Z ⊂ Q ⊂ R and Irrational T ⊂ R.": "Diagram shows union formula instead of number sets inclusion N subset Z.",
+"Interval Length: Defined as (b - a) for any interval with endpoints a and b.": "Interval length formula correct, but image shows number sets/card mismatch.",
+"Union Property (Subset): If B ⊂ A, then A ∪ B = A.": "Does not show B subset A property.",
+"Intersection Property (Subset): If B ⊂ A, then A ∩ B = B.": "Does not show B subset A property.",
+"Commutative Laws: A ∪ B = B ∪ A and A ∩ B = B ∩ A.": "Shows a union formula example, not commutative laws directly.",
+"Idempotent Law: A ∪ A = A and A ∩ A = A.": "Shows general intersecting sets, not idempotent law.",
+"Continuous vs Discrete: Why real numbers are hard to list in roster form.": "Shows interval representation instead of continuous vs discrete set listing.",
+"De Morgan's Law II: Complement of intersection equals union of complements: (A ∩ B)' = A' ∪ B'.": "Does not show De Morgan's Law II.",
+"Complement of even numbers: In N, the set of odd natural numbers.": "Does not show complement of even numbers in N.",
+"Complement of Prime numbers: In N, the set {1} ∪ {composite numbers}.": "Generic Venn diagram template reused incorrectly for set theory concept.",
+"Complement of 'At least one': A set of triangles with at least one angle ≠ 60°; complement is equilateral.": "Generic Venn diagram template reused incorrectly for set theory concept.",
+"Complement of a perfect square: In N, all natural numbers not in {1, 4, 9, ...}.": "Generic Venn diagram template reused incorrectly for set theory concept."
+},
+"figplan": {
+"Set definition: A well-defined collection of objects where membership is objective and unambiguous.": "concept",
+"Criterion for 'well-defined': Avoiding subjective descriptors like 'renowned', 'talented', or 'best'.": "concept",
+"Standard math sets: N (natural), Z (integers), Q (rational), R (real).": "concept",
+"Positive subsets: Z+, Q+, R+ denote strictly positive elements of those sets.": "venn",
+"Notation: Sets are usually capital letters; elements are lowercase letters.": "web:https://commons.wikimedia.org/wiki/File:Set_Builder_Notation.svg",
+"Membership symbol (∈): 'a ∈ A' means object 'a' is an element of set A.": "concept",
+"Non-membership (∉): 'b ∉ A' means 'b' does not belong to set A.": "venn",
+"Roster (Tabular) Form: Listing all elements separated by commas within braces { }.": "concept",
+"Order in Roster: The sequence of elements listed is immaterial; {1, 2} equals {2, 1}.": "concept",
+"Repetition in Roster: Elements are generally not repeated; distinct items only are taken.": "concept",
+"Representing infinite sets in Roster: List a few elements followed by three dots (...).": "concept",
+"Set-Builder Form: Characterizing elements by a single common property P(x).": "concept",
+"Colon (:) or bar (|) meaning: Read as 'such that' in set-builder notation.": "concept",
+"Conversion: Translating 'x is a vowel' into {a, e, i, o, u}.": "concept",
+"Equation solution sets: Roots of x² - 5x + 6 = 0 represented as {2, 3}.": "concept",
+"Set of letters in a word: Only distinct letters appear; 'SCHOOL' becomes {S, C, H, O, L}.": "concept",
+"Divisors as sets: Set of natural numbers dividing 42.": "concept",
+"Range-based Set-Builder: {x : x ∈ N and 3 < x < 10} equals {4, 5, 6, 7, 8, 9}.": "numline",
+"Prime factor sets: Listing unique prime factors of a number like 210.": "concept",
+"Continuous vs Discrete: Why real numbers are hard to list in roster form.": "concept",
+"Empty Set definition: A set containing no elements; also called Null or Void set.": "concept",
+"Notation: Denoted by the symbol φ or empty braces { }.": "concept",
+"Mistake to avoid: The set {φ} is not empty; it contains one element, φ.": "concept",
+"Finite Set: A set that is empty or has a definite number of elements.": "concept",
+"Cardinal Number n(S): The count of distinct elements in a finite set S.": "concept",
+"Infinite Set: A set where the number of elements is not finite (e.g., points on line).": "line2d",
+"Pattern requirement: Roster form for infinite sets only works if there is a clear pattern.": "concept",
+"Real Numbers (R): An infinite set that cannot be described in roster form.": "concept",
+"Equal Sets: Two sets A and B having exactly the same elements (A = B).": "concept",
+"Requirement for Equality: Every element of A is in B AND every element of B is in A.": "concept",
+"Redundancy: {1, 2, 3} equals {1, 2, 2, 3, 3}; repetition doesn't change a set.": "concept",
+"Permutation: {a, b, c} equals {c, a, b}; order doesn't change equality.": "concept",
+"Unequal Sets (A ≠ B): If at least one element differs between the two sets.": "concept",
+"Integral Roots set vs General Solution: Distinction between Z-solutions and R-solutions in equality.": "concept",
+"Equivalent vs Equal: Equal sets are equivalent (same size), but equivalent sets are not necessarily equal.": "concept",
+"Subset (A ⊂ B): Every element of A is also an element of B.": "venn",
+"Logical Implication: A ⊂ B if x ∈ A implies x ∈ B (x ∈ A ⇒ x ∈ B).": "concept",
+"Proper Subset: A ⊂ B where A ≠ B; B is then the superset of A.": "venn",
+"Trivial Subsets: Every set A is a subset of itself (A ⊂ A) and φ ⊂ A.": "concept",
+"Equality via Subsets: A = B if and only if (iff) A ⊂ B and B ⊂ A.": "concept",
+"Singleton Set: A set containing exactly one element, such as {a}.": "concept",
+"Number Subsets: N ⊂ Z ⊂ Q ⊂ R and Irrational T ⊂ R.": "concept",
+"Open Interval (a, b): Set of real numbers x such that a < x < b.": "numline",
+"Closed Interval [a, b]: Set of real numbers x such that a ≤ x ≤ b.": "numline",
+"Semi-open Intervals: [a, b) includes 'a' only; (a, b] includes 'b' only.": "numline",
+"Interval Length: Defined as (b - a) for any interval with endpoints a and b.": "numline",
+"Universal Set (U): The basic set containing all objects under consideration in a specific context.": "concept",
+"Contextual variance: U for triangles could be 'all triangles' or 'all polygons'.": "concept",
+"Real numbers as U: R serves as the universal set for N, Z, and Q.": "concept",
+"Human populations: U might be 'all people in the world' for a demographic study.": "concept",
+"Set Inclusion: By definition, all sets A, B, C in a context are subsets of U.": "concept",
+"Choosing U: U must contain every element present in the given collection of sets.": "concept",
+"Venn Diagram Geometry: Universal set as a rectangle; subsets as closed curves (usually circles).": "concept",
+"Element Placement: Writing specific elements within their respective regions of the circles.": "concept",
+"Subset Visualization: A circle B entirely inside circle A represents B ⊂ A.": "concept",
+"Union (A ∪ B): The set of elements that are in A, or in B, or both.": "venn2",
+"Intersection (A ∩ B): The set of elements common to both A and B.": "venn2",
+"Union Property (Subset): If B ⊂ A, then A ∪ B = A.": "concept",
+"Intersection Property (Subset): If B ⊂ A, then A ∩ B = B.": "concept",
+"Disjoint Sets: Two sets A and B are disjoint if A ∩ B = φ.": "venn2",
+"Difference (A - B): Set of elements belonging to A but not to B.": "venn2",
+"Commutative Laws: A ∪ B = B ∪ A and A ∩ B = B ∩ A.": "concept",
+"Associative Laws: (A ∪ B) ∪ C = A ∪ (B ∪ C) and (A ∩ B) ∩ C = A ∩ (B ∩ C).": "concept",
+"Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).": "concept",
+"Idempotent Law: A ∪ A = A and A ∩ A = A.": "concept",
+"Identity Law: A ∪ φ = A; φ is the identity for union.": "venn2",
+"Dominance Law: U ∪ A = U and φ ∩ A = φ.": "venn2",
+"Mutually Disjoint Regions: (A - B), (A ∩ B), and (B - A) never overlap.": "venn",
+"Intersection Distributes over Union: Visualizing A ∩ (B ∪ C) using Venn regions.": "concept",
+"Difference is not commutative: A - B is generally not equal to B - A.": "venn2",
+"Symmetric Difference (JEE): (A - B) ∪ (B - A) represents elements in exactly one set.": "venn2",
+"Complement (A'): Set of all elements in U that are not in A (A' = U - A).": "venn2",
+"Logical Complement: x ∈ A' ⇔ x ∉ A.": "venn2",
+"Double Complement Law: The complement of the complement is the set itself, (A')' = A.": "venn2",
+"Complement Laws: A ∪ A' = U and A ∩ A' = φ.": "venn2",
+"De Morgan's Law I: Complement of union equals intersection of complements: (A ∪ B)' = A' ∩ B'.": "venn2",
+"De Morgan's Law II: Complement of intersection equals union of complements: (A ∩ B)' = A' ∪ B'.": "concept",
+"Null and Universal Complements: φ' = U and U' = φ.": "venn2",
+"Complement of even numbers: In N, the set of odd natural numbers.": "concept",
+"Complement of Prime numbers: In N, the set {1} ∪ {composite numbers}.": "concept",
+"Inequality Complement: If A = {x : x ≥ 7}, then A' = {x : x < 7}.": "numline",
+"Complement in Venn: The region shaded inside the rectangle but outside the circle A.": "venn2",
+"Set Difference Identity: A - B can be expressed as A ∩ B'.": "venn2",
+"Complement of 'At least one': A set of triangles with at least one angle ≠ 60°; complement is equilateral.": "concept",
+"De Morgan's visualization: Shading (A ∪ B)' and A' ∩ B' shows identical Venn regions.": "venn2",
+"Cardinality of Complement: n(A') = n(U) - n(A).": "venn2",
+"Intersection with complement: A ∩ (A ∪ B)' = φ because A ∩ A' = φ.": "venn2",
+"Complement of subset relation: If A ⊂ B, then B' ⊂ A'.": "concept",
+"Universal Set property: A ∪ A' must cover the entire area of the Venn rectangle U.": "venn2",
+"(B - C)': All elements not in (B - C), which is (B ∩ C')' = B' ∪ C.": "concept",
+"Complement of a perfect square: In N, all natural numbers not in {1, 4, 9, ...}.": "concept",
+"Identity verification: U' ∩ A = φ ∩ A = φ.": "concept"
+},
+"sp_tried": {
+"Set definition: A well-defined collection of objects where membership is objective and unambiguous.": "b8686be4ed",
+"Criterion for 'well-defined': Avoiding subjective descriptors like 'renowned', 'talented', or 'best'.": "b8686be4ed",
+"Standard math sets: N (natural), Z (integers), Q (rational), R (real).": "b8686be4ed",
+"Notation: Sets are usually capital letters; elements are lowercase letters.": "b8686be4ed",
+"Membership symbol (∈): 'a ∈ A' means object 'a' is an element of set A.": "b8686be4ed",
+"Roster (Tabular) Form: Listing all elements separated by commas within braces { }.": "b8686be4ed",
+"Order in Roster: The sequence of elements listed is immaterial; {1, 2} equals {2, 1}.": "b8686be4ed",
+"Repetition in Roster: Elements are generally not repeated; distinct items only are taken.": "b8686be4ed",
+"Representing infinite sets in Roster: List a few elements followed by three dots (...).": "b8686be4ed",
+"Set-Builder Form: Characterizing elements by a single common property P(x).": "b8686be4ed",
+"Colon (:) or bar (|) meaning: Read as 'such that' in set-builder notation.": "b8686be4ed",
+"Conversion: Translating 'x is a vowel' into {a, e, i, o, u}.": "b8686be4ed",
+"Equation solution sets: Roots of x² - 5x + 6 = 0 represented as {2, 3}.": "b8686be4ed",
+"Set of letters in a word: Only distinct letters appear; 'SCHOOL' becomes {S, C, H, O, L}.": "b8686be4ed",
+"Divisors as sets: Set of natural numbers dividing 42.": "b8686be4ed",
+"Prime factor sets: Listing unique prime factors of a number like 210.": "b8686be4ed",
+"Continuous vs Discrete: Why real numbers are hard to list in roster form.": "b8686be4ed",
+"Empty Set definition: A set containing no elements; also called Null or Void set.": "b8686be4ed",
+"Notation: Denoted by the symbol φ or empty braces { }.": "b8686be4ed",
+"Mistake to avoid: The set {φ} is not empty; it contains one element, φ.": "b8686be4ed",
+"Finite Set: A set that is empty or has a definite number of elements.": "b8686be4ed",
+"Cardinal Number n(S): The count of distinct elements in a finite set S.": "b8686be4ed",
+"Pattern requirement: Roster form for infinite sets only works if there is a clear pattern.": "b8686be4ed",
+"Real Numbers (R): An infinite set that cannot be described in roster form.": "b8686be4ed",
+"Equal Sets: Two sets A and B having exactly the same elements (A = B).": "b8686be4ed",
+"Requirement for Equality: Every element of A is in B AND every element of B is in A.": "b8686be4ed",
+"Redundancy: {1, 2, 3} equals {1, 2, 2, 3, 3}; repetition doesn't change a set.": "b8686be4ed",
+"Permutation: {a, b, c} equals {c, a, b}; order doesn't change equality.": "b8686be4ed",
+"Unequal Sets (A ≠ B): If at least one element differs between the two sets.": "b8686be4ed",
+"Integral Roots set vs General Solution: Distinction between Z-solutions and R-solutions in equality.": "b8686be4ed",
+"Equivalent vs Equal: Equal sets are equivalent (same size), but equivalent sets are not necessarily equal.": "b8686be4ed",
+"Logical Implication: A ⊂ B if x ∈ A implies x ∈ B (x ∈ A ⇒ x ∈ B).": "b8686be4ed",
+"Trivial Subsets: Every set A is a subset of itself (A ⊂ A) and φ ⊂ A.": "b8686be4ed",
+"Equality via Subsets: A = B if and only if (iff) A ⊂ B and B ⊂ A.": "b8686be4ed",
+"Singleton Set: A set containing exactly one element, such as {a}.": "b8686be4ed",
+"Number Subsets: N ⊂ Z ⊂ Q ⊂ R and Irrational T ⊂ R.": "b8686be4ed",
+"Universal Set (U): The basic set containing all objects under consideration in a specific context.": "b8686be4ed",
+"Contextual variance: U for triangles could be 'all triangles' or 'all polygons'.": "b8686be4ed",
+"Real numbers as U: R serves as the universal set for N, Z, and Q.": "b8686be4ed",
+"Human populations: U might be 'all people in the world' for a demographic study.": "b8686be4ed",
+"Set Inclusion: By definition, all sets A, B, C in a context are subsets of U.": "b8686be4ed",
+"Choosing U: U must contain every element present in the given collection of sets.": "b8686be4ed",
+"Venn Diagram Geometry: Universal set as a rectangle; subsets as closed curves (usually circles).": "b8686be4ed",
+"Element Placement: Writing specific elements within their respective regions of the circles.": "b8686be4ed",
+"Subset Visualization: A circle B entirely inside circle A represents B ⊂ A.": "b8686be4ed",
+"Union Property (Subset): If B ⊂ A, then A ∪ B = A.": "b8686be4ed",
+"Intersection Property (Subset): If B ⊂ A, then A ∩ B = B.": "b8686be4ed",
+"Commutative Laws: A ∪ B = B ∪ A and A ∩ B = B ∩ A.": "b8686be4ed",
+"Associative Laws: (A ∪ B) ∪ C = A ∪ (B ∪ C) and (A ∩ B) ∩ C = A ∩ (B ∩ C).": "b8686be4ed",
+"Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).": "b8686be4ed",
+"Idempotent Law: A ∪ A = A and A ∩ A = A.": "b8686be4ed",
+"Intersection Distributes over Union: Visualizing A ∩ (B ∪ C) using Venn regions.": "b8686be4ed",
+"De Morgan's Law II: Complement of intersection equals union of complements: (A ∩ B)' = A' ∪ B'.": "b8686be4ed",
+"Complement of even numbers: In N, the set of odd natural numbers.": "b8686be4ed",
+"Complement of Prime numbers: In N, the set {1} ∪ {composite numbers}.": "b8686be4ed",
+"Complement of 'At least one': A set of triangles with at least one angle ≠ 60°; complement is equilateral.": "b8686be4ed",
+"Complement of subset relation: If A ⊂ B, then B' ⊂ A'.": "b8686be4ed",
+"(B - C)': All elements not in (B - C), which is (B ∩ C')' = B' ∪ C.": "b8686be4ed",
+"Complement of a perfect square: In N, all natural numbers not in {1, 4, 9, ...}.": "b8686be4ed",
+"Identity verification: U' ∩ A = φ ∩ A = φ.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Set definition: A well-defined collection of objects where membership is objective and unambiguous.": null,
+"Criterion for 'well-defined': Avoiding subjective descriptors like 'renowned', 'talented', or 'best'.": null,
+"Standard math sets: N (natural), Z (integers), Q (rational), R (real).": null,
+"Notation: Sets are usually capital letters; elements are lowercase letters.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Set_Builder_Notation.svg",
+"licence": "CC0",
+"author": "Addemf",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Set_Builder_Notation.svg/330px-Set_Builder_Notation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Set_Builder_Notation.svg/960px-Set_Builder_Notation.svg.png",
+"title": "Set_Builder_Notation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Membership symbol (∈): 'a ∈ A' means object 'a' is an element of set A.": null,
+"Roster (Tabular) Form: Listing all elements separated by commas within braces { }.": null,
+"Order in Roster: The sequence of elements listed is immaterial; {1, 2} equals {2, 1}.": null,
+"Repetition in Roster: Elements are generally not repeated; distinct items only are taken.": null,
+"Representing infinite sets in Roster: List a few elements followed by three dots (...).": null,
+"Set-Builder Form: Characterizing elements by a single common property P(x).": null
+}
+}

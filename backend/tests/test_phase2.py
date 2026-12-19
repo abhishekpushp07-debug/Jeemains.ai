@@ -39,15 +39,18 @@ def src():
 
 
 def test_copy_complete_and_unchanged(src):  # JRN-61, JRN-67, Q-18, Q-19
-    assert db.content_cards.count_documents({}) == len(src)
+    # iteration 93: the reference copy only; Witcircle's own questions (provenance "Witcircle ...": expansion candidates and the
+    # card factory, reviewed on their own track) are not part of it
+    assert db.content_cards.count_documents({"provenance": {"$not": {"$regex": "^Witcircle"}}}) == len(src)
     rnd = random.Random(7)
     for cid in rnd.sample(sorted(src), 400):
         doc = db.content_cards.find_one({"id": cid}, {"_id": 0, "wc": 0})
-        assert doc == src[cid], cid
+        # every copied field unchanged; later pipelines may ADD fields (picture, review_status), never alter the copied ones
+        assert {k: doc.get(k) for k in src[cid]} == src[cid], cid
 
 
 def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
-    for c in db.content_cards.find({}, {"subject": 1, "wc": 1, "syllabus": 1}).limit(30000):
+    for c in db.content_cards.find({}, {"id": 1, "subject": 1, "wc": 1, "syllabus": 1, "provenance": 1}).limit(60000):
         wc = c["wc"]
         assert wc["exam"] in ("JEE", "NEET", "BITSAT")
         assert wc["exams"][0] == wc["exam"]
@@ -55,13 +58,13 @@ def test_exam_tags(src):  # REQ-117, REQ-117b, JRN-75
             assert wc["exams"] == ["JEE", "NEET"] and len(wc["links"]) == 2 and wc["links"][1].startswith("neet-")
         else:
             assert wc["exams"] == [wc["exam"]]
-        if not wc["served"]:
-            assert wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == []
+        if not wc["served"] and not str(c.get("provenance") or "").startswith("Witcircle"):  # a Witcircle card is unserved while in review, not as a duplicate
+            assert wc.get("held") or (wc["exam"] == "NEET" and wc["duplicate_of"] and wc["links"] == [])  # a duplicate, or on the source hold list
 
 
 def test_duplicates_are_same_question():
     norm = lambda v: " ".join(str(v).split()).lower()  # noqa: E731
-    for d in db.content_cards.find({"wc.served": False}).limit(300):
+    for d in db.content_cards.find({"wc.served": False, "wc.duplicate_of": {"$ne": None}, "provenance": {"$not": {"$regex": "^Witcircle"}}}).limit(300):
         j = db.content_cards.find_one({"id": d["wc"]["duplicate_of"]})
         assert norm(d["prompt"]) == norm(j["prompt"]) and [norm(o) for o in d["options"]] == [norm(o) for o in j["options"]] and d["answer"] == j["answer"]
 

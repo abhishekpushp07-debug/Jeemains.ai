@@ -1,11 +1,14 @@
 import json, subprocess, tempfile, os, glob
 from pymongo import MongoClient
-DB = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017"))[os.environ.get("DB_NAME", "test_database")]
+# iteration 93 (root): tests import only into the separate <DB_NAME>_pytest database, never the live witcards collection
+TDB = os.environ.get("DB_NAME", "test_database") + "_pytest"
+DB = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017"))[TDB]
 CH = "jee-phy-11-laws-of-motion"
 
 
 def _run(path):
-    r = subprocess.run(["python", "-m", "features.witcards.importer", path], cwd="/app/backend", capture_output=True, text=True, timeout=180)
+    r = subprocess.run(["python", "-m", "features.witcards.importer", path], cwd="/app/backend", capture_output=True, text=True, timeout=180,
+                       env={**os.environ, "DB_NAME": TDB})
     return r.stdout + r.stderr
 
 

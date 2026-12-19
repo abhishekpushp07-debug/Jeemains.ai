@@ -1,0 +1,343 @@
+{
+ "plan": {
+  "s03": [
+   "Nucleic acid serves as the genetic material for every single organism without any exception.",
+   "During isolation, purified DNA is precipitated from the solution by adding chilled ethanol.",
+   "After adding chilled ethanol, the purified DNA appears as a collection of fine threads.",
+   "The DNA threads that separate out during precipitation can be physically removed by spooling."
+  ],
+  "s02": [
+   "EcoRI creates recombinant DNA by cutting vector and foreign DNA at identical sites for ligation.",
+   "The specific palindromic sequence recognized by EcoRI is 5'-GAATTC-3' and its complement 3'-CTTAAG-5'.",
+   "Recombinant DNA technology involves cutting DNA, joining fragments with ligase, and transformation into a host.",
+   "Agrobacterium tumifaciens forces plant tumor cells to produce specific chemicals required by the pathogen."
+  ],
+  "s01": [
+   "The third step in genetically modifying organisms is maintaining introduced DNA and transfer to progeny."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "DNA Precipitation using Chilled Ethanol",
+   "why": [
+    "core 126 words",
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "figure shows 3 ('3') - not in the card's text",
+    "figure shows 3 ('3') - not in the card's text",
+    "figure shows 4 ('4') - not in the card's text",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Appearance of Precipitated DNA as Fine Threads",
+   "why": [
+    "core 128 words",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "DNA Removal by Spooling",
+   "why": [
+    "core 134 words",
+    "core 134 words (90-120)"
+   ]
+  },
+  {
+   "title": "DNA: The Universal Genetic Material",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch. E. coli DNA length and universal genetic material concepts belong to Chapter 6, not Section 9.3.",
+    "numeric: DNA length. For E. coli (4.6x10^6 bp), length is 1.56 mm (4.6x10^6 * 0.34 nm), not 1.36 mm."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 126 words",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "core 126 words (90-120)",
+  "core 128 words",
+  "core 128 words (90-120)",
+  "core 134 words",
+  "core 134 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 5,
+  "agreed": 4,
+  "disputed": 1,
+  "card_wrong": 1,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "DNA: The Universal Genetic Material",
+    "issues": [
+     "numeric: E. coli DNA length is 1.36 mm in NCERT; card value 1.3 mm exceeds 2% tolerance.",
+     "other: title, example data, and figure dogma belong to NCERT Chapter 6, not section 9.3."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Numeric length 1.3 mm outside 2% tolerance; NCERT section citation is wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch. E. coli DNA length and universal genetic material concepts belong to Chapter 6, not Section 9.3.",
+      "numeric: DNA length. For E. coli (4.6x10^6 bp), length is 1.56 mm (4.6x10^6 * 0.34 nm), not 1.36 mm."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 5
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "EcoRI: Precision Cutting for Recombinant DNA",
+   "key": "kit/51f9cd26b0ccbe99.webp",
+   "pass": true,
+   "why": "Accurately depicts EcoRI palindromic sequence cutting between G and A, leaving sticky ends.",
+   "round": 1
+  },
+  {
+   "title": "DNA Palindromes: Recognition Sites for Nucleases",
+   "key": "kit/ababef2180299a4d.webp",
+   "pass": false,
+   "why": "Lacks the specific 5'-GAATTC-3' palindrome sequence example from the card.",
+   "round": 1
+  },
+  {
+   "title": "The rDNA Workflow: Ligation and Transformation",
+   "key": "kit/483710de3e9e1e87.webp",
+   "pass": true,
+   "why": "The diagram clearly outlines the rDNA workflow, ligation, transformation steps, and key details correctly.",
+   "round": 1
+  },
+  {
+   "title": "Natural Genetic Engineers: Agrobacterium and Viruses",
+   "key": "kit/d6315ae6497756e3.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly outlining the genetic engineering card concept and details.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 4,
+  "template_planned": 2,
+  "first_pass_ok": 2,
+  "rate": 1.0,
+  "photo_planned": 0,
+  "concept_planned": 2
+ },
+ "photos": [
+  [
+   "DNA Palindromes: Recognition Sites for Nucleases",
+   "Palindromic sequence: DNA_palindrome.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 1,
+ "import": {
+  "checked": 4,
+  "imported": 4,
+  "added": 4,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio12-bpap-v3-095",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-biotechnology-principles-and-processes",
+   "subtopic_id": "neet-bio-12-biotechnology-principles-and-processes-s02",
+   "title": "EcoRI: Precision Cutting for Recombinant DNA",
+   "gist": "EcoRI recognizes GAATTC and cuts between G and A, creating sticky ends for ligation.",
+   "core": "Restriction endonucleases like EcoRI act as molecular scissors. Isolated from Escherichia coli RY 13, EcoRI scans DNA for the specific 6-base pair palindromic sequence 5'-GAATTC-3'. It cuts the sugar-phosphate backbone of both strands between the Guanine and Adenine bases. This asymmetric cut, shifted from the center, leaves single-stranded overhanging regions called sticky ends. These overhanging ends easily form hydrogen bonds with their complementary counterparts from a different DNA source cut by the same enzyme. The process fails if the source and vector DNA are cut with different enzymes, as the sticky ends will not match.",
+   "example": "A circular plasmid of 4000 bp and a linear gene fragment are both treated with EcoRI. Both have exactly one GAATTC site. EcoRI cuts between G and A on both strands, leaving 5'-AATT-3' single-stranded overhangs. DNA ligase joins the complementary ends. Check: recombinant DNA size = plasmid size + insert size (4000 bp + insert length).",
+   "shortcut": "Naming convention: Genus (1st letter) + Species (next 2 letters) + Strain (e.g., R) + Order of isolation (Roman numeral), e.g., EcoRI.",
+   "insight": "Sticky ends are named for their ability to base-pair spontaneously with complementary ends, holding fragments together transiently until DNA ligase covalently seals the sugar-phosphate backbone.",
+   "trap": "Thinking EcoRI cuts at the centre of the palindrome; it cuts asymmetrically between G and A on each strand, producing staggered sticky ends.",
+   "ncert": "NCERT Biology XII, 9.2 Tools of Recombinant DNA Technology",
+   "figure": {
+    "key": "kit/51f9cd26b0ccbe99.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "restriction",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "restriction",
+     "site": "GAATTC",
+     "cut": 1,
+     "enzyme": "EcoRI",
+     "caption": "EcoRI cutting DNA at specific palindromic sites"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-bpap-v3-096",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-biotechnology-principles-and-processes",
+   "subtopic_id": "neet-bio-12-biotechnology-principles-and-processes-s02",
+   "title": "DNA Palindromes: Recognition Sites for Nucleases",
+   "gist": "DNA palindromes read the same on both strands in the 5' to 3' direction, providing specific binding sites.",
+   "core": "Unlike word palindromes (e.g., MALAYALAM), a DNA palindrome is a base pair sequence that reads identically on the two complementary strands when the orientation of reading (5' to 3') is kept the same. For instance, EcoRI's site is 5'-GAATTC-3' on one strand and 3'-CTTAAG-5' on the other. Restriction enzymes belong to the class of nucleases; exonucleases remove nucleotides from ends, while endonucleases like Hind II make internal cuts. Hind II, the first characterized restriction endonuclease (1968), recognizes a specific 6-bp sequence. Today, over 900 enzymes from 230 bacterial strains are known. Recognition is strictly sequence-specific.",
+   "example": "Identify the palindrome: 5'-GAATTC-3'. Reverse of first strand: 3'-CTTAAG-5'. Complement of first strand: 3'-CTTAAG-5'. Since the reverse of the sequence matches its complement, it is a palindrome. Check: 5' to 3' reading must be identical on both strands.",
+   "shortcut": "To find a palindrome, read the top strand 5'→3' and the bottom strand 5'→3'; they must be identical.",
+   "insight": "Bacteria use these enzymes as a defense mechanism to chop up foreign bacteriophage DNA, while protecting their own DNA by adding methyl groups.",
+   "trap": "Reading the palindrome on the same strand (e.g., GATC...CTAG); it must be read on opposite strands in the same direction.",
+   "ncert": "NCERT Biology XII, 9.2 Tools of Recombinant DNA Technology",
+   "figure": {
+    "key": "biotechnolog/1bf0795f1c25d420.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "User:Acdx · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "User:Acdx",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DNA_palindrome.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-bpap-v3-097",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-biotechnology-principles-and-processes",
+   "subtopic_id": "neet-bio-12-biotechnology-principles-and-processes-s02",
+   "title": "The rDNA Workflow: Ligation and Transformation",
+   "gist": "Recombinant DNA (rDNA) is formed by joining foreign DNA into a vector, which then multiplies in a host.",
+   "core": "Recombinant DNA technology requires tools: restriction enzymes, ligases, vectors (like plasmids or bacteriophages), and a host. First, the vector and target DNA are cut by the same restriction enzyme to produce matching sticky ends. DNA ligase then joins these fragments, creating a chimeric molecule. This rDNA is introduced into a host cell (transformation). Plasmids are ideal vectors because they replicate independently and often have high copy numbers (15-100+ per cell). Vectors are engineered with an 'ori' (origin of replication) for copy control, selectable markers for identifying transformants, and cloning sites for insertion. Selectable markers often use antibiotic resistance genes.",
+   "example": "A researcher ligates a gene into the BamHI site of the tetR gene in pBR322. Recombinants lose tetracycline resistance (insertional inactivation). On an ampicillin plate, 100 colonies grow (transformants). When patched to a tetracycline plate, only 40 grow. Recombinants = 100 - 40 = 60 colonies. Check: Recombinants are Amp-resistant but Tet-sensitive.",
+   "shortcut": "Selectable markers: AmpR selects for transformants; insertional inactivation of TetR selects for recombinants.",
+   "insight": "Transformation is like installing new software (DNA) into a computer (host cell) to make it perform new functions.",
+   "trap": "Assuming all transformants are recombinants; transformants include bacteria with the original non-recombinant vector.",
+   "ncert": "NCERT Biology XII, 9.2 Tools of Recombinant DNA Technology",
+   "figure": {
+    "key": "kit/483710de3e9e1e87.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "rdna",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "rdna",
+     "highlight": "Ligate",
+     "caption": "Workflow: Cutting, Ligation, and Transformation"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-bpap-v3-098",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-biotechnology-principles-and-processes",
+   "subtopic_id": "neet-bio-12-biotechnology-principles-and-processes-s02",
+   "title": "Natural Genetic Engineers: Agrobacterium and Viruses",
+   "gist": "Agrobacterium tumifaciens uses Ti-plasmids to naturally transfer T-DNA into plants, causing tumors.",
+   "core": "Nature provides the best blueprints for gene delivery. Agrobacterium tumifaciens, a soil bacterium, naturally infects dicot plants by transferring a specific 'T-DNA' segment from its Tumor-inducing (Ti) plasmid into the plant genome. This forces plant cells to form tumors (galls) and synthesize chemicals for the bacteria. Scientists have 'disarmed' these Ti-plasmids by removing the oncogenic (tumor-causing) genes while keeping the delivery mechanism intact to transport human genes of interest. Similarly, retroviruses, which naturally turn animal cells cancerous, are disarmed and used as vectors for animal gene therapy. This conversion of pathogens into tools is central to plant and animal biotechnology.",
+   "example": "Agrobacterium tumifaciens transfers T-DNA to a dicot plant cell. If the T-DNA is 20,000 bp and we replace a 5,000 bp pathogenic region with a 3,000 bp insulin gene, the modified Ti-plasmid remains a functional vector. Check: Resulting T-DNA is 18,000 bp and non-pathogenic.",
+   "shortcut": "Ti-plasmid = Plants; Retrovirus = Animals. Both must be 'disarmed' before use as vectors.",
+   "insight": "It is like a 'trojan horse' strategy where we keep the horse (the delivery mechanism) but replace the soldiers with beneficial genes.",
+   "trap": "Mistaking Agrobacterium for a pathogen of monocots; it is specifically noted for infecting several dicot plants.",
+   "ncert": "NCERT Biology XII, 9.2 Tools of Recombinant DNA Technology",
+   "figure": {
+    "key": "kit/d6315ae6497756e3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Natural Genetic Engineers: Agrobacterium and Viruses",
+      "Nature provides the best blueprints for gene delivery"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio12-bpap-v3-095": {
+   "family": "restriction",
+   "site": "GAATTC",
+   "cut": 1,
+   "enzyme": "EcoRI",
+   "caption": "EcoRI cutting DNA at specific palindromic sites"
+  },
+  "wc-bio12-bpap-v3-096": {
+   "family": "photo"
+  },
+  "wc-bio12-bpap-v3-097": {
+   "family": "rdna",
+   "highlight": "Ligate",
+   "caption": "Workflow: Cutting, Ligation, and Transformation"
+  },
+  "wc-bio12-bpap-v3-098": {
+   "family": "flow",
+   "steps": [
+    "Natural Genetic Engineers: Agrobacterium and Viruses",
+    "Nature provides the best blueprints for gene delivery"
+   ]
+  }
+ }
+}

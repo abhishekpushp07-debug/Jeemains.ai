@@ -1,0 +1,290 @@
+{
+"specs": {
+"Fingerprinting involves identifying differences in specific regions called repetitive DNA.": {
+"family": "gel",
+"lanes": {
+"Ladder": [
+5000,
+4000,
+3000,
+2000,
+1000
+],
+"Indiv_A": [
+4200,
+3100,
+1200
+],
+"Indiv_B": [
+4200,
+2800,
+1500
+]
+},
+"caption": "DNA fingerprinting of repetitive DNA regions"
+},
+"The third step involves separating DNA fragments by electrophoresis.": {
+"family": "gel",
+"lanes": {
+"Ladder": [
+5000,
+3000,
+1000
+],
+"Sample": [
+4500,
+3200,
+2100,
+800
+]
+},
+"caption": "Separation of DNA fragments by gel electrophoresis"
+},
+"The Human Genome Project (HGP) was launched in the year 1990.": {
+"family": "timeline",
+"events": [
+{
+"t": "1990",
+"label": "HGP Launch"
+}
+],
+"caption": "Launch of the Human Genome Project in 1990"
+},
+"The Human Genome Project was completed in 2003.": {
+"family": "timeline",
+"events": [
+{
+"t": "2003",
+"label": "HGP Completed"
+}
+],
+"caption": "Completion of the Human Genome Project in 2003"
+},
+"Expressed Sequence Tags (ESTs) identify genes expressed as RNA.": {
+"family": "dogma",
+"coding": "ATGCGTACGTCG",
+"reverse": false,
+"caption": "EST sequence identifying expressed RNA"
+},
+"BAC and YAC stand for Bacterial and Yeast Artificial Chromosomes.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "BAC and YAC vectors for genomic cloning"
+},
+"The sequencing of chromosome 1 was finished in May 2006.": {
+"family": "timeline",
+"events": [
+{
+"t": "2006",
+"label": "Chr 1 Finished"
+}
+],
+"caption": "Completion of Chromosome 1 sequencing in 2006"
+},
+"Restriction sites and microsatellite polymorphisms were used for genetic mapping.": {
+"family": "gel",
+"lanes": {
+"Locus_1": [
+3500
+],
+"Locus_2": [
+3200
+]
+},
+"caption": "Microsatellite polymorphisms in genetic mapping"
+},
+"Less than 2 per cent of the human genome codes for proteins.": {
+"family": "graph",
+"x": {
+"label": "Genome",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Percentage (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 0.5,
+"y": 1.5,
+"label": "Coding"
+},
+{
+"x": 1.5,
+"y": 98.5,
+"label": "Non-coding"
+}
+],
+"caption": "Percentage of protein-coding DNA in human genome"
+},
+"Interconnected networks of genes and proteins orchestrate the chemistry of life.": {
+"family": "flow",
+"steps": [
+"Gene Network",
+"Protein Network",
+"Cellular Chemistry"
+],
+"caption": "Network of genes and proteins in life chemistry"
+},
+"Gene expression ultimately results in the formation of a polypeptide.": {
+"family": "dogma",
+"coding": "ATGTTTGGCTAA",
+"reverse": false,
+"caption": "Central Dogma: DNA to polypeptide formation"
+},
+"Prokaryotic operator sequences usually bind a repressor protein to regulate promoters.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "Lac repressor binding to the operator"
+},
+"Each operon, like the lac operon, has a specific operator and repressor.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "Components of the lac operon"
+},
+"In the lac operon i gene, 'i' refers to inhibitor, not inducer.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "The i gene encoding the lac inhibitor"
+},
+"Translation is the process of amino acid polymerisation into a polypeptide.": {
+"family": "dogma",
+"coding": "ATGCCCCCGUAA",
+"reverse": false,
+"caption": "Translation: Amino acid polymerisation"
+},
+"The mRNA base sequence defines the order and sequence of amino acids.": {
+"family": "dogma",
+"coding": "ATGGGGUUUUAA",
+"reverse": false,
+"caption": "mRNA sequence determining amino acid order"
+},
+"Ribosomes consist of structural RNAs and approximately 80 different proteins.": {
+"family": "ribosome",
+"caption": "Structural components of the ribosome"
+},
+"Replication and transcription are easily understood through base complementarity.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "Base complementarity in DNA replication"
+},
+"The tRNA anticodon loop contains bases complementary to the genetic code.": {
+"family": "dogma",
+"coding": "ATGCTATGA",
+"reverse": false,
+"caption": "tRNA anticodon loop pairing with mRNA codon"
+},
+"A specific initiator tRNA is required to start the translation process.": {
+"family": "dogma",
+"coding": "ATGGGGCCCTAA",
+"reverse": false,
+"caption": "Specific initiator tRNA starting translation"
+},
+"DNA sequences coding for tRNA or rRNA molecules also define genes.": {
+"family": "dogma",
+"coding": "TAGCGTCGATAA",
+"reverse": false,
+"caption": "DNA sequences coding for tRNA and rRNA"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 28,
+"code_ok": 28,
+"judged_ok": 21,
+"ideas": 77,
+"template_coverage_after": 0.273
+},
+"why": {
+"DNA fingerprinting begins with DNA isolation followed by restriction endonuclease digestion.": "EcoRI sequence shown has incorrect complementary pairing for 5'-G AATTC-3'.",
+"The start codon (AUG) is exclusively recognised by the initiator tRNA.": "Shows generic central dogma instead of initiator tRNA and AUG codon.",
+"Elongation involves sequential tRNA binding and ribosome movement along mRNA.": "Shows generic central dogma instead of elongation and ribosome movement.",
+"Amino acids are added sequentially as dictated by DNA and mRNA.": "Shows generic central dogma instead of sequential amino acid addition.",
+"Changes in nucleic acids cause changes in the amino acids of proteins.": "Shows generic central dogma instead of mutation effect on protein sequence.",
+"Swapping promoter and terminator positions reverses template and coding strand definitions.": "Shows replication fork instead of swapping promoter and terminator positions."
+},
+"figplan": {
+"DNA fingerprinting quickly compares the DNA sequences of any two individuals.": "concept",
+"Fingerprinting involves identifying differences in specific regions called repetitive DNA.": "gel",
+"Repetitive DNA consists of a small stretch of DNA repeated many times.": "concept",
+"Satellite DNA shows high polymorphism and forms the basis of DNA fingerprinting.": "gel",
+"Sources for fingerprinting: blood, hair-follicle, skin, bone, saliva, and sperm.": "photo:forensic samples",
+"DNA polymorphism serves as the basis for genetic mapping of the human genome.": "concept",
+"New mutations can arise in an individual in either somatic or germ cells.": "concept",
+"Alec Jeffreys initially developed the technique of DNA Fingerprinting.": "photo:Alec Jeffreys",
+"DNA fingerprinting begins with DNA isolation followed by restriction endonuclease digestion.": "concept",
+"The third step involves separating DNA fragments by electrophoresis.": "gel",
+"The fifth step of fingerprinting is hybridisation using a labelled VNTR probe.": "concept",
+"Hybridised fragments are detected in the sixth step using autoradiography.": "photo:autoradiogram",
+"The size of a Variable Number Tandem Repeat (VNTR) varies from 0.1–20 kb.": "gel",
+"DNA fingerprinting helps determine population and genetic diversities.": "concept",
+"DNA base sequences determine the genetic information of any given organism.": "concept",
+"The Human Genome Project (HGP) was launched in the year 1990.": "timeline",
+"HGP was a mega project due to its enormous scale and requirements.": "concept",
+"Initial sequencing costs were estimated at US $ 3 per base pair.": "concept",
+"The total HGP cost was estimated at approximately 9 billion US dollars.": "concept",
+"Storing human DNA sequences requires 3300 books of 1000 pages each.": "photo:stack of books",
+"Bioinformatics was developed for data storage, retrieval, and analysis of HGP data.": "concept",
+"HGP aimed to identify all 20,000–25,000 genes in human DNA.": "concept",
+"HGP aimed to address Ethical, Legal, and Social Issues (ELSI).": "concept",
+"The Human Genome Project was designed as a 13-year project.": "timeline",
+"U.S. Department of Energy and NIH coordinated the HGP.": "photo:NIH logo",
+"The Wellcome Trust (U.K.) was a major partner in HGP's early years.": "photo:Wellcome Trust logo",
+"The Human Genome Project was completed in 2003.": "timeline",
+"Caenorhabditis elegans is a free-living non-pathogenic nematode sequenced in HGP.": "photo:nematode",
+"Drosophila (fruit fly) was sequenced as a non-human model organism.": "photo:fruit fly",
+"Expressed Sequence Tags (ESTs) identify genes expressed as RNA.": "dogma",
+"Sequence Annotation involves sequencing the whole genome then assigning functions.": "concept",
+"BAC and YAC stand for Bacterial and Yeast Artificial Chromosomes.": "plasmid",
+"Automated sequencers use Frederick Sanger’s principle; Sanger also sequenced proteins.": "photo:DNA sequencer",
+"The sequencing of chromosome 1 was finished in May 2006.": "timeline",
+"Chromosome 1 was the last of 24 human chromosomes to be sequenced.": "concept",
+"Human chromosomes include 22 autosomes plus the X and Y chromosomes.": "concept",
+"Restriction sites and microsatellite polymorphisms were used for genetic mapping.": "gel",
+"The human genome contains 3164.7 million base pairs.": "concept",
+"Average genes have 3000 bases; dystrophin is the largest at 2.4 million bases.": "concept",
+"The total number of genes is estimated at 30,000.": "concept",
+"Humans share 99.9 per cent of their nucleotide bases exactly.": "concept",
+"Functions are unknown for more than 50 per cent of discovered genes.": "concept",
+"Less than 2 per cent of the human genome codes for proteins.": "graph",
+"Chromosome 1 has the most genes, totalling 2968.": "concept",
+"The Y chromosome contains the fewest genes, only 231.": "concept",
+"Single nucleotide polymorphisms (SNPs) occur at 1.4 million locations.": "concept",
+"Thousands of scientists worldwide from public and private sectors contributed to HGP.": "photo:research team",
+"The human genome sequence enables a new approach to biological research.": "concept",
+"Previously, researchers studied only one or a few genes at a time.": "concept",
+"High-throughput technologies allow researchers to study entire genomes systematically.": "concept",
+"Researchers can study all transcripts in a specific tissue, organ, or tumor.": "concept",
+"Interconnected networks of genes and proteins orchestrate the chemistry of life.": "flow",
+"Gene expression ultimately results in the formation of a polypeptide.": "dogma",
+"Embryo development results from the coordinated regulation of gene sets.": "concept",
+"Prokaryotic operator sequences usually bind a repressor protein to regulate promoters.": "lacoperon",
+"Each operon, like the lac operon, has a specific operator and repressor.": "lacoperon",
+"Jacob and Monod first elucidated the lac operon transcriptionally regulated system.": "photo:Jacob and Monod",
+"Bacterial operon examples include lac, trp, ara, his, and val.": "concept",
+"In the lac operon i gene, 'i' refers to inhibitor, not inducer.": "lacoperon",
+"Translation is the process of amino acid polymerisation into a polypeptide.": "dogma",
+"The mRNA base sequence defines the order and sequence of amino acids.": "dogma",
+"Peptide bonds join amino acids together during the translation process.": "concept",
+"Ribosomes consist of structural RNAs and approximately 80 different proteins.": "ribosome",
+"The start codon (AUG) is exclusively recognised by the initiator tRNA.": "concept",
+"Elongation involves sequential tRNA binding and ribosome movement along mRNA.": "concept",
+"Amino acids are added sequentially as dictated by DNA and mRNA.": "concept",
+"Replication and transcription are easily understood through base complementarity.": "dnapair",
+"Translation lacks theoretical complementarity between nucleotides and amino acids.": "concept",
+"Changes in nucleic acids cause changes in the amino acids of proteins.": "concept",
+"Mutation studies best reveal the relationships between genes and DNA.": "concept",
+"Francis Crick postulated the tRNA adapter molecule to read the code.": "photo:Francis Crick",
+"tRNA was formerly known as sRNA (soluble RNA).": "concept",
+"The tRNA anticodon loop contains bases complementary to the genetic code.": "dogma",
+"A specific initiator tRNA is required to start the translation process.": "dogma",
+"tRNA appears clover-leaf shaped in 2D and like an inverted L in 3D.": "concept",
+"Double-stranded RNA prevents the translation of RNA into protein.": "concept",
+"Swapping promoter and terminator positions reverses template and coding strand definitions.": "concept",
+"Regulatory sequences can be located upstream or downstream of the promoter.": "concept",
+"A gene is the functional unit of inheritance.": "concept",
+"DNA sequences coding for tRNA or rRNA molecules also define genes.": "dogma"
+}
+}

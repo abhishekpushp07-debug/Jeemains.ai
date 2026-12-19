@@ -1,0 +1,209 @@
+{
+"specs": {
+"Queen Victoria was a carrier of haemophilia, showing a number of haemophilic descendants in her pedigree.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"F",
+1
+],
+[
+"M",
+0
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "Pedigree of Queen Victoria's haemophilic descendants"
+},
+"Langdon Down first described the clinical features of Down's syndrome in 1866.": {
+"family": "timeline",
+"events": [
+{
+"t": "1866",
+"label": "Langdon Down describes Down's syndrome"
+}
+],
+"caption": "Discovery of Down's syndrome clinical features"
+},
+"Male honey bees produce sperms by mitosis; they have grandfathers and grandsons but no fathers.": {
+"family": "sexdet",
+"kind": "haplodiploid",
+"caption": "Haplodiploid sex determination in Honey bees"
+},
+"Drosophila melanogaster completes its life cycle in about two weeks.": {
+"family": "cycle",
+"steps": [
+"Egg",
+"Larva",
+"Pupa",
+"Adult (14 days)"
+],
+"caption": "Two-week life cycle of Drosophila melanogaster"
+},
+"In F2, the genotypic distribution is 1/4 TT, 1/2 Tt, and 1/4 tt.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 genotypic distribution for a monohybrid cross"
+},
+"In the test cross example, violet flower color (V) is dominant over white (v).": {
+"family": "punnett",
+"p1": "Vv",
+"p2": "vv",
+"caption": "Test cross showing violet dominance over white"
+},
+"In incomplete dominance, the phenotype ratio (1:2:1) is the same as the genotype ratio.": {
+"family": "graph",
+"x": {
+"label": "Genotype",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Ratio",
+"min": 0,
+"max": 3
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "RR (1)"
+},
+{
+"x": 2,
+"y": 2,
+"label": "Rr (2)"
+},
+{
+"x": 3,
+"y": 1,
+"label": "rr (1)"
+}
+],
+"caption": "1:2:1 Genotype and Phenotype ratio in incomplete dominance"
+},
+"Co-dominance occurs when the F1 generation resembles both parents.": {
+"family": "abo",
+"p1": "IAIA",
+"p2": "IBIB",
+"caption": "F1 generation showing co-dominance (AB group)"
+},
+"IA and IB are completely dominant over i.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "IBi",
+"caption": "IA and IB alleles showing dominance over allele i"
+},
+"Headway in the understanding of inheritance was made during the mid-nineteenth century.": {
+"family": "timeline",
+"events": [
+{
+"t": "1856",
+"label": "Mendel's experiments begin"
+},
+{
+"t": "1865",
+"label": "Mendel presents inheritance laws"
+}
+],
+"caption": "Inheritance studies in the mid-nineteenth century"
+}
+},
+"report": {
+"template_planned": 18,
+"spec_written": 16,
+"code_ok": 15,
+"judged_ok": 10,
+"ideas": 63,
+"template_coverage_after": 0.159
+},
+"why": {
+"Genes for yellow-body and white-eye in Drosophila are located on the X chromosome.": "Text at the bottom is cut off and overlaps.",
+"There are six different genotypes and six combinations of alleles possible for ABO blood types.": "Shows four genotypes, not six as stated."
+},
+"figplan": {
+"Control crosses are possible in pea plants but are not possible in human beings.": "photo:garden pea",
+"Queen Victoria was a carrier of haemophilia, showing a number of haemophilic descendants in her pedigree.": "pedigree",
+"α Thalassemia is controlled by two closely linked genes, HBA1 and HBA2, on chromosome 16.": "concept",
+"In α Thalassemia, the more genes affected, the less alpha globin molecules produced.": "concept",
+"β Thalassemia is controlled by a single gene HBB on chromosome 11 of each parent.": "concept",
+"β Thalassemia occurs due to mutation of one or both the HBB genes.": "concept",
+"Langdon Down first described the clinical features of Down's syndrome in 1866.": "timeline",
+"Down's syndrome features include a broad palm with a characteristic crease and a partially open mouth.": "photo:Down's syndrome",
+"Congenital heart disease is a characteristic clinical feature of Down’s syndrome.": "concept",
+"Turner’s Syndrome features include a lack of secondary sexual characters and short stature.": "concept",
+"DNA exists in a highly supercoiled form within each chromatid.": "concept",
+"Deletions involve the loss of a segment of DNA, resulting in chromosomal alteration.": "concept",
+"Insertions or duplications are the gain of a DNA segment, resulting in chromosomal alteration.": "concept",
+"Alteration in chromosomes results in abnormalities or aberrations.": "concept",
+"Chromosomal aberrations are commonly observed in cancer cells.": "photo:cancer cells",
+"Deletions and insertions of base pairs of DNA cause frame-shift mutations.": "concept",
+"Mutagens are chemical and physical factors that induce mutations.": "concept",
+"UV radiations are a physical mutagen that can cause mutations in organisms.": "concept",
+"Male honey bees produce sperms by mitosis; they have grandfathers and grandsons but no fathers.": "sexdet",
+"Mendel's concept of stable factors was not accepted due to apparent continuous variation in nature.": "concept",
+"Mendel's use of mathematics to explain biological phenomena was new and unacceptable to many biologists.": "concept",
+"Chromosomes are nuclear structures that double and divide just before each cell division.": "concept",
+"The term chromosomes means 'colored bodies', as they were visualised by staining.": "photo:stained chromosomes",
+"Chromosome movement during meiosis was worked out by 1902.": "concept",
+"Walter Sutton and Theodore Boveri noted that chromosome behavior was parallel to gene behavior.": "concept",
+"Mitosis is equational division; meiosis is reduction division.": "concept",
+"Chromosomes segregate at gamete formation so only one of each pair is transmitted to a gamete.": "concept",
+"Pairing and separation of chromosomes lead to the segregation of a pair of factors they carry.": "concept",
+"Sutton proposed the chromosomal theory of inheritance; Morgan and colleagues provided experimental verification.": "concept",
+"Morgan's work led to discovering the basis for variation produced by sexual reproduction.": "concept",
+"Morgan worked with tiny fruit flies called Drosophila melanogaster for his genetic experiments.": "photo:Drosophila melanogaster",
+"Drosophila melanogaster can be grown on simple synthetic medium in the laboratory.": "photo:culture medium",
+"Drosophila melanogaster completes its life cycle in about two weeks.": "cycle",
+"A single mating of Drosophila produces many progeny; sexes are easily distinguishable.": "photo:male female Drosophila",
+"Drosophila has many types of hereditary variations visible with low power microscopes.": "photo:fly variation",
+"Morgan carried out dihybrid crosses in Drosophila to study genes that were sex-linked.": "concept",
+"In Morgan's yellow-white and brown-red cross, the F2 ratio deviated significantly from 9:3:3:1.": "concept",
+"Genes for yellow-body and white-eye in Drosophila are located on the X chromosome.": "concept",
+"Recombination describes the generation of non-parental gene combinations.": "concept",
+"Tightly linked genes show low recombination; loosely linked genes show higher recombination.": "concept",
+"White and yellow genes showed 1.3% recombination; white and miniature wing showed 37.2%.": "concept",
+"Dominant wild type alleles are represented with a (+) sign in superscript.": "concept",
+"The strength of linkage between genes y and w is higher than w and m.": "concept",
+"Genetic maps were used as a starting point in the Human Genome Sequencing Project.": "concept",
+"Mendel proposed 'factors' are stably passed down unchanged from parent to offspring through gametes.": "concept",
+"Genes are the units of inheritance containing information required to express a particular trait.": "concept",
+"Allelic pairs for height in pea plants can be TT, Tt, or tt.": "concept",
+"Flower position traits are Axial/terminal; Pod shape traits are Inflated/constricted.": "photo:pea plant traits",
+"In F2, the genotypic distribution is 1/4 TT, 1/2 Tt, and 1/4 tt.": "punnett",
+"Dwarf F2 plants self-pollinated continue to generate dwarf plants in F3 and F4 generations.": "concept",
+"In the test cross example, violet flower color (V) is dominant over white (v).": "punnett",
+"The Law of Dominance and Law of Segregation are Mendel's monohybrid rules of inheritance.": "concept",
+"Law of Dominance: Characters are controlled by discrete units called factors.": "concept",
+"In incomplete dominance, the phenotype ratio (1:2:1) is the same as the genotype ratio.": "graph",
+"A modified allele may produce a normal/less efficient, non-functional, or no enzyme.": "concept",
+"The unmodified allele is dominant; the modified allele is generally recessive.": "concept",
+"Co-dominance occurs when the F1 generation resembles both parents.": "abo",
+"IA and IB are completely dominant over i.": "abo",
+"There are six different genotypes and six combinations of alleles possible for ABO blood types.": "concept",
+"BB homozygotes in pea seeds synthesise starch effectively and produce large starch grains.": "concept",
+"bb homozygotes have lesser efficiency in starch synthesis and produce smaller starch grains.": "concept",
+"BB seeds are round and bb are wrinkled; Bb heterozygotes are round.": "concept",
+"Starch grains in Bb seeds are intermediate size, showing incomplete dominance for grain size.": "concept",
+"Dominance depends on the gene product and the specific phenotype chosen for examination.": "concept",
+"Headway in the understanding of inheritance was made during the mid-nineteenth century.": "timeline",
+"Mendel conducted experiments using artificial pollination or cross pollination techniques.": "photo:cross pollination",
+"Contrasting traits for pods include inflated (full) or constricted shape.": "photo:pea pods"
+}
+}

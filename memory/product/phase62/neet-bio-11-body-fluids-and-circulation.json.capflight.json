@@ -1,0 +1,1235 @@
+{
+"specs": {
+"ABO Grouping Basis: Presence or absence of surface antigens A and B on RBCs.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "IBi",
+"caption": "ABO Basis: Surface Antigens A and B"
+},
+"Blood Group AB: Contains both antigens A and B; universal recipient (no antibodies).": {
+"family": "abo",
+"p1": "IAIA",
+"p2": "IBIB",
+"caption": "Blood Group AB: Co-dominant A and B Antigens"
+},
+"Blood Group O: Lacks A and B antigens; universal donor (contains both antibodies).": {
+"family": "abo",
+"p1": "ii",
+"p2": "ii",
+"caption": "Blood Group O: Absence of A and B Antigens"
+},
+"Thrombin Activation: Enzyme complex thrombokinase converts prothrombin into active thrombin.": {
+"family": "flow",
+"steps": [
+"Prothrombin (Inactive)",
+"Thrombokinase Complex",
+"Calcium Ions",
+"Thrombin (Active)"
+],
+"caption": "Thrombin Activation Pathway"
+},
+"Tissue Fluid (Interstitial Fluid): Water and small solutes filtered from capillaries into cell spaces.": {
+"family": "flow",
+"steps": [
+"Capillary Blood",
+"Pressure Filtration",
+"Tissue Fluid (Interstitial)",
+"Small Solutes/Water"
+],
+"caption": "Formation of Interstitial Tissue Fluid"
+},
+"Fluid Exchange: Nutrients and gases exchange between blood and cells via tissue fluid.": {
+"family": "flow",
+"steps": [
+"Blood",
+"Tissue Fluid",
+"Cell Metabolism",
+"Nutrient/Gas Exchange"
+],
+"caption": "Exchange of Nutrients and Gases via Tissue Fluid"
+},
+"Lacteals: Lymphatic vessels in intestinal villi that absorb fats from digestion.": {
+"family": "flow",
+"steps": [
+"Dietary Fats",
+"Intestinal Villi",
+"Lacteal Absorption",
+"Lymphatic Stream"
+],
+"caption": "Fat Absorption via Lacteals in the Villi"
+},
+"Tricuspid Valve: Three muscular flaps guarding the right atrio-ventricular opening.": {
+"family": "heart",
+"highlight": "tricuspid",
+"caption": "Tricuspid Valve between Right Atrium and Ventricle"
+},
+"Bicuspid (Mitral) Valve: Two muscular flaps guarding the left atrio-ventricular opening.": {
+"family": "heart",
+"highlight": "mitral",
+"caption": "Bicuspid (Mitral) Valve between Left Atrium and Ventricle"
+},
+"Semilunar Valves: Guard the openings of the pulmonary artery and aorta.": {
+"family": "heart",
+"highlight": "pulmonary_valve",
+"caption": "Semilunar Valves at Great Artery Openings"
+},
+"Myocardial Thickness: Ventricular walls are significantly thicker than atrial walls for high-pressure pumping.": {
+"family": "heart",
+"highlight": "LV",
+"caption": "Thick Myocardium of the Left Ventricle"
+},
+"Nodal Tissue: Specialized autoexcitable cardiac musculature that generates rhythmic action potentials.": {
+"family": "heart",
+"highlight": "san",
+"caption": "Autoexcitable Nodal Tissue: Sino-atrial Node"
+},
+"Sino-atrial Node (SAN): Located in right upper corner of right atrium; the pacemaker.": {
+"family": "heart",
+"highlight": "san",
+"caption": "SAN: Pacemaker in the Right Upper Atrium"
+},
+"Atrio-ventricular Node (AVN): Located in lower left corner of right atrium near septum.": {
+"family": "heart",
+"highlight": "avn",
+"caption": "AVN: Nodal Tissue near the Atrio-ventricular Septum"
+},
+"AV Bundle (Bundle of His): Continues from AVN through septa to the ventricles.": {
+"family": "heart",
+"highlight": "bundle_of_his",
+"caption": "AV Bundle (Bundle of His) through Septa"
+},
+"Purkinje Fibres: Minute nodal fibres distributed throughout the ventricular musculature.": {
+"family": "heart",
+"highlight": "purkinje",
+"caption": "Purkinje Fibres in Ventricular Musculature"
+},
+"SAN Rate: Generates 70-75 action potentials/min; dictates the average heart rate (72 bpm).": {
+"family": "heart",
+"highlight": "san",
+"caption": "Pacemaker Generating 70-75 Actions/Min"
+},
+"Atrial Systole: SAN potential causes simultaneous atrial contraction, boosting filling by 30%.": {
+"family": "cycle",
+"steps": [
+"SAN Fires",
+"Atrial Systole",
+"+30% Ventricle Filling",
+"0.1s Duration"
+],
+"caption": "Atrial Systole: Boosting Ventricular Volume"
+},
+"Ventricular Systole: Action potential travels through Bundle of His, causing ventricular contraction.": {
+"family": "cycle",
+"steps": [
+"AV Bundle Conduction",
+"Ventricular Systole",
+"Pressure Increase",
+"0.3s Duration"
+],
+"caption": "Ventricular Systole: Pumping Phase"
+},
+"Cycle Duration: A single cardiac cycle lasts approximately 0.8 seconds.": {
+"family": "cycle",
+"steps": [
+"Atrial Systole (0.1s)",
+"Ventricular Systole (0.3s)",
+"Joint Diastole (0.4s)",
+"Total Cycle (0.8s)"
+],
+"caption": "Duration of a Single Cardiac Cycle"
+},
+"Stroke Volume: Volume of blood pumped out by each ventricle per beat (~70 ml).": {
+"family": "cycle",
+"steps": [
+"End Diastolic Vol",
+"Ejection (~70ml)",
+"Stroke Volume",
+"Cardiac Output calculation"
+],
+"caption": "Stroke Volume: 70ml per Ventricle Beat"
+},
+"Standard ECG: Graphical representation of electrical activity during the cardiac cycle.": {
+"family": "ecg",
+"hr": 72,
+"caption": "Standard ECG: Electrical Activity of the Heart"
+},
+"BP Measurements: 120 mmHg is systolic (pumping); 80 mmHg is diastolic (resting) pressure.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (mmHg)",
+"min": 60,
+"max": 140
+},
+"curves": [
+{
+"fn": "100 + 20*sin(2*pi*1.2*x)",
+"label": "BP"
+}
+],
+"caption": "Normal BP: Systolic 120 / Diastolic 80 mmHg"
+},
+"Major Plasma Proteins: Fibrinogen (clotting), Globulins (defense mechanisms), and Albumins (osmotic balance).": {
+"family": "tree",
+"root": "Major Plasma Proteins",
+"children": [
+"Fibrinogen (Clotting)",
+"Globulins (Defense)",
+"Albumins (Osmotic Balance)"
+],
+"caption": "Functions of Major Plasma Proteins"
+},
+"Platelet Function: Release substances for coagulation; reduction causes excessive blood loss.": {
+"family": "flow",
+"steps": [
+"Injury",
+"Platelet Release",
+"Coagulation Cascade",
+"Fibrin Clot Formation"
+],
+"caption": "Role of Platelets in Blood Coagulation"
+},
+"Rh Sensitization: Rh-ve individuals exposed to Rh+ve blood develop anti-Rh antibodies.": {
+"family": "flow",
+"steps": [
+"Rh-ve Recipient",
+"Rh+ve Blood Exposure",
+"Anti-Rh Antibody Production",
+"Rh Sensitization"
+],
+"caption": "Mechanism of Rh Sensitization"
+},
+"Erythroblastosis Foetalis: Rh-ve mother's antibodies attack Rh+ve foetal RBCs in subsequent pregnancies.": {
+"family": "flow",
+"steps": [
+"Rh-ve Mother (1st Pregnancy)",
+"Exposure to Rh+ve Foetal Blood",
+"2nd Pregnancy: Mother's Antibodies",
+"Attack on Rh+ve Foetal RBCs"
+],
+"caption": "Pathogenesis of Erythroblastosis Foetalis"
+},
+"P-wave: Represents electrical excitation (depolarization) of the atria, leading to contraction.": {
+"family": "graph",
+"x": {
+"label": "t(s)",
+"min": 0,
+"max": 0.2
+},
+"y": {
+"label": "mV",
+"min": -0.1,
+"max": 0.3
+},
+"curves": [
+{
+"fn": "0.2*exp(-((x-0.1)/0.03)**2)",
+"label": "P"
+}
+],
+"caption": "ECG P-wave: Atrial Depolarization"
+},
+"Heart Rate Calculation: Counting the number of QRS complexes in a specific time interval.": {
+"family": "ecg",
+"hr": 72,
+"caption": "Calculating Heart Rate by Counting QRS Complexes"
+},
+"RBC Formation: Produced in red bone marrow in adults; devoid of nucleus.": {
+"family": "flow",
+"steps": [
+"Red Bone Marrow",
+"RBC Production",
+"Mature Erythrocyte"
+]
+}
+},
+"report": {
+"template_planned": 56,
+"spec_written": 49,
+"code_ok": 48,
+"judged_ok": 52,
+"ideas": 92,
+"template_coverage_after": 0.565,
+"memo_reused": 0,
+"second_pass_added": 10,
+"memo_skipped_failed": 0
+},
+"why": {
+"P-wave: Represents electrical excitation (depolarization) of the atria, leading to contraction.": "Uses identical full ECG trace instead of focusing on P-wave.",
+"QRS Complex: Represents ventricular depolarization, marking the start of ventricular systole.": "Uses identical full ECG trace instead of focusing on QRS.",
+"T-wave: Represents ventricular repolarization; return of ventricles to the excited state.": "Uses identical full ECG trace instead of focusing on T-wave.",
+"Heart Rate Calculation: Counting the number of QRS complexes in a specific time interval.": "Uses generic ECG trace instead of illustrating heart rate counting.",
+"ECG Interpretation: Any deviation from the standard wave shape indicates potential abnormality.": "Uses normal ECG trace instead of showing abnormal wave shapes.",
+"Human Heart Location: Mesodermally derived; in thoracic cavity between lungs, tilted left.": "Shows heart internal structure, not location in thoracic cavity.",
+"Pericardium: Double-walled membranous bag enclosing heart and protective pericardial fluid.": "Shows heart chambers diagram instead of pericardium structure.",
+"Heart Septa: Inter-atrial (thin muscular), Inter-ventricular (thick), and Atrio-ventricular (thick fibrous).": "Shows generic heart diagram instead of highlighting septa.",
+"Valve Logic: Ensure unidirectional blood flow and prevent backward flow into chambers.": "Shows double circulation instead of valve logic.",
+"Heart Sound - Lubb: First sound; associated with closure of tricuspid and bicuspid valves.": "Shows generic heart diagram instead of sound waveform.",
+"Heart Sound - Dupp: Second sound; associated with closure of semilunar valves.": "Shows generic heart diagram instead of sound waveform.",
+"Heart Attack: Condition where heart muscle is suddenly damaged by inadequate blood supply.": "Shows a generic heart chambers diagram instead of heart attack.",
+"Natural Antibodies: Proteins in plasma (anti-A or anti-B) produced against non-self antigens.": "Shows antibody structure instead of natural plasma antibodies."
+},
+"figplan": {
+"Blood composition: Special connective tissue consisting of fluid matrix, plasma, and formed elements.": "web:https://commons.wikimedia.org/wiki/File:Composition_of_blood.jpg",
+"Plasma profile: Straw-colored viscous fluid; 55% of blood; 90-92% water content.": "photo:blood plasma",
+"Major Plasma Proteins: Fibrinogen (clotting), Globulins (defense mechanisms), and Albumins (osmotic balance).": "tree",
+"Formed Elements: Erythrocytes, leucocytes, and platelets; collectively constitute 45% of total blood.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"Erythrocytes (RBC): Most abundant blood cells; average 5 to 5.5 million per mm3.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"RBC Formation: Produced in red bone marrow in adults; devoid of nucleus.": "flow",
+"RBC Morphology: Biconcave shape increases surface area; contains iron-carrying hemoglobin protein.": "web:https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_%28SEM%29_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png",
+"Hemoglobin Concentration: Healthy individuals carry 12-16 gms of hemoglobin per 100 ml blood.": "concept",
+"RBC Lifespan: Average 120 days; destroyed in the spleen (the graveyard of RBCs).": "concept",
+"Leucocytes (WBC): Colorless due to lack of hemoglobin; nucleated; 6000-8000 per mm3.": "concept",
+"WBC Categories: Classified into granulocytes (neutrophils, eosinophils, basophils) and agranulocytes (lymphocytes, monocytes).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"Neutrophils: Most abundant WBCs (60-65%); phagocytic cells that destroy foreign organisms.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"Monocytes: 6-8% of total WBCs; large phagocytic cells involved in immune defense.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"Basophils: Least abundant (0.5-1%); secrete histamine, serotonin, heparin; involved in inflammation.": "concept",
+"Eosinophils: 2-3% of WBCs; resist infections and associated with allergic reactions.": "concept",
+"Lymphocytes: 20-25%; B and T forms responsible for specific immune responses.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"Platelets (Thrombocytes): Cell fragments from megakaryocytes; 1.5 to 3.5 lakh per mm3.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"Platelet Function: Release substances for coagulation; reduction causes excessive blood loss.": "flow",
+"ABO Grouping Basis: Presence or absence of surface antigens A and B on RBCs.": "abo",
+"Natural Antibodies: Proteins in plasma (anti-A or anti-B) produced against non-self antigens.": "concept",
+"Blood Group AB: Contains both antigens A and B; universal recipient (no antibodies).": "abo",
+"Blood Group O: Lacks A and B antigens; universal donor (contains both antibodies).": "abo",
+"Transfusion Compatibility: Matching donor antigens with recipient antibodies to prevent RBC clumping.": "web:https://commons.wikimedia.org/wiki/File:A%2B_transfusion_compatibility_diagram.svg",
+"Rh Factor: Antigen found in 80% of humans; Rh+ve (present) or Rh-ve (absent).": "web:https://commons.wikimedia.org/wiki/File:Antigen_component_for_ABO_and_Rh_factor_presence.svg",
+"Rh Sensitization: Rh-ve individuals exposed to Rh+ve blood develop anti-Rh antibodies.": "flow",
+"Erythroblastosis Foetalis: Rh-ve mother's antibodies attack Rh+ve foetal RBCs in subsequent pregnancies.": "flow",
+"Placental Barrier: Separates maternal and foetal blood during the first pregnancy, preventing sensitization.": "concept",
+"Fibrin Formation: Thrombin converts inactive fibrinogen into a network of fibrin threads.": "web:https://commons.wikimedia.org/wiki/File:Stabilisation_de_la_fibrine_par_le_factor_XIII.png",
+"Thrombin Activation: Enzyme complex thrombokinase converts prothrombin into active thrombin.": "flow",
+"Calcium Role: Ca++ ions are essential for multiple steps in the blood clotting cascade.": "concept",
+"Tissue Fluid (Interstitial Fluid): Water and small solutes filtered from capillaries into cell spaces.": "flow",
+"Fluid Exchange: Nutrients and gases exchange between blood and cells via tissue fluid.": "flow",
+"Lymphatic System: Network of vessels that collects tissue fluid and returns it to veins.": "web:https://commons.wikimedia.org/wiki/File:Anatomy_of_the_lymphatic_system.jpg",
+"Lymph Properties: Colourless fluid containing specialized lymphocytes; carries nutrients and hormones.": "concept",
+"Lacteals: Lymphatic vessels in intestinal villi that absorb fats from digestion.": "flow",
+"Serum: Blood plasma without the factors required for clotting or coagulation.": "concept",
+"Open Circulatory System: Blood pumps into open spaces (sinuses); found in arthropods and molluscs.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"Closed Circulatory System: Blood circulates through a closed vessel network; found in annelids, chordates.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Vertebrate Heart Chambers: Fish (2), Amphibians/Reptiles (3), Crocodiles/Birds/Mammals (4).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"Single Circulation: Fish heart pumps deoxygenated blood to gills for oxygenation and distribution.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"Incomplete Double Circulation: Oxygenated and deoxygenated blood mix in the single ventricle of amphibians.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"Double Circulation: Separate pathways for oxygenated and deoxygenated blood; no mixing (birds/mammals).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Human Heart Location: Mesodermally derived; in thoracic cavity between lungs, tilted left.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66646/index.cnxml",
+"Pericardium: Double-walled membranous bag enclosing heart and protective pericardial fluid.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Heart Septa: Inter-atrial (thin muscular), Inter-ventricular (thick), and Atrio-ventricular (thick fibrous).": "concept",
+"Tricuspid Valve: Three muscular flaps guarding the right atrio-ventricular opening.": "heart",
+"Bicuspid (Mitral) Valve: Two muscular flaps guarding the left atrio-ventricular opening.": "heart",
+"Semilunar Valves: Guard the openings of the pulmonary artery and aorta.": "heart",
+"Valve Logic: Ensure unidirectional blood flow and prevent backward flow into chambers.": "concept",
+"Myocardial Thickness: Ventricular walls are significantly thicker than atrial walls for high-pressure pumping.": "heart",
+"Nodal Tissue: Specialized autoexcitable cardiac musculature that generates rhythmic action potentials.": "heart",
+"Sino-atrial Node (SAN): Located in right upper corner of right atrium; the pacemaker.": "heart",
+"Atrio-ventricular Node (AVN): Located in lower left corner of right atrium near septum.": "heart",
+"AV Bundle (Bundle of His): Continues from AVN through septa to the ventricles.": "heart",
+"Purkinje Fibres: Minute nodal fibres distributed throughout the ventricular musculature.": "heart",
+"SAN Rate: Generates 70-75 action potentials/min; dictates the average heart rate (72 bpm).": "heart",
+"Joint Diastole: All four chambers relaxed; tricuspid and bicuspid valves are open.": "web:https://commons.wikimedia.org/wiki/File:Heart_diasystole.svg",
+"Initial Filling: Blood from veins flows through atria into ventricles during joint diastole.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Atrial Systole: SAN potential causes simultaneous atrial contraction, boosting filling by 30%.": "cycle",
+"Ventricular Systole: Action potential travels through Bundle of His, causing ventricular contraction.": "cycle",
+"AV Valve Closure: Rising ventricular pressure closes AV valves, creating the first heart sound.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Semilunar Opening: Ventricular pressure forces semilunar valves open, ejecting blood into arteries.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Ventricular Diastole: Ventricles relax; pressure drops, causing semilunar valves to close.": "web:https://commons.wikimedia.org/wiki/File:Systolevs_Diastole.png",
+"Second Heart Sound: 'Dupp' occurs due to the closure of semilunar valves.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Cycle Duration: A single cardiac cycle lasts approximately 0.8 seconds.": "cycle",
+"Stroke Volume: Volume of blood pumped out by each ventricle per beat (~70 ml).": "cycle",
+"Cardiac Output: Heart rate × Stroke volume; averages 5000 ml/min in healthy adults.": "web:https://commons.wikimedia.org/wiki/File:2031_Factors_in_Cardiac_Output.jpg",
+"Heart Sound - Lubb: First sound; associated with closure of tricuspid and bicuspid valves.": "concept",
+"Heart Sound - Dupp: Second sound; associated with closure of semilunar valves.": "concept",
+"Standard ECG: Graphical representation of electrical activity during the cardiac cycle.": "ecg",
+"P-wave: Represents electrical excitation (depolarization) of the atria, leading to contraction.": "graph",
+"QRS Complex: Represents ventricular depolarization, marking the start of ventricular systole.": "web:https://commons.wikimedia.org/wiki/File:SinusRhythmLabels.svg",
+"T-wave: Represents ventricular repolarization; return of ventricles to the excited state.": "concept",
+"Heart Rate Calculation: Counting the number of QRS complexes in a specific time interval.": "ecg",
+"ECG Interpretation: Any deviation from the standard wave shape indicates potential abnormality.": "concept",
+"Valve Unidirectionality: Flow is strictly Atria to Ventricles to Great Arteries.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Vessel Layers: Tunica intima (endothelium), tunica media (smooth muscle), and tunica externa (fibrous).": "photo:vessel cross section",
+"Artery vs Vein: Tunica media is comparatively thinner in veins than in arteries.": "web:https://commons.wikimedia.org/wiki/File:Artery_Vein_Capillary_Comparison.png",
+"Pulmonary Circulation: Right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Systemic Circulation: Left ventricle → aorta → tissues → vena cava → right atrium.": "web:https://commons.wikimedia.org/wiki/File:202410_Systemic_and_pulmonary_circulation.svg",
+"Systemic Function: Provides nutrients/O2 to tissues and removes CO2/harmful substances.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Hepatic Portal System: Venous connection carrying blood from intestine to liver before systemic circulation.": "web:https://commons.wikimedia.org/wiki/File:2138_Hepatic_Portal_Vein_System.jpg",
+"Coronary Circulation: Dedicated system of vessels supplying blood to the cardiac musculature.": "web:https://commons.wikimedia.org/wiki/File:Coronary_arteries.svg",
+"Myogenic Nature: Cardiac activities are autoregulated intrinsically by specialized nodal tissue.": "concept",
+"ANS Regulation: Sympathetic nerves increase heart rate; parasympathetic signals decrease heart rate/output.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"Hormonal Regulation: Adrenal medullary hormones (adrenaline) can increase the total cardiac output.": "concept",
+"Hypertension: High blood pressure (≥140/90); can damage brain and kidney organs.": "concept",
+"BP Measurements: 120 mmHg is systolic (pumping); 80 mmHg is diastolic (resting) pressure.": "graph",
+"Coronary Artery Disease (CAD): Atherosclerosis; narrowing of arterial lumen by calcium, fat, or cholesterol.": "photo:narrowed artery",
+"Angina Pectoris: Acute chest pain when oxygen supply to heart muscle is insufficient.": "web:https://commons.wikimedia.org/wiki/File:A_man_having_a_Heart_Attack.png",
+"Heart Failure: Heart doesn't pump effectively; characterized by lung congestion.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"Heart Attack: Condition where heart muscle is suddenly damaged by inadequate blood supply.": "concept"
+},
+"sp_tried": {
+"Leucocytes (WBCs) are nucleated, colorless cells averaging 6000-8000 per mm³ of blood.": "100ece0667",
+"Granulocytes include neutrophils, eosinophils, and basophils; agranulocytes include lymphocytes and monocytes.": "100ece0667",
+"Platelets (thrombocytes) are cell fragments produced from megakaryocytes in the bone marrow.": "100ece0667",
+"Normal platelet count is 1,500,00 to 3,500,00 per mm³; deficiency causes clotting disorders.": "100ece0667",
+"ABO grouping depends on the presence or absence of surface antigens A and B on RBCs.": "100ece0667",
+"Plasma contains natural antibodies (anti-A or anti-B) against the antigens absent on an individual's RBCs.": "100ece0667",
+"Erythroblastosis foetalis occurs due to Rh incompatibility between an Rh- mother and Rh+ fetus.": "100ece0667",
+"Human heart structure: Two small upper atria and two larger lower ventricles.": "100ece0667",
+"The inter-ventricular septum is a thick wall separating the left and right ventricles.": "100ece0667",
+"Ventricular walls are significantly thicker than atrial walls to withstand higher pumping pressures.": "100ece0667",
+"Lubb: The first heart sound associated with the closure of tricuspid and bicuspid valves.": "100ece0667",
+"Dupp: The second heart sound associated with the closure of the semilunar valves.": "100ece0667",
+"The tunica media (smooth muscle and elastic fibres) is comparatively thinner in veins.": "100ece0667",
+"Sympathetic nerves increase heart rate/output; parasympathetic signals decrease heart rate/conduction speed.": "100ece0667",
+"Hypertension (High BP): Repeated blood pressure readings of 140/90 or higher.": "100ece0667",
+"Normal BP is 120/80; 120 is systolic (pumping), 80 is diastolic (resting) pressure.": "100ece0667",
+"Heart failure is distinct from cardiac arrest (stop) and heart attack (muscle damage).": "100ece0667",
+"Plasma profile: Straw-colored viscous fluid; 55% of blood; 90-92% water content.": "0e7f84a2da",
+"Erythrocytes (RBC): Most abundant blood cells; average 5 to 5.5 million per mm3.": "0e7f84a2da",
+"RBC Morphology: Biconcave shape increases surface area; contains iron-carrying hemoglobin protein.": "0e7f84a2da",
+"Hemoglobin Concentration: Healthy individuals carry 12-16 gms of hemoglobin per 100 ml blood.": "0e7f84a2da",
+"RBC Lifespan: Average 120 days; destroyed in the spleen (the graveyard of RBCs).": "0e7f84a2da",
+"Leucocytes (WBC): Colorless due to lack of hemoglobin; nucleated; 6000-8000 per mm3.": "0e7f84a2da",
+"WBC Categories: Classified into granulocytes (neutrophils, eosinophils, basophils) and agranulocytes (lymphocytes, monocytes).": "0e7f84a2da",
+"Neutrophils: Most abundant WBCs (60-65%); phagocytic cells that destroy foreign organisms.": "0e7f84a2da",
+"Monocytes: 6-8% of total WBCs; large phagocytic cells involved in immune defense.": "0e7f84a2da",
+"Basophils: Least abundant (0.5-1%); secrete histamine, serotonin, heparin; involved in inflammation.": "0e7f84a2da",
+"Eosinophils: 2-3% of WBCs; resist infections and associated with allergic reactions.": "0e7f84a2da",
+"Platelets (Thrombocytes): Cell fragments from megakaryocytes; 1.5 to 3.5 lakh per mm3.": "0e7f84a2da",
+"Natural Antibodies: Proteins in plasma (anti-A or anti-B) produced against non-self antigens.": "0e7f84a2da",
+"Transfusion Compatibility: Matching donor antigens with recipient antibodies to prevent RBC clumping.": "0e7f84a2da",
+"Rh Factor: Antigen found in 80% of humans; Rh+ve (present) or Rh-ve (absent).": "0e7f84a2da",
+"Placental Barrier: Separates maternal and foetal blood during the first pregnancy, preventing sensitization.": "0e7f84a2da",
+"Calcium Role: Ca++ ions are essential for multiple steps in the blood clotting cascade.": "0e7f84a2da",
+"Lymph Properties: Colourless fluid containing specialized lymphocytes; carries nutrients and hormones.": "0e7f84a2da",
+"Serum: Blood plasma without the factors required for clotting or coagulation.": "0e7f84a2da",
+"Vertebrate Heart Chambers: Fish (2), Amphibians/Reptiles (3), Crocodiles/Birds/Mammals (4).": "0e7f84a2da",
+"Human Heart Location: Mesodermally derived; in thoracic cavity between lungs, tilted left.": "0e7f84a2da",
+"Pericardium: Double-walled membranous bag enclosing heart and protective pericardial fluid.": "0e7f84a2da",
+"Heart Septa: Inter-atrial (thin muscular), Inter-ventricular (thick), and Atrio-ventricular (thick fibrous).": "0e7f84a2da",
+"Valve Logic: Ensure unidirectional blood flow and prevent backward flow into chambers.": "0e7f84a2da",
+"Cardiac Output: Heart rate × Stroke volume; averages 5000 ml/min in healthy adults.": "0e7f84a2da",
+"Heart Sound - Lubb: First sound; associated with closure of tricuspid and bicuspid valves.": "0e7f84a2da",
+"Heart Sound - Dupp: Second sound; associated with closure of semilunar valves.": "0e7f84a2da",
+"QRS Complex: Represents ventricular depolarization, marking the start of ventricular systole.": "0e7f84a2da",
+"T-wave: Represents ventricular repolarization; return of ventricles to the excited state.": "0e7f84a2da",
+"ECG Interpretation: Any deviation from the standard wave shape indicates potential abnormality.": "0e7f84a2da",
+"Vessel Layers: Tunica intima (endothelium), tunica media (smooth muscle), and tunica externa (fibrous).": "0e7f84a2da",
+"Artery vs Vein: Tunica media is comparatively thinner in veins than in arteries.": "0e7f84a2da",
+"Myogenic Nature: Cardiac activities are autoregulated intrinsically by specialized nodal tissue.": "0e7f84a2da",
+"ANS Regulation: Sympathetic nerves increase heart rate; parasympathetic signals decrease heart rate/output.": "0e7f84a2da",
+"Hormonal Regulation: Adrenal medullary hormones (adrenaline) can increase the total cardiac output.": "0e7f84a2da",
+"Hypertension: High blood pressure (≥140/90); can damage brain and kidney organs.": "0e7f84a2da",
+"Coronary Artery Disease (CAD): Atherosclerosis; narrowing of arterial lumen by calcium, fat, or cholesterol.": "0e7f84a2da",
+"Angina Pectoris: Acute chest pain when oxygen supply to heart muscle is insufficient.": "0e7f84a2da",
+"Heart Failure: Heart doesn't pump effectively; characterized by lung congestion.": "0e7f84a2da",
+"Heart Attack: Condition where heart muscle is suddenly damaged by inadequate blood supply.": "0e7f84a2da"
+},
+"famkey": "0e7f84a2da",
+"web": {
+"Blood composition: Special connective tissue consisting of fluid matrix, plasma, and formed elements.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Composition_of_blood.jpg",
+"licence": "CC0",
+"author": "Aliyu Mohammed Aliyu",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Composition_of_blood.jpg/330px-Composition_of_blood.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/79/Composition_of_blood.jpg",
+"title": "Composition_of_blood.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Major Plasma Proteins: Fibrinogen (clotting), Globulins (defense mechanisms), and Albumins (osmotic balance).": null,
+"Formed Elements: Erythrocytes, leucocytes, and platelets; collectively constitute 45% of total blood.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_01.jpg",
+"title": "Components of the Blood. The cells and cellular components of human blood are shown. Red blood cells deliver oxygen to the cells and remove carbon dioxide. Whit",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Erythrocytes (RBC): Most abundant blood cells; average 5 to 5.5 million per mm3.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"title": "Animal Primary Tissues. Blood is a connective tissue that has a fluid matrix, called plasma, and no fibers. Erythrocytes (red blood cells), the predominant cell",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"RBC Formation: Produced in red bone marrow in adults; devoid of nucleus.": null,
+"RBC Morphology: Biconcave shape increases surface area; contains iron-carrying hemoglobin protein.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_%28SEM%29_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png",
+"licence": "CC BY-SA 4.0",
+"author": "Geekiyanage NM, Balanant MA, Sauret E, Saha S, Flower R, Lim CT, et al.",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Scanning_electron_microscope_%28SEM%29_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png/330px-Scanning_electron_microscope_%28SEM%29_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/7/76/Scanning_electron_microscope_%28SEM%29_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png",
+"title": "Scanning_electron_microscope_(SEM)_image_of_a_RBC_population_having_different_morphology_stages_of_stomatocytosis_and_echinocytosis.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Hemoglobin Concentration: Healthy individuals carry 12-16 gms of hemoglobin per 100 ml blood.": null,
+"RBC Lifespan: Average 120 days; destroyed in the spleen (the graveyard of RBCs).": null,
+"Leucocytes (WBC): Colorless due to lack of hemoglobin; nucleated; 6000-8000 per mm3.": null,
+"WBC Categories: Classified into granulocytes (neutrophils, eosinophils, basophils) and agranulocytes (lymphocytes, monocytes).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_03ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_03ab.jpg",
+"title": "Components of the Blood. (a) Granulocytes—including neutrophils, eosinophils and basophils—are characterized by a lobed nucleus and granular inclusions in the c",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Neutrophils: Most abundant WBCs (60-65%); phagocytic cells that destroy foreign organisms.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"title": "Animal Primary Tissues. Blood is a connective tissue that has a fluid matrix, called plasma, and no fibers. Erythrocytes (red blood cells), the predominant cell",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.6
+},
+"Monocytes: 6-8% of total WBCs; large phagocytic cells involved in immune defense.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_01.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_01.jpg",
+"title": "Components of the Blood. The cells and cellular components of human blood are shown. Red blood cells deliver oxygen to the cells and remove carbon dioxide. Whit",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Basophils: Least abundant (0.5-1%); secrete histamine, serotonin, heparin; involved in inflammation.": null,
+"Eosinophils: 2-3% of WBCs; resist infections and associated with allergic reactions.": null,
+"Lymphocytes: 20-25%; B and T forms responsible for specific immune responses.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_03ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_03ab.jpg",
+"title": "Components of the Blood. (a) Granulocytes—including neutrophils, eosinophils and basophils—are characterized by a lobed nucleus and granular inclusions in the c",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Platelets (Thrombocytes): Cell fragments from megakaryocytes; 1.5 to 3.5 lakh per mm3.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66651/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_04ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_02_04ab.jpg",
+"title": "Components of the Blood. (a) Platelets are formed from large cells called megakaryocytes. The megakaryocyte breaks up into thousands of fragments that become pl",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Platelet Function: Release substances for coagulation; reduction causes excessive blood loss.": null,
+"Natural Antibodies: Proteins in plasma (anti-A or anti-B) produced against non-self antigens.": null,
+"Transfusion Compatibility: Matching donor antigens with recipient antibodies to prevent RBC clumping.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:A%2B_transfusion_compatibility_diagram.svg",
+"licence": "CC BY-SA 4.0",
+"author": "KCVelaga",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/A%2B_transfusion_compatibility_diagram.svg/330px-A%2B_transfusion_compatibility_diagram.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/A%2B_transfusion_compatibility_diagram.svg/960px-A%2B_transfusion_compatibility_diagram.svg.png",
+"title": "A+_transfusion_compatibility_diagram.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Rh Factor: Antigen found in 80% of humans; Rh+ve (present) or Rh-ve (absent).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Antigen_component_for_ABO_and_Rh_factor_presence.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Claraoldenburg",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Antigen_component_for_ABO_and_Rh_factor_presence.svg/330px-Antigen_component_for_ABO_and_Rh_factor_presence.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Antigen_component_for_ABO_and_Rh_factor_presence.svg/960px-Antigen_component_for_ABO_and_Rh_factor_presence.svg.png",
+"title": "Antigen_component_for_ABO_and_Rh_factor_presence.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Rh Sensitization: Rh-ve individuals exposed to Rh+ve blood develop anti-Rh antibodies.": null,
+"Erythroblastosis Foetalis: Rh-ve mother's antibodies attack Rh+ve foetal RBCs in subsequent pregnancies.": null,
+"Placental Barrier: Separates maternal and foetal blood during the first pregnancy, preventing sensitization.": null,
+"Fibrin Formation: Thrombin converts inactive fibrinogen into a network of fibrin threads.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Stabilisation_de_la_fibrine_par_le_factor_XIII.png",
+"licence": "CC BY-SA 3.0",
+"author": "Jfdwolff",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Stabilisation_de_la_fibrine_par_le_factor_XIII.png/330px-Stabilisation_de_la_fibrine_par_le_factor_XIII.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/31/Stabilisation_de_la_fibrine_par_le_factor_XIII.png",
+"title": "Fibrin: Stabilisation_de_la_fibrine_par_le_factor_XIII.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Thrombin Activation: Enzyme complex thrombokinase converts prothrombin into active thrombin.": null,
+"Calcium Role: Ca++ ions are essential for multiple steps in the blood clotting cascade.": null,
+"Tissue Fluid (Interstitial Fluid): Water and small solutes filtered from capillaries into cell spaces.": null,
+"Fluid Exchange: Nutrients and gases exchange between blood and cells via tissue fluid.": null,
+"Lymphatic System: Network of vessels that collects tissue fluid and returns it to veins.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_lymphatic_system.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "SGUL lymres",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Anatomy_of_the_lymphatic_system.jpg/330px-Anatomy_of_the_lymphatic_system.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Anatomy_of_the_lymphatic_system.jpg",
+"title": "Anatomy_of_the_lymphatic_system.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Lymph Properties: Colourless fluid containing specialized lymphocytes; carries nutrients and hormones.": null,
+"Lacteals: Lymphatic vessels in intestinal villi that absorb fats from digestion.": null,
+"Serum: Blood plasma without the factors required for clotting or coagulation.": null,
+"Open Circulatory System: Blood pumps into open spaces (sinuses); found in arthropods and molluscs.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_01_01ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_01_01ab.jpg",
+"title": "Overview of the Circulatory System. In (a) closed circulatory systems, the heart pumps blood through vessels that are separate from the interstitial fluid of th",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Closed Circulatory System: Blood circulates through a closed vessel network; found in annelids, chordates.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"title": "Mammalian Heart and Blood Vessels. The mammalian circulatory system is divided into three circuits: the systemic circuit, the pulmonary circuit, and the coronar",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Vertebrate Heart Chambers: Fish (2), Amphibians/Reptiles (3), Crocodiles/Birds/Mammals (4).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"title": "Overview of the Circulatory System. (a) Fish have the simplest circulatory systems of the vertebrates: blood flows unidirectionally from the two-chambered heart",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Single Circulation: Fish heart pumps deoxygenated blood to gills for oxygenation and distribution.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"title": "Overview of the Circulatory System. (a) Fish have the simplest circulatory systems of the vertebrates: blood flows unidirectionally from the two-chambered heart",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Incomplete Double Circulation: Oxygenated and deoxygenated blood mix in the single ventricle of amphibians.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66650/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_01_03abcd.png",
+"title": "Overview of the Circulatory System. (a) Fish have the simplest circulatory systems of the vertebrates: blood flows unidirectionally from the two-chambered heart",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Double Circulation: Separate pathways for oxygenated and deoxygenated blood; no mixing (birds/mammals).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"title": "Mammalian Heart and Blood Vessels. The mammalian circulatory system is divided into three circuits: the systemic circuit, the pulmonary circuit, and the coronar",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Human Heart Location: Mesodermally derived; in thoracic cavity between lungs, tilted left.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66646/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B39_02_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B39_02_02.jpg",
+"title": "Gas Exchange across Respiratory Surfaces. The partial pressures of oxygen and carbon dioxide change as blood moves through the body. The illustration shows the ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Pericardium: Double-walled membranous bag enclosing heart and protective pericardial fluid.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"title": "Mammalian Heart and Blood Vessels. (a) The heart is primarily made of a thick muscle layer, called the myocardium, surrounded by membranes. One-way valves separ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Heart Septa: Inter-atrial (thin muscular), Inter-ventricular (thick), and Atrio-ventricular (thick fibrous).": null,
+"Valve Logic: Ensure unidirectional blood flow and prevent backward flow into chambers.": null,
+"Joint Diastole: All four chambers relaxed; tricuspid and bicuspid valves are open.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Heart_diasystole.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Original: Wapcaplet , Reytan Vector: Sjef",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Heart_diasystole.svg/330px-Heart_diasystole.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Heart_diasystole.svg/960px-Heart_diasystole.svg.png",
+"title": "Diastole: Heart_diasystole.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Initial Filling: Blood from veins flows through atria into ventricles during joint diastole.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_03.jpg",
+"title": "Mammalian Heart and Blood Vessels. During (a) cardiac diastole, the heart muscle is relaxed and blood flows into the heart. During (b) atrial systole, the atria",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Atrial Systole: SAN potential causes simultaneous atrial contraction, boosting filling by 30%.": null,
+"Ventricular Systole: Action potential travels through Bundle of His, causing ventricular contraction.": null,
+"AV Valve Closure: Rising ventricular pressure closes AV valves, creating the first heart sound.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"title": "Mammalian Heart and Blood Vessels. (a) The heart is primarily made of a thick muscle layer, called the myocardium, surrounded by membranes. One-way valves separ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Semilunar Opening: Ventricular pressure forces semilunar valves open, ejecting blood into arteries.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"title": "Mammalian Heart and Blood Vessels. (a) The heart is primarily made of a thick muscle layer, called the myocardium, surrounded by membranes. One-way valves separ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+},
+"Ventricular Diastole: Ventricles relax; pressure drops, causing semilunar valves to close.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Systolevs_Diastole.png",
+"licence": "CC BY-SA 4.0",
+"author": "BruceBlaus",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Systolevs_Diastole.png/330px-Systolevs_Diastole.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/29/Systolevs_Diastole.png",
+"title": "Diastole: Systolevs_Diastole.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Second Heart Sound: 'Dupp' occurs due to the closure of semilunar valves.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"title": "Mammalian Heart and Blood Vessels. (a) The heart is primarily made of a thick muscle layer, called the myocardium, surrounded by membranes. One-way valves separ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Cycle Duration: A single cardiac cycle lasts approximately 0.8 seconds.": null,
+"Stroke Volume: Volume of blood pumped out by each ventricle per beat (~70 ml).": null,
+"Cardiac Output: Heart rate × Stroke volume; averages 5000 ml/min in healthy adults.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:2031_Factors_in_Cardiac_Output.jpg",
+"licence": "CC BY 3.0",
+"author": "OpenStax College",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2031_Factors_in_Cardiac_Output.jpg/330px-2031_Factors_in_Cardiac_Output.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/15/2031_Factors_in_Cardiac_Output.jpg",
+"title": "2031_Factors_in_Cardiac_Output.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Heart Sound - Lubb: First sound; associated with closure of tricuspid and bicuspid valves.": null,
+"Heart Sound - Dupp: Second sound; associated with closure of semilunar valves.": null,
+"QRS Complex: Represents ventricular depolarization, marking the start of ventricular systole.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:SinusRhythmLabels.svg",
+"licence": "Public domain",
+"author": "Created by Agateller (Anthony Atkielski) , converted to svg by atom .",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/SinusRhythmLabels.svg/330px-SinusRhythmLabels.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/SinusRhythmLabels.svg/960px-SinusRhythmLabels.svg.png",
+"title": "QRS complex: SinusRhythmLabels.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"T-wave: Represents ventricular repolarization; return of ventricles to the excited state.": null,
+"ECG Interpretation: Any deviation from the standard wave shape indicates potential abnormality.": null,
+"Valve Unidirectionality: Flow is strictly Atria to Ventricles to Great Arteries.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_40_03_02ab.png",
+"title": "Mammalian Heart and Blood Vessels. (a) The heart is primarily made of a thick muscle layer, called the myocardium, surrounded by membranes. One-way valves separ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Artery vs Vein: Tunica media is comparatively thinner in veins than in arteries.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Artery_Vein_Capillary_Comparison.png",
+"licence": "CC BY-SA 4.0",
+"author": "Christinelmiller",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Artery_Vein_Capillary_Comparison.png/330px-Artery_Vein_Capillary_Comparison.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/6/60/Artery_Vein_Capillary_Comparison.png",
+"title": "Artery_Vein_Capillary_Comparison.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Pulmonary Circulation: Right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"title": "Mammalian Heart and Blood Vessels. The mammalian circulatory system is divided into three circuits: the systemic circuit, the pulmonary circuit, and the coronar",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Systemic Circulation: Left ventricle → aorta → tissues → vena cava → right atrium.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:202410_Systemic_and_pulmonary_circulation.svg",
+"licence": "CC BY 4.0",
+"author": "DataBase Center for Life Science (DBCLS)",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/202410_Systemic_and_pulmonary_circulation.svg/330px-202410_Systemic_and_pulmonary_circulation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/202410_Systemic_and_pulmonary_circulation.svg/960px-202410_Systemic_and_pulmonary_circulation.svg.png",
+"title": "202410_Systemic_and_pulmonary_circulation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Systemic Function: Provides nutrients/O2 to tissues and removes CO2/harmful substances.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"title": "Mammalian Heart and Blood Vessels. The mammalian circulatory system is divided into three circuits: the systemic circuit, the pulmonary circuit, and the coronar",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Hepatic Portal System: Venous connection carrying blood from intestine to liver before systemic circulation.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:2138_Hepatic_Portal_Vein_System.jpg",
+"licence": "CC BY 3.0",
+"author": "OpenStax College",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/2138_Hepatic_Portal_Vein_System.jpg/330px-2138_Hepatic_Portal_Vein_System.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/cf/2138_Hepatic_Portal_Vein_System.jpg",
+"title": "2138_Hepatic_Portal_Vein_System.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Coronary Circulation: Dedicated system of vessels supplying blood to the cardiac musculature.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Coronary_arteries.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Coronary.pdf : Patrick J. Lynch, medical illustrator derivative work: Fred the O",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Coronary_arteries.svg/330px-Coronary_arteries.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Coronary_arteries.svg/960px-Coronary_arteries.svg.png",
+"title": "Coronary_arteries.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Myogenic Nature: Cardiac activities are autoregulated intrinsically by specialized nodal tissue.": null,
+"ANS Regulation: Sympathetic nerves increase heart rate; parasympathetic signals decrease heart rate/output.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66623/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B35_04_02.png",
+"title": "The Peripheral Nervous System. The sympathetic and parasympathetic nervous systems often have opposing effects on target organs. Illustration shows the effects ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Hormonal Regulation: Adrenal medullary hormones (adrenaline) can increase the total cardiac output.": null,
+"Hypertension: High blood pressure (≥140/90); can damage brain and kidney organs.": null,
+"Angina Pectoris: Acute chest pain when oxygen supply to heart muscle is insufficient.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:A_man_having_a_Heart_Attack.png",
+"licence": "CC BY-SA 4.0",
+"author": "https://www.myupchar.com/en",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/A_man_having_a_Heart_Attack.png/330px-A_man_having_a_Heart_Attack.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f4/A_man_having_a_Heart_Attack.png",
+"title": "Angina: A_man_having_a_Heart_Attack.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Heart Failure: Heart doesn't pump effectively; characterized by lung congestion.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66653/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B40_03_01ab.png",
+"title": "Mammalian Heart and Blood Vessels. The mammalian circulatory system is divided into three circuits: the systemic circuit, the pulmonary circuit, and the coronar",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Heart Attack: Condition where heart muscle is suddenly damaged by inadequate blood supply.": null
+},
+"text_fallback": {
+"Blood composition: Special connective tissue consisting of fluid matrix, plasma, and formed elements.": {
+"family": "tree",
+"root": "Blood",
+"children": [
+"Plasma",
+"Formed Elements"
+]
+},
+"Formed Elements: Erythrocytes, leucocytes, and platelets; collectively constitute 45% of total blood.": {
+"family": "tree",
+"root": "Formed Elements (45%)",
+"children": [
+"Erythrocytes (RBC)",
+"Leucocytes (WBC)",
+"Platelets (Thrombocytes)"
+],
+"caption": "Types of Formed Elements in Human Blood"
+},
+"Lymphocytes: 20-25%; B and T forms responsible for specific immune responses.": {
+"family": "tree",
+"root": "Lymphocytes",
+"children": [
+"B-lymphocytes",
+"T-lymphocytes"
+]
+},
+"Fibrin Formation: Thrombin converts inactive fibrinogen into a network of fibrin threads.": {
+"family": "flow",
+"steps": [
+"Fibrinogen (Inactive)",
+"Thrombin Enzyme",
+"Fibrin Monomers",
+"Fibrin Thread Network"
+],
+"caption": "Coagulation: Conversion of Fibrinogen to Fibrin"
+},
+"Lymphatic System: Network of vessels that collects tissue fluid and returns it to veins.": {
+"family": "flow",
+"steps": [
+"Tissue Spaces",
+"Lymph Capillaries",
+"Lymphatic Vessels",
+"Major Veins"
+],
+"caption": "Lymphatic Return to the Circulatory System"
+},
+"Open Circulatory System: Blood pumps into open spaces (sinuses); found in arthropods and molluscs.": {
+"family": "flow",
+"steps": [
+"Heart",
+"Arteries",
+"Open Sinuses",
+"Tissues Bathed",
+"Heart Return"
+],
+"caption": "Open Circulation in Arthropods and Molluscs"
+},
+"Closed Circulatory System: Blood circulates through a closed vessel network; found in annelids, chordates.": {
+"family": "flow",
+"steps": [
+"Heart",
+"Closed Arteries",
+"Capillary Network",
+"Closed Veins",
+"Heart"
+],
+"caption": "Closed Circulatory System in Annelids and Chordates"
+},
+"Single Circulation: Fish heart pumps deoxygenated blood to gills for oxygenation and distribution.": {
+"family": "flow",
+"steps": [
+"Ventricle",
+"Gills (Oxygenation)",
+"Body Tissues",
+"Atrium"
+],
+"caption": "Single Circulation in Fish"
+},
+"Incomplete Double Circulation: Oxygenated and deoxygenated blood mix in the single ventricle of amphibians.": {
+"family": "flow",
+"steps": [
+"Left/Right Atria",
+"Single Ventricle",
+"Mixed Blood",
+"Lungs and Body"
+],
+"caption": "Incomplete Double Circulation in Amphibians"
+},
+"Double Circulation: Separate pathways for oxygenated and deoxygenated blood; no mixing (birds/mammals).": {
+"family": "flow",
+"steps": [
+"Right Side (Pulmonary)",
+"Lungs",
+"Left Side (Systemic)",
+"Body Tissues"
+],
+"caption": "Double Circulation Pathways"
+},
+"Joint Diastole: All four chambers relaxed; tricuspid and bicuspid valves are open.": {
+"family": "cycle",
+"steps": [
+"Joint Diastole",
+"Atria/Ventricles Relaxed",
+"AV Valves Open",
+"Passive Filling"
+],
+"caption": "Joint Diastole: Relaxed Chambers, Open AV Valves"
+},
+"Initial Filling: Blood from veins flows through atria into ventricles during joint diastole.": {
+"family": "cycle",
+"steps": [
+"Venous Return",
+"Atrial Passage",
+"Ventricle Filling",
+"0.4s Duration"
+],
+"caption": "Initial Filling of Ventricles during Diastole"
+},
+"AV Valve Closure: Rising ventricular pressure closes AV valves, creating the first heart sound.": {
+"family": "cycle",
+"steps": [
+"Ventricular Contraction",
+"AV Valve Closure",
+"First Heart Sound (Lubb)",
+"Prevents Backflow"
+],
+"caption": "Lubb: First Sound from AV Valve Closure"
+},
+"Semilunar Opening: Ventricular pressure forces semilunar valves open, ejecting blood into arteries.": {
+"family": "cycle",
+"steps": [
+"Peak Ventricular Pressure",
+"Semilunar Valves Open",
+"Arterial Ejection",
+"Stroke Volume"
+],
+"caption": "Semilunar Opening and Ventricular Ejection"
+},
+"Ventricular Diastole: Ventricles relax; pressure drops, causing semilunar valves to close.": {
+"family": "cycle",
+"steps": [
+"Ventricular Relaxation",
+"Pressure Drop",
+"Semilunar Closure",
+"Backflow Prevented"
+],
+"caption": "Ventricular Diastole and Valve Reset"
+},
+"Second Heart Sound: 'Dupp' occurs due to the closure of semilunar valves.": {
+"family": "cycle",
+"steps": [
+"Relaxation Phase",
+"Semilunar Snap Shut",
+"Second Sound (Dupp)",
+"End of Systole"
+],
+"caption": "Dupp: Second Sound from Semilunar Closure"
+},
+"Valve Unidirectionality: Flow is strictly Atria to Ventricles to Great Arteries.": {
+"family": "flow",
+"steps": [
+"Atria",
+"AV Valves",
+"Ventricles",
+"Semilunar Valves",
+"Arteries"
+],
+"caption": "Unidirectional Flow ensured by Valves"
+},
+"Pulmonary Circulation: Right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium.": {
+"family": "flow",
+"steps": [
+"Right Ventricle",
+"Pulmonary Artery",
+"Lungs",
+"Pulmonary Veins",
+"Left Atrium"
+],
+"caption": "Pulmonary Circulation Pathway"
+},
+"Systemic Circulation: Left ventricle → aorta → tissues → vena cava → right atrium.": {
+"family": "flow",
+"steps": [
+"Left Ventricle",
+"Aorta",
+"Systemic Tissues",
+"Vena Cava",
+"Right Atrium"
+],
+"caption": "Systemic Circulation Pathway"
+},
+"Systemic Function: Provides nutrients/O2 to tissues and removes CO2/harmful substances.": {
+"family": "flow",
+"steps": [
+"Aorta O2/Nutrients",
+"Tissue Exchange",
+"Waste/CO2 Removal",
+"Venous Return"
+],
+"caption": "Function of Systemic Circulation"
+},
+"Hepatic Portal System: Venous connection carrying blood from intestine to liver before systemic circulation.": {
+"family": "flow",
+"steps": [
+"Intestine Capillaries",
+"Hepatic Portal Vein",
+"Liver Sinusoids",
+"Hepatic Vein",
+"Vena Cava"
+],
+"caption": "Hepatic Portal System: Intestine to Liver"
+},
+"Coronary Circulation: Dedicated system of vessels supplying blood to the cardiac musculature.": {
+"family": "flow",
+"steps": [
+"Coronary Arteries",
+"Heart Musculature",
+"Coronary Sinus",
+"Right Atrium"
+],
+"caption": "Coronary Circulation: Supplying the Heart"
+}
+}
+}

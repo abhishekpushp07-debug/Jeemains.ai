@@ -1,0 +1,733 @@
+{
+"specs": {
+"Radian Measure: Angle subtended at the center by an arc of length 1 in unit circle.": {
+"family": "unitcircle",
+"deg": 57.3,
+"caption": "1 radian: arc length equals radius on unit circle."
+},
+"General Radian Formula: θ = l / r, where l is arc length and r is radius.": {
+"family": "unitcircle",
+"deg": 114.6,
+"caption": "Angle theta = arc length l / radius r."
+},
+"Arc Length Calculation: l = rθ; essential that θ is substituted in radian measure only.": {
+"family": "unitcircle",
+"deg": 90,
+"caption": "Arc length l for angle theta in radians."
+},
+"Full Revolution in Radians: Circumference of unit circle is 2π, so one revolution equals 2π radians.": {
+"family": "unitcircle",
+"deg": 360,
+"caption": "One full revolution corresponds to 2pi radians."
+},
+"Radian-Real Number Correspondence: Radian measures and real numbers are effectively the same on a number line.": {
+"family": "unitcircle",
+"deg": 90,
+"caption": "Radian measure as a real number on the unit circle."
+},
+"Common Angle: 30° = π/6 radians.": {
+"family": "unitcircle",
+"deg": 30,
+"caption": "Common angle: 30 degrees = pi/6 radians."
+},
+"Common Angle: 45° = π/4 radians.": {
+"family": "unitcircle",
+"deg": 45,
+"caption": "Common angle: 45 degrees = pi/4 radians."
+},
+"Common Angle: 60° = π/3 radians.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Common angle: 60 degrees = pi/3 radians."
+},
+"Quadrantal Angles: 90° = π/2, 180° = π, 270° = 3π/2, 360° = 2π.": {
+"family": "unitcircle",
+"deg": 270,
+"caption": "Quadrantal angle: 270 degrees = 3pi/2 radians."
+},
+"Sine/Cosine Periodicity: Values repeat every 2π; sin(2nπ + x) = sin x, cos(2nπ + x) = cos x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodicity of sin(x): values repeat every 2pi."
+},
+"Zeros of Sine: sin x = 0 occurs exactly when x is an integral multiple of π (nπ).": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Zeros of sin(x) at integral multiples of pi."
+},
+"Zeros of Cosine: cos x = 0 occurs exactly at odd multiples of π/2: (2n+1)π/2.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Zeros of cos(x) at odd multiples of pi/2."
+},
+"Tangent Function: tan x = sin x / cos x; undefined at odd multiples of π/2.": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Tangent function tan(x) with asymptotes."
+},
+"Sign in Quadrant I: All trigonometric functions are positive (0 < x < π/2).": {
+"family": "unitcircle",
+"deg": 45,
+"caption": "Quadrant I: All trigonometric functions are positive."
+},
+"Sign in Quadrant II: Only sin x and csc x are positive (π/2 < x < π).": {
+"family": "unitcircle",
+"deg": 135,
+"caption": "Quadrant II: Only sin and csc are positive."
+},
+"Sign in Quadrant III: Only tan x and cot x are positive (π < x < 3π/2).": {
+"family": "unitcircle",
+"deg": 225,
+"caption": "Quadrant III: Only tan and cot are positive."
+},
+"Sign in Quadrant IV: Only cos x and sec x are positive (3π/2 < x < 2π).": {
+"family": "unitcircle",
+"deg": 315,
+"caption": "Quadrant IV: Only cos and sec are positive."
+},
+"Reduction to QI (π/2 + x): cos(π/2 + x) = -sin x; sin(π/2 + x) = cos x.": {
+"family": "unitcircle",
+"deg": 120,
+"caption": "Reduction: angle pi/2 + x in the second quadrant."
+},
+"Reduction to QI (π - x): cos(π - x) = -cos x; sin(π - x) = sin x.": {
+"family": "unitcircle",
+"deg": 150,
+"caption": "Reduction: angle pi - x in the second quadrant."
+},
+"Reduction to QI (π + x): cos(π + x) = -cos x; sin(π + x) = -sin x.": {
+"family": "unitcircle",
+"deg": 210,
+"caption": "Reduction: angle pi + x in the third quadrant."
+},
+"Linear Combination Max/Min: Max of a sin x + b cos x is √(a²+b²).": {
+"family": "trigplot",
+"fn": "sin",
+"A": 5,
+"B": 1,
+"C": 0.927,
+"caption": "Max value of 3 sin x + 4 cos x is 5."
+},
+"Linear Combination Max/Min: Min of a sin x + b cos x is -√(a²+b²).": {
+"family": "trigplot",
+"fn": "sin",
+"A": 5,
+"B": 1,
+"C": 0.927,
+"caption": "Min value of 3 sin x + 4 cos x is -5."
+},
+"Degree-Radian Fundamental Relation: π radians = 180 degrees.": {
+"family": "unitcircle",
+"deg": 180,
+"caption": "Fundamental relation: π radians = 180 degrees"
+},
+"Approximate Value of 1 Radian: 180/π degrees, which is roughly 57° 16'.": {
+"family": "unitcircle",
+"deg": 57.3,
+"caption": "Approximate value: 1 radian ≈ 57.3°"
+},
+"Approximate Value of 1 Degree: π/180 radians, which is roughly 0.01746 radians.": {
+"family": "unitcircle",
+"deg": 1,
+"caption": "Approximate value: 1 degree ≈ 0.01745 radians"
+},
+"Conversion: Radians to Degrees: Multiply by 180/π.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Conversion: π/3 radians = 60°"
+},
+"Conversion: Degrees to Radians: Multiply by π/180.": {
+"family": "unitcircle",
+"deg": 45,
+"caption": "Conversion: 45° = π/4 radians"
+},
+"Notational Convention: In trig functions, sin x implies x is in radians unless degree symbol is shown.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "y = sin x (x is assumed to be in radians)"
+},
+"Range of Sine and Cosine: Both functions are bounded within the interval [-1, 1].": {
+"family": "numline",
+"intervals": [
+[
+-1,
+1,
+"[]"
+]
+],
+"inequality": "-1 ≤ y ≤ 1",
+"caption": "Range of Sine and Cosine functions"
+},
+"Range of Secant and Cosecant: Values are always ≤ -1 or ≥ 1.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-1,
+"(]"
+],
+[
+1,
+"inf",
+"[)"
+]
+],
+"inequality": "|y| ≥ 1",
+"caption": "Range of Secant and Cosecant functions"
+},
+"Co-function Identity (Sin): sin(π/2 - x) = cos x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": -1,
+"C": 1.571,
+"caption": "Co-function identity: y = sin(π/2 - x)"
+},
+"Reduction to QI (2π - x): cos(2π - x) = cos x; sin(2π - x) = -sin x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": -1,
+"C": 6.283,
+"caption": "Reduction formula: cos(2π - x) = cos x"
+},
+"Double Angle Sine: sin 2x = 2 sin x cos x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 2,
+"C": 0,
+"caption": "Double angle identity: sin 2x = 2 sin x cos x"
+},
+"Sum to Product (Cos+Cos): cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2).": {
+"family": "fplot",
+"f": [
+"cos(x)+cos(2)",
+"2*cos((x+2)/2)*cos((x-2)/2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Sum to product: cos x + cos y identity"
+},
+"Sum to Product (Cos-Cos): cos x - cos y = -2 sin((x+y)/2) sin((x-y)/2).": {
+"family": "fplot",
+"f": [
+"cos(x)-cos(2)",
+"-2*sin((x+2)/2)*sin((x-2)/2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Sum to product: cos x - cos y identity"
+},
+"Sum to Product (Sin+Sin): sin x + sin y = 2 sin((x+y)/2) cos((x-y)/2).": {
+"family": "fplot",
+"f": [
+"sin(x)+sin(2)",
+"2*sin((x+2)/2)*cos((x-2)/2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Sum to product: sin x + sin y identity"
+},
+"Sum to Product (Sin-Sin): sin x - sin y = 2 cos((x+y)/2) sin((x-y)/2).": {
+"family": "fplot",
+"f": [
+"sin(x)-sin(2)",
+"2*cos((x+2)/2)*sin((x-2)/2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Sum to product: sin x - sin y identity"
+},
+"Product to Sum (Cos*Cos): 2 cos x cos y = cos(x + y) + cos(x - y).": {
+"family": "fplot",
+"f": [
+"2*cos(x)*cos(2)",
+"cos(x+2)+cos(x-2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Product to sum: 2 cos x cos y identity"
+},
+"Product to Sum (Sin*Sin): 2 sin x sin y = cos(x - y) - cos(x + y).": {
+"family": "fplot",
+"f": [
+"2*sin(x)*sin(2)",
+"cos(x-2)-cos(x+2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Product to sum: 2 sin x sin y identity"
+},
+"Product to Sum (Sin*Cos): 2 sin x cos y = sin(x + y) + sin(x - y).": {
+"family": "fplot",
+"f": [
+"2*sin(x)*cos(2)",
+"sin(x+2)+sin(x-2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Product to sum: 2 sin x cos y identity"
+},
+"Product to Sum (Cos*Sin): 2 cos x sin y = sin(x + y) - sin(x - y).": {
+"family": "fplot",
+"f": [
+"2*cos(x)*sin(2)",
+"sin(x+2)-sin(x-2)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Product to sum: 2 cos x sin y identity"
+},
+"Transformation: a sin x + b cos x = √(a²+b²) sin(x + α), where tan α = b/a.": {
+"family": "fplot",
+"f": [
+"3*sin(x)+4*cos(x)",
+"5*sin(x+0.927)"
+],
+"x": [
+0,
+6.28
+],
+"caption": "Transformation: a sin x + b cos x"
+},
+"Half Angle Sine: sin²(x/2) = (1 - cos x) / 2.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 0.5,
+"C": 0,
+"caption": "Half angle sine graph: y = sin(x/2)"
+},
+"Half Angle Cosine: cos²(x/2) = (1 + cos x) / 2.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 0.5,
+"C": 0,
+"caption": "Half angle cosine graph: y = cos(x/2)"
+},
+"Half Angle Tangent: tan(x/2) = ±√[(1 - cos x)/(1 + cos x)].": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 0.5,
+"C": 0,
+"caption": "Half angle tangent graph: y = tan(x/2)"
+},
+"Unit Circle Definitions: For point P(a, b) at angle x, cos x = a and sin x = b.": {
+"family": "unitcircle",
+"deg": 30
+},
+"Double Angle Tangent: tan 2x = (2 tan x) / (1 - tan² x).": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 2,
+"C": 0
+},
+"Triple Angle Sine: sin 3x = 3 sin x - 4 sin³ x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 3,
+"C": 0
+},
+"Triple Angle Cosine: cos 3x = 4 cos³ x - 3 cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 3,
+"C": 0
+},
+"Triple Angle Tangent: tan 3x = (3 tan x - tan³ x) / (1 - 3 tan² x).": {
+"family": "trigplot",
+"fn": "tan",
+"A": 1,
+"B": 3,
+"C": 0
+},
+"Small Angle Approx: sin x ≈ x, tan x ≈ x, cos x ≈ 1 for small radians x.": {
+"family": "unitcircle",
+"deg": 5
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 0,
+"ideas": 41,
+"template_coverage_after": 0.0,
+"memo_reused": 51,
+"memo_skipped_failed": 41
+},
+"why": {
+"Area of Sector: Derived from (θ/2π) × πr², giving Area = ½ r²θ (θ in radians).": "Shows trigonometric values instead of sector area derivation.",
+"Co-function Identity (Cos): cos(π/2 - x) = sin x.": "Shows generic sine wave instead of co-function identity comparison."
+},
+"figplan": {
+"Angle: Measure of rotation of a ray from initial side to terminal side about a vertex.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"Positive vs Negative Angles: Anticlockwise rotation is positive; clockwise rotation is defined as negative.": "web:https://commons.wikimedia.org/wiki/File:Positive%2C_negative_angle.svg",
+"Degree Measure: 1 degree (1°) is 1/360th of a complete revolution.": "concept",
+"Subdivisions of Degree: 1 degree = 60 minutes (60'); 1 minute = 60 seconds (60'').": "concept",
+"Radian Measure: Angle subtended at the center by an arc of length 1 in unit circle.": "unitcircle",
+"General Radian Formula: θ = l / r, where l is arc length and r is radius.": "unitcircle",
+"Arc Length Calculation: l = rθ; essential that θ is substituted in radian measure only.": "unitcircle",
+"Full Revolution in Radians: Circumference of unit circle is 2π, so one revolution equals 2π radians.": "unitcircle",
+"Degree-Radian Fundamental Relation: π radians = 180 degrees.": "unitcircle",
+"Approximate Value of 1 Radian: 180/π degrees, which is roughly 57° 16'.": "unitcircle",
+"Approximate Value of 1 Degree: π/180 radians, which is roughly 0.01746 radians.": "unitcircle",
+"Conversion: Radians to Degrees: Multiply by 180/π.": "unitcircle",
+"Conversion: Degrees to Radians: Multiply by π/180.": "unitcircle",
+"Radian-Real Number Correspondence: Radian measures and real numbers are effectively the same on a number line.": "unitcircle",
+"Common Angle: 30° = π/6 radians.": "unitcircle",
+"Common Angle: 45° = π/4 radians.": "unitcircle",
+"Common Angle: 60° = π/3 radians.": "unitcircle",
+"Quadrantal Angles: 90° = π/2, 180° = π, 270° = 3π/2, 360° = 2π.": "unitcircle",
+"Angles > 360°: Represent multiple full revolutions plus a fractional part (e.g., 420° = 360°+60°).": "concept",
+"Notational Convention: In trig functions, sin x implies x is in radians unless degree symbol is shown.": "trigplot",
+"Area of Sector: Derived from (θ/2π) × πr², giving Area = ½ r²θ (θ in radians).": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"Circular Motion Application: Angular velocity relates to angle turned per unit time (e.g., revolutions per second).": "photo:spinning wheel",
+"Unit Circle Definitions: For point P(a, b) at angle x, cos x = a and sin x = b.": "unitcircle",
+"Fundamental Pythagorean Identity: cos² x + sin² x = 1 for all real numbers x.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53875/index.cnxml",
+"Sine/Cosine Periodicity: Values repeat every 2π; sin(2nπ + x) = sin x, cos(2nπ + x) = cos x.": "trigplot",
+"Zeros of Sine: sin x = 0 occurs exactly when x is an integral multiple of π (nπ).": "trigplot",
+"Zeros of Cosine: cos x = 0 occurs exactly at odd multiples of π/2: (2n+1)π/2.": "trigplot",
+"Cosecant Function: csc x = 1/sin x; undefined where sin x = 0 (x = nπ).": "concept",
+"Secant Function: sec x = 1/cos x; undefined where cos x = 0 (x = odd multiple of π/2).": "concept",
+"Tangent Function: tan x = sin x / cos x; undefined at odd multiples of π/2.": "trigplot",
+"Cotangent Function: cot x = cos x / sin x; undefined at integral multiples of π.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53479/index.cnxml",
+"Identity for Secant: 1 + tan² x = sec² x, where tan x is defined.": "concept",
+"Identity for Cosecant: 1 + cot² x = csc² x, where cot x is defined.": "concept",
+"Sine of Negative Angle: sin(-x) = -sin x (Sine is an odd function).": "concept",
+"Cosine of Negative Angle: cos(-x) = cos x (Cosine is an even function).": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49372/index.cnxml",
+"Sign in Quadrant I: All trigonometric functions are positive (0 < x < π/2).": "unitcircle",
+"Sign in Quadrant II: Only sin x and csc x are positive (π/2 < x < π).": "unitcircle",
+"Sign in Quadrant III: Only tan x and cot x are positive (π < x < 3π/2).": "unitcircle",
+"Sign in Quadrant IV: Only cos x and sec x are positive (3π/2 < x < 2π).": "unitcircle",
+"Range of Sine and Cosine: Both functions are bounded within the interval [-1, 1].": "numline",
+"Range of Tangent and Cotangent: Both functions take all real values (-∞, ∞).": "concept",
+"Range of Secant and Cosecant: Values are always ≤ -1 or ≥ 1.": "numline",
+"Sine Behavior: Increases 0 to 1 (QI), decreases 1 to -1 (QII, QIII), increases -1 to 0 (QIV).": "concept",
+"Cosine Behavior: Decreases 1 to -1 (QI, QII), increases -1 to 1 (QIII, QIV).": "concept",
+"Tangent Behavior: Strictly increases in each interval of its domain; goes to infinity near asymptotes.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53596/index.cnxml",
+"Cosine of Difference: cos(x - y) = cos x cos y + sin x sin y.": "concept",
+"Cosine of Sum: cos(x + y) = cos x cos y - sin x sin y.": "concept",
+"Co-function Identity (Cos): cos(π/2 - x) = sin x.": "concept",
+"Co-function Identity (Sin): sin(π/2 - x) = cos x.": "trigplot",
+"Sine of Sum: sin(x + y) = sin x cos y + cos x sin y.": "web:https://commons.wikimedia.org/wiki/File:Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg",
+"Sine of Difference: sin(x - y) = sin x cos y - cos x sin y.": "concept",
+"Reduction to QI (π/2 + x): cos(π/2 + x) = -sin x; sin(π/2 + x) = cos x.": "unitcircle",
+"Reduction to QI (π - x): cos(π - x) = -cos x; sin(π - x) = sin x.": "unitcircle",
+"Reduction to QI (π + x): cos(π + x) = -cos x; sin(π + x) = -sin x.": "unitcircle",
+"Reduction to QI (2π - x): cos(2π - x) = cos x; sin(2π - x) = -sin x.": "trigplot",
+"Tangent of Sum: tan(x + y) = (tan x + tan y) / (1 - tan x tan y).": "concept",
+"Tangent of Difference: tan(x - y) = (tan x - tan y) / (1 + tan x tan y).": "concept",
+"Cotangent of Sum: cot(x + y) = (cot x cot y - 1) / (cot y + cot x).": "concept",
+"Cotangent of Difference: cot(x - y) = (cot x cot y + 1) / (cot y - cot x).": "concept",
+"Double Angle Sine: sin 2x = 2 sin x cos x.": "trigplot",
+"Double Angle Sine (Tan): sin 2x = (2 tan x) / (1 + tan² x).": "concept",
+"Double Angle Cosine (Base): cos 2x = cos² x - sin² x.": "concept",
+"Double Angle Cosine (Cos-only): cos 2x = 2 cos² x - 1.": "concept",
+"Double Angle Cosine (Sin-only): cos 2x = 1 - 2 sin² x.": "concept",
+"Double Angle Cosine (Tan): cos 2x = (1 - tan² x) / (1 + tan² x).": "concept",
+"Double Angle Tangent: tan 2x = (2 tan x) / (1 - tan² x).": "trigplot",
+"Triple Angle Sine: sin 3x = 3 sin x - 4 sin³ x.": "trigplot",
+"Triple Angle Cosine: cos 3x = 4 cos³ x - 3 cos x.": "trigplot",
+"Triple Angle Tangent: tan 3x = (3 tan x - tan³ x) / (1 - 3 tan² x).": "trigplot",
+"Sum to Product (Cos+Cos): cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2).": "fplot",
+"Sum to Product (Cos-Cos): cos x - cos y = -2 sin((x+y)/2) sin((x-y)/2).": "fplot",
+"Sum to Product (Sin+Sin): sin x + sin y = 2 sin((x+y)/2) cos((x-y)/2).": "fplot",
+"Sum to Product (Sin-Sin): sin x - sin y = 2 cos((x+y)/2) sin((x-y)/2).": "fplot",
+"Product to Sum (Cos*Cos): 2 cos x cos y = cos(x + y) + cos(x - y).": "fplot",
+"Product to Sum (Sin*Sin): 2 sin x sin y = cos(x - y) - cos(x + y).": "fplot",
+"Product to Sum (Sin*Cos): 2 sin x cos y = sin(x + y) + sin(x - y).": "fplot",
+"Product to Sum (Cos*Sin): 2 cos x sin y = sin(x + y) - sin(x - y).": "fplot",
+"Linear Combination Max/Min: Max of a sin x + b cos x is √(a²+b²).": "trigplot",
+"Linear Combination Max/Min: Min of a sin x + b cos x is -√(a²+b²).": "trigplot",
+"Transformation: a sin x + b cos x = √(a²+b²) sin(x + α), where tan α = b/a.": "fplot",
+"Half Angle Sine: sin²(x/2) = (1 - cos x) / 2.": "trigplot",
+"Half Angle Cosine: cos²(x/2) = (1 + cos x) / 2.": "trigplot",
+"Half Angle Tangent: tan(x/2) = ±√[(1 - cos x)/(1 + cos x)].": "trigplot",
+"Sine Product Formula: sin(x+y) sin(x-y) = sin² x - sin² y.": "concept",
+"Cosine Product Formula: cos(x+y) cos(x-y) = cos² x - sin² y.": "concept",
+"Value Calculation: sin 15° = (√6 - √2)/4 by using sin(45° - 30°).": "concept",
+"Value Calculation: tan 75° = 2 + √3 by using tan(45° + 30°).": "concept",
+"Triple Tangent Identity: In ΔABC, tan A + tan B + tan C = tan A tan B tan C.": "concept",
+"Sum of Sines in ΔABC: sin 2A + sin 2B + sin 2C = 4 sin A sin B sin C.": "web:https://commons.wikimedia.org/wiki/File:Law_of_sines_%28simple%29.svg",
+"Small Angle Approx: sin x ≈ x, tan x ≈ x, cos x ≈ 1 for small radians x.": "unitcircle",
+"General Form for Cosine: cos x = cos y implies x = 2nπ ± y.": "concept",
+"General Form for Sine: sin x = sin y implies x = nπ + (-1)^n y.": "concept",
+"General Radian-Arc relation: In a circle of radius $r$, arc length $l$ subtends angle $\\theta = l/r$": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"Numerical equivalence: Every real number $x$ corresponds uniquely to a radian measure $x$": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53479/index.cnxml"
+},
+"sp_tried": {
+"Angle: Measure of rotation of a ray from initial side to terminal side about a vertex.": "b8686be4ed",
+"Positive vs Negative Angles: Anticlockwise rotation is positive; clockwise rotation is defined as negative.": "b8686be4ed",
+"Degree Measure: 1 degree (1°) is 1/360th of a complete revolution.": "b8686be4ed",
+"Subdivisions of Degree: 1 degree = 60 minutes (60'); 1 minute = 60 seconds (60'').": "b8686be4ed",
+"Angles > 360°: Represent multiple full revolutions plus a fractional part (e.g., 420° = 360°+60°).": "b8686be4ed",
+"Area of Sector: Derived from (θ/2π) × πr², giving Area = ½ r²θ (θ in radians).": "b8686be4ed",
+"Circular Motion Application: Angular velocity relates to angle turned per unit time (e.g., revolutions per second).": "b8686be4ed",
+"Fundamental Pythagorean Identity: cos² x + sin² x = 1 for all real numbers x.": "b8686be4ed",
+"Cosecant Function: csc x = 1/sin x; undefined where sin x = 0 (x = nπ).": "b8686be4ed",
+"Secant Function: sec x = 1/cos x; undefined where cos x = 0 (x = odd multiple of π/2).": "b8686be4ed",
+"Cotangent Function: cot x = cos x / sin x; undefined at integral multiples of π.": "b8686be4ed",
+"Identity for Secant: 1 + tan² x = sec² x, where tan x is defined.": "b8686be4ed",
+"Identity for Cosecant: 1 + cot² x = csc² x, where cot x is defined.": "b8686be4ed",
+"Sine of Negative Angle: sin(-x) = -sin x (Sine is an odd function).": "b8686be4ed",
+"Cosine of Negative Angle: cos(-x) = cos x (Cosine is an even function).": "b8686be4ed",
+"Range of Tangent and Cotangent: Both functions take all real values (-∞, ∞).": "b8686be4ed",
+"Sine Behavior: Increases 0 to 1 (QI), decreases 1 to -1 (QII, QIII), increases -1 to 0 (QIV).": "b8686be4ed",
+"Cosine Behavior: Decreases 1 to -1 (QI, QII), increases -1 to 1 (QIII, QIV).": "b8686be4ed",
+"Tangent Behavior: Strictly increases in each interval of its domain; goes to infinity near asymptotes.": "b8686be4ed",
+"Cosine of Difference: cos(x - y) = cos x cos y + sin x sin y.": "b8686be4ed",
+"Cosine of Sum: cos(x + y) = cos x cos y - sin x sin y.": "b8686be4ed",
+"Co-function Identity (Cos): cos(π/2 - x) = sin x.": "b8686be4ed",
+"Sine of Sum: sin(x + y) = sin x cos y + cos x sin y.": "b8686be4ed",
+"Sine of Difference: sin(x - y) = sin x cos y - cos x sin y.": "b8686be4ed",
+"Tangent of Sum: tan(x + y) = (tan x + tan y) / (1 - tan x tan y).": "b8686be4ed",
+"Tangent of Difference: tan(x - y) = (tan x - tan y) / (1 + tan x tan y).": "b8686be4ed",
+"Cotangent of Sum: cot(x + y) = (cot x cot y - 1) / (cot y + cot x).": "b8686be4ed",
+"Cotangent of Difference: cot(x - y) = (cot x cot y + 1) / (cot y - cot x).": "b8686be4ed",
+"Double Angle Sine (Tan): sin 2x = (2 tan x) / (1 + tan² x).": "b8686be4ed",
+"Double Angle Cosine (Base): cos 2x = cos² x - sin² x.": "b8686be4ed",
+"Double Angle Cosine (Cos-only): cos 2x = 2 cos² x - 1.": "b8686be4ed",
+"Double Angle Cosine (Sin-only): cos 2x = 1 - 2 sin² x.": "b8686be4ed",
+"Double Angle Cosine (Tan): cos 2x = (1 - tan² x) / (1 + tan² x).": "b8686be4ed",
+"Sine Product Formula: sin(x+y) sin(x-y) = sin² x - sin² y.": "b8686be4ed",
+"Cosine Product Formula: cos(x+y) cos(x-y) = cos² x - sin² y.": "b8686be4ed",
+"Value Calculation: sin 15° = (√6 - √2)/4 by using sin(45° - 30°).": "b8686be4ed",
+"Value Calculation: tan 75° = 2 + √3 by using tan(45° + 30°).": "b8686be4ed",
+"Triple Tangent Identity: In ΔABC, tan A + tan B + tan C = tan A tan B tan C.": "b8686be4ed",
+"Sum of Sines in ΔABC: sin 2A + sin 2B + sin 2C = 4 sin A sin B sin C.": "b8686be4ed",
+"General Form for Cosine: cos x = cos y implies x = 2nπ ± y.": "b8686be4ed",
+"General Form for Sine: sin x = sin y implies x = nπ + (-1)^n y.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Positive vs Negative: Anticlockwise rotation is positive; clockwise rotation is negative": null,
+"Revolution unit: One complete rotation of a ray; often used for high-speed circular motion like RPM": null,
+"Degree measure: $1/360$ of a complete revolution is defined as one degree ($1^\\circ$)": null,
+"Sexagesimal subdivisions: $1^\\circ$ is divided into $60$ minutes ($60'$); $1'$ into $60$ seconds ($60''$)": null,
+"General Radian-Arc relation: In a circle of radius $r$, arc length $l$ subtends angle $\\theta = l/r$": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_024F.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_024F.jpg",
+"title": "Angles.  Illustration of circle with angle theta, radius r, and arc with length s.",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Radian vs Real Numbers: Wrapping a number line around a unit circle identifies every real number": null,
+"Numerical equivalence: Every real number $x$ corresponds uniquely to a radian measure $x$": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53479/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_03_001.jpg",
+"title": "Trigonometric Functions. The radian measure of an angle θ is the arc length s of the associated arc on the unit circle. An image of a circle. At the exact cente",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Angle: Measure of rotation of a ray from initial side to terminal side about a vertex.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_004.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_004.jpg",
+"title": "Angles.  Illustration of an angle with labels for initial side, terminal side, and vertex.",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Positive vs Negative Angles: Anticlockwise rotation is positive; clockwise rotation is defined as negative.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Positive%2C_negative_angle.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Gustavb",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Positive%2C_negative_angle.svg/330px-Positive%2C_negative_angle.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Positive%2C_negative_angle.svg/960px-Positive%2C_negative_angle.svg.png",
+"title": "Positive,_negative_angle.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Degree Measure: 1 degree (1°) is 1/360th of a complete revolution.": null,
+"Subdivisions of Degree: 1 degree = 60 minutes (60'); 1 minute = 60 seconds (60'').": null,
+"Angles > 360°: Represent multiple full revolutions plus a fractional part (e.g., 420° = 360°+60°).": null,
+"Area of Sector: Derived from (θ/2π) × πr², giving Area = ½ r²θ (θ in radians).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49371/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_026F.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_01_026F.jpg",
+"title": "Angles. The area of the sector equals half the square of the radius times the central angle measured in radians. Graph showing a circle with angle theta and rad",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Circular Motion Application: Angular velocity relates to angle turned per unit time (e.g., revolutions per second).": null,
+"Fundamental Pythagorean Identity: cos² x + sin² x = 1 for all real numbers x.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53875/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_07_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_07_002.jpg",
+"title": "Cylindrical and Spherical Coordinates. The Pythagorean theorem provides equation r 2 = x 2 + y 2 . Right-triangle relationships tell us that x = r cos θ , y = r",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Cosecant Function: csc x = 1/sin x; undefined where sin x = 0 (x = nπ).": null,
+"Secant Function: sec x = 1/cos x; undefined where cos x = 0 (x = odd multiple of π/2).": null,
+"Cotangent Function: cot x = cos x / sin x; undefined at integral multiples of π.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53479/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_03_013.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_01_03_013.jpg",
+"title": "Trigonometric Functions. The six trigonometric functions are periodic. An image of six graphs. Each graph has an x axis that runs from -2 pi to 2 pi and a y axi",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Identity for Secant: 1 + tan² x = sec² x, where tan x is defined.": null,
+"Identity for Cosecant: 1 + cot² x = csc² x, where cot x is defined.": null,
+"Sine of Negative Angle: sin(-x) = -sin x (Sine is an odd function).": null,
+"Cosine of Negative Angle: cos(-x) = cos x (Cosine is an even function).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49372/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_02_003.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_05_02_003.jpg",
+"title": "Unit Circle: Sine and Cosine Functions.  Illustration of an angle t, with terminal side length equal to 1, and an arc created by angle with length t. The termin",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Range of Tangent and Cotangent: Both functions take all real values (-∞, ∞).": null,
+"Sine Behavior: Increases 0 to 1 (QI), decreases 1 to -1 (QII, QIII), increases -1 to 0 (QIV).": null,
+"Cosine Behavior: Decreases 1 to -1 (QI, QII), increases -1 to 1 (QIII, QIV).": null,
+"Tangent Behavior: Strictly increases in each interval of its domain; goes to infinity near asymptotes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53596/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_06_021.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_04_06_021.jpg",
+"title": "Limits at Infinity and Asymptotes. The graph of tan x has vertical asymptotes at x = ± π 2 The function f(x) = tan x is shown. It increases from (−π/2, −∞), pas",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Cosine of Difference: cos(x - y) = cos x cos y + sin x sin y.": null,
+"Cosine of Sum: cos(x + y) = cos x cos y - sin x sin y.": null,
+"Co-function Identity (Cos): cos(π/2 - x) = sin x.": null,
+"Sine of Sum: sin(x + y) = sin x cos y + cos x sin y.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg",
+"licence": "CC BY-SA 4.0",
+"author": "RajRaizada",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg/330px-Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg/960px-Diagram_illustrating_the_relation_between_Ptolemy%27s_theorem_and_the_angle_sum_trig_identity_for_sin.svg.png",
+"title": "Diagram_illustrating_the_relation_between_Ptolemy's_theorem_and_the_angle_sum_trig_identity_for_sin.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Sine of Difference: sin(x - y) = sin x cos y - cos x sin y.": null,
+"Tangent of Sum: tan(x + y) = (tan x + tan y) / (1 - tan x tan y).": null,
+"Tangent of Difference: tan(x - y) = (tan x - tan y) / (1 + tan x tan y).": null,
+"Cotangent of Sum: cot(x + y) = (cot x cot y - 1) / (cot y + cot x).": null,
+"Cotangent of Difference: cot(x - y) = (cot x cot y + 1) / (cot y - cot x).": null,
+"Double Angle Sine (Tan): sin 2x = (2 tan x) / (1 + tan² x).": null,
+"Double Angle Cosine (Base): cos 2x = cos² x - sin² x.": null,
+"Double Angle Cosine (Cos-only): cos 2x = 2 cos² x - 1.": null,
+"Double Angle Cosine (Sin-only): cos 2x = 1 - 2 sin² x.": null,
+"Double Angle Cosine (Tan): cos 2x = (1 - tan² x) / (1 + tan² x).": null,
+"Sine Product Formula: sin(x+y) sin(x-y) = sin² x - sin² y.": null,
+"Cosine Product Formula: cos(x+y) cos(x-y) = cos² x - sin² y.": null,
+"Value Calculation: sin 15° = (√6 - √2)/4 by using sin(45° - 30°).": null,
+"Value Calculation: tan 75° = 2 + √3 by using tan(45° + 30°).": null,
+"Triple Tangent Identity: In ΔABC, tan A + tan B + tan C = tan A tan B tan C.": null,
+"Sum of Sines in ΔABC: sin 2A + sin 2B + sin 2C = 4 sin A sin B sin C.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Law_of_sines_%28simple%29.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Mliu92",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Law_of_sines_%28simple%29.svg/330px-Law_of_sines_%28simple%29.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Law_of_sines_%28simple%29.svg/960px-Law_of_sines_%28simple%29.svg.png",
+"title": "Law of sines: Law_of_sines_(simple).svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"General Form for Cosine: cos x = cos y implies x = 2nπ ± y.": null,
+"General Form for Sine: sin x = sin y implies x = nπ + (-1)^n y.": null
+}
+}

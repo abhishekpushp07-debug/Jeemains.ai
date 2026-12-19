@@ -80,19 +80,38 @@ def _ideas(lst) -> list[str]:
     return out
 
 
+PLAN_GATE_CH = None
+PLAN_DROPPED: list = []
+PLAN_TYPES: dict = {}  # brief -> NCERT fact type (figure ladder b)
+DEPTH_DG: dict = {}  # the chapter's verified kit diagrams + labels (figure ladder a)
+PRESET: dict = {}  # idea -> highlight spec, set at plan time ($0, no pre-flight)
+PLAN_FACTS: dict = {}  # iteration 98: {subtopic key: [uncovered-fact briefs]} for coverage-driven depth
+
+
 def plan(run, secs: dict, names: dict) -> dict:
     run.tag = f"{PRE}-plan"
     heads = "\n".join(f"{k} = NCERT {SEC[k]} {names[k]}: {n} cards" for k, n in ALLOC.items())
+    if PLAN_FACTS:  # root (iteration 98): coverage-driven depth - one card per uncovered-fact brief, nothing else
+        heads += ("\n\nWrite exactly ONE card per brief below, in this order; each card teaches exactly the NCERT fact(s) of its brief "
+                  "(never other ideas):\n" + "\n".join(f"{k}: " + " || ".join(f"{i + 1}) {b}" for i, b in enumerate(v))
+                                                       for k, v in PLAN_FACTS.items() if k in ALLOC))
     body = "\n\n".join(f"[{SEC[k]}] {secs.get(SEC[k], '')[:6000]}" for k in ALLOC)
     prompt = (f"Plan the Wit Cards for {SRC} for JEE Main / Advanced and NEET students. Exactly this many cards per subtopic:\n{heads}\n\n"
               "Each card is ONE distinct idea a top teacher would teach (law, derivation step, standard case, problem method, common "
               "exam situation, limiting case); together they cover every idea of the section in the NCERT text; no two cards overlap; "
               f"never padding. {PLAN_HINT}\n\n"
               f"NCERT text:\n{body}\n\n"
-              + (TF_PLAN() if TEMPLATE_FIRST else 'Reply as minified JSON {"s01":["idea in <= 16 words", ...], ...}.'))
+              + ((__import__("features.witcards.engine.figladder", fromlist=["x"]).prompt(DEPTH_DG)
+                  + '\nReply as minified JSON {"s01":[{"idea":"idea in <= 16 words","fig":"<diagram>:<label>|photo:<thing>|cardface"}, ...], ...}.')
+                 if PLAN_FACTS else TF_PLAN() if TEMPLATE_FIRST else 'Reply as minified JSON {"s01":["idea in <= 16 words", ...], ...}.'))
     r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "You plan revision cards from the NCERT textbook. Reply with JSON only.",
                      prompt, est=0.03, params={"max_tokens": 24000}))  # batch 3: 80 ideas overran 8000 tokens -> truncated JSON, empty plan
     out = {k: _ideas((r or {}).get(k))[: ALLOC[k]] for k in ALLOC}
+    if PLAN_FACTS:  # root (iteration 98): the depth figure ladder - highlight (a, $0) > photo for photo-type facts (b) > card face (c)
+        from . import figladder
+        PRESET.clear()
+        PRESET.update(figladder.apply(out, PLAN_FACTS, PLAN_TYPES, DEPTH_DG, FIGPLAN, r or {}))
+        print("FIGMIX", json.dumps(figladder.LAST_MIX), flush=True)
     miss = [k for k in ALLOC if not out[k]]
     if miss and len(miss) < len(ALLOC) or (miss and len(ALLOC) > 1):  # a truncated / partial reply: plan the missing subtopics alone
         for k in miss:
@@ -103,6 +122,15 @@ def plan(run, secs: dict, names: dict) -> dict:
             rr = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "You plan revision cards from the NCERT textbook. Reply with JSON only.",
                               sub, est=0.01, params={"max_tokens": 12000}))
             out[k] = _ideas((rr or {}).get(k))[: ALLOC[k]]
+    if PLAN_GATE_CH:  # root (iteration 96): depth ideas that restate a live card are dropped BEFORE any drafting money is spent
+        from .unique_gate import plan_gate
+        for k in out:
+            ideas = [x if isinstance(x, dict) else {"title": str(x)} for x in out[k]]
+            ideas = [dict(i, title=i.get("title") or i.get("idea") or str(i), gist=i.get("gist") or "") for i in ideas]
+            keep, drop = plan_gate(PLAN_GATE_CH, ideas)
+            kept = {id(i) for i in keep}
+            out[k] = [x for x, i in zip(out[k], ideas) if id(i) in kept]
+            PLAN_DROPPED.extend(drop)
     if not any(out.values()):
         raise RuntimeError("planner returned no ideas - stopped before drafting (no spend wasted on an empty plan)")
     return out
@@ -122,36 +150,195 @@ def _short(t: str, n: int = 40) -> str:
     return t[: t.rfind(" ", 0, n)].rstrip(" ,;:-")
 
 
+FUNC = set("""the a an of to in for with and or nor but yet so on at by from that which who whom whose is are was were be been being
+as its their his her our your my this these those when if than about above across after against along among around before behind
+below between beyond during into onto over through under upon within without via per because while whereas although though unless
+until has have had do does did can could will would shall should may might must each every both either neither such some any no
+all more most less very not also only how why what where whether""".split())
+ADJ_NOOBJ = set("""dominant recessive high low higher lower greater smaller larger different same main major important key total other
+several many few new certain various specific relative equal similar typical common possible necessary responsible known called
+termed named represent represents produce produces form forms contain contains include includes give gives make makes become
+becomes using use uses show shows require requires describe describes determine determines quantifies quantify measure measures
+maintain maintains result results depend depends involve involves cause causes allow allows provide provides""".split())
+PREP_OPEN = set("in for with at on by during under from to of as within across among between after before through via".split())
+VERBISH = set("""is are was were be has have had can will may must gives makes produces occurs depends means equals becomes shows
+causes leads increases decreases remains regulates stimulates inhibits reduces helps keeps takes binds carries contains forms
+needs uses lies lie stays stay""".split())  # unambiguous verbs only ('control', 'flow' are nouns as often as verbs)
+SUBJ = set("the a an this these those its their it they he she we one each".split())
+
+
+AUXV = set("is are was were be been am has have had do does did can could will would shall should may might must isn't aren't "
+             "doesn't don't can't won't".split())
+VBASE = set("""absorb accelerate act add affect allow alter apply attract balance bind block break bring build carry cause change
+combine compare connect contain control convert correspond cost count cross cut decay decide decrease define depend describe
+destroy determine develop differ diffuse divide double drive drop emit enter equal escape exceed exist expand explain express
+fall feel fill filter find fit fix flow follow form get give go grow halve happen help hold identify impose include increase
+indicate inhibit join keep lead leave lie limit link lose lower make match mean measure meet move multiply need occur offer
+open oppose oscillate overlap own pass pay point possess prevent produce protect provide pull pump push raise reach react
+reduce reflect refract regulate release remain remove repeat replace represent repel require resist rest result return reverse
+rise rotate run satisfy scale secrete see separate set shift show shrink slow solve split spread stay stimulate stop store
+stretch subtract supply support surround swap take tell tend touch transfer transform transport travel treat turn undergo
+use vary yield work contract relax beat fire bond dissolve evaporate condense boil freeze melt heat cool lift drag slide
+roll sink float charge discharge ionise ionize oxidise oxidize donate accept gain shorten lengthen die shine spin vibrate glow
+induce generate resonate interfere diffract polarise polarize emerge appear vanish rejoin collide exert""".split())
+VIRR = set("made gave given took taken became become rose risen fell fallen held kept left lost found led meant ran saw seen shown "
+           "grew grown drove brought built broke split spread set cut put went gone came come got stood began begun".split())
+
+
+def finite_verb(t: str) -> bool:
+    """Iteration 95: does the step contain a finite verb? An auxiliary / modal, an inflected form of a known verb (-s, -es, -ed, -ies,
+    irregular past), or a base form right after a pronoun, modal or plural subject. 'To find…' (an infinitive) is not finite."""
+    w = [x.lower() for x in re.findall(r"[A-Za-z']+", t)]
+    if w and w[0] in VBASE and len(w) >= 2 and not t.strip()[0].isupper() is False:
+        return True  # an imperative step ('Divide by √(A² + B²)') is a whole instruction
+    for i, x in enumerate(w):
+        if (x in AUXV and not (x == "be" and i and w[i - 1] == "to")) or (x in VIRR and (w[i - 1] if i else "") not in ("a", "an", "the", "this", "each", "any", "its", "their", "of")):
+            return True  # 'a given volume' is an adjective
+        stem = next((x[:-k] for k in (3, 2, 1) if len(x) > k + 2 and x[:-k] in VBASE and x[-k:] in ("ies", "es", "s", "ed", "d")), None)
+        if stem is None and x.endswith("ied") and x[:-3] + "y" in VBASE:
+            stem = x[:-3] + "y"
+        if stem is None and x.endswith("ies") and x[:-3] + "y" in VBASE:
+            stem = x[:-3] + "y"
+        prev = w[i - 1] if i else ""
+        if stem and prev not in ("to", "a", "an", "the", "this", "that", "each", "every", "its", "their", "of", "for", "with", "by"):
+            return True  # 'a fixed volume' / 'the reflected ray' are adjectives, not verbs
+        if x in VBASE and prev not in ("to", "the", "a", "an", "of", "for", "in", "on", "at", "by", "with", "its", "their") and (
+                prev in ("they", "we", "you", "i", "it", "both", "all") or (prev.endswith("s") and prev not in AUXV and len(prev) > 3)):
+            return True
+    return False
+
+
+def fragment(t: str) -> bool:
+    """Root (iteration 95): a step is a whole clause - it has a finite verb, or '=' / '→'; it never ends on ':', and a clause-fragment
+    opener ('For a…', 'To find…', 'independent of…') with no main verb fails."""
+    t = t.strip()
+    if not t or t.endswith(":") or _dangling(t):
+        return True
+    opener = re.match(r"(for|to|in|at|with|by|on|from|under|during|independent|outcomes|fails|when|if|as)\b", t, re.I)
+    if finite_verb(t):
+        return False
+    if opener and "," not in t:
+        return True  # 'For the hyperbola y²/a² − x²/b² = 1' introduces a clause that never comes
+    return not re.search(r"[=→⇒∝<>≤≥≈≠]", t)  # a relation is a whole statement
+
+
+def _dangling(t: str) -> bool:
+    """A box step that is not a complete clause (root, iteration 94): it ends on a possessive ('a function's'), an article /
+    preposition / conjunction / auxiliary / determiner, on an adjective or transitive verb with no object ('represent dominant'),
+    or it is a bare prepositional phrase with no verb ('For three events', 'In the human respiratory control system').
+    $0 stop-lists + a last-token heuristic; formulas and symbol endings are whole."""
+    t = t.strip().rstrip(".;,")
+    toks = t.split()
+    mathy = bool(re.search(r"[=+\-−×/<>≤≥]", t)) or bool(re.search(r"\d\s+to\s+[a-z]$", t))  # 'from 0 to a' - a is a limit
+    if len(toks) >= 2 and re.fullmatch(r"[A-Za-z]+", toks[-1]) and toks[-1].lower() in FUNC and not (len(toks[-1]) == 1 and mathy):
+        return True  # ends on a function word even inside a formula sentence ('logb a = x is the exponent to')
+    if "=" in t or "→" in t or re.search(r"[\]\)⁰¹²³⁴⁵⁶⁷⁸⁹⁻]\s*$", t):
+        return False  # a formula ('[L] = [M L² T⁻² A⁻²]') is whole, not a cut clause
+    if not toks:
+        return False
+    if re.match(r"(even though|even if|although|though|whereas|while|because|since|unless|whether|if|when|which|that|followed|following|"
+                r"leading|resulting|thereby|whose|whom)\b", t, re.I) and len(toks) >= 3 and "," not in t:
+        return True  # a subordinate clause standing alone ('Even though oxygen is vital for survival')
+    if re.search(r"[A-Za-z]{2,}['’]s?$", toks[-1]) and len(toks) >= 2:  # "function's" (A' / 'Not A' is a prime or a quote)
+        return True  # possessive with nothing after it
+    last = re.sub(r"[^\w′'’-]+$", "", toks[-1])
+    if not re.fullmatch(r"[A-Za-z]+", last or "x"):
+        return False  # it ends on a symbol, number or Greek letter ('Rule of -1', 'α, β, and γ'), not a function word
+    words = [w.lower() for w in re.findall(r"[A-Za-z]+", t)]
+    if words and words[-1] in FUNC and len(words) >= 2 and not (len(words[-1]) == 1 and mathy):  # 't = a' is a variable
+        return True
+    if len(words) >= 3 and words[-2] == "only" and words[-3] in ("was", "is", "are", "were", "be"):
+        return True  # 'Newlands' Law of Octaves was only valid' - stops before 'up to calcium'
+    if len(words) >= 3 and words[-1] in ADJ_NOOBJ and not toks[-1][:1].isupper() and words[-2] not in {"the", "a", "an", "this", "its", "their"} and words[-2] not in {"is", "are", "was", "were", "be", "becomes", "become", "remains",
+                                                                          "remain", "stays", "stay", "not", "equally"}:
+        return True  # 'represent dominant' (no object); 'rates are equal' is a complete predicate
+    if (len(words) >= 3 and words[0] in PREP_OPEN and ":" not in t and "," not in t
+            and not any(w in VERBISH or (w.endswith("ed") and len(w) > 4) for w in words[1:])
+            and not any(w in SUBJ for w in words[2:])):
+        return True  # a bare prepositional phrase: no verb and no second subject after the opening phrase
+    return False
+
+
+def _balanced(t: str) -> bool:
+    """Root (iteration 93): a box never shows '(1' cut at a comma - brackets must pair."""
+    depth = {"(": 0, "[": 0, "{": 0}
+    for ch_ in t:
+        if ch_ in "([{":
+            depth[ch_] += 1
+        elif ch_ in ")]}":
+            k = {")": "(", "]": "[", "}": "{"}[ch_]
+            depth[k] -= 1
+            if depth[k] < 0:
+                return False
+    if any(depth.values()):
+        return False
+    bare = re.sub(r"(?<=[A-Za-z])['’](?=[A-Za-z])|(?<=s)['’](?=\s|$)", "", t)  # "blood's", "cells'" are possessives, not quotes
+    ok = lambda x: x.count("'") % 2 == 0 and x.count("’") % 2 == 0 and x.count('"') % 2 == 0 and x.count("“") == x.count("”")  # noqa: E731
+    return ok(bare) or ok(re.sub(r"(?<=\b[A-Za-z])['’]+", "", bare))  # or the odd one is a prime: A', f'(x)
+
+
 def _fit(t: str, n: int = 40) -> str:
     """Self-audit (iteration 89): a concept-figure step is a COMPLETE clause that fits, never a sentence cut mid-thought;
     the first clause (split at , ; : — so because when which) of 3..n characters, else '' (the step is left out)."""
     t = re.sub(r"\s+", " ", _plain(t)).strip().rstrip(".;,")
-    if len(t) <= n and "…" not in t:
+    if len(t) <= n and "…" not in t and _balanced(t):
         return t
     for part in re.split(r"\s*[,;:—]\s*|\s+(?=(?:so|because|when|which|while|but|since)\s)", t):
         part = part.strip().rstrip(".;,")
-        if 3 <= len(part) <= n and "…" not in part and len(part.split()) >= 3 and not re.match(
-                r"(if|when|because|so|which|while|since|but|and|or|despite|however|although|though|thus|hence|therefore|this|these|that|it)\b", part, re.I):
+        if 3 <= len(part) <= n and "…" not in part and len(part.split()) >= 3 and _balanced(part) and not _dangling(part) and not re.match(
+                r"(if|when|because|so|which|while|since|but|and|or|despite|however|although|though|thus|hence|therefore|this|these|that|it|"
+                r"is|are|was|were|has|have|had|can|will|would|may|must|represents|means|gives|shows|becomes|remains|states|depends|occurs|refers)\b", part, re.I):
             return part  # a main clause, never a dangling "If the masses are moved"
     return ""
+
+
+SUP = dict(zip("0123456789+-=()abcdefghijklmnoprstuvwxyzABDEGHIJKLMNOPRTUVWβγδθφχ", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂᵝᵞᵟᶿᵠᵡ"))
+SUB = dict(zip("0123456789+-=()aehijklmnoprstuvxβγρφχ", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵦᵧᵨᵩᵪ"))
+
+
+def scripts(t: str) -> str:
+    """Iteration 93: plain-text powers / indices in a box become Unicode ('e^x' → 'eˣ', 'θ_β' → 'θᵦ', 'e⁻^(kt)' → 'e⁻ᵏᵗ');
+    left untouched when a character has no Unicode script form (the gate then rejects the box rather than show a caret)."""
+    def conv(m, table):
+        body = m.group(1) or m.group(2)
+        return "".join(table[ch] for ch in body) if all(ch in table for ch in body) else m.group(0)
+    t = re.sub(r"\^\(([^()]{1,8})\)|\^([A-Za-z0-9βγδθφχ+-])", lambda m: conv(m, SUP), t)
+    return re.sub(r"_\{([^{}]{1,6})\}|_([A-Za-z0-9βγρφχ])", lambda m: conv(m, SUB), t)
+
+
+def _weak99(t: str) -> bool:
+    from .textgate99 import _weak  # root (iteration 99): no editor's aside / anaphoric fragment in a figure box
+    return _weak(t)
 
 
 def concept_figure(c: dict) -> dict:
     """The structured fallback (fix pocket rule 4): key quantities / steps of the card, never a copy of its core and never '…':
     the idea, its equation, the condition it needs, and the check. Allowed for genuinely non-visual ideas only (<= 5 % of a chapter)."""
-    ttl = re.sub(r"\(.*?\)", "", c.get("title") or "")
-    steps = [_fit(ttl, 36) or re.sub(r"(\s+(and|the|of|for|in|a|an|to|with|on|at|by))+$", "", _short(ttl, 36), flags=re.I)]  # "The Simple Pendulum: Definition and Period" -> "The Simple Pendulum"
+    ttl = re.sub(r"\s+\(([^()]*)\)", lambda m: "" if re.fullmatch(r"[A-Z]{2,6}s?", m.group(1)) or re.search(r"[a-z]{3,}", m.group(1)) else m.group(0),
+                 c.get("title") or "")  # iteration 99: only an aside '(ICSI)' / '(in NCERT)' goes; 'k(AB) = (kA)B', 'P(E|F)' are notation and stay
+    ttl = scripts(re.sub(r"\s+", " ", _plain(ttl)).strip().rstrip(".;,"))
+    head = next((h.strip() for h in [ttl] + re.split(r":| - | – |\(", ttl) if 3 <= len(h.strip()) <= 60 and _balanced(h.strip())), "")
+    steps = [head or _fit(ttl, 60)]  # root (iteration 93): the whole title or a whole clause of it, never cut mid-phrase  # "The Simple Pendulum: Definition and Period" -> "The Simple Pendulum"
     if c.get("formula"):
         from .texfix import tex_to_unicode
         f = re.sub(r"\s+", " ", tex_to_unicode("$" + c["formula"] + "$")).strip()  # Unicode, never raw LaTeX (root, iteration 88)
-        steps.append(f if len(f) <= 40 else "")  # a formula is shown whole or not at all (never cut mid-expression)
+        steps.append(f if len(f) <= 60 and not re.search(r"[₊₋][ₐₑₒₓₔₕₖₗₘₙₚₛₜ]|[\\^_{}]|\bint(?=d[a-zθ](?![a-z])|[a-z]\()|dxint", f) else "")  # iteration 93: 'x₁₊ₓ₂' is a garbled sub-script, never shown  # a formula is shown whole or not at all (never cut mid-expression)
     lim = re.split(r"(?<=[.!?])\s+", _plain(c.get("core") or "").strip())[-1]  # the core's limit / condition sentence, shortened
-    steps.append(_fit(re.sub(r"^(this|it|the rule|the law)\s+", "", lim, flags=re.I), 40))
-    chk = re.search(r"check:?\s*(.*)", c.get("example") or "", re.I)
-    if chk:
-        steps.append(("Check: " + _fit(chk.group(1), 33)) if _fit(chk.group(1), 33) else "")  # "Check: " + 33 <= 40
-    steps = [x for x in dict.fromkeys(steps) if 3 <= len(x) <= 40 and "…" not in x and "..." not in x][:5]  # the flow rule, by construction
-    return {"family": "flow", "steps": steps if len(steps) >= 2 else steps + [_fit(c.get("gist") or "", 40) or _short(c.get("gist") or "", 40)]}
+    if not re.match(r"^(this|these|it|its|such|that|those|they)\b", lim.strip(), re.I):  # iteration 99: an anaphoric sentence is skipped, never cut to 'law explains ...'
+        steps.append(_fit(re.sub(r"^(the rule|the law)\s+", "", lim, flags=re.I), 60))
+    # root (iteration 93): no "Check: …" editor line in a figure; boxes hold whole, bracket-balanced phrases only
+    steps = [x for i, x in enumerate(dict.fromkeys(steps)) if x and 3 <= len(x) <= 60 and not _dangling(x) and "…" not in x and "..." not in x and _balanced(x)
+             and not x.lower().startswith("check") and not (i and _weak99(x))][:5]
+    g = _fit(c.get("gist") or "", 60)
+    if len(steps) < 2 and g and g not in steps and not _dangling(g) and _balanced(g):
+        steps.append(g)
+    if len(steps) < 2:  # iteration 93: else a whole clause of any core sentence (never a cut one)
+        for sent in re.split(r"(?<=[.!?])\s+", _plain(c.get("core") or "").strip()):
+            x = _fit(sent, 60)
+            if x and x not in steps and 3 <= len(x) <= 60 and not _dangling(x) and _balanced(x) and "…" not in x:
+                steps.append(x)
+                break
+    return {"family": "flow", "steps": steps}  # fewer than 2 whole steps fails the min-elements gate (never padded with an empty box)
 
 
 RESPEC_EXTRA: dict = {}  # Phase 62: the rollout sets a lower Gemini thinking level for re-specs
@@ -188,6 +375,42 @@ def _tf_line(idea: str) -> str:
     return f"  [figure: the {f} template]" if f in kit.FAMILIES else "  [figure: null]"
 
 
+def align_examples(run, cards: list, log: dict):
+    """Root (first-pass gap, chemistry batch 1): drafters ignored the judged spec's numbers, so the per-card judge failed the
+    figure ("card example uses −890, diagram −150"). Every template card whose figure numbers are missing from its text gets its
+    worked example (and gist / trap when they carry numbers) rewritten ON the figure's values - one cheap batched text call per 8
+    cards, guarded by the rewrite gate; verify then re-solves the new example. A card that still disagrees keeps its old text."""
+    from . import figgate as FG
+    from .text2 import bad_rewrite
+    todo = [c for c in cards if isinstance(c.get("figure"), dict) and c["figure"].get("family") in kit.FAMILIES
+            and c["figure"].get("family") not in ("flow", "cycle", "tree", "timeline") and FG.number_problems(c, c["figure"])]
+    fixed = 0
+    for k in range(0, len(todo), 8):
+        part = todo[k:k + 8]
+        brief = "\n\n".join(f"#{n}\ntitle: {c.get('title')}\ngist: {c.get('gist')}\nexample: {c.get('example')}\ntrap: {c.get('trap')}\n"
+                             f"figure spec (the drawn values): {json.dumps(c['figure'], ensure_ascii=False)}" for n, c in enumerate(part))
+        r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "Reply with JSON only.",
+                         "Each revision card below has a figure drawn from the given spec. Rewrite the card's worked EXAMPLE so that it "
+                         "uses exactly the figure's values (same numbers, same species / objects, same answer the figure shows), with "
+                         "correct arithmetic, keeping its teaching point and length. Change gist or trap only if they quote numbers that "
+                         "contradict the figure. Keep Unicode sub/superscripts, × 10⁻ⁿ exponents and the card's style.\n\n" + brief +
+                         '\n\nReply {"cards": [{"n": 0, "example": "...", "gist": "... (only if changed)", "trap": "... (only if changed)"}]}',
+                         est=0.004, params={"max_tokens": 8000}))
+        for x in (r or {}).get("cards") or []:
+            if not (isinstance(x, dict) and isinstance(x.get("n"), int) and 0 <= x["n"] < len(part)):
+                continue
+            c = part[x["n"]]
+            new = dict(c)
+            for f in ("example", "gist", "trap"):
+                if isinstance(x.get(f), str) and x[f].strip() and not bad_rewrite(c.get(f) or "", x[f]):
+                    new[f] = x[f].strip()
+            if len(FG.number_problems(new, new["figure"])) < len(FG.number_problems(c, c["figure"])):
+                c.update({f: new[f] for f in ("example", "gist", "trap")})
+                fixed += 1
+    log.setdefault("aligned_examples", {})["fixed"] = fixed
+    log["aligned_examples"]["checked"] = len(todo)
+
+
 def kit_doc_for(fam: str | None) -> str:
     """Lever 3 (shorter re-spec): the Kit header + the old spec's own family only, not the whole Kit documentation."""
     lines = KIT_DOC.split("\n")
@@ -202,7 +425,7 @@ def kit_doc_for(fam: str | None) -> str:
 
 
 FIG_FAMILIES: tuple = ()  # Phase 62: the chapter's own picture families (rollout), offered to every re-spec
-TEXT_FAMILIES = ("flow", "compare", "tree", "venn", "cycle", "timeline")
+TEXT_FAMILIES = ("flow", "compare", "tree", "venn", "cycle", "timeline", "cardface")
 TEXT_CAP = None  # Phase 62 (root): max share of text-structured figures in a chapter (0.05 visual, 0.25 non-visual)
 
 
@@ -288,8 +511,7 @@ def rules(c: dict, notes: str) -> list[str]:
     w = len((c.get("core") or "").split())
     if not 85 <= w <= 125:
         p.append(f"core {w} words (90-120)")
-    if c.get("example") and not re.search(r"\bcheck\b", c["example"], re.I):
-        p.append("example has no Check: line")
+    # root (iteration 98): examples carry no "Check: ..." line any more (the rule that demanded one is retired)
     if c.get("formula") and ("=" not in c["formula"] and not re.search(r"\\(le|ge|leq|geq|approx|propto)|[<>]", c["formula"])):
         p.append("formula is not an equation")
     bare = re.sub(r"\\(text|mathrm|rm|operatorname)\{[^}]*\}|_\{[^}]*\}|\\[A-Za-z]+", "", c.get("formula") or "")
@@ -322,14 +544,18 @@ def main(dry: bool, lean: bool = False, measure: str | None = None, bucket: str 
     r1 = json.load(open("/app/memory/product/phase61/bakeoff/bakeoff.json"))
     exemplars = [r1["models"]["sonnet"]["cards"][i]["card"] for i in (1, 7, 9)]
     ideas = plan(run, secs, names)
+    import hashlib
+    # fact-driven depth: the caches below belong to THIS plan only; breadth keeps its legacy names so in-flight checkpoints still resume
+    PKEY = ("." + hashlib.sha1(json.dumps(ideas, sort_keys=True, default=str).encode()).hexdigest()[:10]) if PLAN_FACTS else ""
     if TEMPLATE_FIRST:  # root (CTO): capability pre-flight - every template idea drawn for its own case and judged BEFORE drafting
         from . import capflight
-        cpath = OUT + ".capflight.json"
+        cpath = f"{OUT}{PKEY}.capflight.json"  # a new plan never reuses another plan's pre-flight
         try:
             cres = json.load(open(cpath))
         except (OSError, ValueError):
             run.tag = f"{PRE}-capflight"
-            cres = capflight.capability(run, ideas, FIGPLAN, doc_for)
+            cres = capflight.capability(run, {k: [i for i in v if i not in PRESET] for k, v in ideas.items()}, FIGPLAN, doc_for)
+            cres["specs"] = {**(cres.get("specs") or {}), **PRESET}  # highlight variants: the verified spec + callout, no pre-flight spend
             cres["figplan"] = dict(FIGPLAN)
             capflight.save(cpath, cres)
         FIGPLAN.update(cres.get("figplan") or {})
@@ -344,7 +570,7 @@ def main(dry: bool, lean: bool = False, measure: str | None = None, bucket: str 
     log = {"plan": ideas, "batches": [], "dropped": [], "flags": 0, "rewrites": 0, "redrafted": 0, "field_fixes": 0, "lean": lean}
     cards: list[dict] = []
     import os
-    ck = {k: f"{OUT}.{k}.ckpt.json" for k in ("drafts", "verified")}  # WASTE GUARD (root): a restart never re-pays a finished stage
+    ck = {k: f"{OUT}{PKEY}.{k}.ckpt.json" for k in ("drafts", "verified")}  # WASTE GUARD (root): a restart never re-pays a finished stage
     stage = "verified" if os.path.exists(ck["verified"]) else ("drafts" if os.path.exists(ck["drafts"]) else None)
     if stage:
         saved = json.load(open(ck[stage]))
@@ -444,6 +670,7 @@ def main(dry: bool, lean: bool = False, measure: str | None = None, bucket: str 
         apply_overrides(cards, log)
         for c in cards:
             c["ncert"] = tags[SEC[c["_sub"]]]
+        align_examples(run, cards, log)  # the worked example is written on the judged figure's own numbers (before verify)
         # fix 2: the VERIFY pass on every card (re-solve, arbitrate, re-verify, else drop); then the script rules once more
         cards = V.verify_all(run, cards, log, pre, batch=6 if lean else 8, single_retry=not lean)  # 6: no truncated replies
         if lean:  # root's quality governor: Haiku spot-checks 15 %; > 1 real error -> full Haiku check of the chapter
@@ -482,11 +709,31 @@ def photo_pass(run, cards: list, bad: list, used: set, log: dict):
     file title must contain the thing; the vision judge on the top 2 only), unique per card; otherwise the concept figure."""
     want = [(c, str(c.get("_plan_fig", ""))[6:] or None) for c, _ in bad]
     want += [(c, str(c["_plan_fig"])[6:]) for c in cards if str(c.get("_plan_fig", "")).startswith("photo:") and all(c is not b for b, _ in bad)]
+    # owner (17 Dec): web images before text boxes — ideas planned "web:" or "concept" (no exact code drawing) try the web lane too
+    want += [(c, None) for c in cards if str(c.get("_plan_fig", "")).startswith(("web:", "concept")) and all(c is not b for b, _ in want)]
     pages = {d["figure"].get("source_url") for d in db()["witcards"].find({"figure.source_url": {"$exists": True}}, {"figure.source_url": 1})}
     log["photos"] = []
+    from . import webimg as WI
     for c, thing in want:
         got = False
-        if thing:
+        try:  # (b) the best vision-checked web image for the card's own title / section / keywords
+            subj = WI.subject_of(CH)
+            x = WI.find(run, subj, f"{c['title']}. {c.get('gist') or ''}", WI.queries(c["title"], str(c.get("ncert") or ""), str(c.get("core") or "")[:200], thing or "", subj))
+            raw = x and x["page"] not in pages and (run.fetch(x["big"], binary=True) or run.fetch(x["small"], binary=True))
+            if raw:
+                k, _ = F.store(CH.split("-", 3)[-1][:12], raw)
+                if FIG_PREFIX + k not in used and k not in used:
+                    c["_fig"] = {"key": k, "kind": "free", "source": x["source"], "credit": f"{x['author']} · {x['licence']}", "licence": x["licence"],
+                                 "author": x["author"], "source_url": x["page"], "family": "photo", "lane": "webimg"}
+                    c["figure"], c["_concept"], got = {"family": "photo"}, False, True
+                    used.add(FIG_PREFIX + k)
+                    pages.add(x["page"])
+                    log["photos"].append([c["title"], x["title"][:60], x["source"]])
+        except CapReached:
+            raise
+        except Exception:  # noqa: BLE001 -- a source unreachable: the next lane
+            pass
+        if thing and not got:
             ks = [w for w in re.sub(r"[^A-Za-z ]", " ", thing).lower().split() if len(w) >= 4]
             try:
                 cands = [x for x in F.commons_multi(run, thing, c["title"]) if x["page"] not in pages and any(k[:5] in x["title"].lower() for k in ks)][:2]
@@ -513,6 +760,23 @@ def photo_pass(run, cards: list, bad: list, used: set, log: dict):
             if c.get("_fig", {}).get("family") not in TEXT_FAMILIES:
                 c.pop("_fig", None)
                 _store_fig(c, concept_figure(c), used, False)
+
+
+_PV: dict = {}
+
+
+def _verified(c: dict) -> bool:
+    """True when the card's figure is, value for value, a spec the capability pre-flight already judged (code gates re-run here)."""
+    import json as _j
+    import os as _o
+    path = OUT + ".capflight.json"
+    if path not in _PV:
+        sp = (_j.load(open(path)).get("specs") or {}) if _o.path.exists(path) else {}
+        norm = lambda d: _j.dumps({k: v for k, v in d.items() if k not in ("caption", "note", "seed")}, sort_keys=True)  # noqa: E731
+        _PV[path] = ({norm(v) for v in sp.values()}, norm)
+    seen, norm = _PV[path]
+    f = c.get("figure") or {}
+    return bool(f) and not c.get("_concept") and norm(f) in seen and not kit.card_figure_problems(c)
 
 
 def _store_fig(c: dict, spec: dict, used: set, dry: bool) -> bool:
@@ -617,7 +881,10 @@ def publish(run, cards, log, dry, lean: bool = False, measure: bool = False):
             bad.append((c, "needs a diagram of the card's own set-up"))
             continue
         run.tag = ("p61-measure" if measure else "p61-gold") + "-vision"
-        ok, why = F.judge_kit(run, c, url(c))
+        if _verified(c):  # lever 2 (root, 18 Dec): the exact spec the preflight judge passed, its numbers in this card -> not judged twice
+            ok, why = True, "preflight-verified spec (same family and values; code gates pass)"
+        else:
+            ok, why = F.judge_kit(run, c, url(c))
         log["vision"].append({"title": c["title"], "key": c["_fig"]["key"], "pass": ok, "why": why, "round": 1})
         c["_fp"] = bool(ok and not c.get("_concept") and c.get("_plan_fig") in kit.FAMILIES and (c.get("figure") or {}).get("family") == c.get("_plan_fig"))
         if not ok:  # a concept (text) figure is re-specified too: every card deserves its own picture
@@ -670,7 +937,8 @@ def publish(run, cards, log, dry, lean: bool = False, measure: bool = False):
         print("measure:", len(cards), "cards | spent", round(run.spent(), 4))
         return
     if ID_PREFIX:
-        top = max([int(m.group(1)) for d in db()["witcards"].find({"chapter_id": CH}, {"id": 1})
+        # prefix-wide, not per chapter: Sets and Statistics share 'wc-math11-s' and must never reuse an id
+        top = max([int(m.group(1)) for d in db()["witcards"].find({"id": {"$regex": f"^{re.escape(ID_PREFIX)}-v3-"}}, {"id": 1})
                    for m in [re.search(r"-v3-(\d+)$", d["id"])] if m] or [0]) if APPEND else 0
         for n, c in enumerate(cards, top + 1):
             c["_id"], c["_aliases"] = f"{ID_PREFIX}-v3-{n:03d}", []

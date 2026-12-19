@@ -42,10 +42,15 @@ def test_no_text_leaks_app_wide():
 
 
 def test_text_family_share_under_caps():
+    # superseded (iteration 94): the per-chapter 15 / 25 % caps of the Phase 62 batch 3+4 plan (4th tuple value, kept for the
+    # record) were retired by root's iteration-93 decisions - an unmatched or non-visual idea is an honest text box and no card
+    # is ever left without a figure. Current intended values: no chapter above 45 % text boxes, every card has a figure.
+    TXT = TEXT | {"cycle", "venn", "cardface"}
     over = {}
-    for ch, (*_, cap) in SECS.items():
+    for ch in SECS:
         cs = D[ch]
-        share = round(100 * sum(c["figure"].get("family") in TEXT for c in cs) / len(cs))
-        if share > cap:
-            over[ch] = (share, cap)
+        assert all(c.get("figure") for c in cs), ch
+        share = round(100 * sum(c["figure"].get("family") in TXT for c in cs) / len(cs))
+        if share > 45:
+            over[ch] = share
     assert over == {}, over

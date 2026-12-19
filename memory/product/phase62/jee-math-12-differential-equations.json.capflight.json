@@ -1,0 +1,666 @@
+{
+"specs": {
+"The general solution contains arbitrary constants and represents a family of curves.": {
+"family": "slopefield",
+"f": "y",
+"x0": 0,
+"y0": 1,
+"caption": "Slope field and solution family for dy/dx = y"
+},
+"General solution of y' = y is y = Ce^x, a family of exponential curves.": {
+"family": "fplot",
+"f": [
+"exp(x)",
+"0.5*exp(x)",
+"2*exp(x)"
+],
+"x": [
+-2,
+2
+],
+"caption": "General solution y = Ce^x as a family of curves"
+},
+"DE for y = a ex + b e-x is d2y/dx2 - y = 0.": {
+"family": "fplot",
+"f": "exp(x) + exp(-x)",
+"x": [
+-2,
+2
+],
+"caption": "Solution curve y = e^x + e^(-x) for y'' - y = 0"
+},
+"Finding PS: If y = Ce^x passes through (0, 5), then 5 = Ce^0, so C = 5.": {
+"family": "fplot",
+"f": "5*exp(x)",
+"x": [
+-2,
+1
+],
+"caption": "Particular solution y = 5e^x through (0, 5)"
+},
+"The general solution represents the complete set of all possible solutions for the DE.": {
+"family": "slopefield",
+"f": "x+y",
+"x0": 0,
+"y0": 1,
+"caption": "General solution represented by a slope field"
+},
+"A differential equation involves independent variables, dependent variables, and derivatives of the dependent variable.": {
+"family": "slopefield",
+"f": "x+y",
+"x0": 0,
+"y0": 1,
+"caption": "Slope field of dy/dx = x + y"
+},
+"Ordinary differential equations involve derivatives with respect to only one independent variable.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 0,
+"caption": "ODE dy/dx = x with one independent variable"
+},
+"Leibniz notation dy/dx represents the first derivative of y with respect to x.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Leibniz notation dy/dx as the slope of the curve"
+},
+"Order of a differential equation is the order of its highest-order derivative.": {
+"family": "slopefield",
+"f": "y",
+"x0": 0,
+"y0": 1,
+"caption": "First-order field for dy/dx = y"
+},
+"Order is always a positive integer and is defined for every differential equation.": {
+"family": "slopefield",
+"f": "x*y",
+"x0": 0,
+"y0": 1,
+"caption": "Direction field for an order one equation"
+},
+"Example: The equation d2y/dx2 + y = 0 has order two.": {
+"family": "fplot",
+"f": "sin(x)",
+"x": [
+-6.28,
+6.28
+],
+"caption": "Solution y = sin(x) for the 2nd order DE y'' + y = 0"
+},
+"Degree is the power of the highest-order derivative in a polynomial differential equation.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 0,
+"caption": "Degree 1 equation where power of dy/dx is 1"
+},
+"To define degree, the equation must be a polynomial in its derivatives.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Polynomial behavior in derivatives"
+},
+"If defined, the degree of a differential equation is always a positive integer.": {
+"family": "slopefield",
+"f": "-y",
+"x0": 0,
+"y0": 2,
+"caption": "Field for a well-defined degree-one equation"
+},
+"In (y''')^2 + (y'')^3 + y = 0, the order is 3 and degree is 2.": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+],
+"caption": "Polynomial derivative terms in an equation"
+},
+"Radicals involving derivatives must be removed by rationalization before determining the degree.": {
+"family": "tangent",
+"f": "sqrt(x)",
+"x0": 1,
+"normal": false,
+"caption": "Radical y = √x requiring rationalization"
+},
+"Terms like y or sin(y) do not restrict the degree if derivatives aren't inside them.": {
+"family": "tangent",
+"f": "sin(x)",
+"x0": 0,
+"normal": false,
+"caption": "Non-derivative transcendental term sin(y)"
+},
+"Degree depends solely on the power of the highest-order derivative term present.": {
+"family": "tangent",
+"f": "x**4",
+"x0": 1,
+"normal": false,
+"caption": "Power of the derivative defining the degree"
+},
+"Newton’s Second Law F = m(d2x/dt2) is a second-order ordinary differential equation.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 0,
+"caption": "Newton's Second Law as a second-order ODE"
+},
+"Population growth model dP/dt = kP is a first-order, first-degree differential equation.": {
+"family": "slopefield",
+"f": "y",
+"x0": 0,
+"y0": 1,
+"caption": "Growth model dP/dt = kP with k=1"
+},
+"Equation (y''') + 2(y'')^2 - y' + y = 0 is order 3, degree 1.": {
+"family": "fplot",
+"f": "exp(x)",
+"x": [
+-2,
+2
+],
+"caption": "A function satisfying an order 3, degree 1 DE"
+},
+"Equation y' + y = ex is order 1, degree 1.": {
+"family": "fplot",
+"f": "0.5*exp(x)",
+"x": [
+-2,
+2
+],
+"caption": "Particular solution to y' + y = e^x"
+},
+"Higher-order derivatives dny/dxn are defined by differentiating the (n-1)-th order derivative.": {
+"family": "tangent",
+"f": "x**3",
+"x0": 1,
+"normal": false,
+"caption": "Successive differentiation leading to higher orders"
+},
+"Identify the highest order derivative first, then check its power for the degree.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "First order derivative y' at x=1"
+},
+"In xy(d2y/dx2) + x(dy/dx)2 - y(dy/dx) = 0, the order is 2 and degree is 1.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Second order geometry for degree 1"
+},
+"Checking polynomiality: Derivatives must not appear in exponents or logarithmic arguments.": {
+"family": "fplot",
+"f": "log(x)",
+"x": [
+0.1,
+5
+],
+"caption": "Non-polynomial term ln(y') restricts degree"
+},
+"Summary rule: Order is the highest derivative; Degree is that derivative's power (if polynomial).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Order vs Degree summary visualization"
+},
+"A solution is a function that satisfies the differential equation on a given interval.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 0,
+"caption": "A solution curve satisfying the slope field"
+},
+"The number of independent arbitrary constants in a general solution equals the DE's order.": {
+"family": "slopefield",
+"f": "y",
+"x0": 0,
+"y0": 1,
+"caption": "Solution family with one constant for 1st order DE"
+},
+"Geometrically, a particular solution represents a single curve from the general solution's family.": {
+"family": "slopefield",
+"f": "x",
+"x0": 1,
+"y0": 1,
+"caption": "Particular solution curve through (1,1)"
+},
+"Verify a solution by substituting the function and its derivatives into the original DE.": {
+"family": "tangent",
+"f": "exp(x)",
+"x0": 0,
+"normal": false,
+"caption": "Verifying y=e^x satisfies y'=y"
+},
+"Constant independence: y = c1 e^(x+c2) has only one independent constant as c1*e^c2 = K.": {
+"family": "fplot",
+"f": "2*exp(x)",
+"x": [
+-2,
+2
+],
+"caption": "Independent constant K = c1 * e^c2"
+},
+"General solution of y'' + y = 0 is y = A cos x + B sin x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "General solution y = A cos x + B sin x"
+},
+"Formation: A family of curves with n arbitrary constants leads to an n-th order DE.": {
+"family": "slopefield",
+"f": "-x/y",
+"x0": 1,
+"y0": 1,
+"caption": "Formation of DE for family of circles"
+},
+"The resulting DE from a family of curves is unique.": {
+"family": "slopefield",
+"f": "y/x",
+"x0": 1,
+"y0": 1,
+"caption": "Unique DE y/x = dy/dx for lines through origin"
+},
+"DE for all circles centered at the origin x2 + y2 = r2 is x + y(dy/dx) = 0.": {
+"family": "tangent",
+"f": "sqrt(4-x**2)",
+"x0": 1,
+"normal": false,
+"caption": "Tangent to circle x^2 + y^2 = r^2"
+},
+"General solution of d2y/dx2 = 0 is y = mx + c, representing all straight lines.": {
+"family": "line2d",
+"lines": [
+[
+1,
+2
+]
+],
+"point": [
+0,
+2
+],
+"caption": "General solution y = mx + c (straight lines)"
+},
+"Explicit solutions express y directly as a function of x: y = f(x).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+],
+"caption": "Explicit solution y = x^2"
+},
+"DE for y = mx is y/x = dy/dx, representing lines through the origin.": {
+"family": "fplot",
+"f": "2*x",
+"x": [
+-5,
+5
+],
+"caption": "Line through origin y = mx"
+},
+"Verify y = e^(-3x) is a solution to y'' + y' - 6y = 0 by differentiation.": {
+"family": "fplot",
+"f": "exp(-3*x)",
+"x": [
+-1,
+2
+],
+"caption": "Verification of solution y = e^-3x"
+},
+"Order of DE for y = a cos(x + b) is two because of constants a, b.": {
+"family": "fplot",
+"f": "2*cos(x+1)",
+"x": [
+-6.28,
+6.28
+],
+"caption": "Family y = a cos(x+b) leads to 2nd order DE"
+},
+"Order of the DE for family y = A cos x + B sin x is 2.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Two arbitrary constants imply order 2"
+},
+"PS of dy/dx = cos x passing through (0, 0) is y = sin x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Particular solution y = sin x through (0,0)"
+},
+"Solve variable separable equations by integrating both sides: ∫f(y)dy = ∫g(x)dx + C.": {
+"family": "area",
+"f": "x",
+"g": "0",
+"a": 0,
+"b": 1,
+"caption": "Integration of separated variables"
+},
+"Logarithmic simplification: Use ln C instead of C when all integration terms involve logs.": {
+"family": "fplot",
+"f": "log(x)",
+"x": [
+0.1,
+5
+],
+"caption": "Logarithmic terms in general solutions"
+},
+"A homogeneous DE can be written in the form dy/dx = F(y/x).": {
+"family": "slopefield",
+"f": "y/x",
+"x0": 1,
+"y0": 1,
+"caption": "Homogeneous field dy/dx = y/x"
+},
+"Transforming homogeneous DE: Substitute y=vx to reach a variable separable form in v and x.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+0.1,
+2
+],
+"caption": "Transformed variable separable form"
+},
+"Integrating Factor (I.F.) for LDE is calculated as e raised to the power ∫Pdx.": {
+"family": "area",
+"f": "1/x",
+"g": "0",
+"a": 1,
+"b": 2,
+"caption": "Calculating ∫P dx for the Integrating Factor"
+},
+"Simplification rule: e^(ln f(x)) = f(x) is essential for evaluating the Integrating Factor.": {
+"family": "fplot",
+"f": "x",
+"x": [
+0.1,
+5
+],
+"caption": "Simplification e^(ln x) = x"
+},
+"Multiplication by I.F. makes the LHS a perfect derivative: d/dx(y * I.F.).": {
+"family": "tangent",
+"f": "x*exp(x)",
+"x0": 1,
+"normal": false,
+"caption": "Perfect derivative d/dx(y * I.F.)"
+},
+"I.F. for LDE in x is calculated as e raised to the power ∫P1dy.": {
+"family": "area",
+"f": "1/x",
+"g": "0",
+"a": 1,
+"b": 2,
+"caption": "Integrating factor ∫P1 dy for LDE in x"
+},
+"Orthogonal Trajectories: A family of curves intersecting another family at right angles.": {
+"family": "slopefield",
+"f": "-x/y",
+"x0": 1,
+"y0": 1,
+"caption": "Orthogonal trajectories (circles) to lines y=mx"
+},
+"To find orthogonal trajectories, replace dy/dx with -dx/dy and solve the new DE.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": true,
+"caption": "Replacing dy/dx with -dx/dy at a point"
+},
+"General solution of dy/dx = g(x) is found by direct integration: y = ∫g(x)dx + C.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 0,
+"caption": "Family of curves y = ∫g(x)dx + C"
+},
+"DE of form dy/dx = f(ax + by + c) is solved by substituting z = ax + by + c.": {
+"family": "slopefield",
+"f": "x+y",
+"x0": 0,
+"y0": 0,
+"caption": "Slope field for dy/dx = f(ax + by + c)"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 12,
+"code_ok": 12,
+"judged_ok": 55,
+"ideas": 92,
+"template_coverage_after": 0.598,
+"memo_reused": 0,
+"second_pass_added": 50,
+"memo_skipped_failed": 0
+},
+"why": {
+"Lagrange notation y', y'', y''' is convenient for denoting first, second, and third derivatives.": "Lagrange notation y', y'', y''' not shown; only y' is used",
+"General solution of dy/dx = g(x) is found by direct integration: y = ∫g(x)dx + C.": "Irrelevant area integration shown for DE general solution.",
+"Redundant constants: In y = A + B + x, A + B acts as one constant C.": "Incorrect algebraic equation displayed for y = x + C",
+"Substitution for homogeneous equations: Let y = vx, then dy/dx = v + x(dv/dx).": "Irrelevant roots label shown for substitution graph",
+"Arbitrary constants are also called parameters of the family of curves.": "Incorrect differential equation for circle family of curves",
+"General solution of LDE: y * (I.F.) = ∫(Q * I.F.) dx + C.": "Inappropriate area integral representation for linear differential equation",
+"General solution for LDE in x: x * (I.F.) = ∫(Q1 * I.F.) dy + C.": "Inappropriate area integral representation for linear differential equation"
+},
+"figplan": {
+"A differential equation involves independent variables, dependent variables, and derivatives of the dependent variable.": "slopefield",
+"Ordinary differential equations involve derivatives with respect to only one independent variable.": "slopefield",
+"Partial differential equations involve derivatives with respect to multiple independent variables.": "web:https://commons.wikimedia.org/wiki/File:Heat.gif",
+"Leibniz notation dy/dx represents the first derivative of y with respect to x.": "tangent",
+"Lagrange notation y', y'', y''' is convenient for denoting first, second, and third derivatives.": "concept",
+"The notation y_n or y^{(n)} is used for derivatives of the n-th order.": "concept",
+"Order of a differential equation is the order of its highest-order derivative.": "slopefield",
+"Order is always a positive integer and is defined for every differential equation.": "slopefield",
+"Example: The equation dy/dx = e^x has order one.": "concept",
+"Example: The equation d2y/dx2 + y = 0 has order two.": "fplot",
+"Degree is the power of the highest-order derivative in a polynomial differential equation.": "slopefield",
+"To define degree, the equation must be a polynomial in its derivatives.": "fplot",
+"Degree is only defined when no derivative is an argument of a transcendental function.": "concept",
+"If defined, the degree of a differential equation is always a positive integer.": "slopefield",
+"In (y''')^2 + (y'')^3 + y = 0, the order is 3 and degree is 2.": "fplot",
+"In y' + sin(y') = 0, the degree is undefined because it is non-polynomial.": "concept",
+"Radicals involving derivatives must be removed by rationalization before determining the degree.": "tangent",
+"Terms like y or sin(y) do not restrict the degree if derivatives aren't inside them.": "tangent",
+"Degree depends solely on the power of the highest-order derivative term present.": "tangent",
+"Example: In (y')^4 + y'' = 0, the degree is 1, not 4.": "concept",
+"Independent variables can be inside any function without affecting the degree of the equation.": "concept",
+"Newton’s Second Law F = m(d2x/dt2) is a second-order ordinary differential equation.": "slopefield",
+"Population growth model dP/dt = kP is a first-order, first-degree differential equation.": "slopefield",
+"Fractional powers of the dependent variable y do not prevent the degree from being defined.": "concept",
+"Equation (y''') + 2(y'')^2 - y' + y = 0 is order 3, degree 1.": "fplot",
+"Equation y' + y = ex is order 1, degree 1.": "fplot",
+"Higher-order derivatives dny/dxn are defined by differentiating the (n-1)-th order derivative.": "tangent",
+"Identify the highest order derivative first, then check its power for the degree.": "tangent",
+"In xy(d2y/dx2) + x(dy/dx)2 - y(dy/dx) = 0, the order is 2 and degree is 1.": "tangent",
+"Checking polynomiality: Derivatives must not appear in exponents or logarithmic arguments.": "fplot",
+"Summary rule: Order is the highest derivative; Degree is that derivative's power (if polynomial).": "fplot",
+"A solution is a function that satisfies the differential equation on a given interval.": "slopefield",
+"The general solution contains arbitrary constants and represents a family of curves.": "slopefield",
+"The number of independent arbitrary constants in a general solution equals the DE's order.": "slopefield",
+"A particular solution is obtained by assigning specific values to the arbitrary constants.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53697/index.cnxml",
+"Geometrically, a particular solution represents a single curve from the general solution's family.": "slopefield",
+"Verify a solution by substituting the function and its derivatives into the original DE.": "tangent",
+"Initial conditions provide specific point values to find a particular solution from a general one.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53701/index.cnxml",
+"General solution of dy/dx = g(x) is found by direct integration: y = ∫g(x)dx + C.": "slopefield",
+"Redundant constants: In y = A + B + x, A + B acts as one constant C.": "concept",
+"Constant independence: y = c1 e^(x+c2) has only one independent constant as c1*e^c2 = K.": "fplot",
+"General solution of y' = y is y = Ce^x, a family of exponential curves.": "fplot",
+"General solution of y'' + y = 0 is y = A cos x + B sin x.": "trigplot",
+"Formation: A family of curves with n arbitrary constants leads to an n-th order DE.": "slopefield",
+"To form a DE, differentiate the family equation n times to eliminate n constants.": "concept",
+"The resulting DE from a family of curves is unique.": "slopefield",
+"DE for all circles centered at the origin x2 + y2 = r2 is x + y(dy/dx) = 0.": "tangent",
+"Arbitrary constants are also called parameters of the family of curves.": "concept",
+"A particular solution contains exactly zero arbitrary constants.": "concept",
+"General solution of d2y/dx2 = 0 is y = mx + c, representing all straight lines.": "line2d",
+"Explicit solutions express y directly as a function of x: y = f(x).": "fplot",
+"Implicit solutions relate x and y in an equation φ(x, y) = 0.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53585/index.cnxml",
+"DE for y = mx is y/x = dy/dx, representing lines through the origin.": "fplot",
+"Verify y = e^(-3x) is a solution to y'' + y' - 6y = 0 by differentiation.": "fplot",
+"Order of DE for y = a cos(x + b) is two because of constants a, b.": "fplot",
+"DE for y = a ex + b e-x is d2y/dx2 - y = 0.": "fplot",
+"Finding PS: If y = Ce^x passes through (0, 5), then 5 = Ce^0, so C = 5.": "fplot",
+"The general solution represents the complete set of all possible solutions for the DE.": "slopefield",
+"Order of the DE for family y = A cos x + B sin x is 2.": "trigplot",
+"Singular solutions are solutions that cannot be obtained from the general solution (JEE context).": "concept",
+"Existence and uniqueness: A PS is unique for a given initial point (x0, y0).": "concept",
+"PS of dy/dx = cos x passing through (0, 0) is y = sin x.": "trigplot",
+"Variable Separable method: Rearrange the equation into the form f(y)dy = g(x)dx.": "concept",
+"Solve variable separable equations by integrating both sides: ∫f(y)dy = ∫g(x)dx + C.": "area",
+"Standard case: dy/dx = (1+y2)/(1+x2) separates into dy/(1+y2) = dx/(1+x2).": "concept",
+"Logarithmic simplification: Use ln C instead of C when all integration terms involve logs.": "fplot",
+"Initial value problem: Apply given (x, y) after integration to solve for the specific C.": "concept",
+"Homogeneous functions satisfy f(λx, λy) = λn f(x, y) for all non-zero λ.": "concept",
+"A homogeneous DE can be written in the form dy/dx = F(y/x).": "slopefield",
+"Substitution for homogeneous equations: Let y = vx, then dy/dx = v + x(dv/dx).": "concept",
+"Transforming homogeneous DE: Substitute y=vx to reach a variable separable form in v and x.": "fplot",
+"Homogeneous DE form dx/dy = F(x/y) requires the substitution x = vy.": "concept",
+"Linear Differential Equation (LDE) standard form: dy/dx + Py = Q.": "concept",
+"In standard LDE, P and Q must be functions of x only or constants.": "concept",
+"Integrating Factor (I.F.) for LDE is calculated as e raised to the power ∫Pdx.": "area",
+"Simplification rule: e^(ln f(x)) = f(x) is essential for evaluating the Integrating Factor.": "fplot",
+"Multiplication by I.F. makes the LHS a perfect derivative: d/dx(y * I.F.).": "tangent",
+"General solution of LDE: y * (I.F.) = ∫(Q * I.F.) dx + C.": "concept",
+"LDE in x: dx/dy + P1x = Q1 where P1, Q1 are functions of y.": "concept",
+"I.F. for LDE in x is calculated as e raised to the power ∫P1dy.": "area",
+"General solution for LDE in x: x * (I.F.) = ∫(Q1 * I.F.) dy + C.": "concept",
+"Bernoulli’s Equation (JEE): y' + Py = Qyn is reduced to linear by v = y^(1-n).": "concept",
+"DE of form dy/dx = f(ax + by + c) is solved by substituting z = ax + by + c.": "slopefield",
+"Orthogonal Trajectories: A family of curves intersecting another family at right angles.": "slopefield",
+"To find orthogonal trajectories, replace dy/dx with -dx/dy and solve the new DE.": "tangent",
+"Partial fractions are frequently required to integrate the f(y) term in variable separation.": "concept",
+"Exact Differential Equations (JEE): Mdx + Ndy = 0 is exact if ∂M/∂y = ∂N/∂x.": "concept",
+"Integrating factor for xdy - ydx: 1/x2 converts it to d(y/x).": "concept",
+"Integrating factor for xdy - ydx: 1/y2 converts it to d(-x/y).": "concept",
+"Integrating factor for xdy - ydx: 1/(xy) converts it to d(ln|y/x|).": "concept",
+"Integrating factor for xdy + ydx: 1/(xy) converts it to d(ln|xy|).": "concept",
+"Always verify if the DE is linear, homogeneous, or separable before choosing a method.": "concept"
+},
+"sp_tried": {
+"Partial differential equations involve derivatives with respect to multiple independent variables.": "b8686be4ed",
+"Lagrange notation y', y'', y''' is convenient for denoting first, second, and third derivatives.": "b8686be4ed",
+"The notation y_n or y^{(n)} is used for derivatives of the n-th order.": "b8686be4ed",
+"Example: The equation dy/dx = e^x has order one.": "b8686be4ed",
+"Degree is only defined when no derivative is an argument of a transcendental function.": "b8686be4ed",
+"In y' + sin(y') = 0, the degree is undefined because it is non-polynomial.": "b8686be4ed",
+"Example: In (y')^4 + y'' = 0, the degree is 1, not 4.": "b8686be4ed",
+"Independent variables can be inside any function without affecting the degree of the equation.": "b8686be4ed",
+"Fractional powers of the dependent variable y do not prevent the degree from being defined.": "b8686be4ed",
+"A particular solution is obtained by assigning specific values to the arbitrary constants.": "b8686be4ed",
+"Initial conditions provide specific point values to find a particular solution from a general one.": "b8686be4ed",
+"Redundant constants: In y = A + B + x, A + B acts as one constant C.": "b8686be4ed",
+"To form a DE, differentiate the family equation n times to eliminate n constants.": "b8686be4ed",
+"Arbitrary constants are also called parameters of the family of curves.": "b8686be4ed",
+"A particular solution contains exactly zero arbitrary constants.": "b8686be4ed",
+"Implicit solutions relate x and y in an equation φ(x, y) = 0.": "b8686be4ed",
+"Singular solutions are solutions that cannot be obtained from the general solution (JEE context).": "b8686be4ed",
+"Existence and uniqueness: A PS is unique for a given initial point (x0, y0).": "b8686be4ed",
+"Variable Separable method: Rearrange the equation into the form f(y)dy = g(x)dx.": "b8686be4ed",
+"Standard case: dy/dx = (1+y2)/(1+x2) separates into dy/(1+y2) = dx/(1+x2).": "b8686be4ed",
+"Initial value problem: Apply given (x, y) after integration to solve for the specific C.": "b8686be4ed",
+"Homogeneous functions satisfy f(λx, λy) = λn f(x, y) for all non-zero λ.": "b8686be4ed",
+"Substitution for homogeneous equations: Let y = vx, then dy/dx = v + x(dv/dx).": "b8686be4ed",
+"Homogeneous DE form dx/dy = F(x/y) requires the substitution x = vy.": "b8686be4ed",
+"Linear Differential Equation (LDE) standard form: dy/dx + Py = Q.": "b8686be4ed",
+"In standard LDE, P and Q must be functions of x only or constants.": "b8686be4ed",
+"General solution of LDE: y * (I.F.) = ∫(Q * I.F.) dx + C.": "b8686be4ed",
+"LDE in x: dx/dy + P1x = Q1 where P1, Q1 are functions of y.": "b8686be4ed",
+"General solution for LDE in x: x * (I.F.) = ∫(Q1 * I.F.) dy + C.": "b8686be4ed",
+"Bernoulli’s Equation (JEE): y' + Py = Qyn is reduced to linear by v = y^(1-n).": "b8686be4ed",
+"Partial fractions are frequently required to integrate the f(y) term in variable separation.": "b8686be4ed",
+"Exact Differential Equations (JEE): Mdx + Ndy = 0 is exact if ∂M/∂y = ∂N/∂x.": "b8686be4ed",
+"Integrating factor for xdy - ydx: 1/x2 converts it to d(y/x).": "b8686be4ed",
+"Integrating factor for xdy - ydx: 1/y2 converts it to d(-x/y).": "b8686be4ed",
+"Integrating factor for xdy - ydx: 1/(xy) converts it to d(ln|y/x|).": "b8686be4ed",
+"Integrating factor for xdy + ydx: 1/(xy) converts it to d(ln|xy|).": "b8686be4ed",
+"Always verify if the DE is linear, homogeneous, or separable before choosing a method.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Partial differential equations involve derivatives with respect to multiple independent variables.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Heat.gif",
+"licence": "CC BY 4.0",
+"author": "Nicoguaro . Based on File:Heat eqn.gif by en:User:Oleg Alexandrov",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Heat.gif/330px-Heat.gif",
+"big": "https://upload.wikimedia.org/wikipedia/commons/0/01/Heat.gif",
+"title": "Partial differential equation: Heat.gif",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Lagrange notation y', y'', y''' is convenient for denoting first, second, and third derivatives.": null,
+"The notation y_n or y^{(n)} is used for derivatives of the n-th order.": null,
+"Example: The equation dy/dx = e^x has order one.": null,
+"Degree is only defined when no derivative is an argument of a transcendental function.": null,
+"In y' + sin(y') = 0, the degree is undefined because it is non-polynomial.": null,
+"Example: In (y')^4 + y'' = 0, the degree is 1, not 4.": null,
+"Independent variables can be inside any function without affecting the degree of the equation.": null,
+"Fractional powers of the dependent variable y do not prevent the degree from being defined.": null,
+"A particular solution is obtained by assigning specific values to the arbitrary constants.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53697/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_08_01_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_08_01_002.jpg",
+"title": "Basics of Differential Equations. A family of solutions to the differential equation y ′ + 2 y = 3 e t . The particular solution y = e t + 2 e −2 t is labeled. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Initial conditions provide specific point values to find a particular solution from a general one.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53701/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_08_02_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_08_02_009.jpg",
+"title": "Direction Fields and Numerical Methods. Direction field for the differential equation T ′ ( t ) = −0.4 ( T − 72 ) . Two solutions are plotted: one with initial ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Redundant constants: In y = A + B + x, A + B acts as one constant C.": null,
+"To form a DE, differentiate the family equation n times to eliminate n constants.": null,
+"Arbitrary constants are also called parameters of the family of curves.": null,
+"A particular solution contains exactly zero arbitrary constants.": null,
+"Implicit solutions relate x and y in an equation φ(x, y) = 0.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53585/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 1",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_08_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_03_08_001.jpg",
+"title": "Implicit Differentiation. The equation x 2 + y 2 = 25 defines many functions implicitly. The circle with radius 5 and center at the origin is graphed fully in o",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+}
+}
+}

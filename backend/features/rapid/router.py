@@ -88,7 +88,21 @@ def public_card(c: dict, chapter_id: str, chs: dict) -> dict:
     ch = chs.get(chapter_id, {})
     return {"id": c["id"], "subject": c.get("subject") or ch.get("subject", ""), "chapter": ch.get("name") or c.get("chapter", ""), "chapter_id": chapter_id,
             "topic": c.get("topic") or "", "prompt": c["prompt"], "formula": c.get("formula") or "", "options": list(c["options"])[:4],
-            "answer": int(c["answer"]), "explain": c.get("explain") or "", "formula_after": gives_away(c)}
+            "answer": int(c["answer"]), "explain": c.get("explain") or "", "formula_after": gives_away(c),
+            **({"source_label": c["source_label"]} if c.get("source_label") else {}),
+            **({"picture": {"url": f"/api/rf/pictures/{c['picture']['id']}?v={c['picture'].get('v', '')}", "w": c["picture"].get("w"), "h": c["picture"].get("h"),
+                            "credit": c["picture"].get("credit") or "", "marks": c["picture"].get("marks") or []}} if c.get("picture") else {})}
+
+
+@router.get("/pictures/{pid}")
+async def rf_picture(pid: str):
+    """Phase 33b: a question picture (Wikimedia Commons, re-hosted in our object storage, WebP ≤ 80 KB). Never hot-linked."""
+    from features.colleges import storage
+    rec = await get_db()["rf_pictures"].find_one({"_id": pid}, {"path": 1})
+    if not rec:
+        raise HTTPException(404, "no such picture")
+    data = await asyncio.to_thread(storage.get, rec["path"])
+    return Response(data, media_type="image/webp", headers={"Cache-Control": "public, max-age=31536000, immutable"})
 
 
 class Pick(BaseModel):

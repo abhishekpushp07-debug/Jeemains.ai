@@ -1,0 +1,1119 @@
+{
+"specs": {
+"Zero-order reaction: rate is independent of the reactant concentration": {
+"family": "graph",
+"x": {
+"label": "[R] (M)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "Rate (M/s)",
+"min": 0,
+"max": 0.1
+},
+"curves": [
+{
+"fn": "0.05",
+"label": "Rate = k"
+}
+],
+"caption": "Zero-order: Rate is independent of [R]"
+},
+"Zero-order integrated form: [R] = -kt + [R]₀": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "[R] (M)",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1-0.04*x",
+"label": "[R] = -kt + [R]0"
+}
+],
+"caption": "Zero-order integrated rate law plot"
+},
+"Zero-order graph: [R] vs t is linear with slope = -k": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "[R] (M)",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1-0.04*x",
+"label": "Slope = -k"
+}
+],
+"caption": "Linear [R] vs t plot for zero-order reaction"
+},
+"First-order integrated form (natural log): ln[R] = -kt + ln[R]₀": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "ln[R]",
+"min": -2.5,
+"max": 0
+},
+"curves": [
+{
+"fn": "-0.12*x",
+"label": "ln[R] = -kt + ln[R]0"
+}
+],
+"caption": "ln[R] vs t for first-order reaction"
+},
+"First-order exponential form: [R] = [R]₀ e⁻ᵏᵗ": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 30
+},
+"y": {
+"label": "[R] (M)",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "exp(-0.1*x)",
+"label": "[R] = [R]0 e^-kt"
+}
+],
+"caption": "First-order exponential decay of concentration"
+},
+"First-order log form: k = (2.303/t) log([R]₀/[R])": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "log([R]0/[R])",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0.1*x/2.303",
+"label": "log([R]0/[R]) = kt/2.303"
+}
+],
+"caption": "Logarithmic form of first-order rate law"
+},
+"Plot of log([R]₀/[R]) vs t yields a slope of k/2.303": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "log([R]0/[R])",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0.1*x/2.303",
+"label": "Slope = k/2.303"
+}
+],
+"caption": "Slope of log([R]0/[R]) vs t yields k"
+},
+"Zero-order t₁/₂ = [R]₀ / 2k; directly proportional to initial concentration": {
+"family": "graph",
+"x": {
+"label": "[R]0 (M)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "t1/2 (s)",
+"min": 0,
+"max": 20
+},
+"curves": [
+{
+"fn": "10*x",
+"label": "t1/2 = [R]0 / 2k"
+}
+],
+"caption": "Zero-order half-life vs initial concentration"
+},
+"First-order t₁/₂ = 0.693 / k; independent of initial concentration": {
+"family": "graph",
+"x": {
+"label": "[R]0 (M)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "t1/2 (s)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6.93",
+"label": "t1/2 = 0.693/k"
+}
+],
+"caption": "First-order half-life is independent of [R]0"
+},
+"Temperature Effect: Rate constant k often doubles for every 10K temperature rise": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 40
+},
+"y": {
+"label": "k (s⁻¹)",
+"min": 0,
+"max": 0.2
+},
+"curves": [
+{
+"fn": "0.01 * 2**(x/10)",
+"label": "k doubles per 10°C"
+}
+],
+"caption": "Temperature effect on rate constant k"
+},
+"Activation Energy (Ea): Minimum kinetic energy required for reactants to form products": {
+"family": "energy",
+"levels": [
+0,
+100,
+-30
+],
+"names": [
+"Reactants",
+"TS",
+"Products"
+],
+"caption": "Activation Energy (Ea) barrier"
+},
+"Activated Complex: Unstable high-energy intermediate formed during effective collision": {
+"family": "energy",
+"levels": [
+0,
+120,
+40
+],
+"names": [
+"Reactants",
+"Complex",
+"Products"
+],
+"caption": "Energy of the unstable Activated Complex"
+},
+"Potential Energy Profile: Plot showing energy changes along the reaction coordinate": {
+"family": "energy",
+"levels": [
+0,
+85,
+-50
+],
+"names": [
+"R",
+"TS",
+"P"
+],
+"caption": "Potential energy profile along reaction path"
+},
+"Activation energy is the barrier between reactant energy and activated complex energy": {
+"family": "energy",
+"levels": [
+25,
+110,
+-10
+],
+"names": [
+"R",
+"TS",
+"P"
+],
+"caption": "Ea as the difference between TS and Reactants"
+},
+"Maxwell-Boltzmann Distribution: Describes the fraction of molecules having specific kinetic energy": {
+"family": "graph",
+"x": {
+"label": "Energy (E)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "f(E)",
+"min": 0,
+"max": 0.5
+},
+"curves": [
+{
+"fn": "0.8*x*exp(-x/1.2)",
+"label": "MB Dist"
+}
+],
+"caption": "Maxwell-Boltzmann Energy Distribution"
+},
+"Peak of Maxwell-Boltzmann curve represents the most probable kinetic energy": {
+"family": "graph",
+"x": {
+"label": "Energy",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "f(E)",
+"min": 0,
+"max": 0.5
+},
+"curves": [
+{
+"fn": "0.8*x*exp(-x/1.2)",
+"label": "T"
+}
+],
+"points": [
+{
+"x": 1.2,
+"y": 0.35,
+"label": "Emp"
+}
+],
+"caption": "Most probable kinetic energy at the peak"
+},
+"Catalyst: Increases rate by providing alternative path with lower activation energy": {
+"family": "catalyst",
+"Ea": 100,
+"Ea_cat": 65,
+"dH": -40,
+"caption": "Catalyst provides path with lower Ea"
+},
+"Catalyst effects: Lowers Ea for both forward and reverse reactions equally": {
+"family": "catalyst",
+"Ea": 120,
+"Ea_cat": 80,
+"dH": 20,
+"caption": "Catalyst lowers Ea for both forward/reverse paths"
+},
+"Catalyst stays chemically unchanged; does not alter reaction enthalpy (ΔH)": {
+"family": "catalyst",
+"Ea": 110,
+"Ea_cat": 70,
+"dH": -50,
+"caption": "Catalyst does not alter reaction enthalpy (ΔH)"
+},
+"Threshold Energy: Sum of activation energy and average initial kinetic energy": {
+"family": "energy",
+"levels": [
+20,
+110,
+-20
+],
+"names": [
+"Avg KE",
+"Threshold",
+"Products"
+],
+"caption": "Threshold Energy = Avg KE + Ea"
+},
+"Activation Energy in collision theory is the energy barrier to bond rearrangement": {
+"family": "energy",
+"levels": [
+0,
+95,
+-30
+],
+"names": [
+"Reactants",
+"Barrier",
+"Products"
+],
+"caption": "Energy barrier to bond rearrangement"
+},
+"Effective collision involves the transformation of kinetic energy into potential energy": {
+"family": "energy",
+"levels": [
+0,
+105,
+-45
+],
+"names": [
+"Reactants",
+"TS",
+"Products"
+],
+"caption": "Conversion of KE to PE at activated complex"
+},
+"Average rate (r_av) calculation over a finite time interval Δt": {
+"family": "ratetangent",
+"k": 0.015,
+"t": 40,
+"t1": 20,
+"t2": 60,
+"caption": "Average rate (r_av) over time interval Δt"
+},
+"Instantaneous rate (r_inst): limit of average rate as time interval Δt approaches zero": {
+"family": "ratetangent",
+"k": 0.015,
+"t": 40,
+"t1": 39.9,
+"t2": 40.1,
+"caption": "Instantaneous rate (r_inst) as Δt approaches zero"
+},
+"Graphically determine r_inst by finding the tangent slope at time t": {
+"family": "ratetangent",
+"k": 0.02,
+"t": 50,
+"t1": 25,
+"t2": 75,
+"caption": "Finding r_inst from the slope of the tangent at time t"
+},
+"Rate = (Rate of change of species) / (its stoichiometric coefficient)": {
+"family": "ratelaw",
+"species": [
+[
+"A",
+2,
+"r"
+],
+[
+"B",
+1,
+"p"
+]
+],
+"known": "A",
+"value": 0.002,
+"caption": "Rate normalized by stoichiometric coefficient"
+},
+"For 2HI → H2 + I2, Rate = -1/2 d[HI]/dt = d[H2]/dt": {
+"family": "ratelaw",
+"species": [
+[
+"HI",
+2,
+"r"
+],
+[
+"H₂",
+1,
+"p"
+],
+[
+"I₂",
+1,
+"p"
+]
+],
+"known": "HI",
+"value": 0.001,
+"caption": "Rate equivalence for HI decomposition"
+},
+"For 5Br⁻ + BrO3⁻ + 6H⁺, divide individual rates by 5, 1, 6": {
+"family": "ratelaw",
+"species": [
+[
+"Br⁻",
+5,
+"r"
+],
+[
+"BrO₃⁻",
+1,
+"r"
+],
+[
+"H⁺",
+6,
+"r"
+]
+],
+"known": "Br⁻",
+"value": 0.0005,
+"caption": "Rate coefficients for bromide-bromate reaction"
+},
+"Reaction rate generally decreases over time as reactant concentration falls": {
+"family": "ratecurve",
+"order": 1,
+"R0": 1,
+"k": 0.1,
+"caption": "Decreasing rate as reactant concentration falls"
+},
+"Exponents x and y in Rate = k[A]ˣ[B]ʸ are determined experimentally": {
+"family": "initrates",
+"rows": [
+[
+0.1,
+0.1,
+0.002
+],
+[
+0.2,
+0.1,
+0.004
+],
+[
+0.1,
+0.2,
+0.008
+]
+],
+"a": "A",
+"b": "B",
+"caption": "Experimental determination of exponents x and y"
+},
+"Differential Rate Equation: -d[R]/dt = k[A]ˣ[B]ʸ form of rate law": {
+"family": "ratelaw",
+"species": [
+[
+"A",
+1,
+"r"
+],
+[
+"B",
+1,
+"r"
+]
+],
+"known": "A",
+"value": 0.01,
+"caption": "Differential rate equation form"
+},
+"Determination of order: vary one reactant concentration while keeping others constant": {
+"family": "initrates",
+"rows": [
+[
+0.1,
+0.1,
+0.01
+],
+[
+0.2,
+0.1,
+0.02
+],
+[
+0.1,
+0.2,
+0.01
+]
+],
+"a": "A",
+"b": "B",
+"caption": "Varying one reactant concentration to find order"
+},
+"Elementary Reactions: Chemical reactions that occur in a single step": {
+"family": "energy",
+"levels": [
+0,
+80,
+-30
+],
+"names": [
+"R",
+"TS",
+"P"
+],
+"caption": "Energy profile of a single-step elementary reaction"
+},
+"First-order k units: s⁻¹ (independent of concentration units)": {
+"family": "kunits",
+"order": 1,
+"caption": "Rate constant units for first-order reactions"
+},
+"Pseudo first-order: Second-order reaction behaving as first-order due to excess reactant": {
+"family": "ratecurve",
+"order": 1,
+"R0": 1,
+"k": 0.05,
+"caption": "Pseudo first-order reaction curve"
+},
+"Hydrolysis of ethyl acetate: Water in large excess makes rate depend only on ester": {
+"family": "ratecurve",
+"order": 1,
+"R0": 0.5,
+"k": 0.08,
+"caption": "Hydrolysis of ethyl acetate (excess water)"
+},
+"Inversion of cane sugar: Example of a pseudo first-order reaction": {
+"family": "ratecurve",
+"order": 1,
+"R0": 0.5,
+"k": 0.04,
+"caption": "Inversion of cane sugar kinetics"
+},
+"Pre-exponential factor (A): Frequency factor representing collision frequency and orientation": {
+"family": "arrhenius",
+"points": [
+[
+290,
+0.0005
+],
+[
+330,
+0.01
+]
+],
+"caption": "Pre-exponential factor A as the intercept on ln k axis"
+},
+"Temperature rise shifts MB curve right, increasing molecules with E ≥ Ea": {
+"family": "mbdist",
+"Ea_kJ": 60,
+"T1": 298,
+"T2": 308,
+"caption": "Temperature rise shifting the MB distribution"
+},
+"Factor e^(-Ea/RT): Fraction of molecules with energy equal to or exceeding Ea": {
+"family": "mbdist",
+"Ea_kJ": 50,
+"T1": 300,
+"T2": 310,
+"caption": "Shaded area representing molecules with E ≥ Ea"
+},
+"Linear Arrhenius Equation: ln k = (-Ea/R)(1/T) + ln A": {
+"family": "arrhenius",
+"points": [
+[
+300,
+0.002
+],
+[
+350,
+0.05
+]
+],
+"caption": "Linear form of the Arrhenius equation"
+},
+"Plotting ln k vs 1/T yields a straight line with slope -Ea/R": {
+"family": "arrhenius",
+"points": [
+[
+280,
+0.0001
+],
+[
+320,
+0.002
+]
+],
+"caption": "Determining Ea from the slope of ln k vs 1/T"
+},
+"Two-temperature k-relation: log(k2/k1) = (Ea/2.303R) [(T2-T1)/(T1*T2)]": {
+"family": "arrhenius",
+"points": [
+[
+300,
+0.001
+],
+[
+310,
+0.002
+]
+],
+"caption": "Relation between rate constants at two temperatures"
+},
+"Collision Theory Postulate: Reaction occurs when reactant molecules collide with each other": {
+"family": "orient",
+"caption": "Collision theory: reactions require molecular collisions"
+},
+"Collision Frequency (Z): Total number of collisions per second per unit volume": {
+"family": "orient",
+"caption": "Collision frequency Z as total impacts per unit time"
+},
+"Effective Collision: Collision with sufficient kinetic energy and proper orientation": {
+"family": "orient",
+"caption": "Effective collision: sufficient energy and orientation"
+},
+"Example: Backside attack of OH⁻ on CH₃Br for methanol formation": {
+"family": "curly",
+"mech": "SN2",
+"nu": "OH⁻",
+"lg": "Br",
+"groups": [
+"H",
+"H",
+"H"
+],
+"caption": "Backside attack of OH⁻ on CH₃Br"
+},
+"Improper orientation leads to molecules bouncing back without reaction": {
+"family": "orient",
+"caption": "Improper orientation leading to non-reactive bounce"
+},
+"Fraction of effective collisions is typically very small compared to total collisions": {
+"family": "mbdist",
+"Ea_kJ": 70,
+"T1": 298,
+"T2": 298,
+"caption": "Small fraction of collisions are effective at room temp"
+},
+"Bond breaking energy: Supplied by the kinetic energy of colliding species": {
+"family": "energy",
+"levels": [
+0,
+120,
+20
+],
+"names": [
+"Reactants",
+"TS",
+"Products"
+],
+"caption": "Kinetic energy overcoming bond-breaking barrier Ea"
+},
+"Significance of P << 1: Only rare orientations lead to product formation": {
+"family": "orient",
+"caption": "Significance of P << 1 for complex reactions"
+},
+"Reaction rate: change in concentration of reactant or product per unit time": {
+"family": "ratetangent",
+"k": 0.05,
+"t": 20,
+"t1": 10,
+"t2": 30,
+"caption": "Reaction rate as the tangent to concentration curve"
+},
+"Rate expression for R → P: Rate = -Δ[R]/Δt = +Δ[P]/Δt": {
+"family": "ratelaw",
+"species": [
+[
+"R",
+1,
+"r"
+],
+[
+"P",
+1,
+"p"
+]
+],
+"known": "R",
+"value": 0.001,
+"caption": "Rate expression relating reactant and product"
+},
+"Negative sign in -Δ[R]/Δt ensures reaction rate is a positive quantity": {
+"family": "ratetangent",
+"k": 0.04,
+"t": 15,
+"t1": 5,
+"t2": 25,
+"caption": "Negative slope of [R] ensures positive rate"
+},
+"General reaction aA + bB → cC + dD rate equivalence formula": {
+"family": "ratelaw",
+"species": [
+[
+"A",
+2,
+"r"
+],
+[
+"B",
+3,
+"r"
+],
+[
+"C",
+1,
+"p"
+],
+[
+"D",
+4,
+"p"
+]
+],
+"known": "A",
+"value": 0.002,
+"caption": "Rate equivalence with stoichiometric coefficients"
+},
+"Experimental dependence: Rate depends on concentration, temperature, and presence of a catalyst": {
+"family": "catalyst",
+"Ea": 100,
+"Ea_cat": 65,
+"dH": -30,
+"caption": "Rate dependence on catalyst and activation energy"
+},
+"Rate Law: Mathematical expression relating reaction rate to reactant molar concentrations": {
+"family": "initrates",
+"rows": [
+[
+0.1,
+0.1,
+0.002
+],
+[
+0.2,
+0.1,
+0.004
+],
+[
+0.1,
+0.2,
+0.008
+]
+],
+"a": "A",
+"b": "B",
+"caption": "Rate Law derivation from experimental initial rates"
+},
+"Exponents in rate law may differ from balanced equation stoichiometric coefficients": {
+"family": "initrates",
+"rows": [
+[
+0.1,
+0.1,
+0.001
+],
+[
+0.2,
+0.1,
+0.004
+],
+[
+0.1,
+0.2,
+0.002
+]
+],
+"a": "A",
+"b": "B",
+"caption": "Rate exponents vs balanced coefficients"
+},
+"Overall Order: Sum of exponents (x + y) of concentration terms in rate law": {
+"family": "kunits",
+"order": 2,
+"caption": "Overall order (x+y) determines units of k"
+},
+"Order can be zero, integers (1, 2, 3), or even fractional values": {
+"family": "ratecurve",
+"order": 0,
+"R0": 1,
+"k": 0.1,
+"caption": "Concentration vs time for a zero-order reaction"
+},
+"Complex Reactions: Sequence of elementary steps (mechanism) leading to products": {
+"family": "energy",
+"levels": [
+0,
+60,
+30,
+80,
+-20
+],
+"names": [
+"R",
+"TS1",
+"Int",
+"TS2",
+"P"
+],
+"caption": "Energy profile of a complex multi-step reaction"
+},
+"Units of rate constant k: (mol L⁻¹)^(1-n) s⁻¹ for order n": {
+"family": "kunits",
+"order": 2,
+"caption": "Rate constant units for nth order reactions"
+},
+"Molecularity: Number of species colliding simultaneously in an elementary reaction": {
+"family": "orient",
+"caption": "Simultaneous collision of species in elementary step"
+},
+"Integrated rate equations: Direct relationship between reactant concentration and time": {
+"family": "intrate",
+"order": 1,
+"k": 0.05,
+"R0": 1,
+"caption": "Integrated rate equation: [R] vs time"
+},
+"First-order differential form: d[R]/dt = -k[R]": {
+"family": "ratetangent",
+"k": 0.03,
+"t": 40,
+"t1": 20,
+"t2": 60,
+"caption": "Differential rate d[R]/dt for first-order"
+},
+"Radioactive decay: All natural/artificial unstable nuclei follow first-order kinetics": {
+"family": "ratecurve",
+"order": 1,
+"R0": 1.0,
+"k": 0.025,
+"caption": "First-order kinetics of radioactive decay"
+},
+"Half-life (t₁/₂): Time required for reactant concentration to reach half its initial value": {
+"family": "ratecurve",
+"order": 1,
+"R0": 1.0,
+"k": 0.1,
+"caption": "Half-life: time to reach half initial concentration"
+},
+"Bimolecular rate: Rate = Z_AB e^(-Ea/RT) (simple model)": {
+"family": "mbdist",
+"Ea_kJ": 50,
+"T1": 298,
+"T2": 308,
+"caption": "Collision theory: fraction of collisions above Ea"
+},
+"Complex molecules deviate from simple collision theory due to structural factors": {
+"family": "orient",
+"caption": "Structural deviation from simple collision theory"
+},
+"Steric Factor (P): Probability factor accounting for the necessity of proper orientation": {
+"family": "orient",
+"caption": "Steric Factor (P) and proper orientation"
+},
+"Modified Collision Rate: Rate = P Z_AB e^(-Ea/RT)": {
+"family": "mbdist",
+"Ea_kJ": 70,
+"T1": 300,
+"T2": 310,
+"caption": "Modified rate: P, Z, and exponential energy term"
+},
+"Energy and Orientation: Both conditions must be met for a collision to be successful": {
+"family": "mbdist",
+"Ea_kJ": 55,
+"T1": 298,
+"T2": 350,
+"caption": "Dual requirement: Sufficient energy and orientation"
+},
+"Temperature dependence of Z: Collision frequency increases slightly with √T": {
+"family": "mbdist",
+"Ea_kJ": 45,
+"T1": 300,
+"T2": 600,
+"caption": "Shift in collision frequency/energy with temperature"
+},
+"Transition state vs Collision theory: Static barrier vs dynamic successful impact": {
+"family": "energy",
+"levels": [
+0,
+85,
+-15
+],
+"names": [
+"Reactants",
+"TS",
+"Products"
+],
+"caption": "Transition state as the static energy barrier"
+}
+},
+"report": {
+"template_planned": 32,
+"spec_written": 32,
+"code_ok": 28,
+"judged_ok": 74,
+"ideas": 92,
+"template_coverage_after": 0.804,
+"second_pass_added": 52
+},
+"why": {
+"Reaction rate: change in concentration of reactant or product per unit time": "Template duplicated across multiple tiles, does not match concept.",
+"Average rate (r_av) calculation over a finite time interval Δt": "Template duplicated across multiple tiles, does not match concept.",
+"Instantaneous rate (r_inst): limit of average rate as time interval Δt approaches zero": "Template duplicated across multiple tiles, does not match concept.",
+"Graphically determine r_inst by finding the tangent slope at time t": "Template duplicated across multiple tiles, does not match concept.",
+"Reaction rate generally decreases over time as reactant concentration falls": "Template duplicated across multiple tiles, does not match concept.",
+"Determination of order: vary one reactant concentration while keeping others constant": "Incorrect representation of isolation method / varying one reactant.",
+"General reaction aA + bB → cC + dD rate equivalence formula": "Missing stoichiometric coefficients in general reaction rate formula equation.",
+"Integrated rate equations: Direct relationship between reactant concentration and time": "Shows first order integrated rate plot instead of general concentration vs time.",
+"Example: Decomposition of gaseous ammonia on hot platinum at high pressure": "High pressure decomposition of NH3 is zero order, plot shows first order.",
+"First-order differential form: d[R]/dt = -k[R]": "Shows integrated rate equation plot instead of differential form definition.",
+"Radioactive decay: All natural/artificial unstable nuclei follow first-order kinetics": "Duplicate of first-order linear plot instead of distinct radioactive decay profile.",
+"Half-life (t₁/₂): Time required for reactant concentration to reach half its initial value": "Duplicate plots, does not clearly show half-life definition on concentration curve.",
+"Bimolecular rate: Rate = Z_AB e^(-Ea/RT) (simple model)": "Duplicate content used; should show simple Z_AB formula model.",
+"Complex molecules deviate from simple collision theory due to structural factors": "Duplicate content used; should show structural complexity deviation details.",
+"Steric Factor (P): Probability factor accounting for the necessity of proper orientation": "Duplicate content used; should focus on steric factor P derivation/meaning.",
+"Modified Collision Rate: Rate = P Z_AB e^(-Ea/RT)": "Duplicate content used; should focus explicitly on modified rate equation.",
+"Orientation Requirement: Reacting species must align specifically to break/form bonds": "Duplicate content used; should focus purely on spatial alignment requirement.",
+"Energy and Orientation: Both conditions must be met for a collision to be successful": "Duplicates tile 42 diagram exactly instead of energy & orientation",
+"Relationship: Arrhenius factor A incorporates both Z_AB and steric factor P": "Duplicates tile 42 diagram instead of Arrhenius factor equation",
+"Collision theory works best for atomic species and simple molecules": "Duplicates tile 42 diagram instead of simple molecules illustration",
+"Molecular geometry: 3D shape dictates the restricted angles for successful collision": "Duplicates tile 42 diagram instead of molecular geometry/3D shape",
+"Kinetic theory of gases: Provides the foundation for calculating collision frequency": "Diagram shows Maxwell-Boltzmann distribution for activation energy, not collision frequency."
+},
+"figplan": {
+"Reaction rate: change in concentration of reactant or product per unit time": "ratetangent",
+"Rate expression for R → P: Rate = -Δ[R]/Δt = +Δ[P]/Δt": "ratelaw",
+"Negative sign in -Δ[R]/Δt ensures reaction rate is a positive quantity": "ratetangent",
+"Average rate (r_av) calculation over a finite time interval Δt": "ratetangent",
+"Instantaneous rate (r_inst): limit of average rate as time interval Δt approaches zero": "ratetangent",
+"Graphically determine r_inst by finding the tangent slope at time t": "ratetangent",
+"Units of rate: mol L⁻¹ s⁻¹ for solutions, atm s⁻¹ for gaseous reactions": "concept",
+"Rate = (Rate of change of species) / (its stoichiometric coefficient)": "ratelaw",
+"For 2HI → H2 + I2, Rate = -1/2 d[HI]/dt = d[H2]/dt": "ratelaw",
+"General reaction aA + bB → cC + dD rate equivalence formula": "ratelaw",
+"For 5Br⁻ + BrO3⁻ + 6H⁺, divide individual rates by 5, 1, 6": "ratelaw",
+"Rate in gaseous phase is directly proportional to partial pressure change rate": "concept",
+"Reaction rate generally decreases over time as reactant concentration falls": "ratecurve",
+"Experimental dependence: Rate depends on concentration, temperature, and presence of a catalyst": "catalyst",
+"Rate Law: Mathematical expression relating reaction rate to reactant molar concentrations": "initrates",
+"Rate Constant (k): Proportionality constant specific to a reaction at a given temperature": "concept",
+"Exponents x and y in Rate = k[A]ˣ[B]ʸ are determined experimentally": "initrates",
+"Exponents in rate law may differ from balanced equation stoichiometric coefficients": "initrates",
+"Differential Rate Equation: -d[R]/dt = k[A]ˣ[B]ʸ form of rate law": "ratelaw",
+"Determination of order: vary one reactant concentration while keeping others constant": "initrates",
+"Overall Order: Sum of exponents (x + y) of concentration terms in rate law": "kunits",
+"Order can be zero, integers (1, 2, 3), or even fractional values": "ratecurve",
+"Zero-order reaction: rate is independent of the reactant concentration": "graph",
+"Elementary Reactions: Chemical reactions that occur in a single step": "energy",
+"Complex Reactions: Sequence of elementary steps (mechanism) leading to products": "energy",
+"Reaction Mechanism: The detailed step-by-step path of a complex reaction": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68795/index.cnxml",
+"Consecutive reactions: Reactants form intermediates before the final product": "concept",
+"Side reactions: Reactants follow two or more paths to different products": "concept",
+"Units of rate constant k: (mol L⁻¹)^(1-n) s⁻¹ for order n": "kunits",
+"Zero-order k units: mol L⁻¹ s⁻¹ (same as reaction rate units)": "concept",
+"First-order k units: s⁻¹ (independent of concentration units)": "kunits",
+"Molecularity: Number of species colliding simultaneously in an elementary reaction": "orient",
+"Difference: Order is experimental; molecularity is theoretical for elementary steps only": "concept",
+"Integrated rate equations: Direct relationship between reactant concentration and time": "intrate",
+"Zero-order integrated form: [R] = -kt + [R]₀": "graph",
+"Zero-order graph: [R] vs t is linear with slope = -k": "graph",
+"Example: Decomposition of gaseous ammonia on hot platinum at high pressure": "concept",
+"Surface saturation: Why metal-catalyzed reactions often show zero-order kinetics": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68791/index.cnxml",
+"First-order differential form: d[R]/dt = -k[R]": "ratetangent",
+"First-order integrated form (natural log): ln[R] = -kt + ln[R]₀": "graph",
+"First-order exponential form: [R] = [R]₀ e⁻ᵏᵗ": "graph",
+"First-order log form: k = (2.303/t) log([R]₀/[R])": "graph",
+"Plot of log([R]₀/[R]) vs t yields a slope of k/2.303": "graph",
+"Radioactive decay: All natural/artificial unstable nuclei follow first-order kinetics": "ratecurve",
+"Gas-phase first-order: k = (2.303/t) log[P_i / (2P_i - P_t)]": "concept",
+"Half-life (t₁/₂): Time required for reactant concentration to reach half its initial value": "ratecurve",
+"Zero-order t₁/₂ = [R]₀ / 2k; directly proportional to initial concentration": "graph",
+"First-order t₁/₂ = 0.693 / k; independent of initial concentration": "graph",
+"Pseudo first-order: Second-order reaction behaving as first-order due to excess reactant": "ratecurve",
+"Hydrolysis of ethyl acetate: Water in large excess makes rate depend only on ester": "ratecurve",
+"Inversion of cane sugar: Example of a pseudo first-order reaction": "ratecurve",
+"Temperature Effect: Rate constant k often doubles for every 10K temperature rise": "graph",
+"Arrhenius Equation: k = A e^(-Ea/RT)": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"Pre-exponential factor (A): Frequency factor representing collision frequency and orientation": "arrhenius",
+"Activation Energy (Ea): Minimum kinetic energy required for reactants to form products": "energy",
+"Activated Complex: Unstable high-energy intermediate formed during effective collision": "energy",
+"Potential Energy Profile: Plot showing energy changes along the reaction coordinate": "energy",
+"Activation energy is the barrier between reactant energy and activated complex energy": "energy",
+"Maxwell-Boltzmann Distribution: Describes the fraction of molecules having specific kinetic energy": "graph",
+"Peak of Maxwell-Boltzmann curve represents the most probable kinetic energy": "graph",
+"Temperature rise shifts MB curve right, increasing molecules with E ≥ Ea": "mbdist",
+"Factor e^(-Ea/RT): Fraction of molecules with energy equal to or exceeding Ea": "mbdist",
+"Linear Arrhenius Equation: ln k = (-Ea/R)(1/T) + ln A": "arrhenius",
+"Plotting ln k vs 1/T yields a straight line with slope -Ea/R": "arrhenius",
+"Two-temperature k-relation: log(k2/k1) = (Ea/2.303R) [(T2-T1)/(T1*T2)]": "arrhenius",
+"Catalyst: Increases rate by providing alternative path with lower activation energy": "catalyst",
+"Catalyst effects: Lowers Ea for both forward and reverse reactions equally": "catalyst",
+"Catalyst stays chemically unchanged; does not alter reaction enthalpy (ΔH)": "catalyst",
+"Collision Theory Postulate: Reaction occurs when reactant molecules collide with each other": "orient",
+"Collision Frequency (Z): Total number of collisions per second per unit volume": "orient",
+"Threshold Energy: Sum of activation energy and average initial kinetic energy": "energy",
+"Effective Collision: Collision with sufficient kinetic energy and proper orientation": "orient",
+"Bimolecular rate: Rate = Z_AB e^(-Ea/RT) (simple model)": "mbdist",
+"Complex molecules deviate from simple collision theory due to structural factors": "orient",
+"Steric Factor (P): Probability factor accounting for the necessity of proper orientation": "orient",
+"Modified Collision Rate: Rate = P Z_AB e^(-Ea/RT)": "mbdist",
+"Orientation Requirement: Reacting species must align specifically to break/form bonds": "concept",
+"Example: Backside attack of OH⁻ on CH₃Br for methanol formation": "curly",
+"Improper orientation leads to molecules bouncing back without reaction": "orient",
+"Energy and Orientation: Both conditions must be met for a collision to be successful": "mbdist",
+"Hard Sphere Model: Drawback of collision theory ignoring internal molecular structures": "concept",
+"Relationship: Arrhenius factor A incorporates both Z_AB and steric factor P": "concept",
+"Collision theory works best for atomic species and simple molecules": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"Activation Energy in collision theory is the energy barrier to bond rearrangement": "energy",
+"Temperature dependence of Z: Collision frequency increases slightly with √T": "mbdist",
+"Fraction of effective collisions is typically very small compared to total collisions": "mbdist",
+"Effective collision involves the transformation of kinetic energy into potential energy": "energy",
+"Molecular geometry: 3D shape dictates the restricted angles for successful collision": "concept",
+"Transition state vs Collision theory: Static barrier vs dynamic successful impact": "energy",
+"Bond breaking energy: Supplied by the kinetic energy of colliding species": "energy",
+"Significance of P << 1: Only rare orientations lead to product formation": "orient",
+"Kinetic theory of gases: Provides the foundation for calculating collision frequency": "web:https://commons.wikimedia.org/wiki/File:Kinetic_theory_of_gases.svg"
+},
+"web": {
+"Reaction Mechanism: The detailed step-by-step path of a complex reaction": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68795/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_07_HetCats-230a.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_07_HetCats-230a.jpg",
+"title": "Catalysis. Mechanism for the Ni-catalyzed reaction C 2 H 4 + H 2 ⟶ C 2 H 6 . (a) Hydrogen is adsorbed on the surface, breaking the H–H bonds and forming Ni–H bo",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Surface saturation: Why metal-catalyzed reactions often show zero-order kinetics": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68791/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_04_AmDecomK.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_04_AmDecomK.jpg",
+"title": "Integrated Rate Laws. The decomposition of NH 3 on a tungsten (W) surface is a zero-order reaction, whereas on a quartz (SiO 2 ) surface, the reaction is first ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Arrhenius Equation: k = A e^(-Ea/RT)": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_ArrhPlot.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_ArrhPlot.jpg",
+"title": "Collision Theory. This graph shows the linear relationship between ln k and 1 T for the reaction 2HI ⟶ H 2 + I 2 according to the Arrhenius equation. A graph is",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Collision theory works best for atomic species and simple molecules": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68793/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_COandO2.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_12_05_COandO2.jpg",
+"title": "Collision Theory. Illustrated are two collisions that might take place between carbon monoxide and oxygen molecules. The orientation of the colliding molecules ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+},
+"Kinetic theory of gases: Provides the foundation for calculating collision frequency": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Kinetic_theory_of_gases.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Sharayanan",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kinetic_theory_of_gases.svg/330px-Kinetic_theory_of_gases.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kinetic_theory_of_gases.svg/960px-Kinetic_theory_of_gases.svg.png",
+"title": "Kinetic_theory_of_gases.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null
+}
+}
+}

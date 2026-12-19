@@ -38,15 +38,21 @@ def _script(s: str, table: dict, mark: str) -> str:
 
 
 def _frac(a: str, b: str) -> str:
-    wrap = lambda x: x if re.fullmatch(r"[\w.′²³⁰-⁹ₐ-ₜ₀-₉α-ωΑ-Ω]+", x) else f"({x})"
+    wrap = lambda x: x if re.fullmatch(r"[\w.′²³⁰-⁹ₐ-ₜ₀-₉α-ωΑ-Ω]+|[A-Za-z]\([^()]*\)", x) else f"({x})"  # iteration 99: P(E ∩ F)/P(F)
     return f"{wrap(a)}/{wrap(b)}"
+
+
+# root (iteration 99): set and relation commands ('P(E cap F)' leaked because \cap had no symbol)
+SYM.update({"cap": "∩", "cup": "∪", "emptyset": "∅", "varnothing": "∅", "subset": "⊂", "subseteq": "⊆", "supset": "⊃", "supseteq": "⊇",
+            "setminus": "∖", "notin": "∉", "in": "∈", "mid": "|", "neq": "≠", "ne": "≠", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥",
+            "cdot": "·", "infty": "∞", "Rightarrow": "⇒", "implies": "⇒", "iff": "⇔", "forall": "∀", "exists": "∃"})
 
 
 def tex_to_unicode(t: str) -> str:
     """Inline math in prose -> Unicode. Idempotent; text without TeX is returned unchanged."""
     if not t or not isinstance(t, str) or not re.search(r"[$\\]|_\{|\^\{|frac|(?<=[A-Za-zα-ωΑ-Ω)\u20d7ₐ-ₜ])_[0-9A-Za-z]", t):
         return t
-    s = t.replace("$$", "").replace("\\$", "＄").replace("$", "")
+    s = t.replace("$$", "").replace("\\$", "＄").replace("$", "").replace("\\{", "｛").replace("\\}", "｝")  # iteration 99: set braces \{x : ...\} survive
     for _ in range(6):  # nested groups unwind from the inside out
         old = s
         s = re.sub(r"\\(?:d|t)?frac\s*" + GROUP + r"\s*" + GROUP, lambda m: _frac(tex_to_unicode_inner(m.group(1)), tex_to_unicode_inner(m.group(2))), s)
@@ -70,7 +76,7 @@ def tex_to_unicode(t: str) -> str:
     for _ in range(3):  # bare subscripts, also multi-letter and chained (f_s_max): a word (4+ letters) -> v(final)
         s = re.sub(r"(?<=[A-Za-zα-ωΑ-Ω)\u20d7ₐ-ₜ])_([0-9A-Za-z+\-]+)", lambda m: f"({m.group(1)})" if len(m.group(1)) >= 4 and m.group(1).isalpha()
                    else _script(m.group(1), SUB, "_"), s)
-    s = s.replace("\\", "").replace("{", "").replace("}", "").replace("＄", "$")
+    s = s.replace("\\", "").replace("{", "").replace("}", "").replace("＄", "$").replace("｛", "{").replace("｝", "}")
     s = re.sub(r"(?<![A-Za-z])frac(?!tion|tional|ture|tal)", "/", s)
     return re.sub(r"[ \t]{2,}", " ", s).strip() if s != t else s
 
@@ -249,7 +255,9 @@ def fix_exponents(t: str) -> str:
     t = re.sub(r"(?<=[\dπ)]) \* (?=[\d(]|10)", " × ", t)
     t = t.replace("⁻⁺", "⁻").replace("⁺⁻", "⁻")
     t = re.sub(r"10[\u2010\u2011\u2012\u2013\u2015\u2212-]([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"10⁻\1", t)
-    t = re.sub(r"10\^\(?([-−+]?)(\d+)\)?", lambda m: "10" + ("⁻" if m.group(1) in "-−" and m.group(1) else "") + "".join(SUPD[c] for c in m.group(2)), t)
+    # iteration 100: the brackets are PAIRED - '(Ksp ≈ 10^-38)' kept its own ')' ('\(?...\)?' ate the outer one)
+    t = re.sub(r"10\^(?:\(([-−+]?)(\d+)\)|([-−+]?)(\d+))", lambda m: "10" + ("⁻" if (m.group(1) or m.group(3) or "") in "-−" and (m.group(1) or m.group(3)) else "")
+               + "".join(SUPD[c] for c in (m.group(2) or m.group(4))), t)
     t = re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)[eE]([-+]?)(\d{1,3})\b",
                lambda m: f"{m.group(1)} × 10" + ("⁻" if m.group(2) == "-" else "") + "".join(SUPD[c] for c in m.group(3).lstrip("0") or "0"), t)
     return t

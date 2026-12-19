@@ -1,0 +1,4319 @@
+{
+ "plan": {
+  "s01": [
+   "Set definition: A well-defined collection of objects where membership is objective and unambiguous.",
+   "Criterion for 'well-defined': Avoiding subjective descriptors like 'renowned', 'talented', or 'best'.",
+   "Standard math sets: N (natural), Z (integers), Q (rational), R (real).",
+   "Positive subsets: Z+, Q+, R+ denote strictly positive elements of those sets.",
+   "Notation: Sets are usually capital letters; elements are lowercase letters.",
+   "Membership symbol (∈): 'a ∈ A' means object 'a' is an element of set A.",
+   "Non-membership (∉): 'b ∉ A' means 'b' does not belong to set A.",
+   "Roster (Tabular) Form: Listing all elements separated by commas within braces { }.",
+   "Order in Roster: The sequence of elements listed is immaterial; {1, 2} equals {2, 1}.",
+   "Repetition in Roster: Elements are generally not repeated; distinct items only are taken.",
+   "Representing infinite sets in Roster: List a few elements followed by three dots (...).",
+   "Set-Builder Form: Characterizing elements by a single common property P(x).",
+   "Colon (:) or bar (|) meaning: Read as 'such that' in set-builder notation.",
+   "Conversion: Translating 'x is a vowel' into {a, e, i, o, u}.",
+   "Equation solution sets: Roots of x² - 5x + 6 = 0 represented as {2, 3}.",
+   "Set of letters in a word: Only distinct letters appear; 'SCHOOL' becomes {S, C, H, O, L}.",
+   "Divisors as sets: Set of natural numbers dividing 42.",
+   "Range-based Set-Builder: {x : x ∈ N and 3 < x < 10} equals {4, 5, 6, 7, 8, 9}.",
+   "Prime factor sets: Listing unique prime factors of a number like 210.",
+   "Continuous vs Discrete: Why real numbers are hard to list in roster form."
+  ],
+  "s02": [
+   "Empty Set definition: A set containing no elements; also called Null or Void set.",
+   "Notation: Denoted by the symbol φ or empty braces { }.",
+   "Mistake to avoid: The set {φ} is not empty; it contains one element, φ."
+  ],
+  "s03": [
+   "Finite Set: A set that is empty or has a definite number of elements.",
+   "Cardinal Number n(S): The count of distinct elements in a finite set S.",
+   "Infinite Set: A set where the number of elements is not finite (e.g., points on line).",
+   "Pattern requirement: Roster form for infinite sets only works if there is a clear pattern.",
+   "Real Numbers (R): An infinite set that cannot be described in roster form."
+  ],
+  "s04": [
+   "Equal Sets: Two sets A and B having exactly the same elements (A = B).",
+   "Requirement for Equality: Every element of A is in B AND every element of B is in A.",
+   "Redundancy: {1, 2, 3} equals {1, 2, 2, 3, 3}; repetition doesn't change a set.",
+   "Permutation: {a, b, c} equals {c, a, b}; order doesn't change equality.",
+   "Unequal Sets (A ≠ B): If at least one element differs between the two sets.",
+   "Integral Roots set vs General Solution: Distinction between Z-solutions and R-solutions in equality.",
+   "Equivalent vs Equal: Equal sets are equivalent (same size), but equivalent sets are not necessarily equal."
+  ],
+  "s05": [
+   "Subset (A ⊂ B): Every element of A is also an element of B.",
+   "Logical Implication: A ⊂ B if x ∈ A implies x ∈ B (x ∈ A ⇒ x ∈ B).",
+   "Proper Subset: A ⊂ B where A ≠ B; B is then the superset of A.",
+   "Trivial Subsets: Every set A is a subset of itself (A ⊂ A) and φ ⊂ A.",
+   "Equality via Subsets: A = B if and only if (iff) A ⊂ B and B ⊂ A.",
+   "Singleton Set: A set containing exactly one element, such as {a}.",
+   "Number Subsets: N ⊂ Z ⊂ Q ⊂ R and Irrational T ⊂ R.",
+   "Open Interval (a, b): Set of real numbers x such that a < x < b.",
+   "Closed Interval [a, b]: Set of real numbers x such that a ≤ x ≤ b.",
+   "Semi-open Intervals: [a, b) includes 'a' only; (a, b] includes 'b' only.",
+   "Interval Length: Defined as (b - a) for any interval with endpoints a and b."
+  ],
+  "s06": [
+   "Universal Set (U): The basic set containing all objects under consideration in a specific context.",
+   "Contextual variance: U for triangles could be 'all triangles' or 'all polygons'.",
+   "Real numbers as U: R serves as the universal set for N, Z, and Q.",
+   "Human populations: U might be 'all people in the world' for a demographic study.",
+   "Set Inclusion: By definition, all sets A, B, C in a context are subsets of U.",
+   "Choosing U: U must contain every element present in the given collection of sets."
+  ],
+  "s07": [
+   "Venn Diagram Geometry: Universal set as a rectangle; subsets as closed curves (usually circles).",
+   "Element Placement: Writing specific elements within their respective regions of the circles.",
+   "Subset Visualization: A circle B entirely inside circle A represents B ⊂ A."
+  ],
+  "s08": [
+   "Union (A ∪ B): The set of elements that are in A, or in B, or both.",
+   "Intersection (A ∩ B): The set of elements common to both A and B.",
+   "Union Property (Subset): If B ⊂ A, then A ∪ B = A.",
+   "Intersection Property (Subset): If B ⊂ A, then A ∩ B = B.",
+   "Disjoint Sets: Two sets A and B are disjoint if A ∩ B = φ.",
+   "Difference (A - B): Set of elements belonging to A but not to B.",
+   "Commutative Laws: A ∪ B = B ∪ A and A ∩ B = B ∩ A.",
+   "Associative Laws: (A ∪ B) ∪ C = A ∪ (B ∪ C) and (A ∩ B) ∩ C = A ∩ (B ∩ C).",
+   "Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).",
+   "Idempotent Law: A ∪ A = A and A ∩ A = A.",
+   "Identity Law: A ∪ φ = A; φ is the identity for union.",
+   "Dominance Law: U ∪ A = U and φ ∩ A = φ.",
+   "Mutually Disjoint Regions: (A - B), (A ∩ B), and (B - A) never overlap.",
+   "Intersection Distributes over Union: Visualizing A ∩ (B ∪ C) using Venn regions.",
+   "Difference is not commutative: A - B is generally not equal to B - A.",
+   "Symmetric Difference (JEE): (A - B) ∪ (B - A) represents elements in exactly one set."
+  ],
+  "s09": [
+   "Complement (A'): Set of all elements in U that are not in A (A' = U - A).",
+   "Logical Complement: x ∈ A' ⇔ x ∉ A.",
+   "Double Complement Law: The complement of the complement is the set itself, (A')' = A.",
+   "Complement Laws: A ∪ A' = U and A ∩ A' = φ.",
+   "De Morgan's Law I: Complement of union equals intersection of complements: (A ∪ B)' = A' ∩ B'.",
+   "De Morgan's Law II: Complement of intersection equals union of complements: (A ∩ B)' = A' ∪ B'.",
+   "Null and Universal Complements: φ' = U and U' = φ.",
+   "Complement of even numbers: In N, the set of odd natural numbers.",
+   "Complement of Prime numbers: In N, the set {1} ∪ {composite numbers}.",
+   "Inequality Complement: If A = {x : x ≥ 7}, then A' = {x : x < 7}.",
+   "Complement in Venn: The region shaded inside the rectangle but outside the circle A.",
+   "Set Difference Identity: A - B can be expressed as A ∩ B'.",
+   "Complement of 'At least one': A set of triangles with at least one angle ≠ 60°; complement is equilateral.",
+   "De Morgan's visualization: Shading (A ∪ B)' and A' ∩ B' shows identical Venn regions.",
+   "Cardinality of Complement: n(A') = n(U) - n(A).",
+   "Intersection with complement: A ∩ (A ∪ B)' = φ because A ∩ A' = φ.",
+   "Complement of subset relation: If A ⊂ B, then B' ⊂ A'.",
+   "Universal Set property: A ∪ A' must cover the entire area of the Venn rectangle U.",
+   "(B - C)': All elements not in (B - C), which is (B ∩ C')' = B' ∪ C.",
+   "Complement of a perfect square: In N, all natural numbers not in {1, 4, 9, ...}.",
+   "Identity verification: U' ∩ A = φ ∩ A = φ."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 3,
+   "cards": 2
+  },
+  {
+   "sub": "s06",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s07",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s08",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s08",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s09",
+   "ideas": 8,
+   "cards": 4
+  },
+  {
+   "sub": "s09",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s09",
+   "ideas": 5,
+   "cards": 5
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Membership Symbol (∈): Elements of a Set",
+   "why": [
+    "core 134 words",
+    "core 134 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "The Colon (:) and Bar (|) in Set Notation",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "formula is not an equation",
+    "copied 12+ words from NCERT: is read as the set of all x such that x is"
+   ]
+  },
+  {
+   "title": "Equal Sets: Exactly Identical Elements (A = B)",
+   "why": [
+    "copied 12+ words from NCERT: let a 1 2 3 4 and b 3 1 4 2"
+   ]
+  },
+  {
+   "title": "Closed Interval [a, b]: a ≤ x ≤ b",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Union of Sets (A ∪ B)",
+   "why": [
+    "copied 12+ words from NCERT: let a 2 4 6 8 and b 6 8 10 12"
+   ]
+  },
+  {
+   "title": "Union Property (Subset): If B ⊂ A, then A ∪ B = A",
+   "why": [
+    "copied 12+ words from NCERT: let a a e i o u and b a i u"
+   ]
+  },
+  {
+   "title": "Difference is not commutative: A - B ≠ B - A",
+   "why": [
+    "formula is not an equation",
+    "copied 12+ words from NCERT: let a 1 2 3 4 5 6 7 8 9 10"
+   ]
+  },
+  {
+   "title": "Complement of a Set (A' = U - A)",
+   "why": [
+    "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10"
+   ]
+  },
+  {
+   "title": "Logical Complement: x ∈ A' ⇔ x ∉ A",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)",
+    "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10"
+   ]
+  },
+  {
+   "title": "Double Complement Law: (A')' = A",
+   "why": [
+    "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10"
+   ]
+  },
+  {
+   "title": "Complement Laws: A ∪ A' = U and A ∩ A' = φ",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Complement of Prime Numbers in Natural Numbers",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10"
+   ]
+  },
+  {
+   "title": "Complement of an Inequality: x < 7",
+   "why": [
+    "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "figure shows 0.75 ('1/2, 0.75') - not in the card's text",
+  "formula is not an equation",
+  "core 134 words",
+  "core 134 words (90-120)",
+  "formula is not an equation",
+  "formula is not an equation",
+  "figure: venn: only for genuine set / overlap ideas (use a bar or fraction figure)",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: is read as the set of all x such that x is",
+  "figure shows 7 ('0,1,2,3,4,5,6,7,8,9') - not in the card's text",
+  "figure shows 9 ('0,1,2,3,4,5,6,7,8,9') - not in the card's text",
+  "formula is not an equation",
+  "figure: unknown family 'text'",
+  "unknown family 'text'",
+  "figure shows 7 ('Odd natural numbers: {1, 3, 5,') - not in the card's text",
+  "copied 12+ words from NCERT: let a 1 2 3 4 and b 3 1 4 2",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "formula is not an equation",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: let a 2 4 6 8 and b 6 8 10 12",
+  "copied 12+ words from NCERT: let a a e i o u and b a i u",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: let a 1 2 3 4 5 6 7 8 9 10",
+  "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10",
+  "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10",
+  "copied 12+ words from NCERT: let u 1 2 3 4 5 6 7 8 9 10",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 77,
+  "agreed": 77,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 12,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 44
+ },
+ "dupes": [
+  "Finite and Infinite Sets: Countability of Elements",
+  "Intersection Distributes over Union: A ∩ (B ∪ C)",
+  "De Morgan's First Law Visualization"
+ ],
+ "retagged": [
+  [
+   "Requirement for Equality: Mutual Membership",
+   "1.5",
+   "1.6"
+  ],
+  [
+   "Permutation: Order of Elements is Irrelevant",
+   "1.5",
+   "1.2"
+  ]
+ ],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Set definition: Well-defined collections",
+   "key": "kit/e02afbf1424cabd3.webp",
+   "pass": true,
+   "why": "The diagram clearly visualizes the set of vowels and consonants as requested.",
+   "round": 1
+  },
+  {
+   "title": "Criterion for 'well-defined' sets",
+   "key": "kit/371734e328815424.webp",
+   "pass": false,
+   "why": "The image only contains a title; it lacks the required set examples and comparison.",
+   "round": 1
+  },
+  {
+   "title": "Standard mathematical sets: N, Z, Q, R",
+   "key": "kit/52254e5ce88cb953.webp",
+   "pass": true,
+   "why": "Clean text boxes accurately presenting the card's non-visual mathematical sets concept.",
+   "round": 1
+  },
+  {
+   "title": "Positive subsets: Z⁺, Q⁺, R⁺",
+   "key": "kit/b5bfe60dd0911443.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Set Notation: Naming and Element Representation",
+   "key": "kit/5030bc20e2dc639c.webp",
+   "pass": false,
+   "why": "Diagram shows function mapping instead of set notation and element representation.",
+   "round": 1
+  },
+  {
+   "title": "Non-membership in a Set (∉)",
+   "key": "kit/146de8fff1f31c32.webp",
+   "pass": true,
+   "why": "Venn diagram correctly illustrates set V with vowels and element b outside.",
+   "round": 1
+  },
+  {
+   "title": "Roster (Tabular) Form: Listing elements in braces { }",
+   "key": "kit/cf8ee4e957c5ef4b.webp",
+   "pass": true,
+   "why": "Clean text-flow diagram correctly representing roster form concept and key details.",
+   "round": 1
+  },
+  {
+   "title": "Order in Roster Form: {a, b} = {b, a}",
+   "key": "kit/981ec0591fc9741d.webp",
+   "pass": false,
+   "why": "Diagram shows Venn diagram for set cardinality, irrelevant to roster form order property.",
+   "round": 1
+  },
+  {
+   "title": "Repetition in Roster: Distinct Elements Only",
+   "key": "kit/3c594f855062ceb2.webp",
+   "pass": false,
+   "why": "Diagram shows arbitrary mapping instead of the card's set repetition example.",
+   "round": 1
+  },
+  {
+   "title": "Infinite Sets in Roster Form: The Ellipsis (...)",
+   "key": "kit/a48492b77390e0c3.webp",
+   "pass": false,
+   "why": "Diagram shows intervals on a number line, not infinite roster sets with ellipsis.",
+   "round": 1
+  },
+  {
+   "title": "Set-Builder Form: Using a Common Property P(x)",
+   "key": "kit/78222c476200b630.webp",
+   "pass": false,
+   "why": "The text-box flow diagram is completely empty inside the box.",
+   "round": 1
+  },
+  {
+   "title": "Conversion: Property to Roster List",
+   "key": "kit/1c89da7be7e2bc9f.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific conversion example from the card like divisors of 12.",
+   "round": 1
+  },
+  {
+   "title": "Solution Sets of Equations",
+   "key": "kit/d6ddd7218b6745d2.webp",
+   "pass": true,
+   "why": "The diagram correctly plots the quadratic function and shows its roots at x = -2 and 1.",
+   "round": 1
+  },
+  {
+   "title": "Set of Letters in a Word",
+   "key": "kit/5657fbc3e94e5055.webp",
+   "pass": false,
+   "why": "The text box is completely empty and lacks the required set elements.",
+   "round": 1
+  },
+  {
+   "title": "The Roster Method: Listing Divisors of a Number",
+   "key": "kit/bd3a476a94b20d0d.webp",
+   "pass": false,
+   "why": "Diagram shows a probability tree instead of the roster method and divisors of 42.",
+   "round": 1
+  },
+  {
+   "title": "Set-Builder Notation: Defining by Property",
+   "key": "kit/d4dfcec7eabf52af.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Prime Factors as Well-Defined Sets",
+   "key": "kit/0583078429829659.webp",
+   "pass": false,
+   "why": "Venn diagram lacks the actual numbers 2, 3, 5 and 15 inside and outside.",
+   "round": 1
+  },
+  {
+   "title": "Continuous vs Discrete: The Roster Limit",
+   "key": "kit/301d42ac6b594256.webp",
+   "pass": true,
+   "why": "Accurately depicts the continuous interval between 1 and 2 on the real number line.",
+   "round": 1
+  },
+  {
+   "title": "Empty Set: Definition and Properties",
+   "key": "kit/f63d0e904c8886a3.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated set intersection numbers instead of an empty set.",
+   "round": 1
+  },
+  {
+   "title": "Notation for the Empty Set: φ and { }",
+   "key": "kit/70dc2ecd98efe872.webp",
+   "pass": false,
+   "why": "The text-box flow is incomplete and cuts off mid-sentence, failing to show the full card content.",
+   "round": 1
+  },
+  {
+   "title": "The Singleton Set Mistake: {φ} is not Empty",
+   "key": "kit/80744fd72e6bbcb1.webp",
+   "pass": false,
+   "why": "Diagram shows a generic mapping between sets, not the singleton set {{}, {\\\\phi}} concept.",
+   "round": 1
+  },
+  {
+   "title": "Cardinal Number n(S): The Size of a Set",
+   "key": "kit/4dffe005899e8e0f.webp",
+   "pass": false,
+   "why": "Diagram uses Venn circles instead of the card's specific worked example for set cardinality.",
+   "round": 1
+  },
+  {
+   "title": "Finite and Infinite Sets",
+   "key": "kit/a689e78fa4e5b962.webp",
+   "pass": false,
+   "why": "The card focuses on finite and infinite sets with an example, not coordinate geometry.",
+   "round": 1
+  },
+  {
+   "title": "Roster notation for infinite sets: Pattern requirement",
+   "key": "kit/cf3ee5f36796c87b.webp",
+   "pass": true,
+   "why": "Valid text-box flow representing non-visual mathematical concepts cleanly and accurately.",
+   "round": 1
+  },
+  {
+   "title": "Real Numbers: The Roster Form Exception",
+   "key": "kit/8bce609c180b49e6.webp",
+   "pass": true,
+   "why": "Accurately illustrates real numbers as a continuous line interval using set notation and number line.",
+   "round": 1
+  },
+  {
+   "title": "Requirement for Equality: Mutual Membership",
+   "key": "kit/9911c8044508ea79.webp",
+   "pass": false,
+   "why": "Diagram shows general bijective mapping instead of the card's specific sets P and Q.",
+   "round": 1
+  },
+  {
+   "title": "Redundancy: Repetition Does Not Change a Set",
+   "key": "kit/5916e6b57ad4f5ee.webp",
+   "pass": false,
+   "why": "The image only shows cropped text, missing visual set representations and formulas.",
+   "round": 1
+  },
+  {
+   "title": "Permutation: Order of Elements is Irrelevant",
+   "key": "kit/31f090e6172dcd6a.webp",
+   "pass": false,
+   "why": "The text is cut off on the left and the box is empty.",
+   "round": 1
+  },
+  {
+   "title": "Unequal Sets: Identifying A ≠ B",
+   "key": "kit/c4d70766e82d50dc.webp",
+   "pass": false,
+   "why": "Diagram shows set cardinality Venn diagram instead of the card's specific example of unequal sets.",
+   "round": 1
+  },
+  {
+   "title": "Integral Roots vs. General Solutions",
+   "key": "kit/b1e42ccb3b20ba33.webp",
+   "pass": false,
+   "why": "Diagram shows real intervals x in [-2, 3), whereas the card example is x^2 <= 4 in Z.",
+   "round": 1
+  },
+  {
+   "title": "Equivalent vs. Equal Sets",
+   "key": "kit/5406d05cac21f3d8.webp",
+   "pass": false,
+   "why": "The image only shows partial text and lacks the required set examples and comparison.",
+   "round": 1
+  },
+  {
+   "title": "Subsets (A ⊂ B): Membership Inclusion",
+   "key": "kit/e33bd66267c68060.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Logical Implication in Subsets: A ⊂ B if x ∈ A ⇒ x ∈ B",
+   "key": "kit/8eac68a0dd5ad8b3.webp",
+   "pass": false,
+   "why": "The text-box flow is incomplete and cuts off the card's definition awkwardly.",
+   "round": 1
+  },
+  {
+   "title": "Proper Subsets and Supersets: A ⊂ B and A ≠ B",
+   "key": "kit/0497fc6e372b633a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Trivial Subsets: Self-Inclusion and the Empty Set",
+   "key": "kit/b2eaeaa61d429c7c.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately representing the card's non-visual concept and trivial subsets.",
+   "round": 1
+  },
+  {
+   "title": "Equality via Subsets: A = B iff A ⊂ B and B ⊂ A",
+   "key": "kit/59b24e6552111fee.webp",
+   "pass": false,
+   "why": "The diagram includes extraneous statements not in the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Singleton Set: A set with exactly one element",
+   "key": "kit/05ab8d601c297457.webp",
+   "pass": false,
+   "why": "Venn diagram with intersecting sets is incorrect for representing a single singleton set.",
+   "round": 1
+  },
+  {
+   "title": "Number Subsets: N ⊂ Z ⊂ Q ⊂ R",
+   "key": "kit/46b58c11e9738419.webp",
+   "pass": true,
+   "why": "Accurate text flow showing the number subsets hierarchy ending in the real set.",
+   "round": 1
+  },
+  {
+   "title": "Open Interval (a, b): {x : a < x < b}",
+   "key": "kit/dfc03c84bf271465.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Semi-open Intervals: [a, b) and (a, b]",
+   "key": "kit/da76458d7a7aab55.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Interval Length: (b - a)",
+   "key": "kit/e2bb86e539f8920c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Universal Set (U): The fundamental reference set",
+   "key": "kit/c4f21c093b62ecd6.webp",
+   "pass": false,
+   "why": "Missing outer bounding rectangle to represent the Universal Set U in the Venn diagram.",
+   "round": 1
+  },
+  {
+   "title": "Contextual Variance of the Universal Set",
+   "key": "kit/18a9591c52e33019.webp",
+   "pass": true,
+   "why": "Venn diagram correctly illustrates subsets R and I within shifting universal set context.",
+   "round": 1
+  },
+  {
+   "title": "Real Numbers (R) as a Universal Set",
+   "key": "kit/b6f0cef5d55b3486.webp",
+   "pass": false,
+   "why": "Sets N, Z, Q should be nested inside R, not shown as intersecting Venn circles.",
+   "round": 1
+  },
+  {
+   "title": "Human Populations as a Universal Set",
+   "key": "kit/34d789a86565f224.webp",
+   "pass": false,
+   "why": "Diagram lacks universal set box U and labels for sets A and A'.",
+   "round": 1
+  },
+  {
+   "title": "Set Inclusion and the Universal Set",
+   "key": "kit/93e9ba4cb72f5944.webp",
+   "pass": false,
+   "why": "The universal set rectangle U is missing from the Venn diagram.",
+   "round": 1
+  },
+  {
+   "title": "Criteria for Choosing a Universal Set",
+   "key": "kit/0d857684cc9b1286.webp",
+   "pass": false,
+   "why": "Diagram lacks explicit universal set box U containing the subsets A, B, and C.",
+   "round": 1
+  },
+  {
+   "title": "Venn Diagram Geometry",
+   "key": "kit/9e5f4094f455014a.webp",
+   "pass": false,
+   "why": "Shows intersecting sets with numbers 15, 5, 10 instead of subset B inside A with {1,2,3,4,5,6}.",
+   "round": 1
+  },
+  {
+   "title": "Intersection of Sets (A ∩ B)",
+   "key": "kit/19182ad7c8a535bb.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Intersection Property (Subset): If B ⊂ A, then A ∩ B = B",
+   "key": "kit/c9784bf6292e66e5.webp",
+   "pass": false,
+   "why": "Diagram shows partial overlap instead of B entirely contained inside A.",
+   "round": 1
+  },
+  {
+   "title": "Disjoint Sets: A ∩ B = φ",
+   "key": "kit/b5e322ee26ddf0f1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Difference of Sets (A - B)",
+   "key": "kit/4df2757d0d7dbb91.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Commutative Laws for Union and Intersection",
+   "key": "kit/b4ed24642fb6c954.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Associative Laws for Union and Intersection",
+   "key": "kit/c99af75acc4850f2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+   "key": "kit/14160c0fdb614f8d.webp",
+   "pass": false,
+   "why": "The text inside the diagram has a garbled formula 'A \\u2229 = \\u222a' and missing set variables.",
+   "round": 1
+  },
+  {
+   "title": "Idempotent Law: A ∪ A = A and A ∩ A = A",
+   "key": "kit/6de0f5bdfab35531.webp",
+   "pass": true,
+   "why": "Valid text-box flow cleanly showing idempotent law concepts.",
+   "round": 1
+  },
+  {
+   "title": "Identity Law: A ∪ φ = A",
+   "key": "kit/f4ba512ade699681.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Dominance Law: U ∪ A = U and φ ∩ A = φ",
+   "key": "kit/d4ef9980c508f139.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Mutually Disjoint Regions: (A - B), (A ∩ B), and (B - A)",
+   "key": "kit/ad74609b68f7ecc7.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Symmetric Difference (JEE): (A - B) ∪ (B - A)",
+   "key": "kit/627a4ca18f4145f1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "De Morgan's Law I: (A ∪ B)' = A' ∩ B'",
+   "key": "kit/ebcbf97ff4e2684f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "De Morgan's Law II: (A ∩ B)' = A' ∪ B'",
+   "key": "kit/9f3c0b95779bc500.webp",
+   "pass": false,
+   "why": "Venn diagram or formula needed for De Morgan's Law, not generic text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Null and Universal Complements: φ' = U and U' = φ",
+   "key": "kit/ccb6f2440561fba2.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents the null and universal complements set properties.",
+   "round": 1
+  },
+  {
+   "title": "Complement of Even Numbers in N",
+   "key": "kit/0f85b302cf50db90.webp",
+   "pass": true,
+   "why": "The text-box flow clearly shows the complement of even numbers in N as odd numbers.",
+   "round": 1
+  },
+  {
+   "title": "Visualizing Complement in Venn Diagrams",
+   "key": "kit/03beebdefb1b7a76.webp",
+   "pass": false,
+   "why": "Venn diagram required; text box flow is inappropriate for visualizing set complements.",
+   "round": 1
+  },
+  {
+   "title": "Set Difference Identity: A - B = A ∩ B'",
+   "key": "kit/dcacb1cc6bb22b82.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Complement of 'At Least One' Property",
+   "key": "kit/dda52d9dfe549ba1.webp",
+   "pass": false,
+   "why": "The text box cuts off mid-sentence ('then A includes scalene').",
+   "round": 1
+  },
+  {
+   "title": "Cardinality of the Complement Set",
+   "key": "kit/d515b0c5bfd0739d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Intersection with a Complement: A ∩ A' = φ",
+   "key": "kit/d37d9d6804d5b37e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Complement of Subset Relation: If A ⊂ B, then B' ⊂ A'",
+   "key": "kit/90abb639a65a8514.webp",
+   "pass": false,
+   "why": "Diagram shows overlapping sets instead of A being a subset of B.",
+   "round": 1
+  },
+  {
+   "title": "Universal Set Property: A ∪ A' = U",
+   "key": "kit/cdec100de17d6e4d.webp",
+   "pass": false,
+   "why": "The text contains 'A cup A'' instead of union symbol \\u222a.",
+   "round": 1
+  },
+  {
+   "title": "Complement of Set Difference: (B - C)' = B' ∪ C",
+   "key": "kit/336d7f427c8ff281.webp",
+   "pass": false,
+   "why": "Diagram shows sets A and B, but card is about sets B and C.",
+   "round": 1
+  },
+  {
+   "title": "Complement of a Perfect Square in N",
+   "key": "kit/320d977c045751cb.webp",
+   "pass": false,
+   "why": "Diagram shows statistics (mean, median, variance) instead of the complement of perfect squares.",
+   "round": 1
+  },
+  {
+   "title": "Identity Verification: U' ∩ A = φ ∩ A = φ",
+   "key": "kit/15720bd9f5f95968.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated set B and shaded intersection, mismatching card's U' intersect A identity.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 74,
+  "template_planned": 24,
+  "first_pass_ok": 17,
+  "rate": 0.708,
+  "photo_planned": 0,
+  "concept_planned": 50
+ },
+ "photos": [
+  [
+   "Permutation: Order of Elements is Irrelevant",
+   "Permutation: Permutations_RGB.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Real Numbers (R) as a Universal Set",
+   "Real number: Real_number_line.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Venn Diagram Geometry",
+   "Blank_Venn_diagram_-_3_sets_in_red_green_blue.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Visualizing Complement in Venn Diagrams",
+   "Double Integrals over General Regions. For a region D that i",
+   "OpenStax"
+  ],
+  [
+   "Trivial Subsets: Self-Inclusion and the Empty Set",
+   "Ultrafilter on a set: Filter_vs_ultrafilter.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 52,
+ "import": {
+  "checked": 74,
+  "imported": 74,
+  "added": 74,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-s-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set definition: Well-defined collections",
+   "gist": "A set is a well-defined collection of objects where membership is objective and determined by clear criteria, not personal opinion.",
+   "core": "In mathematics, a set is more than just a group of items; it must be 'well-defined'. This means that for any specific object, we can definitively say whether it belongs to the collection or not. The items within a set are called elements or members. We use capital letters like A, B, or X to denote sets and small letters for elements. If 'a' is in set A, we write a ∈ A (epsilon). Order of listing does not matter, and repetition is ignored in the roster form. A collection must have a fixed boundary for it to be mathematically valid.",
+   "example": "Let V be the set of vowels in English. Then a ∈ V, e ∈ V, i ∈ V, o ∈ V, u ∈ V. However, b ∉ V because 'b' is a consonant. The collection of vowels is well-defined because the rule is universal. Check: Boolean membership (Yes/No) exists for every letter.",
+   "shortcut": "Ask: 'Would everyone in the world agree on this list?' If yes, it is likely a set. If no, it is just a collection.",
+   "insight": "Think of a set as a club with strict, public entry rules. If the rules depend on the doorman's mood, it is not a well-defined set.",
+   "trap": "Assuming any collection is a set. 'Interesting books' is not a set because 'interesting' is subjective.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/e02afbf1424cabd3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "V",
+     "b_title": "Consonants",
+     "a": "a, e, i, o, u",
+     "both": "",
+     "b": "b, c, d, ...",
+     "caption": "Set of vowels vs non-vowels"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Criterion for 'well-defined' sets",
+   "gist": "Subjective adjectives like 'talented' or 'best' disqualify a collection from being a set because they lack universal consensus.",
+   "core": "A collection is well-defined only if the criteria for inclusion are objective. In JEE problems, you must distinguish between factual properties and qualitative judgments. Terms like 'renowned mathematicians', 'most dangerous animals', or 'best batsmen' vary from person to person. Therefore, such collections are not sets. In contrast, 'prime numbers less than 10' or 'rivers of India' are sets because their membership is a matter of fact. Mathematics requires a binary state: an element is either in the set or it is not. Without this rigor, set operations would yield different results for different people.",
+   "example": "Collection (i): Best 3 cricketers. (Not a set). Collection (ii): Natural numbers < 5. This is {1, 2, 3, 4}. (Is a set). Even if you find 5 'better' than 1, it doesn't matter; the mathematical rule is fixed. Check: '4 < 5' is a universal truth.",
+   "shortcut": "Filter out adjectives. Words ending in -est (best, tallest) or qualifying descriptors usually signal a non-set.",
+   "insight": "Mathematics is built on absolute truths. If the definition of a set changed with the observer, the whole logical structure of functions would collapse.",
+   "trap": "Thinking a collection is a set just because you can list some members. A list is not a set if the rule is vague.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/371734e328815424.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": [
+      "Set",
+      "Natural numbers",
+      "Vowels",
+      "Divisors of 10"
+     ],
+     "right": [
+      "Not a Set",
+      "Talented writers",
+      "Rich people",
+      "Difficult topics"
+     ],
+     "caption": "Objective vs Subjective Collections"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Standard mathematical sets: N, Z, Q, R",
+   "gist": "Specific capital letters represent universal sets of numbers: N (Natural), Z (Integers), Q (Rational), and R (Real).",
+   "core": "Mathematics uses standard symbols to avoid lengthy descriptions. N denotes the set of all natural numbers {1, 2, 3, ...}. Z represents all integers {..., -2, -1, 0, 1, 2, ...}, originating from the German word 'Zahlen'. Q represents rational numbers, which are numbers that can be written as p/q where p, q ∈ Z and q ≠ 0. R is the set of real numbers, encompassing both rationals and irrationals. These sets are fundamental building blocks for coordinate geometry and calculus. Knowing these symbols is essential for reading set-builder notation used in competitive exams.",
+   "example": "Identify the set for -3, 0.5, and √2. -3 ∈ Z and R. 0.5 ∈ Q and R. √2 ∈ R but √2 ∉ Q. Note that all natural numbers are integers. Check: N is {1, 2, 3...}, so 0 ∉ N.",
+   "shortcut": "N: Counting (1,2,3). Z: Whole line (...,-1,0,1). Q: Fractions. R: Everything on the number line.",
+   "insight": "These sets form a hierarchy. Every time we needed to solve a new type of equation (like x + 1 = 0 or x² = 2), we expanded our number set.",
+   "trap": "Confusing Q and Z. Remember Q stands for 'Quotient' (rational numbers) and Z for 'Integers'.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/52254e5ce88cb953.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Standard mathematical sets: N, Z, Q, R",
+      "Specific capital letters represent universal sets of numbers"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Positive subsets: Z⁺, Q⁺, R⁺",
+   "gist": "A '+' superscript on a set symbol restricts the set to strictly positive elements, excluding zero and negative values.",
+   "core": "When we need to specify only the positive members of a number set, we use a superscript '+'. For example, Z⁺ denotes the set of positive integers {1, 2, 3, ...}, which is identical to the set of natural numbers N. Similarly, Q⁺ represents positive rational numbers, and R⁺ represents positive real numbers. Importantly, 0 is neither positive nor negative, so it is never included in any set with a '+' or '-' superscript. These notations are frequently used in defining domains and ranges for functions like logarithms, where only positive values are valid. This provides a compact way to write constraints.",
+   "formula": "x \\in R^+ \\implies x > 0",
+   "example": "In R, we have numbers like -5, 0, and 5. In R⁺, only 5 is included. Here, R- would contain -5. Neither R⁺ nor R- contains 0. Check: 5 > 0 is true, so 5 ∈ R⁺.",
+   "shortcut": "Set⁺ means 'elements > 0'. It does NOT mean 'elements ≥ 0'. Zero is excluded!",
+   "insight": "Think of the '+' as a filter that only lets through numbers to the right of zero on the number line.",
+   "trap": "Including zero in Z⁺ or R⁺. Zero is unsigned and must be excluded from positive-only sets.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/b5bfe60dd0911443.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "R",
+     "b_title": "R+",
+     "a": "R-",
+     "both": "R+",
+     "b": ""
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set Notation: Naming and Element Representation",
+   "gist": "Sets are typically labeled with uppercase letters, while their individual elements are written in lowercase.",
+   "core": "A set is a well-defined collection of distinct objects. In mathematics, we use specific capital letters to represent standard sets: N for natural numbers, Z for integers, Q for rationals, and R for real numbers. Using capital letters for the set itself (like A or B) and lowercase letters for its members (like a, b, or x) helps distinguish the collection from its parts. This convention is universal in algebraic and set-theoretic proofs to maintain clarity. If an element belongs to a set, we use specific notation to show membership. The definition of a set must be objective; collections based on subjective adjectives like 'beautiful' or 'talented' do not qualify as sets in the mathematical sense.",
+   "formula": "A = \\{a, b, c, \\dots, x\\}",
+   "example": "Let V be the set of vowels in English. We write V = {a, e, i, o, u}. Here V is the capital name of the set, and the individual letters like 'e' are the elements. If we consider the word 'ROOT', the set of its letters is {R, O, T}. Check: Elements are unique and lowercase.",
+   "shortcut": "Always use CAPITAL letters for the name of the whole group and small letters for the individual items inside.",
+   "insight": "Think of the capital letter as the 'container label' and the lowercase letters as the 'items inside'. You wouldn't name a box and the toy inside it the same way.",
+   "trap": "Using lowercase letters to name a set or repeating elements in roster form (like writing {1, 2, 2} instead of {1, 2}).",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/e5e858753907879a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Set Notation: Naming and Element Representation",
+      "The definition of a set must be objective"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Non-membership in a Set (∉)",
+   "gist": "The symbol ∉ indicates that a specific object is not an element of a particular set, meaning it fails the set's defining criteria.",
+   "core": "A set is a well-defined collection of objects, where 'well-defined' means there is a clear rule to determine if any object belongs to it. We use the Greek symbol ϵ (epsilon) for membership. If an object 'b' does not satisfy the characteristic property of set A, we say 'b does not belong to A' and write it as b ∉ A. This distinction is crucial in mathematics to maintain the precision of sets. For instance, in a set of prime factors of 30, the number 15 is a divisor but not a prime, so 15 ∉ {2, 3, 5}. The rule must be objective; subjective collections like 'best players' are not sets because membership is debatable.",
+   "example": "Let V be the set of vowels in the English alphabet, so V = {a, e, i, o, u}. The letter 'a' is an element, so a ∈ V. However, the letter 'b' is a consonant and not a vowel. Thus, b ∉ V. Check: 'b' is not in the list {a, e, i, o, u}, so the statement b ∉ V is true.",
+   "shortcut": "Think of ∈ as 'is in' and ∉ as 'is not in'. If the element is not listed in roster form, ∉ applies.",
+   "insight": "Membership is binary; an object is either strictly inside the set or strictly outside. There is no middle ground or 'partial' membership in classical set theory.",
+   "trap": "Confusing ∉ (not an element) with ⊈ (not a subset). Use ∉ when comparing an individual object to a set.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/146de8fff1f31c32.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "V",
+     "a": "a, e, i, o, u",
+     "both": "",
+     "b_title": "",
+     "b": "b",
+     "caption": "Element 'b' lies outside the set V of vowels."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Roster (Tabular) Form: Listing elements in braces { }",
+   "gist": "In roster form, every element of a set is listed explicitly, separated by commas, and enclosed within curly brackets { }.",
+   "core": "Roster form, or tabular form, is a direct method of set representation where the actual members are written down. The order of elements is irrelevant; for example, {1, 2} and {2, 1} represent the identical set. Crucially, elements are not typically repeated; each distinct member is listed only once. If a set is infinite but follows a clear pattern, such as natural numbers, we list a few elements followed by three dots (ellipsis). This method is most effective for finite sets with a small number of elements or sets with a simple repeating sequence. It becomes impractical for very large or complex sets where set-builder notation is preferred.",
+   "example": "Represent the set of all prime factors of 210. The prime factorization is 210 = 2 × 3 × 5 × 7. Listing these distinct primes in braces, we get {2, 3, 5, 7}. Check: All listed numbers are prime and their product (210) is the target number.",
+   "shortcut": "Ignore order and repetition. {S, C, H, O, L} is the same as {S, C, H, O, O, L} or {L, O, H, C, S}.",
+   "insight": "Think of it like a physical bag of items; it doesn't matter which item you pull out first, and having two identical keys in the bag doesn't change what the keys open.",
+   "trap": "Repeating elements like writing {1, 2, 2, 3} instead of {1, 2, 3}. While not mathematically 'wrong', it is non-standard and redundant.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/cf8ee4e957c5ef4b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Roster Form: Listing elements in braces",
+      "every element of a set is listed explicitly"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Order in Roster Form: {a, b} = {b, a}",
+   "gist": "The sequence in which elements are listed inside a set's braces does not change the set's identity.",
+   "core": "In Roster or Tabular form, we list every individual member separated by commas within curly brackets. Mathematically, a set is defined solely by the elements it contains, not their arrangement. Whether you write the set of prime factors of 10 as {2, 5} or {5, 2}, it remains the exact same mathematical object. This property is crucial when solving equations where roots might be found in different orders. However, each unique element must be present for two sets to be considered identical. The order of listing is purely a matter of convenience or convention.",
+   "formula": "\\{1, 2, 3\\} = \\{3, 2, 1\\}",
+   "example": "Consider the set of vowels in the word 'TASK'. The vowels are 'A'. If the word were 'AREA', the set of vowels is {A, E}. Changing this to {E, A} does not create a new set. Both represent the same collection of letters. Check: Both sets contain the same count and type of elements.",
+   "shortcut": "Treat sets like a bag of items; moving items around inside the bag doesn't change what's in the bag.",
+   "insight": "Unlike a sequence or a coordinates pair (x, y) where position matters, a set is 'unordered'. It cares only about 'membership'.",
+   "trap": "Thinking that {1, 2} and {2, 1} are different sets in coordinate geometry contexts.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/e801ac63857d6f16.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Order in Roster Form: a, b = b, a",
+      "1, 2, 3 = 3, 2, 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Repetition in Roster: Distinct Elements Only",
+   "gist": "In roster notation, elements are generally not repeated; even if an item appears multiple times in a collection, it is listed once.",
+   "core": "When representing a set, we focus on the distinct members of the group. If an object is a member, it is simply 'in' the set. Listing it twice provides no additional information and is conventionally avoided. For instance, in the set of letters for the word 'ROOT', the letter 'O' is repeated in the word but only written once in the set as {R, O, T}. This rule ensures that the cardinality (size) of the set is clearly understood based on unique entries. It applies to all mathematical sets unless specifically dealing with 'multisets', which are not part of the standard NCERT curriculum.",
+   "example": "Write the set of digits in the number 112233. Even though 1, 2, and 3 each appear twice, the set is represented as {1, 2, 3}. The number of elements is 3, not 6. Check: Elements are 1, 2, and 3; no others exist in the source.",
+   "shortcut": "Always 'filter' your list to remove duplicates before finalizing the curly braces.",
+   "insight": "A set is like a guest list for a party; listing 'Rahul' twice doesn't mean two different Rahuls are invited.",
+   "trap": "Writing the same element twice inside braces (e.g. {1, 1, 2}), or counting a repeated letter as an extra element when finding n(A).",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/e51a195617feec95.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "elements are generally not repeated",
+      "we focus on the distinct members of the group"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Infinite Sets in Roster Form: The Ellipsis (...)",
+   "gist": "Infinite sets are shown by listing enough elements to establish a pattern, followed by three dots.",
+   "core": "Some sets contain an unlimited number of elements, making it impossible to list them all. To represent these in Roster form, we write a few initial elements that clearly demonstrate the underlying rule or pattern, and then append three dots, called an ellipsis. For example, the set of natural numbers is N = {1, 2, 3, ...}. For integers which extend infinitely in both directions, we use dots at both ends: {..., -2, -1, 0, 1, 2, ...}. This notation assumes the reader can deduce the sequence. If the pattern is not obvious, Set-Builder form is preferred to avoid ambiguity.",
+   "formula": "\\mathbb{N} = \\{1, 2, 3, \\dots\\}",
+   "example": "The set of positive even integers is {2, 4, 6, ...}. The first three numbers show we are adding 2 each time, and '...' indicates this continues forever. Check: 8 would be the next logical element.",
+   "shortcut": "Use exactly three dots. Always provide enough terms (usually 3 or 4) so the pattern is unmistakable.",
+   "insight": "The ellipsis is a 'mathematical etc.' that signifies the infinite continuation of a established logical sequence.",
+   "trap": "Writing {1, 2, 3, ...} for the set {1, 2, 3, ..., 100}, omitting the final element 100 of a finite set.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/57b671db2b0c4d56.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Infinite Sets in Roster Form: The Ellipsis",
+      "Set-Builder form is preferred to avoid ambiguity"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set-Builder Form: Using a Common Property P(x)",
+   "gist": "Define a set by stating the property that all its members must satisfy, written as {x : P(x)}.",
+   "core": "Set-builder form is a powerful way to describe sets by their defining characteristics rather than listing their elements. We use a variable, typically 'x', to represent an arbitrary element, followed by a colon or vertical bar, and then the specific condition or property 'P(x)' that x must satisfy to be a member. This is especially useful for infinite sets or sets where listing is tedious. Every element inside the set must possess this property, and no element outside the set should possess it. It is the formal language used to define complex mathematical intervals and groups.",
+   "formula": "A = \\{x : P(x) \\text{ is true}\\}",
+   "example": "Represent A = {2, 3, 5, 7} in set-builder form. These are primes less than 10. We write A = {x : x is a prime number and x < 10}. Check: 2, 3, 5, 7 are the only numbers satisfying both conditions.",
+   "shortcut": "Read the ':' as 'such that' and the '{}' as 'the set of all'.",
+   "insight": "Think of set-builder form as a 'filter' or 'gatekeeper' that only lets in objects that pass a specific test.",
+   "trap": "Forgetting to specify the domain (like x ∈ N) when the property could apply to real numbers too.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/78222c476200b630.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      "Set A",
+      "x is even",
+      "x is prime"
+     ],
+     "edges": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "caption": "Logic flow for filtering elements into a set"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Conversion: Property to Roster List",
+   "gist": "Translating a descriptive property into a specific list of elements to visualize the set's contents.",
+   "core": "Conversion between set-builder and roster form is a fundamental skill for solving JEE problems. To convert a property like 'x is a vowel' into {a, e, i, o, u}, you must identify all objects in the universal context that satisfy the given rule. This process requires a clear understanding of mathematical definitions (like integers, primes, or divisors). If the set-builder form defines a range, such as {x ∈ N : 2 < x < 5}, the roster form will be the discrete list {3, 4}. This translation helps in performing set operations like Union or Intersection, which are often easier to compute when elements are visible.",
+   "example": "Convert {x : x is a positive divisor of 12} to roster form. The divisors are 1, 2, 3, 4, 6, and 12. Thus, the set is {1, 2, 3, 4, 6, 12}. Check: 12 ÷ 5 has a remainder, so 5 is correctly excluded.",
+   "shortcut": "List elements systematically (e.g., in increasing order) to ensure no member is missed during conversion.",
+   "insight": "Set-builder is like the recipe; Roster is the actual dish served on the table.",
+   "trap": "Missing elements when converting (e.g., forgetting '1' or the number itself when listing divisors).",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/1c89da7be7e2bc9f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Conversion: Property to Roster List",
+      "such as x ∈ N"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Solution Sets of Equations",
+   "gist": "The set containing all values of a variable that satisfy a given mathematical equation.",
+   "core": "In algebra, the 'solution set' is the collection of all roots of an equation. For a quadratic equation like x² - 5x + 6 = 0, the values that make the equation true are x=2 and x=3. In roster form, we represent this as {2, 3}. If an equation has no real solutions (like x² + 1 = 0 in the real number system), the solution set is the empty set Φ. Using set notation for solutions allows mathematicians to handle multiple answers as a single entity, which is useful for operations like finding common solutions between two different equations.",
+   "formula": "S = \\{x \\in \\mathbb{R} : f(x) = 0\\}",
+   "example": "Solve x² + x - 2 = 0. Factorizing gives (x + 2)(x - 1) = 0. The roots are x = -2 and x = 1. The solution set in roster form is {-2, 1}. Check: (-2)² + (-2) - 2 = 4 - 2 - 2 = 0; 1² + 1 - 2 = 0.",
+   "shortcut": "Always check if the problem specifies the domain (e.g., only 'natural number' solutions).",
+   "insight": "An equation is a question; the solution set is the complete, definitive answer in a single 'box'.",
+   "trap": "Including the variable 'x' inside the roster braces (e.g., writing {x=2, x=3} instead of {2, 3}).",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/46658c0b00b10a5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solution Sets of Equations",
+      "S = x ∈ mathbbR : f(x) = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set of Letters in a Word",
+   "gist": "A set derived from a word contains only its distinct characters, ignoring count and sequence.",
+   "core": "To form a set from the letters of a specific word, you extract every unique character used to spell that word. For the word 'MATHEMATICS', the letters are M, A, T, H, E, M, A, T, I, C, S. Since sets do not allow duplicates, we discard the second M, second A, and second T. The resulting set is {M, A, T, H, E, I, C, S}. This principle emphasizes that sets represent the 'types' of objects present, not their 'frequency'. This is a common NCERT exercise to test a student's grasp of the 'distinct elements' rule in roster representation.",
+   "formula": "\\text{Set}(W) = \\{c : c \\text{ is a char in } W\\}",
+   "example": "Find the set of letters in 'BETTER'. The letters are B, E, T, T, E, R. Removing duplicates (E and T), we get {B, E, T, R}. Check: Each letter B, E, T, R appears at least once in 'BETTER'.",
+   "shortcut": "Cross out letters as you list them to avoid accidentally repeating a character in your set.",
+   "insight": "The set of letters tells you what's in the 'alphabet soup' needed to spell the word.",
+   "trap": "Including commas between letters of the word but forgetting to remove duplicates.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/5657fbc3e94e5055.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      "BETTER",
+      "B",
+      "E",
+      "T",
+      "T",
+      "E",
+      "R",
+      "Distinct",
+      "B ",
+      "E ",
+      "T ",
+      "R"
+     ],
+     "edges": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       7,
+       9
+      ],
+      [
+       7,
+       10
+      ],
+      [
+       7,
+       11
+      ]
+     ],
+     "caption": "Extracting distinct letters from 'BETTER'"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "The Roster Method: Listing Divisors of a Number",
+   "gist": "The roster form lists all distinct elements of a set separated by commas within braces, like {1, 2, 3, 6, 7, 14, 21, 42}.",
+   "core": "To represent a set in roster or tabular form, we enumerate every member of the well-defined collection. For the set of natural numbers that divide 42, we find all integers n such that 42 mod n = 0. The order of elements is irrelevant; {1, 2, 3...} is the same as {42, 21, 14...}. Crucially, each element is written only once, even if it appears multiple times in a calculation. This method is practical for finite sets with a small number of elements or sets with a clear repeating pattern using dots. It fails when the set is too large or has no simple listing rule.",
+   "formula": "A = \\{1, 2, 3, 6, 7, 14, 21, 42\\}",
+   "example": "Write the set of prime divisors of 210. The divisors are 1, 2, 3, 5, 6, 7, 10, 14, 15, 21, 30, 35, 42, 70, 105, 210. Filtering for primes gives {2, 3, 5, 7}. Check: 2 × 3 × 5 × 7 = 210.",
+   "shortcut": "In roster form, {a, b, b, a} is simply {a, b}. Repetition and order do not change the set.",
+   "insight": "Think of a roster like a guest list for a party; you only care who is there, not how many times they walked through the door or what order they arrived in.",
+   "trap": "Repeating elements in the braces. While not mathematically wrong, it is non-standard and redundant.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/20db14370d302ebb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Roster Method: Listing Divisors of a Number",
+      "A = 1, 2, 3, 6, 7, 14, 21, 42"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set-Builder Notation: Defining by Property",
+   "gist": "Set-builder form defines a set by a rule {x : P(x)}, where P(x) is the common property shared by all elements.",
+   "core": "In set-builder notation, we represent all elements by a single symbol (usually x) followed by a colon or vertical bar meaning 'such that'. We then state the specific condition that an object must satisfy to belong to the set. For instance, the set of natural numbers between 3 and 10 is written as {x : x ∈ N and 3 < x < 10}. This form is powerful because it describes the 'essence' of the set rather than just listing its parts. It is used when elements share a unique characteristic not found in any other object. The braces denote 'the set of all'.",
+   "formula": "A = \\{x : x \\in \\mathbb{N}, 3 < x < 10\\}",
+   "example": "Convert A = {4, 5, 6, 7, 8, 9} to set-builder form. Identify the property: they are integers strictly between 3 and 10. We write {x : x ∈ Z, 3 < x < 10}. Check: 4, 5, 6, 7, 8, and 9 all satisfy the inequality and are integers.",
+   "shortcut": "The colon ':' always reads as 'such that'. Everything before it is the variable; everything after it is the rule.",
+   "insight": "Set-builder is like a filter: it looks at every possible object and only lets in those that 'pass' the property test.",
+   "trap": "Forgetting to specify the number system (like x ∈ N or x ∈ R), which can lead to including decimals when only integers were intended.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/d4dfcec7eabf52af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       4,
+       9,
+       "[]"
+      ]
+     ],
+     "inequality": "3 < x < 10, x ∈ N"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Prime Factors as Well-Defined Sets",
+   "gist": "A set must be well-defined: for any object, we must be able to say definitively if it belongs to the collection or not.",
+   "core": "A collection is a set only if it is 'well-defined'. For a number like 210, the collection of its prime factors is {2, 3, 5, 7}. This is a set because there is no ambiguity; 5 is a prime divisor, while 4 is not. Conversely, 'the five most talented mathematicians' is not a set because 'talented' is subjective. In mathematics, we use standard symbols: N for natural numbers, Z for integers, Q for rationals, and R for real numbers. We use the symbol ∈ to mean 'belongs to' and ∉ for 'does not belong to'. Every element in a set must be distinct.",
+   "example": "Let P be the set of prime factors of 30. Since 30 = 2 × 3 × 5, P = {2, 3, 5}. Here, 2 ∈ P and 5 ∈ P, but 15 ∉ P because 15 is not prime, and 7 ∉ P because it doesn't divide 30. Check: 2, 3, 5 are the only prime divisors.",
+   "shortcut": "Use the epsilon symbol ∈ for 'is an element of'. If the criteria for joining a collection is an opinion, it's not a set.",
+   "insight": "A set is like a club with very strict, written entry rules. If the rules depend on the judge's mood, the club isn't a set.",
+   "trap": "Including 1 in the set of prime factors of 210. 1 is neither prime nor composite, so 1 ∉ {2, 3, 5, 7}.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/0583078429829659.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "circles": [
+      {
+       "x": 0,
+       "y": 0,
+       "r": 2,
+       "label": "P"
+      }
+     ],
+     "points": [
+      {
+       "x": -0.5,
+       "y": 0.5,
+       "label": "2"
+      },
+      {
+       "x": 0.5,
+       "y": 0.5,
+       "label": "3"
+      },
+      {
+       "x": 0,
+       "y": -0.5,
+       "label": "5"
+      },
+      {
+       "x": 2.5,
+       "y": 1.5,
+       "label": "15"
+      }
+     ],
+     "caption": "Set P contains 2, 3, 5; 15 is outside"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Continuous vs Discrete: The Roster Limit",
+   "gist": "Real numbers cannot be listed in roster form because they are uncountable and don't follow a simple discrete pattern.",
+   "core": "While natural numbers {1, 2, 3, ...} or even integers {..., -2, -1, 0, 1, 2, ...} have a clear 'next' element allowing for roster representation with ellipses, real numbers (R) are continuous. Between any two real numbers, there are infinitely many more. This lack of a discrete pattern means we cannot list them one by one. Consequently, sets of real numbers (like intervals) are almost always written in set-builder form, such as {x : x ∈ R, 0 < x < 1}. The roster form is strictly for discrete collections where members can be clearly sequenced or named.",
+   "formula": "\\mathbb{R} = \\{x : x \\text{ is a real number}\\}",
+   "example": "Consider the set of all real numbers between 1 and 2. In set-builder: {x : x ∈ R, 1 < x < 2}. You cannot write this as {1.1, 1.2, ...} because you miss 1.11, 1.111, and infinitely many others. Check: No discrete list can cover a continuous interval.",
+   "shortcut": "If you can't identify the 'next' number after a member, you probably can't use roster form.",
+   "insight": "Roster form is like a ladder (steps); real numbers are like a ramp (continuous). You can't list every 'point' on a ramp.",
+   "trap": "Trying to use dots {1, 2, 3, ...} for real numbers. This notation implies a jump of 1, which only works for N or Z.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/8cf2d832e4b3d7db.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Continuous vs Discrete: The Roster Limit",
+      "mathbbR = x : x is a real number"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s02",
+   "title": "Empty Set: Definition and Properties",
+   "gist": "An empty set, also known as a null or void set, contains no elements at all.",
+   "core": "In set theory, a set is characterized by its members. A set is defined as empty if it has zero elements. For instance, the set of all integers whose square is negative is empty because no real number satisfies this condition. The empty set is unique and is considered a subset of every set. It represents a collection that is logically consistent but physically vacant. In the context of JEE, identifying an empty set often involves solving an equation or checking a property (like being an even prime greater than 2) that has no valid solution in the given domain. An empty set is always finite.",
+   "formula": "A = \\emptyset \\implies |A| = 0",
+   "example": "Let A = {x : x² - 2 = 0 and x is a rational number}. Solving x² = 2 gives x = ±√2. Since √2 is irrational, no rational x satisfies the condition. Thus, A contains no elements. Check: Number of elements n(A) = 0.",
+   "shortcut": "A set is empty if the governing condition implies a logical contradiction or has no solutions in the specified domain.",
+   "insight": "Think of an empty set like an empty box. The box (the set) exists as a concept, but it currently holds nothing inside.",
+   "trap": "Mistaking a set containing zero, {0}, for an empty set. {0} has one element (the number zero), so it is not empty.",
+   "ncert": "NCERT Mathematics XI, 1.3 The Empty Set",
+   "figure": {
+    "key": "kit/5c271a8898d0ef4b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Empty Set: Definition and Properties",
+      "A = emptyset ⇒ |A| = 0",
+      "An empty set is always finite"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s02",
+   "title": "Notation for the Empty Set: φ and { }",
+   "gist": "The empty set is represented by the Greek letter phi (φ) or a pair of empty braces { }.",
+   "core": "Standard mathematical notation provides two distinct ways to denote a null set. The first is the symbol φ (phi), and the second is a pair of curly braces { } with nothing written between them. These notations are strictly equivalent and interchangeable. However, one must never combine them; writing {φ} changes the meaning entirely. In roster form, we simply leave the space between braces blank to indicate the absence of elements. When describing an empty set in set-builder form, we write a property that is impossible to satisfy, which effectively defines the φ set.",
+   "example": "Represent the set B = {x : x is a natural number and 5 < x < 6} in standard notation. Since no natural number exists between 5 and 6, we write B = φ or B = { }. Check: B contains no elements.",
+   "shortcut": "Use φ or { } only. Do not put the φ symbol inside the braces unless you intend to define a set containing the empty set.",
+   "insight": "Notation is like a label. φ is a specific label for 'nothing', while { } is a container shown to be empty.",
+   "trap": "Using the notation {φ} to represent an empty set. This is a singleton set, not an empty set.",
+   "ncert": "NCERT Mathematics XI, 1.3 The Empty Set",
+   "figure": {
+    "key": "kit/70dc2ecd98efe872.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "we write a property that is impossible to satisfy",
+      "The first is the symbol φ (phi)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s02",
+   "title": "The Singleton Set Mistake: {φ} is not Empty",
+   "gist": "The set {φ} contains exactly one element, which is the empty set itself; it is a singleton set.",
+   "core": "A common confusion arises when nesting sets. The empty set φ contains no elements. However, the set {φ} is a set that has the empty set as its member. In the hierarchy of sets, an empty set is an element of the set {φ}. Therefore, the cardinality of φ is 0, but the cardinality of {φ} is 1. Such a set is called a singleton set. This distinction is crucial when working with power sets or determining if a set is empty. In JEE, always count the number of objects inside the outermost braces to determine if a set is truly void.",
+   "formula": "n(\\emptyset) = 0 \\text{ but } n(\\{\\emptyset\\}) = 1",
+   "example": "Let set S = {φ}. Here, the element is φ. If we ask how many elements are in S, the answer is 1. If set A = { }, then A is empty. Check: |S| = 1 whereas |φ| = 0.",
+   "shortcut": "Count the commas and items. If there is one item (even if that item is φ or 0) inside the braces, the set is not empty.",
+   "insight": "Imagine a box. An empty set is an empty box. The set {φ} is a box containing another empty box. The outer box is not empty!",
+   "trap": "Confusing the set {φ} with the symbol φ. The former is a set containing a set; the latter is the empty set itself.",
+   "ncert": "NCERT Mathematics XI, 1.3 The Empty Set",
+   "figure": {
+    "key": "kit/a8d44b9e8c2bb4b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Singleton Set Mistake: φ is not Empty",
+      "n(emptyset) = 0 but n(emptyset) = 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s03",
+   "title": "Cardinal Number n(S): The Size of a Set",
+   "gist": "The cardinal number n(S) represents the total count of unique elements belonging to a finite set S.",
+   "core": "For any finite set S, the symbol n(S) denotes the number of distinct elements present in the set. This is often called the cardinality. When calculating n(S), repetitions of the same element do not change the count; for example, {1, 2, 2} is effectively {1, 2} and thus has a cardinal number of 2. If S is the empty set ∅, then n(S) = 0. The concept of n(S) as a natural number is the formal requirement for a non-empty set to be classified as finite. In JEE problems involving unions and intersections, the cardinal number is the fundamental unit of calculation. This definition applies strictly to finite sets only.",
+   "formula": "n(S) = k, \\text{ where } k \\in \\mathbb{N} \\cup \\{0\\}",
+   "example": "Let set A = {2, 4, 6, 8, 10} and set B = {x : x is a letter in the word 'APPLE'}. For A, we count 5 numbers, so n(A) = 5. For B, the distinct elements are {A, P, L, E}, so n(B) = 4. \nCheck: 'P' is repeated in 'APPLE' but counted once in n(B).",
+   "shortcut": "Always list the set in roster form and remove duplicates before counting to find the correct cardinal number n(S).",
+   "insight": "Cardinality is the 'size' of the set. Just as length measures a line, n(S) measures the 'population' of a finite set.",
+   "trap": "Counting repeated elements more than once. In {1, 2, 2, 3}, the cardinal number is 3, not 4.",
+   "ncert": "NCERT Mathematics XI, 1.4 Finite and Infinite Sets",
+   "figure": {
+    "key": "kit/4dffe005899e8e0f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "elements": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "caption": "Cardinality n(S) = 4 for set S = {10, 20, 30, 40}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s03",
+   "title": "Finite and Infinite Sets",
+   "gist": "A set is finite if it is empty or has a fixed number of elements; otherwise, it is infinite.",
+   "core": "A set S is finite if its distinct elements can be counted, resulting in a natural number n(S), or if it is empty (ϕ). For example, the set of days in a week is finite because the count is exactly 7. In contrast, an infinite set has a count that is not a finite natural number, like the set of all natural numbers N = {1, 2, 3, ...}. While we represent some infinite sets using dots to show a pattern, not all can be written in roster form. Specifically, the set of real numbers R cannot be listed this way because its elements follow no predictable discrete pattern. A set is infinite if the process of counting its members never terminates.",
+   "formula": "n(A) = k \\text{ where } k \\in \\mathbb{N} \\cup \\{0\\}",
+   "example": "Consider A = {x : x ∈ N and (x-1)(x-2) = 0}. Solving the equation gives x = 1, 2. Since both belong to N, A = {1, 2}. The number of elements n(A) = 2, which is a finite natural number. Check: The count ends at 2, so the set is finite.",
+   "shortcut": "If a set has a definite start and end, or a specific count of members, it is finite. Dots '...' usually signal an infinite set.",
+   "insight": "A line segment contains infinitely many points because between any two points, another point always exists, making the count unending.",
+   "trap": "Thinking the empty set ϕ is infinite because it has no elements. By definition, the empty set is finite with n(ϕ) = 0.",
+   "ncert": "NCERT Mathematics XI, 1.4 Finite and Infinite Sets",
+   "figure": {
+    "key": "kit/0764ac56586d9239.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finite and Infinite Sets",
+      "n(A) = k where k ∈ mathbbN cup 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s03",
+   "title": "Roster notation for infinite sets: Pattern requirement",
+   "gist": "Infinite sets can be written in roster form using three dots (...) only if a clear, repetitive structure exists.",
+   "core": "Representing infinite sets in roster form involves listing enough elements to establish a definite sequence, followed by three dots (ellipses). This notation is only valid when the rule governing the elements is obvious to the reader. For instance, the set of even natural numbers {2, 4, 6, ...} has a clear +2 pattern. If the dots are at the end, the set continues forever. If dots are in the middle, they represent missing elements in a finite sequence. This method fails if the elements are chaotic or lack a predictable mathematical progression. It is strictly used for sets where the 'next' element can be determined without ambiguity.",
+   "example": "The set of odd integers is written as {..., -3, -1, 1, 3, ...}. For the set of squares of natural numbers, we write {1, 4, 9, 16, ...}. Here, the pattern is n² where n ∈ N. Check: The 5th element would be 5² = 25, which is easily predictable.",
+   "shortcut": "Always provide at least three or four elements before the dots to ensure the pattern (like arithmetic or geometric) is unmistakably clear.",
+   "insight": "Think of the three dots as a 'logical continuation' signal; if the logic isn't there, the signal is meaningless.",
+   "trap": "Writing a set like {2, 3, 5, 7, ...} for 'all primes' without stating the rule, or assuming the next term is unambiguous when it is not.",
+   "ncert": "NCERT Mathematics XI, 1.4 Finite and Infinite Sets",
+   "figure": {
+    "key": "kit/cf3ee5f36796c87b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Roster notation for infinite sets: Pattern requirement",
+      "repetitive structure exists"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s03",
+   "title": "Real Numbers: The Roster Form Exception",
+   "gist": "The set of real numbers (R) cannot be expressed in roster form because its elements do not follow a specific, listable pattern.",
+   "core": "Infinite sets are typically written by listing a few elements followed by dots, but this requires a 'discrete' and 'patterned' nature. The set of real numbers R is 'uncountably infinite'. Between any two real numbers, there are infinitely many other real numbers. Because they do not follow a simple sequential pattern (like adding 1 or doubling), you cannot list 'consecutive' real numbers. Thus, R cannot be described in roster form. Instead, we must use set-builder notation or interval notation to describe these sets. This limitation applies to any set where elements are continuous rather than discrete.",
+   "formula": "R = \\{x : x \\text{ is a real number}\\}",
+   "example": "Consider the interval between 0 and 1. You cannot start a roster list like {0, 0.1, 0.01, ...} because you miss 0.001, √2/10, and infinitely many others. There is no 'next' number after 0. Check: Any list {a, b, c, ...} implies a gap-filled sequence.",
+   "shortcut": "If you cannot define the 'next' smallest element in a set, you cannot use the roster method.",
+   "insight": "Real numbers are like a solid line; roster form is like a string of separate beads. You can't describe a solid line by naming individual beads.",
+   "trap": "Trying to write R as ..., -1, 0, 1, ...; this only describes Integers (Z), completely missing all fractions and irrationals.",
+   "ncert": "NCERT Mathematics XI, 1.4 Finite and Infinite Sets",
+   "figure": {
+    "key": "kit/48217581008697b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Real Numbers: The Roster Form Exception",
+      "R = x : x is a real number"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Requirement for Equality: Mutual Membership",
+   "gist": "A = B requires that A is a subset of B and B is a subset of A.",
+   "core": "For two sets to be equal, the relationship must be bidirectional. This is often proved in higher mathematics by showing two conditions: first, that every element 'x' belonging to set A must also belong to set B; second, that every element 'y' belonging to set B must also belong to set A. If the first condition fails, A cannot be equal to B. If the second condition fails, B cannot be equal to A. This formalizes the idea that the sets 'exhaust' each other perfectly. In competitive exams, this is the standard way to prove two complex set-builder notations represent the same collection. It fails if one set is a proper subset of the other.",
+   "formula": "A = B \\implies A \\subseteq B \\text{ and } B \\subseteq A",
+   "example": "Set P is the set of prime factors of 30: P = {2, 3, 5}. Set Q is the set of primes less than 6: Q = {2, 3, 5}. Since all elements of P are in Q and all elements of Q are in P, P = Q. Check: 2, 3, 5 are the only elements in both.",
+   "shortcut": "If you find even one element in A that is not in B, stop; they are not equal.",
+   "insight": "Think of two boxes. If every item in Box 1 is in Box 2, and Box 2 has no 'extra' items not found in Box 1, the contents are identical.",
+   "trap": "Checking only one direction. If A = {1, 2} and B = {1, 2, 3}, A ⊆ B is true, but B ⊆ A is false, so A ≠ B.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/e087a1f3086d0165.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Requirement for Equality: Mutual Membership",
+      "A = B ⇒ A subseteq B and B subseteq A",
+      "fails if one set is a proper subset of the other"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Redundancy: Repetition Does Not Change a Set",
+   "gist": "Repeating an element within the curly braces does not create a new or different set.",
+   "core": "In set theory, the multiplicity of an element is ignored. A set is defined only by which distinct objects it contains. For example, the set {1, 2, 2, 3} is exactly the same as {1, 2, 3}. While writing sets, we usually avoid repetition for the sake of brevity and clarity, but mathematically, {a, a, b} and {a, b} are equal sets. This property distinguishes sets from 'multisets' used in advanced computer science. When solving equations, if you get roots as 2 and 2 (a repeated root), the solution set is simply {2}. This rule applies universally across all types of sets.",
+   "formula": "\\{a, a, b\\} = \\{a, b\\}",
+   "example": "Let A = {x : x is a letter in 'SCHOOL'} = {S, C, H, O, L}. Let B = {x : x is a letter in 'SCHOOLDAYS'}. A consists of 5 distinct letters. Even if we wrote 'O' twice as in {S, C, H, O, O, L}, it remains the same 5-element set. Check: Distinct elements only.",
+   "shortcut": "When listing elements of a set, always write each distinct element only once to avoid confusion.",
+   "insight": "A set is like a unique collection of stamps. Having two identical 5-paise stamps doesn't mean you have two different 'types' of stamps in your collection.",
+   "trap": "Counting repeated elements when determining the cardinality of a set. {1, 1, 2} has only 2 elements, not 3.",
+   "ncert": "NCERT Mathematics XI, 1.5 Equal Sets",
+   "figure": {
+    "key": "kit/5916e6b57ad4f5ee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "items": [
+      {
+       "left": "{1, 2, 2, 3}",
+       "right": "{1, 2, 3}",
+       "relation": "="
+      }
+     ],
+     "caption": "Repetition of '2' does not change the set's identity."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Permutation: Order of Elements is Irrelevant",
+   "gist": "The sequence in which elements are listed does not affect the identity of the set.",
+   "core": "Sets are unordered collections of objects. The sets {a, b, c} and {c, a, b} are considered equal because they contain exactly the same members. The arrangement of elements inside the braces is a matter of convenience and does not carry any mathematical significance. This is a fundamental difference between a set and a sequence or an ordered pair. In a sequence (1, 2), the order matters, but in a set {1, 2}, it does not. Whether you list numbers in ascending, descending, or random order, the set's identity remains unchanged. This holds true for all finite and infinite sets.",
+   "formula": "\\{1, 2, 3\\} = \\{3, 2, 1\\}",
+   "example": "Set A = {x : x² - 5x + 6 = 0} gives roots 2 and 3, so A = {2, 3}. Set B = {3, 2}. Since every element of A is in B and vice versa, A = B. Check: both contain exactly 2 and 3.",
+   "shortcut": "Don't be fooled by shuffled elements. Just verify the 'content' of the sets, not the 'position' of the elements.",
+   "insight": "If you put an apple and an orange in a bag, it's an 'apple-orange' bag regardless of which one you put in first.",
+   "trap": "Mistaking an ordered pair (a, b) for a set {a, b}. In ordered pairs, (1, 2) ≠ (2, 1), but in sets, {1, 2} = {2, 1}.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "sets/fd3cca9fa1034c30.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": " · Public domain",
+    "licence": "Public domain",
+    "author": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Permutations_RGB.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Unequal Sets: Identifying A ≠ B",
+   "gist": "Sets are unequal if there is at least one element present in one set that is missing from the other.",
+   "core": "Two sets are said to be unequal, denoted as A ≠ B, if they do not satisfy the condition of having exactly the same elements. This occurs in two scenarios: either there is an element in A that is not in B, or there is an element in B that is not in A (or both). For example, {1, 2, 3} and {1, 2, 4} are unequal because 3 is in the first but not the second, and 4 is in the second but not the first. Even a single discrepancy is sufficient to declare them unequal. This concept is crucial when comparing solution sets of different equations.",
+   "example": "Let A = {x : x is an even natural number} = {2, 4, 6, ...}. Let B = {x : x is a multiple of 4} = {4, 8, 12, ...}. Here A ≠ B because 2 ∈ A but 2 ∉ B. Check: One missing element is enough to prove A ≠ B.",
+   "shortcut": "To prove A ≠ B, just find one 'counter-example' element that is in one set but not the other.",
+   "insight": "If two people have the same name but live in different houses, they aren't the same person. One difference is all it takes to be unique.",
+   "trap": "Assuming sets are equal just because they have the same number of elements. {1, 2} and {3, 4} are unequal.",
+   "ncert": "NCERT Mathematics XI, 1.5 Equal Sets",
+   "figure": {
+    "key": "kit/4a6f85994c00031f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Unequal Sets: Identifying A ≠ B",
+      "concept is crucial"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Integral Roots vs. General Solutions",
+   "gist": "Equality depends on the domain specified (Integers Z vs. Real numbers R) for the variable.",
+   "core": "When sets are defined by equations, the replacement set (domain) determines the elements. For an equation like x² = 25, the set of real roots is {-5, 5}. However, if the set E is defined as the 'positive integral roots' of x² - 2x - 15 = 0, we factorize it to (x-5)(x+3)=0. The roots are 5 and -3. Since only 5 is a positive integer, E = {5}. Comparing these, the first set D = {-5, 5} is not equal to E = {5} because -5 ∈ D but -5 ∉ E. Precise attention to constraints like 'positive', 'integer', or 'natural' is mandatory for checking equality.",
+   "example": "A = {x ∈ Z : x² ≤ 4} = {-2, -1, 0, 1, 2}. B = {x ∈ R : x² - 3x + 2 = 0} = {1, 2}. Here A ≠ B because 0 ∈ A but 0 ∉ B. Check: A has 5 elements, B has 2. They cannot be equal.",
+   "shortcut": "Always list the elements of set-builder forms explicitly before comparing them for equality.",
+   "insight": "The equation is the 'rule', but the domain (like Z or R) is the 'filter'. Different filters on the same rule produce different sets.",
+   "trap": "Ignoring the word 'positive' or 'integer' in the set definition and including all numerical roots of the equation.",
+   "ncert": "NCERT Mathematics XI, 1.5 Equal Sets",
+   "figure": {
+    "key": "kit/e869929997ccb503.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Integral Roots vs. General Solutions",
+      "the replacement set (domain) determines the elements"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s04",
+   "title": "Equivalent vs. Equal Sets",
+   "gist": "Equal sets must have the same elements; equivalent sets only need the same number of elements.",
+   "core": "Equality is a much stronger condition than equivalence. Two finite sets are equivalent if they have the same cardinality, i.e., n(A) = n(B). For example, {1, 2} and {a, b} are equivalent because both have 2 elements, but they are not equal because their elements differ. Every pair of equal sets is naturally equivalent because they are essentially the same set. However, the converse is not true; equivalent sets are usually not equal. This distinction is vital in exams: 'Equal' means identical elements, whereas 'Equivalent' means identical count. This logic extends to infinite sets via one-to-one correspondence.",
+   "formula": "A = B \\implies n(A) = n(B)",
+   "example": "Set A = {1, 2, 3} and Set B = {x, y, z}. Here n(A) = 3 and n(B) = 3, so A and B are equivalent. But A ≠ B because 1 ∈ A but 1 ∉ B. Check: Equality requires the same 'what', equivalence requires the same 'how many'.",
+   "shortcut": "If n(A) ≠ n(B), the sets can never be equal. If n(A) = n(B), they *might* be equal; check the elements.",
+   "insight": "Two boxes might both contain 3 items (equivalent), but one might have 3 pens and the other 3 clips (not equal).",
+   "trap": "Confusing the terms and claiming {1, 2} = {3, 4} because they are both 'size 2'. These are equivalent, not equal.",
+   "ncert": "NCERT Mathematics XI, 1.5 Equal Sets",
+   "figure": {
+    "key": "kit/5406d05cac21f3d8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "items": [
+      {
+       "left": "{1, 2}",
+       "right": "{a, b}",
+       "relation": "\\sim (Equivalent)"
+      }
+     ],
+     "caption": "Equivalent sets have the same count, not same elements."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Subsets (A ⊂ B): Membership Inclusion",
+   "gist": "A set A is a subset of B if every single element belonging to A is also found within B.",
+   "core": "In set theory, A is considered a subset of B, written as A ⊂ B, when the membership condition x ∈ A necessitates x ∈ B. This relationship implies that A is contained within B. The container set B may have additional elements not present in A, or it may be identical to A. If every element of B is also in A, then B ⊂ A, leading to the condition A = B. Thus, A = B if and only if A ⊂ B and B ⊂ A. This concept is fundamental for classifying number systems and defining set equality. The subset relation fails if even one element of A is missing from B.",
+   "example": "Let X be the set of all students in your school and Y be the set of students in your class. Since every student in your class is necessarily a student of the school, Y ⊂ X. If Y has 30 students and X has 1000, Y is a proper subset. Check: A student in class 11 is in the school.",
+   "shortcut": "To prove A ⊂ B, pick an arbitrary element x in A and show it must satisfy the condition for B.",
+   "insight": "Think of B as a larger boundary. A is either a smaller region inside it or the exact same region; it never spills outside.",
+   "trap": "Confusing ∈ (belongs to) with ⊂ (is a subset of). A subset is a set of elements, not a single element itself.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/e33bd66267c68060.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "A",
+     "b_title": "B",
+     "a": "",
+     "both": "A",
+     "b": "B-A"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Logical Implication in Subsets: A ⊂ B if x ∈ A ⇒ x ∈ B",
+   "gist": "A ⊂ B means being in A is a sufficient condition for being in B, using the implication symbol ⇒.",
+   "core": "The definition of a subset is rooted in logical implication, denoted by the symbol ⇒. We state A ⊂ B if the statement 'x is an element of A' implies 'x is an element of B'. This one-way implication allows B to be larger than A. In mathematics, we use this to build hierarchies: for example, the set of natural numbers N implies the set of integers Z, which implies rational numbers Q, eventually leading to real numbers R. Each step uses the ⇒ logic to establish a subset chain. If the implication fails for even one element, we write A ⊄ B. This logic is the standard for formal mathematical proofs involving sets.",
+   "example": "Let A = {2, 4, 6} and B = {x : x is an even natural number}. Here, x ∈ A ⇒ x is 2, 4, or 6, which are all even natural numbers, so x ∈ B. Thus A ⊂ B. However, 8 ∈ B does not imply 8 ∈ A, so B ⊄ A. Check: 2 ∈ A and 2 ∈ B holds.",
+   "shortcut": "Use ⇒ for one-way inclusion and ⇔ (if and only if) for showing two sets are exactly equal.",
+   "insight": "Implication acts like a one-way door; you can move from the specific subset A to the general set B, but not necessarily back.",
+   "trap": "Assuming the implication works backwards. x ∈ B does not guarantee x ∈ A unless the sets are equal.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/8eac68a0dd5ad8b3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Logical Implication in Subsets: A ⊂ B if x ∈ A ⇒ x ∈ B",
+      "using the implication symbol ⇒"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Proper Subsets and Supersets: A ⊂ B and A ≠ B",
+   "gist": "A is a proper subset of B if B contains all elements of A plus at least one extra; B is the superset.",
+   "core": "When A is a subset of B but is not identical to B, we call A a proper subset. In this scenario, B must contain at least one element that is not in A. Formally, A ⊂ B and A ≠ B. The set B is then referred to as the superset of A. For instance, in the set of real numbers, the set of irrational numbers T is a proper subset of R because every irrational number is real, but real numbers like 5 are not irrational. A set with only one element, like {a}, is called a singleton set and is a proper subset of any larger set containing 'a'. This distinction is crucial when counting the number of possible sub-collections.",
+   "example": "Let A = {1, 2, 3} and B = {1, 2, 3, 4}. Since all elements of A are in B but 4 ∈ B is not in A, A is a proper subset of B. Here, B is the superset. Check: A ⊂ B is true and A ≠ B is true because 4 is missing in A.",
+   "shortcut": "A proper subset is always 'strictly smaller' in content than its superset.",
+   "insight": "Think of a proper subset as a specific sub-category that doesn't exhaust the entire possibilities of the main category.",
+   "trap": "Forgetting that a set is a subset of itself, but it is NOT a proper subset of itself.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/0497fc6e372b633a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "A",
+     "b_title": "B",
+     "a": "",
+     "both": "A",
+     "b": "x"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Trivial Subsets: Self-Inclusion and the Empty Set",
+   "gist": "The empty set φ is a subset of every set, and every set is a subset of itself.",
+   "core": "Every set A naturally contains two 'trivial' subsets. First, every set is a subset of itself (A ⊂ A), because the condition x ∈ A ⇒ x ∈ A is always true. Second, the empty set φ is considered a subset of every set A (φ ⊂ A). This is by convention and logical consistency, as there are no elements in φ to contradict the subset definition. These two are the boundary cases for any non-empty set. If a set has n elements, it has 2ⁿ total subsets, including these two trivial ones. Understanding these extremes is vital for power set calculations and probability theory in higher mathematics. These properties hold for all sets regardless of their nature.",
+   "example": "Consider the set A = {1, 2}. The subsets are φ, {1}, {2}, and {1, 2}. Here φ ⊂ A and A ⊂ A are clearly seen. Total number of subsets = 2² = 4. Check: All elements of {1, 2} are indeed in {1, 2}.",
+   "shortcut": "Always include φ and the set itself when listing all possible subsets of a given set.",
+   "insight": "The empty set is like an empty box; you can place it inside any other box without adding any new items.",
+   "trap": "Thinking that φ belongs to every set. φ is a subset (⊂), not necessarily an element (∈) unless explicitly listed.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "sets/6f724070ac8163e4.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Jochen Burghardt · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Jochen Burghardt",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Filter_vs_ultrafilter.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Equality via Subsets: A = B iff A ⊂ B and B ⊂ A",
+   "gist": "Two sets are identical if every element of the first is in the second, and every element of the second is in the first.",
+   "core": "The definition of a subset implies that if every member of set A exists in set B, then A is a subset of B (A ⊂ B). However, this allows B to have extra elements. For A and B to be exactly equal (A = B), we require a two-way implication: every x in A must be in B, and every x in B must be in A. Mathematically, A = B if and only if A ⊂ B and B ⊂ A. This 'iff' condition is the standard method used in proofs to establish that two sets described by different rules are actually the same collection. Every set is a subset of itself, and the empty set is a subset of every set.",
+   "formula": "A = B \\iff (A \\subset B \\text{ and } B \\subset A)",
+   "example": "Let A = {1, 2} and B = {x : x is a root of x² - 3x + 2 = 0}. Solving the equation gives x = 1, 2. Since all elements of A are in B, A ⊂ B. Since all elements of B are in A, B ⊂ A. Thus, A = B. Check: Cardinality n(A) = n(B) = 2.",
+   "shortcut": "To prove set equality in JEE, show containment in both directions. If A ⊂ B and A ≠ B, A is a 'proper subset'.",
+   "insight": "Think of it like two clubs. If every member of Club A is in Club B, and vice-versa, the two clubs are just different names for the same group of people.",
+   "trap": "To prove set equality in JEE, show containment in both directions. Proper subset requires A ⊂ B with A ≠ B.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/59b24e6552111fee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equality via Subsets: A = B iff A ⊂ B and B ⊂ A",
+      "A = B ⇔ (A subset B and B subset A)",
+      "Every set is a subset of itself"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Singleton Set: A set with exactly one element",
+   "gist": "A singleton set contains only one distinct member, denoted as {a}.",
+   "core": "In set theory, a singleton set is a collection that has a cardinality of exactly one. This distinguished status is important because a singleton set {a} is mathematically distinct from the element 'a' itself; the former is a container, while the latter is the content. For instance, in the set of sets {{1}, 2}, the element {1} is a singleton set. If a set A = {x : x is an even prime number}, then A = {2}, making it a singleton. In the context of subsets, a set with n elements has n singleton subsets. The empty set φ is not a singleton set because it has zero elements.",
+   "formula": "n(A) = 1",
+   "example": "Let A = {x : x ∈ N and 1 < x < 3}. The only natural number between 1 and 3 is 2. So, A = {2}. This is a singleton set. Check: The number of elements is exactly 1.",
+   "shortcut": "A singleton set {x} has exactly two subsets: φ and itself {x}.",
+   "insight": "A singleton is like a box containing one specific item. You cannot treat the box and the item as the same object in formal logic.",
+   "trap": "Thinking {φ} is an empty set. It is actually a singleton set containing the empty set as its element.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/05ab8d601c297457.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "S",
+     "a": "a",
+     "both": "",
+     "b": "",
+     "b_title": "",
+     "caption": "Singleton set S = {a}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Number Subsets: N ⊂ Z ⊂ Q ⊂ R",
+   "gist": "Real numbers form a hierarchy where natural numbers are inside integers, which are inside rationals, all within the real set.",
+   "core": "The set of real numbers R is composed of rational numbers Q and irrational numbers T. Every natural number (N) is an integer (Z) because N = {1, 2, 3...} and Z = {...-1, 0, 1...}. Every integer is a rational number because any integer 'p' can be written as p/1. Thus, N ⊂ Z ⊂ Q. Irrational numbers T (like √2, π) are real numbers that cannot be expressed as p/q. Therefore, both Q ⊂ R and T ⊂ R are true. Notably, Q and T are disjoint, meaning they have no common elements. This nested structure is fundamental for defining domains and ranges in calculus.",
+   "example": "Take the number -5. -5 is an integer (Z) and a rational (Q) because -5 = -5/1. However, -5 is not a natural number (N). Thus N ⊄ {-5}, but Z ⊂ Q. Check: -5 ∈ Z and -5 ∈ Q is consistent.",
+   "shortcut": "N (counting) → Z (pos/neg/zero) → Q (fractions) → R (all points on line).",
+   "insight": "Imagine a nested Russian doll. The smallest is N, which fits into Z, which fits into Q, and finally all fit into the giant doll R.",
+   "trap": "Assuming all decimals are rational. Only terminating or recurring decimals are in Q; non-terminating non-recurring ones are in T.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/46b58c11e9738419.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Number Subsets: N ⊂ Z ⊂ Q ⊂ R",
+      "all within the real set"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Open Interval (a, b): {x : a < x < b}",
+   "gist": "An open interval (a, b) includes all real numbers between a and b, but excludes the endpoints a and b.",
+   "core": "When dealing with the set of real numbers R, we use intervals to represent continuous subsets. An open interval, denoted by (a, b), represents the set {x : a < x < b}. Graphically, on a number line, this is shown by a line segment between a and b with hollow circles at the ends to indicate that a and b are not included. The length of this interval is simply (b - a). This notation is essential in calculus for defining neighborhoods where a function might behave in a certain way without needing to be defined at the boundary. Unlike finite sets, any interval contains infinitely many points.",
+   "formula": "(a, b) = \\{x : a < x < b\\}",
+   "example": "Consider the interval (2, 5). The numbers 2.1, 3, and 4.99 are in the set, but 2 and 5 are not. The length of the interval is 5 - 2 = 3 units. Check: 2 < 3 < 5 is true, so 3 belongs to (2, 5).",
+   "shortcut": "Parentheses ( ) mean 'exclude endpoints', while square brackets [ ] mean 'include endpoints'.",
+   "insight": "An open interval is like a stretch of road between two milestones, where you can stand anywhere between them but are forbidden from touching the stones themselves.",
+   "trap": "Mistaking the open interval (a, b) for an ordered pair point (x, y) in the coordinate plane.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/690c36d6d145d22c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Open Interval : x : a < x < b",
+      "(a, b) = x : a < x < b",
+      "Unlike finite sets"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Semi-open Intervals: [a, b) and (a, b]",
+   "gist": "Intervals that include only one endpoint are semi-open, written as [a, b) for including 'a' or (a, b] for including 'b'.",
+   "core": "Semi-open or semi-closed intervals occur when a set of real numbers is bounded by two values but only one boundary is part of the set. The notation [a, b) represents {x : a ≤ x < b}, meaning the left endpoint a is included (closed), but the right endpoint b is excluded (open). Conversely, (a, b] represents {x : a < x ≤ b}, where a is excluded and b is included. On a number line, an excluded point is shown with an empty circle, while an included point is a solid dot. These are crucial for defining domains where a function might be undefined at one specific boundary. They represent a continuous stretch of the real number line.",
+   "formula": "[a, b) = \\{x : a \\le x < b\\}",
+   "example": "For the interval [0, 4), the number 0 is an element of the set (0 ∈ [0, 4)), but the number 4 is not (4 ∉ [0, 4)). All values like 3.999 are included. Check: The inequality is 0 ≤ x < 4.",
+   "shortcut": "A parenthesis '(' or ')' means 'up to but not including', while a bracket '[' or ']' means 'including'.",
+   "insight": "Semi-open intervals are like a race where you can start exactly on the line (included) but must stop just before the finish wall (excluded).",
+   "trap": "Students often read [ as 'excluded' or ( as 'included'; the square bracket next to a number means that number is included.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/da76458d7a7aab55.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       0,
+       4,
+       "[)"
+      ]
+     ],
+     "inequality": "0 ≤ x < 4",
+     "caption": "Semi-open interval [0, 4)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s05",
+   "title": "Interval Length: (b - a)",
+   "gist": "The length of any interval with endpoints a and b is the absolute difference (b - a), regardless of whether endpoints are included.",
+   "core": "The length of an interval is a measure of the distance between its two boundary points a and b on the real number line. Remarkably, the length is calculated as (b - a) for all four types of intervals: the open (a, b), the closed [a, b], and the semi-open [a, b) or (a, b]. Even though a closed interval contains two more specific points than an open one, their 'measure' or length remains identical because single points have zero length in the context of the real line. This property is used in probability and integration. The formula requires a < b. If the interval extends to infinity, the length is not a finite real number.",
+   "formula": "L = b - a",
+   "example": "Find the length of the interval [2, 5]. Here a = 2 and b = 5. The length is calculated as 5 - 2 = 3. This is the same length as the open interval (2, 5) or the semi-open interval (2, 5]. Check: Length = 3 units.",
+   "shortcut": "Always subtract the lower limit from the upper limit. Inclusion of endpoints does not change the length.",
+   "insight": "Points are dimensionless (zero length), so adding or removing the two endpoints doesn't change the total 'span' of the interval.",
+   "trap": "Mistakenly adding 1 to the difference (like counting integers); for real intervals, it is strictly b - a.",
+   "ncert": "NCERT Mathematics XI, 1.6 Subsets",
+   "figure": {
+    "key": "kit/e2bb86e539f8920c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       2,
+       5,
+       "[]"
+      ]
+     ],
+     "inequality": "Length = 5 - 2 = 3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Universal Set (U): The fundamental reference set",
+   "gist": "The basic set in a given context containing all elements and subsets relevant to the discussion. It is the 'mother' set denoted by U.",
+   "core": "In set theory, every discussion happens within a specific scope. The Universal Set, denoted by U, is the comprehensive set that contains all elements of interest for that particular situation. For example, when discussing English alphabets, U is the set of all 26 letters. All other sets like vowels V or consonants C are subsets of this U. The choice of U is not unique but must be broad enough to encompass every object mentioned. It serves as the boundary for operations like the complement of a set. Usually, U is represented by a rectangle in Venn diagrams.",
+   "example": "If we are dealing with sets A = {1, 2} and B = {2, 3}, a possible Universal Set is U = {1, 2, 3, 4, 5}. Every element in A and B must be present in U. Check: 1, 2, 3 are all members of {1, 2, 3, 4, 5}.",
+   "shortcut": "U is simply the 'local universe'—the biggest set that contains everything you are currently talking about.",
+   "insight": "Think of U as the stage of a play; while characters (subsets) move around, nothing happens outside the boundaries of the stage.",
+   "trap": "Choosing a U that is too small, e.g. U={1,2,3} when a set contains 10, so U fails to contain every element.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "kit/c4f21c093b62ecd6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "u": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "sets": [
+      {
+       "label": "A",
+       "elements": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "B",
+       "elements": [
+        2,
+        3
+       ]
+      }
+     ],
+     "caption": "Sets A and B as subsets of Universal Set U"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Contextual Variance of the Universal Set",
+   "gist": "The Universal Set is not fixed; it changes depending on the mathematical context or the specific problem being solved.",
+   "core": "The definition of a universal set is fluid. If you are studying Euclidean geometry, your universal set might be the set of all points in a plane. If the study narrows down to triangles, U could be the set of all possible triangles. However, if you are comparing triangles and quadrilaterals, U must expand to include all polygons. This flexibility allows mathematicians to ignore irrelevant data. The key requirement is that U must contain every element of every set under consideration. Thus, U for 'right triangles' could simply be 'the set of all triangles'.",
+   "example": "To study the set of Right Triangles (R) and Isosceles Triangles (I), we can propose U = {x : x is a triangle in the plane}. Here, both R and I are subsets of U. Check: Every right triangle is indeed a triangle.",
+   "shortcut": "Always choose the smallest convenient set that covers all your elements as your U to keep calculations simple.",
+   "insight": "In a library, if you are researching 'History', the History section is your U. If you are researching 'Books', the whole library is your U.",
+   "trap": "Forgetting that U must be large enough. If A={1,10} and U={1,2,3}, then U is invalid because 10 is missing.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "kit/18a9591c52e33019.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "u": [
+      "All Polygons"
+     ],
+     "sets": [
+      {
+       "label": "Triangles",
+       "elements": []
+      },
+      {
+       "label": "Quadrilaterals",
+       "elements": []
+      }
+     ],
+     "caption": "U shifts from 'All Triangles' to 'All Polygons' as context grows"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Real Numbers (R) as a Universal Set",
+   "gist": "The set of real numbers R acts as the universal set for common number systems like natural numbers, integers, and rationals.",
+   "core": "In the hierarchy of numbers, we often use the set of Real Numbers (R) as the Universal Set. This is because R contains the set of Natural numbers (N), Integers (Z), and Rational numbers (Q) as its subsets. While studying properties of integers, one might use Z as the universal set, but for general algebra, R is more appropriate. Even broader, the set of Complex numbers can serve as U for R. The choice depends on whether we are solving equations that might yield non-real or non-integer results. For most Class 11 calculus, R is the standard U.",
+   "example": "Given A = {x : x is a prime number} and B = {x : x is an even number}, the set of Natural numbers N = {1, 2, 3, ...} can be the Universal set. Alternatively, Z or R also work. Check: All primes and even numbers are Real.",
+   "shortcut": "For any problem involving decimals, fractions, or counting numbers, R is a safe bet for the Universal Set.",
+   "insight": "R is like a continuous line; N, Z, and Q are specific dots or patterns of dots found along that infinite line.",
+   "trap": "Thinking N can be the universal set for Z. It cannot, because Z contains negative numbers which are not in N.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "sets/59eafe2eedb92e1a.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "User:Phrood~commonswiki · Public domain",
+    "licence": "Public domain",
+    "author": "User:Phrood~commonswiki",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Real_number_line.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Human Populations as a Universal Set",
+   "gist": "In statistics or social studies, U represents the entire group being sampled, such as all people in a city or the world.",
+   "core": "The concept of a universal set extends beyond pure numbers to real-world objects. In a demographic study of a country, the universal set U would be the set of all citizens of that country. Subsets could include 'people over 60', 'employed individuals', or 'students'. If the study is global, U becomes the set of all people in the world. This helps in defining the 'Complement'—for instance, the complement of 'students' would be 'all people in U who are not students'. Without a defined U, the complement would be infinitely vague.",
+   "formula": "A \\cup A' = U_{population}",
+   "example": "In a school survey, if A = {students who play cricket}, then U = {all students in the school}. If there are 1000 students and 400 play cricket, then the complement A' (non-players) has 600 students. Check: 400 + 600 = 1000 = n(U).",
+   "shortcut": "In word problems, look for the 'total' or 'total population' mentioned; that is usually your Universal Set.",
+   "insight": "A 'census' is essentially an enumeration of the Universal Set for a specific nation.",
+   "trap": "Confusing the 'sample' with the 'universal set'. U is the entire group of interest, not just those interviewed.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "kit/34d789a86565f224.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "u": [
+      "World Population"
+     ],
+     "sets": [
+      {
+       "label": "India",
+       "elements": []
+      },
+      {
+       "label": "USA",
+       "elements": []
+      }
+     ],
+     "caption": "Specific populations as subsets of the global Universal Set"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Set Inclusion and the Universal Set",
+   "gist": "Every set A, B, or C mentioned in a mathematical context is, by definition, a subset of the Universal Set U.",
+   "core": "The defining relationship between any set and its universal set is inclusion. We write A ⊆ U. This means every single element found in A must also be an element of U. If even one element of A is missing from U, then U is not the universal set for A. This hierarchy allows us to perform operations like the union of multiple sets, knowing the result will still be contained within U. In a Venn diagram, this is shown by drawing all circles (sets) inside the boundaries of the rectangle (U). This rule is absolute in set theory.",
+   "example": "Let A = {2, 4, 6}. If U = {x : x is an even natural number}, then A ⊆ U. If U = {1, 2, 3, 4, 5}, then A is NOT a subset because 6 is missing. Check: 6 is in A but 6 is not in {1, 2, 3, 4, 5}.",
+   "shortcut": "To verify if a set is U, check: Does it contain every element of every other set in the problem? If yes, it's a valid U.",
+   "insight": "If U is a container, then A, B, and C are smaller boxes placed inside it. Nothing can be outside the container.",
+   "trap": "Using a U that is merely a subset of the given sets (e.g. U={1,3,5}) instead of a superset of their union.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "kit/93e9ba4cb72f5944.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "u": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "sets": [
+      {
+       "label": "A",
+       "elements": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "label": "B",
+       "elements": [
+        2,
+        4,
+        6
+       ]
+      }
+     ],
+     "caption": "A and B are contained entirely within the boundary of U"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s06",
+   "title": "Criteria for Choosing a Universal Set",
+   "gist": "A valid Universal Set must contain the union of all sets under consideration; it is the superset of their combined elements.",
+   "core": "When asked to propose a universal set for a collection of sets A, B, and C, you must ensure that U ⊇ (A ∪ B ∪ C). There is no single 'correct' universal set; any set that satisfies this condition can serve the purpose. For instance, for sets of different types of triangles, U could be 'all triangles' or the even larger 'all polygons'. In numerical problems, if A={1,3,5} and B={2,4,6}, the set {1,2,3,4,5,6} is the smallest possible U, but {0,1,2,3,4,5,6,7,8,9,10} is also perfectly valid. The choice is often dictated by the scope of the problem.",
+   "example": "Given A={1,3,5}, B={2,4,6}, C={0,2,4,6,8}. A proposed U = {0,1,2,3,4,5,6,7,8} is valid. A set like {1,2,3,4,5,6,7,8} is invalid because it lacks 0. Check: 0 is in C, so U must contain 0.",
+   "shortcut": "If a proposed U is missing even one element from the given sets, reject it immediately. It must be a superset.",
+   "insight": "Choosing U is like picking a map. If you are traveling in Delhi, a map of Delhi works, but a map of India also works.",
+   "trap": "Choosing the empty set φ as a universal set for non-empty sets. φ contains nothing, so it cannot be a superset.",
+   "ncert": "NCERT Mathematics XI, 1.7 Universal Set",
+   "figure": {
+    "key": "kit/0d857684cc9b1286.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "u": [
+      "Integers"
+     ],
+     "sets": [
+      {
+       "label": "Evens",
+       "elements": []
+      },
+      {
+       "label": "Primes",
+       "elements": []
+      }
+     ],
+     "caption": "U must contain every element from all considered subsets"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s07",
+   "title": "Venn Diagram Geometry",
+   "gist": "Relationships between sets are visualized using a rectangle for the universal set and closed curves for subsets.",
+   "core": "Venn diagrams, named after John Venn, offer a geometric perspective on set theory. The Universal Set U is depicted as a bounded rectangle, encompassing all elements under consideration. Any subset of U is typically drawn as a circle or an oval within this rectangle. If set B is a subset of set A, the circle for B must lie entirely inside the circle for A. Elements are represented by labeled points positioned within their respective boundaries. This spatial mapping makes operations like union and intersection intuitive. It applies to any number of finite or infinite sets, though it becomes visually complex beyond three sets.",
+   "example": "Let U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 3}, and B = {2, 3}. In a Venn diagram, U is a rectangle containing all six numbers. Circle A is drawn inside U containing 1, 2, 3. Circle B is drawn entirely inside A containing 2 and 3. Check: Every element of B is also inside A and U.",
+   "shortcut": "Always draw the rectangle first to define the 'world' of the problem before placing subsets inside it.",
+   "insight": "Think of the rectangle as the classroom and the circles as specific groups, like 'football players'. This spatial containment perfectly mirrors logical belonging.",
+   "trap": "Drawing the circle for B outside circle A when B is a subset of A, or placing elements of U outside the rectangle.",
+   "ncert": "NCERT Mathematics XI, 1.8 Venn Diagrams",
+   "figure": {
+    "key": "sets/c87acd996f8dfbad.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Amousey · Public domain",
+    "licence": "Public domain",
+    "author": "Amousey",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blank_Venn_diagram_-_3_sets_in_red_green_blue.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Intersection of Sets (A ∩ B)",
+   "gist": "The set containing only the elements that are common to both set A and set B.",
+   "core": "The intersection of sets A and B is the collection of elements that belong to both A and B simultaneously. It is denoted by the symbol '∩'. Formally, A ∩ B = {x : x ∈ A and x ∈ B}. This operation identifies the 'overlap' between sets. If the sets have no shared members, their intersection is the empty set (null set). In a Venn diagram, this corresponds to the shared region where the circles of A and B overlap. It is used in logic to represent the 'AND' condition. The resulting set is always a subset of both A and B.",
+   "formula": "A \\cap B = \\{x : x \\in A \\text{ and } x \\in B\\}",
+   "example": "Let A = {1, 2, 3, 4, 5} and B = {2, 4, 6, 8}. The common elements are 2 and 4. Thus, A ∩ B = {2, 4}. Check: 2 ∈ A, 2 ∈ B and 4 ∈ A, 4 ∈ B.",
+   "shortcut": "Intersection means 'common elements only'. In word problems, look for the keyword 'and' or 'both'.",
+   "insight": "If you think of sets as requirements, intersection is the set of candidates who satisfy all requirements at once.",
+   "trap": "Confusing the symbols ∩ and ∪; remember ∩ looks like an 'n' for 'aNd' (intersection).",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/19182ad7c8a535bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "intersection",
+     "nA": 20,
+     "nB": 15,
+     "nAB": 5,
+     "nU": 50,
+     "caption": "Intersection of sets A and B (A ∩ B)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Intersection Property (Subset): If B ⊂ A, then A ∩ B = B",
+   "gist": "If B is entirely contained within A, their intersection is the smaller set B.",
+   "core": "If B is a subset of A, then every element of B is also an element of A. The intersection A ∩ B seeks elements common to both. Since every element in B is guaranteed to be in A, the 'common' elements are precisely the entire set B. This property is the dual of the union-subset property. It demonstrates that the overlap of a set with its subset is the subset itself. This is used extensively in simplifying set expressions in JEE problems. If B is the empty set, the intersection is always the empty set.",
+   "formula": "B \\subset A \\implies A \\cap B = B",
+   "example": "Let A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6}. Since every number in B is in A, A ∩ B = {2, 4, 6} = B. Check: B ⊂ A is true.",
+   "shortcut": "In a subset relationship, the 'Intersection' is always the smaller (sub) set.",
+   "insight": "The overlap between a room and a rug inside it is just the area of the rug.",
+   "trap": "Writing A ∩ B = A when B ⊂ A; intersection can never be larger than the smaller set involved.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/218a872496d0962c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Intersection Property : If B ⊂ A, then A ∩ B = B",
+      "B subset A ⇒ A cap B = B",
+      "the intersection is always the empty set"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Disjoint Sets: A ∩ B = φ",
+   "gist": "Two sets are disjoint if they have no common elements; their intersection is the null set.",
+   "core": "Disjoint sets are sets that have a completely empty intersection. If set A and set B do not share a single element, then A ∩ B = φ. In a Venn diagram, disjoint sets are represented by non-overlapping circles. This concept is fundamental in probability (mutually exclusive events) and partitions of sets. For example, the set of even integers and the set of odd integers are disjoint because no number can be both even and odd. If the intersection is not empty, the sets are called intersecting or overlapping sets.",
+   "formula": "A \\cap B = \\emptyset",
+   "example": "Let A = {1, 3, 5, 7} and B = {2, 4, 6, 8}. No element of A appears in B. Therefore, A ∩ B = φ. Check: n(A ∩ B) = 0.",
+   "shortcut": "No overlap = Disjoint. Their intersection is the empty set symbol φ.",
+   "insight": "Disjoint sets are like two parallel lines in geometry; they exist in the same space but never meet.",
+   "trap": "Writing B - A in place of A - B, e.g. listing 8 as an element of A - B in the example.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/b5e322ee26ddf0f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "intersection",
+     "nA": 15,
+     "nB": 10,
+     "nAB": 0,
+     "nU": 40,
+     "caption": "Disjoint sets: A ∩ B = ∅"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Difference of Sets (A - B)",
+   "gist": "The set of elements that belong to A but specifically do not belong to B.",
+   "core": "The difference A - B (read as 'A minus B') consists of all elements that are members of set A but are not members of set B. This operation is order-dependent, meaning A - B is generally not equal to B - A. To find A - B, we take set A and remove any elements that it shares with B. In terms of other operations, A - B = A ∩ B', where B' is the complement of B. The sets (A - B), (A ∩ B), and (B - A) are always mutually disjoint, and their union is A ∪ B.",
+   "formula": "A - B = \\{x : x \\in A \\text{ and } x \\notin B\\}",
+   "example": "Let A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}. A - B = {1, 3, 5}. B - A = {8}. Check: (A - B) ∩ (B - A) = {1, 3, 5} ∩ {8} = φ.",
+   "shortcut": "'A minus B' means 'Only A'. Take A and subtract the overlap with B.",
+   "insight": "Set difference is like 'filtering' set A to remove anything found in set B.",
+   "trap": "Including elements of B that are not in A in the result of A - B. Only elements from A can be in A - B.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/4df2757d0d7dbb91.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "difference",
+     "nA": 20,
+     "nB": 15,
+     "nAB": 5,
+     "nU": 50,
+     "caption": "Set difference: A - B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Commutative Laws for Union and Intersection",
+   "gist": "The order in which you perform union or intersection of two sets does not change the result.",
+   "core": "The commutative law states that for any two sets A and B, the position of the sets in the operation is interchangeable. For union, A ∪ B = B ∪ A, meaning the combined collection is the same regardless of which set is listed first. Similarly, for intersection, A ∩ B = B ∩ A, because the shared elements remain the same. These laws reflect the symmetric nature of 'OR' and 'AND' logic. Note that set difference (A - B) is NOT commutative. These laws allow us to rearrange terms in complex set equations to simplify them during proofs or calculations.",
+   "formula": "A \\cup B = B \\cup A, \\quad A \\cap B = B \\cap A",
+   "example": "Let A = {1, 2} and B = {2, 3}. A ∪ B = {1, 2, 3} and B ∪ A = {1, 2, 3}. A ∩ B = {2} and B ∩ A = {2}. Check: Results are identical.",
+   "shortcut": "Order doesn't matter for ∪ and ∩, just like addition (2+3 = 3+2) and multiplication.",
+   "insight": "Since set membership is about being 'in' or 'out', the sequence of checking sets A and B doesn't alter the final list.",
+   "trap": "Assuming A - B = B - A. The difference operation is not commutative!",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/888e5af4df13c8c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Commutative Laws for Union and Intersection",
+      "A cup B = B cup A, A cap B = B cap A"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Associative Laws for Union and Intersection",
+   "gist": "When performing the same operation on three sets, the grouping does not affect the final result.",
+   "core": "The associative law states that the way sets are grouped using parentheses in a series of unions or intersections does not change the final set. For union, (A ∪ B) ∪ C = A ∪ (B ∪ C). For intersection, (A ∩ B) ∩ C = A ∩ (B ∩ C). This implies that we can evaluate the union or intersection of three or more sets in any order. This property is crucial when dealing with more than two sets in Venn diagrams or probability. It holds because being in 'at least one of three' or 'all of three' is a property independent of pair-wise grouping.",
+   "formula": "(A \\cup B) \\cup C = A \\cup (B \\cup C)",
+   "example": "A={1}, B={2}, C={2,3}. (A∪B)∪C = {1,2}∪{2,3} = {1,2,3}. A∪(B∪C) = {1}∪{2,3} = {1,2,3}. Check: Both groupings yield the same set.",
+   "shortcut": "You can move brackets or remove them entirely if the symbols are all ∪ or all ∩.",
+   "insight": "Associativity allows us to speak of the 'union of A, B, and C' without ambiguity.",
+   "trap": "Trying to use associativity when symbols are mixed (e.g., A ∪ (B ∩ C)); that requires the Distributive Law.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/96e76adfe4f1e828.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Associative Laws for Union and Intersection",
+      "(A cup B) cup C = A cup (B cup C)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+   "gist": "Intersection distributes over union, meaning the intersection of A with the union of B and C equals the union of (A ∩ B) and (A ∩ C).",
+   "core": "In set theory, the distributive law describes how the intersection operation interacts with the union of two other sets. When we take the common elements between set A and the combined elements of B and C, the result is identical to finding the elements A shares with B and those it shares with C separately, then joining them together. This property is foundational for simplifying complex set expressions and mirrors the distribution of multiplication over addition in algebra. It ensures that the order of grouping doesn't change the final membership of the set. The law also holds in reverse, where union distributes over intersection.",
+   "example": "Let A = {1, 2}, B = {2, 3}, C = {3, 4}. B ∪ C = {2, 3, 4}. Then A ∩ (B ∪ C) = {2}. Separately, A ∩ B = {2} and A ∩ C = φ. Their union {2} ∪ φ = {2}. Check: {2} = {2}.",
+   "shortcut": "Think of it like algebraic expansion: x(y + z) = xy + xz, replacing multiplication with ∩ and addition with ∪.",
+   "insight": "Visualizing three circles in a Venn diagram shows that the area common to A and the combined B-C region is exactly the sum of the A-B overlap and the A-C overlap.",
+   "trap": "Mistaking the signs and writing A ∩ (B ∪ C) = (A ∪ B) ∩ (A ∪ C), which is a different (though also valid) distributive property.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/14160c0fdb614f8d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distributive Law: A ∩ = ∪",
+      "also holds in reverse"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Idempotent Law: A ∪ A = A and A ∩ A = A",
+   "gist": "Operating a set with itself using union or intersection results in the original set unchanged.",
+   "core": "The idempotent law states that repeating an operation on the same set does not produce any new elements or remove existing ones. For union, A ∪ A combines all elements of A with all elements of A; since duplicates are only listed once in set notation, the set remains A. For intersection, A ∩ A identifies all elements common to both sets, which are simply all elements of A. These laws are used to simplify logical proofs and set reductions where redundant terms appear. They reflect the principle that set membership is binary: an element is either in the set or not. The law fails if we attempt to apply it to multi-sets where frequency matters.",
+   "example": "Let A = {1, 3, 5}. Then A ∪ A = {1, 3, 5} ∪ {1, 3, 5} = {1, 3, 5}. Similarly, A ∩ A = {1, 3, 5} ∩ {1, 3, 5} = {1, 3, 5}. Check: Both results return the original set {1, 3, 5}.",
+   "shortcut": "A set operated on itself by any standard set operation (union or intersection) is always the same set.",
+   "insight": "If you invite everyone in a group to a party, and then invite them again, the guest list doesn't get any longer.",
+   "trap": "Assuming A ∩ A or A ∪ A changes the set, or thinking A - A = A instead of φ.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/6de0f5bdfab35531.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Idempotent Law: A ∪ A = A and A ∩ A = A",
+      "A ∩ A identifies all elements common to both sets"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Identity Law: A ∪ φ = A",
+   "gist": "The empty set φ acts as the identity element for the union operation, leaving any set A unchanged.",
+   "core": "In set theory, an identity element is one that leaves another set unchanged when a specific operation is applied. For the union operation, the empty set (null set) φ serves this role because it contains no elements. When we form the union of A and φ, we are adding nothing to A, so the resulting set consists exactly of the original elements in A. This is analogous to adding zero in arithmetic (a + 0 = a). This property holds for any set A, whether it is finite or infinite. The existence of an identity element is a fundamental property that allows sets to form an algebraic structure under the union operation.",
+   "formula": "A \\cup \\phi = A",
+   "example": "Let A = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20} and B = φ. A ∪ B = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20} ∪ {} = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}. Check: n(A ∪ B) = 10.",
+   "shortcut": "Union with nothing (φ) gives the original set; Intersection with everything (Universal Set U) gives the original set.",
+   "insight": "If you have a basket of fruit and add an empty basket to it, you still have exactly the same amount of fruit.",
+   "trap": "Confusing the empty set φ with the set {φ} or {0}, which contains one element and is not empty.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/f4ba512ade699681.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "union",
+     "nA": 10,
+     "nB": 0,
+     "nAB": 0,
+     "nU": 20
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Dominance Law: U ∪ A = U and φ ∩ A = φ",
+   "gist": "The Universal set U dominates in union, and the Empty set φ dominates in intersection, overriding set A.",
+   "core": "The Dominance Law describes scenarios where one set completely dictates the outcome of an operation regardless of the other set. When we take the union of the Universal set U and any set A, the result is U because A is already a subset of U; no new elements can be added. Conversely, when we find the intersection of the Empty set φ and set A, the result is φ because there are no elements in φ that could possibly be common to A. These laws represent the boundaries of the set system. They are essential for simplifying logic gates and complex set-theoretic proofs where extremal sets are involved.",
+   "formula": "U \\cup A = U, \\phi \\cap A = \\phi",
+   "example": "Let Universal set U = {1, 2, ..., 20} and A = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}. Then U ∪ A = {1, 2, ..., 20} = U. Also φ ∩ A = {}. Check: n(U ∪ A) = 20, which is n(U).",
+   "shortcut": "Union with the biggest set is the biggest set. Intersection with the smallest set is the smallest set.",
+   "insight": "If you combine a drop of water with the entire ocean, you still just have the ocean (in terms of set membership).",
+   "trap": "Writing U ∩ A = U; remember that intersection takes the smaller common part, so U ∩ A = A.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/d4ef9980c508f139.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "union",
+     "nA": 20,
+     "nB": 10,
+     "nAB": 10,
+     "nU": 20
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Mutually Disjoint Regions: (A - B), (A ∩ B), and (B - A)",
+   "gist": "The three fundamental regions of a two-set Venn diagram share no common elements and are mutually exclusive.",
+   "core": "When two sets A and B overlap, they divide the space into three distinct, non-overlapping regions. The region (A - B) contains elements strictly in A, (A ∩ B) contains elements in both, and (B - A) contains elements strictly in B. Because these three sets have no elements in common, their pairwise intersections are always the null set φ. For instance, an element cannot simultaneously be 'only in A' and 'in both A and B'. This property is vital for probability and counting (inclusion-exclusion), as the union A ∪ B can be expressed as the sum of these three disjoint parts. This decomposition works for any two sets.",
+   "formula": "(A-B) \\cap (A \\cap B) = \\phi",
+   "example": "Let A = {1, 2, 3} and B = {3, 4, 5}. Then A - B = {1, 2}, A ∩ B = {3}, and B - A = {4, 5}. Note that {1, 2} ∩ {3} = φ and {3} ∩ {4, 5} = φ. Check: {1, 2} ∪ {3} ∪ {4, 5} = {1, 2, 3, 4, 5} = A ∪ B.",
+   "shortcut": "A - B, A ∩ B, and B - A are the three 'atomic' pieces of two overlapping circles. They never overlap.",
+   "insight": "Like a house with two rooms and a shared hallway, you can be in Room A, Room B, or the Hallway, but never in two at once.",
+   "trap": "Assuming A and B are disjoint. They aren't usually disjoint, but the pieces (A-B), (A∩B), (B-A) always are.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/ad74609b68f7ecc7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "a_title": "A-B",
+     "both": "A∩B",
+     "b_title": "B-A",
+     "a": "",
+     "b": ""
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s08",
+   "title": "Symmetric Difference (JEE): (A - B) ∪ (B - A)",
+   "gist": "The symmetric difference contains elements that belong to exactly one of the two sets, but not both.",
+   "core": "The symmetric difference, often denoted by A Δ B, is the set of elements which are in either A or B, but not in their intersection. It is the union of the two relative differences: (A - B) and (B - A). In terms of a Venn diagram, it represents the 'outer' parts of the two circles, excluding the overlapping middle section. This can also be calculated as (A ∪ B) - (A ∩ B). This operation is commutative, unlike the simple difference, meaning A Δ B = B Δ A. It is widely used in advanced mathematics and computer science to find the dissimilarity between two datasets. It equals the empty set if and only if A = B.",
+   "formula": "A \\Delta B = (A \\cup B) - (A \\cap B)",
+   "example": "Let A = {1, 2, ..., 20} and B = {16, 17, ..., 30}. The intersection A ∩ B = {16, 17, 18, 19, 20}. Then A - B = {1, 2, ..., 15} and B - A = {21, 22, ..., 30}. Their union is {1, 2, ..., 15, 21, ..., 30}. Check: Contains 25 elements.",
+   "shortcut": "A Δ B = Elements in 'only A' + Elements in 'only B'. It is the 'exclusive OR' of set theory.",
+   "insight": "If two friends compare their music playlists, the symmetric difference is the set of songs that only one of them has.",
+   "trap": "Including the intersection A ∩ B in the result. Symmetric difference specifically excludes the common elements.",
+   "ncert": "NCERT Mathematics XI, 1.9 Operations on Sets",
+   "figure": {
+    "key": "kit/627a4ca18f4145f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "symmetric",
+     "nA": 20,
+     "nB": 15,
+     "nAB": 5,
+     "nU": 50,
+     "caption": "Symmetric Difference (A - B) ∪ (B - A)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-061",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "De Morgan's Law I: (A ∪ B)' = A' ∩ B'",
+   "gist": "The complement of the union of two sets is equal to the intersection of their individual complements.",
+   "core": "De Morgan's First Law relates the complement operation to the union of sets. It states that an element is outside the union of A and B if and only if it is simultaneously outside A and outside B. In logic, saying 'neither A nor B' is the same as saying 'not A AND not B'. This identity is foundational in set algebra, allowing us to distribute a complement over a union by changing it into an intersection. The law holds for any subsets A and B within a universal set U. It applies to finite and infinite sets alike. For empty sets, it simplifies to the laws of U and φ.",
+   "formula": "(A \\cup B)' = A' \\cap B'",
+   "example": "Let U = {x | x ≤ 50, x ∈ N}. Let n(A) = 20, n(B) = 15, and n(A ∩ B) = 5. Then n(A ∪ B) = 20 + 15 - 5 = 30. Thus n((A ∪ B)') = 50 - 30 = 20. Individually, n(A') = 30 and n(B') = 35. The intersection of complements n(A' ∩ B') is also 20. Check: 50 - 30 = 20.",
+   "shortcut": "'Complement of Union is Intersection of Complements'. Think of it as 'Breaking the bar and changing the sign'.",
+   "insight": "Imagine a rainy day (A) or a cold day (B). To not be (A or B), it must be both not-rainy AND not-cold.",
+   "trap": "Forgetting to flip the union sign (∪) to an intersection sign (∩) when distributing the complement.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/ebcbf97ff4e2684f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "complement",
+     "nA": 10,
+     "nB": 0,
+     "nAB": 0,
+     "nU": 30
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-062",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "De Morgan's Law II: (A ∩ B)' = A' ∪ B'",
+   "gist": "The complement of the intersection of two sets equals the union of their individual complements.",
+   "core": "De Morgan's Second Law describes how the complement acts on the shared region of two sets. It asserts that an element not belonging to both A and B must fail to belong to at least one of them. Symbolically, the negation of an intersection is the union of the negations. This allows for converting complex intersection complements into simpler union structures during proofs. The shaded region in a Venn diagram covers everything in the universal set except the small overlapping area of A and B. Like the first law, it is a dual property that preserves the logical structure of set theory.",
+   "formula": "(A \\cap B)' = A' \\cup B'",
+   "example": "In a class of 40 (U), 10 students play both Cricket (A) and Football (B). The set of students who do NOT play both is (A ∩ B)'. Here, n(A ∩ B)' = 40 - 10 = 30. This equals the group who don't play Cricket unioned with those who don't play Football. Check: n(U) - n(A ∩ B) = 30.",
+   "shortcut": "'Complement of Intersection is Union of Complements'. The bar breaks and the 'cap' turns into a 'cup'.",
+   "insight": "To not be a 'Tall Doctor' (A ∩ B), you must either be 'Not Tall' (A') or 'Not a Doctor' (B'), or both.",
+   "trap": "Applying the complement only to the sets and leaving the intersection sign unchanged.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/9f3c0b95779bc500.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "De Morgan's Law II",
+      "Like the first law"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-063",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Null and Universal Complements: φ' = U and U' = φ",
+   "gist": "The complement of an empty set is the universal set, and the complement of the universal set is the empty set.",
+   "core": "These properties arise directly from the definition of a complement: A' = U - A. For the empty set φ, which contains no elements, its complement consists of all elements in U that are not in φ. Since no elements are in φ, all elements of U remain, thus φ' = U. Conversely, the complement of the universal set U contains elements of U that are not in U. By definition, no such element exists, resulting in the empty set φ. These boundaries define the scope of the complement operation within a fixed universal context. They are essential for simplifying complex set expressions.",
+   "formula": "\\phi' = U, U' = \\phi",
+   "example": "Let U be the set of all integers from 1 to 30. If A is an empty set (nA=0), then A' contains all 30 integers, so A' = U. If we take the complement of U itself, we remove every element {1, 2, ..., 30} from U, leaving { }, which is φ. Check: 30 - 0 = 30.",
+   "shortcut": "Complementing nothing gives you everything; complementing everything leaves you with nothing.",
+   "insight": "In a room, the 'not-empty' space is the whole room. The 'not-room' space (within the room's context) is nothing.",
+   "trap": "Thinking U' is the universal set itself, or some non-empty set; U' is φ because no element of U lies outside U.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/ccb6f2440561fba2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Null and Universal Complements: φ' = U and U' = φ",
+      "φ' = U, U' = φ",
+      "They are essential for simplifying complex set expressions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-064",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Complement of Even Numbers in N",
+   "gist": "In the universal set of natural numbers, the complement of the set of even numbers is the set of odd numbers.",
+   "core": "When the universal set U is defined as N (the set of natural numbers {1, 2, 3, ...}), every element must be either even or odd. Even numbers are defined as {x : x = 2n, n ∈ N}. Since no natural number can be both even and odd, and every natural number belongs to one of these two categories, they are partitions of N. Therefore, subtracting the set of even numbers from N leaves behind exactly the set of odd numbers {1, 3, 5, ...}. This is a standard example of a set and its complement being mutually exclusive and exhaustive within a given universe.",
+   "formula": "E' = \\{x : x \\text{ is an odd natural number}\\}",
+   "example": "Let U = N = {1, 2, 3, 4, 5, ...}. Let A = {2, 4, 6, 8, ...} (Even numbers). The complement A' = U - A = {1, 2, 3, 4, ...} - {2, 4, 6, ...} = {1, 3, 5, 7, ...}. This resulting set A' consists of all odd natural numbers. Check: A ∪ A' = N.",
+   "shortcut": "For parity in N: (Even)' = Odd and (Odd)' = Even.",
+   "insight": "The complement depends entirely on the Universal set. In N, (Even)' is Odd, but in R, (Even)' includes all non-integers too.",
+   "trap": "Forgetting that (Even)' equals Odd only when the universal set is N or Z; in R the complement also contains non-integers.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/0f85b302cf50db90.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Complement of Even Numbers in N",
+      "E' = x : x is an odd natural number"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-065",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Visualizing Complement in Venn Diagrams",
+   "gist": "The complement A' is the entire area inside the universal rectangle that lies outside circle A.",
+   "core": "A Venn diagram represents the universal set U as a rectangle and a subset A as a circle within it. The complement A' is represented by shading the entire region of the rectangle that is not covered by the circle A. This visual representation clarifies that A and A' are disjoint sets (they do not overlap) and that their union equals U. Every point in the rectangle belongs to either A or A'. In problems involving two sets A and B, A' would include parts of B that do not intersect with A.",
+   "formula": "A' = U - A",
+   "example": "Let n(U) = 30 and n(A) = 10. The number of elements in the complement is n(A') = n(U) - n(A) = 30 - 10 = 20. Shading the area outside A in the rectangle gives us the set A'. Check: 10 + 20 = 30 total elements.",
+   "shortcut": "Shade everything inside the rectangle except the set you are complementing.",
+   "insight": "Think of U as the whole map and A as a city; A' is the entire territory outside that city limits.",
+   "trap": "Shading only parts of other circles (like B) while forgetting the empty space in the rectangle U.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "sets/0de4ec980e91b0db.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Calculus Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53963/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-066",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Set Difference Identity: A - B = A ∩ B'",
+   "gist": "Subtracting set B from A is equivalent to finding elements that are in A and simultaneously in the complement of B.",
+   "core": "The difference A - B consists of elements that belong to A but not to B. By definition, the complement B' consists of all elements in the universal set that are not in B. Therefore, the common elements between A and B' are exactly those that are in A and not in B. This identity is crucial for simplifying complex set expressions and proving De Morgan's laws. It transforms a 'subtraction' operation into an 'intersection' operation with a complement. This holds for any two subsets of a universal set.",
+   "formula": "A - B = A \\cap B'",
+   "example": "Let U = {1, 2, 3, 4, 5}, A = {1, 2, 3}, B = {3, 4}. Then A - B = {1, 2}. Now B' = {1, 2, 5}. Finding A ∩ B' gives {1, 2, 3} ∩ {1, 2, 5} = {1, 2}. Check: A - B and A ∩ B' yield identical sets.",
+   "shortcut": "Replace 'minus B' with 'intersect B-complement' to simplify logical proofs.",
+   "insight": "Difference is local to A; complement is global to U. The identity bridges this local-global gap.",
+   "trap": "Confusing A - B with B - A; the identity for B - A is B ∩ A'.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/dcacb1cc6bb22b82.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "difference",
+     "nA": 10,
+     "nB": 8,
+     "nAB": 3,
+     "nU": 25
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-067",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Complement of 'At Least One' Property",
+   "gist": "The complement of 'at least one angle ≠ 60°' is the set where 'all angles = 60°', i.e., equilateral triangles.",
+   "core": "In set theory, the complement of a condition often represents the 'perfect' or 'specific' case. If set A contains all triangles that have at least one angle not equal to 60°, then A includes scalene, isosceles (non-equilateral), and right-angled triangles. The only triangles excluded from A are those where NO angle is different from 60°. This implies all three angles must be exactly 60°. Thus, the complement A' is the set of equilateral triangles. This logic applies generally to 'at least one' versus 'none' or 'all' conditions.",
+   "example": "U = {all triangles}. A = {triangles with ≥ 1 angle ≠ 60°}. A' = {triangles where no angle is ≠ 60°}. If no angle is ≠ 60°, then every angle = 60°. Check: Sum of angles is 60+60+60 = 180°, which is always true for triangles.",
+   "shortcut": "Complement of 'at least one not X' is 'all are X'.",
+   "insight": "Negating 'at least one' always results in the 'universal' property for all elements in that specific set.",
+   "trap": "Thinking A' is empty; remember that equilateral triangles specifically satisfy the condition of not having any angle ≠ 60°.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/dda52d9dfe549ba1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Complement of 'At Least One' Property",
+      "then A includes scalene"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-068",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Cardinality of the Complement Set",
+   "gist": "The number of elements in the complement A' is the total elements in U minus the number of elements in A.",
+   "core": "In a finite universal set U, the size of A' is directly calculated using the subtraction rule. Since A and A' are disjoint (A ∩ A' = φ) and their union covers U (A ∪ A' = U), the sum of their sizes must equal the size of U. This relationship is often used in probability and combinatorics to find the number of ways an event does not happen. The rule applies only when U is a finite set; for infinite sets, cardinality subtraction is not defined in the same way.",
+   "formula": "n(A') = n(U) - n(A)",
+   "example": "If U is the set of English alphabets {a, b, ..., z} and V is the set of vowels {a, e, i, o, u}, then n(U) = 26 and n(V) = 5. The number of consonants V' is n(V') = 26 - 5 = 21. Check: 21 + 5 = 26.",
+   "shortcut": "Total = Inside + Outside. If you need the 'outside' count, take Total - 'inside' count.",
+   "insight": "This is the principle of exclusion: finding what you want by removing what you don't want from the whole.",
+   "trap": "Using this formula when the universal set is not clearly defined or is infinite.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/d515b0c5bfd0739d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "complement",
+     "nA": 10,
+     "nB": 0,
+     "nAB": 0,
+     "nU": 50
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-069",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Intersection with a Complement: A ∩ A' = φ",
+   "gist": "A set and its complement are always disjoint; they share no common elements, so their intersection is empty.",
+   "core": "By definition, the complement A' contains only elements that are NOT in A. Therefore, it is impossible for an element x to belong to both A and A' simultaneously. This makes the intersection A ∩ A' the empty set φ. This property is fundamental to the Laws of Complement. Similarly, if we intersect A with the complement of a larger set that contains it, like (A ∪ B)', the result is also φ because (A ∪ B)' is a subset of A'. These laws help in reducing complex set expressions to simple results like φ or U.",
+   "formula": "A \\cap A' = \\phi",
+   "example": "Let U = {1, 2, 3}, A = {1, 2}. Then A' = {3}. The intersection A ∩ A' = {1, 2} ∩ {3} = { }. For A ∩ (A ∪ B)', if B = {3}, then (A ∪ B)' = φ. {1, 2} ∩ φ = φ. Check: Intersection with an empty set is always empty.",
+   "shortcut": "Any set intersected with its own complement is always φ. Any set unioned with its complement is U.",
+   "insight": "A and A' are like day and night; they are mutually exclusive and collectively exhaustive of their universe.",
+   "trap": "Thinking A ∩ A' = U; remember that intersection finds commonality, and there is none.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/d37d9d6804d5b37e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn2",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn2",
+     "op": "intersection",
+     "nA": 10,
+     "nB": 0,
+     "nAB": 0,
+     "nU": 30
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-070",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Complement of Subset Relation: If A ⊂ B, then B' ⊂ A'",
+   "gist": "When a set is contained within another, their complements exhibit the opposite containment relationship relative to the Universal set.",
+   "core": "Consider two subsets A and B of a universal set U. If A is a subset of B, it means every element of A is also an element of B. Consequently, any element that does not belong to B (an element of B') certainly cannot belong to A. Thus, any element in the complement of B must also be in the complement of A. This inversion of the subset relation is a fundamental logical property in set theory. It illustrates that a smaller set leaves behind a larger complement, while a larger set leaves a smaller one. This rule is strictly valid only when both sets are defined within the same universal set U.",
+   "example": "Let U = {1, 2, 3, 4, 5}, A = {1, 2}, and B = {1, 2, 3}. Here A ⊂ B. Complements: A' = {3, 4, 5} and B' = {4, 5}. Since {4, 5} is contained in {3, 4, 5}, we verify B' ⊂ A'. Check: All elements in B' are present in A'.",
+   "shortcut": "The complement operation 'flips' the direction of the subset symbol. Smaller sets have bigger complements.",
+   "insight": "Think of a target. If the 'inner circle' A is inside the 'outer circle' B, then everything 'outside B' is automatically 'outside A'.",
+   "trap": "Assuming A' ⊂ B' if A ⊂ B. Remember, the complement of the smaller set is actually larger.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/1e2fbbcebc3ca971.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Complement of Subset Relation: If A ⊂ B, then B' ⊂ A'",
+      "Consider two subsets A and B of a universal set U"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-071",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Universal Set Property: A ∪ A' = U",
+   "gist": "The union of any set with its own complement perfectly reconstructs the Universal set, leaving no element behind.",
+   "core": "By definition, the complement A' contains all elements of the Universal set U that are not in set A. Therefore, when we combine (union) set A and its complement A', we account for every single element residing in U. There is no overlap between them, meaning they are disjoint, but together they are exhaustive. In a Venn diagram, this is visualized as the area inside the circle A plus the entire shaded area outside the circle, which exactly fills the bounding rectangle of U. This property is used to simplify complex set expressions involving universal boundaries. It holds for any subset A of U.",
+   "formula": "A \\cup A' = U",
+   "example": "Let U = {1, 2, 3, ..., 30}. If A consists of the first 10 elements {1, 2, ..., 10}, then A' = {11, 12, ..., 30}. Union A ∪ A' = {1, 2, ..., 10} ∪ {11, 12, ..., 30} = {1, 2, ..., 30} = U. Check: n(A) + n(A') = 10 + 20 = 30 = n(U).",
+   "shortcut": "A and A' are like two puzzle pieces that perfectly form the whole rectangle U without overlapping.",
+   "insight": "Every object in a discourse is either 'in the category' or 'not in the category'; there is no third option in classical set theory.",
+   "trap": "Forgetting the Universal set context. Without defining U, the 'complement' is not well-defined.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/cdec100de17d6e4d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Universal Set Property: A ∪ A' = U",
+      "A cup A' = U",
+      "holds for any subset A of U"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-072",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Complement of Set Difference: (B - C)' = B' ∪ C",
+   "gist": "The complement of the difference of two sets equals the union of the complement of the first and the second set itself.",
+   "core": "The set difference B - C represents elements in B that are not in C, which can be written as B ∩ C'. When we take the complement of this set, (B ∩ C')', we apply De Morgan's Law. De Morgan's Law states that the complement of an intersection is the union of the complements. Thus, (B ∩ C')' becomes B' ∪ (C')'. Using the law of double complementation, (C')' is simply C. Therefore, the result is B' ∪ C. This identity is useful for converting subtractions into unions, which are often easier to handle in logic problems.",
+   "formula": "(B - C)' = B' \\cup C",
+   "example": "Let U = {1, 2, 3, 4}, B = {2, 3, 4}, C = {3, 4}. B - C = {2}. So (B - C)' = {1, 3, 4}. Now, B' = {1} and B' ∪ C = {1} ∪ {3, 4} = {1, 3, 4}. Check: Both sides result in {1, 3, 4}.",
+   "shortcut": "Expand the difference as an intersection first: B - C = B ∩ C', then apply the prime to both and flip the sign.",
+   "insight": "If you are not in (B minus C), you are either not in B at all, or you are in B but also in C.",
+   "trap": "Incorrectly distributing the prime to get B' - C'. Set operations don't distribute like algebraic multiplication.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/0da4daa8495351b0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Complement of Set Difference: ' = B' ∪ C",
+      "(B - C)' = B' cup C",
+      "identity is useful for converting subtractions into unions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-073",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Complement of a Perfect Square in N",
+   "gist": "In the set of natural numbers, the complement of perfect squares is the set of all non-square integers like 2, 3, 5, etc.",
+   "core": "When the Universal set U is the set of natural numbers N = {1, 2, 3, 4, ...}, and set A is defined as the set of perfect squares {x : x = n², n ∈ N}, its complement A' consists of all natural numbers that cannot be expressed as the square of an integer. This includes numbers like 2, 3, 5, 6, 7, 8, 10, and so on. In set-builder notation, we describe this as A' = {x : x ∈ N and x is not a perfect square}. This demonstrates how the complement is entirely dependent on the choice of the Universal set; if U were the set of all real numbers, the complement would be infinitely larger.",
+   "formula": "A' = \\{x \\in \\mathbb{N} : \\sqrt{x} \\notin \\mathbb{N}\\}",
+   "example": "U = N. Let A = {1, 4, 9, 16, 25, ...}. Then A' = {2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, ...}. For instance, 4 ∈ A because √4 = 2 ∈ N, but 5 ∈ A' because √5 is not an integer. Check: A ∩ A' = φ.",
+   "shortcut": "A' contains all 'non-squares'. If n is a square, it's in A; if not, it's in A'.",
+   "insight": "The 'size' of infinite sets can be tricky; even though there are infinitely many squares, there are 'more' non-squares in N.",
+   "trap": "Confusing A' with 'numbers whose square root is irrational'; A' is every natural number that is not a perfect square, including non-square numbers like 2, 3, 5, 6.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/55f738849be1849b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Complement of a Perfect Square in N",
+      "A' = x ∈ mathbbN : √x notin mathbbN"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-s-v3-074",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s09",
+   "title": "Identity Verification: U' ∩ A = φ ∩ A = φ",
+   "gist": "The intersection of the complement of the universal set with any set A results in an empty set, as U' is empty.",
+   "core": "The complement of a Universal set U contains no elements because the Universal set, by definition, contains everything under consideration. Thus, U' = φ (the empty set). When we perform an intersection between the empty set and any other set A, we are looking for common elements. Since the empty set has no elements, there can be no common elements regardless of what is in A. Consequently, the result is always the empty set. This is consistent with the law of the empty set: φ ∩ A = φ. This identity is a logical boundary case showing that nothing can be outside the 'everything' set.",
+   "formula": "U' \\cap A = \\phi",
+   "example": "Let U = {1, 2, 3} and A = {1, 2}. U' is the set of elements in U not in U, so U' = {}. Now, U' ∩ A = {} ∩ {1, 2} = {}. The result is the empty set φ. Check: No element can be both 'not in U' and 'in A' simultaneously.",
+   "shortcut": "Remember U' is always φ. Any set intersected with φ is always φ.",
+   "insight": "If U is the entire universe, U' represents 'nothingness'. Intersection of 'nothing' with 'something' is always 'nothing'.",
+   "trap": "Thinking U' ∩ A equals A or U because U' looks like a 'big' set; U' has no elements, so the intersection is φ.",
+   "ncert": "NCERT Mathematics XI, 1.10 Complement of a Set",
+   "figure": {
+    "key": "kit/9575bde1be3a7925.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Identity Verification: U' ∩ A = φ ∩ A = φ",
+      "U' cap A = φ"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-s-v3-001": {
+   "family": "venn",
+   "a_title": "V",
+   "b_title": "Consonants",
+   "a": "a, e, i, o, u",
+   "both": "",
+   "b": "b, c, d, ...",
+   "caption": "Set of vowels vs non-vowels"
+  },
+  "wc-math11-s-v3-002": {
+   "family": "compare",
+   "left": [
+    "Set",
+    "Natural numbers",
+    "Vowels",
+    "Divisors of 10"
+   ],
+   "right": [
+    "Not a Set",
+    "Talented writers",
+    "Rich people",
+    "Difficult topics"
+   ],
+   "caption": "Objective vs Subjective Collections"
+  },
+  "wc-math11-s-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Standard mathematical sets: N, Z, Q, R",
+    "Specific capital letters represent universal sets of numbers"
+   ]
+  },
+  "wc-math11-s-v3-004": {
+   "family": "venn",
+   "a_title": "R",
+   "b_title": "R+",
+   "a": "R-",
+   "both": "R+",
+   "b": ""
+  },
+  "wc-math11-s-v3-005": {
+   "family": "flow",
+   "steps": [
+    "Set Notation: Naming and Element Representation",
+    "The definition of a set must be objective"
+   ]
+  },
+  "wc-math11-s-v3-006": {
+   "family": "venn",
+   "a_title": "V",
+   "a": "a, e, i, o, u",
+   "both": "",
+   "b_title": "",
+   "b": "b",
+   "caption": "Element 'b' lies outside the set V of vowels."
+  },
+  "wc-math11-s-v3-007": {
+   "family": "flow",
+   "steps": [
+    "Roster Form: Listing elements in braces",
+    "every element of a set is listed explicitly"
+   ]
+  },
+  "wc-math11-s-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Order in Roster Form: a, b = b, a",
+    "1, 2, 3 = 3, 2, 1"
+   ]
+  },
+  "wc-math11-s-v3-009": {
+   "family": "flow",
+   "steps": [
+    "elements are generally not repeated",
+    "we focus on the distinct members of the group"
+   ]
+  },
+  "wc-math11-s-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Infinite Sets in Roster Form: The Ellipsis",
+    "Set-Builder form is preferred to avoid ambiguity"
+   ]
+  },
+  "wc-math11-s-v3-011": {
+   "family": "tree",
+   "nodes": [
+    "Set A",
+    "x is even",
+    "x is prime"
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "caption": "Logic flow for filtering elements into a set"
+  },
+  "wc-math11-s-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Conversion: Property to Roster List",
+    "such as x ∈ N"
+   ]
+  },
+  "wc-math11-s-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Solution Sets of Equations",
+    "S = x ∈ mathbbR : f(x) = 0"
+   ]
+  },
+  "wc-math11-s-v3-014": {
+   "family": "tree",
+   "nodes": [
+    "BETTER",
+    "B",
+    "E",
+    "T",
+    "T",
+    "E",
+    "R",
+    "Distinct",
+    "B ",
+    "E ",
+    "T ",
+    "R"
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "caption": "Extracting distinct letters from 'BETTER'"
+  },
+  "wc-math11-s-v3-015": {
+   "family": "flow",
+   "steps": [
+    "The Roster Method: Listing Divisors of a Number",
+    "A = 1, 2, 3, 6, 7, 14, 21, 42"
+   ]
+  },
+  "wc-math11-s-v3-016": {
+   "family": "numline",
+   "intervals": [
+    [
+     4,
+     9,
+     "[]"
+    ]
+   ],
+   "inequality": "3 < x < 10, x ∈ N"
+  },
+  "wc-math11-s-v3-017": {
+   "family": "venn",
+   "circles": [
+    {
+     "x": 0,
+     "y": 0,
+     "r": 2,
+     "label": "P"
+    }
+   ],
+   "points": [
+    {
+     "x": -0.5,
+     "y": 0.5,
+     "label": "2"
+    },
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "label": "3"
+    },
+    {
+     "x": 0,
+     "y": -0.5,
+     "label": "5"
+    },
+    {
+     "x": 2.5,
+     "y": 1.5,
+     "label": "15"
+    }
+   ],
+   "caption": "Set P contains 2, 3, 5; 15 is outside"
+  },
+  "wc-math11-s-v3-018": {
+   "family": "flow",
+   "steps": [
+    "Continuous vs Discrete: The Roster Limit",
+    "mathbbR = x : x is a real number"
+   ]
+  },
+  "wc-math11-s-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Empty Set: Definition and Properties",
+    "A = emptyset ⇒ |A| = 0",
+    "An empty set is always finite"
+   ]
+  },
+  "wc-math11-s-v3-020": {
+   "family": "flow",
+   "steps": [
+    "we write a property that is impossible to satisfy",
+    "The first is the symbol φ (phi)"
+   ]
+  },
+  "wc-math11-s-v3-021": {
+   "family": "flow",
+   "steps": [
+    "The Singleton Set Mistake: φ is not Empty",
+    "n(emptyset) = 0 but n(emptyset) = 1"
+   ]
+  },
+  "wc-math11-s-v3-022": {
+   "family": "venn",
+   "elements": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "caption": "Cardinality n(S) = 4 for set S = {10, 20, 30, 40}"
+  },
+  "wc-math11-s-v3-023": {
+   "family": "flow",
+   "steps": [
+    "Finite and Infinite Sets",
+    "n(A) = k where k ∈ mathbbN cup 0"
+   ]
+  },
+  "wc-math11-s-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Roster notation for infinite sets: Pattern requirement",
+    "repetitive structure exists"
+   ]
+  },
+  "wc-math11-s-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Real Numbers: The Roster Form Exception",
+    "R = x : x is a real number"
+   ]
+  },
+  "wc-math11-s-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Requirement for Equality: Mutual Membership",
+    "A = B ⇒ A subseteq B and B subseteq A",
+    "fails if one set is a proper subset of the other"
+   ]
+  },
+  "wc-math11-s-v3-027": {
+   "family": "compare",
+   "items": [
+    {
+     "left": "{1, 2, 2, 3}",
+     "right": "{1, 2, 3}",
+     "relation": "="
+    }
+   ],
+   "caption": "Repetition of '2' does not change the set's identity."
+  },
+  "wc-math11-s-v3-028": {
+   "family": "photo"
+  },
+  "wc-math11-s-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Unequal Sets: Identifying A ≠ B",
+    "concept is crucial"
+   ]
+  },
+  "wc-math11-s-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Integral Roots vs. General Solutions",
+    "the replacement set (domain) determines the elements"
+   ]
+  },
+  "wc-math11-s-v3-031": {
+   "family": "compare",
+   "items": [
+    {
+     "left": "{1, 2}",
+     "right": "{a, b}",
+     "relation": "\\sim (Equivalent)"
+    }
+   ],
+   "caption": "Equivalent sets have the same count, not same elements."
+  },
+  "wc-math11-s-v3-032": {
+   "family": "venn",
+   "a_title": "A",
+   "b_title": "B",
+   "a": "",
+   "both": "A",
+   "b": "B-A"
+  },
+  "wc-math11-s-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Logical Implication in Subsets: A ⊂ B if x ∈ A ⇒ x ∈ B",
+    "using the implication symbol ⇒"
+   ]
+  },
+  "wc-math11-s-v3-034": {
+   "family": "venn",
+   "a_title": "A",
+   "b_title": "B",
+   "a": "",
+   "both": "A",
+   "b": "x"
+  },
+  "wc-math11-s-v3-035": {
+   "family": "photo"
+  },
+  "wc-math11-s-v3-036": {
+   "family": "flow",
+   "steps": [
+    "Equality via Subsets: A = B iff A ⊂ B and B ⊂ A",
+    "A = B ⇔ (A subset B and B subset A)",
+    "Every set is a subset of itself"
+   ]
+  },
+  "wc-math11-s-v3-037": {
+   "family": "venn",
+   "a_title": "S",
+   "a": "a",
+   "both": "",
+   "b": "",
+   "b_title": "",
+   "caption": "Singleton set S = {a}"
+  },
+  "wc-math11-s-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Number Subsets: N ⊂ Z ⊂ Q ⊂ R",
+    "all within the real set"
+   ]
+  },
+  "wc-math11-s-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Open Interval : x : a < x < b",
+    "(a, b) = x : a < x < b",
+    "Unlike finite sets"
+   ]
+  },
+  "wc-math11-s-v3-040": {
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     4,
+     "[)"
+    ]
+   ],
+   "inequality": "0 ≤ x < 4",
+   "caption": "Semi-open interval [0, 4)"
+  },
+  "wc-math11-s-v3-041": {
+   "family": "numline",
+   "intervals": [
+    [
+     2,
+     5,
+     "[]"
+    ]
+   ],
+   "inequality": "Length = 5 - 2 = 3"
+  },
+  "wc-math11-s-v3-042": {
+   "family": "venn",
+   "u": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sets": [
+    {
+     "label": "A",
+     "elements": [
+      1,
+      2
+     ]
+    },
+    {
+     "label": "B",
+     "elements": [
+      2,
+      3
+     ]
+    }
+   ],
+   "caption": "Sets A and B as subsets of Universal Set U"
+  },
+  "wc-math11-s-v3-043": {
+   "family": "venn",
+   "u": [
+    "All Polygons"
+   ],
+   "sets": [
+    {
+     "label": "Triangles",
+     "elements": []
+    },
+    {
+     "label": "Quadrilaterals",
+     "elements": []
+    }
+   ],
+   "caption": "U shifts from 'All Triangles' to 'All Polygons' as context grows"
+  },
+  "wc-math11-s-v3-044": {
+   "family": "photo"
+  },
+  "wc-math11-s-v3-045": {
+   "family": "venn",
+   "u": [
+    "World Population"
+   ],
+   "sets": [
+    {
+     "label": "India",
+     "elements": []
+    },
+    {
+     "label": "USA",
+     "elements": []
+    }
+   ],
+   "caption": "Specific populations as subsets of the global Universal Set"
+  },
+  "wc-math11-s-v3-046": {
+   "family": "venn",
+   "u": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "sets": [
+    {
+     "label": "A",
+     "elements": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "label": "B",
+     "elements": [
+      2,
+      4,
+      6
+     ]
+    }
+   ],
+   "caption": "A and B are contained entirely within the boundary of U"
+  },
+  "wc-math11-s-v3-047": {
+   "family": "venn",
+   "u": [
+    "Integers"
+   ],
+   "sets": [
+    {
+     "label": "Evens",
+     "elements": []
+    },
+    {
+     "label": "Primes",
+     "elements": []
+    }
+   ],
+   "caption": "U must contain every element from all considered subsets"
+  },
+  "wc-math11-s-v3-048": {
+   "family": "photo"
+  },
+  "wc-math11-s-v3-049": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 20,
+   "nB": 15,
+   "nAB": 5,
+   "nU": 50,
+   "caption": "Intersection of sets A and B (A ∩ B)"
+  },
+  "wc-math11-s-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Intersection Property : If B ⊂ A, then A ∩ B = B",
+    "B subset A ⇒ A cap B = B",
+    "the intersection is always the empty set"
+   ]
+  },
+  "wc-math11-s-v3-051": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 15,
+   "nB": 10,
+   "nAB": 0,
+   "nU": 40,
+   "caption": "Disjoint sets: A ∩ B = ∅"
+  },
+  "wc-math11-s-v3-052": {
+   "family": "venn2",
+   "op": "difference",
+   "nA": 20,
+   "nB": 15,
+   "nAB": 5,
+   "nU": 50,
+   "caption": "Set difference: A - B"
+  },
+  "wc-math11-s-v3-053": {
+   "family": "flow",
+   "steps": [
+    "Commutative Laws for Union and Intersection",
+    "A cup B = B cup A, A cap B = B cap A"
+   ]
+  },
+  "wc-math11-s-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Associative Laws for Union and Intersection",
+    "(A cup B) cup C = A cup (B cup C)"
+   ]
+  },
+  "wc-math11-s-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Distributive Law: A ∩ = ∪",
+    "also holds in reverse"
+   ]
+  },
+  "wc-math11-s-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Idempotent Law: A ∪ A = A and A ∩ A = A",
+    "A ∩ A identifies all elements common to both sets"
+   ]
+  },
+  "wc-math11-s-v3-057": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 10,
+   "nB": 0,
+   "nAB": 0,
+   "nU": 20
+  },
+  "wc-math11-s-v3-058": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 20,
+   "nB": 10,
+   "nAB": 10,
+   "nU": 20
+  },
+  "wc-math11-s-v3-059": {
+   "family": "venn",
+   "a_title": "A-B",
+   "both": "A∩B",
+   "b_title": "B-A",
+   "a": "",
+   "b": ""
+  },
+  "wc-math11-s-v3-060": {
+   "family": "venn2",
+   "op": "symmetric",
+   "nA": 20,
+   "nB": 15,
+   "nAB": 5,
+   "nU": 50,
+   "caption": "Symmetric Difference (A - B) ∪ (B - A)"
+  },
+  "wc-math11-s-v3-061": {
+   "family": "venn2",
+   "op": "complement",
+   "nA": 10,
+   "nB": 0,
+   "nAB": 0,
+   "nU": 30
+  },
+  "wc-math11-s-v3-062": {
+   "family": "flow",
+   "steps": [
+    "De Morgan's Law II",
+    "Like the first law"
+   ]
+  },
+  "wc-math11-s-v3-063": {
+   "family": "flow",
+   "steps": [
+    "Null and Universal Complements: φ' = U and U' = φ",
+    "φ' = U, U' = φ",
+    "They are essential for simplifying complex set expressions"
+   ]
+  },
+  "wc-math11-s-v3-064": {
+   "family": "flow",
+   "steps": [
+    "Complement of Even Numbers in N",
+    "E' = x : x is an odd natural number"
+   ]
+  },
+  "wc-math11-s-v3-065": {
+   "family": "photo"
+  },
+  "wc-math11-s-v3-066": {
+   "family": "venn2",
+   "op": "difference",
+   "nA": 10,
+   "nB": 8,
+   "nAB": 3,
+   "nU": 25
+  },
+  "wc-math11-s-v3-067": {
+   "family": "flow",
+   "steps": [
+    "Complement of 'At Least One' Property",
+    "then A includes scalene"
+   ]
+  },
+  "wc-math11-s-v3-068": {
+   "family": "venn2",
+   "op": "complement",
+   "nA": 10,
+   "nB": 0,
+   "nAB": 0,
+   "nU": 50
+  },
+  "wc-math11-s-v3-069": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 10,
+   "nB": 0,
+   "nAB": 0,
+   "nU": 30
+  },
+  "wc-math11-s-v3-070": {
+   "family": "flow",
+   "steps": [
+    "Complement of Subset Relation: If A ⊂ B, then B' ⊂ A'",
+    "Consider two subsets A and B of a universal set U"
+   ]
+  },
+  "wc-math11-s-v3-071": {
+   "family": "flow",
+   "steps": [
+    "Universal Set Property: A ∪ A' = U",
+    "A cup A' = U",
+    "holds for any subset A of U"
+   ]
+  },
+  "wc-math11-s-v3-072": {
+   "family": "flow",
+   "steps": [
+    "Complement of Set Difference: ' = B' ∪ C",
+    "(B - C)' = B' cup C",
+    "identity is useful for converting subtractions into unions"
+   ]
+  },
+  "wc-math11-s-v3-073": {
+   "family": "flow",
+   "steps": [
+    "Complement of a Perfect Square in N",
+    "A' = x ∈ mathbbN : √x notin mathbbN"
+   ]
+  },
+  "wc-math11-s-v3-074": {
+   "family": "flow",
+   "steps": [
+    "Identity Verification: U' ∩ A = φ ∩ A = φ",
+    "U' cap A = φ"
+   ]
+  }
+ }
+}

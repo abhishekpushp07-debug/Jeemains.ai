@@ -3170,11 +3170,12 @@
    "note": "Turpentine (n=1.47) floats on Water (n=1.33)"
   },
   "wc-phy12-roaoi-v3-017": {
-   "family": "optics",
-   "element": "plane_mirror",
+   "family": "refraction",
+   "kind": "slab",
+   "n1": 1.0,
+   "n2": 1.5,
    "i": 45,
-   "n": 1.5,
-   "caption": "Lateral displacement through a parallel-sided glass slab"
+   "h": 5
   },
   "wc-phy12-roaoi-v3-018": {
    "family": "refraction",
@@ -3199,26 +3200,25 @@
    ]
   },
   "wc-phy12-roaoi-v3-021": {
-   "family": "flow",
-   "steps": [
-    "Conditions for Total Internal",
-    "i > ic and n₁ > n₂",
-    "following the laws of reflection"
-   ]
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.52,
+   "n2": 1.0,
+   "i": 45
   },
   "wc-phy12-roaoi-v3-022": {
-   "family": "flow",
-   "steps": [
-    "Total Internal Reflection",
-    "In TIR"
-   ]
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.5,
+   "n2": 1.0,
+   "i": 60
   },
   "wc-phy12-roaoi-v3-023": {
-   "family": "flow",
-   "steps": [
-    "High Efficiency of TIR vs.",
-    "TIR is superior to silvered mirrors for"
-   ]
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.5,
+   "n2": 1.0,
+   "i": 80
   },
   "wc-phy12-roaoi-v3-024": {
    "family": "photo"
@@ -3250,12 +3250,11 @@
    "note": "Core (1.50) to Cladding (1.47)"
   },
   "wc-phy12-roaoi-v3-029": {
-   "family": "flow",
-   "steps": [
-    "Signal transmission via repeated TIR",
-    "Power Loss ≈ 0",
-    "Check: Power in mW"
-   ]
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.5,
+   "n2": 1.0,
+   "i": 45
   },
   "wc-phy12-roaoi-v3-030": {
    "family": "photo"
@@ -3268,12 +3267,11 @@
    ]
   },
   "wc-phy12-roaoi-v3-032": {
-   "family": "flow",
-   "steps": [
-    "Spherical surface refraction",
-    "n₂/v - n₁/u = (n₂ - n₁)/R",
-    "Check: v is positive"
-   ]
+   "family": "sphref",
+   "n1": 1.0,
+   "n2": 1.5,
+   "R": 20,
+   "u": -100
   },
   "wc-phy12-roaoi-v3-033": {
    "family": "flow",
@@ -3343,12 +3341,11 @@
    ]
   },
   "wc-phy12-roaoi-v3-042": {
-   "family": "flow",
-   "steps": [
-    "Virtual Image Formation by Lenses",
-    "v < 0 for virtual images",
-    "Check: |v| > |u| for convex"
-   ]
+   "family": "imagerays",
+   "element": "convex_lens",
+   "f": 10,
+   "u": 5,
+   "h": 2
   },
   "wc-phy12-roaoi-v3-043": {
    "family": "flow",
@@ -3380,13 +3377,11 @@
    ]
   },
   "wc-phy12-roaoi-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Convex Lens: Object Between F and 2F",
-    "m = v/u < -1",
-    "As the object moves from 2F towards F",
-    "Check: Negative height means inverted"
-   ]
+   "family": "imagerays",
+   "element": "convex_lens",
+   "f": 10,
+   "u": -15,
+   "h": 2
   },
   "wc-phy12-roaoi-v3-048": {
    "family": "flow",
@@ -3466,12 +3461,11 @@
    ]
   },
   "wc-phy12-roaoi-v3-055": {
-   "family": "flow",
-   "steps": [
-    "Magnification at Near Point",
-    "m = 1 + D/f",
-    "Check: m is unitless; 1 + 5 = 6"
-   ]
+   "family": "imagerays",
+   "element": "convex_lens",
+   "f": 5,
+   "u": 4.17,
+   "h": 1
   },
   "wc-phy12-roaoi-v3-056": {
    "family": "flow",
@@ -3489,11 +3483,12 @@
    ]
   },
   "wc-phy12-roaoi-v3-058": {
-   "family": "optics",
-   "element": "convex_lens",
-   "u": 1.05,
-   "h": 1,
-   "caption": "Objective magnification: h' is proportional to L"
+   "family": "scope",
+   "kind": "microscope",
+   "fo": 0.5,
+   "fe": 2,
+   "L": 18,
+   "D": 25
   },
   "wc-phy12-roaoi-v3-059": {
    "family": "flow",
@@ -3503,12 +3498,12 @@
    ]
   },
   "wc-phy12-roaoi-v3-060": {
-   "family": "flow",
-   "steps": [
-    "Telescope: Angular Magnification",
-    "m = β / α",
-    "Check: 20/0.5 = 40 (unitless)"
-   ]
+   "family": "scope",
+   "kind": "telescope",
+   "fo": 20,
+   "fe": 0.5,
+   "L": 20.5,
+   "D": 25
   },
   "wc-phy12-roaoi-v3-061": {
    "family": "flow",
@@ -3677,6 +3672,69 @@
     "text family again"
    ],
    "wc-phy12-roaoi-v3-059": [
+    "text family again"
+   ]
+  },
+  "stopped": null
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-roaoi-v3-032"
+  ],
+  "unresolved": {
+   "wc-phy12-roaoi-v3-003": [
+    "judge: Title is cut off at the top, and bottom text is cluttered."
+   ],
+   "wc-phy12-roaoi-v3-005": [
+    "judge: The text below shows -50 cm instead of -10 cm from the card."
+   ],
+   "wc-phy12-roaoi-v3-008": [
+    "judge: Card specifies a concave mirror with f = 50 cm, but diagram shows a convex mirror."
+   ],
+   "wc-phy12-roaoi-v3-011": [
+    "judge: Diagram shows total internal reflection instead of a mirror ray through center of curvature."
+   ],
+   "wc-phy12-roaoi-v3-020": [
+    "judge: Diagram shows a prism and TIR formulas instead of the water-air critical angle set-up."
+   ],
+   "wc-phy12-roaoi-v3-026": [
+    "judge: Diagram shows minimum deviation through a standard prism instead of 90°/180° TIR reflection."
+   ],
+   "wc-phy12-roaoi-v3-027": [
+    "judge: Diagram shows refraction at spherical surface, not total internal reflection prism inversion."
+   ],
+   "wc-phy12-roaoi-v3-033": [
+    "judge: Diagram shows refraction at a spherical surface with image formation, not the normal passing through C."
+   ],
+   "wc-phy12-roaoi-v3-034": [
+    "judge: Diagram shows a standard single lens refraction instead of the multi-surface virtual object setup."
+   ],
+   "wc-phy12-roaoi-v3-038": [
+    "no spec"
+   ],
+   "wc-phy12-roaoi-v3-039": [
+    "judge: Card is about a convex lens, but diagram shows a convex mirror."
+   ],
+   "wc-phy12-roaoi-v3-040": [
+    "label (302, 176, 318, 192) touches a line",
+    "label (367, 176, 393, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-044": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-046": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-050": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-057": [
+    "judge: Example values in diagram (231) mismatch card's worked example values (200)."
+   ],
+   "wc-phy12-roaoi-v3-059": [
+    "judge: Numerical example numbers do not match card text (-10 and 5)."
+   ],
+   "wc-phy12-roaoi-v3-061": [
     "text family again"
    ]
   },

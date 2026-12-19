@@ -1,0 +1,943 @@
+{
+"specs": {
+"Wohler's Synthesis (1828): First inorganic to organic conversion—heating ammonium cyanate to produce urea.": {
+"family": "scheme",
+"reactants": [
+"[NH4+].[C-]#N=O"
+],
+"products": [
+"NC(N)=O"
+],
+"conditions": "heat",
+"caption": "Wohler Synthesis: Ammonium Cyanate to Urea"
+},
+"Carbon hybridization ($sp^3$, $sp^2$, $sp$) dictates molecular shapes: tetrahedral, trigonal planar, and linear respectively.": {
+"family": "sigmapi",
+"molecule": "C2H6",
+"caption": "sp3 Hybridization: Tetrahedral Geometry in Ethane"
+},
+"$s$-character effects: More $s$-character ($sp > sp^2 > sp^3$) leads to shorter, stronger bonds and higher electronegativity.": {
+"family": "graph",
+"x": {
+"label": "s-character (%)",
+"min": 20,
+"max": 60
+},
+"y": {
+"label": "Bond Length (Å)",
+"min": 1.1,
+"max": 1.6
+},
+"points": [
+{
+"x": 25,
+"y": 1.54,
+"label": "sp3"
+},
+{
+"x": 33.3,
+"y": 1.34,
+"label": "sp2"
+},
+{
+"x": 50,
+"y": 1.2,
+"label": "sp"
+}
+],
+"caption": "Bond Length vs s-character"
+},
+"Pi ($π$) bonds require parallel $p$-orbital orientation; sideways overlap restricts rotation about the $C=C$ double bond.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Pi Bond: Sideways overlap of p-orbitals in Ethene"
+},
+"Structural formulas: Complete (all bonds shown), condensed (identical groups subscripted), and bond-line (zig-zag carbons).": {
+"family": "skeletal",
+"smiles": "CCCC",
+"caption": "Butane: Bond-line representation"
+},
+"Bond-line rules: Line ends and junctions are Carbons; Hydrogens are implicit to satisfy tetravalence.": {
+"family": "skeletal",
+"smiles": "CCCCC",
+"caption": "Pentane: Vertices and line-ends as Carbon atoms"
+},
+"3D Wedge-Dash: Solid wedge projects toward observer; dashed wedge projects away; normal lines lie in plane.": {
+"family": "skeletal",
+"smiles": "C[C@H](Cl)F",
+"caption": "3D Wedge-Dash representation of a chiral center"
+},
+"Polygon formulas: Simplified bond-line representations where each vertex of a polygon denotes a Carbon atom.": {
+"family": "skeletal",
+"smiles": "C1CCCCC1",
+"caption": "Cyclohexane: Polygon formula"
+},
+"Acyclic vs Cyclic: Open chains are aliphatic; closed chains are carbocyclic (homocyclic) or heterocyclic.": {
+"family": "skeletal",
+"resonance": [
+"CCCC",
+"C1CCC1"
+],
+"caption": "Acyclic (Butane) vs Cyclic (Cyclobutane)"
+},
+"Aromatic types: Benzenoid (contain benzene ring), non-benzenoid (aromatic but no benzene), and heterocyclic aromatic (pyridine).": {
+"family": "skeletal",
+"resonance": [
+"c1ccccc1",
+"c1ccncc1"
+],
+"caption": "Aromatic: Benzenoid (Benzene) and Heterocyclic (Pyridine)"
+},
+"Lowest Locant Rule: Number the parent chain from the end that gives substituents lower position numbers.": {
+"family": "skeletal",
+"smiles": "CCCC(C)C",
+"caption": "Lowest Locant Rule: 2-methylpentane"
+},
+"Branched Substituent Naming: Number the branch starting from the carbon atom attached to the parent chain.": {
+"family": "skeletal",
+"smiles": "CCCC(C(C)C)CCC",
+"caption": "Branched Substituent: 4-(1-methylethyl)heptane"
+},
+"Complex Substituents: Use 'bis', 'tris' for identical complex branches; name the branch in parentheses.": {
+"family": "skeletal",
+"smiles": "C(Cl)(Cl)(Cl)C(c1ccc(Cl)cc1)c1ccc(Cl)cc1",
+"caption": "Complex Substituent: bis prefix in DDT"
+},
+"Unsaturated Hydrocarbons: Suffixes -ene (double) and -yne (triple); double bond gets priority if locants are equal.": {
+"family": "skeletal",
+"smiles": "CCC=C",
+"caption": "But-1-ene: Unsaturated Hydrocarbon"
+},
+"Cyclic Compounds: Prefix 'cyclo-'; if ring has fewer carbons than alkyl chain, ring is the substituent.": {
+"family": "skeletal",
+"smiles": "C1CCCC1CCCCCC",
+"caption": "Cyclopentylhexane: Ring as substituent"
+},
+"Benzene Derivatives: Use locants 1-6; trivial names like ortho (1,2), meta (1,3), para (1,4) are common.": {
+"family": "skeletal",
+"smiles": "Cc1c(C)cccc1",
+"caption": "o-xylene: 1,2-dimethylbenzene"
+},
+"Retained Trivial Names: IUPAC accepts certain common names like toluene, phenol, and aniline for systematic use.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1",
+"caption": "Toluene: Retained Trivial Name"
+},
+"Identical Functional Groups: Suffixes like -diol, -triol; retain the 'e' from the alkane name (e.g., ethane-1,2-diol).": {
+"family": "skeletal",
+"smiles": "OCCO",
+"caption": "Ethane-1,2-diol: Identical functional groups"
+},
+"Structural Isomerism: Same molecular formula but different atom connectivity (Chain, Position, Functional, or Metamerism).": {
+"family": "skeletal",
+"resonance": [
+"CCCCO",
+"CC(O)CC"
+],
+"caption": "Structural Isomerism: Chain and Position isomers"
+},
+"Metamerism: Type of structural isomerism due to different alkyl groups on either side of a polyvalent functional-group.": {
+"family": "skeletal",
+"resonance": [
+"CCOCC",
+"CCCOC"
+],
+"caption": "Metamerism: Diethyl ether and Methyl propyl ether"
+},
+"Stereoisomerism: Same bonding sequence but different spatial arrangement of atoms (Geometrical and Optical isomers).": {
+"family": "skeletal",
+"resonance": [
+"C/C=C\\C",
+"C/C=C/C"
+],
+"caption": "Stereoisomerism: cis and trans-But-2-ene"
+},
+"Reaction Mechanism: Detailed step-by-step account of electron movement, bond energetics, and transition kinetics.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"BrBr"
+],
+"products": [
+"C(Br)C(Br)"
+],
+"caption": "Reaction Mechanism: Electrophilic Addition"
+},
+"Curved Arrow Notation: Tail shows electron source (bond or pair); head shows destination for two electrons.": {
+"family": "cleave",
+"A": "C",
+"B": "Cl",
+"caption": "Curved Arrow showing electron movement in bond cleavage"
+},
+"Carbocations ($C^+$): $sp^2$ hybridized, trigonal planar, sextet of electrons; stabilized by $+I$ and hyperconjugation.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Carbocation: sp2 hybridized, trigonal planar"
+},
+"Carbocation Stability: $3^o$ (tertiary) $> 2^o$ (secondary) $> 1^o$ (primary) $>$ methyl cation.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability: 3° > 2° > 1° Carbocations"
+},
+"Carbanions ($C^-$): $sp^3$ hybridized (distorted tetrahedral), octet of electrons; carrying a negative charge on carbon.": {
+"family": "cstab",
+"kind": "carbanion",
+"caption": "Carbanion: sp3 hybridized, distorted tetrahedral"
+},
+"Free Radicals: Paramagnetic species with an unpaired electron; stability order follows carbocations ($3^o > 2^o > 1^o$).": {
+"family": "cstab",
+"kind": "radical",
+"caption": "Stability: 3° > 2° > 1° Free Radicals"
+},
+"Inductive Effect ($I$): Permanent polarization of $\\sigma$-bond due to electronegativity difference; decreases rapidly with distance.": {
+"family": "inductive",
+"group": "Cl",
+"effect": "-I",
+"caption": "Inductive Effect: -I effect of Chlorine"
+},
+"Hyperconjugation Stability: Directly proportional to the number of $α$-hydrogens present in the molecule.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability proportional to number of alpha-hydrogens"
+},
+"Dumas %N: %N = $(28 \\times V_{STP} \\times 100) / (22400 \\times \\text{mass compound})$.": {
+"family": "graph",
+"x": {
+"label": "V_STP (mL)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "%N",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "1.25*x",
+"label": "%N (for m=0.1g)"
+}
+],
+"caption": "%N vs Volume of Nitrogen at STP"
+},
+"Kjeldahl Method: Compound + conc. $H_2SO_4 \\to (NH_4)_2SO_4$; liberate $NH_3$ with $NaOH$ and titrate against acid.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0,
+"final": 12.5,
+"caption": "Kjeldahl: Titration of liberated Ammonia"
+},
+"Kjeldahl %N: %N = $(1.4 \\times \\text{Molarity of Acid} \\times \\text{Basicity} \\times \\text{Net Volume Used}) / \\text{mass compound}$.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 12.5,
+"final": 25,
+"caption": "Kjeldahl Estimation: Back titration of acid"
+},
+"Kjeldahl Limits: Not applicable to nitro/azo groups or ring nitrogen (pyridine) due to resistance to digestion.": {
+"family": "skeletal",
+"smiles": "c1ccncc1",
+"caption": "Pyridine: Nitrogen not recoverable by Kjeldahl"
+},
+"Chlorine %: %Cl = $(35.5 / 143.5) \\times (\\text{mass } AgCl / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_AgCl (mg)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "%Cl",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.247*x",
+"label": "%Cl (for m=100mg)"
+}
+],
+"caption": "Chlorine Estimation: Carius Method"
+},
+"Bromine %: %Br = $(80 / 188) \\times (\\text{mass } AgBr / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_AgBr (mg)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "%Br",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.425*x",
+"label": "%Br (for m=100mg)"
+}
+],
+"caption": "Bromine Estimation: Carius Method"
+},
+"Iodine %: %I = $(127 / 235) \\times (\\text{mass } AgI / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_AgI (mg)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "%I",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.54*x",
+"label": "%I (for m=100mg)"
+}
+],
+"caption": "Iodine Estimation: Carius Method"
+},
+"Sulphur %: %S = $(32 / 233) \\times (\\text{mass } BaSO_4 / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_BaSO4 (mg)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "%S",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.137*x",
+"label": "%S (for m=100mg)"
+}
+],
+"caption": "Sulphur % vs Mass of Barium Sulphate"
+},
+"Phosphorus % (Molybdate): %P = $(31 / 1877) \\times (\\text{mass } ppt / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_ppt (mg)",
+"min": 0,
+"max": 1000
+},
+"y": {
+"label": "%P",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "0.00165*x",
+"label": "%P (for m=100mg)"
+}
+],
+"caption": "Phosphorus % (Ammonium Phosphomolybdate)"
+},
+"Phosphorus % (Pyrophosphate): %P = $(62 / 222) \\times (\\text{mass } Mg_2P_2O_7 / \\text{mass compound}) \\times 100$.": {
+"family": "graph",
+"x": {
+"label": "m_Mg2P2O7 (mg)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "%P",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.279*x",
+"label": "%P (for m=100mg)"
+}
+],
+"caption": "Phosphorus % (Magnesium Pyrophosphate)"
+},
+"Alkyl groups: Derived by removing one H from alkane ($ane \\to yl$); includes branched iso/sec/tert/neo forms.": {
+"family": "skeletal",
+"smiles": "CC(C)*",
+"name": "isopropyl group",
+"caption": "Isopropyl alkyl group (alkane minus one H)"
+},
+"Polyfunctional Numbering: Number the chain to give the principal functional group the lowest possible locant.": {
+"family": "skeletal",
+"smiles": "CC(O)CC(=O)O",
+"name": "3-hydroxybutanoic acid",
+"caption": "Polyfunctional: -COOH priority over -OH"
+},
+"Substituted Benzenes: Principal group gets position 1; other substituents numbered to give lowest locant set.": {
+"family": "skeletal",
+"smiles": "Clc1ccccc1[N+](=O)[O-]",
+"name": "1-chloro-2-nitrobenzene",
+"caption": "Substituted benzene: 1-chloro-2-nitrobenzene numbering"
+},
+"$+I$ vs $-I$: Alkyl groups push electrons ($+I$); groups like $NO_2, CN, Cl$ pull electrons ($-I$).": {
+"family": "inductive",
+"group": "CH3",
+"effect": "+I",
+"caption": "Alkyl groups push electrons (+I effect)"
+},
+"Electromeric Effect ($E$): Temporary $\\pi$-electron displacement towards an atom in presence of an attacking reagent.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"[H+]"
+],
+"products": [
+"C[CH2+]"
+],
+"conditions": "E effect",
+"arrows": [
+[
+[
+0,
+0,
+1
+],
+[
+0,
+1
+]
+]
+],
+"caption": "Electromeric effect: pi-electron shift toward H+"
+},
+"Resonance Effect ($R$): Polarity produced by interaction of $\\pi$-bonds or lone pairs in a conjugated system.": {
+"family": "skeletal",
+"resonance": [
+"C=CC=O",
+"[CH2+]C=C[O-]"
+],
+"name": "propenal",
+"caption": "Resonance effect in a conjugated system (propenal)"
+},
+"$+R$ effect: Electron transfer away from group into system ($OH, NH_2, Cl$); increases ring density.": {
+"family": "skeletal",
+"resonance": [
+"Nc1ccccc1",
+"[N+]=C1C=CC=CC1"
+],
+"name": "aniline",
+"caption": "+R effect: Electron transfer away from group into ring"
+},
+"Hyperconjugation: $\\sigma$-electrons of $C-H$ bond delocalize into adjacent empty $p$-orbital or $\\pi$-system.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Carbocation stability (3° > 2° > 1°) via hyperconjugation"
+},
+"Further proofs: Kolbe synthesized acetic acid and Berthelot synthesized methane, proving organic synthesis from inorganic sources.": {
+"family": "skeletal",
+"smiles": "CC(=O)O",
+"name": "acetic acid",
+"caption": "Acetic acid: synthesized from inorganic sources (Kolbe)"
+},
+"Trivial vs IUPAC: Common names based on origin (Formica/Ant) vs systematic names correlating structure to name.": {
+"family": "skeletal",
+"smiles": "OC=O",
+"name": "formic acid (trivial) / methanoic acid (IUPAC)",
+"caption": "Trivial name from 'formica' (ant) vs systematic IUPAC name"
+},
+"$-R$ effect: Electron transfer toward group from system ($NO_2, CO, CN$); decreases ring density.": {
+"family": "skeletal",
+"resonance": [
+"O=[N+]([O-])c1ccccc1",
+"[O-][N+]([O-])=C1C=CC=C[CH+]1"
+],
+"caption": "-R effect: nitro group withdrawing ring electrons"
+},
+"Homologous series: Organic family where successive members differ by exactly one $-CH_2-$ unit and mass 14.": {
+"family": "scheme",
+"reactants": [
+"CO",
+"CCO"
+],
+"products": [
+"CC(C)O"
+],
+"conditions": "+CH2 (+14 u)",
+"caption": "Homologous series: methanol, ethanol, propanol"
+},
+"Parent Chain Rule: Identify the longest continuous carbon chain containing the maximum number of functional groups.": {
+"family": "skeletal",
+"smiles": "CCCC(CC)CO",
+"name": "2-ethylpentan-1-ol",
+"caption": "Parent chain rule: longest chain with the -OH group"
+},
+"Equivalent Positions: If locants are identical from both ends, lower number goes to the alphabetical leader.": {
+"family": "skeletal",
+"smiles": "CC(Br)CCC(Cl)C",
+"name": "2-bromo-5-chlorohexane",
+"caption": "Priority to Bromo (b) over Chloro (c) for lower locant"
+},
+"Resonance Rules: Only electrons move; must have same number of unpaired electrons; more stable contributors dominate.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)[O-]"
+],
+"products": [
+"CC([O-])=O"
+],
+"arrows": [
+[
+[
+0,
+3
+],
+[
+0,
+1,
+3
+]
+],
+[
+[
+0,
+1,
+2
+],
+[
+0,
+2
+]
+]
+],
+"caption": "Resonance: electron movement in the acetate ion"
+},
+"Theoretical Plate: Each condensation-vaporization cycle in a fractionating column; more plates improve separation efficiency.": {
+"family": "graph",
+"x": {
+"label": "x (composition)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "T (°C)",
+"min": 78,
+"max": 100
+},
+"curves": [
+{
+"fn": "100-22*x",
+"label": "Vapour"
+},
+{
+"fn": "100-22*x**2",
+"label": "Liquid"
+}
+],
+"bars": [
+{
+"x": 0.5,
+"y": 89,
+"label": "Plate 1"
+}
+],
+"caption": "Boiling point diagram: one theoretical plate"
+},
+"Thin Layer Chromatography (TLC): Adsorbent on glass/plastic; $R_f = \\text{distance by substance} / \\text{distance by solvent}$.": {
+"family": "graph",
+"x": {
+"label": "lane",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Distance (cm)",
+"min": 0,
+"max": 10
+},
+"points": [
+{
+"x": 1,
+"y": 4.5,
+"label": "Spot"
+},
+{
+"x": 1,
+"y": 7.5,
+"label": "Solvent front"
+}
+],
+"caption": "TLC Plate: Rf = 4.5/7.5 = 0.6"
+},
+"Nitrogen Volume (STP): $V_{STP} = (P_1 V_1 / T_1) \\times (273 / 760)$, where $P_1$ is barometric pressure minus aqueous tension.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 250,
+"max": 350
+},
+"y": {
+"label": "V (mL)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.18*x",
+"label": "V/T = k"
+}
+],
+"points": [
+{
+"x": 273,
+"y": 49.1,
+"label": "V_STP"
+}
+],
+"caption": "Gas volume correction to STP conditions"
+},
+"Nucleophile ($Nu$): Electron-rich species (Lewis bases) that seek positive centers; may be neutral or anionic.": {
+"family": "scheme",
+"reactants": [
+"[OH-]",
+"CBr"
+],
+"products": [
+"CO",
+"[Br-]"
+],
+"conditions": "SN2",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+],
+[
+[
+1,
+0,
+1
+],
+[
+1,
+1
+]
+]
+],
+"caption": "Nucleophile (OH-) attacking the positive center of CH3Br"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 17,
+"code_ok": 9,
+"judged_ok": 58,
+"ideas": 42,
+"template_coverage_after": 0.63,
+"memo_reused": 50,
+"second_pass_added": 1,
+"memo_skipped_failed": 0
+},
+"why": {
+"Heterolytic Cleavage: Bond breaks unequally; shared pair remains with one fragment, forming carbocation and carbanion.": "Shows Cl-Cl instead of C-Cl bond.",
+"Homolytic Cleavage: Bond breaks equally; each fragment takes one electron, forming neutral free radicals.": "Shows C-Cl instead of Cl-Cl bond."
+},
+"figplan": {
+"Vital Force Theory: Berzelius proposed mysterious life-force creates organic compounds; later rejected after laboratory synthesis.": "concept",
+"Wohler's Synthesis (1828): First inorganic to organic conversion—heating ammonium cyanate to produce urea.": "scheme",
+"Further proofs: Kolbe synthesized acetic acid and Berthelot synthesized methane, proving organic synthesis from inorganic sources.": "skeletal",
+"Carbon hybridization ($sp^3$, $sp^2$, $sp$) dictates molecular shapes: tetrahedral, trigonal planar, and linear respectively.": "sigmapi",
+"$s$-character effects: More $s$-character ($sp > sp^2 > sp^3$) leads to shorter, stronger bonds and higher electronegativity.": "graph",
+"Pi ($π$) bonds require parallel $p$-orbital orientation; sideways overlap restricts rotation about the $C=C$ double bond.": "sigmapi",
+"Structural formulas: Complete (all bonds shown), condensed (identical groups subscripted), and bond-line (zig-zag carbons).": "skeletal",
+"Bond-line rules: Line ends and junctions are Carbons; Hydrogens are implicit to satisfy tetravalence.": "skeletal",
+"3D Wedge-Dash: Solid wedge projects toward observer; dashed wedge projects away; normal lines lie in plane.": "skeletal",
+"Molecular models: Framework (bonds only), Ball-and-Stick (atoms and bonds), and Space-filling (relative atomic sizes).": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"Polygon formulas: Simplified bond-line representations where each vertex of a polygon denotes a Carbon atom.": "skeletal",
+"Acyclic vs Cyclic: Open chains are aliphatic; closed chains are carbocyclic (homocyclic) or heterocyclic.": "skeletal",
+"Aromatic types: Benzenoid (contain benzene ring), non-benzenoid (aromatic but no benzene), and heterocyclic aromatic (pyridine).": "skeletal",
+"Homologous series: Organic family where successive members differ by exactly one $-CH_2-$ unit and mass 14.": "scheme",
+"Trivial vs IUPAC: Common names based on origin (Formica/Ant) vs systematic names correlating structure to name.": "skeletal",
+"Alkyl groups: Derived by removing one H from alkane ($ane \\to yl$); includes branched iso/sec/tert/neo forms.": "skeletal",
+"Parent Chain Rule: Identify the longest continuous carbon chain containing the maximum number of functional groups.": "skeletal",
+"Lowest Locant Rule: Number the parent chain from the end that gives substituents lower position numbers.": "skeletal",
+"Alphabetical Ordering: Multiple substituents are listed alphabetically in the name; prefixes like 'di', 'tri' ignored.": "concept",
+"Equivalent Positions: If locants are identical from both ends, lower number goes to the alphabetical leader.": "skeletal",
+"Branched Substituent Naming: Number the branch starting from the carbon atom attached to the parent chain.": "skeletal",
+"Complex Substituents: Use 'bis', 'tris' for identical complex branches; name the branch in parentheses.": "skeletal",
+"Principal Functional Group: Highest priority group determines the suffix; others are treated as prefix substituents.": "concept",
+"Priority Order: $COOH > SO_3H > COOR > COCl > CONH_2 > CN > CHO > CO > OH > NH_2$.": "concept",
+"Unsaturated Hydrocarbons: Suffixes -ene (double) and -yne (triple); double bond gets priority if locants are equal.": "skeletal",
+"Polyfunctional Numbering: Number the chain to give the principal functional group the lowest possible locant.": "skeletal",
+"Cyclic Compounds: Prefix 'cyclo-'; if ring has fewer carbons than alkyl chain, ring is the substituent.": "skeletal",
+"Benzene Derivatives: Use locants 1-6; trivial names like ortho (1,2), meta (1,3), para (1,4) are common.": "skeletal",
+"Substituted Benzenes: Principal group gets position 1; other substituents numbered to give lowest locant set.": "skeletal",
+"Retained Trivial Names: IUPAC accepts certain common names like toluene, phenol, and aniline for systematic use.": "skeletal",
+"Identical Functional Groups: Suffixes like -diol, -triol; retain the 'e' from the alkane name (e.g., ethane-1,2-diol).": "skeletal",
+"Structural Isomerism: Same molecular formula but different atom connectivity (Chain, Position, Functional, or Metamerism).": "skeletal",
+"Metamerism: Type of structural isomerism due to different alkyl groups on either side of a polyvalent functional-group.": "skeletal",
+"Stereoisomerism: Same bonding sequence but different spatial arrangement of atoms (Geometrical and Optical isomers).": "skeletal",
+"Reaction Mechanism: Detailed step-by-step account of electron movement, bond energetics, and transition kinetics.": "scheme",
+"Curved Arrow Notation: Tail shows electron source (bond or pair); head shows destination for two electrons.": "cleave",
+"Heterolytic Cleavage: Bond breaks unequally; shared pair remains with one fragment, forming carbocation and carbanion.": "web:https://commons.wikimedia.org/wiki/File:Heterolytic_bond_cleavage.svg",
+"Carbocations ($C^+$): $sp^2$ hybridized, trigonal planar, sextet of electrons; stabilized by $+I$ and hyperconjugation.": "cstab",
+"Carbocation Stability: $3^o$ (tertiary) $> 2^o$ (secondary) $> 1^o$ (primary) $>$ methyl cation.": "cstab",
+"Carbanions ($C^-$): $sp^3$ hybridized (distorted tetrahedral), octet of electrons; carrying a negative charge on carbon.": "cstab",
+"Homolytic Cleavage: Bond breaks equally; each fragment takes one electron, forming neutral free radicals.": "web:https://commons.wikimedia.org/wiki/File:Homolytic_bond_cleavage.svg",
+"Free Radicals: Paramagnetic species with an unpaired electron; stability order follows carbocations ($3^o > 2^o > 1^o$).": "cstab",
+"Nucleophile ($Nu$): Electron-rich species (Lewis bases) that seek positive centers; may be neutral or anionic.": "scheme",
+"Electrophile ($E$): Electron-deficient species (Lewis acids) that seek electron-rich sites; may be neutral or cationic.": "concept",
+"Inductive Effect ($I$): Permanent polarization of $\\sigma$-bond due to electronegativity difference; decreases rapidly with distance.": "inductive",
+"$+I$ vs $-I$: Alkyl groups push electrons ($+I$); groups like $NO_2, CN, Cl$ pull electrons ($-I$).": "inductive",
+"Electromeric Effect ($E$): Temporary $\\pi$-electron displacement towards an atom in presence of an attacking reagent.": "scheme",
+"Resonance Effect ($R$): Polarity produced by interaction of $\\pi$-bonds or lone pairs in a conjugated system.": "skeletal",
+"$+R$ effect: Electron transfer away from group into system ($OH, NH_2, Cl$); increases ring density.": "skeletal",
+"$-R$ effect: Electron transfer toward group from system ($NO_2, CO, CN$); decreases ring density.": "skeletal",
+"Resonance Rules: Only electrons move; must have same number of unpaired electrons; more stable contributors dominate.": "scheme",
+"Hyperconjugation: $\\sigma$-electrons of $C-H$ bond delocalize into adjacent empty $p$-orbital or $\\pi$-system.": "cstab",
+"Hyperconjugation Stability: Directly proportional to the number of $α$-hydrogens present in the molecule.": "cstab",
+"Substrate: The reactant that supplies carbon to the new bond in an organic reaction.": "concept",
+"Reagent: The attacking species (nucleophile or electrophile) that reacts with the organic substrate.": "concept",
+"Sublimation: Purifies solids that pass directly from solid to vapor (camphor, naphthalene) from non-sublimable impurities.": "web:https://commons.wikimedia.org/wiki/File:Sublimation_reaction_of_naphthalene.jpg",
+"Crystallisation: Based on solubility differences; compound must be more soluble in hot solvent than cold.": "web:https://chem.libretexts.org/Courses/Northern_Alberta_Institute_of_Technology/CHEM1130_Principles_in_Chemistry_I/3%3A_Chemical_Bonding._Solubility/3.8%3A_Solubility_and_Structure",
+"Simple Distillation: Separates liquids with $>30 K$ boiling point difference or volatile liquids from non-volatile solids.": "web:https://commons.wikimedia.org/wiki/File:Simple_distillation_apparatus.svg",
+"Fractional Distillation: Uses a fractionating column to separate liquids with close boiling points via multiple vaporizations.": "web:https://commons.wikimedia.org/wiki/File:Fractional_distillation_lab_apparatus.svg",
+"Theoretical Plate: Each condensation-vaporization cycle in a fractionating column; more plates improve separation efficiency.": "graph",
+"Vacuum Distillation: Reduces pressure to lower boiling points; used for compounds that decompose at high temperatures.": "web:https://commons.wikimedia.org/wiki/File:Vacuum_distillation_of_DMSO_at_70C.jpg",
+"Steam Distillation: Purifies steam-volatile, water-insoluble substances; mixture boils when total vapor pressure equals atmospheric pressure.": "concept",
+"Differential Extraction: Uses a separating funnel to partition solute between an aqueous and organic solvent.": "concept",
+"Adsorption Chromatography: Components separate based on differing affinities for a stationary adsorbent (silica/alumina).": "concept",
+"Thin Layer Chromatography (TLC): Adsorbent on glass/plastic; $R_f = \\text{distance by substance} / \\text{distance by solvent}$.": "graph",
+"Partition Chromatography: Separation based on differential partitioning between stationary phase (trapped water) and mobile solvent.": "photo:paper chromatography",
+"Visualization: Colorless spots detected via UV light, Iodine adsorption, or specific spray reagents (e.g., Ninhydrin).": "concept",
+"C and H Detection: Heat with $CuO$; $CO_2$ turns lime-water milky, $H_2O$ turns anhydrous $CuSO_4$ blue.": "concept",
+"Lassaigne’s Test: Fusion with $Na$ metal converts $N, S, X$ into ionic $NaCN, Na_2S, NaX$.": "concept",
+"Nitrogen Test: Sodium fusion extract + $FeSO_4$ + $H_2SO_4 \\to$ Prussian Blue precipitate ($Fe_4[Fe(CN)_6]_3$).": "concept",
+"Sulphur/Halogen Tests: Sulphur yields violet with nitroprusside; Halogens yield colored precipitates with $AgNO_3$.": "concept",
+"Carbon Estimation (Liebig): %C = $(12 / 44) \\times (\\text{mass } CO_2 / \\text{mass compound}) \\times 100$.": "concept",
+"Hydrogen Estimation (Liebig): %H = $(2 / 18) \\times (\\text{mass } H_2O / \\text{mass compound}) \\times 100$.": "concept",
+"Dumas Method: Organic compound heated with $CuO$ in $CO_2$ to release free $N_2$ gas.": "concept",
+"Nitrogen Volume (STP): $V_{STP} = (P_1 V_1 / T_1) \\times (273 / 760)$, where $P_1$ is barometric pressure minus aqueous tension.": "graph",
+"Dumas %N: %N = $(28 \\times V_{STP} \\times 100) / (22400 \\times \\text{mass compound})$.": "graph",
+"Kjeldahl Method: Compound + conc. $H_2SO_4 \\to (NH_4)_2SO_4$; liberate $NH_3$ with $NaOH$ and titrate against acid.": "apparatus",
+"Kjeldahl %N: %N = $(1.4 \\times \\text{Molarity of Acid} \\times \\text{Basicity} \\times \\text{Net Volume Used}) / \\text{mass compound}$.": "apparatus",
+"Kjeldahl Limits: Not applicable to nitro/azo groups or ring nitrogen (pyridine) due to resistance to digestion.": "skeletal",
+"Carius Method: Compound heated with fuming $HNO_3$ and $AgNO_3$ to form $AgX$ precipitate.": "concept",
+"Chlorine %: %Cl = $(35.5 / 143.5) \\times (\\text{mass } AgCl / \\text{mass compound}) \\times 100$.": "graph",
+"Bromine %: %Br = $(80 / 188) \\times (\\text{mass } AgBr / \\text{mass compound}) \\times 100$.": "graph",
+"Iodine %: %I = $(127 / 235) \\times (\\text{mass } AgI / \\text{mass compound}) \\times 100$.": "graph",
+"Sulphur Estimation: Compound oxidized to $H_2SO_4$ (via $Na_2O_2$ or $HNO_3$), then precipitated as $BaSO_4$.": "concept",
+"Sulphur %: %S = $(32 / 233) \\times (\\text{mass } BaSO_4 / \\text{mass compound}) \\times 100$.": "graph",
+"Phosphorus Estimation: Oxidized to phosphate; precipitated as ammonium phosphomolybdate or magnesium pyrophosphate ($Mg_2P_2O_7$).": "concept",
+"Phosphorus % (Molybdate): %P = $(31 / 1877) \\times (\\text{mass } ppt / \\text{mass compound}) \\times 100$.": "graph",
+"Phosphorus % (Pyrophosphate): %P = $(62 / 222) \\times (\\text{mass } Mg_2P_2O_7 / \\text{mass compound}) \\times 100$.": "graph",
+"Oxygen Estimation: Usually calculated by subtracting percentages of all other elements from 100.": "concept",
+"Direct Oxygen: Compound heated in $N_2$; $O \\to CO \\to CO_2$ (via $I_2O_5$); %O = $(32/88) \\times (m_{CO_2}/m) \\times 100$.": "concept",
+"Empirical Formula: Divide % of each element by its atomic mass to get simplest molar ratio.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68702/index.cnxml",
+"Molar Ratio to Formula: Convert decimal ratios to whole numbers to find empirical subscripts.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68702/index.cnxml"
+},
+"sp_tried": {
+"Vital Force Theory: Berzelius proposed mysterious life-force creates organic compounds; later rejected after laboratory synthesis.": "166048795e",
+"Molecular models: Framework (bonds only), Ball-and-Stick (atoms and bonds), and Space-filling (relative atomic sizes).": "166048795e",
+"Alphabetical Ordering: Multiple substituents are listed alphabetically in the name; prefixes like 'di', 'tri' ignored.": "166048795e",
+"Principal Functional Group: Highest priority group determines the suffix; others are treated as prefix substituents.": "166048795e",
+"Priority Order: $COOH > SO_3H > COOR > COCl > CONH_2 > CN > CHO > CO > OH > NH_2$.": "166048795e",
+"Heterolytic Cleavage: Bond breaks unequally; shared pair remains with one fragment, forming carbocation and carbanion.": "166048795e",
+"Homolytic Cleavage: Bond breaks equally; each fragment takes one electron, forming neutral free radicals.": "166048795e",
+"Electrophile ($E$): Electron-deficient species (Lewis acids) that seek electron-rich sites; may be neutral or cationic.": "166048795e",
+"Substrate: The reactant that supplies carbon to the new bond in an organic reaction.": "166048795e",
+"Reagent: The attacking species (nucleophile or electrophile) that reacts with the organic substrate.": "166048795e",
+"Sublimation: Purifies solids that pass directly from solid to vapor (camphor, naphthalene) from non-sublimable impurities.": "166048795e",
+"Crystallisation: Based on solubility differences; compound must be more soluble in hot solvent than cold.": "166048795e",
+"Simple Distillation: Separates liquids with $>30 K$ boiling point difference or volatile liquids from non-volatile solids.": "166048795e",
+"Fractional Distillation: Uses a fractionating column to separate liquids with close boiling points via multiple vaporizations.": "166048795e",
+"Vacuum Distillation: Reduces pressure to lower boiling points; used for compounds that decompose at high temperatures.": "166048795e",
+"Steam Distillation: Purifies steam-volatile, water-insoluble substances; mixture boils when total vapor pressure equals atmospheric pressure.": "166048795e",
+"Differential Extraction: Uses a separating funnel to partition solute between an aqueous and organic solvent.": "166048795e",
+"Adsorption Chromatography: Components separate based on differing affinities for a stationary adsorbent (silica/alumina).": "166048795e",
+"Partition Chromatography: Separation based on differential partitioning between stationary phase (trapped water) and mobile solvent.": "166048795e",
+"Visualization: Colorless spots detected via UV light, Iodine adsorption, or specific spray reagents (e.g., Ninhydrin).": "166048795e",
+"C and H Detection: Heat with $CuO$; $CO_2$ turns lime-water milky, $H_2O$ turns anhydrous $CuSO_4$ blue.": "166048795e",
+"Lassaigne’s Test: Fusion with $Na$ metal converts $N, S, X$ into ionic $NaCN, Na_2S, NaX$.": "166048795e",
+"Nitrogen Test: Sodium fusion extract + $FeSO_4$ + $H_2SO_4 \\to$ Prussian Blue precipitate ($Fe_4[Fe(CN)_6]_3$).": "166048795e",
+"Sulphur/Halogen Tests: Sulphur yields violet with nitroprusside; Halogens yield colored precipitates with $AgNO_3$.": "166048795e",
+"Carbon Estimation (Liebig): %C = $(12 / 44) \\times (\\text{mass } CO_2 / \\text{mass compound}) \\times 100$.": "166048795e",
+"Hydrogen Estimation (Liebig): %H = $(2 / 18) \\times (\\text{mass } H_2O / \\text{mass compound}) \\times 100$.": "166048795e",
+"Dumas Method: Organic compound heated with $CuO$ in $CO_2$ to release free $N_2$ gas.": "166048795e",
+"Carius Method: Compound heated with fuming $HNO_3$ and $AgNO_3$ to form $AgX$ precipitate.": "166048795e",
+"Sulphur Estimation: Compound oxidized to $H_2SO_4$ (via $Na_2O_2$ or $HNO_3$), then precipitated as $BaSO_4$.": "166048795e",
+"Phosphorus Estimation: Oxidized to phosphate; precipitated as ammonium phosphomolybdate or magnesium pyrophosphate ($Mg_2P_2O_7$).": "166048795e",
+"Oxygen Estimation: Usually calculated by subtracting percentages of all other elements from 100.": "166048795e",
+"Direct Oxygen: Compound heated in $N_2$; $O \\to CO \\to CO_2$ (via $I_2O_5$); %O = $(32/88) \\times (m_{CO_2}/m) \\times 100$.": "166048795e",
+"Empirical Formula: Divide % of each element by its atomic mass to get simplest molar ratio.": "166048795e",
+"Molar Ratio to Formula: Convert decimal ratios to whole numbers to find empirical subscripts.": "166048795e"
+},
+"web": {
+"Vital Force Theory: Berzelius proposed mysterious life-force creates organic compounds; later rejected after laboratory synthesis.": null,
+"Molecular models: Framework (bonds only), Ball-and-Stick (atoms and bonds), and Space-filling (relative atomic sizes).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_alkanes.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_alkanes.jpg",
+"title": "Hydrocarbons. Pictured are the Lewis structures, ball-and-stick models, and space-filling models for molecules of methane, ethane, and pentane. The figure illus",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Alphabetical Ordering: Multiple substituents are listed alphabetically in the name; prefixes like 'di', 'tri' ignored.": null,
+"Principal Functional Group: Highest priority group determines the suffix; others are treated as prefix substituents.": null,
+"Priority Order: $COOH > SO_3H > COOR > COCl > CONH_2 > CN > CHO > CO > OH > NH_2$.": null,
+"Heterolytic Cleavage: Bond breaks unequally; shared pair remains with one fragment, forming carbocation and carbanion.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Heterolytic_bond_cleavage.svg",
+"licence": "CC BY 4.0",
+"author": "Pillsmarch",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Heterolytic_bond_cleavage.svg/330px-Heterolytic_bond_cleavage.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Heterolytic_bond_cleavage.svg/960px-Heterolytic_bond_cleavage.svg.png",
+"title": "Heterolytic_bond_cleavage.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Homolytic Cleavage: Bond breaks equally; each fragment takes one electron, forming neutral free radicals.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Homolytic_bond_cleavage.svg",
+"licence": "CC BY 4.0",
+"author": "Pillsmarch",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Homolytic_bond_cleavage.svg/330px-Homolytic_bond_cleavage.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Homolytic_bond_cleavage.svg/960px-Homolytic_bond_cleavage.svg.png",
+"title": "Homolytic_bond_cleavage.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Electrophile ($E$): Electron-deficient species (Lewis acids) that seek electron-rich sites; may be neutral or cationic.": null,
+"Substrate: The reactant that supplies carbon to the new bond in an organic reaction.": null,
+"Reagent: The attacking species (nucleophile or electrophile) that reacts with the organic substrate.": null,
+"Sublimation: Purifies solids that pass directly from solid to vapor (camphor, naphthalene) from non-sublimable impurities.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sublimation_reaction_of_naphthalene.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "Ppraaeww",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sublimation_reaction_of_naphthalene.jpg/330px-Sublimation_reaction_of_naphthalene.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/5/51/Sublimation_reaction_of_naphthalene.jpg",
+"title": "Sublimation: Sublimation_reaction_of_naphthalene.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Crystallisation: Based on solubility differences; compound must be more soluble in hot solvent than cold.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/Northern_Alberta_Institute_of_Technology/CHEM1130_Principles_in_Chemistry_I/3%3A_Chemical_Bonding._Solubility/3.8%3A_Solubility_and_Structure",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/45979/45b1d9d593a104eefb5baeeddb11e407.jpg?revision=1&amp;size=bestfit&amp;width=640&amp;height=198",
+"big": "https://chem.libretexts.org/@api/deki/files/45979/45b1d9d593a104eefb5baeeddb11e407.jpg?revision=1&amp;size=bestfit&amp;width=640&amp;height=198",
+"title": "3.8%3A_Solubility_and_Structure",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/45979/45b1d9d593a104eefb5baeeddb11e407.jpg?revision=1&amp;size=bestfit&amp;width=640&amp;height=198",
+"total": 8.2
+},
+"Simple Distillation: Separates liquids with $>30 K$ boiling point difference or volatile liquids from non-volatile solids.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Simple_distillation_apparatus.svg",
+"licence": "Public domain",
+"author": "Original PNG by User:Quantockgoblin , SVG adaptation by User:Slashme",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Simple_distillation_apparatus.svg/330px-Simple_distillation_apparatus.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Simple_distillation_apparatus.svg/960px-Simple_distillation_apparatus.svg.png",
+"title": "Simple_distillation_apparatus.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Fractional Distillation: Uses a fractionating column to separate liquids with close boiling points via multiple vaporizations.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Fractional_distillation_lab_apparatus.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Original: Theresa knott ( talk · contribs ) Derivative work: John Kershaw ( talk",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Fractional_distillation_lab_apparatus.svg/330px-Fractional_distillation_lab_apparatus.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Fractional_distillation_lab_apparatus.svg/960px-Fractional_distillation_lab_apparatus.svg.png",
+"title": "Fractional_distillation_lab_apparatus.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Vacuum Distillation: Reduces pressure to lower boiling points; used for compounds that decompose at high temperatures.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Vacuum_distillation_of_DMSO_at_70C.jpg",
+"licence": "Public domain",
+"author": "Rifleman 82 at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Vacuum_distillation_of_DMSO_at_70C.jpg/330px-Vacuum_distillation_of_DMSO_at_70C.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Vacuum_distillation_of_DMSO_at_70C.jpg",
+"title": "Vacuum_distillation_of_DMSO_at_70C.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Steam Distillation: Purifies steam-volatile, water-insoluble substances; mixture boils when total vapor pressure equals atmospheric pressure.": null,
+"Differential Extraction: Uses a separating funnel to partition solute between an aqueous and organic solvent.": null,
+"Adsorption Chromatography: Components separate based on differing affinities for a stationary adsorbent (silica/alumina).": null,
+"Visualization: Colorless spots detected via UV light, Iodine adsorption, or specific spray reagents (e.g., Ninhydrin).": null,
+"C and H Detection: Heat with $CuO$; $CO_2$ turns lime-water milky, $H_2O$ turns anhydrous $CuSO_4$ blue.": null,
+"Lassaigne’s Test: Fusion with $Na$ metal converts $N, S, X$ into ionic $NaCN, Na_2S, NaX$.": null,
+"Nitrogen Test: Sodium fusion extract + $FeSO_4$ + $H_2SO_4 \\to$ Prussian Blue precipitate ($Fe_4[Fe(CN)_6]_3$).": null,
+"Sulphur/Halogen Tests: Sulphur yields violet with nitroprusside; Halogens yield colored precipitates with $AgNO_3$.": null,
+"Carbon Estimation (Liebig): %C = $(12 / 44) \\times (\\text{mass } CO_2 / \\text{mass compound}) \\times 100$.": null,
+"Hydrogen Estimation (Liebig): %H = $(2 / 18) \\times (\\text{mass } H_2O / \\text{mass compound}) \\times 100$.": null,
+"Dumas Method: Organic compound heated with $CuO$ in $CO_2$ to release free $N_2$ gas.": null,
+"Carius Method: Compound heated with fuming $HNO_3$ and $AgNO_3$ to form $AgX$ precipitate.": null,
+"Sulphur Estimation: Compound oxidized to $H_2SO_4$ (via $Na_2O_2$ or $HNO_3$), then precipitated as $BaSO_4$.": null,
+"Phosphorus Estimation: Oxidized to phosphate; precipitated as ammonium phosphomolybdate or magnesium pyrophosphate ($Mg_2P_2O_7$).": null,
+"Oxygen Estimation: Usually calculated by subtracting percentages of all other elements from 100.": null,
+"Direct Oxygen: Compound heated in $N_2$; $O \\to CO \\to CO_2$ (via $I_2O_5$); %O = $(32/88) \\times (m_{CO_2}/m) \\times 100$.": null,
+"Empirical Formula: Divide % of each element by its atomic mass to get simplest molar ratio.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68702/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_03_03_empform.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_03_03_empform.jpg",
+"title": "Determining Empirical and Molecular Formulas. The empirical formula of a compound can be derived from the masses of all elements in the sample. A flow chart is ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Molar Ratio to Formula: Convert decimal ratios to whole numbers to find empirical subscripts.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68702/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_03_03_empform.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_03_03_empform.jpg",
+"title": "Determining Empirical and Molecular Formulas. The empirical formula of a compound can be derived from the masses of all elements in the sample. A flow chart is ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.2
+}
+}
+}

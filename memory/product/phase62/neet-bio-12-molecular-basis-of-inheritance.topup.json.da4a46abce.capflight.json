@@ -1,0 +1,184 @@
+{
+"specs": {
+"The sixth step of DNA fingerprinting is detecting hybridised DNA fragments via autoradiography.": {
+"family": "gel",
+"lanes": {
+"Ladder": [
+5000,
+4000,
+3000,
+2000,
+1000
+],
+"Control": [
+3500,
+2200
+],
+"Sample": [
+3500,
+2200,
+1200
+]
+},
+"caption": "Autoradiography detection in DNA fingerprinting"
+},
+"DNA base sequences determine the genetic information of any given organism.": {
+"family": "dogma",
+"coding": "ATGCCCGTGTAA",
+"reverse": false,
+"caption": "DNA sequence encoding genetic information"
+},
+"Each operon has a specific operator and repressor; the lac operator is unique to lac.": {
+"family": "lacoperon",
+"lactose": false,
+"caption": "Repressor bound to Lac operator (Off state)"
+},
+"Inducer-repressor interaction permits RNA polymerase access to the promoter, enabling transcription.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "Inducer interaction allowing transcription (On state)"
+},
+"The ribosome is composed of structural RNAs and approximately 80 different proteins.": {
+"family": "ribosome",
+"caption": "Eukaryotic ribosome with RNA and 80 proteins"
+},
+"Replication and transcription are easy to conceptualise based on nucleic acid complementarity.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "Nucleic acid complementarity in base pairing"
+},
+"The three essential steps of transcription are initiation, elongation, and termination.": {
+"family": "flow",
+"steps": [
+"Initiation",
+"Elongation",
+"Termination"
+],
+"caption": "The three stages of the transcription process"
+},
+"DNA-dependent DNA polymerases catalyse polymerisation exclusively in the 5' to 3' direction.": {
+"family": "repfork",
+"caption": "DNA polymerase moving in 5' to 3' direction"
+},
+"Meischer discovered nuclein around the same time Mendel proposed the principles of inheritance.": {
+"family": "timeline",
+"events": [
+{
+"t": "1865",
+"label": "Mendel's Laws"
+},
+{
+"t": "1869",
+"label": "Miescher's Nuclein"
+}
+],
+"caption": "Discovery of inheritance and nuclein"
+},
+"DNA is dependent on RNA for the synthesis of proteins.": {
+"family": "dogma",
+"coding": "ATGCGTACATAA",
+"reverse": false,
+"caption": "DNA-RNA-Protein central dogma flow"
+},
+"DNA strands exhibit anti-parallel polarity, one 5'→3' and the other 3'→5'.": {
+"family": "dnapair",
+"seq": "TAGCTAGC",
+"caption": "Anti-parallel 5' to 3' polarity of DNA"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 14,
+"code_ok": 14,
+"judged_ok": 11,
+"ideas": 76,
+"template_coverage_after": 0.145
+},
+"why": {
+"Interconnected networks of tens of thousands of genes and proteins orchestrate the chemistry of life.": "Generic flowchart doesn't show interconnected networks of genes.",
+"Cytosine is a nitrogenous base common to both DNA and RNA.": "Title mentions cytosine only, but diagram shows multiple bases.",
+"Nucleosides include adenosine, guanosine, cytidine, uridine, and their deoxy counterparts.": "Shows nucleotide vs nucleoside instead of nucleosides list."
+},
+"figplan": {
+"New mutations in an individual arise in either somatic cells or germ cells.": "concept",
+"The DNA Fingerprinting technique was initially developed by Alec Jeffreys.": "photo:Alec Jeffreys",
+"The first step of the DNA fingerprinting process is the isolation of DNA.": "concept",
+"The sixth step of DNA fingerprinting is detecting hybridised DNA fragments via autoradiography.": "gel",
+"Variable Number of Tandem Repeats (VNTR) vary in size from 0.1 to 20 kb.": "concept",
+"DNA fingerprinting is applied in determining population and genetic diversities.": "concept",
+"DNA base sequences determine the genetic information of any given organism.": "dogma",
+"The estimated cost of sequencing at the project's start was US $3 per base pair.": "concept",
+"The Human Genome Project had a total estimated cost of approximately 9 billion US dollars.": "concept",
+"Storing one cell's DNA sequence requires 3300 books with 1000 pages and 1000 letters/page.": "concept",
+"Bioinformatics developed for the storage, retrieval, and analysis of vast HGP data.": "concept",
+"Sequence Annotation involves sequencing the whole genome then assigning functions to different regions.": "concept",
+"Automated DNA sequencers use Frederick Sanger's principle; he also developed protein sequencing methods.": "photo:Frederick Sanger",
+"Genetic and physical maps were generated using restriction site polymorphisms and microsatellites.": "concept",
+"The human genome contains 3164.7 million base pairs.": "concept",
+"Average human genes have 3000 bases; dystrophin is the largest at 2.4 million bases.": "concept",
+"99.9 per cent of nucleotide bases are identical across all human individuals.": "concept",
+"The Y chromosome contains the fewest genes (231) of all human chromosomes.": "concept",
+"The human genome sequence enables a radically new approach to biological research.": "concept",
+"In the past, researchers typically studied only one or a few genes at a time.": "concept",
+"High-throughput technologies allow researchers to study all genes in a genome simultaneously.": "concept",
+"Researchers can now study all transcripts in a particular tissue, organ, or tumor.": "concept",
+"Interconnected networks of tens of thousands of genes and proteins orchestrate the chemistry of life.": "concept",
+"Each operon has a specific operator and repressor; the lac operator is unique to lac.": "lacoperon",
+"Inducer-repressor interaction permits RNA polymerase access to the promoter, enabling transcription.": "lacoperon",
+"The ribosome is composed of structural RNAs and approximately 80 different proteins.": "ribosome",
+"The initiator tRNA is the only tRNA that recognises the start codon (AUG).": "concept",
+"Replication and transcription are easy to conceptualise based on nucleic acid complementarity.": "dnapair",
+"Frameshift mutations change the reading frame; insertions/deletions of three bases leave it unaltered.": "concept",
+"tRNAs are highly specific for each individual amino acid.": "concept",
+"A specific tRNA, called the initiator tRNA, is used for the initiation of translation.": "concept",
+"The actual structure of tRNA is a compact molecule resembling an inverted L.": "concept",
+"Regulatory sequences that do not code for RNA or protein are termed regulatory genes.": "concept",
+"Bacteria possess three major RNA types: mRNA, tRNA, and rRNA.": "concept",
+"The three essential steps of transcription are initiation, elongation, and termination.": "flow",
+"During elongation, only a very short stretch of RNA stays bound to the enzyme.": "concept",
+"RNA polymerase is only capable of catalysing the elongation process by itself.": "concept",
+"In bacteria, transcription and translation can be coupled as mRNA requires no processing.": "concept",
+"Capping adds methyl guanosine triphosphate to hnRNA 5'-end; tailing adds 200-300 adenylate residues to 3'-end.": "concept",
+"Tailing of hnRNA is performed in a template-independent manner.": "concept",
+"Fully processed hnRNA is referred to as mRNA.": "concept",
+"mRNA is transported out of the nucleus to the cytoplasm for translation.": "concept",
+"Split-gene arrangements in eukaryotes probably represent an ancient feature of the genome.": "concept",
+"The presence of introns in the genome is a feature reminiscent of antiquity.": "concept",
+"The process of splicing represents the historical dominance of the RNA-world.": "concept",
+"Semiconservative DNA replication was first experimentally demonstrated in Escherichia coli.": "concept",
+"Semiconservative replication is proven in higher organisms, including plants and human cells.": "concept",
+"Any mistake occurring during the replication process results in mutations.": "concept",
+"DNA-dependent DNA polymerases catalyse polymerisation exclusively in the 5' to 3' direction.": "repfork",
+"Replication in E. coli DNA starts at a specific region called the origin of replication.": "concept",
+"RNA was the first genetic material in the evolution of life.": "concept",
+"DNA resists chemical changes by evolving a sophisticated process of repair.": "concept",
+"Meischer discovered nuclein around the same time Mendel proposed the principles of inheritance.": "timeline",
+"The quest for the molecular mechanism of genetic inheritance was reached by 1926.": "concept",
+"Mendel, Sutton, and Morgan narrowed the genetic material search to nuclear chromosomes.": "concept",
+"Mice injected with heat-killed S and live R bacteria died; living S bacteria were recovered.": "photo:Griffith experiment",
+"Griffith's experiments failed to define the specific biochemical nature of the genetic material.": "concept",
+"Avery, MacLeod, and McCarty conducted their biochemical characterisation experiments between 1933-44.": "concept",
+"Viral coats were stripped from bacteria by agitation in a blender.": "photo:blender",
+"Virus particles were separated from bacteria using a centrifuge.": "photo:centrifuge",
+"Bacteria infected with radioactive DNA became radioactive; those with radioactive protein did not.": "concept",
+"Proteins fail as genetic material because they cannot generate a replica.": "concept",
+"Separated complementary DNA strands re-associate when appropriate conditions are provided.": "concept",
+"RNA contains a reactive 2'-OH group at every nucleotide in its ribose sugar.": "nucleotide",
+"RNA is chemically labile, easily degradable, and functions as a catalyst.": "concept",
+"DNA is the superior genetic material compared to RNA.": "concept",
+"Both DNA and RNA have the ability to undergo mutation.": "concept",
+"RNA is unstable and mutates fast; RNA viruses with short lifespans evolve faster.": "concept",
+"DNA is dependent on RNA for the synthesis of proteins.": "dogma",
+"The DNA of Escherichia coli consists of 4.6 × 10^6 base pairs.": "concept",
+"The haploid DNA content of a human cell is 3.3 × 10^9 base pairs.": "concept",
+"Cytosine is a nitrogenous base common to both DNA and RNA.": "concept",
+"Nucleosides include adenosine, guanosine, cytidine, uridine, and their deoxy counterparts.": "concept",
+"Thymine is chemically identified as 5-methyl uracil.": "concept",
+"Friedrich Meischer first identified DNA as 'Nuclein' in 1869.": "photo:Friedrich Meischer",
+"DNA strands exhibit anti-parallel polarity, one 5'→3' and the other 3'→5'.": "dnapair",
+"DNA chains are coiled in a right-handed fashion.": "concept",
+"The pitch of the DNA double helix is 3.4 nm.": "concept",
+"There are approximately 10 base pairs in each turn of the DNA helix.": "concept",
+"The distance between consecutive base pairs in the helix is approximately 0.34 nm.": "concept"
+}
+}

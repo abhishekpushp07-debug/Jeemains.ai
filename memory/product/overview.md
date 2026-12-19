@@ -150,6 +150,63 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
     - **Phase 61 result (17 Dec):** gold Laws of Motion 118 v3 cards; independent re-review iteration_87: content 0 errors on a fresh 30 (rubric ≈ 8.3), stories / Important / stars / regression pass; remaining figure label-collision + figure↔card mismatch fixes turned into code gates. Model: Gemini 3 Flash drafts + Gemini verify + Haiku arbitration + Haiku 15 % spot-check. Buckets rebalanced: physics 22 / chemistry 16.5 / maths 19.6 / biology 25.1 / reserve ≈ 7.8; floor 80 cards per chapter. Spent $9.09.
     - **Phase 62 started:** Physics rollout, batch 1 = Units and Measurement, Motion in a Straight Line, Current Electricity ([requirement](phase62/requirement.md)).
     - **Phase 62 status (18 Dec):** 27 Physics chapters live (Atoms running; Experimental Skills deferred to end top-up, from NCERT Lab Manual). Reviews iteration_88–91: content numbers almost always right (1 wrong in 34 last batch), rubric ≈ 8.1–8.3; figure defects ≈ 25 % in samples; text-figure share 18–69 % in late chapters (caps: visual 15 %, concept-heavy 25 %). CTO rules added: code gates for every defect class found, template-first cards with capability pre-flight, continuous Commons photo lane, pipelined reviews (builder runs batch N+1 while batch N is reviewed), 2 chapters in parallel. Spend ≈ $34.5. $0.85 moved biology → physics for Atoms. Phase 62-UI (Important glossy blood red) built by the Expo specialist.
+  - **Owner image rule, Wit Cards (18 Dec 2026, binding; supersedes the "CTO legal rule" on line 133):** internet images first, AI image generation only after every web source fails (hard cap $0.50 total). The owner chose to **use any image found, with credit**, and accepts the copyright risk. Source order, best first:
+    1. Free-licensed: OpenStax, Openverse, Commons, US-gov public domain, Servier, Bioicons, PhET.
+    2. NCERT/CBSE figures from the official PDFs.
+    3. Owned images found via Google Images, Pinterest, Reddit, Quora and education sites, traced to the original uploader.
+    - When match quality is equal, a free licence wins.
+    - Every image stores its source page, owner and fetch date, and gets a credit line in the Power sheet.
+    - A per-image and per-domain kill switch answers complaints within minutes.
+    - Figure order per card: exact code drawing for numeric or worked-example cards → best web image → text box → AI.
+    - Repass: replace the 858 text-box figures and the 90 AI images (vision cap $3, bucket `webimg`).
+    - Ledger on 18 Dec: $45.68 spent. Text $37.75, vision $4.33, AI images $2.60, checks $0.97.
+    - **Owner (18 Dec): quality far above money.** Pick the best image, not the first acceptable one.
+      - Up to 12 candidates per card; 8 scored with a rubric: concept, NCERT match, phone clarity, clean, looks.
+      - Concept and clarity must score ≥8; a stronger model breaks close calls.
+      - Vision cap $6. The $100 total still holds.
+      - No verification step is ever dropped to save money.
+    - **Budget plan (CTO, 19 Dec):** $61.63 spent; $38.37 left; the full remaining scope needs about $56–64 even after the zero-quality-loss cost levers (preflight memo, carry verified figures, two-tier screening, code-first, stop rules, caching if billed lower). The money is split by exam weight:
+      - all 8 held Chemistry chapters, about $6.5;
+      - about 18 top-weight NEET Biology chapters, about $20;
+      - about 12 top-weight JEE Maths chapters, about $10–11.
+      Subjects are interleaved. The rest stay "pending budget" and are never drafted thin. Finishing every chapter needs about $20–26 above the $100 cap; that's the owner's call whenever they want it.
+  - **Owner top-up (19 Dec 2026):** the Wit Cards hard cap rises from $100 to **$160** (+$60).
+    - Bucket split:
+      - Biology +$28 (20 chapters)
+      - Maths +$19.5 (15 chapters, including full Integrals XII)
+      - Chemistry +$5.5 (Organic basics, p-Block, Biomolecules, Practical)
+      - Physics +$1.2 (Experimental Skills)
+      - Quality repass +$3
+      - The rest goes to the reserve, with the $3 final-fix stop.
+    - Every syllabus chapter ships. Chapters still under their picture bar after kits and one retry ship as "shipped under bar", provided verification passes, images score ≥8 and text boxes are honest.
+    - Independent check after each batch of about 10 chapters.
+  - **Owner target (19 Dec 2026): Biology = 6,000 live cards.** NEET Biology is tested NCERT line by line.
+    - Order: first all 32 Biology chapters go live under the $160 plan (breadth), then depth is added by NEET weight.
+    - Per-chapter targets follow NCERT section length and NEET weight.
+    - Depth cards must each be a distinct NCERT fact. A strict near-duplicate gate applies, and cards link to live NEET past-paper questions where those exist.
+    - A $2 depth pilot runs on Human Reproduction to measure cost per card before scaling; the pilot's result sets the top-up estimate for the full 6,000.
+  - **Owner top-up 2 (19 Dec 2026):** +$40, so the hard cap is now **$200**. All $40 goes into the bucket `biology-depth`, used only to deepen Biology toward 6,000 cards after breadth is done and the pilot passes an independent review. At the estimated ~$0.015–0.018 per card, this gives about 2,200–2,600 depth cards, for a Biology total of roughly 4,600–5,000; reaching the full 6,000 would need about $15–25 more.
+  - **Biology depth outcome (19–20 Dec 2026):** measured NCERT Biology at about 5,050 distinct atomic facts. The target is now every distinct NCERT Biology fact covered at single-fact granularity, which gives an honest range of about 3,500–4,400 cards; 6,000 isn't reachable without padding.
+    - Figures on depth cards, in order: kit highlight first; web search only for structures, organisms or apparatus; otherwise the key-fact card face.
+    - Fact extraction includes tables, figure captions, boxes and summaries.
+  - **NEET-plus Biology (owner question, 20 Dec 2026; CTO decision):** NEET Biology is about 94–99% NCERT-line based (2025: 5 out-of-NCERT questions; 2026: 1). Instead of 2,000 padded cards, we add only verifiable beyond-NCERT content that is inside the NMC NEET 2026 syllabus:
+    1. NMC syllabus topics dropped from rationalised NCERT, grounded in the pre-2023 NCERT editions (What is living, morphology modifications, frog, abiotic factors/adaptations, plus whatever else the diff finds).
+    2. NCERT Exemplar facts.
+    3. Facts from real NEET past-paper questions that sit outside NCERT.
+
+    These cards carry a "Beyond NCERT" tag and a source line. Bucket `neet-plus` $18, taken from biology-depth after depth's needs. Expected yield is about 700–1,100 genuine cards.
+
+    A $0 audit flags live cards on topics the NMC syllabus excludes.
+  - **Remaining work after Wit Cards content (CTO plan, 18 Dec 2026; status from code audit):**
+    - Phase 66 Stories content: rings still "soon" with 10 sample slides each; fill each JEE/NEET ring with its top formulas selected from the live Wit Cards' checked `formula` fields (no new AI writing; $0), then rings go live.
+    - Phase 67 Liquid Glass 38a–c (docs ready in phase38/), UI-only pockets by the Expo specialist, after the content runs finish.
+    - Phase 68 Owner page (owner sign-in, story order / live-soon-hidden, content fixes, simple numbers).
+    - Phase 69 Colleges engineering 101–200 and medical 101–200 (zero-AI facts engine; v2 segmented design), plus retry of held colleges.
+    - Phase 70 Content quality pass (Rapid Fire NEET pilot review; Wit Cards sampling audit). **NEET Biology Rapid Fire questions come from Witcircle (the JEELIVE GitHub repo, renamed; owner, 18 Dec 2026)** via the Phase 33 sync — no AI writing, no budget. ≈ 2,898 NEET Biology questions held from the 12 Dec copy; a GitHub dry-run + apply pulls what the owner adds.
+    - Phase 71 Whole-app speed pass (slim shell, Lighthouse), security pass (PIN limits, anti-cheat, guest abuse), Terms page, night reminder, remove /design-lab.
+    - Phase 72 Mission tab (owner: "last me banayenge"; CTO designs it from the app's goals unless the owner sends his idea).
+    - Phase 73 App icon, splash, store pictures, full regression, store readiness; Android APK (only the owner can press Publish).
+    - NEET Rank beyond MCC 2025 (NTA marks → rank, state counselling) waits on official data releases.
   - **Owner direction (16 Dec 2026):**
     - Phase 55: remove ALL college photos (own + representative) and their stored files.
     - Phase 56: engineering UNFROZEN for content. Content v2: a segmented, sectioned design and rich facilities from the official website (≤ 10 pages) + Wikipedia. AI may only **extract** facts with verified exact quotes into a fixed schema; it never writes text. Pilot of 5, then Phases 57–58 for the rest of engineering 1–100.

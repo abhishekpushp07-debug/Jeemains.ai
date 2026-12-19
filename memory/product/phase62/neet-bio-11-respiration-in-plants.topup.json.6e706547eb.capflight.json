@@ -1,0 +1,57 @@
+{
+"specs": {
+"Glucose RQ calculation: Volume of CO2 evolved (6) / Volume of O2 consumed (6) = 1.0.": {
+"family": "rq",
+"substrates": [
+"carbohydrate"
+],
+"caption": "RQ of Glucose: 6 CO2 / 6 O2 = 1.0"
+},
+"Figure 12.6 shows the interrelationship among metabolic pathways for respiration-mediated breakdown of organic molecules.": {
+"family": "amphibolic",
+"caption": "Interrelationship of Metabolic Pathways"
+},
+"Figure 12.5 provides a diagrammatic presentation of ATP synthesis occurring within the mitochondria.": {
+"family": "mito",
+"caption": "ATP Synthesis within the Mitochondria"
+},
+"Through glycolysis and the TCA cycle, one glucose molecule yields eight NADH + H+ and two FADH2.": {
+"family": "krebs",
+"turns": 2,
+"caption": "TCA Cycle: Products per Glucose Molecule"
+},
+"Glycolysis consists of a chain of ten reactions, each controlled by a different specific enzyme.": {
+"family": "glycolysis",
+"caption": "The Ten Reactions of the EMP Pathway"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 5,
+"ideas": 13,
+"template_coverage_after": 0.385
+},
+"why": {
+"Plants require O2 for respiration and give out CO2 as a product of the process.": "Diagram shows stomatal pore mechanics, not plant gas exchange respiration."
+},
+"figplan": {
+"Glucose RQ calculation: Volume of CO2 evolved (6) / Volume of O2 consumed (6) = 1.0.": "rq",
+"Figure 12.6 shows the interrelationship among metabolic pathways for respiration-mediated breakdown of organic molecules.": "amphibolic",
+"Glucose is the favoured substrate for respiration in the cellular metabolic pathway.": "concept",
+"Carbohydrates are usually converted into glucose, the favoured substrate, before being used for respiration.": "concept",
+"Figure 12.5 provides a diagrammatic presentation of ATP synthesis occurring within the mitochondria.": "mito",
+"Two molecules of NADH are produced during the oxidative decarboxylation of two pyruvic acid molecules.": "krebs",
+"Hans Krebs first elucidated the tricarboxylic acid cycle, which is commonly referred to as Krebs’ cycle.": "concept",
+"Through glycolysis and the TCA cycle, one glucose molecule yields eight NADH + H+ and two FADH2.": "krebs",
+"One glucose molecule yields two molecules of ATP directly through substrate-level phosphorylation in the TCA cycle.": "krebs",
+"For each ATP produced, 4H+ pass through F0 from the intermembrane space to the matrix.": "chemiosmosis",
+"Aerobic respiration is the type of respiration most commonly found in higher organisms.": "concept",
+"Figure 12.2 illustrates the major metabolic pathways involved in anaerobic respiration and fermentation.": "concept",
+"According to Figure 12.2, 3-Phosphoglyceric acid is converted into Phosphoenol pyruvic acid during anaerobic pathways.": "concept",
+"Glycolysis consists of a chain of ten reactions, each controlled by a different specific enzyme.": "glycolysis",
+"Plants require O2 for respiration and give out CO2 as a product of the process.": "concept",
+"Most energy released from the complete combustion of glucose is given out as heat.": "concept"
+}
+}

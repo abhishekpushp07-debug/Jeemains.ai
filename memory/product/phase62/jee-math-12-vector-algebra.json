@@ -1,0 +1,4120 @@
+{
+ "plan": {
+  "s01": [
+   "Scalars possess only magnitude (real numbers) whereas vectors possess both magnitude and a specific direction.",
+   "A directed line segment restricted to points A and B represents a vector AB-bar.",
+   "Vector AB-bar: A is the initial point, B is terminal; distance between them is magnitude.",
+   "Position Vector: Vector OP-bar connects origin O(0,0,0) to any point P(x,y,z) in space.",
+   "Magnitude of position vector r-bar is calculated using 3D distance formula: sqrt(x^2 + y^2 + z^2).",
+   "Direction Angles: Angles alpha, beta, gamma made by a vector with positive x, y, z axes.",
+   "Direction Cosines: The values cos(alpha), cos(beta), cos(gamma), denoted as l, m, n.",
+   "Direction Ratios: Numbers a, b, c proportional to direction cosines; coordinates P(lr, mr, nr)."
+  ],
+  "s02": [
+   "Zero Vector: Initial and terminal points coincide; magnitude 0; direction is indeterminate or any direction.",
+   "Unit Vector: Vector having exactly one unit of magnitude; denoted by a-hat in direction a.",
+   "Coinitial Vectors: A set of vectors that share the same starting initial point.",
+   "Collinear Vectors: Vectors parallel to the same line regardless of their magnitudes or directions.",
+   "Equal Vectors: Two vectors having identical magnitude and direction, independent of their initial point positions.",
+   "Negative of a Vector: Same magnitude but exactly opposite direction; vector BA equals negative vector AB."
+  ],
+  "s03": [
+   "Triangle Law: Displacement from A to B followed by B to C equals displacement A to C.",
+   "Resultant vector is the third side of a triangle when two vectors are positioned head-to-tail.",
+   "Closed Triangle Property: Sum of three vectors representing sides taken in order equals the zero vector.",
+   "Vector Subtraction: Finding the difference a-b by adding a and the negative vector -b.",
+   "Parallelogram Law: If two vectors share a vertex, their sum is the diagonal through that vertex.",
+   "Commutativity: The order of vector addition does not change the resulting vector sum.",
+   "Associative Property: Grouping of three vectors in addition does not affect the final sum."
+  ],
+  "s04": [
+   "Scalar Product: Multiplying vector a-bar by scalar lambda results in a vector collinear to a-bar.",
+   "Scalar Multiplication Direction: Same direction if lambda is positive; opposite direction if lambda is negative.",
+   "Scaling Magnitude: The magnitude of lambda*a-bar is the absolute value of lambda times magnitude a-bar.",
+   "Unit Vector Construction: Dividing a non-zero vector by its own magnitude creates a unit vector.",
+   "Unit Orthogonal Basis: i-hat, j-hat, k-hat denote unit vectors along x, y, and z axes.",
+   "Component Form: Vector r-bar expressed as x(i-hat) + y(j-hat) + z(k-hat) for coordinates (x,y,z).",
+   "Scalar Components: The coefficients x, y, z in the component form of a vector.",
+   "Vector Components: The directed parts x(i-hat), y(j-hat), and z(k-hat) along the coordinate axes.",
+   "Magnitude via Components: Calculated as the square root of the sum of squares of components.",
+   "Vector Addition in Components: Add corresponding i, j, k coefficients of two vectors separately.",
+   "Vector Subtraction in Components: Subtract corresponding i, j, k coefficients of two vectors separately.",
+   "Equality Condition: Two vectors in component form are equal if all three scalar components match exactly.",
+   "Multiplication Distributivity: Scalar k multiplies every component of the vector i-hat, j-hat, and k-hat.",
+   "Distributive Law 1: Scalar k distributes over the sum of two vectors a-bar and b-bar.",
+   "Distributive Law 2: Sum of two scalars k and m distributes over a single vector a-bar.",
+   "Collinearity Condition: Vector b is collinear to a if b equals lambda times a.",
+   "Proportionality for Collinearity: Ratio of corresponding components of two collinear vectors must be constant.",
+   "Direction Cosines Property: l^2 + m^2 + n^2 equals 1 for any non-zero vector.",
+   "Unit Vector Expression: Unit vector a-hat is written using direction cosines l, m, n coefficients.",
+   "Vector Joining Points: P1P2-bar is terminal point coordinates minus initial point coordinates in component form.",
+   "Internal Section Formula: PV of point R dividing AB in ratio m:n is (mb+na)/(m+n).",
+   "External Section Formula: PV of point R dividing AB externally in ratio m:n is (mb-na)/(m-n).",
+   "Midpoint Formula: The position vector of the midpoint of AB is (a+b)/2."
+  ],
+  "s05": [
+   "Dot Product Definition: a dot b = |a||b| cos(theta), yielding a scalar real number.",
+   "Angle between vectors: theta must lie in the closed interval from 0 to pi radians.",
+   "Scalar Nature: Unlike addition, the dot product operation results in a scalar, not a vector.",
+   "Orthogonality: Dot product of two non-zero vectors is zero if and only if they are perpendicular.",
+   "Self Dot Product: The dot product of a vector with itself equals its magnitude squared.",
+   "Basis Orthogonality: Dot product of identical unit basis vectors is 1; distinct ones is 0.",
+   "Max/Min Dot Product: Maximum value when parallel (theta=0); minimum when exactly opposite (theta=pi).",
+   "Commutativity: Dot product is symmetric; a dot b always equals b dot a.",
+   "Distributivity: a dot (b + c) = a dot b + a dot c for any three vectors.",
+   "Scalar Associativity: Dot product allows moving scalar coefficients: (ka) dot b = k(a dot b).",
+   "Cartesian Dot Product: Sum of products of corresponding scalar components: a1b1 + a2b2 + a3b3.",
+   "Cosine Angle Calculation: cos(theta) equals the dot product divided by the product of magnitudes.",
+   "Scalar Projection: Projection of a on b is a dot b-hat, representing 'a cos(theta)'.",
+   "Projection Vector: Vector projection is the scalar projection multiplied by the unit target vector.",
+   "Projection Sign: Positive if the angle is acute; negative if obtuse; zero if perpendicular.",
+   "Projection onto Axes: Vector components are the scalar projections of the vector onto coordinate axes.",
+   "Cauchy-Schwarz Inequality: Absolute value of dot product is less than or equal to product of magnitudes.",
+   "Triangle Inequality: Magnitude of a+b is less than or equal to sum of magnitudes |a|+|b|.",
+   "Identity |a+b|^2: Magnitude squared of sum is |a|^2 + |b|^2 + 2(a dot b).",
+   "Identity |a-b|^2: Magnitude squared of difference is |a|^2 + |b|^2 - 2(a dot b).",
+   "Difference of Squares: (a+b) dot (a-b) equals |a|^2 - |b|^2.",
+   "Dot Product Application: Calculating work done as the dot product of force and displacement vectors.",
+   "Polarizer Application: Projection used to resolve vector forces or components along arbitrary lines.",
+   "Dot product of unit vectors equals the cosine of the angle between them.",
+   "Cross Product Definition: a cross b = |a||b|sin(theta) n-hat, producing a perpendicular vector.",
+   "Right Hand Rule: Direction of n-hat follows right hand curl from vector a toward b.",
+   "Non-Commutativity: Swapping cross product order reverses the resulting vector direction: a x b = -(b x a).",
+   "Collinearity Check: Cross product of non-zero vectors is the zero vector iff vectors are parallel.",
+   "Self-Cross Product: Any vector crossed with itself yields the zero vector because sin(0)=0.",
+   "Cyclic Basis Products: i x j = k; j x k = i; k x i = j (cyclic order).",
+   "Anti-Cyclic Basis: Reversing basis order yields negative unit vectors: j x i = -k.",
+   "Sine of Angle: Magnitude of cross product divided by product of magnitudes equals sin(theta).",
+   "Perpendicular Unit Vector: Found by dividing a cross b by its own magnitude.",
+   "Area of Triangle: Half the magnitude of the cross product of two adjacent side vectors.",
+   "Area of Parallelogram: Magnitude of the cross product of its two adjacent side vectors.",
+   "Area via Diagonals: Half the magnitude of the cross product of two diagonal vectors.",
+   "Distributive Property: Cross product distributes over vector addition: a x (b + c).",
+   "Determinant Formula: Cross product calculated by evaluating 3x3 determinant with i, j, k in row 1.",
+   "Triangular PV Area: Half the magnitude of vector product (AB cross AC) using position vectors.",
+   "Collinear Points Condition: Points A, B, C are collinear if AB-bar cross BC-bar equals zero vector.",
+   "Torque: The physical moment of force calculated as vector r crossed with vector F.",
+   "Lagrange Identity: Square of cross magnitude equals product of squared magnitudes minus square of dot.",
+   "Scalar Triple Product (STP): a dot (b cross c), giving volume of a parallelepiped.",
+   "STP Cyclic Property: Value remains unchanged if vector order undergoes a cyclic permutation.",
+   "Coplanarity Condition: Three vectors are coplanar if and only if their STP equals zero.",
+   "Volume of Tetrahedron: Calculated as 1/6th of the absolute value of the scalar triple product.",
+   "Vector Triple Product (VTP): a x (b x c) equals (a.c)b - (a.b)c.",
+   "Jacobi Identity: Sum of cyclic vector triple products of a, b, c equals zero vector."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 0
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  }
+ ],
+ "dropped": [
+  {
+   "title": "The Scalar (Dot) Product: a · b = |a| |b| cosθ",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Distributivity of Scalar Product",
+   "why": [
+    "core 140 words",
+    "core 140 words (90-120)"
+   ]
+  },
+  {
+   "title": "Scalar Associativity in Dot Products",
+   "why": [
+    "core 140 words",
+    "core 140 words (90-120)"
+   ]
+  },
+  {
+   "title": "Dot Product in Cartesian Components",
+   "why": [
+    "core 146 words",
+    "core 146 words (90-120)"
+   ]
+  },
+  {
+   "title": "Finding the Angle Between Vectors",
+   "why": [
+    "core 139 words",
+    "figure: vector 'b': angle -45° is not one of the card's angles",
+    "core 139 words (90-120)"
+   ]
+  },
+  {
+   "title": "Scalar Projection of a Vector",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Vector Projection on a Target Vector",
+   "why": [
+    "core 141 words",
+    "core 141 words (90-120)"
+   ]
+  },
+  {
+   "title": "Physical Significance of Projection Sign",
+   "why": [
+    "core 134 words",
+    "figure: vector 'a': angle 150° is not one of the card's angles",
+    "figure: vector 'b': magnitude 5 is not a number of the card",
+    "core 134 words (90-120)"
+   ]
+  },
+  {
+   "title": "Projection onto Coordinate Axes",
+   "why": [
+    "core 146 words",
+    "core 146 words (90-120)"
+   ]
+  },
+  {
+   "title": "Magnitude Squared of Difference: |a - b|² = |a|² + |b|² - 2(a·b)",
+   "why": [
+    "title > 60 chars"
+   ]
+  },
+  {
+   "title": "Cross Product Definition: a × b = |a||b| sinθ n̂",
+   "why": [
+    "core 132 words",
+    "core 132 words (90-120)"
+   ]
+  },
+  {
+   "title": "Right Hand Rule for Vector Direction",
+   "why": [
+    "missing figure",
+    "core 130 words",
+    "unknown family None",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Non-Commutativity: a × b = -(b × a)",
+   "why": [
+    "core 136 words",
+    "core 136 words (90-120)"
+   ]
+  },
+  {
+   "title": "Self-Cross Product: a × a = 0",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Cyclic Basis Products: i, j, k Relationships",
+   "why": [
+    "missing figure",
+    "core 128 words",
+    "unknown family None",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "Anti-Cyclic Basis: j × i = -k",
+   "why": [
+    "missing figure",
+    "core 135 words",
+    "unknown family None",
+    "core 135 words (90-120)"
+   ]
+  },
+  {
+   "title": "Jacobi Identity for Vectors: Σ [a × (b × c)] = 0",
+   "why": [
+    "verify: no arbitration verdict"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "core 140 words",
+  "core 140 words (90-120)",
+  "core 140 words",
+  "core 140 words (90-120)",
+  "core 146 words",
+  "core 146 words (90-120)",
+  "core 139 words",
+  "figure: vector 'b': angle -45° is not one of the card's angles",
+  "core 139 words (90-120)",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "core 141 words",
+  "core 141 words (90-120)",
+  "core 134 words",
+  "figure: vector 'a': angle 150° is not one of the card's angles",
+  "figure: vector 'b': magnitude 5 is not a number of the card",
+  "core 134 words (90-120)",
+  "core 146 words",
+  "core 146 words (90-120)",
+  "title > 60 chars",
+  "core 132 words",
+  "core 132 words (90-120)",
+  "missing figure",
+  "core 130 words",
+  "unknown family None",
+  "core 130 words (90-120)",
+  "core 136 words",
+  "core 136 words (90-120)",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "missing figure",
+  "core 128 words",
+  "unknown family None",
+  "core 128 words (90-120)",
+  "missing figure",
+  "core 135 words",
+  "unknown family None",
+  "core 135 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "formula contains words"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 74,
+  "agreed": 73,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Jacobi Identity for Vectors: Σ [a × (b × c)] = 0",
+    "issues": [
+     "physics: Formula term c x (a . b) is undefined; cross products require two vectors, not a vector and a scalar.",
+     "other: Formula uses dot product while example uses cross product, a self-contradiction.",
+     "other: Jacobi Identity involves three vectors and does not belong to section 10.6 'Product of Two Vectors'."
+    ],
+    "verdict": "no arbitration verdict: dropped"
+   }
+  ],
+  "unresolved": 1
+ },
+ "quality": {
+  "sample": 11,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 52
+ },
+ "dupes": [
+  "Collinearity Condition: b = λ a",
+  "Proportionality for Collinearity: b = λa",
+  "Dot Product of Unit Vectors: â·b̂ = cosθ",
+  "Triangular Area using Vector Product: ½|AB × AC|"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Unit Vector Expression via Direction Cosines",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  },
+  {
+   "title": "External Section Formula: r = (mb - na)/(m - n)",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Scalars and Vectors: Magnitude and Direction",
+   "key": "kit/8b794f573ad0d1d5.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Directed Line Segments as Vectors",
+   "key": "kit/2d7cfcba4cf3f4f1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Initial Point, Terminal Point, and Magnitude",
+   "key": "kit/0fd14cfd7983b2e2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Position Vector: Locating Points in Space",
+   "key": "kit/384c27de73806ff3.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Magnitude Calculation: The 3D Distance Formula",
+   "key": "kit/dfffb91284826264.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Direction Angles α, β, and γ",
+   "key": "kit/2e340203298e6331.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Direction Cosines: l, m, and n",
+   "key": "kit/ecc7a0c6e50390ad.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Direction Ratios: Proportionality to Cosines",
+   "key": "kit/38502c7189cdca91.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Zero Vector: The Origin Point Vector",
+   "key": "kit/563a158a001349f9.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Unit Vector: Direction with Unity Magnitude",
+   "key": "kit/d502fb6261da514d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Coinitial Vectors: Vectors with a Common Start",
+   "key": "kit/c60c9651d57e28bf.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Collinear Vectors: Parallel Directional Alignment",
+   "key": "kit/ca4756230cbb9c28.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Equal Vectors: Identical in Every Measure",
+   "key": "kit/02b27117d4a08b60.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Negative of a Vector: Opposite Sense",
+   "key": "kit/3be710cde3e0705c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Triangle Law of Vector Addition: AB + BC = AC",
+   "key": "kit/5384b531e28dcc31.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Resultant via Head-to-Tail Positioning",
+   "key": "kit/55914201a3799eb9.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Closed Triangle Property: AB + BC + CA = 0",
+   "key": "kit/82383a4ef9e23e68.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Vector Subtraction: a - b = a + (-b)",
+   "key": "kit/df9e1cfb4131166d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Parallelogram Law of Vector Addition",
+   "key": "kit/7696dba62dc8de09.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Commutative Property of Addition: a + b = b + a",
+   "key": "kit/bedb522e3b4bcd1f.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Associative Property: (a + b) + c = a + (b + c)",
+   "key": "kit/10ce1690dd713065.webp",
+   "pass": false,
+   "why": "The diagram only shows a+b instead of three vectors a, b, and c.",
+   "round": 1
+  },
+  {
+   "title": "Scalar Product of a Vector: λā",
+   "key": "kit/95180d39e974f212.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scalar Multiplication Direction and Negative Vectors",
+   "key": "kit/f7d09e9ccc78517d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scaling Magnitude: |λā| = |λ||ā|",
+   "key": "kit/ab748d81737eafcb.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Unit Vector Construction: â = ā / |ā|",
+   "key": "kit/8f713033189e29d4.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Unit Orthogonal Basis: î, ĵ, k̂",
+   "key": "kit/6facd55a7bf2d1c2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Component Form: r̄ = xî + yĵ + zk̂",
+   "key": "kit/b09e403d768ad693.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Scalar Components: x, y, z",
+   "key": "kit/c9b413061e920e57.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Vector Components: xî, yĵ, zk̂",
+   "key": "kit/2b511afacb018256.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Magnitude of a Vector: |a| = √(x² + y² + z²)",
+   "key": "kit/d7a40bd18ae3f7f7.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Vector Addition in Component Form",
+   "key": "kit/25bf07985b1fdf59.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Vector Subtraction in Component Form",
+   "key": "kit/2841c0777aa349ad.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Equality of Vectors in Component Form",
+   "key": "kit/03d0edf1d0a47816.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Multiplication of a Vector by a Scalar",
+   "key": "kit/6fa8760ed10a3845.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Distributive Law I: k(ā + b) = kā + kb",
+   "key": "kit/2c7b7d24921de2c5.webp",
+   "pass": false,
+   "why": "The text inside the first box is garbled and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Distributive Law II: (k + m)ā = kā + mā",
+   "key": "kit/a2d7e0d9e72f8535.webp",
+   "pass": false,
+   "why": "Equation in diagram is cut and incorrect compared to card title (k+m)ā = kā + mā.",
+   "round": 1
+  },
+  {
+   "title": "Direction Cosines Property: l² + m² + n² = 1",
+   "key": "kit/79a9ebbc5a972e02.webp",
+   "pass": false,
+   "why": "Text box flow has incomplete/garbled sentences and cuts off card content.",
+   "round": 1
+  },
+  {
+   "title": "Vector Joining Points: P₁P₂ = r₂ - r₁",
+   "key": "kit/092659cbd80ccda2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Internal Section Formula: r = (mb + na)/(m + n)",
+   "key": "kit/e1797e827263d10d.webp",
+   "pass": false,
+   "why": "The text contains a formatting error with 'r = /' and irrelevant generic flowchart steps.",
+   "round": 1
+  },
+  {
+   "title": "Midpoint Formula: r = (a + b)/2",
+   "key": "kit/bf793b601788c044.webp",
+   "pass": false,
+   "why": "The text in the diagram is corrupted and truncated, showing incomplete formulas and text.",
+   "round": 1
+  },
+  {
+   "title": "Angle between vectors: 0 ≤ θ ≤ π",
+   "key": "kit/3506644220b9a6ab.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Orthogonality: Dot product of perpendicular vectors is zero",
+   "key": "kit/11637ee9243d4b95.webp",
+   "pass": false,
+   "why": "The text boxes are cut off and poorly formatted, with awkward line breaks.",
+   "round": 1
+  },
+  {
+   "title": "Self Dot Product: a · a = |a|²",
+   "key": "kit/7133642707b5d70e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Basis Orthogonality: î · î = 1 and î · ĵ = 0",
+   "key": "kit/ce496a8f941e4a35.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Max/Min Dot Product: θ = 0° and θ = 180°",
+   "key": "kit/638eb8df5e3998eb.webp",
+   "pass": true,
+   "why": "The diagram correctly displays the dot product formula and title matching the card's content.",
+   "round": 1
+  },
+  {
+   "title": "Commutativity: a · b = b · a",
+   "key": "kit/b38d3a078e9d1506.webp",
+   "pass": false,
+   "why": "Text wrapping is broken with 'a' on a new line in the first box.",
+   "round": 1
+  },
+  {
+   "title": "Cauchy-Schwarz Inequality: |a·b| ≤ |a||b|",
+   "key": "kit/f29e7cbbdc2710b8.webp",
+   "pass": true,
+   "why": "Accurately represents the Cauchy-Schwarz inequality with correct vectors and dot product values.",
+   "round": 1
+  },
+  {
+   "title": "Triangle Inequality: |a + b| ≤ |a| + |b|",
+   "key": "kit/e04db110401ae282.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Magnitude Squared of Sum: |a + b|² = |a|² + |b|² + 2(a·b)",
+   "key": "kit/596c72fd7641230d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Difference of Squares: (a+b)·(a-b) = |a|² - |b|²",
+   "key": "kit/b13d6a7c40d76915.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing vector b and the rest of the worked example steps.",
+   "round": 1
+  },
+  {
+   "title": "Work Done as a Dot Product: W = F·d",
+   "key": "kit/3ea6114c1ec2544a.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Resolving Vectors: Projection onto Lines",
+   "key": "kit/e8e95d85cffa9f33.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Collinearity Check: a × b = 0 iff a || b",
+   "key": "kit/c2fbe5ddc35a8c17.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Sine of Angle: sinθ = |a × b| / (|a||b|)",
+   "key": "kit/ec72cb952f88a05a.webp",
+   "pass": false,
+   "why": "The text inside the top box is awkwardly cut off with a trailing division symbol.",
+   "round": 1
+  },
+  {
+   "title": "Perpendicular Unit Vector n̂ = (a × b) / |a × b|",
+   "key": "kit/a6d1db77647c3874.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Area of Triangle: A = ½ |a × b|",
+   "key": "kit/c079381c3eb08fc7.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Area of Parallelogram: A = |a × b|",
+   "key": "kit/7bc4af8c12db7c67.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Area of Parallelogram via Diagonals: A = ½ |d₁ × d₂|",
+   "key": "kit/2eb89d1d82088343.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant Formula: a × b = det(i, j, k; a; b)",
+   "key": "kit/82493b4def0248f3.webp",
+   "pass": false,
+   "why": "Text cuts off mid-sentence inside the boxes and lacks complete determinant details.",
+   "round": 1
+  },
+  {
+   "title": "Collinear Points Condition: AB × BC = 0",
+   "key": "kit/39f145a0aae22adc.webp",
+   "pass": true,
+   "why": "Valid text-flow diagram accurately showing collinearity condition and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Torque: The moment of a force τ = r × F",
+   "key": "kit/1eeaf12eb9a57e3e.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of position vector r and cross product torque \\u03c4.",
+   "round": 1
+  },
+  {
+   "title": "Lagrange Identity: |a × b|² = |a|²|b|² - (a · b)²",
+   "key": "kit/7052a4b9c917826a.webp",
+   "pass": false,
+   "why": "Diagram shows vector addition instead of Lagrange identity for cross and dot products.",
+   "round": 1
+  },
+  {
+   "title": "Scalar Triple Product (STP) and Parallelepiped Volume",
+   "key": "kit/90f3aca8e46c35e1.webp",
+   "pass": false,
+   "why": "Diagram shows force components instead of vectors a, b, c forming a parallelepiped.",
+   "round": 1
+  },
+  {
+   "title": "STP Cyclic Property: [a b c] = [b c a] = [c a b]",
+   "key": "kit/ad4870fba5b4ce4b.webp",
+   "pass": false,
+   "why": "The diagram only shows a title text, missing the required vector geometry illustration.",
+   "round": 1
+  },
+  {
+   "title": "Coplanarity Condition: [a b c] = 0",
+   "key": "kit/8e0b8de26d8012dc.webp",
+   "pass": false,
+   "why": "Diagram shows vector addition in xy-plane instead of the scalar triple product coplanarity condition.",
+   "round": 1
+  },
+  {
+   "title": "Volume of a Tetrahedron: V = 1/6 |[a b c]|",
+   "key": "kit/e20a612ae8eff60b.webp",
+   "pass": false,
+   "why": "Diagram shows a single force vector instead of a tetrahedron formed by three vectors.",
+   "round": 1
+  },
+  {
+   "title": "Vector Triple Product (VTP): a × (b × c)",
+   "key": "kit/8f6e29fafe981cfb.webp",
+   "pass": false,
+   "why": "Diagram shows vector addition instead of vector triple product.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 67,
+  "template_planned": 44,
+  "first_pass_ok": 42,
+  "rate": 0.955,
+  "photo_planned": 0,
+  "concept_planned": 15
+ },
+ "photos": [
+  [
+   "Direction Cosines Property: l² + m² + n² = 1",
+   "Direction_Cosine.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Orthogonality: Dot product of perpendicular vectors is zero",
+   "The Dot Product. Vectors p and q form a right angle when the",
+   "OpenStax"
+  ],
+  [
+   "Torque: The moment of a force τ = r × F",
+   "The Cross Product. Torque measures how a force causes an obj",
+   "OpenStax"
+  ],
+  [
+   "Scalar Triple Product (STP) and Parallelepiped Volume",
+   "Parallelepiped_volume.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Volume of a Tetrahedron: V = 1/6 |[a b c]|",
+   "Finding_volume_of_tetrahedron_by_double_integration.png",
+   "Wikimedia Commons"
+  ],
+  [
+   "Cauchy-Schwarz Inequality: |a·b| ≤ |a||b|",
+   "Cauchy-Schwarz_geometry.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 19,
+ "import": {
+  "checked": 67,
+  "imported": 67,
+  "added": 67,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-va-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Scalars and Vectors: Magnitude and Direction",
+   "gist": "Scalars are defined by magnitude alone, while vectors require both magnitude and a specific direction in space.",
+   "core": "In mathematics and physics, quantities are categorized into two types. Scalars, like mass (5 kg) or temperature (310 K), are simply real numbers that indicate size or amount. In contrast, vectors, such as force or velocity, are incomplete without a specified direction. For instance, to describe a force of 10 N, one must state where it is applied (e.g., vertically upward). Geometrically, a vector is represented by an arrow where the length signifies magnitude and the arrowhead indicates direction. This distinction is vital because vector addition depends on the relative angle between quantities, unlike the simple arithmetic sum used for scalars.",
+   "example": "A football player kicks a ball with a force of 5 N at an angle of 45° to the horizontal. The magnitude is 5 N, and the direction is the specified angle. If he only used magnitude (strength) without direction, the ball would not reach his teammate.\nCheck: The force vector is (3.54, 3.54) N, which yields a magnitude of 5 N using the Pythagorean theorem.",
+   "shortcut": "If 'where' matters as much as 'how much', it is a vector. Scalars follow algebraic rules; vectors follow geometric rules.",
+   "insight": "Think of weight vs mass. Mass is a scalar (amount of matter), but weight is a vector because it always pulls specifically toward the center of the Earth.",
+   "trap": "Treating distance (a scalar) as the same as displacement (a vector); displacement depends only on start and end points, not the path taken.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/8b794f573ad0d1d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vectors",
+     "vectors": [
+      {
+       "deg": 45,
+       "mag": 5,
+       "label": "v"
+      }
+     ],
+     "resultant": null
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Directed Line Segments as Vectors",
+   "gist": "A vector is represented by a directed line segment AB, restricted by an initial point A and a terminal point B.",
+   "core": "A straight line extending infinitely in both directions is a directed line when one direction is chosen. When we restrict this line to a specific segment starting at point A and ending at point B, it becomes a directed line segment, denoted as vector AB. The arrow points from A to B, defining the sense of the vector. This representation allows us to visualize vectors in a coordinate plane or 3D space. The segment encapsulates the three essential properties: length, support (the infinite line it lies on), and sense (direction). In abstract vector algebra, vectors with the same magnitude and direction are considered equal regardless of their position.",
+   "example": "In a 3D grid, a segment starts at P(1, 1, 1) and ends at Q(2, 3, 4). The vector PQ represents a shift of +1 in x, +2 in y, and +3 in z. The magnitude is given by the segment length √(1²+2²+3²). Check: Displacement = (2-1, 3-1, 4-1) = (1, 2, 3).",
+   "shortcut": "Notation: The first letter is always the start (initial) and the second is the end (terminal). The bar or arrow goes on top.",
+   "insight": "A vector is like a set of instructions: 'Start at A and move specifically to B'. The path taken does not matter, only the start and end.",
+   "trap": "Assuming vector AB is the same as vector BA; they have the same length but exactly opposite directions.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/2d7cfcba4cf3f4f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dr2pt",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dr2pt",
+     "P": [
+      1,
+      1,
+      1
+     ],
+     "Q": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Initial Point, Terminal Point, and Magnitude",
+   "gist": "A vector starts at the initial point, ends at the terminal point, and its length is called the magnitude.",
+   "core": "Every vector AB has a designated starting point A, called the initial point, and a finishing point B, called the terminal point. The arrow indicates the progression from A to B. The distance between these two points defines the magnitude or length of the vector, written as |AB|. Magnitude is a non-negative scalar value. If the initial and terminal points coincide, the magnitude is zero, and it is called a zero vector. In physical terms, if AB represents displacement, the magnitude is the shortest distance between the two locations. Magnitude identifies 'how far' or 'how strong' the vector is, independent of its orientation.",
+   "formula": "|\\vec{AB}|=\\text{length of segment AB}",
+   "example": "Consider a vector starting at the origin A(0,0) and ending at B(3,4). The magnitude |AB| is calculated as √(3² + 4²) = √25 = 5 units. This represents the total length of the arrow drawn from A to B. Check: Magnitude = 5 (unitless here).",
+   "shortcut": "Magnitude is always ≥ 0. The notation |v| < 0 is mathematically impossible and has no meaning in geometry.",
+   "insight": "Think of a vector as a journey. The initial point is home, the terminal point is the destination, and the magnitude is the odometer reading for a straight flight.",
+   "trap": "Confusing the coordinates of the terminal point with the vector itself when the initial point is not the origin.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/9b05670722c2328e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Initial Point, Terminal Point,",
+      "|AB⃗|=length of segment AB",
+      "independent of its orientation",
+      "Check: Magnitude = 5 (unitless here)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "The Position Vector: Locating Points in Space",
+   "gist": "The position vector OP connects the origin O(0,0,0) to any point P(x,y,z) in a 3D coordinate system.",
+   "core": "To define the position of a point P(x, y, z) in 3D space, we use the origin O(0, 0, 0) as a reference. The directed line segment starting at O and ending at P is called the position vector of P, often denoted as r. This vector provides a unique algebraic representation of a point's location. By resolving r along the three mutually perpendicular axes (X, Y, and Z), we can perform algebraic operations on points. In physics, the position vector describes where an object is relative to a fixed observer at the origin. If the point P moves, the change in its position vector defines displacement.",
+   "formula": "\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}",
+   "example": "For a point P located at coordinates (2, 4, 3), the position vector OP starts at (0, 0, 0) and terminates at (2, 4, 3). It is denoted as r = 2i + 4j + 3k. The point's location is 2 units along X, 4 along Y, and 3 along Z. Check: P=(2,4,3).",
+   "shortcut": "The position vector of a point (x, y, z) is always simply just the vector with components x, y, and z.",
+   "insight": "The origin is like the 'center of the world'. Every position vector is a straight arrow pointing from that center to a specific location.",
+   "trap": "Forgetting that a position vector MUST start at the origin; a vector between two arbitrary points is a displacement vector, not a position vector.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/384c27de73806ff3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      4,
+      3
+     ],
+     "caption": "Position vector OP for point P(2, 4, 3)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Magnitude Calculation: The 3D Distance Formula",
+   "gist": "The magnitude of a position vector r for a point (x,y,z) is the square root of the sum of squares of its components.",
+   "core": "The magnitude of the position vector r = OP is the straight-line distance from the origin to the point P(x, y, z). Applying the Pythagorean theorem twice in three-dimensional space, we derive that the length |r| is the square root of (x² + y² + z²). This scalar value represents the net distance of the point from the origin. It is the radius of a sphere centered at the origin that passes through point P. This magnitude is invariant under rotation of the coordinate system; while individual coordinates x, y, z might change, the total distance |r| remains constant. This formula is fundamental for normalizing vectors into unit vectors.",
+   "formula": "|\\vec{r}| = \\sqrt{x^2 + y^2 + z^2}",
+   "example": "A point P has coordinates (3, 4, 12). Its position vector r = 3i + 4j + 12k. The magnitude is |r| = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13 units. Check: 13 > 0, which is consistent for magnitude.",
+   "shortcut": "For any vector ai + bj + ck, magnitude is √(a² + b² + c²). If two components are zero, magnitude is just the absolute value of the third.",
+   "insight": "Think of the magnitude as the length of the longest diagonal of a rectangular box with sides of length x, y, and z.",
+   "trap": "Squaring negative components and getting a negative result; remember (-x)² is always positive. The sum must increase.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/dfffb91284826264.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      3,
+      4,
+      12
+     ],
+     "caption": "Magnitude |r| = sqrt(3^2 + 4^2 + 12^2) = 13"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Direction Angles α, β, and γ",
+   "gist": "Direction angles are the angles a vector makes with the positive x, y, and z axes respectively.",
+   "core": "A vector in 3D space is oriented such that it forms specific angles with the coordinate axes. The angle made with the positive X-axis is α (alpha), with the Y-axis is β (beta), and with the Z-axis is γ (gamma). These are called direction angles. Unlike 2D where one angle suffices, 3D requires these three angles to uniquely define the vector's line of action. These angles are measured from the positive direction of the axes to the vector. They range from 0 to π radians. If a vector lies exactly on an axis, the corresponding angle is 0°, and the other two are 90°. These angles provide the geometric foundation for direction cosines.",
+   "formula": "0 \\le \\alpha, \\beta, \\gamma \\le \\pi",
+   "example": "Consider a vector v = 2i + 2j + k. It forms angles with the axes. To find α, we use the x-component and magnitude 3. cos α = 2/3, so α = cos⁻¹(2/3). Similarly β = cos⁻¹(2/3) and γ = cos⁻¹(1/3). Check: Components (2,2,1) match the angles.",
+   "shortcut": "Direction angles are always measured from the POSITIVE side of the axes.",
+   "insight": "Imagine three flashlights on the X, Y, and Z axes. The direction angles tell you how the vector 'leans' away from each beam.",
+   "trap": "Assuming α + β + γ = 90° or 180°; there is no such simple linear relationship between these three angles.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/2e340203298e6331.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dirangles",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dirangles",
+     "dr": [
+      2,
+      2,
+      1
+     ],
+     "reverse": false
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Direction Cosines: l, m, and n",
+   "gist": "Direction cosines are the values cos α, cos β, and cos γ, satisfying the property that the sum of their squares equals one.",
+   "core": "Direction cosines are the trigonometric cosines of the direction angles α, β, and γ, denoted by l, m, and n respectively. For a position vector r = xi + yj + zk with magnitude r, these are defined as l = x/r, m = y/r, and n = z/r. A crucial identity in vector algebra is l² + m² + n² = 1. This means the vector (l, m, n) is actually the unit vector in the direction of r. These values describe the orientation of the vector independently of its magnitude. If you know the direction cosines, you know exactly which way the vector points, but not how long it is.",
+   "formula": "l^2 + m^2 + n^2 = 1",
+   "example": "For a vector along the positive x-axis, the angles are α=0°, β=90°, γ=90°. The direction cosines are l=cos 0°=1, m=cos 90°=0, n=cos 90°=0. Sum of squares = 1² + 0² + 0² = 1. Check: l=1, m=0, n=0.",
+   "shortcut": "Direction cosines are just the components of the unit vector (vector divided by its magnitude).",
+   "insight": "The identity l² + m² + n² = 1 is just the 3D version of cos²θ + sin²θ = 1, specialized for the three coordinate axes.",
+   "trap": "Using the coordinates (x, y, z) as direction cosines without dividing by the magnitude r.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/ecc7a0c6e50390ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dirangles",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dirangles",
+     "dr": [
+      1,
+      0,
+      0
+     ],
+     "reverse": false
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s01",
+   "title": "Direction Ratios: Proportionality to Cosines",
+   "gist": "Direction ratios (a, b, c) are any numbers proportional to the direction cosines (l, m, n).",
+   "core": "Direction ratios of a vector are any three numbers a, b, and c that maintain the same ratio as the direction cosines l, m, and n. Specifically, a = λl, b = λm, and c = λn for some non-zero constant λ. The most common direction ratios used are the scalar components of the vector itself (x, y, z), where λ is the magnitude r. Unlike direction cosines, the sum of squares of direction ratios (a² + b² + c²) is generally not equal to 1. The point P can be expressed as (lr, mr, nr), showing the link between magnitude and orientation. Direction ratios are used to represent the 'steepness' or 'slope' of a line in 3D space.",
+   "formula": "a/l = b/m = c/n = r",
+   "example": "A vector is given as 3i + 4j + 0k. Here, a=3, b=4, c=0 are the direction ratios. The magnitude is √(3²+4²) = 5. The direction cosines are l=3/5, m=4/5, n=0. Note that 3²+4²+0² = 25 ≠ 1, but (3/5)²+(4/5)² = 1. Check: 3/ (3/5) = 5.",
+   "shortcut": "Direction ratios are just the 'un-normalized' components of the vector. Any multiple of (a, b, c) represents the same direction.",
+   "insight": "If direction cosines are the 'unit' description of a path, direction ratios are any set of steps that keep you on that same path.",
+   "trap": "Mistaking direction ratios for direction cosines in formulas that strictly require l² + m² + n² = 1.",
+   "ncert": "NCERT Mathematics XII, 10.2 Some Basic Concepts",
+   "figure": {
+    "key": "kit/38502c7189cdca91.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dirangles",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dirangles",
+     "dr": [
+      3,
+      4,
+      0
+     ],
+     "reverse": false
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Zero Vector: The Origin Point Vector",
+   "gist": "A vector where starting and ending points are the same; has 0 magnitude and undefined direction.",
+   "core": "A zero or null vector, denoted as 0, is formed when the initial point A and the terminal point B coincide. Because the distance between these points is zero, its magnitude is exactly 0 units. Unlike other vectors, a zero vector lacks a unique, definite direction; analytically, it can be treated as having any direction or no direction at all. In coordinate geometry, it represents a point rather than a directed segment. Any vector subtracted from itself results in a zero vector. It acts as the additive identity in vector algebra. It cannot be represented by a single unique arrow in space.",
+   "formula": "|\\vec{0}| = 0",
+   "example": "Consider a vector starting and ending at point A(2, 2, 2). The displacement vector AA = (2-2)i + (2-2)j + (2-2)k = 0i + 0j + 0k. Its magnitude is √(0²+0²+0²) = 0. \nCheck: The initial and terminal points are identical.",
+   "shortcut": "A vector is zero if and only if its magnitude is 0. Any vector AA is always a zero vector.",
+   "insight": "Think of it as a particle at rest; it has a position but no displacement, effectively representing the concept of 'nothingness' in a directional sense.",
+   "trap": "Assigning a definite, fixed direction to the zero vector, which has magnitude 0 and no well-defined direction.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/563a158a001349f9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "zero",
+     "A": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Unit Vector: Direction with Unity Magnitude",
+   "gist": "A vector whose magnitude is exactly 1; it serves to define a pure direction.",
+   "core": "A unit vector is defined as any vector having a magnitude of 1 unit. For any non-zero vector a, the unit vector in its direction is denoted by a-hat and is found by dividing the vector by its own magnitude. This process is called normalization. Unit vectors are crucial because they allow us to separate a vector's magnitude from its orientation. The standard unit vectors along the x, y, and z axes are denoted by i, j, and k respectively. While there are infinitely many unit vectors, each uniquely represents a specific direction in space. A unit vector has no dimensions or units.",
+   "formula": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+   "example": "For vector a = 0.6i + 0.8j + 0k, the magnitude is |a| = √(0.6² + 0.8² + 0²) = √(0.36 + 0.64) = √1 = 1. Since the magnitude is 1, a is already a unit vector. \nCheck: |a| = 1 unit.",
+   "shortcut": "To check if a vector is a unit vector, sum the squares of its components; the sum must equal exactly 1.",
+   "insight": "A unit vector is like a signpost; it doesn't tell you how far to go (magnitude), only which way to point your finger.",
+   "trap": "Confusing a unit vector with a zero vector or thinking that any vector with '1' in a component is a unit vector.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/d502fb6261da514d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "magnitude",
+     "a": [
+      0.6,
+      0.8,
+      0
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Coinitial Vectors: Vectors with a Common Start",
+   "gist": "Multiple vectors that originate from the same initial point in space.",
+   "core": "Vectors are termed coinitial if they share the exact same starting or initial point. In a standard coordinate system, any set of position vectors originating from the origin O are coinitial. This concept is fundamental when applying the Parallelogram Law of addition, where two vectors must be placed coinitially to find their resultant as the diagonal. While their directions and magnitudes may differ entirely, their shared origin links them geometrically. In physics, forces acting on a single point particle are represented as coinitial vectors. This property is independent of the terminal points of the vectors.",
+   "example": "Vector a starts at O(0,0) and ends at (2,1). Vector b starts at O(0,0) and ends at (1,2). Both share the initial point (0,0), making them coinitial. \nCheck: Initial point O is common to both.",
+   "shortcut": "Look for the first letter in the vector notation; if vectors are OA, OB, and OC, they are all coinitial at O.",
+   "insight": "Imagine several arrows being shot from the same bow at the same moment; they all start at the same string position.",
+   "trap": "Assuming vectors are coinitial just because they are in the same quadrant. They must touch at their tails.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/c60c9651d57e28bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "sum",
+     "a": [
+      2,
+      1
+     ],
+     "b": [
+      1,
+      2
+     ],
+     "caption": "Coinitial vectors a and b sharing origin O"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Collinear Vectors: Parallel Directional Alignment",
+   "gist": "Vectors that lie along or are parallel to the same line, regardless of magnitude or sense.",
+   "core": "Collinear vectors are two or more vectors that are parallel to the same straight line. Crucially, they do not need to have the same magnitude, nor do they need to point in the same direction (they can be anti-parallel). Mathematically, two non-zero vectors a and b are collinear if one can be expressed as a scalar multiple of the other, b = λa. If λ is positive, they point in the same direction; if λ is negative, they point in opposite directions. This property is vital for determining if three points are situated on a single line. Collinearity is preserved under parallel displacement.",
+   "formula": "\\vec{b} = \\lambda \\vec{a}",
+   "example": "Let a = i + j + k and b = 2i + 2j + 2k. Here, b = 2a, so λ = 2. Since b is a scalar multiple of a, they are parallel to the same line and thus collinear. \nCheck: Ratio of components 2/1 = 2/1 = 2/1 is constant.",
+   "shortcut": "Two vectors are collinear if the ratios of their corresponding i, j, k components are equal.",
+   "insight": "Think of two cars on a straight two-lane highway; whether they move together or pass each other, their paths are collinear.",
+   "trap": "Thinking collinear vectors must point in the same direction. They can be 180 degrees apart.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/ca4756230cbb9c28.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "collinear",
+     "a": [
+      1,
+      1,
+      1
+     ],
+     "b": [
+      2,
+      2,
+      2
+     ],
+     "lambda": 2
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Equal Vectors: Identical in Every Measure",
+   "gist": "Vectors having the same magnitude and direction, even if their starting points differ.",
+   "core": "Two vectors are considered equal if they possess the exact same magnitude and the exact same direction. In the study of free vectors, the location of the initial point does not affect equality; you can slide a vector anywhere in space as long as you do not rotate it or stretch it. For vectors given in component form, equality implies that their corresponding components along the i, j, and k axes must be identical. If any component differs, or if the directions are opposite despite equal magnitudes, the vectors are not equal. Equality is a transitive and symmetric relationship in vector space.",
+   "formula": "|\\vec{a}| = |\\vec{b}| \\text{ and } \\hat{a} = \\hat{b}",
+   "example": "Vector a = 2i + 1j + 3k and Vector b = 2i + 1j + 3k. Both have magnitude √(2²+1²+3²) = √14 and point in the same direction. Therefore, a = b. \nCheck: aᵢ = bᵢ, aⱼ = bⱼ, aₖ = bₖ.",
+   "shortcut": "Vectors are equal if and only if their corresponding components are exactly the same.",
+   "insight": "Equal vectors are like clones; no matter where you place them in the room, they look and point exactly the same way.",
+   "trap": "Calling vectors equal just because they have the same magnitude. Direction must also be identical.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/02b27117d4a08b60.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "equal",
+     "a": [
+      2,
+      1,
+      3
+     ],
+     "b": [
+      2,
+      1,
+      3
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s02",
+   "title": "Negative of a Vector: Opposite Sense",
+   "gist": "A vector with the same magnitude as the original but pointing in the exactly opposite direction.",
+   "core": "The negative of a vector a is a vector that has the same magnitude as a but is oriented in the opposite direction. It is denoted by -a. Geometrically, if a vector is represented by the directed segment AB, then its negative is represented by the segment BA. The sum of a vector and its negative always results in the zero vector. In terms of scalar multiplication, -a is equivalent to multiplying the vector a by the scalar λ = -1. This operation flips the vector 180 degrees. It is used extensively in vector subtraction, where subtracting b from a is defined as adding the negative of b to a.",
+   "formula": "\\vec{BA} = -\\vec{AB}",
+   "example": "Let vector a = 2i + 1j + 3k. Its negative is -a = (-1)(2i + 1j + 3k) = -2i - 1j - 3k. Both have magnitude √14, but their directions are exactly opposite. \nCheck: a + (-a) = 0i + 0j + 0k.",
+   "shortcut": "To find the negative of a vector, simply change the sign of every single component in its i, j, k form.",
+   "insight": "If vector a is a step forward, -a is a step of the same length backward.",
+   "trap": "Only changing the sign of one component. You must negate all components to reverse the direction fully.",
+   "ncert": "NCERT Mathematics XII, 10.3 Types of Vectors",
+   "figure": {
+    "key": "kit/3be710cde3e0705c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "scale",
+     "a": [
+      2,
+      1,
+      3
+     ],
+     "lambda": -1
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Triangle Law of Vector Addition: AB + BC = AC",
+   "gist": "The sum of two vectors is the single displacement from the initial point of the first to the terminal point of the second.",
+   "core": "A vector represents a directed displacement. If an object moves from point A to B (vector AB) and then from B to C (vector BC), the net result is the displacement from A to C. This is the triangle law: when two vectors are placed such that the head of the first meets the tail of the second, the vector completing the triangle from start to finish is their sum. It is a fundamental law for adding any directed physical quantities. The law applies to any two vectors in 2D or 3D space. The resulting vector is often called the resultant. This law fails to apply if the quantities are scalars like mass.",
+   "formula": "\\vec{AB} + \\vec{BC} = \\vec{AC}",
+   "example": "A girl walks from A to B represented by a = 3i + j. She then walks from B to C represented by b = i + 2j. Her total displacement is c = (3+1)i + (1+2)j = 4i + 3j. The magnitude of net displacement is √(4² + 3²) = 5 units. Check: Vector addition follows component-wise sum.",
+   "shortcut": "To find the sum of vectors, arrange them head-to-tail; the shortcut path from the very first tail to the very last head is the sum.",
+   "insight": "Think of it as a relay race: the first runner starts at A and ends at B; the second starts at B and ends at C. The total progress is from A to C.",
+   "trap": "Mistaking the path length (distance) for the displacement. Vector addition involves direction, not just adding magnitudes.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/5384b531e28dcc31.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      3,
+      1,
+      0
+     ],
+     "b": [
+      1,
+      2,
+      0
+     ],
+     "caption": "Triangle law: vector AB + vector BC = vector AC"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Resultant via Head-to-Tail Positioning",
+   "gist": "Position the tail of the second vector at the head of the first to find the resultant vector connecting the start to the end point.",
+   "core": "To add two free vectors, we shift them without changing their magnitude or direction. For vectors a and b, we move b so its initial point coincides with the terminal point of a. The vector sum a + b is the third side of the triangle formed, directed from the tail of a to the head of b. This geometric construction allows us to visualize the combined effect of multiple forces or velocities acting on a particle. The resultant represents the equivalent single vector that would produce the same effect as the individual components. This method works for any orientation in space.",
+   "formula": "\\vec{r} = \\vec{a} + \\vec{b}",
+   "example": "Let vector a = 2i + 4j and vector b = 3i - 2j. Position b at the tip of a. The resultant r = (2+3)i + (4-2)j = 5i + 2j. Its magnitude is √(5² + 2²) = √29 units. Check: Sum of i-components is 5 and j-components is 2.",
+   "shortcut": "Always move the second vector such that its 'tail' sits on the 'head' of the first. The answer goes from 'free tail' to 'free head'.",
+   "insight": "It's like navigation: moving North then East. The net displacement is the straight line from the starting dock to the final destination.",
+   "trap": "Adding the magnitudes directly (2+4=6) instead of using vector components or the geometric triangle law.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/55914201a3799eb9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      2,
+      4,
+      0
+     ],
+     "b": [
+      3,
+      -2,
+      0
+     ],
+     "caption": "Resultant vector via head-to-tail positioning"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Closed Triangle Property: AB + BC + CA = 0",
+   "gist": "When the sides of a triangle are represented by vectors taken in order, their sum is the zero vector because the end point meets the start.",
+   "core": "In any triangle ABC, if we traverse the perimeter in a single direction (A to B, then B to C, then C to A), we return exactly to our starting point. Mathematically, since AB + BC = AC, then AB + BC + CA = AC + CA. Because CA is the negative of AC, their sum is the zero vector. This 'loop' property implies that any closed polygon of vectors taken in order results in zero net displacement. This is a crucial condition for static equilibrium in physics, where the net force vector sum must vanish. It applies to any set of vectors forming a closed loop.",
+   "formula": "\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{0}",
+   "example": "Vector AB = 3i, BC = -2i + 2j. To close the triangle, CA must be the vector from C to A. Since AB+BC = i+2j, then CA = -(i+2j) = -i - 2j. Total: (3i) + (-2i+2j) + (-i-2j) = 0i + 0j. Check: Net sum of all i and j components is zero.",
+   "shortcut": "If you walk in a complete circuit and end up where you started, your vector sum is always the zero vector.",
+   "insight": "Zero displacement means the journey was a cycle. In a force diagram, a closed triangle means the object is not accelerating.",
+   "trap": "Forgetting that vectors must be 'taken in order' (tail to head) to sum to zero; reversing one vector changes the result.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/82383a4ef9e23e68.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "loop",
+     "a": [
+      3,
+      0,
+      0
+     ],
+     "b": [
+      -2,
+      2,
+      0
+     ],
+     "C": [
+      0,
+      0,
+      0
+     ],
+     "caption": "Closed triangle: sum of vectors in order is zero"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Vector Subtraction: a - b = a + (-b)",
+   "gist": "Subtracting a vector is equivalent to adding its negative, which has the same magnitude but the opposite direction.",
+   "core": "To find the difference a - b, we define it as the sum of vector a and vector -b. Vector -b is the negative of b, meaning it has the same length but points 180 degrees away. Geometrically, if a and b originate from the same point, a - b is the vector pointing from the tip of b to the tip of a. This operation is essential for calculating changes in physical quantities, such as change in velocity (Δv = v(final) - v(initial)). Subtraction is not commutative; a - b is the negative of b - a. The triangle law still governs this via the addition of the inverse.",
+   "formula": "\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})",
+   "example": "Vector a = 5i + 2j and b = 2i + 3j. Then -b = -2i - 3j. The difference a - b = (5-2)i + (2-3)j = 3i - j. Its magnitude is √(3² + (-1)²) = √10 units. Check: (3i-j) + (2i+3j) = 5i+2j, which is vector a.",
+   "shortcut": "For a - b, draw both vectors from the same origin. The vector pointing from the head of b to the head of a is a - b.",
+   "insight": "Subtracting is like asking: 'What vector must I add to b to reach a?'. It represents the gap between two states.",
+   "trap": "Pointing the difference vector toward the wrong head; a - b must point toward the head of a.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/df9e1cfb4131166d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "sub",
+     "a": [
+      5,
+      2,
+      0
+     ],
+     "b": [
+      2,
+      3,
+      0
+     ],
+     "caption": "Vector subtraction: a - b = a + (-b)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Parallelogram Law of Vector Addition",
+   "gist": "If two vectors act from a common point, their sum is the diagonal of the parallelogram formed by them as adjacent sides.",
+   "core": "Consider two vectors a and b represented by sides OA and OB of a parallelogram. Their sum is the diagonal OC passing through the same origin O. This law is physically intuitive for concurrent forces, such as a boat crossing a river: the engine's velocity and the river's flow act simultaneously on the boat. The actual path is the diagonal. Mathematically, it is equivalent to the triangle law because the side opposite to OB is equal and parallel to b. Thus, OA + AC = OC, where AC = OB. This equivalence ensures consistency across all vector operations in physics and engineering.",
+   "formula": "\\vec{R} = \\vec{A} + \\vec{B}",
+   "example": "Vector a = 3i + j and b = i + 2j act at the origin. The sum is the diagonal r = (3+1)i + (1+2)j = 4i + 3j. The magnitude is √(4² + 3²) = 5 units. Check: Diagonal of parallelogram with vertices (0,0), (3,1), (1,2), (4,3) is vector (4,3).",
+   "shortcut": "Use this law when two vectors start at the same point (tail-to-tail). The sum is the 'middle' diagonal.",
+   "insight": "It reflects the simultaneous influence of two independent causes, like two people pulling a block at different angles.",
+   "trap": "Mistaking the other diagonal (connecting the heads) for the sum; that diagonal represents vector subtraction.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/7696dba62dc8de09.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "sum",
+     "a": [
+      3,
+      1
+     ],
+     "b": [
+      1,
+      2
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Commutative Property of Addition: a + b = b + a",
+   "gist": "The sum of two vectors remains the same regardless of the order in which they are added.",
+   "core": "Vector addition is commutative. If we have a parallelogram ABCD with AB = a and BC = b, then the diagonal AC represents a + b. Alternatively, because opposite sides are equal, AD = b and DC = a. In triangle ADC, the diagonal AC also represents b + a. Therefore, a + b = b + a. This property is vital because it means the net effect of multiple forces or displacements does not depend on their sequence. Whether you move North then East, or East then North, you arrive at the same destination. This holds for all vectors in Euclidean space.",
+   "formula": "\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}",
+   "example": "Let a = 2i + 3j and b = 4i + j. Then a + b = (2+4)i + (3+1)j = 6i + 4j. Also, b + a = (4+2)i + (1+3)j = 6i + 4j. Both result in the same vector. Check: Both sums result in a vector of magnitude √(6² + 4²) = √52.",
+   "shortcut": "In vector addition, the sequence doesn't matter. You can swap the order of terms just like with ordinary numbers.",
+   "insight": "On a grid, it doesn't matter if you take the 'horizontal' steps first or the 'vertical' steps; you reach the same coordinate.",
+   "trap": "Assuming vector subtraction is also commutative; remember that a - b is not equal to b - a.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/bedb522e3b4bcd1f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      2,
+      3,
+      0
+     ],
+     "b": [
+      4,
+      1,
+      0
+     ],
+     "caption": "Commutativity: a + b = b + a results in same vector"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s03",
+   "title": "Associative Property: (a + b) + c = a + (b + c)",
+   "gist": "When adding three or more vectors, the grouping of vectors does not change the final resultant vector.",
+   "core": "The associative property states that for any three vectors a, b, and c, the sum is independent of the order of grouping. Geometrically, if vectors a, b, and c are represented by AB, BC, and CD respectively, then (a + b) + c is AC + CD = AD. Similarly, a + (b + c) is AB + BD = AD. Since both result in the same displacement vector AD, the property holds. This allows us to write the sum of multiple vectors like a + b + c + d without using brackets, simplifying complex physics problems involving multiple concurrent or sequential forces. This applies universally to vector spaces.",
+   "formula": "(\\vec{a} + \\vec{b}) + \\vec{c} = \\vec{a} + (\\vec{b} + \\vec{c})",
+   "example": "Let a = i, b = j, c = k. Group 1: (i+j) + k = i+j+k. Group 2: i + (j+k) = i+j+k. Both lead to a resultant with magnitude √(1² + 1² + 1²) = √3. Check: Components of the final sum are identical in both groupings.",
+   "shortcut": "You can ignore parentheses in vector addition. Just sum all the i, j, and k components together in one step.",
+   "insight": "A journey with three legs has the same destination no matter if you calculate the halfway point after the first leg or the second.",
+   "trap": "Applying associativity to mixed operations like cross products, which are NOT associative. This only applies to addition.",
+   "ncert": "NCERT Mathematics XII, 10.4 Addition of Vectors",
+   "figure": {
+    "key": "kit/8760ae1c69c81b30.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Associative Property: + c = a +",
+      "(a⃗ + b⃗) + c⃗ = a⃗ + (b⃗ + c⃗)",
+      "applies universally to vector spaces"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Scalar Product of a Vector: λā",
+   "gist": "Multiplying vector ā by scalar λ produces a new vector collinear to ā with scaled magnitude and direction.",
+   "core": "When a vector ā is multiplied by a scalar λ, the result is denoted as λā. This resulting quantity is also a vector and is always collinear with the original vector ā. The new vector has a magnitude equal to the absolute value of λ times the magnitude of ā. If λ is positive, the direction of λā is the same as ā; if negative, the direction is exactly opposite. Geometrically, this operation stretches, shrinks, or reverses the original vector while maintaining its line of action. It applies to all vectors, provided λ is a real number. If λ = 0, the result is always a null vector.",
+   "formula": "\\vec{b} = \\lambda \\vec{a}",
+   "example": "Let ā = î + ĵ + k̂ and λ = -2. Then λā = -2î - 2ĵ - 2k̂. Component ratios are each -2, so the vectors are collinear and opposite; |λā| = 2√3 = 2|ā|.\nCheck: The ratio of components (-2/-1, -2/-1, -2/-1) is consistently -2, confirming lambda is correct.",
+   "shortcut": "To scale a vector in component form, simply multiply each scalar component (x, y, z) by the scalar λ individually.",
+   "insight": "Think of scalar multiplication as a 'zoom' tool for vectors; it changes the reach but keeps the orientation or flips it 180 degrees.",
+   "trap": "Forgetting that multiplying by a negative scalar reverses the vector's direction completely.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/95180d39e974f212.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "scale",
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "lambda": 2
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Scalar Multiplication Direction and Negative Vectors",
+   "gist": "The sign of scalar λ determines if the resulting vector points in the same or opposite direction as the original vector.",
+   "core": "The direction of the vector λā is identical to ā if λ > 0. Conversely, if λ < 0, the vector λā points in the direction precisely opposite to ā. A special case occurs when λ = -1; the vector -ā is called the negative or additive inverse of ā. This negative vector has the same magnitude as ā but points in the reverse direction, such that their vector sum is the zero vector. This property is fundamental in defining vector subtraction and collinearity. The magnitude is always positive since |λā| = |λ||ā|. For any non-zero λ, λā and ā lie on the same or parallel lines.",
+   "formula": "\\text{dir}(\\lambda \\vec{a}) = \\text{sign}(\\lambda)\\text{dir}(\\vec{a})",
+   "example": "Let ā = î + ĵ + k̂ and λ = -2. Then λā = -2(î + ĵ + k̂) = -2î - 2ĵ - 2k̂. The original vector points toward the first octant, while the scaled vector points toward the octant where all coordinates are negative. Check: The ratio of components -2/1 = -2/1 = -2/1 shows they are collinear.",
+   "shortcut": "If the scalar is negative, flip the arrowhead to the tail and multiply the length by the scalar's absolute value.",
+   "insight": "Negative scalars act as a 180-degree rotation in space while scaling the length.",
+   "trap": "Thinking a negative scalar makes the magnitude negative; magnitude is always non-negative, and the sign only reverses direction.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/f7d09e9ccc78517d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "scale",
+     "a": [
+      1,
+      1,
+      1
+     ],
+     "lambda": -2
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Scaling Magnitude: |λā| = |λ||ā|",
+   "gist": "The magnitude of a scaled vector is the product of the absolute value of the scalar and the magnitude of the original vector.",
+   "core": "When a vector is scaled by λ, its length changes predictably. The absolute value |λ| acts as a magnifying or reducing factor for the magnitude. If |λ| > 1, the vector is stretched; if |λ| < 1, it is compressed. This relation holds because magnitude represents distance, which cannot be negative, regardless of the scalar's sign. This principle is used to find vectors of specific lengths in a given direction. In component form, the squared magnitude of λā is (λx)² + (λy)² + (λz)² = λ²(x² + y² + z²), which simplifies to the expected rule. This applies to all vectors in any dimension.",
+   "formula": "|\\lambda \\vec{a}| = |\\lambda| |\\vec{a}|",
+   "example": "Vector ā = 6î + 8ĵ + 0k̂. Magnitude |ā| = √(6² + 8² + 0²) = √100 = 10 units. If λ = -0.5, then λā = -3î - 4ĵ + 0k̂. New magnitude |λā| = √((-3)² + (-4)²) = √25 = 5 units. Check: |-0.5| * 10 = 5 units.",
+   "shortcut": "To find the magnitude of λā, calculate the magnitude of ā first, then multiply by the positive value of λ.",
+   "insight": "Magnitude scaling is isotropic; the vector grows or shrinks by the same factor in every coordinate direction.",
+   "trap": "Failing to take the absolute value of λ when the scalar is negative, leading to a 'negative magnitude'.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/ab748d81737eafcb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "magnitude",
+     "a": [
+      6,
+      8,
+      0
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Unit Vector Construction: â = ā / |ā|",
+   "gist": "A unit vector in the direction of a non-zero vector is obtained by dividing the vector by its own magnitude.",
+   "core": "A unit vector, denoted with a 'hat' like â, has a magnitude of exactly 1. For any non-zero vector ā, we can construct this by choosing the scalar λ = 1/|ā|. Since |ā| is a positive number, the direction of â is identical to the direction of ā. Multiplying this unit vector by any scalar 'k' gives a vector of magnitude 'k' in the same direction. This process, called normalization, is essential for defining directions independently of length. If the original vector is a null vector (zero magnitude), a unit vector in its direction is not defined because division by zero is impossible.",
+   "formula": "\\hat{a} = \\frac{1}{|\\vec{a}|} \\vec{a}",
+   "example": "Given ā = 3î + 4ĵ + 0k̂. Magnitude |ā| = √(3² + 4² + 0²) = 5. The unit vector â = (1/5)(3î + 4ĵ) = 0.6î + 0.8ĵ. Check magnitude of â: √(0.6² + 0.8²) = √(0.36 + 0.64) = √1 = 1.",
+   "shortcut": "Divide every component (x, y, z) of the vector by the same total magnitude to get the unit vector.",
+   "insight": "The unit vector is like a pure direction indicator, stripped of any information about 'how much' or 'how far'.",
+   "trap": "Attempting to find a unit vector for the zero vector (0î + 0ĵ + 0k̂).",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/8f713033189e29d4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "magnitude",
+     "a": [
+      3,
+      4,
+      0
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Unit Orthogonal Basis: î, ĵ, k̂",
+   "gist": "The symbols î, ĵ, and k̂ represent the standard unit vectors pointing along the positive X, Y, and Z axes respectively.",
+   "core": "In a 3D Cartesian coordinate system, î, ĵ, and k̂ are defined as vectors of magnitude 1 pointing along the OX, OY, and OZ axes. These are called unit orthogonal basis vectors. Any point A(1, 0, 0) defines vector OA = î. Similarly, B(0, 1, 0) defines OB = ĵ and C(0, 0, 1) defines OC = k̂. Because they are perpendicular (orthogonal), they form a frame of reference. The magnitude of each is exactly |î| = |ĵ| = |k̂| = 1. Every vector in 3D space can be uniquely represented as a linear combination of these three fundamental vectors. This system allows us to perform vector algebra using algebraic manipulation of components.",
+   "formula": "|\\hat{i}| = |\\hat{j}| = |\\hat{k}| = 1",
+   "example": "The vector along the x-axis with a length of 5 units is simply 5î. For a point (1, 0, 0), the position vector is 1î + 0ĵ + 0k̂. Check: The magnitude of î is √(1² + 0² + 0²) = 1 unit.",
+   "shortcut": "Always remember that î, ĵ, k̂ are mutually perpendicular; their dot products are zero and they have length 1.",
+   "insight": "Think of î, ĵ, k̂ as the 'building blocks' or the three perpendicular dimensions of our physical space.",
+   "trap": "Confusing the unit vectors î, ĵ, k̂ with the coordinates x, y, z. Coordinates are numbers; î, ĵ, k̂ are vectors.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/6facd55a7bf2d1c2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "magnitude",
+     "a": [
+      1,
+      0,
+      0
+     ],
+     "caption": "Unit vector i-hat along the x-axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Component Form: r̄ = xî + yĵ + zk̂",
+   "gist": "A vector's component form expresses it as the sum of its projections along the three coordinate axes.",
+   "core": "For any point P(x, y, z) in space, the position vector r̄ = OP is uniquely written as xî + yĵ + zk̂. This is known as the component form of the vector. Here, î, ĵ, and k̂ are unit vectors along the X, Y, and Z axes. The scalars x, y, and z represent the distances moved along each respective axis to reach point P from the origin. This form is powerful because it turns geometric vector addition and scaling into simple arithmetic on the coefficients. For example, to add two vectors, one just adds their respective î, ĵ, and k̂ components. The length of this vector is calculated using the 3D distance formula √(x² + y² + z²).",
+   "formula": "\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}",
+   "example": "If a point P has coordinates (2, 3, 4), its position vector is r̄ = 2î + 3ĵ + 4k̂. Its length |r̄| = √(2² + 3² + 4²) = √(4 + 9 + 16) = √29 units. Check: The vector reaches exactly from (0,0,0) to (2,3,4) in 3D space.",
+   "shortcut": "The position vector of any point (a, b, c) is simply aî + bĵ + ck̂.",
+   "insight": "Component form is the bridge between geometry (arrows in space) and algebra (ordered triplets of numbers).",
+   "trap": "Writing a vector as (x + y + z)î; components must be kept separate with their respective unit vectors î, ĵ, k̂.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/b09e403d768ad693.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      2,
+      3,
+      4
+     ],
+     "caption": "Component form: r = 2i + 3j + 4k"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Scalar Components: x, y, z",
+   "gist": "Scalar components are the real numbers (coefficients) attached to the unit vectors î, ĵ, and k̂ in a vector's expression.",
+   "core": "In the vector expression r̄ = xî + yĵ + zk̂, the real numbers x, y, and z are specifically called the scalar components of the vector. They are also referred to as rectangular components. These components tell us the magnitude and direction (via the sign) of the vector's projection along each coordinate axis. Importantly, scalar components are not vectors themselves; they are numbers. For two vectors to be equal, their corresponding scalar components must be identical (x1 = x2, y1 = y2, z1 = z2). In physics, these often represent quantities like velocity components vx, vy, and vz. They are the coordinates of the terminal point when the vector starts at the origin.",
+   "formula": "\\vec{r} = \\langle x, y, z \\rangle",
+   "example": "Consider the vector r̄ = 5î - 2ĵ + 3k̂. The scalar components are 5, -2, and 3. Note that the negative sign is part of the scalar component for the y-direction. Check: The point associated with this position vector is (5, -2, 3).",
+   "shortcut": "When asked for scalar components, just list the numbers in front of î, ĵ, k̂. Do not include the unit vectors.",
+   "insight": "Scalar components represent the 'signed length' of the shadows cast by the vector on the coordinate axes.",
+   "trap": "Including î, ĵ, or k̂ when asked for 'scalar' components. The answer should be a set of numbers.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/c9b413061e920e57.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      5,
+      -2,
+      3
+     ],
+     "caption": "Scalar components of r are 5, -2, and 3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Vector Components: xî, yĵ, zk̂",
+   "gist": "Vector components are the actual directed vectors along the axes that sum up to form the total vector.",
+   "core": "Unlike scalar components which are just numbers, vector components are themselves vectors. For a vector r̄ = xî + yĵ + zk̂, the vector components are xî, yĵ, and zk̂. These represent the specific displacement vectors along the X, Y, and Z axes, respectively. When you place these three vector components head-to-tail, their resultant is the original vector r̄. This follows the triangle or parallelogram law of addition extended to three dimensions. Vector components carry both the magnitude (e.g., |x|) and the specific axial direction (î, -î, etc.). In problems involving force resolution, we often work with these vector components to analyze equilibrium along specific directions.",
+   "formula": "\\vec{r} = \\vec{r}_x + \\vec{r}_y + \\vec{r}_z",
+   "example": "For a vector r̄ = 3î + 4ĵ + 5k̂, the vector components are 3î, 4ĵ, and 5k̂. Each of these is a vector pointing along a principal axis. Check: Adding them vectorially (3î + 0ĵ + 0k̂) + (0î + 4ĵ + 0k̂) + (0î + 0ĵ + 5k̂) recovers the original vector.",
+   "shortcut": "Vector components = (Scalar component) × (Unit vector of that axis).",
+   "insight": "Vector components are the 'legs' of the journey from the origin to the vector's tip, moving only along grid lines.",
+   "trap": "Confusing vector components with scalar components; vector components must have î, ĵ, or k̂ attached.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/2b511afacb018256.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec3d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec3d",
+     "kind": "point",
+     "p": [
+      3,
+      4,
+      5
+     ],
+     "caption": "Vector components 3i, 4j, 5k along coordinate axes"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Magnitude of a Vector: |a| = √(x² + y² + z²)",
+   "gist": "The magnitude of a vector is the square root of the sum of the squares of its scalar components.",
+   "core": "In a three-dimensional rectangular coordinate system, a vector a = xî + yĵ + zḱ represents a displacement. Its length or magnitude, denoted by |a|, is derived by applying the Pythagoras theorem twice. First, the diagonal in the xy-plane is calculated, and then this result is used with the z-component to find the space diagonal. This value represents the distance of the point (x, y, z) from the origin. The magnitude is always a non-negative scalar. It is zero only for a null vector where all components are zero.",
+   "formula": "|\\vec{a}| = \\sqrt{x^2 + y^2 + z^2}",
+   "example": "Find the magnitude of vector a = 3î + 4ĵ + 12ḱ. Here, x = 3, y = 4, and z = 12. |a| = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13 units. Check: 13² = 169, which is the sum of 9, 16, and 144.",
+   "shortcut": "For a unit vector, the sum of squares of its components equals exactly one, so you can use this to verify your answer.",
+   "insight": "Physically, the magnitude represents the 'size' or 'strength' of a quantity, such as speed for a velocity vector, regardless of its direction.",
+   "trap": "Squaring negative components incorrectly; remember that (-3)² is +9, so the magnitude is always a real sum of positive squares.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/d7a40bd18ae3f7f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "magnitude",
+     "a": [
+      3,
+      4,
+      12
+     ],
+     "caption": "Magnitude |a| = sqrt(3^2 + 4^2 + 12^2) = 13"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Vector Addition in Component Form",
+   "gist": "To add two vectors, sum their corresponding î, ĵ, and ḱ scalar components independently.",
+   "core": "When vectors are expressed in their component forms, addition becomes a simple algebraic process. If a = a₁î + a₂ĵ + a₃ḱ and b = b₁î + b₂ĵ + b₃ḱ, their sum (resultant) is obtained by grouping like terms. The i-components add together, as do the j and k components. Geometrically, this corresponds to the triangle or parallelogram law where the net displacement in each axial direction is the sum of individual displacements. This distributive property of basis vectors makes complex vector algebra manageable in Cartesian space.",
+   "formula": "\\vec{a}+\\vec{b} = (a_1+b_1)\\hat{i}+(a_2+b_2)\\hat{j}+(a_3+b_3)\\hat{k}",
+   "example": "Check: 5î + 7ĵ + 9k̂ − (î + 2ĵ + 3k̂) = 4î + 5ĵ + 6k̂, which equals b's partner addition check when reversed; verify all three components.",
+   "shortcut": "Simply treat î, ĵ, and ḱ as variables in a polynomial and collect like terms.",
+   "insight": "Vector addition is essentially three independent scalar additions happening simultaneously along the three orthogonal axes.",
+   "trap": "Adding an î component to a ĵ component; components along different axes are independent and cannot be merged.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/25bf07985b1fdf59.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "b": [
+      4,
+      5,
+      6
+     ],
+     "caption": "Vector addition: (1+4)i + (2+5)j + (3+6)k"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Vector Subtraction in Component Form",
+   "gist": "The difference of two vectors is found by subtracting the corresponding scalar components of the second from the first.",
+   "core": "Subtraction of vector b from vector a is defined as adding the negative of b to a. In component form, if a = a₁î + a₂ĵ + a₃ḱ and b = b₁î + b₂ĵ + b₃ḱ, then a - b = (a₁ - b₁)î + (a₂ - b₂)ĵ + (a₃ - b₃)ḱ. This operation determines the vector directed from the terminal point of b to the terminal point of a when both start from the same origin. It follows the same grouping logic as addition, ensuring that each coordinate direction is handled separately.",
+   "formula": "\\vec{a}-\\vec{b} = (a_1-b_1)\\hat{i}+(a_2-b_2)\\hat{j}+(a_3-b_3)\\hat{k}",
+   "example": "Subtract b = î + 2ĵ + 3ḱ from a = 5î + 5ĵ + 5ḱ. Result = (5-1)î + (5-2)ĵ + (5-3)ḱ = 4î + 3ĵ + 2ḱ. Check: (4î + 3ĵ + 2ḱ) + (î + 2ĵ + 3ḱ) = 5î + 5ĵ + 5ḱ.",
+   "shortcut": "Vector AB is always (Position Vector of B) minus (Position Vector of A).",
+   "insight": "Subtraction reveals the relative position or relative velocity between two points in space.",
+   "trap": "Reversing the order: a − b is the negative of b − a, so they share magnitude but point in opposite directions.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/2841c0777aa349ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "sub",
+     "a": [
+      5,
+      5,
+      5
+     ],
+     "b": [
+      1,
+      2,
+      3
+     ],
+     "caption": "Vector subtraction: (5-1)i + (5-2)j + (5-3)k"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Equality of Vectors in Component Form",
+   "gist": "Two vectors are equal if and only if their respective scalar components along î, ĵ, and ḱ are identical.",
+   "core": "Equality for vectors is more stringent than for scalars. For a = a₁î + a₂ĵ + a₃ḱ to be equal to b = b₁î + b₂ĵ + b₃ḱ, three separate conditions must be met: a₁ = b₁, a₂ = b₂, and a₃ = b₃. If even one component differs, the vectors are not equal, even if their magnitudes are the same. This principle allows us to solve vector equations by breaking them down into three independent scalar equations, one for each dimension. Equal vectors must have the same magnitude and the same direction.",
+   "formula": "a_1=b_1, a_2=b_2, a_3=b_3",
+   "example": "If xî + yĵ + zḱ = 2î + 3ĵ + 4ḱ, then by comparing components, we find x = 2, y = 3, and z = 4. Check: Substituting these values back makes both sides of the equation identical.",
+   "shortcut": "To check equality, look at the direction ratios. If they aren't exactly the same, the vectors aren't equal.",
+   "insight": "Equality in vector algebra implies the vectors are parallel, point the same way, and have the same length.",
+   "trap": "Assuming vectors are equal just because their magnitudes are equal; magnitude is only one of two required properties.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/03d0edf1d0a47816.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "equal",
+     "a": [
+      2,
+      3,
+      4
+     ],
+     "A": [
+      0,
+      0,
+      0
+     ],
+     "B": [
+      3,
+      0,
+      0
+     ],
+     "caption": "Equality: vectors match if all scalar components match"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Multiplication of a Vector by a Scalar",
+   "gist": "Multiplying a vector by a scalar λ scales each component by λ, changing its magnitude and potentially reversing its direction.",
+   "core": "When a vector a = a₁î + a₂ĵ + a₃ḱ is multiplied by a scalar λ, the result λ a is a new vector λ a₁î + λ a₂ĵ + λ a₃ḱ. This operation satisfies the distributive law over the components. The magnitude of the new vector is |λ| times the original magnitude. If λ > 0, the direction remains unchanged. If λ < 0, the direction is exactly reversed. If λ = 0, the result is the null vector 0. This scaling is used to define unit vectors and to represent collinear vectors in space.",
+   "formula": "\\lambda\\vec{a} = (\\lambda a_1)\\hat{i} + (\\lambda a_2)\\hat{j} + (\\lambda a_3)\\hat{k}",
+   "example": "Multiply a = î + 2ĵ + 3ḱ by λ = 3. Result = 3î + 6ĵ + 9ḱ. Check: Magnitude of original is √14; magnitude of result is √(9+36+81) = √126 = 3√14.",
+   "shortcut": "To find a unit vector in the direction of a, multiply vector a by the scalar 1/|a|.",
+   "insight": "Scalar multiplication stretches or shrinks the vector's 'arrow' without rotating it out of its original line of action.",
+   "trap": "Forgetting to multiply all components; students often only multiply the first component and leave others unchanged.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/6fa8760ed10a3845.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "scale",
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "lambda": 3,
+     "caption": "Distributivity: 3(i + 2j + 3k) = 3i + 6j + 9k"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Distributive Law I: k(ā + b) = kā + kb",
+   "gist": "A scalar multiplier distributes over the sum of two vectors, scaling their resultant just as it would scale them individually.",
+   "core": "This law states that multiplying the sum of two vectors a and b by a scalar k yields the same result as multiplying each vector by k first and then adding them. It reflects the linear nature of vector space. Geometrically, if you double the sides of a triangle formed by a and b, the third side (the resultant) also doubles in length. This property is vital for simplifying complex vector expressions and is used extensively in physics to scale net forces or velocities. It holds for all real scalars k and any vectors in 2D or 3D space.",
+   "example": "Let k = 2, a = î, b = ĵ. Sum a + b = î + ĵ. Then k(a + b) = 2î + 2ĵ. Also, ka = 2î and kb = 2ĵ. Their sum ka + kb = 2î + 2ĵ. Check: Both methods give the same vector 2î + 2ĵ.",
+   "shortcut": "Treat vectors like algebraic variables; this law allows you to 'open brackets' in vector equations.",
+   "insight": "Scaling a whole path is the same as scaling every individual step of that path by the same factor.",
+   "trap": "Confusing scalar distributivity with the dot product or cross product properties; this is about a scalar k, not a vector.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/2c7b7d24921de2c5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distributive Law I: k = kā + kb",
+      "A scalar multiplier distributes over"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Distributive Law II: (k + m)ā = kā + mā",
+   "gist": "The sum of two scalars acting on a single vector is equal to the sum of the vectors obtained by each scalar acting separately.",
+   "core": "This property shows that vector scaling is distributive over scalar addition. If we have a vector a and two scalars k and m, then scaling a by the sum (k + m) is equivalent to adding the two vectors ka and ma. This confirms that the magnitude of the resulting vector will be |k+m| times the original magnitude, and its direction will depend on the sign of the sum (k+m). This rule is fundamental when combining multiple scaling factors in physics, such as calculating net work or total displacement under different scaling conditions.",
+   "example": "Check if a = î + 2ĵ + 3ḱ and b = -î - 2ĵ - 3ḱ are collinear. Here b₁/a₁ = b₂/a₂ = b₃/a₃ = -1, so they are collinear with b = -a.",
+   "shortcut": "This is just like the common factor rule in algebra: kx + mx = (k + m)x.",
+   "insight": "It doesn't matter if you stretch a rubber band in two stages or one big pull; the final length is the same.",
+   "trap": "Applying this to a vector sum in the bracket; remember here the bracket contains scalars (k + m), not vectors.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/a2d7e0d9e72f8535.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distributive Law II: ā = kā + mā",
+      "rule is fundamental"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Direction Cosines Property: l² + m² + n² = 1",
+   "gist": "The sum of the squares of the direction cosines of any non-zero vector is always equal to unity.",
+   "core": "Direction cosines (l, m, n) are the cosines of the angles α, β, and γ that a vector makes with the positive x, y, and z axes respectively. By definition, l = x/|r|, m = y/|r|, and n = z/|r|. When we square and add these, we get (x² + y² + z²)/|r|². Since |r|² = x² + y² + z² from Pythagoras' theorem, the sum simplifies to 1. This property is a direct consequence of the vector's magnitude definition in 3D space. It is a critical check for validating a set of direction cosines. This identity holds only for the cosines, not for the direction ratios themselves.",
+   "example": "A vector makes 45° with x-axis and 60° with y-axis. Find the third angle γ. l² + m² + n² = cos²45° + cos²60° + cos²γ = (1/√2)² + (1/2)² + cos²γ = 0.5 + 0.25 + cos²γ = 1. Thus cos²γ = 0.25, so cosγ = ±0.5. Check: 0.5 + 0.25 + 0.25 = 1.0.",
+   "shortcut": "If you know two direction angles, use this identity to find the third.",
+   "insight": "This property shows that the tip of every unit vector in 3D space lies on the surface of a sphere of radius 1 centered at the origin.",
+   "trap": "Mistaking direction ratios (a, b, c) for direction cosines. Only the cosines squared sum to 1.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "vector-algeb/bd309e56d0576266.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "老陳 · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "老陳",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Direction_Cosine.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Vector Joining Points: P₁P₂ = r₂ - r₁",
+   "gist": "A vector from initial point P₁ to terminal point P₂ is found by subtracting P₁'s coordinates from P₂'s.",
+   "core": "To find the vector displacement between two points P₁(x₁, y₁, z₁) and P₂(x₂, y₂, z₂), we use the triangle law of addition in the coordinate plane. Let O be the origin. The vector OP₁ is the position vector of the start, and OP₂ is the position vector of the end. Then P₁P₂ = OP₂ - OP₁. In component form, this results in P₁P₂ = (x₂ - x₁)i + (y₂ - y₁)j + (z₂ - z₁)k. The magnitude |P₁P₂| is the distance between the two points, calculated using the 3D distance formula. This operation is essential for defining force vectors acting between two specific locations in physics.",
+   "formula": "\\vec{P_1P_2} = (x_2-x_1)\\hat{i}+(y_2-y_1)\\hat{j}+(z_2-z_1)\\hat{k}",
+   "example": "Points P(1, 2, 3) and Q(4, 5, 7). Vector PQ = (4-1)i + (5-2)j + (7-3)k = 3i + 3j + 4k. The magnitude is √(3²+3²+4²) = √(9+9+16) = √34. Check: (Initial + Vector) = (1+3, 2+3, 3+4) = (4, 5, 7) which is Q.",
+   "shortcut": "Always subtract 'Terminal minus Initial' to get the correct vector direction.",
+   "insight": "Vector subtraction geometrically represents a path from the tip of the first vector to the tip of the second.",
+   "trap": "Subtracting Initial minus Terminal, which gives the vector with the correct magnitude but reversed direction (P₂P₁ instead of P₁P₂).",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/092659cbd80ccda2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dr2pt",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dr2pt",
+     "P": [
+      1,
+      2,
+      3
+     ],
+     "Q": [
+      4,
+      5,
+      7
+     ],
+     "caption": "Vector PQ = (4-1)i + (5-2)j + (7-3)k"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Internal Section Formula: r = (mb + na)/(m + n)",
+   "gist": "The position vector of point R dividing segment AB internally in ratio m:n is (mb + na)/(m + n).",
+   "core": "When a point R lies on a line segment AB such that it divides AB internally into two parts in the ratio m:n (meaning AR/RB = m/n), its position vector r can be calculated using the position vectors a and b of A and B. By equating vectors m(b - r) and n(r - a) based on the ratio, we derive r = (mb + na)/(m + n). This is a weighted average of the position vectors, where the weight of each point is proportional to the distance from the opposite end. This formula is vital for finding centers of mass or equilibrium points. It assumes m and n are positive scalars.",
+   "example": "Point A is (i + j) and B is (2i - j). Find R dividing AB internally 2:1. Here a = i + j, b = 2i - j, m = 2, n = 1. r = [2(2i - j) + 1(i + j)] / (2 + 1) = (4i - 2j + i + j) / 3 = (5i - j) / 3. Check: R lies between A and B.",
+   "shortcut": "The 'm' multiplies the distant vector 'b', and 'n' multiplies the distant vector 'a'.",
+   "insight": "The formula is a linear interpolation: if m is very large, the result r is pulled closer to the position vector b.",
+   "trap": "Swapping the vectors; remember that m (the first part of the ratio) must multiply the 'far' vector b.",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/e1797e827263d10d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Internal Section Formula: r = /",
+      "assumes m and n are positive scalars",
+      "Check: R lies between A and B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s04",
+   "title": "Midpoint Formula: r = (a + b)/2",
+   "gist": "The position vector of the midpoint of a line segment AB is the simple arithmetic mean of the position vectors of A and B.",
+   "core": "The midpoint is a special case of internal section where the point R divides the segment AB in the ratio 1:1. By substituting m = 1 and n = 1 into the internal section formula r = (mb + na)/(m + n), we obtain r = (1b + 1a)/(1 + 1) = (a + b)/2. This represents the geometric center of the segment. Component-wise, the midpoint's coordinates are the averages of the corresponding coordinates of the endpoints. This is the simplest way to find the center of a symmetric object or the average position in space. It applies universally to any segment in a linear vector space.",
+   "example": "Find the midpoint of P(2, 3, 4) and Q(4, 1, -2). a = 2i + 3j + 4k, b = 4i + j - 2k. Midpoint r = [(2+4)i + (3+1)j + (4-2)k] / 2 = (6i + 4j + 2k) / 2 = 3i + 2j + k. Check: Midpoint coordinates (3, 2, 1) are exactly halfway for each axis.",
+   "shortcut": "Average the x-components, average the y-components, and average the z-components separately.",
+   "insight": "The midpoint vector is the resultant of the two vectors if they were treated as sides of a parallelogram, divided by two.",
+   "trap": "Taking θ outside [0, π], e.g. 270° or -30°; the angle between vectors is always the non-negative value in [0, π].",
+   "ncert": "NCERT Mathematics XII, 10.5 Multiplication of a Vector by a Scalar",
+   "figure": {
+    "key": "kit/bf793b601788c044.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Midpoint Formula: r = /2",
+      "Check: Midpoint coordinates (3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Angle between vectors: 0 ≤ θ ≤ π",
+   "gist": "The angle θ between two non-zero vectors is found using their dot product, restricted to the range [0, π].",
+   "core": "The scalar product a·b is defined as |a||b|cosθ, where θ is the angle between the vectors. To calculate θ, we use the ratio of the dot product to the product of their magnitudes. This angle is uniquely defined in the interval [0, π] radians (or 0° to 180°). If the dot product is positive, the angle is acute; if negative, it is obtuse. A zero dot product signifies that the vectors are mutually perpendicular (θ = π/2), provided neither vector is a zero vector. If either vector is the zero vector, θ is not defined. In component form, a·b = a₁b₁ + a₂b₂ + a₃b₃. For unit vectors, the dot product directly gives cosθ.",
+   "formula": "\\cos\\theta = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}| |\\vec{b}|}",
+   "example": "Let a = î + ĵ and b = ĵ. Then a·b = (1)(0) + (1)(1) = 1. Magnitudes: |a| = √(1² + 1²) = √2, |b| = 1. So cosθ = 1 / (√2 × 1) = 1/√2. Thus θ = cos⁻¹(1/√2) = π/4 or 45°. Check: dot product 1 is positive, so 45° (acute) is consistent.",
+   "shortcut": "If a·b > 0, θ is acute. If a·b < 0, θ is obtuse. If a·b = 0, θ = 90°.",
+   "insight": "Think of the dot product as a measure of how much one vector 'goes along' with another; the cosine function naturally maps this alignment to an angle between 0 and π.",
+   "trap": "Forgetting to divide by 2, which gives a + b (the position of the parallelogram's far vertex) instead of the midpoint (a + b)/2.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/b133774267d7e3c7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Angle between vectors: 0 ≤ θ ≤ π",
+      "cosθ = (a⃗ · b⃗)/(|a⃗| |b⃗|)",
+      "For unit vectors",
+      "Check: dot product 1 is positive"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Orthogonality: Dot product of perpendicular vectors is zero",
+   "gist": "For two non-zero vectors, the scalar product is zero if and only if they are perpendicular (θ = 90°).",
+   "core": "The scalar (dot) product a·b is defined as |a||b| cosθ. Since magnitudes of non-zero vectors are positive, the product equals zero only when cosθ = 0. In the range [0, π], this occurs uniquely at θ = π/2. This property is the primary test for orthogonality in vector algebra. Conversely, if a·b = 0 and neither vector is a zero vector, then the vectors must be perpendicular. In the component form a₁b₁ + a₂b₂ + a₃b₃ = 0, this provides a powerful algebraic tool to find unknown components. The dot product is also zero if at least one of the vectors is the null vector, in which case θ is not defined.",
+   "formula": "\\vec{a} \\cdot \\vec{b} = 0 \\iff \\vec{a} \\perp \\vec{b}",
+   "example": "Given a = 2i + 3j + k and b = 5i - 2j - 4k. Then a·b = (2)(5) + (3)(-2) + (1)(-4) = 10 - 6 - 4 = 0. Since the dot product is zero and neither vector is zero, they are perpendicular. Check: a·b = 0 implies cosθ = 0, so θ = 90°.",
+   "shortcut": "Quickly check orthogonality by summing the products of corresponding components: a₁b₁ + a₂b₂ + a₃b₃. If it sums to zero, they are at 90°.",
+   "insight": "The dot product measures how much one vector 'follows' another. If they are perpendicular, one has zero projection on the other, making their product zero.",
+   "trap": "Assuming a·b = 0 implies both vectors are non-zero; the zero vector also gives a·b = 0, but no angle is defined.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "vector-algeb/f14054878acb6e20.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Calculus Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Self Dot Product: a · a = |a|²",
+   "gist": "The scalar product of a vector with itself is the square of its magnitude because the angle between identical vectors is zero.",
+   "core": "The dot product of two vectors a and b is |a||b| cosθ. When a vector is dotted with itself, the angle θ is 0°, and cos 0° = 1. Consequently, a · a = |a| × |a| × 1 = |a|². This property relates the algebraic dot product operation directly to the geometric length of the vector. In component form, if a = a₁î + a₂ĵ + a₃k̂, then a · a = a₁² + a₂² + a₃². This is the fundamental tool for finding the magnitude of a vector or the distance between points. Note that the result is always a non-negative real scalar. The relation fails to define a unique vector if only the magnitude is known, as direction information is lost.",
+   "formula": "\\vec{a} \\cdot \\vec{a} = |\\vec{a}|^2",
+   "example": "For a = 3î + 4ĵ + 12k̂, the self dot product is a · a = 3² + 4² + 12² = 9 + 16 + 144 = 169. The magnitude is |a| = √169 = 13 units. Check: √169 = 13, which is the vector length.",
+   "shortcut": "To find the magnitude |a|, just calculate the square root of the dot product of the vector with itself.",
+   "insight": "Squaring a vector doesn't result in a vector; it 'collapses' the directional information into a single value representing total size squared.",
+   "trap": "Mistakenly thinking a · a = a. The dot product must result in a scalar (a real number), not a vector.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/7d68160f33c883f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Self Dot Product: a · a = |a|²",
+      "a⃗ · a⃗ = |a⃗|²",
+      "as direction information is lost",
+      "Check: √169 = 13"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Basis Orthogonality: î · î = 1 and î · ĵ = 0",
+   "gist": "Dot products of identical unit basis vectors equal 1, while products of distinct, mutually perpendicular basis vectors equal 0.",
+   "core": "The standard basis vectors î, ĵ, and k̂ are defined as mutually perpendicular unit vectors along the x, y, and z axes respectively. Since they are unit vectors, their magnitudes are all 1. For identical pairs like î · î, the angle is 0°, so (1)(1)cos 0° = 1. For distinct pairs like î · ĵ, the angle is 90°, and since cos 90° = 0, the dot product vanishes. This property allows us to compute the dot product of any two vectors in component form by simply multiplying corresponding coefficients. The resulting sum a₁b₁ + a₂b₂ + a₃b₃ is the scalar product. This orthogonality is the backbone of the Cartesian coordinate system.",
+   "formula": "\\hat{i} \\cdot \\hat{i} = 1, \\hat{i} \\cdot \\hat{j} = 0",
+   "example": "Given a = 1î and b = 1î, a · b = (1)(1) = 1. Given a = 1î and b = 1ĵ, a · b = (1)(0) + (0)(1) = 0. Check: 0 units, confirming perpendicularity.",
+   "shortcut": "Remember: 'Same dots to one, different dots to zero' for î, ĵ, k̂.",
+   "insight": "Orthogonality means these vectors are completely independent; a movement along x has zero component or 'shadow' along y or z.",
+   "trap": "Confusing dot product with cross product and assuming î · ĵ = k̂. Dot product is always a scalar.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/ce496a8f941e4a35.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "dot",
+     "a": [
+      1,
+      1
+     ],
+     "b": [
+      0,
+      1
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Max/Min Dot Product: θ = 0° and θ = 180°",
+   "gist": "The scalar product is maximum when vectors are parallel (θ=0) and minimum when they are opposite (θ=π).",
+   "core": "The scalar product a·b = |a||b|cosθ depends on the angle θ. Since cosθ ranges from -1 to 1, the product is maximized at θ = 0, where vectors are in the same direction, yielding a·b = |a||b|. Conversely, the product is minimized at θ = π (180°), where vectors are exactly opposite, yielding a·b = -|a||b|. When θ = π/2, the product vanishes as cos(90°) = 0, making the vectors perpendicular. In the case of self-product, a·a = |a|², which is always non-negative. These extremes are vital in physics for calculating work done or flux, where the orientation determines the total energy transfer. The result is always a scalar real number.",
+   "formula": "\\vec{a} \\cdot \\vec{b} = |\\vec{a}| |\\vec{b}| \\cos \\theta",
+   "example": "Let |a| = 5 units and |b| = 10 units. For parallel vectors (θ=0), a·b = 5×10×1 = 50. For antiparallel vectors (θ=π), a·b = 5×10×(-1) = -50. For perpendicular vectors (θ=π/2), a·b = 5×10×0 = 0. Check: 50 is the maximum possible value for these magnitudes.",
+   "shortcut": "Parallel: dot product is product of magnitudes. Perpendicular: dot product is zero. Antiparallel: dot product is negative product of magnitudes.",
+   "insight": "Think of the dot product as the shadow of one vector on another; the shadow is longest when they align and disappears when they are at right angles.",
+   "trap": "Assuming the dot product is a vector. It is a scalar, and a negative result means the angle is obtuse, not a negative direction.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/638eb8df5e3998eb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Max/Min Dot Product",
+      "a⃗ · b⃗ = |a⃗| |b⃗| cos θ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Commutativity: a · b = b · a",
+   "gist": "The scalar product is symmetric; changing the order of vectors does not change the result because the cosine of the angle remains the same.",
+   "core": "The scalar product of two vectors a and b is defined as the product of their magnitudes and the cosine of the angle θ between them. Since magnitudes are real numbers and real multiplication is commutative, the order of |a| and |b| does not matter. Crucially, the angle θ between two vectors is the same whether we measure from a to b or from b to a in terms of its cosine value. Thus, a · b = |a||b| cos θ = |b||a| cos θ = b · a. This property allows us to expand algebraic expressions involving dot products just like ordinary polynomials. It holds for all pairs of vectors, including cases where one or both are zero vectors.",
+   "formula": "\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{a}",
+   "example": "Let a = 2î + 3ĵ and b = 4î - ĵ. Then a · b = (2)(4) + (3)(-1) = 8 - 3 = 5. Now calculate b · a = (4)(2) + (-1)(3) = 8 - 3 = 5. Both sequences yield the same scalar value. Check: The result 5 is a dimensionless real number (scalar).",
+   "shortcut": "Treat dot products like multiplication in a + b = b + a. Order is irrelevant for scalars and dot products, but critical for cross products.",
+   "insight": "Physically, the dot product represents the projection of one vector onto another. Projecting a onto b or b onto a scaled by the other's length gives the same 'overlap'.",
+   "trap": "Assuming the vector (cross) product is also commutative; a × b is actually -(b × a). Only the dot product is symmetric.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/b38d3a078e9d1506.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Commutativity: a · b = b · a",
+      "a⃗ · b⃗ = b⃗ · a⃗",
+      "holds for all pairs of vectors"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Cauchy-Schwarz Inequality: |a·b| ≤ |a||b|",
+   "gist": "The magnitude of the dot product of two vectors is always less than or equal to the product of their individual magnitudes.",
+   "core": "The scalar product of two vectors is defined as a·b = |a||b| cosθ. Since the cosine of any angle θ lies in the interval [-1, 1], its absolute value |cosθ| is at most 1. Therefore, |a·b| = ||a||b| cosθ| = |a||b| |cosθ| ≤ |a||b|(1). This inequality is a fundamental property of vector spaces, ensuring that the dot product is bounded by the lengths of the vectors. The equality holds only when the vectors are collinear (θ = 0 or π). If either vector is the zero vector, both sides become zero, satisfying the relation. It serves as the basis for defining the angle between vectors in higher dimensions.",
+   "formula": "|\\vec{a} \\cdot \\vec{b}| \\le |\\vec{a}| |\\vec{b}|",
+   "example": "Let a = 3i + 4j and b = 5i + 12j. Then |a| = √(3²+4²) = 5 and |b| = √(5²+12²) = 13. Product of magnitudes = 5 × 13 = 65. Dot product a·b = (3)(5) + (4)(12) = 15 + 48 = 63. Since |63| ≤ 65, the inequality holds. Check: 63/65 ≈ 0.969 = cosθ, which is valid.",
+   "shortcut": "Use this to verify if given values of a·b and magnitudes are physically possible; the ratio (a·b)/(|a||b|) must never exceed 1.",
+   "insight": "Geometrically, the projection of one vector onto another cannot be longer than the original vector itself.",
+   "trap": "Assuming |a·b| = |a||b| for non-parallel vectors. Equality holds only when the vectors are collinear; otherwise the inequality is strict.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "vector-algeb/7bee8aa451029ff3.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Adamant.pwn · CC0",
+    "licence": "CC0",
+    "author": "Adamant.pwn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cauchy-Schwarz_geometry.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Triangle Inequality: |a + b| ≤ |a| + |b|",
+   "gist": "The magnitude of the sum of two vectors is never greater than the sum of their individual magnitudes.",
+   "core": "This inequality arises from the geometric representation of vector addition. In any triangle, the length of one side must be less than or equal to the sum of the lengths of the other two sides. When vectors a and b are placed head-to-tail, their sum a + b forms the third side of a triangle. The magnitude |a + b| equals √(|a|² + |b|² + 2|a||b| cosθ). Since cosθ ≤ 1, the expression under the square root is ≤ √(|a|² + |b|² + 2|a||b|), which simplifies to |a| + |b|. The equality occurs only when vectors are in the same direction. It represents the shortest distance principle between two points.",
+   "formula": "|\\vec{a} + \\vec{b}| \\le |\\vec{a}| + |\\vec{b}|",
+   "example": "Let a = [3, 0, 0] and b = [0, 4, 0]. Then |a| = 3 and |b| = 4. Sum of magnitudes = 3 + 4 = 7. The resultant a+b = [3, 4, 0], so |a+b| = √(3² + 4²) = 5. Since 5 ≤ 7, the triangle inequality holds. Check: 5 units < 7 units.",
+   "shortcut": "The maximum possible resultant of two vectors is |a| + |b| (when θ=0°) and the minimum is ||a| - |b|| (when θ=180°).",
+   "insight": "Walking directly from start to finish is always shorter than or equal to walking along two separate legs of a journey.",
+   "trap": "Mistaking this for the Pythagorean theorem; |a+b| = |a|+|b| only for parallel vectors, not for perpendicular ones.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/e04db110401ae282.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      3,
+      0,
+      0
+     ],
+     "b": [
+      0,
+      4,
+      0
+     ],
+     "caption": "Triangle inequality: |a+b| <= |a| + |b|"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Magnitude Squared of Sum: |a + b|² = |a|² + |b|² + 2(a·b)",
+   "gist": "The squared length of the sum of two vectors equals the sum of their squared lengths plus twice their dot product.",
+   "core": "This identity is derived using the property that the square of a vector's magnitude equals the dot product of the vector with itself: |v|² = v·v. Expanding |a + b|² gives (a + b)·(a + b). Using the distributive property of the dot product over addition, this becomes a·a + a·b + b·a + b·b. Since the dot product is commutative (a·b = b·a), the middle terms combine to 2(a·b). This formula is the vector version of the algebraic identity (x+y)² = x² + 2xy + y². It reduces to the Pythagorean theorem when vectors are perpendicular, as the dot product becomes zero.",
+   "formula": "|\\vec{a} + \\vec{b}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + 2(\\vec{a} \\cdot \\vec{b})",
+   "example": "Let a = [2, 1, 0] and b = [1, 2, 0]. |a|² = 2²+1²=5, |b|² = 1²+2²=5. Dot product a·b = (2)(1)+(1)(2)=4. R.H.S = 5+5+2(4)=18. Now a+b = [3, 3, 0], so |a+b|² = 3²+3²=18. L.H.S = R.H.S. Check: 18 = 18.",
+   "shortcut": "Use this to find the magnitude of a resultant if you know the individual magnitudes and the angle between them.",
+   "insight": "The term 2(a·b) accounts for how much the vectors 'assist' each other in the same direction.",
+   "trap": "Forgetting the factor of 2 in the 2(a·b) term or forgetting that a·b involves cosθ.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/596c72fd7641230d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "add",
+     "a": [
+      2,
+      1,
+      0
+     ],
+     "b": [
+      1,
+      2,
+      0
+     ],
+     "caption": "Identity: |a+b|^2 = |a|^2 + |b|^2 + 2(a.b)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Difference of Squares: (a+b)·(a-b) = |a|² - |b|²",
+   "gist": "The dot product of the sum and difference of two vectors equals the difference of their squared magnitudes.",
+   "core": "Consider the dot product of two composite vectors, (a + b) and (a - b). Using the distributive law, the product expands as a·a - a·b + b·a - b·b. Because the dot product is commutative, the terms -a·b and +b·a are equal in magnitude but opposite in sign, thus they cancel each other out. We are left with a·a - b·b, which is |a|² - |b|². This result shows that if the magnitudes of a and b are equal (|a| = |b|), then their sum and difference vectors must be perpendicular, as their dot product would be zero. This is a common geometric proof for properties of rhombuses.",
+   "formula": "(\\vec{a} + \\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = |\\vec{a}|^2 - |\\vec{b}|^2",
+   "example": "Let a = 5i and b = 3i. |a|² = 25, |b|² = 9. Difference is 25-9=16. Now a+b = 8i and a-b = 2i. (8i)·(2i) = 16(i·i) = 16(1) = 16. The results match perfectly. Check: 16 = 16.",
+   "shortcut": "If (a+b) is perpendicular to (a-b), you can immediately conclude that |a| = |b|.",
+   "insight": "In a rhombus, the diagonals (a+b and a-b) are always perpendicular because the sides a and b have equal lengths.",
+   "trap": "Thinking this equals |a-b|²; it is a scalar value (difference of squares), not a squared vector magnitude.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/f59899a5117e18c9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Difference of Squares",
+      "(a⃗ + b⃗) · (a⃗ - b⃗) = |a⃗|² - |b⃗|²",
+      "Check: 16 = 16"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Work Done as a Dot Product: W = F·d",
+   "gist": "Work is the scalar product of the force vector and the displacement vector, representing the energy transferred by the force.",
+   "core": "In physics, work is defined as the product of the component of force in the direction of displacement and the magnitude of that displacement. Mathematically, W = (F cosθ) d, which is exactly the definition of the dot product F·d. This confirms that work is a scalar quantity, even though it arises from two vectors. If the force and displacement are perpendicular (θ = 90°), the work done is zero, such as the centripetal force in circular motion. If the angle is obtuse, work is negative, indicating energy is being removed from the system, like kinetic friction. The SI unit is the Joule (J).",
+   "formula": "W = \\vec{F} \\cdot \\vec{d} = |\\vec{F}| |\\vec{d}| \\cos \\theta",
+   "example": "A force F = 5 N acts at 30° to a displacement d = 10 m along the x-axis. W = F·d = |F||d| cos(30°) = 5 × 10 × (√3/2) ≈ 50 × 0.866 = 43.3 J. Check: 43.3 N·m = 43.3 J.",
+   "shortcut": "Only the component of force parallel to the motion does work. Perpendicular forces do zero work.",
+   "insight": "A waiter carrying a tray horizontally at constant velocity does no work on the tray because the lifting force is vertical and displacement is horizontal.",
+   "trap": "Using the sine of the angle instead of the cosine; the dot product always uses the cosine of the angle between vectors.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/3ea6114c1ec2544a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vectors",
+     "vectors": [
+      {
+       "deg": 0,
+       "mag": 10,
+       "label": "d"
+      },
+      {
+       "deg": 30,
+       "mag": 5,
+       "label": "F"
+      }
+     ],
+     "resultant": null
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Resolving Vectors: Projection onto Lines",
+   "gist": "Any vector can be resolved into components along a directed line by projecting it, representing its effective influence in that direction.",
+   "core": "The projection of a vector 'a' on a line 'l' is a scalar value representing the magnitude of the 'shadow' of 'a' on 'l'. If p̂ is a unit vector along the line, the projection is given by a·p̂. In a 2D plane, we resolve a force vector F into orthogonal components Fx = F cosθ and Fy = F sinθ. These components are the projections of F along the x and y axes respectively. This process is essential for analyzing systems where forces act in multiple directions, allowing us to apply Newton's laws independently to each coordinate axis. The scalar components a₁, a₂, a₃ of a vector are its projections on the OX, OY, and OZ axes.",
+   "formula": "\\text{Proj}_{b} \\vec{a} = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}",
+   "example": "Resolve F = [3, 4] N into x and y components. Fx = F·i = 3(1) + 4(0) = 3 N. Fy = F·j = 3(0) + 4(1) = 4 N. Total magnitude |F| = √(3² + 4²) = 5 N. Check: √(3²+4²) = 5 N.",
+   "shortcut": "The projection of a on b is (a·b)/|b|. Think of it as 'a' dot 'the unit direction of b'.",
+   "insight": "Resolution is like looking at a 3D object from the side; you only see the part of its length that aligns with your view.",
+   "trap": "Dividing by the magnitude of the wrong vector; for projection of a on b, always divide by |b|.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/e8e95d85cffa9f33.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "components",
+     "a": [
+      3,
+      4
+     ],
+     "caption": "Resolving force vector into orthogonal components"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Collinearity Check: a × b = 0 iff a || b",
+   "gist": "Two non-zero vectors are parallel or anti-parallel if and only if their cross product is the zero vector.",
+   "core": "The magnitude of the cross product depends on sinθ. For non-zero vectors a and b, the cross product a × b = 0 if and only if sinθ = 0. This happens when the angle θ between the vectors is 0° (parallel) or 180° (anti-parallel/collinear). In terms of components, two vectors are parallel if their corresponding components are proportional, i.e., a₁/b₁ = a₂/b₂ = a₃/b₃. This property serves as a definitive test for collinearity in 3D geometry. For example, the area of a triangle or parallelogram formed by parallel vectors is zero, which is reflected in the cross product magnitude. The zero vector result has no specific direction. The condition fails to provide information if one of the vectors is already a null vector.",
+   "formula": "\\vec{a} \\times \\vec{b} = \\vec{0} \\iff \\vec{a} \\parallel \\vec{b}",
+   "example": "Let a = i + j + k and b = 3i + 3j + 3k. Cross product a × b = |i j k; 1 1 1; 3 3 3|. Expanding: i(3-3) - j(3-3) + k(3-3) = 0i + 0j + 0k = 0. Since a × b = 0, vectors a and b are collinear. Check: b = 3a, confirming they are parallel.",
+   "shortcut": "If one vector is a scalar multiple of another (b = λa), their cross product is immediately zero.",
+   "insight": "A parallelogram with no 'width' (parallel sides) has no area, so the cross product magnitude must be zero.",
+   "trap": "Forgetting that a × b = 0 can mean vectors are anti-parallel (180°) as well as parallel (0°).",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/c2fbe5ddc35a8c17.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vecalg",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vecalg",
+     "kind": "collinear",
+     "a": [
+      1,
+      1,
+      1
+     ],
+     "b": [
+      3,
+      3,
+      3
+     ],
+     "lambda": 3
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Sine of Angle: sinθ = |a × b| / (|a||b|)",
+   "gist": "The sine of the angle between two vectors is the ratio of the magnitude of their cross product to the product of their magnitudes.",
+   "core": "The magnitude of the cross product is given by |a × b| = |a||b| sinθ. This allows us to find the sine of the angle θ between two non-zero vectors by rearranging the formula: sinθ = |a × b| / (|a||b|). While the dot product is typically preferred for finding θ (using cosθ), the cross product method is useful when the vectors' perpendicular relationship is of interest. Note that sinθ gives two possible values for θ in the range [0, π] (θ and π-θ), but since the angle between vectors is defined as the smaller one, we usually take the principal value. If sinθ = 0, the vectors are collinear. If sinθ = 1, they are perpendicular. This calculation is only valid for non-zero vectors.",
+   "example": "Find sinθ for a = i + j + k and b = i - j + k. a × b = |i j k; 1 1 1; 1 -1 1| = i(2) - j(0) + k(-2) = 2i - 2k. Magnitude |a × b| = √8 = 2√2. |a| = √3, |b| = √3. sinθ = 2√2 / (√3 * √3) = 2√2 / 3. Check: θ = arcsin(2√2/3) ≈ 70.5°.",
+   "shortcut": "Use the dot product (cosθ) for the angle itself, but use the cross product (sinθ) if you need the area.",
+   "insight": "The sine formula highlights that the cross product only 'sees' the component of one vector perpendicular to the other.",
+   "trap": "Assuming θ = sin⁻¹(value) directly without checking if the angle is obtuse, though for cross products, θ is in [0, π].",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/ec72cb952f88a05a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sine of Angle: sinθ = |a × b| /",
+      "Check: θ = arcsin(2√2/3) ≈ 70.5°"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Perpendicular Unit Vector n̂ = (a × b) / |a × b|",
+   "gist": "To find a unit vector perpendicular to the plane of two vectors a and b, divide their cross product by its magnitude.",
+   "core": "The cross product of two non-zero vectors a and b yields a vector that is orthogonal to both. Its direction follows the right-hand rule, curling fingers from a to b. To obtain a unit vector n̂, we must normalize this result by dividing it by its magnitude |a × b|. This is fundamental in finding normals to surfaces in 3D geometry. Since there are two possible opposite directions perpendicular to any plane, the result is technically ±n̂. This operation fails if a and b are parallel or collinear, as their cross product then becomes the zero vector.",
+   "formula": "\\hat{n} = \\frac{\\vec{a} \\times \\vec{b}}{|\\vec{a} \\times \\vec{b}|}",
+   "example": "For a = î + ĵ and b = -î + ĵ, the cross product a × b = 2k̂. The magnitude |a × b| = 2. Thus, n̂ = (2k̂)/2 = k̂. Check: (î+ĵ)·k̂ = 0 and (-î+ĵ)·k̂ = 0, verifying perpendicularity.",
+   "shortcut": "Always verify that the resulting vector's dot product with both original vectors is zero to confirm perpendicularity.",
+   "insight": "Think of it as creating a 'normal' to the floor. If a and b are two lines on the floor, n̂ is a stick pointing straight up toward the ceiling.",
+   "trap": "Using the vertex position vectors themselves rather than the difference vectors AB and AC from a common vertex.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/a6d1db77647c3874.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "cross",
+     "a": [
+      1,
+      1
+     ],
+     "b": [
+      -1,
+      1
+     ],
+     "caption": "Unit vector perpendicular to vectors a and b"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Area of Triangle: A = ½ |a × b|",
+   "gist": "The area of a triangle formed by two adjacent side vectors is half the magnitude of their cross product.",
+   "core": "Consider a triangle with adjacent sides represented by vectors a and b starting from a common vertex. Geometrically, the magnitude |a × b| equals |a||b|sinθ, which represents the area of a parallelogram. Since a triangle with these sides is exactly half of that parallelogram, its area is ½ |a × b|. This method is highly efficient in 3D space where base and height are not immediately obvious. It applies to any triangle in a 3D coordinate system given the position vectors of its vertices. The result is always a non-negative scalar.",
+   "formula": "Area = \\frac{1}{2} |\\vec{a} \\times \\vec{b}|",
+   "example": "d₁ × d₂ = −2i − 14j − 10k, magnitude √300 = 10√3, so area = ½(10√3) = 5√3 sq units. Check: the dot product with d₁ must vanish, (3)(−2)+(1)(−14)+(−2)(−10)=−6−14+20=0.",
+   "shortcut": "If vertices A, B, and C are given, use vectors AB and AC as your adjacent sides a and b.",
+   "insight": "The cross product 'carries' the area information in its magnitude; taking half simply accounts for the triangular shape vs the full parallelogram.",
+   "trap": "Using position vectors of the vertices directly instead of the side vectors (difference of position vectors).",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/c079381c3eb08fc7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "detarea",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "detarea",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "caption": "Area of triangle: 0.5 * |a x b| = 6 sq units"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Area of Parallelogram: A = |a × b|",
+   "gist": "The area of a parallelogram with adjacent sides a and b is the magnitude of their cross product.",
+   "core": "For a parallelogram defined by adjacent side vectors a and b, the area is base times the perpendicular height. If we take |a| as the base, the height is |b|sinθ, where θ is the angle between them. This product |a||b|sinθ is exactly the definition of the magnitude of the cross product |a × b|. This scalar value represents the total region enclosed by the four sides in the plane. It is used extensively in physics to calculate flux and torque magnitudes. The formula yields zero if the vectors are collinear, indicating a degenerate parallelogram with no area.",
+   "formula": "Area = |\\vec{a} \\times \\vec{b}|",
+   "example": "Adjacent sides a = 4î + ĵ and b = î + 3ĵ. The cross product a × b = (4*3 - 1*1)k̂ = 11k̂. Area = |11k̂| = 11 sq units. Check: Determinant of coordinates [[4,1],[1,3]] is 12 - 1 = 11.",
+   "shortcut": "In 2D, the magnitude is simply |x1y2 - x2y1|, which is the same as the absolute value of the 2x2 determinant.",
+   "insight": "A cross product magnitude represents the 'sweep' of one vector along the length of another, perpendicular to its own direction.",
+   "trap": "Mistakenly dividing by 2 as if it were a triangle, or using the dot product which relates to cosine/projections.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/7bc4af8c12db7c67.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vec2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vec2d",
+     "kind": "cross",
+     "a": [
+      4,
+      1
+     ],
+     "b": [
+      1,
+      3
+     ],
+     "caption": "Area of parallelogram as |a x b|"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Area of Parallelogram via Diagonals: A = ½ |d₁ × d₂|",
+   "gist": "When the diagonals of a parallelogram are given as vectors d₁ and d₂, the area is half the magnitude of their cross product.",
+   "core": "If d₁ and d₂ are the vectors representing the diagonals of a parallelogram, they can be expressed in terms of the side vectors a and b as d₁ = a + b and d₂ = b - a. Substituting these into the cross product d₁ × d₂ and using the distributive property, we find that d₁ × d₂ = (a + b) × (b - a) = a×b - a×a + b×b - b×a = a×b + 0 + 0 + a×b = 2(a × b). Therefore, the magnitude |a × b|, which is the area, is exactly half of the magnitude |d₁ × d₂|. This is a specific property for parallelograms and does not apply to arbitrary quadrilaterals unless they are planar.",
+   "formula": "Area = \\frac{1}{2} |\\vec{d_1} \\times \\vec{d_2}|",
+   "example": "Diagonals d₁ = 3î + ĵ - 2k̂ and d₂ = î - 3ĵ + 4k̂. d₁ × d₂ = det[[î,ĵ,k̂],[3,1,-2],[1,-3,4]] = î(4-6) - ĵ(12+2) + k̂(-9-1) = -2î - 14ĵ - 10k̂. Magnitude = √(4 + 196 + 100) = √300 = 10√3. Area = 0.5 × 10√3 = 5√3 sq units. Check: Result is a positive scalar.",
+   "shortcut": "Don't confuse the diagonal formula with the side formula; the factor of 1/2 is only needed when using diagonals.",
+   "insight": "The diagonals are longer and 'over-sample' the area by exactly a factor of two when crossed, hence the 0.5 multiplier.",
+   "trap": "Forgetting the 1/2 factor when diagonals are provided, leading to an area that is double the correct value.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/75a3e6d02adeb844.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Area of Parallelogram via Diagonals",
+      "Area = 1/2 |d₁⃗ × d₂⃗|",
+      "Check: Result is a positive scalar"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Determinant Formula: a × b = det(i, j, k; a; b)",
+   "gist": "The cross product is computed by a 3x3 determinant with unit vectors in the first row and components in the next two.",
+   "core": "The vector product of a = a₁i + a₂j + a₃k and b = b₁i + b₂j + b₃k is derived from the distributive property and unit vector relations (i × j = k, etc.). This leads to a formula identical to a 3x3 determinant expansion. The first row contains the unit vectors i, j, k. The second row lists the components of the first vector, and the third row lists the components of the second vector. Swapping rows two and three changes the sign of the determinant, reflecting that the cross product is non-commutative. This method ensures the resulting vector is perpendicular to both a and b. The formula works for any two vectors in a right-handed Cartesian system.",
+   "example": "Let a = 2i + j + 3k and b = 3i + 5j - 2k. a × b = i(-2-15) - j(-4-9) + k(10-3) = -17i + 13j + 7k. To check: a · (a × b) = 2(-17) + 1(13) + 3(7) = -34 + 13 + 21 = 0. Check: 0 units (perpendicularity verified).",
+   "shortcut": "Always place the first vector of the product in the second row. Remember the negative sign for the j-component cofactor.",
+   "insight": "The determinant expansion handles the cyclic permutations of unit vectors (i to j to k) and the signs automatically.",
+   "trap": "Forgetting the negative sign of the j-component during expansion or mixing the order of rows 2 and 3.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/82493b4def0248f3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant Formula: a × b = det",
+      "The cross product is computed by a 3x3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Collinear Points Condition: AB × BC = 0",
+   "gist": "Points A, B, and C are collinear if the cross product of vectors AB and BC is the zero vector, implying the angle between them is 0 or π.",
+   "core": "Three points A, B, and C are collinear if they lie on the same straight line. In vector algebra, this means the directed line segments AB and BC must be parallel or anti-parallel. Mathematically, the cross product of vector AB and vector BC must vanish, i.e., AB × BC = 0, because the magnitude of the cross product is proportional to sinθ, and sin(0) = sin(π) = 0. Alternatively, the area of a triangle formed by collinear points is zero, which is exactly half the magnitude of this cross product. If the cross product is non-zero, the points form a triangle. This condition is equivalent to showing AB = k(BC) for some scalar k.",
+   "formula": "\\vec{AB} \\times \\vec{BC} = \\vec{0}",
+   "example": "Points A(1, 1, 1), B(3, 3, 3), C(5, 5, 5). Vector AB = (3-1)i + (3-1)j + (3-1)k = 2i+2j+2k. Vector BC = (5-3)i + (5-3)j + (5-3)k = 2i+2j+2k. Cross product AB × BC = det[[i,j,k],[2,2,2],[2,2,2]] = i(4-4) - j(4-4) + k(4-4) = 0i+0j+0k. Check: Points lie on the line y=x, z=x.",
+   "shortcut": "Check if components are proportional: (x₂-x₁)/(x₃-x₂) = (y₂-y₁)/(y₃-y₂) = (z₂-z₁)/(z₃-z₂). If all ratios are equal, they are collinear.",
+   "insight": "If three points are collinear, they cannot enclose any area. The cross product magnitude represents the area of a parallelogram; zero area means no width.",
+   "trap": "Assuming AB × BC = 0 means the points are at the same location. It only means the directions are parallel; the points can be distinct.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/39f145a0aae22adc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Collinear Points Condition",
+      "AB⃗ × BC⃗ = 0⃗",
+      "Check: Points lie on the line y=x, z=x"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-061",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Torque: The moment of a force τ = r × F",
+   "gist": "Torque represents the rotational effect of a force, calculated as the vector product of the position vector and the force vector.",
+   "core": "In physics, the rotational analogue of force is torque (or moment of force). Given a force F acting on a particle at position r relative to an origin, the torque τ is defined as the cross product r × F. The magnitude is |r||F|sinθ, where θ is the angle between r and F. The direction is given by the right-hand thumb rule, perpendicular to the plane containing r and F. Torque determines the rate of change of angular momentum. It is a pseudovector and its SI unit is N m. The result is zero if the force is applied at the origin or if the force is radial (parallel to r).",
+   "formula": "\\vec{\\tau} = \\vec{r} \\times \\vec{F}",
+   "example": "A force F = 3j + 4k N acts at r = 2i m from the origin. τ = r × F = (2i) × (3j+4k) = 6k − 8j = −8j + 6k N·m. Magnitude = √(64+36) = 10 N·m.\nCheck: The dot product of r (2, 0, 0) and tau (0, -8, 6) is zero, confirming they are orthogonal.",
+   "shortcut": "Torque magnitude is force times the 'lever arm' (perpendicular distance from origin to the line of action of force).",
+   "insight": "Just as force changes linear motion, torque changes rotation. Pushing a door further from the hinge (larger r) makes it easier to open.",
+   "trap": "Reversing the order to F × r, which gives the negative of the correct torque vector.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "vector-algeb/8a7db87d2121ba7a.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Calculus Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-062",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Lagrange Identity: |a × b|² = |a|²|b|² - (a · b)²",
+   "gist": "The squared magnitude of a cross product equals the product of squared magnitudes minus the squared dot product.",
+   "core": "The Lagrange Identity connects the two types of vector products. Since |a × b| = |a||b|sinθ and a · b = |a||b|cosθ, the identity follows from the trigonometric relation sin²θ + cos²θ = 1. Squaring the magnitude of the cross product gives |a|²|b|²sin²θ. Substituting sin²θ = 1 - cos²θ results in |a|²|b|²(1 - cos²θ) = |a|²|b|² - (|a||b|cosθ)². This identity is extremely useful for finding the magnitude of a cross product when only magnitudes and the dot product are known. It is applicable to any two vectors in 3D space. It fails if the vectors are not in the same dimensional space.",
+   "formula": "|\\vec{a} \\times \\vec{b}|^2 = |\\vec{a}|^2|\\vec{b}|^2 - (\\vec{a} \\cdot \\vec{b})^2",
+   "example": "Given |a| = 5, |b| = 4, and a · b = 12. Then |a × b|² = (5²)(4²) - (12)² = 400 - 144 = 256. Taking the square root, |a × b| = 16. Check: 16² + 12² = 256 + 144 = 400 = (5*4)².",
+   "shortcut": "Use this to avoid calculating θ; just square the dot product and subtract from the product of squared lengths.",
+   "insight": "Since |a×b| = |a||b|sinθ and a·b = |a||b|cosθ, a larger dot product means the vectors are more parallel, and a smaller cross product; the two products together fully describe the angle.",
+   "trap": "Forgetting to square the dot product or the individual magnitudes in the formula.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/28bb603b363c5a85.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "|a × b|² = |a|²|b|² - ²",
+      "|a⃗ × b⃗|² = |a⃗|²|b⃗|² - (a⃗ · b⃗)²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-063",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Scalar Triple Product (STP) and Parallelepiped Volume",
+   "gist": "The scalar triple product a · (b × c) represents the volume of a parallelepiped formed by vectors a, b, and c as adjacent edges.",
+   "core": "The scalar triple product is defined as the dot product of one vector with the cross product of the other two. If a, b, and c represent the three edges of a parallelepiped meeting at a vertex, the cross product b × c gives the area of the base and a direction perpendicular to it. The dot product with a then multiplies this area by the height (projection of a onto the normal). In component form, it is the determinant of the 3x3 matrix formed by the vectors. The result is a scalar. The volume is the absolute value of the STP. It is zero if any two vectors are parallel.",
+   "formula": "V = |\\vec{a} \\cdot (\\vec{b} \\times \\vec{c})|",
+   "example": "Let a = i + j, b = j + k, c = i + k. STP = det([1,1,0],[0,1,1],[1,0,1]) = 1(1-0) - 1(0-1) + 0 = 1 + 1 = 2. Volume = |2| = 2 cubic units. Check: units are cubic length.",
+   "shortcut": "Calculate the determinant of the 3x3 matrix of components to find STP quickly.",
+   "insight": "Imagine a box skewed in 3D space. The STP calculates its capacity by projecting one edge onto the direction perpendicular to the base.",
+   "trap": "Finding a negative value and forgetting that volume must be the absolute value.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "vector-algeb/f30226632a4a999d.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Jitse Niesen · Public domain",
+    "licence": "Public domain",
+    "author": "Jitse Niesen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Parallelepiped_volume.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-064",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "STP Cyclic Property: [a b c] = [b c a] = [c a b]",
+   "gist": "The value of the scalar triple product remains invariant under cyclic permutations of the vectors.",
+   "core": "The scalar triple product, denoted [a b c], is invariant if the vectors a, b, and c are shifted in a circular (cyclic) order. This occurs because cyclic shifting corresponds to two row swaps in the determinant representation, and since each swap flips the sign, two swaps restore the original sign. Specifically, a · (b × c) = b · (c × a) = c · (a × b). However, swapping any two vectors (anticyclic) negates the product: [a b c] = -[b a c]. This property allows for flexibility in choosing the 'base' of the parallelepiped. It applies to any three non-zero vectors. The result is zero if the vectors are linearly dependent.",
+   "formula": "\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\vec{b} \\cdot (\\vec{c} \\times \\vec{a})",
+   "example": "For a = i, b = j, c = k: a · (b × c) = i · (j × k) = i · i = 1. Cyclic shift: b · (c × a) = j · (k × i) = j · j = 1. Both are equal. Check: 1 = 1.",
+   "shortcut": "Think of the letters a-b-c-a. As long as you move clockwise around the circle, the STP stays the same.",
+   "insight": "Physically, this means you can pick any face of the parallelepiped as the 'base' and the volume calculation will remain identical.",
+   "trap": "Confusing cyclic order (a->b->c) with an arbitrary swap (a->c->b), which changes the sign.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/ad4870fba5b4ce4b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "cycle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "cycle",
+     "nodes": [
+      "a",
+      "b",
+      "c"
+     ],
+     "caption": "Cyclic permutation of vectors a, b, c"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-065",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Coplanarity Condition: [a b c] = 0",
+   "gist": "Three vectors are coplanar (lie in the same plane) if and only if their scalar triple product is zero.",
+   "core": "Vectors are coplanar if they lie in the same plane or are parallel to the same plane. Geometrically, if a, b, and c are coplanar, the parallelepiped they form has zero height, leading to zero volume. Algebraically, the cross product b × c produces a vector perpendicular to the plane of b and c. If a is also in that plane, it must be perpendicular to (b × c), making the dot product a · (b × c) = 0. This is the standard test for linear dependence of three vectors in 3D. If the STP is non-zero, the vectors are non-coplanar and form a basis. It is used to check if four points are in the same plane by forming three vectors from them.",
+   "formula": "\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = 0",
+   "example": "Check if a = i + 2j - k, b = 3i + 2j + 7k, c = i + j - 2k are coplanar. STP = 1(-4-7) - 2(-6-7) - 1(3-2) = -11 + 26 - 1 = 14. Since 14 ≠ 0, they are not coplanar. Check: result is a scalar.",
+   "shortcut": "If you can write one vector as a linear combination of the other two, their STP is automatically zero.",
+   "insight": "Zero volume means the 3D box has been crushed flat into a 2D sheet.",
+   "trap": "Concluding points are coplanar without first converting them into vectors starting from a common origin.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/7d46a6b114722713.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Coplanarity Condition: [a b c] = 0",
+      "a⃗ · (b⃗ × c⃗) = 0",
+      "Check: b = 3i + 2j + 7k"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-066",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Volume of a Tetrahedron: V = 1/6 |[a b c]|",
+   "gist": "The volume of a tetrahedron with three concurrent edges a, b, and c is one-sixth the absolute value of their scalar triple product.",
+   "core": "A tetrahedron is a triangular pyramid. If the three edges meeting at one vertex are represented by vectors a, b, and c, its volume is related to the parallelepiped formed by the same vectors. The area of the triangular base is half the area of the parallelogram base (1/2 |b × c|). The volume of a pyramid is 1/3 × (base area) × (vertical height). Combining these, Volume = 1/3 × 1/2 × |a · (b × c)| = 1/6 |[a b c]|. This formula is vital in coordinate geometry to find the volume of a solid given its vertices. The formula requires the vectors to be co-initial. It applies to any non-degenerate tetrahedron.",
+   "formula": "V = \\frac{1}{6} |\\vec{a} \\cdot (\\vec{b} \\times \\vec{c})|",
+   "example": "Vertices are O(0,0,0), A(1,0,0), B(0,2,0), C(0,0,3). Vectors are a=i, b=2j, c=3k. STP = i · (2j × 3k) = 6(i · i) = 6. Volume = 1/6 × 6 = 1 cubic unit. Check: cubic units.",
+   "shortcut": "First find the STP for the parallelepiped, then just divide by 6 for the tetrahedron.",
+   "insight": "Just as a triangle is half a rectangle in 2D, a tetrahedron is one-sixth of the corresponding parallelepiped in 3D.",
+   "trap": "Dividing by 3 instead of 6. The 1/3 comes from the pyramid volume, and the 1/2 comes from the triangle base.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "vector-algeb/015a5789a19900af.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "LeoChiukl · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "LeoChiukl",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Finding_volume_of_tetrahedron_by_double_integration.png",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-va-v3-067",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-vector-algebra",
+   "subtopic_id": "jee-math-12-vector-algebra-s05",
+   "title": "Vector Triple Product (VTP): a × (b × c)",
+   "gist": "The vector triple product results in a vector that lies in the plane of the two vectors inside the parentheses.",
+   "core": "The vector triple product a × (b × c) is a vector quantity. Because it is perpendicular to (b × c), and (b × c) is perpendicular to the plane of b and c, the final vector must lie in the plane of b and c. The expansion formula is (a · c)b - (a · b)c, often remembered by the 'BAC - CAB' mnemonic. Note that the product is not associative: a × (b × c) ≠ (a × b) × c. The latter would lie in the plane of a and b. This product is used in rotating coordinate systems and electromagnetism. The formula holds for all vectors in 3D. It vanishes if a is perpendicular to the plane of b and c.",
+   "formula": "\\vec{a} \\times (\\vec{b} \\times \\vec{c}) = (\\vec{a} \\cdot \\vec{c})\\vec{b} - (\\vec{a} \\cdot \\vec{b})\\vec{c}",
+   "example": "Let a=i, b=i, c=j. b × c = i × j = k. a × (b × c) = i × k = -j. Using formula: (i · j)i - (i · i)j = 0 - 1j = -j. Both match. Check: Result is a vector.",
+   "shortcut": "Use 'BAC - CAB' rule: (a dot c) times b minus (a dot b) times c.",
+   "insight": "The VTP gives a vector in the plane of b and c, written as a combination of b and c with scalar coefficients given by dot products with a.",
+   "trap": "Writing the expansion as (a·b)c − (a·c)b, reversing the sign, or using the (a×b)×c identity (a·c)b − (b·c)a.",
+   "ncert": "NCERT Mathematics XII, 10.6 Product of Two Vectors",
+   "figure": {
+    "key": "kit/98feba6b19b3a1b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Vector Triple Product : a ×",
+      "Check: Result is a vector"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-va-v3-001": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 45,
+     "mag": 5,
+     "label": "v"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-math12-va-v3-002": {
+   "family": "dr2pt",
+   "P": [
+    1,
+    1,
+    1
+   ],
+   "Q": [
+    2,
+    3,
+    4
+   ]
+  },
+  "wc-math12-va-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Initial Point, Terminal Point,",
+    "|AB⃗|=length of segment AB",
+    "independent of its orientation",
+    "Check: Magnitude = 5 (unitless here)"
+   ]
+  },
+  "wc-math12-va-v3-004": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    4,
+    3
+   ],
+   "caption": "Position vector OP for point P(2, 4, 3)"
+  },
+  "wc-math12-va-v3-005": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    3,
+    4,
+    12
+   ],
+   "caption": "Magnitude |r| = sqrt(3^2 + 4^2 + 12^2) = 13"
+  },
+  "wc-math12-va-v3-006": {
+   "family": "dirangles",
+   "dr": [
+    2,
+    2,
+    1
+   ],
+   "reverse": false
+  },
+  "wc-math12-va-v3-007": {
+   "family": "dirangles",
+   "dr": [
+    1,
+    0,
+    0
+   ],
+   "reverse": false
+  },
+  "wc-math12-va-v3-008": {
+   "family": "dirangles",
+   "dr": [
+    3,
+    4,
+    0
+   ],
+   "reverse": false
+  },
+  "wc-math12-va-v3-009": {
+   "family": "vecalg",
+   "kind": "zero",
+   "A": [
+    2,
+    2,
+    2
+   ]
+  },
+  "wc-math12-va-v3-010": {
+   "family": "vec2d",
+   "kind": "components",
+   "a": [
+    0.6,
+    0.8
+   ]
+  },
+  "wc-math12-va-v3-011": {
+   "family": "vec2d",
+   "kind": "sum",
+   "a": [
+    2,
+    1
+   ],
+   "b": [
+    1,
+    2
+   ],
+   "caption": "Coinitial vectors a and b sharing origin O"
+  },
+  "wc-math12-va-v3-012": {
+   "family": "vecalg",
+   "kind": "collinear",
+   "a": [
+    1,
+    1,
+    1
+   ],
+   "b": [
+    2,
+    2,
+    2
+   ],
+   "lambda": 2
+  },
+  "wc-math12-va-v3-013": {
+   "family": "vecalg",
+   "kind": "equal",
+   "a": [
+    2,
+    1,
+    3
+   ],
+   "b": [
+    2,
+    1,
+    3
+   ]
+  },
+  "wc-math12-va-v3-014": {
+   "family": "vecalg",
+   "kind": "scale",
+   "a": [
+    2,
+    1,
+    3
+   ],
+   "lambda": -1
+  },
+  "wc-math12-va-v3-015": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    3,
+    1,
+    0
+   ],
+   "b": [
+    1,
+    2,
+    0
+   ],
+   "caption": "Triangle law: vector AB + vector BC = vector AC"
+  },
+  "wc-math12-va-v3-016": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    2,
+    4,
+    0
+   ],
+   "b": [
+    3,
+    -2,
+    0
+   ],
+   "caption": "Resultant vector via head-to-tail positioning"
+  },
+  "wc-math12-va-v3-017": {
+   "family": "vecalg",
+   "kind": "loop",
+   "a": [
+    3,
+    0,
+    0
+   ],
+   "b": [
+    -2,
+    2,
+    0
+   ],
+   "C": [
+    0,
+    0,
+    0
+   ],
+   "caption": "Closed triangle: sum of vectors in order is zero"
+  },
+  "wc-math12-va-v3-018": {
+   "family": "vecalg",
+   "kind": "sub",
+   "a": [
+    5,
+    2,
+    0
+   ],
+   "b": [
+    2,
+    3,
+    0
+   ],
+   "caption": "Vector subtraction: a - b = a + (-b)"
+  },
+  "wc-math12-va-v3-019": {
+   "family": "vec2d",
+   "kind": "sum",
+   "a": [
+    3,
+    1
+   ],
+   "b": [
+    1,
+    2
+   ]
+  },
+  "wc-math12-va-v3-020": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    2,
+    3,
+    0
+   ],
+   "b": [
+    4,
+    1,
+    0
+   ],
+   "caption": "Commutativity: a + b = b + a results in same vector"
+  },
+  "wc-math12-va-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Associative Property: + c = a +",
+    "(a⃗ + b⃗) + c⃗ = a⃗ + (b⃗ + c⃗)",
+    "applies universally to vector spaces"
+   ]
+  },
+  "wc-math12-va-v3-022": {
+   "family": "vecalg",
+   "kind": "scale",
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "lambda": 2
+  },
+  "wc-math12-va-v3-023": {
+   "family": "vecalg",
+   "kind": "scale",
+   "a": [
+    1,
+    1,
+    1
+   ],
+   "lambda": -2
+  },
+  "wc-math12-va-v3-024": {
+   "family": "vecalg",
+   "kind": "scale",
+   "a": [
+    6,
+    8,
+    0
+   ],
+   "lambda": -0.5
+  },
+  "wc-math12-va-v3-025": {
+   "family": "vec2d",
+   "kind": "components",
+   "a": [
+    0.6,
+    0.8
+   ],
+   "note": "Unit Vector Construction: â = ā / |ā|",
+   "seed": 48
+  },
+  "wc-math12-va-v3-026": {
+   "family": "vecalg",
+   "kind": "magnitude",
+   "a": [
+    1,
+    0,
+    0
+   ],
+   "caption": "Unit vector i-hat along the x-axis"
+  },
+  "wc-math12-va-v3-027": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    2,
+    3,
+    4
+   ],
+   "caption": "Component form: r = 2i + 3j + 4k"
+  },
+  "wc-math12-va-v3-028": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    5,
+    -2,
+    3
+   ],
+   "caption": "Scalar components of r are 5, -2, and 3"
+  },
+  "wc-math12-va-v3-029": {
+   "family": "vec3d",
+   "kind": "point",
+   "p": [
+    3,
+    4,
+    5
+   ],
+   "caption": "Vector components 3i, 4j, 5k along coordinate axes"
+  },
+  "wc-math12-va-v3-030": {
+   "family": "vecalg",
+   "kind": "magnitude",
+   "a": [
+    3,
+    4,
+    12
+   ],
+   "caption": "Magnitude |a| = sqrt(3^2 + 4^2 + 12^2) = 13"
+  },
+  "wc-math12-va-v3-031": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "b": [
+    4,
+    5,
+    6
+   ]
+  },
+  "wc-math12-va-v3-032": {
+   "family": "vecalg",
+   "kind": "sub",
+   "a": [
+    5,
+    5,
+    5
+   ],
+   "b": [
+    1,
+    2,
+    3
+   ],
+   "caption": "Vector subtraction: (5-1)i + (5-2)j + (5-3)k"
+  },
+  "wc-math12-va-v3-033": {
+   "family": "vecalg",
+   "kind": "equal",
+   "a": [
+    2,
+    3,
+    4
+   ],
+   "b": [
+    2,
+    3,
+    4
+   ],
+   "note": "Equality of Vectors in Component Form",
+   "seed": 35
+  },
+  "wc-math12-va-v3-034": {
+   "family": "vecalg",
+   "kind": "scale",
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "lambda": 3
+  },
+  "wc-math12-va-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Distributive Law I: k = kā + kb",
+    "A scalar multiplier distributes over"
+   ]
+  },
+  "wc-math12-va-v3-036": {
+   "family": "flow",
+   "steps": [
+    "Distributive Law II: ā = kā + mā",
+    "rule is fundamental"
+   ]
+  },
+  "wc-math12-va-v3-037": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-038": {
+   "family": "dr2pt",
+   "P": [
+    1,
+    2,
+    3
+   ],
+   "Q": [
+    4,
+    5,
+    7
+   ],
+   "caption": "Vector PQ = (4-1)i + (5-2)j + (7-3)k"
+  },
+  "wc-math12-va-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Internal Section Formula: r = /",
+    "assumes m and n are positive scalars",
+    "Check: R lies between A and B"
+   ]
+  },
+  "wc-math12-va-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Midpoint Formula: r = /2",
+    "Check: Midpoint coordinates (3"
+   ]
+  },
+  "wc-math12-va-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Angle between vectors: 0 ≤ θ ≤ π",
+    "cosθ = (a⃗ · b⃗)/(|a⃗| |b⃗|)",
+    "For unit vectors",
+    "Check: dot product 1 is positive"
+   ]
+  },
+  "wc-math12-va-v3-042": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-043": {
+   "family": "vecalg",
+   "kind": "magnitude",
+   "a": [
+    3,
+    4,
+    12
+   ],
+   "note": "Self Dot Product: a · a = |a|²",
+   "seed": 50
+  },
+  "wc-math12-va-v3-044": {
+   "family": "vec2d",
+   "kind": "dot",
+   "a": [
+    1,
+    1
+   ],
+   "b": [
+    0,
+    1
+   ]
+  },
+  "wc-math12-va-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Max/Min Dot Product",
+    "a⃗ · b⃗ = |a⃗| |b⃗| cos θ"
+   ]
+  },
+  "wc-math12-va-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Commutativity: a · b = b · a",
+    "a⃗ · b⃗ = b⃗ · a⃗",
+    "holds for all pairs of vectors"
+   ]
+  },
+  "wc-math12-va-v3-047": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-048": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    3,
+    0,
+    0
+   ],
+   "b": [
+    0,
+    4,
+    0
+   ],
+   "caption": "Triangle inequality: |a+b| <= |a| + |b|"
+  },
+  "wc-math12-va-v3-049": {
+   "family": "vecalg",
+   "kind": "add",
+   "a": [
+    2,
+    1,
+    0
+   ],
+   "b": [
+    1,
+    2,
+    0
+   ],
+   "caption": "Identity: |a+b|^2 = |a|^2 + |b|^2 + 2(a.b)"
+  },
+  "wc-math12-va-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Difference of Squares",
+    "(a⃗ + b⃗) · (a⃗ - b⃗) = |a⃗|² - |b⃗|²",
+    "Check: 16 = 16"
+   ]
+  },
+  "wc-math12-va-v3-051": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 10,
+     "label": "d"
+    },
+    {
+     "deg": 30,
+     "mag": 5,
+     "label": "F"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-math12-va-v3-052": {
+   "family": "vec2d",
+   "kind": "components",
+   "a": [
+    3,
+    4
+   ],
+   "caption": "Resolving force vector into orthogonal components"
+  },
+  "wc-math12-va-v3-053": {
+   "family": "vecalg",
+   "kind": "collinear",
+   "a": [
+    1,
+    1,
+    1
+   ],
+   "b": [
+    3,
+    3,
+    3
+   ],
+   "lambda": 3
+  },
+  "wc-math12-va-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Sine of Angle: sinθ = |a × b| /",
+    "Check: θ = arcsin(2√2/3) ≈ 70.5°"
+   ]
+  },
+  "wc-math12-va-v3-055": {
+   "family": "vec2d",
+   "kind": "cross",
+   "a": [
+    1,
+    1
+   ],
+   "b": [
+    -1,
+    1
+   ],
+   "caption": "Unit vector perpendicular to vectors a and b"
+  },
+  "wc-math12-va-v3-056": {
+   "family": "detarea",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "caption": "Area of triangle: 0.5 * |a x b| = 6 sq units"
+  },
+  "wc-math12-va-v3-057": {
+   "family": "vec2d",
+   "kind": "cross",
+   "a": [
+    4,
+    1
+   ],
+   "b": [
+    1,
+    3
+   ],
+   "caption": "Area of parallelogram as |a x b|"
+  },
+  "wc-math12-va-v3-058": {
+   "family": "flow",
+   "steps": [
+    "Area of Parallelogram via Diagonals",
+    "Area = 1/2 |d₁⃗ × d₂⃗|",
+    "Check: Result is a positive scalar"
+   ]
+  },
+  "wc-math12-va-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Determinant Formula: a × b = det",
+    "The cross product is computed by a 3x3"
+   ]
+  },
+  "wc-math12-va-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Collinear Points Condition",
+    "AB⃗ × BC⃗ = 0⃗",
+    "Check: Points lie on the line y=x, z=x"
+   ]
+  },
+  "wc-math12-va-v3-061": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-062": {
+   "family": "flow",
+   "steps": [
+    "|a × b|² = |a|²|b|² - ²",
+    "|a⃗ × b⃗|² = |a⃗|²|b⃗|² - (a⃗ · b⃗)²"
+   ]
+  },
+  "wc-math12-va-v3-063": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-064": {
+   "family": "cycle",
+   "nodes": [
+    "a",
+    "b",
+    "c"
+   ],
+   "caption": "Cyclic permutation of vectors a, b, c"
+  },
+  "wc-math12-va-v3-065": {
+   "family": "flow",
+   "steps": [
+    "Coplanarity Condition: [a b c] = 0",
+    "a⃗ · (b⃗ × c⃗) = 0",
+    "Check: b = 3i + 2j + 7k"
+   ]
+  },
+  "wc-math12-va-v3-066": {
+   "family": "photo"
+  },
+  "wc-math12-va-v3-067": {
+   "family": "flow",
+   "steps": [
+    "Vector Triple Product : a ×",
+    "Check: Result is a vector"
+   ]
+  }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-va-v3-010",
+   "wc-math12-va-v3-025",
+   "wc-math12-va-v3-024",
+   "wc-math12-va-v3-031",
+   "wc-math12-va-v3-033",
+   "wc-math12-va-v3-034",
+   "wc-math12-va-v3-043"
+  ],
+  "unresolved": {
+   "wc-math12-va-v3-003": [
+    "judge: Example uses 2D vector A(0,0) to B(3,4), but diagram shows 3D coordinates and extra unused concepts."
+   ],
+   "wc-math12-va-v3-013": [
+    "judge: Example shows vector addition instead of equal vectors with the card's specific components."
+   ],
+   "wc-math12-va-v3-014": [
+    "judge: Diagram shows magnitude calculation, missing the negative vector and opposite sense concept entirely."
+   ],
+   "wc-math12-va-v3-017": [
+    "judge: Example numbers in the table do not match the card's worked example."
+   ],
+   "wc-math12-va-v3-021": [
+    "label (315, 200, 327, 218) touches a line"
+   ],
+   "wc-math12-va-v3-029": [
+    "judge: Card uses vector \\u1e59 = 3\\u00ee + 4\\u0135 + 5k\\u0302; diagram uses vector \\u1e01 with scalar components."
+   ],
+   "wc-math12-va-v3-030": [
+    "judge: The diagram lacks a 3D coordinate system to visualize the vector magnitude derivation."
+   ],
+   "wc-math12-va-v3-035": [
+    "judge: Diagram shows vector components table, but card requires distributive law k(a+b) = ka+kb demonstration."
+   ],
+   "wc-math12-va-v3-036": [
+    "judge: Diagram shows collinearity check instead of distributive law equation (k+m)a = ka + ma."
+   ],
+   "wc-math12-va-v3-039": [
+    "judge: Diagram shows line equations instead of vector section formula A, B, and R points."
+   ],
+   "wc-math12-va-v3-040": [
+    "label (177.28, 285.34000000000003, 230.7096875, 298.98) overlaps label (131.015625, 282.56, 348.984375, 297.44)",
+    "label (131, 283, 349, 297) touches a line"
+   ],
+   "wc-math12-va-v3-045": [
+    "label (194, 247, 207, 265) touches a line",
+    "label (278, 237, 291, 255) touches a line"
+   ],
+   "wc-math12-va-v3-046": [
+    "label (286, 230, 299, 247) touches a line"
+   ],
+   "wc-math12-va-v3-050": [
+    "judge: Diagram only shows vector addition, missing dot product, difference, and squared magnitudes."
+   ],
+   "wc-math12-va-v3-054": [
+    "judge: Diagram shows a line equation instead of vectors a and b for cross product."
+   ],
+   "wc-math12-va-v3-055": [
+    "judge: Diagram shows line equations instead of vectors a, b and cross product unit vector n̂."
+   ],
+   "wc-math12-va-v3-056": [
+    "duplicate figure"
+   ],
+   "wc-math12-va-v3-058": [
+    "judge: Diagram shows 3D line equations instead of a parallelogram and its diagonals."
+   ],
+   "wc-math12-va-v3-059": [
+    "judge: Diagram shows vector addition instead of the cross product determinant formula."
+   ],
+   "wc-math12-va-v3-060": [
+    "judge: Example vectors do not match card values A(1,1,1), B(3,3,3), C(5,5,5)."
+   ],
+   "wc-math12-va-v3-062": [
+    "judge: Diagram shows vector components instead of Lagrange identity example values (|a|=5, |b|=4, a.b=12)."
+   ]
+  },
+  "stopped": null
+ }
+}

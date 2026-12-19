@@ -1,0 +1,519 @@
+{
+"specs": {
+"Pneumonia: Streptococcus pneumoniae and Haemophilus influenzae infect lung alveoli, filling them with fluid.": {
+"family": "alveolus",
+"caption": "Alveoli filled with fluid in Pneumonia"
+},
+"Common Cold: Rhino viruses infect the nose and respiratory passage but never the lungs.": {
+"family": "resptract",
+"highlight": "Nasal passage",
+"caption": "Infection site of Rhino viruses in common cold"
+},
+"Primary Response: Low-intensity response when the body encounters a pathogen for the first time.": {
+"family": "graph",
+"x": {
+"label": "Days",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "Antibody titer",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "5 * exp(-(x-7)**2 / 4)",
+"label": "Primary Response"
+}
+],
+"caption": "Low-intensity primary immune response"
+},
+"Secondary (Anamnestic) Response: Highly intensified response upon subsequent encounter with the same pathogen.": {
+"family": "graph",
+"x": {
+"label": "Days",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "Antibody titer",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "90 * exp(-(x-4)**2 / 2)",
+"label": "Secondary Response"
+}
+],
+"caption": "Highly intensified secondary (anamnestic) response"
+},
+"Antibody Structure: Four peptide chains (two light, two heavy); represented by the formula H2L2.": {
+"family": "antibody",
+"caption": "Structure of Antibody molecule (H2L2)"
+},
+"Humoral Immune Response: Antibody-mediated response found in blood; one of two acquired immune types.": {
+"family": "antibody",
+"caption": "Antibodies mediating humoral immune response in blood"
+},
+"Fetal Immunity: The fetus receives some antibodies (IgG) from the mother through the placenta.": {
+"family": "placenta",
+"caption": "Transfer of IgG antibodies from mother to fetus"
+},
+"Recombinant DNA Vaccines: Large-scale production of antigenic polypeptides in bacteria or yeast (e.g., Hepatitis B).": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "rDNA technology for Hepatitis B vaccine production"
+},
+"ELISA: Enzyme-Linked Immuno-Sorbent Assay; the standard diagnostic test for detecting HIV infection.": {
+"family": "elisa",
+"caption": "ELISA test for HIV antibody/antigen detection"
+},
+"Tolerance: Repeated use increases receptor tolerance level, requiring higher doses for the same effect.": {
+"family": "graph",
+"x": {
+"label": "Drug Dose",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Effect",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "x / (2 + x)",
+"label": "Initial Response"
+},
+{
+"fn": "x / (8 + x)",
+"label": "After Tolerance"
+}
+],
+"caption": "Shift in dose-response curve due to drug tolerance"
+},
+"B-lymphocytes: Produce an army of proteins called antibodies in the blood to fight pathogens.": {
+"family": "antibody"
+},
+"Cocaine: Coca alkaloid from Erythroxylum coca; interferes with the neurotransmitter dopamine transport.": {
+"family": "synapse"
+},
+"T-Helper Reduction: HIV replicates in and destroys TH-lymphocytes, progressively weakening the immune system.": {
+"family": "graph",
+"x": {
+"label": "Time (years)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "T-helper count (cells/mm³)",
+"min": 0,
+"max": 1200
+},
+"curves": [
+{
+"fn": "1200*exp(-0.4*x)",
+"label": "TH cells"
+}
+]
+},
+"Infection: Plasmodium enters humans as sporozoites (infectious form) through the female Anopheles mosquito bite.": {
+"family": "cycle",
+"steps": [
+"Bite by infected female Anopheles",
+"Sporozoites injected into human blood",
+"Migration to liver cells",
+"Development into merozoites"
+],
+"caption": "Initial infection of human by Plasmodium sporozoites"
+},
+"Liver Stage: Parasites initially multiply within liver cells before attacking and rupturing red blood cells.": {
+"family": "flow",
+"steps": [
+"Sporozoites enter liver",
+"Asexual reproduction in hepatocytes",
+"Liver cell rupture",
+"Parasites attack red blood cells"
+],
+"caption": "Liver stage and subsequent RBC attack"
+},
+"Mosquito Stage: Parasites multiply in mosquitoes to form sporozoites, which are stored in salivary glands.": {
+"family": "cycle",
+"steps": [
+"Gametocytes ingested by mosquito",
+"Fertilisation in mosquito gut",
+"Sporozoites form and migrate",
+"Storage in salivary glands"
+],
+"caption": "Development of sporozoites in mosquito host"
+},
+"Malarial Life Cycle: Requires two hosts—humans (asexual phase) and mosquitoes (sexual phase/vector).": {
+"family": "cycle",
+"steps": [
+"Human (Asexual phase)",
+"Mosquito (Sexual phase/Vector)"
+],
+"caption": "Digenetic life cycle of Malarial parasite"
+},
+"Cytokine Barriers: Virus-infected cells secrete interferons, protecting non-infected cells from further viral infection.": {
+"family": "flow",
+"steps": [
+"Virus infects cell",
+"Infected cell secretes Interferons",
+"Interferons reach healthy cells",
+"Healthy cells resist viral infection"
+],
+"caption": "Cytokine barrier: Interferon action"
+},
+"HIV Transmission: Sexual contact, contaminated blood, shared needles, and from mother to child via placenta.": {
+"family": "flow",
+"steps": [
+"Sexual contact",
+"Contaminated blood/needles",
+"Infected mother to child"
+],
+"caption": "Modes of HIV transmission"
+},
+"Time-lag: Period between infection and symptom appearance, varying from months to 10 years.": {
+"family": "timeline",
+"events": [
+{
+"t": "0",
+"label": "Infection"
+},
+{
+"t": "5",
+"label": "Asymptomatic period"
+},
+{
+"t": "10",
+"label": "AIDS symptoms"
+}
+],
+"caption": "Time-lag between HIV infection and symptoms"
+},
+"HIV Factory: Virus replicates in macrophages using reverse transcriptase to form viral DNA for integration.": {
+"family": "cycle",
+"steps": [
+"Viral RNA enters Macrophage",
+"Reverse transcription to Viral DNA",
+"Integration into host genome",
+"Production of new viral particles"
+],
+"caption": "HIV replication cycle in the 'HIV Factory' (Macrophage)"
+},
+"Metastasis: Malignant cells reach distant sites through blood and start new tumors; most feared property.": {
+"family": "flow",
+"steps": [
+"Primary tumor growth",
+"Malignant cells slough off",
+"Transport via blood stream",
+"Secondary tumor in distant organ"
+],
+"caption": "Metastasis: Spread of malignant cancer cells"
+}
+},
+"report": {
+"template_planned": 1,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 13,
+"ideas": 70,
+"template_coverage_after": 0.591,
+"memo_reused": 22,
+"second_pass_added": 1,
+"memo_skipped_failed": 70
+},
+"why": {
+"T-lymphocytes: Do not secrete antibodies but help B-cells produce them; also mediate CMI.": "Generic animal cell diagram does not depict T-lymphocyte CMI function.",
+"HIV Factory: Virus replicates in macrophages using reverse transcriptase to form viral DNA for integration.": "Shows central dogma instead of HIV replication in macrophages."
+},
+"figplan": {
+"Pathogens: Disease-causing organisms that multiply and interfere with vital activities, causing morphological and functional damage.": "concept",
+"Gut pathogens must adapt to host environment by surviving low pH and resisting digestive enzymes.": "concept",
+"Typhoid fever: Caused by bacterium Salmonella typhi; enters small intestine via contaminated food and water.": "concept",
+"Typhoid symptoms: Sustained high fever (39-40°C), weakness, stomach pain, constipation, headache, and loss of appetite.": "concept",
+"Severe typhoid can lead to intestinal perforation and death; it is confirmed by the Widal test.": "web:https://commons.wikimedia.org/wiki/File:Widal_Test_Slide.jpg",
+"Typhoid Mary: A cook who was a carrier, spreading the disease for years through food.": "concept",
+"Pneumonia: Streptococcus pneumoniae and Haemophilus influenzae infect lung alveoli, filling them with fluid.": "alveolus",
+"Pneumonia symptoms include fever, chills, cough, and headache; severe cases show gray to bluish lips.": "concept",
+"Pneumonia transmission: Inhaling droplets/aerosols or sharing utensils with an infected person.": "concept",
+"Common Cold: Rhino viruses infect the nose and respiratory passage but never the lungs.": "resptract",
+"Cold symptoms: Nasal congestion, sore throat, hoarseness, cough, and headache; typically last 3-7 days.": "concept",
+"Cold transmission: Occurs via inhaled droplets or contaminated objects like pens, books, and doorknobs.": "concept",
+"Malaria: Caused by Plasmodium; P. falciparum is the most serious and potentially fatal type.": "concept",
+"Infection: Plasmodium enters humans as sporozoites (infectious form) through the female Anopheles mosquito bite.": "cycle",
+"Liver Stage: Parasites initially multiply within liver cells before attacking and rupturing red blood cells.": "flow",
+"Haemozoin: Toxic substance released during RBC rupture, causing recurring chills and high fever.": "concept",
+"Mosquito Stage: Parasites multiply in mosquitoes to form sporozoites, which are stored in salivary glands.": "cycle",
+"Malarial Life Cycle: Requires two hosts—humans (asexual phase) and mosquitoes (sexual phase/vector).": "cycle",
+"Amoebiasis: Caused by Entamoeba histolytica in the large intestine; symptoms include mucus and blood clots.": "concept",
+"Amoebiasis transmission: Houseflies act as mechanical carriers from feces to food; primarily water/food contamination.": "concept",
+"Helminthic diseases: Ascariasis (Ascaris) blocks intestines; Elephantiasis (Wuchereria) causes chronic lymphatic inflammation and deformities.": "concept",
+"Immunity: The host's overall ability to fight disease-causing organisms, conferred by the immune system.": "concept",
+"Innate Immunity: Non-specific defense present at birth, providing four types of barriers to foreign agents.": "concept",
+"Physical Barriers: Skin prevents microbial entry; mucus traps microbes in respiratory, GI, and urogenital tracts.": "concept",
+"Physiological Barriers: Stomach acid, saliva in the mouth, and tears from the eyes prevent microbial growth.": "concept",
+"Cellular Barriers: Phagocytes like PMNL-neutrophils, monocytes, NK cells, and tissue macrophages destroy microbes.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"Cytokine Barriers: Virus-infected cells secrete interferons, protecting non-infected cells from further viral infection.": "flow",
+"Acquired Immunity: Pathogen-specific defense characterized by memory of the first encounter.": "concept",
+"Primary Response: Low-intensity response when the body encounters a pathogen for the first time.": "graph",
+"Secondary (Anamnestic) Response: Highly intensified response upon subsequent encounter with the same pathogen.": "graph",
+"B-lymphocytes: Produce an army of proteins called antibodies in the blood to fight pathogens.": "antibody",
+"T-lymphocytes: Do not secrete antibodies but help B-cells produce them; also mediate CMI.": "concept",
+"Antibody Structure: Four peptide chains (two light, two heavy); represented by the formula H2L2.": "antibody",
+"Antibody Types: Different isotopes produced in the body include IgA, IgM, IgE, and IgG.": "concept",
+"Humoral Immune Response: Antibody-mediated response found in blood; one of two acquired immune types.": "antibody",
+"Cell-Mediated Immunity (CMI): Mediated by T-lymphocytes; essential for graft rejection and self/non-self recognition.": "concept",
+"Transplantation: Requires tissue and blood group matching; patients need lifelong immunosuppressants to prevent rejection.": "concept",
+"Active Immunity: Host produces antibodies when exposed to antigens (living/dead microbes or proteins).": "concept",
+"Active immunity is slow and takes time to reach full effective response.": "concept",
+"Passive Immunity: Protection provided by giving ready-made antibodies directly to the individual.": "concept",
+"Colostrum: Yellowish fluid in early lactation rich in IgA antibodies to protect the newborn.": "concept",
+"Fetal Immunity: The fetus receives some antibodies (IgG) from the mother through the placenta.": "placenta",
+"Vaccination: Introducing antigenic proteins or inactivated pathogens to generate memory B and T cells.": "concept",
+"Passive Immunisation: Direct injection of preformed antibodies or antitoxin for quick response (e.g., Tetanus).": "concept",
+"Recombinant DNA Vaccines: Large-scale production of antigenic polypeptides in bacteria or yeast (e.g., Hepatitis B).": "rdna",
+"AIDS: Acquired Immuno Deficiency Syndrome; a non-congenital deficiency of the immune system.": "concept",
+"HIV: Human Immunodeficiency Virus; a retrovirus with an envelope enclosing an RNA genome.": "web:https://commons.wikimedia.org/wiki/File:HIV_%28human_immunodeficiency_virus%29_%28NIH_BioArt_659%29.png",
+"HIV Transmission: Sexual contact, contaminated blood, shared needles, and from mother to child via placenta.": "flow",
+"HIV spreads only through body fluids, not through mere touch or physical contact.": "concept",
+"Time-lag: Period between infection and symptom appearance, varying from months to 10 years.": "timeline",
+"HIV Factory: Virus replicates in macrophages using reverse transcriptase to form viral DNA for integration.": "cycle",
+"T-Helper Reduction: HIV replicates in and destroys TH-lymphocytes, progressively weakening the immune system.": "graph",
+"Opportunistic Infections: Reduced TH count leads to infections by Mycobacterium, fungi, and parasites like Toxoplasma.": "concept",
+"ELISA: Enzyme-Linked Immuno-Sorbent Assay; the standard diagnostic test for detecting HIV infection.": "elisa",
+"Treatment: Anti-retroviral drugs only prolong life; they cannot prevent the eventual death of the patient.": "concept",
+"Prevention: NACO and NGOs educate on safe sex, disposable needles, and regular check-ups.": "concept",
+"Cancer: Breakdown of controlled cell growth and differentiation; cells lose the property of contact inhibition.": "concept",
+"Tumors: Uncontrolled cell division produces benign (localized) or malignant (invasive and proliferating) masses.": "concept",
+"Metastasis: Malignant cells reach distant sites through blood and start new tumors; most feared property.": "flow",
+"Carcinogens: Physical (X-rays, UV), chemical (tobacco smoke), or biological (oncogenic viruses) agents inducing cancer.": "concept",
+"Oncogenes: Normal cells contain proto-oncogenes (c-onc) that lead to oncogenic transformation when activated.": "concept",
+"Detection: Based on biopsy, histopathological tissue studies, and blood/bone marrow tests for leukemias.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"Radiography and CT: Use X-rays; CT generates 3D images of internal organ structures.": "photo:CT scan",
+"MRI: Uses strong magnetic fields and non-ionising radiation to detect physiological changes in living tissue.": "concept",
+"Treatment: Usually a combination of surgery, radiation therapy (lethal irradiation), and chemotherapy drugs.": "concept",
+"Immunotherapy: Patients receive alpha-interferon (biological response modifier) to activate immune destruction of tumors.": "concept",
+"Commonly Abused Drugs: Opioids, cannabinoids, and coca alkaloids; mostly derived from flowering plants.": "concept",
+"Opioids: Bind to specific receptors in the central nervous system and gastrointestinal tract.": "concept",
+"Heroin (Smack): Diacetylmorphine; a white, bitter, crystalline compound obtained by acetylating morphine.": "concept",
+"Morphine Source: Extracted from the latex of the opium poppy plant, Papaver somniferum.": "photo:opium poppy",
+"Heroin Effect: Acts as a depressant and slows down body functions.": "concept",
+"Cannabinoids: Interact with receptors principally in the brain; obtained from Cannabis sativa inflorescences.": "concept",
+"Cannabis Products: Flower tops, leaves, and resin produce marijuana, hashish, charas, and ganja.": "web:https://commons.wikimedia.org/wiki/File:Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg",
+"Cannabinoid Effect: Primarily affects the cardiovascular system of the body.": "concept",
+"Cocaine: Coca alkaloid from Erythroxylum coca; interferes with the neurotransmitter dopamine transport.": "concept",
+"Cocaine Effect: Potent CNS stimulant producing euphoria and increased energy; high doses cause hallucinations.": "concept",
+"Hallucinogenic Plants: Atropa belladonna and Datura have well-known hallucinogenic properties.": "concept",
+"Medicinal Abuse: Barbiturates, amphetamines, and benzodiazepines used for mental illness are often abused.": "concept",
+"Morphine Utility: Very effective sedative and painkiller for patients who have undergone surgery.": "photo:morphine vial",
+"Nicotine: Alkaloid in tobacco that stimulates adrenal glands to release adrenaline and nor-adrenaline.": "concept",
+"Smoking Risks: Linked to cancers (lung, throat), bronchitis, emphysema, and coronary heart disease.": "concept",
+"Tobacco Chewing: Associated with an increased risk of cancer of the oral cavity.": "concept",
+"Oxygen Deficiency: Smoking increases CO content in blood, reducing haembound oxygen concentration.": "concept",
+"Adolescence: Period (12-18 years) of mental/psychological development; a bridge between childhood and adulthood.": "web:https://commons.wikimedia.org/wiki/File:Teens_sharing_a_song.jpg",
+"Causes of Abuse: Curiosity, need for adventure, experimentation, and stress from academic pressure.": "concept",
+"Addiction: Psychological attachment to drug effects like euphoria or temporary well-being.": "concept",
+"Tolerance: Repeated use increases receptor tolerance level, requiring higher doses for the same effect.": "graph",
+"Dependence: Body manifests withdrawal syndrome (anxiety, nausea, sweating) if drug use is stopped abruptly.": "concept",
+"Social Factors: Peer pressure and unstable family structures are major factors in adolescent drug abuse.": "concept",
+"Intravenous Dangers: Sharing needles leads to transmission of serious infections like HIV and Hepatitis B.": "concept",
+"Chronic Alcohol Use: Causes damage to the liver (cirrhosis) and the nervous system.": "concept",
+"Prevention: Education, counseling, seeking help from parents/peers, and professional medical assistance.": "concept"
+},
+"sp_tried": {
+"Pathogens: Disease-causing organisms that multiply and interfere with vital activities, causing morphological and functional damage.": "ccb673b694",
+"Gut pathogens must adapt to host environment by surviving low pH and resisting digestive enzymes.": "ccb673b694",
+"Typhoid fever: Caused by bacterium Salmonella typhi; enters small intestine via contaminated food and water.": "ccb673b694",
+"Typhoid symptoms: Sustained high fever (39-40°C), weakness, stomach pain, constipation, headache, and loss of appetite.": "ccb673b694",
+"Severe typhoid can lead to intestinal perforation and death; it is confirmed by the Widal test.": "ccb673b694",
+"Typhoid Mary: A cook who was a carrier, spreading the disease for years through food.": "ccb673b694",
+"Pneumonia symptoms include fever, chills, cough, and headache; severe cases show gray to bluish lips.": "ccb673b694",
+"Pneumonia transmission: Inhaling droplets/aerosols or sharing utensils with an infected person.": "ccb673b694",
+"Cold symptoms: Nasal congestion, sore throat, hoarseness, cough, and headache; typically last 3-7 days.": "ccb673b694",
+"Cold transmission: Occurs via inhaled droplets or contaminated objects like pens, books, and doorknobs.": "ccb673b694",
+"Malaria: Caused by Plasmodium; P. falciparum is the most serious and potentially fatal type.": "ccb673b694",
+"Haemozoin: Toxic substance released during RBC rupture, causing recurring chills and high fever.": "ccb673b694",
+"Amoebiasis: Caused by Entamoeba histolytica in the large intestine; symptoms include mucus and blood clots.": "ccb673b694",
+"Amoebiasis transmission: Houseflies act as mechanical carriers from feces to food; primarily water/food contamination.": "ccb673b694",
+"Helminthic diseases: Ascariasis (Ascaris) blocks intestines; Elephantiasis (Wuchereria) causes chronic lymphatic inflammation and deformities.": "ccb673b694",
+"Immunity: The host's overall ability to fight disease-causing organisms, conferred by the immune system.": "ccb673b694",
+"Innate Immunity: Non-specific defense present at birth, providing four types of barriers to foreign agents.": "ccb673b694",
+"Physical Barriers: Skin prevents microbial entry; mucus traps microbes in respiratory, GI, and urogenital tracts.": "ccb673b694",
+"Physiological Barriers: Stomach acid, saliva in the mouth, and tears from the eyes prevent microbial growth.": "ccb673b694",
+"Cellular Barriers: Phagocytes like PMNL-neutrophils, monocytes, NK cells, and tissue macrophages destroy microbes.": "ccb673b694",
+"Acquired Immunity: Pathogen-specific defense characterized by memory of the first encounter.": "ccb673b694",
+"T-lymphocytes: Do not secrete antibodies but help B-cells produce them; also mediate CMI.": "ccb673b694",
+"Antibody Types: Different isotopes produced in the body include IgA, IgM, IgE, and IgG.": "ccb673b694",
+"Cell-Mediated Immunity (CMI): Mediated by T-lymphocytes; essential for graft rejection and self/non-self recognition.": "ccb673b694",
+"Transplantation: Requires tissue and blood group matching; patients need lifelong immunosuppressants to prevent rejection.": "ccb673b694",
+"Active Immunity: Host produces antibodies when exposed to antigens (living/dead microbes or proteins).": "ccb673b694",
+"Active immunity is slow and takes time to reach full effective response.": "ccb673b694",
+"Passive Immunity: Protection provided by giving ready-made antibodies directly to the individual.": "ccb673b694",
+"Colostrum: Yellowish fluid in early lactation rich in IgA antibodies to protect the newborn.": "ccb673b694",
+"Vaccination: Introducing antigenic proteins or inactivated pathogens to generate memory B and T cells.": "ccb673b694",
+"Passive Immunisation: Direct injection of preformed antibodies or antitoxin for quick response (e.g., Tetanus).": "ccb673b694",
+"AIDS: Acquired Immuno Deficiency Syndrome; a non-congenital deficiency of the immune system.": "ccb673b694",
+"HIV: Human Immunodeficiency Virus; a retrovirus with an envelope enclosing an RNA genome.": "ccb673b694",
+"HIV spreads only through body fluids, not through mere touch or physical contact.": "ccb673b694",
+"Opportunistic Infections: Reduced TH count leads to infections by Mycobacterium, fungi, and parasites like Toxoplasma.": "ccb673b694",
+"Treatment: Anti-retroviral drugs only prolong life; they cannot prevent the eventual death of the patient.": "ccb673b694",
+"Prevention: NACO and NGOs educate on safe sex, disposable needles, and regular check-ups.": "ccb673b694",
+"Cancer: Breakdown of controlled cell growth and differentiation; cells lose the property of contact inhibition.": "ccb673b694",
+"Tumors: Uncontrolled cell division produces benign (localized) or malignant (invasive and proliferating) masses.": "ccb673b694",
+"Carcinogens: Physical (X-rays, UV), chemical (tobacco smoke), or biological (oncogenic viruses) agents inducing cancer.": "ccb673b694",
+"Oncogenes: Normal cells contain proto-oncogenes (c-onc) that lead to oncogenic transformation when activated.": "ccb673b694",
+"Detection: Based on biopsy, histopathological tissue studies, and blood/bone marrow tests for leukemias.": "ccb673b694",
+"Radiography and CT: Use X-rays; CT generates 3D images of internal organ structures.": "ccb673b694",
+"MRI: Uses strong magnetic fields and non-ionising radiation to detect physiological changes in living tissue.": "ccb673b694",
+"Treatment: Usually a combination of surgery, radiation therapy (lethal irradiation), and chemotherapy drugs.": "ccb673b694",
+"Immunotherapy: Patients receive alpha-interferon (biological response modifier) to activate immune destruction of tumors.": "ccb673b694",
+"Commonly Abused Drugs: Opioids, cannabinoids, and coca alkaloids; mostly derived from flowering plants.": "ccb673b694",
+"Opioids: Bind to specific receptors in the central nervous system and gastrointestinal tract.": "ccb673b694",
+"Heroin (Smack): Diacetylmorphine; a white, bitter, crystalline compound obtained by acetylating morphine.": "ccb673b694",
+"Morphine Source: Extracted from the latex of the opium poppy plant, Papaver somniferum.": "ccb673b694",
+"Heroin Effect: Acts as a depressant and slows down body functions.": "ccb673b694",
+"Cannabinoids: Interact with receptors principally in the brain; obtained from Cannabis sativa inflorescences.": "ccb673b694",
+"Cannabis Products: Flower tops, leaves, and resin produce marijuana, hashish, charas, and ganja.": "ccb673b694",
+"Cannabinoid Effect: Primarily affects the cardiovascular system of the body.": "ccb673b694",
+"Cocaine Effect: Potent CNS stimulant producing euphoria and increased energy; high doses cause hallucinations.": "ccb673b694",
+"Hallucinogenic Plants: Atropa belladonna and Datura have well-known hallucinogenic properties.": "ccb673b694",
+"Medicinal Abuse: Barbiturates, amphetamines, and benzodiazepines used for mental illness are often abused.": "ccb673b694",
+"Morphine Utility: Very effective sedative and painkiller for patients who have undergone surgery.": "ccb673b694",
+"Nicotine: Alkaloid in tobacco that stimulates adrenal glands to release adrenaline and nor-adrenaline.": "ccb673b694",
+"Smoking Risks: Linked to cancers (lung, throat), bronchitis, emphysema, and coronary heart disease.": "ccb673b694",
+"Tobacco Chewing: Associated with an increased risk of cancer of the oral cavity.": "ccb673b694",
+"Oxygen Deficiency: Smoking increases CO content in blood, reducing haembound oxygen concentration.": "ccb673b694",
+"Adolescence: Period (12-18 years) of mental/psychological development; a bridge between childhood and adulthood.": "ccb673b694",
+"Causes of Abuse: Curiosity, need for adventure, experimentation, and stress from academic pressure.": "ccb673b694",
+"Addiction: Psychological attachment to drug effects like euphoria or temporary well-being.": "ccb673b694",
+"Dependence: Body manifests withdrawal syndrome (anxiety, nausea, sweating) if drug use is stopped abruptly.": "ccb673b694",
+"Social Factors: Peer pressure and unstable family structures are major factors in adolescent drug abuse.": "ccb673b694",
+"Intravenous Dangers: Sharing needles leads to transmission of serious infections like HIV and Hepatitis B.": "ccb673b694",
+"Chronic Alcohol Use: Causes damage to the liver (cirrhosis) and the nervous system.": "ccb673b694",
+"Prevention: Education, counseling, seeking help from parents/peers, and professional medical assistance.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Pathogens: Disease-causing organisms that multiply and interfere with vital activities, causing morphological and functional damage.": null,
+"Gut pathogens must adapt to host environment by surviving low pH and resisting digestive enzymes.": null,
+"Typhoid symptoms: Sustained high fever (39-40°C), weakness, stomach pain, constipation, headache, and loss of appetite.": null,
+"Severe typhoid can lead to intestinal perforation and death; it is confirmed by the Widal test.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Widal_Test_Slide.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Sujith",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Widal_Test_Slide.jpg/330px-Widal_Test_Slide.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/88/Widal_Test_Slide.jpg",
+"title": "Typhoid fever: Widal_Test_Slide.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Cold symptoms: Nasal congestion, sore throat, hoarseness, cough, and headache; typically last 3-7 days.": null,
+"Liver Stage: Parasites initially multiply within liver cells before attacking and rupturing red blood cells.": null,
+"Mosquito Stage: Parasites multiply in mosquitoes to form sporozoites, which are stored in salivary glands.": null,
+"Malarial Life Cycle: Requires two hosts—humans (asexual phase) and mosquitoes (sexual phase/vector).": null,
+"Immunity: The host's overall ability to fight disease-causing organisms, conferred by the immune system.": null,
+"Innate Immunity: Non-specific defense present at birth, providing four types of barriers to foreign agents.": null,
+"Physiological Barriers: Stomach acid, saliva in the mouth, and tears from the eyes prevent microbial growth.": null,
+"Cellular Barriers: Phagocytes like PMNL-neutrophils, monocytes, NK cells, and tissue macrophages destroy microbes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"title": "Animal Primary Tissues. Blood is a connective tissue that has a fluid matrix, called plasma, and no fibers. Erythrocytes (red blood cells), the predominant cell",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Cytokine Barriers: Virus-infected cells secrete interferons, protecting non-infected cells from further viral infection.": null,
+"T-lymphocytes: Do not secrete antibodies but help B-cells produce them; also mediate CMI.": null,
+"Antibody Types: Different isotopes produced in the body include IgA, IgM, IgE, and IgG.": null,
+"Cell-Mediated Immunity (CMI): Mediated by T-lymphocytes; essential for graft rejection and self/non-self recognition.": null,
+"Vaccination: Introducing antigenic proteins or inactivated pathogens to generate memory B and T cells.": null,
+"AIDS: Acquired Immuno Deficiency Syndrome; a non-congenital deficiency of the immune system.": null,
+"HIV: Human Immunodeficiency Virus; a retrovirus with an envelope enclosing an RNA genome.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:HIV_%28human_immunodeficiency_virus%29_%28NIH_BioArt_659%29.png",
+"licence": "Public domain",
+"author": "NIH NIAID Ryan Kissinger",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/HIV_%28human_immunodeficiency_virus%29_%28NIH_BioArt_659%29.png/330px-HIV_%28human_immunodeficiency_virus%29_%28NIH_BioArt_659%29.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/87/HIV_%28human_immunodeficiency_virus%29_%28NIH_BioArt_659%29.png",
+"title": "HIV_(human_immunodeficiency_virus)_(NIH_BioArt_659).png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Time-lag: Period between infection and symptom appearance, varying from months to 10 years.": null,
+"HIV Factory: Virus replicates in macrophages using reverse transcriptase to form viral DNA for integration.": null,
+"T-Helper Reduction: HIV replicates in and destroys TH-lymphocytes, progressively weakening the immune system.": null,
+"Cancer: Breakdown of controlled cell growth and differentiation; cells lose the property of contact inhibition.": null,
+"Tumors: Uncontrolled cell division produces benign (localized) or malignant (invasive and proliferating) masses.": null,
+"Metastasis: Malignant cells reach distant sites through blood and start new tumors; most feared property.": null,
+"Oncogenes: Normal cells contain proto-oncogenes (c-onc) that lead to oncogenic transformation when activated.": null,
+"Detection: Based on biopsy, histopathological tissue studies, and blood/bone marrow tests for leukemias.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66612/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_33_02_11.jpg",
+"title": "Animal Primary Tissues. Blood is a connective tissue that has a fluid matrix, called plasma, and no fibers. Erythrocytes (red blood cells), the predominant cell",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Commonly Abused Drugs: Opioids, cannabinoids, and coca alkaloids; mostly derived from flowering plants.": null,
+"Opioids: Bind to specific receptors in the central nervous system and gastrointestinal tract.": null,
+"Cannabis Products: Flower tops, leaves, and resin produce marijuana, hashish, charas, and ganja.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg",
+"licence": "Public domain",
+"author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg/330px-Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg",
+"title": "Cannabis flower essential oil: Cannabis_sativa_-_Köhler–s_Medizinal-Pflanzen-026.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Cannabinoid Effect: Primarily affects the cardiovascular system of the body.": null,
+"Medicinal Abuse: Barbiturates, amphetamines, and benzodiazepines used for mental illness are often abused.": null,
+"Nicotine: Alkaloid in tobacco that stimulates adrenal glands to release adrenaline and nor-adrenaline.": null,
+"Smoking Risks: Linked to cancers (lung, throat), bronchitis, emphysema, and coronary heart disease.": null,
+"Oxygen Deficiency: Smoking increases CO content in blood, reducing haembound oxygen concentration.": null,
+"Adolescence: Period (12-18 years) of mental/psychological development; a bridge between childhood and adulthood.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Teens_sharing_a_song.jpg",
+"licence": "CC BY 2.0",
+"author": "SCA Svenska Cellulosa Aktiebolaget",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Teens_sharing_a_song.jpg/330px-Teens_sharing_a_song.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Teens_sharing_a_song.jpg",
+"title": "Adolescence: Teens_sharing_a_song.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Causes of Abuse: Curiosity, need for adventure, experimentation, and stress from academic pressure.": null,
+"Social Factors: Peer pressure and unstable family structures are major factors in adolescent drug abuse.": null,
+"Chronic Alcohol Use: Causes damage to the liver (cirrhosis) and the nervous system.": null
+}
+}

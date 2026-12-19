@@ -38,6 +38,12 @@ export const CardFace = memo(function CardFace({ card, glyphs, subtopic, w, h, h
       <View style={styles.meta}>
         <T variant="eyebrow" numberOfLines={1} style={[styles.flex, { color: hue.ink }]}>{(subtopic ?? "").toUpperCase()}</T>
         {card.ncert ? <T testID={on("witcard-ncert")} variant="caption" numberOfLines={1} accessibilityLabel={card.ncert} style={{ color: colors.textTertiary }}>{card.ncert.replace(/^NCERT Physics XI, /, "NCERT ")}</T> : null}
+        {card.not_in_neet ? <View testID={on("witcard-not-in-neet")} style={[styles.beyond, { borderColor: colors.border, backgroundColor: colors.surfaceSecondary }]}>
+          <T variant="caption" numberOfLines={1} style={{ color: colors.muted }}>Not in NEET 2026 syllabus</T>
+        </View> : null}
+        {card.beyond_ncert ? <View testID={on("witcard-beyond-ncert")} style={[styles.beyond, { borderColor: colors.borderStrong, backgroundColor: colors.brandTertiary }]}>
+          <T variant="caption" numberOfLines={1} style={{ color: colors.onBrandTertiary }}>Beyond NCERT</T>
+        </View> : null}
         <T testID={on("witcard-count")} variant="caption" style={{ color: colors.textTertiary }}>{`${index + 1}/${total}`}</T>
       </View>
       <View style={styles.words}>
@@ -71,7 +77,7 @@ const FigureArt = memo(function FigureArt({ card, glyphs, fh, inner, hue }: { ca
  *  labels drawn by the app (AI images carry no text, REQ-1258). */
 function FigureImage({ fig, title, h, inner }: { fig: NonNullable<WitCard["figure"]>; title: string; h: number; inner: number }) {
   const { colors } = useTheme();
-  const credit = fig.kind === "ai" ? "AI figure" : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  const credit = fig.kind === "ai" ? "AI figure" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
   return <View testID="witcard-figure-image" style={[styles.plate, { width: inner, height: h }]}>
     <Image source={{ uri: fig.url }} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />
     {fig.kind === "ai" && fig.labels?.length ? <View testID="witcard-figure-labels" style={styles.labels}>
@@ -107,5 +113,6 @@ const styles = StyleSheet.create({
   body: { flex: 1, paddingHorizontal: PAD, paddingTop: 14, paddingBottom: 14, gap: 8, overflow: "hidden" },
   words: { flex: 1, justifyContent: "center", gap: 8, paddingBottom: 6 }, // title + core sit in the middle of the space left
   meta: { flexDirection: "row", alignItems: "center", gap: 8 },
+  beyond: { flexShrink: 0, borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   flex: { flex: 1 },
 });

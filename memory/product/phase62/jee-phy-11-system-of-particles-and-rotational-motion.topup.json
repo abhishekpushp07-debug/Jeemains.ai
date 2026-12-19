@@ -1,35 +1,23 @@
 {
  "plan": {
-  "n6_4": [
-   "Total linear momentum is the vector sum of individual momenta, equaling total mass times CM velocity.",
-   "Zero net external force implies constant total linear momentum and uniform motion of the CM.",
-   "Total linear momentum is conserved independently along any axis having zero net external force.",
-   "Internal forces, like explosions, cannot change the velocity or trajectory of the system's centre of mass.",
-   "The centre-of-mass frame simplifies analysis because the total linear momentum in this frame is zero."
+  "s11": [
+   "Differentiating P = MV with respect to time gives dP/dt = MA, where A is CM acceleration.",
+   "In the centre-of-mass frame, binary stars of equal mass move diametrically opposite each other in circles."
   ]
  },
  "batches": [
   {
-   "sub": "n6_4",
-   "ideas": 5,
-   "cards": 5
+   "sub": "s11",
+   "ideas": 2,
+   "cards": 1
   }
  ],
  "dropped": [
   {
-   "title": "Total Momentum of a System: P = MV",
+   "title": "Second Law for System of Particles: F_ext = dP/dt",
    "why": [
-    "after verify: ",
-    "vector 'p_1': give it the card's magnitude as \"mag\" (drawn to scale), not a free length",
-    "vector 'p_2': give it the card's magnitude as \"mag\" (drawn to scale), not a free length"
-   ]
-  },
-  {
-   "title": "Internal Forces and Centre of Mass Trajectory",
-   "why": [
-    "after verify: ",
-    "com mass {'m': 4, 'x': 55.5} is not the card's data",
-    "com prints 55.5 ('x = 55.5') - not the card's number"
+    "core 128 words",
+    "core 128 words (90-120)"
    ]
   }
  ],
@@ -38,10 +26,17 @@
  "redrafted": 0,
  "field_fixes": 0,
  "lean": true,
- "failed_rules": [],
+ "failed_rules": [
+  "core 128 words",
+  "core 128 words (90-120)"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
  "verify": {
-  "checked": 5,
-  "agreed": 5,
+  "checked": 1,
+  "agreed": 1,
   "disputed": 0,
   "card_wrong": 0,
   "verifier_wrong": 0,
@@ -57,174 +52,164 @@
   "flags": 0
  },
  "dupes": [],
+ "retagged": [],
+ "dropped_publish": [],
  "vision": [
   {
-   "title": "Law of Conservation of Linear Momentum",
-   "key": "kit/4fd5a8e3d44cbfc8.webp",
+   "title": "Binary Stars in the Centre-of-Mass Frame",
+   "key": "kit/310094e458390cd3.webp",
+   "pass": false,
+   "why": "Force labels F_g overlap near the centre of mass point.",
+   "round": 1
+  },
+  {
+   "title": "Binary Stars in the Centre-of-Mass Frame",
+   "key": "kit/d3fcfdd096e2364b.webp",
    "pass": true,
-   "why": "Accurately depicts momentum conservation before and after explosion with clear labels and correct physics.",
-   "round": 1
-  },
-  {
-   "title": "Component-wise Momentum Conservation",
-   "key": "kit/bd040ab6d9f06365.webp",
-   "pass": false,
-   "why": "Diagram shows 2D collision equations, but card example and text focus on single-particle wall bounce.",
-   "round": 1
-  },
-  {
-   "title": "The Centre-of-Mass (CM) Frame of Reference",
-   "key": "kit/cbabcd7824316f9f.webp",
-   "pass": false,
-   "why": "Text boxes have broken/truncated sentences and poor phrasing which fails the text-flow criteria.",
-   "round": 1
-  },
-  {
-   "title": "The Centre-of-Mass (CM) Frame of Reference",
-   "key": "kit/14958682934877c3.webp",
-   "pass": false,
-   "why": "Diagram shows collision angles instead of CM frame binary star example.",
-   "round": 3
+   "why": "Accurately shows binary stars of equal mass orbiting CM with correct forces, radius, and velocities.",
+   "round": 2
   }
  ],
+ "first_pass": {
+  "cards": 1,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 0
+ },
  "text_cap": {
   "cap": 0.05,
   "text_before": 0,
-  "sent_to_respec": 1
+  "sent_to_respec": 0
  },
- "figure_unresolved": [
-  "Component-wise Momentum Conservation",
-  "The Centre-of-Mass (CM) Frame of Reference"
- ],
- "concept_figures": 2,
+ "figure_unresolved": [],
+ "concept_figures": 0,
  "import": {
-  "checked": 3,
-  "imported": 3,
-  "added": 3,
+  "checked": 1,
+  "imported": 1,
+  "added": 1,
   "updated": 0,
   "failures": []
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-phy11-soparm-v3-069",
+   "id": "wc-phy11-soparm-v3-079",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
-   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
-   "title": "Law of Conservation of Linear Momentum",
-   "gist": "If the net external force on a system is zero, the total linear momentum remains constant and the CM moves uniformly.",
-   "core": "Newton's second law for a system states that the net external force Fext equals the rate of change of total momentum dP/dt. If Fext is zero, then dP/dt is zero, meaning the total momentum P is a constant vector. Since P = MV and M is constant, the velocity of the centre of mass V must also be constant. This implies the centre of mass will either remain at rest or continue to move in a straight line at a constant speed, even if internal forces cause individual particles to accelerate or collide. This conservation is fundamental and independent of the nature of internal forces. It fails if an unbalanced external force acts on the system.",
-   "formula": "\\vec{F}_{ext} = 0 \\implies \\vec{P} = \\text{constant}",
-   "example": "A 10 kg shell is moving at 20 m/s when it explodes into two 5 kg fragments. Since the explosion involves internal forces, the CM continues to move at 20 m/s. If one fragment stops (0 m/s), the other must have p = P(total) = 10 × 20 = 200 kg m/s. So v = 200/5 = 40 m/s. Check: 5(0) + 5(40) = 200 kg m/s.",
-   "shortcut": "If Fext = 0, initial M Vcm = final M Vcm. Internal changes never affect the CM velocity.",
-   "insight": "The 'ghost' of the original object continues its path as the CM, even if the object itself has shattered into pieces.",
-   "trap": "Thinking internal forces like explosions or magnetic attraction can change the total momentum of the system.",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s11",
+   "title": "Binary Stars in the Centre-of-Mass Frame",
+   "gist": "In the CM frame, two stars of equal mass revolve in circular orbits around their common centre of mass, staying diametrically opposite.",
+   "core": "In a binary star system with no external forces, the centre of mass (CM) moves at a constant velocity. To simplify the motion, we switch to the CM frame where the CM is at rest. For two stars of equal mass, the CM lies exactly at the midpoint of the line joining them. Because they are at equal distances from the CM, the gravitational attraction provides the necessary centripetal force for both to move in circles. As the stars move, they must remain diametrically opposite to keep the CM stationary at the center of their orbits. The laboratory frame trajectory is a superposition of this circular motion and the uniform linear motion of the CM. This approach works for any isolated two-body system.",
+   "formula": "\\vec{r}_1 = -\\vec{r}_2 \\text{ (for } m_1 = m_2)",
+   "example": "Two stars, each of mass M, are separated by distance D. The CM is at D/2 from each star. In the CM frame, each star moves in a circle of radius R = D/2. The gravitational force F = GM²/D² acts as the centripetal force Mv²/R. So Mv²/(D/2) = GM²/D², which gives v = √(GM/2D). Both stars move with this same speed v in opposite directions.\nCheck: v has units of m/s.",
+   "shortcut": "In the CM frame of an isolated system, the total linear momentum is always zero: m₁v₁ + m₂v₂ = 0.",
+   "insight": "A binary system is like a celestial see-saw; for the balance point to stay still, both sides must move in perfect synchrony relative to that point.",
+   "trap": "Assuming both stars move in the same circle if their masses are unequal; the lighter star actually moves in a larger orbit.",
    "ncert": "NCERT Physics XI, 6.4 Linear Momentum of a System of Particles",
    "figure": {
-    "key": "kit/4fd5a8e3d44cbfc8.webp",
+    "key": "kit/d3fcfdd096e2364b.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-phy11-soparm-v3-070",
-   "exams": [
-    "JEE",
-    "NEET"
-   ],
-   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
-   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
-   "title": "Component-wise Momentum Conservation",
-   "gist": "Total linear momentum is conserved along any specific axis (x, y, or z) where the net external force component is zero.",
-   "core": "The vector equation for momentum conservation, P = constant, is equivalent to three independent scalar equations: Px = c₁, Py = c₂, and Pz = c₃. This means that even if a net external force acts along the y-axis (like gravity), momentum can still be conserved along the x-axis if there is no horizontal external force. This is particularly useful in projectile motion or collisions on a floor where vertical impulses exist but horizontal ones do not. The conservation holds for each direction independently. This allows solving complex 2D and 3D problems by breaking them into simpler 1D components. It applies only to inertial frames.",
-   "formula": "(F_{ext})_x = 0 \\implies P_x = \\text{constant}",
-   "example": "A 2 kg ball moving at 5 m/s along x hits a wall and bounces back. If there is no friction, the y-component of momentum is conserved (Py = 0). If it strikes at 30° to the normal, py = 2 × 5 × sin(30°) = 5 kg m/s before and after. Only px changes due to the normal force. Check: Units of p are kg m/s.",
-   "shortcut": "Check each axis separately. If an axis has no external force, use m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ for that direction only.",
-   "insight": "Momentum is like a vector bank account with three separate currencies; spending in 'y' doesn't deplete your 'x' balance.",
-   "trap": "Assuming momentum is conserved in all directions just because it is conserved in one.",
-   "ncert": "NCERT Physics XI, 6.4 Linear Momentum of a System of Particles",
-   "figure": {
-    "key": "kit/74d1c0bf2b2dd5c9.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-phy11-soparm-v3-071",
-   "exams": [
-    "JEE",
-    "NEET"
-   ],
-   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
-   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
-   "title": "The Centre-of-Mass (CM) Frame of Reference",
-   "gist": "In the CM frame, the total linear momentum is always zero, and particles move in a balanced, 'back-to-back' manner.",
-   "core": "The CM frame is a coordinate system moving with the velocity of the centre of mass. In this frame, the velocity of the centre of mass V' is zero by definition. Since P = MV, the total linear momentum in this frame is always zero (P' = 0). This simplifies the analysis of collisions and decays because the particles must always move such that their individual momenta cancel out. For a binary star system with no external force, the CM moves uniformly in the lab frame. In the CM frame, however, the stars simply revolve in circles around a fixed point. This frame is often non-inertial if the CM is accelerating due to external forces.",
-   "formula": "\\vec{P}_{CM\\,frame} = 0",
-   "example": "Two stars of mass m and 2m are 3×10⁶ m apart. In the CM frame, the CM is at the origin. Since m₁r₁ = m₂r₂, the star m is at r₁ = 2×10⁶ m and star 2m is at r₂ = 1×10⁶ m from the CM. Their momenta are always p and -p. Check: m(2×10⁶) = 2m(1×10⁶).",
-   "shortcut": "In the CM frame, m₁v₁ + m₂v₂ = 0, so the particles always move in opposite directions with speeds inversely proportional to their masses.",
-   "insight": "Viewing a collision in the CM frame is like watching a perfectly choreographed dance where the 'balance' point never moves.",
-   "trap": "Forgetting to add the CM velocity when converting results back to the Laboratory frame.",
-   "ncert": "NCERT Physics XI, 6.4 Linear Momentum of a System of Particles",
-   "figure": {
-    "key": "kit/14958682934877c3.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "circle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "circle",
+     "plane": "horizontal",
+     "string": false,
+     "bodies": [
+      {
+       "id": "S1",
+       "at_deg": 0,
+       "label": "M"
+      },
+      {
+       "id": "S2",
+       "at_deg": 180,
+       "label": "M"
+      }
+     ],
+     "forces": [
+      {
+       "on": "S1",
+       "dir": "centre",
+       "label": "F",
+       "kind": "force"
+      },
+      {
+       "on": "S1",
+       "dir": "tangent",
+       "label": "v",
+       "kind": "velocity"
+      },
+      {
+       "on": "S2",
+       "dir": "centre",
+       "label": "F",
+       "kind": "force"
+      },
+      {
+       "on": "S2",
+       "dir": "tangent_back",
+       "label": "v",
+       "kind": "velocity"
+      }
+     ],
+     "radius_label": "D/2"
+    }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-phy11-soparm-v3-069": {
-   "family": "collision",
-   "before": [
+  "wc-phy11-soparm-v3-079": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
     {
-     "label": "M",
-     "v": "V",
-     "dir": "right",
-     "size": 1.5
-    }
-   ],
-   "after": [
-    {
-     "label": "m_1",
-     "v": "v_1",
-     "dir": "right",
-     "size": 0.7
+     "id": "S1",
+     "at_deg": 0,
+     "label": "M"
     },
     {
-     "label": "m_2",
-     "v": "v_2",
-     "dir": "right",
-     "size": 0.8
+     "id": "S2",
+     "at_deg": 180,
+     "label": "M"
     }
    ],
-   "stuck": false
-  },
-  "wc-phy11-soparm-v3-070": {
-   "family": "flow",
-   "steps": [
-    "Component-wise Momentum Conservation",
-    "(Fₑₓₜ)ₓ = 0 ⇒ Pₓ = constant",
-    "applies only to inertial frames",
-    "Check: Units of p are kg m/s"
-   ]
-  },
-  "wc-phy11-soparm-v3-071": {
-   "family": "collision2d",
-   "theta1": 180,
-   "theta2": 0
+   "forces": [
+    {
+     "on": "S1",
+     "dir": "centre",
+     "label": "F",
+     "kind": "force"
+    },
+    {
+     "on": "S1",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "S2",
+     "dir": "centre",
+     "label": "F",
+     "kind": "force"
+    },
+    {
+     "on": "S2",
+     "dir": "tangent_back",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "D/2"
   }
  }
 }

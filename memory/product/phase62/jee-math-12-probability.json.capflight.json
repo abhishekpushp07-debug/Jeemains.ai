@@ -1,0 +1,1198 @@
+{
+"specs": {
+"Conditional probability: Information about one event occurring affects the probability of another event.": {
+"family": "ptree",
+"first": [
+[
+"F",
+0.6
+],
+[
+"F'",
+0.4
+]
+],
+"second": [
+[
+[
+"E",
+0.2
+],
+[
+"E'",
+0.8
+]
+],
+[
+[
+"E",
+0.5
+],
+[
+"E'",
+0.5
+]
+]
+],
+"event": "E",
+"caption": "Conditional probability of E given F"
+},
+"Information about event F reduces the sample space S to the subset F.": {
+"family": "venn",
+"a_title": "F",
+"b_title": "E",
+"a": "Subset F",
+"both": "E ∩ F",
+"b": "E \\ F",
+"caption": "Sample space reduced to subset F"
+},
+"Property 2: P((A ∪ B)|F) = P(A|F) + P(B|F) - P((A ∩ B)|F) for any events A, B.": {
+"family": "venn2",
+"op": "union",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Probability of A or B given event F"
+},
+"Proof step for Property 2: Use distributive law (A ∪ B) ∩ F = (A ∩ F) ∪ (B ∩ F).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 35,
+"nB": 20,
+"nAB": 15,
+"nU": 50,
+"caption": "Distributive law (A ∪ B) ∩ F"
+},
+"For disjoint events A and B, P((A ∪ B)|F) simplifies to P(A|F) + P(B|F).": {
+"family": "venn2",
+"op": "union",
+"nA": 15,
+"nB": 15,
+"nAB": 0,
+"nU": 50,
+"caption": "Disjoint events A and B given F"
+},
+"Relative frequency interpretation: P(E|F) is the limit of successful trials within the F-subset.": {
+"family": "stats",
+"data": [
+0.55,
+0.48,
+0.52,
+0.49,
+0.5
+],
+"caption": "Relative frequency convergence to P(E|F)"
+},
+"Formula: P(E ∩ F) = P(F) P(E|F), derived from the conditional probability definition.": {
+"family": "ptree",
+"first": [
+[
+"F",
+0.7
+],
+[
+"F'",
+0.3
+]
+],
+"second": [
+[
+[
+"E",
+0.4
+],
+[
+"E'",
+0.6
+]
+],
+[
+[
+"E",
+0.1
+],
+[
+"E'",
+0.9
+]
+]
+],
+"event": "E",
+"caption": "P(E ∩ F) as path P(F)P(E|F)"
+},
+"Symmetry: P(E ∩ F) = P(E) P(F|E), allowing choice of order in sequential events.": {
+"family": "ptree",
+"first": [
+[
+"E",
+0.4
+],
+[
+"E'",
+0.6
+]
+],
+"second": [
+[
+[
+"F",
+0.7
+],
+[
+"F'",
+0.3
+]
+],
+[
+[
+"F",
+0.2
+],
+[
+"F'",
+0.8
+]
+]
+],
+"event": "F",
+"caption": "Sequential order symmetry for P(E ∩ F)"
+},
+"Urn problems: Drawing 'without replacement' implies conditional probabilities change at each step.": {
+"family": "ptree",
+"first": [
+[
+"R",
+0.3
+],
+[
+"B",
+0.7
+]
+],
+"second": [
+[
+[
+"R",
+0.22
+],
+[
+"B",
+0.78
+]
+],
+[
+[
+"R",
+0.33
+],
+[
+"B",
+0.67
+]
+]
+],
+"event": "R",
+"caption": "Urn draw without replacement"
+},
+"Definition: Events E and F are independent if P(E|F) = P(E).": {
+"family": "ptree",
+"first": [
+[
+"F",
+0.8
+],
+[
+"F'",
+0.2
+]
+],
+"second": [
+[
+[
+"E",
+0.3
+],
+[
+"E'",
+0.7
+]
+],
+[
+[
+"E",
+0.3
+],
+[
+"E'",
+0.7
+]
+]
+],
+"event": "E",
+"caption": "Independent events: P(E|F) = P(E)"
+},
+"Distinction: 'Independent' concerns probability values; 'Mutually Exclusive' concerns set intersection (empty set).": {
+"family": "venn",
+"a_title": "E",
+"b_title": "F",
+"a": "E",
+"both": "",
+"b": "F",
+"caption": "Mutually exclusive vs Independent"
+},
+"At least one occurs: P(A ∪ B) for independent events is 1 - P(A') P(B').": {
+"family": "ptree",
+"first": [
+[
+"A",
+0.6
+],
+[
+"A'",
+0.4
+]
+],
+"second": [
+[
+[
+"B",
+0.4
+],
+[
+"B'",
+0.6
+]
+],
+[
+[
+"B",
+0.4
+],
+[
+"B'",
+0.6
+]
+]
+],
+"event": "B",
+"caption": "P(A ∪ B) = 1 - P(A')P(B')"
+},
+"Bayes' Theorem goal: Finding 'reverse probability' (probability of a cause given an observed effect).": {
+"family": "ptree",
+"first": [
+[
+"C1",
+0.3
+],
+[
+"C2",
+0.7
+]
+],
+"second": [
+[
+[
+"E",
+0.9
+],
+[
+"E'",
+0.1
+]
+],
+[
+[
+"E",
+0.2
+],
+[
+"E'",
+0.8
+]
+]
+],
+"event": "E",
+"caption": "Bayes' Theorem: Cause probability from effect"
+},
+"Partition requirement: The union of all partition events E1 ∪ E2 ∪ ... ∪ En must equal S.": {
+"family": "venn",
+"a_title": "E1",
+"b_title": "E2",
+"a": "E1",
+"both": "",
+"b": "E2",
+"caption": "Union of partition events is S"
+},
+"Theorem of Total Probability: P(A) = Σ P(Ej) P(A|Ej) for partition {Ej}.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.4
+],
+[
+"E2",
+0.6
+]
+],
+"second": [
+[
+[
+"A",
+0.3
+],
+[
+"A'",
+0.7
+]
+],
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+]
+],
+"event": "A",
+"caption": "Theorem of Total Probability branches"
+},
+"Step: Subsets (A ∩ Ei) and (A ∩ Ej) are disjoint for i ≠ j.": {
+"family": "venn",
+"a_title": "A ∩ E1",
+"b_title": "A ∩ E2",
+"a": "Part 1",
+"both": "",
+"b": "Part 2",
+"caption": "Disjoint components of A"
+},
+"Step: Apply multiplication rule: P(A ∩ Ei) = P(Ei) P(A|Ei).": {
+"family": "ptree",
+"first": [
+[
+"Ei",
+0.4
+]
+],
+"second": [
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+]
+],
+"event": "A",
+"caption": "Path probability: P(Ei)P(A|Ei)"
+},
+"Bayes' Denominator: Represents the overall probability P(A) of the evidence occurring at all.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.5
+],
+[
+"E2",
+0.5
+]
+],
+"second": [
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+],
+[
+[
+"A",
+0.4
+],
+[
+"A'",
+0.6
+]
+]
+],
+"event": "A",
+"caption": "Bayes Denominator: Total probability of A"
+},
+"Comparison trick: To compare P(E1|A) and P(E2|A), only compare their numerators.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.5
+],
+[
+"E2",
+0.5
+]
+],
+"second": [
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+],
+[
+[
+"A",
+0.4
+],
+[
+"A'",
+0.6
+]
+]
+],
+"event": "A",
+"caption": "Comparing path numerators for causes"
+},
+"Visualizing Total Probability: Tree branches summing to the total chance of event A.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.3
+],
+[
+"E2",
+0.3
+],
+[
+"E3",
+0.4
+]
+],
+"second": [
+[
+[
+"A",
+0.1
+]
+],
+[
+[
+"A",
+0.5
+]
+],
+[
+[
+"A",
+0.9
+]
+]
+],
+"event": "A",
+"caption": "Total probability tree branches"
+},
+"P(E|F) for equally likely outcomes is the number of elements in E∩F divided by n(F).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 30,
+"nB": 20,
+"nAB": 10,
+"nU": 100,
+"caption": "P(E|F) as ratio of intersection to given set size"
+},
+"Mathematical definition: P(E|F) = P(E ∩ F) / P(F), given P(F) is non-zero.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 40,
+"nB": 30,
+"nAB": 10,
+"nU": 100,
+"caption": "Definition of conditional probability P(E|F)"
+},
+"Property 3: P(E'|F) = 1 - P(E|F), relating an event's complement to its conditional probability.": {
+"family": "ptree",
+"first": [
+[
+"F",
+1.0
+]
+],
+"second": [
+[
+[
+"E",
+0.3
+],
+[
+"E'",
+0.7
+]
+]
+],
+"caption": "Conditional probability of a complement: P(E'|F)"
+},
+"Range of conditional probability: 0 ≤ P(E|F) ≤ 1 for any valid condition F.": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"[]"
+]
+],
+"inequality": "0 ≤ P(E|F) ≤ 1",
+"caption": "Range of conditional probability values"
+},
+"If E and F are disjoint, the conditional probability P(E|F) is always 0.": {
+"family": "venn2",
+"nA": 30,
+"nB": 40,
+"nAB": 0,
+"nU": 100,
+"op": "intersection",
+"caption": "Conditional probability of disjoint events is 0"
+},
+"Logic: P(E|F) measures the relative size of E ∩ F within the set F.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 20,
+"nB": 50,
+"nAB": 10,
+"nU": 100,
+"caption": "P(E|F) measures the relative size of E∩F within F"
+},
+"Multiplication rule: P(E ∩ F) represents the probability of simultaneous occurrence of E and F.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 40,
+"nB": 30,
+"nAB": 12,
+"nU": 100,
+"caption": "Simultaneous occurrence of E and F"
+},
+"Product Rule: E and F are independent if and only if P(E ∩ F) = P(E) P(F).": {
+"family": "venn2",
+"nA": 50,
+"nB": 20,
+"nAB": 10,
+"nU": 100,
+"op": "intersection",
+"caption": "Independent events: P(E∩F) = P(E)P(F)"
+},
+"Dependence: If P(E ∩ F) ≠ P(E) P(F), the events are said to be dependent.": {
+"family": "venn2",
+"nA": 50,
+"nB": 20,
+"nAB": 5,
+"nU": 100,
+"op": "intersection",
+"caption": "Dependent events: P(E∩F) ≠ P(E)P(F)"
+},
+"Mutually exclusive events with non-zero probability can never be independent.": {
+"family": "venn2",
+"nA": 30,
+"nB": 40,
+"nAB": 0,
+"nU": 100,
+"caption": "Mutually exclusive events are never independent"
+},
+"Theorem: If E and F are independent, then E and F' (complement) are also independent.": {
+"family": "venn2",
+"nA": 50,
+"nB": 80,
+"nAB": 40,
+"nU": 100,
+"op": "intersection",
+"caption": "Independence of E and F' given E and F independent"
+},
+"Proof step: P(E ∩ F') = P(E) - P(E ∩ F) = P(E) - P(E)P(F).": {
+"family": "venn2",
+"op": "difference",
+"nA": 50,
+"nB": 20,
+"nAB": 10,
+"nU": 100,
+"caption": "Decomposition: P(E ∩ F') = P(E) - P(E ∩ F)"
+},
+"Coin example: Tossing coins sequentially results in independent events for each toss.": {
+"family": "ptree",
+"first": [
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+],
+"second": [
+[
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+],
+[
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+]
+],
+"caption": "Independent sequential coin tosses"
+},
+"Non-zero probability: Every event in the partition must satisfy P(Ei) > 0.": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"(]"
+]
+],
+"inequality": "P(Eᵢ) > 0",
+"caption": "Requirement for non-zero partition probabilities"
+},
+"Simple partition: Any event E and its complement E' always form a partition.": {
+"family": "venn2",
+"op": "complement",
+"nA": 40,
+"nU": 100,
+"caption": "Event E and its complement E' as a partition"
+},
+"Compound partition: {E ∩ F', E ∩ F, E' ∩ F, E' ∩ F'} forms a partition of S.": {
+"family": "venn2",
+"op": "union",
+"nA": 50,
+"nB": 50,
+"nAB": 0,
+"nU": 100,
+"caption": "Compound partition formed by two events"
+},
+"Proof step: Decompose A using the sample space partition: A = A ∩ S.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 20,
+"nB": 100,
+"nAB": 20,
+"nU": 100,
+"caption": "Decomposition of A using the sample space S"
+},
+"Bayes' Formula: P(Ei|A) = [P(Ei)P(A|Ei)] / [Σ P(Ej)P(A|Ej)].": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.3
+],
+[
+"E2",
+0.7
+]
+],
+"second": [
+[
+[
+"A",
+0.1
+],
+[
+"A'",
+0.9
+]
+],
+[
+[
+"A",
+0.4
+],
+[
+"A'",
+0.6
+]
+]
+],
+"event": "A",
+"caption": "Bayes' theorem for posterior probability"
+},
+"Identifying event A: The observed outcome (e.g., 'the ball drawn is red').": {
+"family": "tree",
+"root": "Experiment",
+"children": [
+{
+"label": "E",
+"children": [
+"Observed Event A"
+]
+}
+],
+"caption": "Identifying the observed outcome A"
+},
+"Bayes' Numerator: Represents the probability of evidence A occurring through path Ei.": {
+"family": "ptree",
+"first": [
+[
+"Ei",
+0.4
+]
+],
+"second": [
+[
+[
+"A",
+0.2
+]
+]
+],
+"event": "A",
+"caption": "Bayes' numerator: probability of path Ei and A"
+},
+"Likelihood ratio: The ratio P(A|E1)/P(A|E2) shifts the prior belief to the posterior.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.5
+],
+[
+"E2",
+0.5
+]
+],
+"second": [
+[
+[
+"A",
+0.8
+]
+],
+[
+[
+"A",
+0.2
+]
+]
+],
+"caption": "Likelihood ratio shifting prior belief"
+},
+"Total probability as a weighted average of conditionals, weighted by prior probabilities.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.6
+],
+[
+"E2",
+0.4
+]
+],
+"second": [
+[
+[
+"A",
+0.3
+],
+[
+"A'",
+0.7
+]
+],
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+]
+],
+"event": "A"
+},
+"Bayes' terminology: The partition events E1, E2, ..., En are called 'Hypotheses'.": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.5
+],
+[
+"E2",
+0.5
+]
+],
+"second": [
+[
+[
+"A",
+0.7
+],
+[
+"A'",
+0.3
+]
+],
+[
+[
+"A",
+0.4
+],
+[
+"A'",
+0.6
+]
+]
+],
+"event": "A"
+},
+"Terminology: P(Ei|A) is the 'Posteriori' probability (updated after seeing evidence A).": {
+"family": "ptree",
+"first": [
+[
+"E1",
+0.3
+],
+[
+"E2",
+0.7
+]
+],
+"second": [
+[
+[
+"A",
+0.9
+],
+[
+"A'",
+0.1
+]
+],
+[
+[
+"A",
+0.5
+],
+[
+"A'",
+0.5
+]
+]
+],
+"event": "A"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 11,
+"code_ok": 1,
+"judged_ok": 0,
+"ideas": 48,
+"template_coverage_after": 0.0,
+"memo_reused": 44,
+"memo_skipped_failed": 48
+},
+"why": {
+"Sum property: The sum of all posteriori probabilities Σ P(Ei|A) must equal 1.": "Probabilities 0.2, 0.3, 0.5 sum to 1, but bar heights are all equal to 1."
+},
+"figplan": {
+"Probability measures uncertainty of events in a random experiment using an axiomatic or classical approach.": "concept",
+"Conditional probability: Information about one event occurring affects the probability of another event.": "ptree",
+"Information about event F reduces the sample space S to the subset F.": "venn",
+"P(E|F) for equally likely outcomes is the number of elements in E∩F divided by n(F).": "venn2",
+"Mathematical definition: P(E|F) = P(E ∩ F) / P(F), given P(F) is non-zero.": "venn2",
+"Requirement P(F) ≠ 0: Conditional probability is undefined for impossible given events.": "web:https://commons.wikimedia.org/wiki/File:Pairwise_independent.svg",
+"Property 1: The probability of the sample space given any event F is always 1.": "concept",
+"Property 1: The probability of event F occurring given F has already occurred is 1.": "concept",
+"Property 2: P((A ∪ B)|F) = P(A|F) + P(B|F) - P((A ∩ B)|F) for any events A, B.": "venn2",
+"Proof step for Property 2: Use distributive law (A ∪ B) ∩ F = (A ∩ F) ∪ (B ∩ F).": "venn2",
+"For disjoint events A and B, P((A ∪ B)|F) simplifies to P(A|F) + P(B|F).": "venn2",
+"Property 3: P(E'|F) = 1 - P(E|F), relating an event's complement to its conditional probability.": "ptree",
+"Proof step for Property 3: S = E ∪ E' and E, E' are disjoint given F.": "concept",
+"Example sample space: Family with two children S = {(b,b), (g,b), (b,g), (g,g)}.": "concept",
+"Example condition: 'At least one child is a boy' restricts outcomes to {(b,b), (g,b), (b,g)}.": "concept",
+"Example target: 'Both children are boys' within the restricted set F has probability 1/3.": "concept",
+"Range of conditional probability: 0 ≤ P(E|F) ≤ 1 for any valid condition F.": "numline",
+"If E and F are disjoint, the conditional probability P(E|F) is always 0.": "venn2",
+"Identifying the given event: Look for keywords like 'if', 'given that', or 'it is known'.": "concept",
+"Logic: P(E|F) measures the relative size of E ∩ F within the set F.": "venn2",
+"Relative frequency interpretation: P(E|F) is the limit of successful trials within the F-subset.": "stats",
+"Axiomatic consistency: P(.|F) satisfies all Kolmogorov axioms for a probability measure.": "concept",
+"Equivalence: Classical theory n(E)/n(S) matches axiomatic theory for equally likely outcomes.": "concept",
+"Multiplication rule: P(E ∩ F) represents the probability of simultaneous occurrence of E and F.": "venn2",
+"Formula: P(E ∩ F) = P(F) P(E|F), derived from the conditional probability definition.": "ptree",
+"Symmetry: P(E ∩ F) = P(E) P(F|E), allowing choice of order in sequential events.": "ptree",
+"Extension to three events: P(E ∩ F ∩ G) = P(E) P(F|E) P(G|E ∩ F).": "concept",
+"Urn problems: Drawing 'without replacement' implies conditional probabilities change at each step.": "ptree",
+"General rule: P(E1 ∩ ... ∩ En) = P(E1) P(E2|E1) ... P(En|E1 ∩ ... ∩ En-1).": "concept",
+"Definition: Events E and F are independent if P(E|F) = P(E).": "ptree",
+"Independence implies the occurrence of one event does not affect the probability of the other.": "concept",
+"Product Rule: E and F are independent if and only if P(E ∩ F) = P(E) P(F).": "venn2",
+"Dependence: If P(E ∩ F) ≠ P(E) P(F), the events are said to be dependent.": "venn2",
+"Distinction: 'Independent' concerns probability values; 'Mutually Exclusive' concerns set intersection (empty set).": "venn",
+"Mutually exclusive events with non-zero probability can never be independent.": "venn2",
+"Independent experiments: Joint probability is the product of separate probabilities from each experiment.": "concept",
+"Conditions for 3 events to be mutually independent: 3 pairwise and 1 triple-product equality.": "concept",
+"Pairwise independence between (A,B), (B,C), and (A,C) does not guarantee mutual independence.": "web:https://commons.wikimedia.org/wiki/File:Mutually_independent.svg",
+"Theorem: If E and F are independent, then E and F' (complement) are also independent.": "venn2",
+"Proof step: P(E ∩ F') = P(E) - P(E ∩ F) = P(E) - P(E)P(F).": "venn2",
+"Theorem extension: Independence of (E, F) implies independence of (E', F).": "concept",
+"Theorem extension: Independence of (E, F) implies independence of (E', F').": "concept",
+"At least one occurs: P(A ∪ B) for independent events is 1 - P(A') P(B').": "ptree",
+"Dice example: Multiple of 3 (E) and Even (F) are independent on a fair die.": "web:https://commons.wikimedia.org/wiki/File:6sided_dice_%28cropped%29.jpg",
+"Coin example: Tossing coins sequentially results in independent events for each toss.": "ptree",
+"Bayes' Theorem goal: Finding 'reverse probability' (probability of a cause given an observed effect).": "ptree",
+"Partition of sample space S: Events E1, E2, ..., En must be pairwise disjoint.": "concept",
+"Partition requirement: The union of all partition events E1 ∪ E2 ∪ ... ∪ En must equal S.": "venn",
+"Non-zero probability: Every event in the partition must satisfy P(Ei) > 0.": "numline",
+"Simple partition: Any event E and its complement E' always form a partition.": "venn2",
+"Compound partition: {E ∩ F', E ∩ F, E' ∩ F, E' ∩ F'} forms a partition of S.": "venn2",
+"Partition non-uniqueness: A sample space can be partitioned into sets in multiple ways.": "concept",
+"Theorem of Total Probability: P(A) = Σ P(Ej) P(A|Ej) for partition {Ej}.": "ptree",
+"Proof step: Decompose A using the sample space partition: A = A ∩ S.": "venn2",
+"Proof step: Use distributive law: A = (A ∩ E1) ∪ (A ∩ E2) ∪ ... ∪ (A ∩ En).": "concept",
+"Step: Subsets (A ∩ Ei) and (A ∩ Ej) are disjoint for i ≠ j.": "venn",
+"Step: P(A) equals the sum of probabilities P(A ∩ Ei).": "concept",
+"Step: Apply multiplication rule: P(A ∩ Ei) = P(Ei) P(A|Ei).": "ptree",
+"Total probability as a weighted average of conditionals, weighted by prior probabilities.": "ptree",
+"Construction example: Strike (B) and No Strike (B') as a partition of outcomes.": "concept",
+"Total probability calculation: Summing paths 'Strike + Time' and 'No Strike + Time'.": "web:https://commons.wikimedia.org/wiki/File:Law_of_total_probability.png",
+"Bayes' Formula: P(Ei|A) = [P(Ei)P(A|Ei)] / [Σ P(Ej)P(A|Ej)].": "ptree",
+"Bayes' terminology: The partition events E1, E2, ..., En are called 'Hypotheses'.": "ptree",
+"Terminology: P(Ei) is the 'Priori' probability (determined before the experiment).": "web:https://commons.wikimedia.org/wiki/File:Dice.jpg",
+"Terminology: P(Ei|A) is the 'Posteriori' probability (updated after seeing evidence A).": "ptree",
+"'Formula for Causes': Bayes' identifies the likelihood of a specific cause Ei given result A.": "concept",
+"Only one hypothesis can be the true cause because partition events are disjoint.": "concept",
+"Example setup: Drawing a ball from one of two different bags (Hypotheses E1, E2).": "photo:urn",
+"Identifying event A: The observed outcome (e.g., 'the ball drawn is red').": "tree",
+"Bag selection priors: Often P(E1) = P(E2) = 1/2 if chosen at random.": "concept",
+"Conditional probability calculation: Finding P(Red|Bag I) vs P(Red|Bag II) from contents.": "concept",
+"Bayes' Numerator: Represents the probability of evidence A occurring through path Ei.": "ptree",
+"Bayes' Denominator: Represents the overall probability P(A) of the evidence occurring at all.": "ptree",
+"Diagnostic testing: Finding the probability someone has a disease given a positive test.": "concept",
+"Definition: False Positive is the conditional probability P(Test Positive | Healthy).": "concept",
+"Definition: False Negative is the conditional probability P(Test Negative | Diseased).": "concept",
+"Prevalence effect: Low prior P(Disease) makes even accurate tests yield low posterior P(Disease|Pos).": "concept",
+"Manufacturing example: Determining which machine produced a specific defective item.": "concept",
+"Identifying causes: Machines are hypotheses (Ei); defective item is the observed event (A).": "concept",
+"Sum property: The sum of all posteriori probabilities Σ P(Ei|A) must equal 1.": "concept",
+"Comparison trick: To compare P(E1|A) and P(E2|A), only compare their numerators.": "ptree",
+"Likelihood ratio: The ratio P(A|E1)/P(A|E2) shifts the prior belief to the posterior.": "ptree",
+"Limiting case: If A is independent of all Ei, the posterior equals the prior.": "concept",
+"Visualizing Total Probability: Tree branches summing to the total chance of event A.": "ptree",
+"Venn Partition: S divided into vertical strips (Ei) with A as a horizontal slice.": "concept",
+"Truth-telling problem: Hypothesis E1 = 'Speaks Truth', E2 = 'Lies'.": "photo:die",
+"Truth-telling problem: Event A = 'Reports a Six' after throwing a die.": "photo:die",
+"Biased coin problem: Choosing between fair and two-headed coins as hypotheses.": "photo:coin",
+"Biased coin observation: Given 'Heads' is seen, find prob it was the two-headed coin.": "photo:coin",
+"Sequential experiments: The outcome of one stage defines the conditional probabilities for the next.": "concept",
+"Logical flow: Prior knowledge + New Evidence (Experiment) → Updated Posterior knowledge.": "concept",
+"Bayes' theorem was published posthumously in 1763 by John Bayes.": "web:https://commons.wikimedia.org/wiki/File:Bayes_theorem_drugs_example_tree.svg"
+},
+"sp_tried": {
+"Probability measures uncertainty of events in a random experiment using an axiomatic or classical approach.": "b8686be4ed",
+"Requirement P(F) ≠ 0: Conditional probability is undefined for impossible given events.": "b8686be4ed",
+"Property 1: The probability of the sample space given any event F is always 1.": "b8686be4ed",
+"Property 1: The probability of event F occurring given F has already occurred is 1.": "b8686be4ed",
+"Proof step for Property 3: S = E ∪ E' and E, E' are disjoint given F.": "b8686be4ed",
+"Example sample space: Family with two children S = {(b,b), (g,b), (b,g), (g,g)}.": "b8686be4ed",
+"Example condition: 'At least one child is a boy' restricts outcomes to {(b,b), (g,b), (b,g)}.": "b8686be4ed",
+"Example target: 'Both children are boys' within the restricted set F has probability 1/3.": "b8686be4ed",
+"Identifying the given event: Look for keywords like 'if', 'given that', or 'it is known'.": "b8686be4ed",
+"Axiomatic consistency: P(.|F) satisfies all Kolmogorov axioms for a probability measure.": "b8686be4ed",
+"Equivalence: Classical theory n(E)/n(S) matches axiomatic theory for equally likely outcomes.": "b8686be4ed",
+"Extension to three events: P(E ∩ F ∩ G) = P(E) P(F|E) P(G|E ∩ F).": "b8686be4ed",
+"General rule: P(E1 ∩ ... ∩ En) = P(E1) P(E2|E1) ... P(En|E1 ∩ ... ∩ En-1).": "b8686be4ed",
+"Independence implies the occurrence of one event does not affect the probability of the other.": "b8686be4ed",
+"Independent experiments: Joint probability is the product of separate probabilities from each experiment.": "b8686be4ed",
+"Conditions for 3 events to be mutually independent: 3 pairwise and 1 triple-product equality.": "b8686be4ed",
+"Pairwise independence between (A,B), (B,C), and (A,C) does not guarantee mutual independence.": "b8686be4ed",
+"Theorem extension: Independence of (E, F) implies independence of (E', F).": "b8686be4ed",
+"Theorem extension: Independence of (E, F) implies independence of (E', F').": "b8686be4ed",
+"Dice example: Multiple of 3 (E) and Even (F) are independent on a fair die.": "b8686be4ed",
+"Partition of sample space S: Events E1, E2, ..., En must be pairwise disjoint.": "b8686be4ed",
+"Partition non-uniqueness: A sample space can be partitioned into sets in multiple ways.": "b8686be4ed",
+"Proof step: Use distributive law: A = (A ∩ E1) ∪ (A ∩ E2) ∪ ... ∪ (A ∩ En).": "b8686be4ed",
+"Step: P(A) equals the sum of probabilities P(A ∩ Ei).": "b8686be4ed",
+"Construction example: Strike (B) and No Strike (B') as a partition of outcomes.": "b8686be4ed",
+"Total probability calculation: Summing paths 'Strike + Time' and 'No Strike + Time'.": "b8686be4ed",
+"Terminology: P(Ei) is the 'Priori' probability (determined before the experiment).": "b8686be4ed",
+"'Formula for Causes': Bayes' identifies the likelihood of a specific cause Ei given result A.": "b8686be4ed",
+"Only one hypothesis can be the true cause because partition events are disjoint.": "b8686be4ed",
+"Example setup: Drawing a ball from one of two different bags (Hypotheses E1, E2).": "b8686be4ed",
+"Bag selection priors: Often P(E1) = P(E2) = 1/2 if chosen at random.": "b8686be4ed",
+"Conditional probability calculation: Finding P(Red|Bag I) vs P(Red|Bag II) from contents.": "b8686be4ed",
+"Diagnostic testing: Finding the probability someone has a disease given a positive test.": "b8686be4ed",
+"Definition: False Positive is the conditional probability P(Test Positive | Healthy).": "b8686be4ed",
+"Definition: False Negative is the conditional probability P(Test Negative | Diseased).": "b8686be4ed",
+"Prevalence effect: Low prior P(Disease) makes even accurate tests yield low posterior P(Disease|Pos).": "b8686be4ed",
+"Manufacturing example: Determining which machine produced a specific defective item.": "b8686be4ed",
+"Identifying causes: Machines are hypotheses (Ei); defective item is the observed event (A).": "b8686be4ed",
+"Sum property: The sum of all posteriori probabilities Σ P(Ei|A) must equal 1.": "b8686be4ed",
+"Limiting case: If A is independent of all Ei, the posterior equals the prior.": "b8686be4ed",
+"Venn Partition: S divided into vertical strips (Ei) with A as a horizontal slice.": "b8686be4ed",
+"Truth-telling problem: Hypothesis E1 = 'Speaks Truth', E2 = 'Lies'.": "b8686be4ed",
+"Truth-telling problem: Event A = 'Reports a Six' after throwing a die.": "b8686be4ed",
+"Biased coin problem: Choosing between fair and two-headed coins as hypotheses.": "b8686be4ed",
+"Biased coin observation: Given 'Heads' is seen, find prob it was the two-headed coin.": "b8686be4ed",
+"Sequential experiments: The outcome of one stage defines the conditional probabilities for the next.": "b8686be4ed",
+"Logical flow: Prior knowledge + New Evidence (Experiment) → Updated Posterior knowledge.": "b8686be4ed",
+"Bayes' theorem was published posthumously in 1763 by John Bayes.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Probability measures uncertainty of events in a random experiment using an axiomatic or classical approach.": null,
+"Requirement P(F) ≠ 0: Conditional probability is undefined for impossible given events.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Pairwise_independent.svg",
+"licence": "CC0",
+"author": "Gnathan87",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pairwise_independent.svg/330px-Pairwise_independent.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pairwise_independent.svg/960px-Pairwise_independent.svg.png",
+"title": "Independence (probability theory): Pairwise_independent.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Property 1: The probability of the sample space given any event F is always 1.": null,
+"Property 1: The probability of event F occurring given F has already occurred is 1.": null,
+"Proof step for Property 3: S = E ∪ E' and E, E' are disjoint given F.": null,
+"Example sample space: Family with two children S = {(b,b), (g,b), (b,g), (g,g)}.": null,
+"Example condition: 'At least one child is a boy' restricts outcomes to {(b,b), (g,b), (b,g)}.": null,
+"Example target: 'Both children are boys' within the restricted set F has probability 1/3.": null,
+"Identifying the given event: Look for keywords like 'if', 'given that', or 'it is known'.": null,
+"Axiomatic consistency: P(.|F) satisfies all Kolmogorov axioms for a probability measure.": null,
+"Equivalence: Classical theory n(E)/n(S) matches axiomatic theory for equally likely outcomes.": null,
+"Extension to three events: P(E ∩ F ∩ G) = P(E) P(F|E) P(G|E ∩ F).": null,
+"General rule: P(E1 ∩ ... ∩ En) = P(E1) P(E2|E1) ... P(En|E1 ∩ ... ∩ En-1).": null,
+"Independence implies the occurrence of one event does not affect the probability of the other.": null,
+"Independent experiments: Joint probability is the product of separate probabilities from each experiment.": null,
+"Conditions for 3 events to be mutually independent: 3 pairwise and 1 triple-product equality.": null,
+"Pairwise independence between (A,B), (B,C), and (A,C) does not guarantee mutual independence.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Mutually_independent.svg",
+"licence": "CC0",
+"author": "Gnathan87",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Mutually_independent.svg/330px-Mutually_independent.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Mutually_independent.svg/960px-Mutually_independent.svg.png",
+"title": "Independence (probability theory): Mutually_independent.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Theorem extension: Independence of (E, F) implies independence of (E', F).": null,
+"Theorem extension: Independence of (E, F) implies independence of (E', F').": null,
+"Dice example: Multiple of 3 (E) and Even (F) are independent on a fair die.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:6sided_dice_%28cropped%29.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Diacritica",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/6sided_dice_%28cropped%29.jpg/330px-6sided_dice_%28cropped%29.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/1c/6sided_dice_%28cropped%29.jpg",
+"title": "Dice: 6sided_dice_(cropped).jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Partition of sample space S: Events E1, E2, ..., En must be pairwise disjoint.": null,
+"Partition non-uniqueness: A sample space can be partitioned into sets in multiple ways.": null,
+"Proof step: Use distributive law: A = (A ∩ E1) ∪ (A ∩ E2) ∪ ... ∪ (A ∩ En).": null,
+"Step: P(A) equals the sum of probabilities P(A ∩ Ei).": null,
+"Construction example: Strike (B) and No Strike (B') as a partition of outcomes.": null,
+"Total probability calculation: Summing paths 'Strike + Time' and 'No Strike + Time'.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Law_of_total_probability.png",
+"licence": "CC BY 3.0",
+"author": "Southsea6",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Law_of_total_probability.png/330px-Law_of_total_probability.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/82/Law_of_total_probability.png",
+"title": "Law_of_total_probability.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Terminology: P(Ei) is the 'Priori' probability (determined before the experiment).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Dice.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Gaz at English Wikipedia",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dice.jpg/330px-Dice.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Dice.jpg",
+"title": "Probability interpretations: Dice.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"'Formula for Causes': Bayes' identifies the likelihood of a specific cause Ei given result A.": null,
+"Only one hypothesis can be the true cause because partition events are disjoint.": null,
+"Example setup: Drawing a ball from one of two different bags (Hypotheses E1, E2).": null,
+"Identifying event A: The observed outcome (e.g., 'the ball drawn is red').": null,
+"Bag selection priors: Often P(E1) = P(E2) = 1/2 if chosen at random.": null,
+"Conditional probability calculation: Finding P(Red|Bag I) vs P(Red|Bag II) from contents.": null,
+"Diagnostic testing: Finding the probability someone has a disease given a positive test.": null,
+"Definition: False Positive is the conditional probability P(Test Positive | Healthy).": null,
+"Definition: False Negative is the conditional probability P(Test Negative | Diseased).": null,
+"Prevalence effect: Low prior P(Disease) makes even accurate tests yield low posterior P(Disease|Pos).": null,
+"Manufacturing example: Determining which machine produced a specific defective item.": null,
+"Identifying causes: Machines are hypotheses (Ei); defective item is the observed event (A).": null,
+"Sum property: The sum of all posteriori probabilities Σ P(Ei|A) must equal 1.": null,
+"Limiting case: If A is independent of all Ei, the posterior equals the prior.": null,
+"Venn Partition: S divided into vertical strips (Ei) with A as a horizontal slice.": null,
+"Truth-telling problem: Hypothesis E1 = 'Speaks Truth', E2 = 'Lies'.": null,
+"Truth-telling problem: Event A = 'Reports a Six' after throwing a die.": null,
+"Biased coin problem: Choosing between fair and two-headed coins as hypotheses.": null,
+"Biased coin observation: Given 'Heads' is seen, find prob it was the two-headed coin.": null,
+"Sequential experiments: The outcome of one stage defines the conditional probabilities for the next.": null,
+"Logical flow: Prior knowledge + New Evidence (Experiment) → Updated Posterior knowledge.": null,
+"Bayes' theorem was published posthumously in 1763 by John Bayes.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Bayes_theorem_drugs_example_tree.svg",
+"licence": "CC0",
+"author": "Gnathan87",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Bayes_theorem_drugs_example_tree.svg/330px-Bayes_theorem_drugs_example_tree.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Bayes_theorem_drugs_example_tree.svg/960px-Bayes_theorem_drugs_example_tree.svg.png",
+"title": "Bayes_theorem_drugs_example_tree.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+}
+}
+}

@@ -67,7 +67,7 @@ def llm_tagcheck(run, cards: list[dict], secs: dict[str, str], est: float = 0.01
     """The verify step's tag check (root, iteration 90): the chapter's NCERT text by section and every card's idea go to one cheap
     model call; for each card it names the section whose TEXT states the idea, or null when no section does. {index: section|None}."""
     from . import gold as G
-    book = "\n\n".join(f"=== {k} ===\n{v}" for k, v in sorted(secs.items(), key=lambda kv: [int(x) for x in kv[0].split(".")]))
+    book = "\n\n".join(f"=== {k} ===\n{v}" for k, v in sorted(secs.items(), key=lambda kv: [int(x) for x in re.findall(r"\d+", kv[0])]))
     ideas = "\n".join(f"{i}) [{tag_num(c)}] {c.get('title')}: {c.get('gist')}" for i, c in enumerate(cards))
     r = G._json(run.ai("text", "gemini", "gemini-3-flash-preview", "Reply with JSON only.",
                        "NCERT chapter text, by section:\n" + book + "\n\nRevision cards, each '[tagged section] title: gist':\n" + ideas +

@@ -1,0 +1,525 @@
+{
+"specs": {
+"Geometrically, C shifts the graph of the anti-derivative vertically along the y-axis.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": -3,
+"max": 3
+},
+"curves": [
+{
+"fn": "x**3/3 - 1",
+"label": "C = -1"
+},
+{
+"fn": "x**3/3",
+"label": "C = 0"
+},
+{
+"fn": "x**3/3 + 1",
+"label": "C = 1"
+}
+],
+"caption": "Vertical shift of antiderivative curves by constant C"
+},
+"Integral of exponential e^x remains e^x + C due to differentiation properties.": {
+"family": "fplot",
+"f": "exp(x)",
+"x": [
+-2,
+2
+],
+"caption": "Exponential function y = e^x"
+},
+"Special integral: integral(e^x [f(x) + f'(x)] dx) equals e^x f(x) + C.": {
+"family": "fplot",
+"f": [
+"exp(x)*sin(x)",
+"exp(x)*(sin(x) + cos(x))"
+],
+"x": [
+0,
+3.14159
+],
+"caption": "Integrand e^x(f+f') and result e^x f for f(x)=sin(x)"
+},
+"Area function A(x) = integral from a to x of f(t) dt.": {
+"family": "area",
+"f": "x",
+"g": "0",
+"a": 0,
+"b": 2,
+"caption": "Area function A(x) evaluated for f(t)=t from 0 to 2"
+},
+"Definite integral substitution: when x = g(t), update bounds a, b to g^-1(a), g^-1(b).": {
+"family": "numline",
+"intervals": [
+[
+1,
+2,
+"[]"
+]
+],
+"inequality": "1 ≤ t ≤ 2",
+"caption": "Updated integration bounds for t where x = t^2"
+},
+"P2 property: additivity of intervals; integral(a to b) = integral(a to c) + integral(c to b).": {
+"family": "numline",
+"intervals": [
+[
+0,
+2,
+"[]"
+],
+[
+2,
+5,
+"[]"
+]
+],
+"inequality": "0 ≤ x ≤ 2, 2 ≤ x ≤ 5",
+"caption": "Additivity of integration intervals for property P2"
+},
+"Periodic property: integral(0 to nT) f(x) dx = n * integral(0 to T) f(x) dx.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodic function sin(x) integrated over multiple periods"
+},
+"Periodic shift property: integral(a to a+T) f(x) dx = integral(0 to T) f(x) dx.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodic function cos(x) for shift property P(a, a+T)"
+},
+"Symmetry area property: area under f(x) from a to b equals area under f(a+b-x).": {
+"family": "area",
+"f": "x**2",
+"g": "0",
+"a": 0,
+"b": 1,
+"caption": "Area under f(x) on [0, 1] for symmetry property investigation"
+},
+"Piecewise functions: use P2 property to integrate across function definition boundaries.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 1,
+"at": 1,
+"caption": "Piecewise function path for integration across boundaries"
+},
+"Integration as an inverse process: if F'(x) = f(x), then F(x) is the primitive.": {
+"family": "mapping",
+"A": [
+"F(x)",
+"Primitive"
+],
+"B": [
+"f(x)",
+"Integrand"
+],
+"pairs": [
+[
+"F(x)",
+"f(x)"
+]
+]
+},
+"The indefinite integral includes an arbitrary constant C representing a family of curves.": {
+"family": "slopefield",
+"f": "x",
+"x0": 0,
+"y0": 1
+},
+"Logarithmic form: the integral of 1/x is log|x| + C, where n = -1.": {
+"family": "fplot",
+"f": "log(abs(x))",
+"x": [
+-4,
+4
+]
+},
+"Completing the square: transform ax^2 + bx + c into a(x + b/2a)^2 + k.": {
+"family": "fplot",
+"f": "x**2 - 4*x + 5",
+"x": [
+-1,
+5
+]
+},
+"Definite integral notation: integral from a to b of f(x) dx, representing limits.": {
+"family": "area",
+"f": "x",
+"g": "0",
+"a": 1,
+"b": 3
+},
+"Geometric definition: definite integral represents the signed area under a curve.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "y",
+"min": -1,
+"max": 2
+},
+"curves": [
+{
+"fn": "sin(x)",
+"label": "f(x)"
+}
+],
+"shade": {
+"fn": "sin(x)",
+"from": 0,
+"to": 3.14,
+"label": "Area"
+}
+},
+"Requirement: the function f(x) must be continuous on the interval [a, b].": {
+"family": "piecewise",
+"left": "x",
+"right": "x+1",
+"a": 2,
+"at": null
+},
+"Monotonicity check: ensure the substitution function is continuous and monotonic over the interval.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+]
+},
+"P7 even function: integral(-a to a) f(x) dx = 2 * integral(0 to a) f(x) dx.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-2,
+2
+]
+},
+"P7 odd function: integral(-a to a) f(x) dx = 0.": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+]
+},
+"Testing for evenness: f(-x) = f(x) (symmetry about y-axis).": {
+"family": "fplot",
+"f": "x**4",
+"x": [
+-2,
+2
+]
+},
+"Modulus function: split integral at the points where the expression inside | | is zero.": {
+"family": "fplot",
+"f": "abs(x-2)",
+"x": [
+0,
+4
+]
+},
+"Practical calculation: find any anti-derivative F, then calculate F(upper) - F(lower).": {
+"family": "tangent",
+"f": "x**3/3",
+"x0": 1
+},
+"Integral of f(x) is independent of the integration variable (dummy variable x to t).": {
+"family": "fplot",
+"f": "sin(x)",
+"x": [
+0,
+6.28
+]
+},
+"Direct evaluation: once bounds are transformed to the new variable, do not back-substitute x.": {
+"family": "numline",
+"intervals": [
+[
+1,
+4,
+"[]"
+]
+],
+"inequality": "g(a) ≤ t ≤ g(b)"
+},
+"P5 property: integral(0 to 2a) f(x) dx = integral(0 to a) [f(x) + f(2a-x)] dx.": {
+"family": "fplot",
+"f": [
+"x",
+"2-x"
+],
+"x": [
+0,
+1
+]
+},
+"P6 even case: if f(2a-x) = f(x), integral(0 to 2a) = 2 * integral(0 to a).": {
+"family": "fplot",
+"f": "sin(x)",
+"x": [
+0,
+3.14
+]
+},
+"P6 odd case: if f(2a-x) = -f(x), integral(0 to 2a) = 0.": {
+"family": "fplot",
+"f": "cos(x)",
+"x": [
+0,
+3.14
+]
+},
+"Testing for oddness: f(-x) = -f(x) (symmetry about origin).": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-2,
+2
+]
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 15,
+"code_ok": 14,
+"judged_ok": 29,
+"ideas": 92,
+"template_coverage_after": 0.315,
+"memo_reused": 0,
+"second_pass_added": 19,
+"memo_skipped_failed": 0
+},
+"why": {
+"Logarithmic form: the integral of 1/x is log|x| + C, where n = -1.": "Graph represents y = ln|x| but root labeling is incorrect at x = -1, 1.",
+"Integral of 1/(x^2 + a^2) results in (1/a)arctan(x/a) + C.": "Diagram illustrates arctan(x) instead of integral 1/(x^2 + a^2).",
+"Integral of 1/sqrt(a^2 - x^2) is arcsin(x/a) + C.": "Diagram illustrates arcsin(x) instead of integral 1/sqrt(a^2 - x^2).",
+"Integrating inverse trig functions: always use '1' as the second function for Parts.": "Diagram illustrates arctan(x) instead of integration by parts setup.",
+"ILATE rule: choose 'u' in order of Inverse-trig, Log, Algebraic, Trig, Exponential.": "Shows mapping/bijection instead of ILATE rule hierarchy.",
+"Integral of sqrt(a^2 - x^2) = (x/2)sqrt(a^2-x^2) + (a^2/2)arcsin(x/a).": "Shows inverse sine graph instead of sqrt(a^2 - x^2) integral.",
+"First Fundamental Theorem: derivative of the area function A(x) is the function f(x).": "Shows area under curve instead of First Fundamental Theorem.",
+"Second Fundamental Theorem: integral(f(x) dx) from a to b is F(b) - F(a).": "Shows simple parabola with roots instead of Second Fundamental Theorem.",
+"P6 even case: if f(2a-x) = f(x), integral(0 to 2a) = 2 * integral(0 to a).": "Shows standard cosine curve instead of P6 even symmetry condition.",
+"P6 odd case: if f(2a-x) = -f(x), integral(0 to 2a) = 0.": "Shows standard sine curve instead of P6 odd symmetry condition.",
+"Testing for oddness: f(-x) = -f(x) (symmetry about origin).": "Shows 1/x instead of odd function definition/symmetry.",
+"Greatest Integer Function: split integral at every integer value of the argument.": "Shows jump discontinuity instead of Greatest Integer Function staircase.",
+"Integrals of two functions are additive: integral of (f + g) equals sum of integrals.": "Shows vector addition instead of integral additivity.",
+"Scalar multiplication: constants can be taken outside the integral sign.": "Shows scalar multiplication of vectors, not integrals.",
+"Integral of sin(x) is -cos(x) + C (derivative of cos is -sin).": "Shows graphs unrelated to sin and -cos integrals.",
+"Integral of cos(x) is sin(x) + C (derivative of sin is cos).": "Shows linear and sinusoidal curves unrelated to cos integral.",
+"Integral of sec^2(x) is tan(x) + C, inverse of the tan(x) derivative.": "Shows tangent/secant plots unrelated to sec^2 integral.",
+"Integral of cosec^2(x) is -cot(x) + C, inverse of the cot(x) derivative.": "Shows cosec^2 function unrelated to integral of cosec^2.",
+"Integral of sec(x)tan(x) is sec(x) + C, essential for trigonometric transformations.": "Shows y = 1/cos(x), not sec(x)tan(x) integral concept.",
+"Identify substitution: look for a function whose derivative is also present in the integrand.": "Irrelevant set theory bijection diagram instead of substitution rule.",
+"Linear substitution: integral of f(ax + b) is 1/a times the anti-derivative F(ax + b).": "Shows arbitrary function curves instead of linear substitution scaling.",
+"Substitution for f'(x)/f(x) always results in log|f(x)| + C.": "Shows log(abs(x)) graph instead of f'(x)/f(x) log form.",
+"Integral of 1/sqrt(x^2 - a^2) is log|x + sqrt(x^2 - a^2)| + C.": "Shows absolute value inequality instead of 1/sqrt(x^2 - a^2).",
+"Handling irreducible quadratics where discriminant b^2 - 4ac < 0.": "Shows number line inequality instead of irreducible quadratic concept."
+},
+"figplan": {
+"Integration as an inverse process: if F'(x) = f(x), then F(x) is the primitive.": "mapping",
+"The indefinite integral includes an arbitrary constant C representing a family of curves.": "slopefield",
+"Geometrically, C shifts the graph of the anti-derivative vertically along the y-axis.": "graph",
+"Standard notation: integral symbol, integrand f(x), variable of integration x, and constant C.": "concept",
+"Integrals of two functions are additive: integral of (f + g) equals sum of integrals.": "concept",
+"Scalar multiplication: constants can be taken outside the integral sign.": "concept",
+"Power Rule: integral of x^n is x^(n+1)/(n+1), valid for all n not equal to -1.": "concept",
+"The integral of a constant 1 with respect to x is x + C.": "concept",
+"Integral of exponential e^x remains e^x + C due to differentiation properties.": "fplot",
+"Integral of sin(x) is -cos(x) + C (derivative of cos is -sin).": "concept",
+"Integral of cos(x) is sin(x) + C (derivative of sin is cos).": "concept",
+"Integral of sec^2(x) is tan(x) + C, inverse of the tan(x) derivative.": "concept",
+"Integral of cosec^2(x) is -cot(x) + C, inverse of the cot(x) derivative.": "concept",
+"Integral of sec(x)tan(x) is sec(x) + C, essential for trigonometric transformations.": "concept",
+"Integral of cosec(x)cot(x) is -cosec(x) + C.": "concept",
+"Logarithmic form: the integral of 1/x is log|x| + C, where n = -1.": "fplot",
+"Integral of a^x is a^x / log(a) + C for positive base a.": "concept",
+"Method of Substitution: transform variables using x = g(t) to simplify the integrand.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53970/index.cnxml",
+"Differential relation in substitution: dx = g'(t)dt must be correctly substituted into the integral.": "concept",
+"Identify substitution: look for a function whose derivative is also present in the integrand.": "concept",
+"Linear substitution: integral of f(ax + b) is 1/a times the anti-derivative F(ax + b).": "concept",
+"Integral of tan(x) is log|sec(x)| + C, derived using cos(x) substitution.": "concept",
+"Integral of cot(x) is log|sin(x)| + C, derived using sin(x) substitution.": "concept",
+"Integral of sec(x) is log|sec(x) + tan(x)| + C via strategic trig multiplication.": "concept",
+"Integral of cosec(x) is log|cosec(x) - cot(x)| + C.": "concept",
+"Substitution for f'(x)/f(x) always results in log|f(x)| + C.": "concept",
+"Using trigonometric identities like sin^2(x) = (1-cos(2x))/2 to enable standard integration.": "concept",
+"Integral of 1/(x^2 - a^2) is 1/(2a) log|(x-a)/(x+a)| + C.": "concept",
+"Integral of 1/(a^2 - x^2) is 1/(2a) log|(a+x)/(a-x)| + C.": "concept",
+"Integral of 1/(x^2 + a^2) results in (1/a)arctan(x/a) + C.": "concept",
+"Integral of 1/sqrt(x^2 - a^2) is log|x + sqrt(x^2 - a^2)| + C.": "concept",
+"Integral of 1/sqrt(a^2 - x^2) is arcsin(x/a) + C.": "concept",
+"Integral of 1/sqrt(x^2 + a^2) is log|x + sqrt(x^2 + a^2)| + C.": "concept",
+"Completing the square: transform ax^2 + bx + c into a(x + b/2a)^2 + k.": "fplot",
+"Linear/Quadratic form: write numerator as A(d/dx of denominator) + B.": "concept",
+"Linear/sqrt(Quadratic) form: same numerator decomposition to split into log and root forms.": "concept",
+"Rational function P(x)/Q(x): use long division if degree(P) >= degree(Q) (improper).": "concept",
+"Partial Fractions for distinct linear factors: A/(x-a) + B/(x-b).": "concept",
+"Partial Fractions for repeated linear factors: A/(x-a) + B/(x-a)^2.": "concept",
+"Partial Fractions for irreducible quadratic factors: (Ax+B)/(x^2 + bx + c).": "concept",
+"Coefficient comparison method: equate powers of x on both sides to solve for constants.": "concept",
+"Substitution method (Heaviside): set x to the root values to solve for A, B.": "concept",
+"Handling irreducible quadratics where discriminant b^2 - 4ac < 0.": "concept",
+"Substitution before PF: if integrand contains only x^2, temporarily let t = x^2.": "concept",
+"Partial fraction decomposition for three distinct linear factors: A/L1 + B/L2 + C/L3.": "concept",
+"Strategy: Partial fractions turn products into sums that integrate into log/inverse trig forms.": "concept",
+"Integration by Parts formula: integral(uv dx) = u integral(v dx) - integral(u' integral(v dx) dx).": "concept",
+"ILATE rule: choose 'u' in order of Inverse-trig, Log, Algebraic, Trig, Exponential.": "concept",
+"Integral of log(x): take u = log(x) and v = 1 as the second function.": "concept",
+"Integrating inverse trig functions: always use '1' as the second function for Parts.": "concept",
+"Special integral: integral(e^x [f(x) + f'(x)] dx) equals e^x f(x) + C.": "fplot",
+"Recurring integrals: functions like e^ax sin(bx) require two Parts steps to return to I.": "concept",
+"Integral of sqrt(x^2 - a^2) = (x/2)sqrt(x^2-a^2) - (a^2/2)log|x+sqrt(x^2-a^2)|.": "concept",
+"Integral of sqrt(x^2 + a^2) = (x/2)sqrt(x^2+a^2) + (a^2/2)log|x+sqrt(x^2+a^2)|.": "concept",
+"Integral of sqrt(a^2 - x^2) = (x/2)sqrt(a^2-x^2) + (a^2/2)arcsin(x/a).": "concept",
+"Repeated parts: for x^n f(x), apply parts n times until x^n becomes constant.": "concept",
+"Definite integral notation: integral from a to b of f(x) dx, representing limits.": "area",
+"Uniqueness: definite integral results in a specific number, unlike indefinite integrals.": "concept",
+"Geometric definition: definite integral represents the signed area under a curve.": "graph",
+"Area function A(x) = integral from a to x of f(t) dt.": "area",
+"First Fundamental Theorem: derivative of the area function A(x) is the function f(x).": "concept",
+"Second Fundamental Theorem: integral(f(x) dx) from a to b is F(b) - F(a).": "concept",
+"Practical calculation: find any anti-derivative F, then calculate F(upper) - F(lower).": "tangent",
+"Integral of f(x) is independent of the integration variable (dummy variable x to t).": "fplot",
+"Requirement: the function f(x) must be continuous on the interval [a, b].": "piecewise",
+"Definite integral substitution: when x = g(t), update bounds a, b to g^-1(a), g^-1(b).": "numline",
+"Direct evaluation: once bounds are transformed to the new variable, do not back-substitute x.": "numline",
+"Monotonicity check: ensure the substitution function is continuous and monotonic over the interval.": "extrema",
+"P0 property: variable of integration is dummy; changing x to t doesn't change value.": "concept",
+"P1 property: swapping limits a and b changes the sign of the integral.": "concept",
+"Zero limit: integral from a to a of any function is zero.": "concept",
+"P2 property: additivity of intervals; integral(a to b) = integral(a to c) + integral(c to b).": "numline",
+"P3 property: integral(a to b) f(x) dx = integral(a to b) f(a+b-x) dx.": "concept",
+"P4 King's Property: integral(0 to a) f(x) dx = integral(0 to a) f(a-x) dx.": "concept",
+"P5 property: integral(0 to 2a) f(x) dx = integral(0 to a) [f(x) + f(2a-x)] dx.": "fplot",
+"P6 even case: if f(2a-x) = f(x), integral(0 to 2a) = 2 * integral(0 to a).": "fplot",
+"P6 odd case: if f(2a-x) = -f(x), integral(0 to 2a) = 0.": "fplot",
+"P7 even function: integral(-a to a) f(x) dx = 2 * integral(0 to a) f(x) dx.": "fplot",
+"P7 odd function: integral(-a to a) f(x) dx = 0.": "fplot",
+"Testing for evenness: f(-x) = f(x) (symmetry about y-axis).": "fplot",
+"Testing for oddness: f(-x) = -f(x) (symmetry about origin).": "fplot",
+"King's property application: use to eliminate 'x' in integrands like x sin(x).": "concept",
+"Queen's property application: reducing limits from (0 to pi) to (0 to pi/2).": "concept",
+"Periodic property: integral(0 to nT) f(x) dx = n * integral(0 to T) f(x) dx.": "trigplot",
+"Periodic shift property: integral(a to a+T) f(x) dx = integral(0 to T) f(x) dx.": "trigplot",
+"Leibniz Rule: differentiating an integral where limits are functions of x.": "concept",
+"Modulus function: split integral at the points where the expression inside | | is zero.": "fplot",
+"Greatest Integer Function: split integral at every integer value of the argument.": "concept",
+"Standard JEE result: integral(0 to pi/2) log(sin x) dx = - (pi/2) log 2.": "concept",
+"Symmetry area property: area under f(x) from a to b equals area under f(a+b-x).": "area",
+"Mixed splitting: evaluating integral(-a to a) of (odd + even) by parts.": "concept",
+"Piecewise functions: use P2 property to integrate across function definition boundaries.": "piecewise"
+},
+"sp_tried": {
+"Standard notation: integral symbol, integrand f(x), variable of integration x, and constant C.": "b8686be4ed",
+"Integrals of two functions are additive: integral of (f + g) equals sum of integrals.": "b8686be4ed",
+"Scalar multiplication: constants can be taken outside the integral sign.": "b8686be4ed",
+"Power Rule: integral of x^n is x^(n+1)/(n+1), valid for all n not equal to -1.": "b8686be4ed",
+"The integral of a constant 1 with respect to x is x + C.": "b8686be4ed",
+"Integral of sin(x) is -cos(x) + C (derivative of cos is -sin).": "b8686be4ed",
+"Integral of cos(x) is sin(x) + C (derivative of sin is cos).": "b8686be4ed",
+"Integral of sec^2(x) is tan(x) + C, inverse of the tan(x) derivative.": "b8686be4ed",
+"Integral of cosec^2(x) is -cot(x) + C, inverse of the cot(x) derivative.": "b8686be4ed",
+"Integral of sec(x)tan(x) is sec(x) + C, essential for trigonometric transformations.": "b8686be4ed",
+"Integral of cosec(x)cot(x) is -cosec(x) + C.": "b8686be4ed",
+"Integral of a^x is a^x / log(a) + C for positive base a.": "b8686be4ed",
+"Method of Substitution: transform variables using x = g(t) to simplify the integrand.": "b8686be4ed",
+"Differential relation in substitution: dx = g'(t)dt must be correctly substituted into the integral.": "b8686be4ed",
+"Identify substitution: look for a function whose derivative is also present in the integrand.": "b8686be4ed",
+"Linear substitution: integral of f(ax + b) is 1/a times the anti-derivative F(ax + b).": "b8686be4ed",
+"Integral of tan(x) is log|sec(x)| + C, derived using cos(x) substitution.": "b8686be4ed",
+"Integral of cot(x) is log|sin(x)| + C, derived using sin(x) substitution.": "b8686be4ed",
+"Integral of sec(x) is log|sec(x) + tan(x)| + C via strategic trig multiplication.": "b8686be4ed",
+"Integral of cosec(x) is log|cosec(x) - cot(x)| + C.": "b8686be4ed",
+"Substitution for f'(x)/f(x) always results in log|f(x)| + C.": "b8686be4ed",
+"Using trigonometric identities like sin^2(x) = (1-cos(2x))/2 to enable standard integration.": "b8686be4ed",
+"Integral of 1/(x^2 - a^2) is 1/(2a) log|(x-a)/(x+a)| + C.": "b8686be4ed",
+"Integral of 1/(a^2 - x^2) is 1/(2a) log|(a+x)/(a-x)| + C.": "b8686be4ed",
+"Integral of 1/(x^2 + a^2) results in (1/a)arctan(x/a) + C.": "b8686be4ed",
+"Integral of 1/sqrt(x^2 - a^2) is log|x + sqrt(x^2 - a^2)| + C.": "b8686be4ed",
+"Integral of 1/sqrt(a^2 - x^2) is arcsin(x/a) + C.": "b8686be4ed",
+"Integral of 1/sqrt(x^2 + a^2) is log|x + sqrt(x^2 + a^2)| + C.": "b8686be4ed",
+"Linear/Quadratic form: write numerator as A(d/dx of denominator) + B.": "b8686be4ed",
+"Linear/sqrt(Quadratic) form: same numerator decomposition to split into log and root forms.": "b8686be4ed",
+"Rational function P(x)/Q(x): use long division if degree(P) >= degree(Q) (improper).": "b8686be4ed",
+"Partial Fractions for distinct linear factors: A/(x-a) + B/(x-b).": "b8686be4ed",
+"Partial Fractions for repeated linear factors: A/(x-a) + B/(x-a)^2.": "b8686be4ed",
+"Partial Fractions for irreducible quadratic factors: (Ax+B)/(x^2 + bx + c).": "b8686be4ed",
+"Coefficient comparison method: equate powers of x on both sides to solve for constants.": "b8686be4ed",
+"Substitution method (Heaviside): set x to the root values to solve for A, B.": "b8686be4ed",
+"Handling irreducible quadratics where discriminant b^2 - 4ac < 0.": "b8686be4ed",
+"Substitution before PF: if integrand contains only x^2, temporarily let t = x^2.": "b8686be4ed",
+"Partial fraction decomposition for three distinct linear factors: A/L1 + B/L2 + C/L3.": "b8686be4ed",
+"Strategy: Partial fractions turn products into sums that integrate into log/inverse trig forms.": "b8686be4ed",
+"Integration by Parts formula: integral(uv dx) = u integral(v dx) - integral(u' integral(v dx) dx).": "b8686be4ed",
+"ILATE rule: choose 'u' in order of Inverse-trig, Log, Algebraic, Trig, Exponential.": "b8686be4ed",
+"Integral of log(x): take u = log(x) and v = 1 as the second function.": "b8686be4ed",
+"Integrating inverse trig functions: always use '1' as the second function for Parts.": "b8686be4ed",
+"Recurring integrals: functions like e^ax sin(bx) require two Parts steps to return to I.": "b8686be4ed",
+"Integral of sqrt(x^2 - a^2) = (x/2)sqrt(x^2-a^2) - (a^2/2)log|x+sqrt(x^2-a^2)|.": "b8686be4ed",
+"Integral of sqrt(x^2 + a^2) = (x/2)sqrt(x^2+a^2) + (a^2/2)log|x+sqrt(x^2+a^2)|.": "b8686be4ed",
+"Integral of sqrt(a^2 - x^2) = (x/2)sqrt(a^2-x^2) + (a^2/2)arcsin(x/a).": "b8686be4ed",
+"Repeated parts: for x^n f(x), apply parts n times until x^n becomes constant.": "b8686be4ed",
+"Uniqueness: definite integral results in a specific number, unlike indefinite integrals.": "b8686be4ed",
+"First Fundamental Theorem: derivative of the area function A(x) is the function f(x).": "b8686be4ed",
+"Second Fundamental Theorem: integral(f(x) dx) from a to b is F(b) - F(a).": "b8686be4ed",
+"P0 property: variable of integration is dummy; changing x to t doesn't change value.": "b8686be4ed",
+"P1 property: swapping limits a and b changes the sign of the integral.": "b8686be4ed",
+"Zero limit: integral from a to a of any function is zero.": "b8686be4ed",
+"P3 property: integral(a to b) f(x) dx = integral(a to b) f(a+b-x) dx.": "b8686be4ed",
+"P4 King's Property: integral(0 to a) f(x) dx = integral(0 to a) f(a-x) dx.": "b8686be4ed",
+"King's property application: use to eliminate 'x' in integrands like x sin(x).": "b8686be4ed",
+"Queen's property application: reducing limits from (0 to pi) to (0 to pi/2).": "b8686be4ed",
+"Leibniz Rule: differentiating an integral where limits are functions of x.": "b8686be4ed",
+"Greatest Integer Function: split integral at every integer value of the argument.": "b8686be4ed",
+"Standard JEE result: integral(0 to pi/2) log(sin x) dx = - (pi/2) log 2.": "b8686be4ed",
+"Mixed splitting: evaluating integral(-a to a) of (odd + even) by parts.": "b8686be4ed"
+},
+"web": {
+"Standard notation: integral symbol, integrand f(x), variable of integration x, and constant C.": null,
+"Integrals of two functions are additive: integral of (f + g) equals sum of integrals.": null,
+"Scalar multiplication: constants can be taken outside the integral sign.": null,
+"Power Rule: integral of x^n is x^(n+1)/(n+1), valid for all n not equal to -1.": null,
+"The integral of a constant 1 with respect to x is x + C.": null,
+"Integral of sin(x) is -cos(x) + C (derivative of cos is -sin).": null,
+"Integral of cos(x) is sin(x) + C (derivative of sin is cos).": null,
+"Integral of sec^2(x) is tan(x) + C, inverse of the tan(x) derivative.": null,
+"Integral of cosec^2(x) is -cot(x) + C, inverse of the cot(x) derivative.": null,
+"Integral of sec(x)tan(x) is sec(x) + C, essential for trigonometric transformations.": null,
+"Integral of cosec(x)cot(x) is -cosec(x) + C.": null,
+"Integral of a^x is a^x / log(a) + C for positive base a.": null,
+"Method of Substitution: transform variables using x = g(t) to simplify the integrand.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53970/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_07_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_15_07_009.jpg",
+"title": "Change of Variables in Multiple Integrals. Transforming the region R into the region S to simplify the computation of an integral. On the left-hand side of this",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Differential relation in substitution: dx = g'(t)dt must be correctly substituted into the integral.": null
+}
+}

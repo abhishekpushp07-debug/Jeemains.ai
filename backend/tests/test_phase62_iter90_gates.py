@@ -117,3 +117,19 @@ def test_iter91_emwave_in_phase_and_real_text_metrics():
     g = kit.layout({"family": "emwave", "cycles": 2})
     assert not kit.collisions(g)
     assert kit.text_width("WWWWWWWWWW", 14) > kit.text_width("iiiiiiiiii", 14) * 2  # real metrics, not len × const
+
+
+def test_spend_limit_is_a_pause_not_a_crash(monkeypatch):
+    from features.witcards.engine import core
+    calls = {"n": 0, "waits": 0}
+
+    def fake_run(coro):
+        coro.close()
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            raise RuntimeError("litellm.APIError: OpenAIException - Daily spend limit reached")
+        return ("ok", 1, 1)
+    monkeypatch.setattr(core, "_run", fake_run)
+    monkeypatch.setattr(core, "_wait_for_key", lambda m: calls.__setitem__("waits", calls["waits"] + 1))
+    assert core._chat_backoff("gemini", "m", "s", "p", None, None, tries=1) == ("ok", 1, 1)
+    assert calls["waits"] == 2

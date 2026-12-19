@@ -84,11 +84,12 @@ def test_heading_case_and_governor():
     from features.witcards.engine.text2 import heading_case
     assert heading_case("NEWTON’S SECOND LAW OF MOTION") == "Newton’s Second Law of Motion"
     assert G.cards_for("physics", 10, 28, 0.006, spent=0.0) == 80  # target when affordable
-    assert G.cards_for("physics", 10, 28, 0.011, spent=0.0) == 79  # what the bucket pays for ($24.35 after the reserve + Atoms moves), above the floor
+    assert G.cards_for("physics", 10, 28, 0.011, spent=0.0) == 80  # the bucket now pays the target ($25.55 after root's +$1.20 for Experimental Skills)
     assert G.cards_for("physics", 5, 28, 0.006, spent=0.0) == 70  # NCERT supports fewer: never padding
     import pytest
+    assert G.cards_for("physics", 10, 28, 0.0145, spent=0.0) >= 60  # root (17 Dec): the floor holds while the bucket + its loan pays
     with pytest.raises(G.BudgetShort):
-        G.cards_for("physics", 10, 28, 0.0145, spent=0.0)
+        G.cards_for("physics", 10, 28, 1.0, spent=0.0)
     a = G.alloc({"4.2": "x" * 100, "4.3": "x" * 300, "4.4": "x" * 600}, 90)
     assert sum(a.values()) == 90 and a["4.4"] > a["4.3"] > a["4.2"]
 

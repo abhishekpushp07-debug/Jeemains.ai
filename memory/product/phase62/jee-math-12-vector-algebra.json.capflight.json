@@ -1,0 +1,1105 @@
+{
+"specs": {
+"Position Vector: Vector OP-bar connects origin O(0,0,0) to any point P(x,y,z) in space.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+4,
+3
+],
+"caption": "Position vector OP for point P(2, 4, 3)"
+},
+"Magnitude of position vector r-bar is calculated using 3D distance formula: sqrt(x^2 + y^2 + z^2).": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+3,
+4,
+12
+],
+"caption": "Magnitude |r| = sqrt(3^2 + 4^2 + 12^2) = 13"
+},
+"Coinitial Vectors: A set of vectors that share the same starting initial point.": {
+"family": "vec2d",
+"kind": "sum",
+"a": [
+2,
+1
+],
+"b": [
+1,
+2
+],
+"caption": "Coinitial vectors a and b sharing origin O"
+},
+"Triangle Law: Displacement from A to B followed by B to C equals displacement A to C.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+3,
+1,
+0
+],
+"b": [
+1,
+2,
+0
+],
+"caption": "Triangle law: vector AB + vector BC = vector AC"
+},
+"Resultant vector is the third side of a triangle when two vectors are positioned head-to-tail.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+2,
+4,
+0
+],
+"b": [
+3,
+-2,
+0
+],
+"caption": "Resultant vector via head-to-tail positioning"
+},
+"Closed Triangle Property: Sum of three vectors representing sides taken in order equals the zero vector.": {
+"family": "vecalg",
+"kind": "loop",
+"a": [
+3,
+0,
+0
+],
+"b": [
+-2,
+2,
+0
+],
+"C": [
+0,
+0,
+0
+],
+"caption": "Closed triangle: sum of vectors in order is zero"
+},
+"Vector Subtraction: Finding the difference a-b by adding a and the negative vector -b.": {
+"family": "vecalg",
+"kind": "sub",
+"a": [
+5,
+2,
+0
+],
+"b": [
+2,
+3,
+0
+],
+"caption": "Vector subtraction: a - b = a + (-b)"
+},
+"Commutativity: The order of vector addition does not change the resulting vector sum.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+2,
+3,
+0
+],
+"b": [
+4,
+1,
+0
+],
+"caption": "Commutativity: a + b = b + a results in same vector"
+},
+"Component Form: Vector r-bar expressed as x(i-hat) + y(j-hat) + z(k-hat) for coordinates (x,y,z).": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+3,
+4
+],
+"caption": "Component form: r = 2i + 3j + 4k"
+},
+"Scalar Components: The coefficients x, y, z in the component form of a vector.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+5,
+-2,
+3
+],
+"caption": "Scalar components of r are 5, -2, and 3"
+},
+"Vector Components: The directed parts x(i-hat), y(j-hat), and z(k-hat) along the coordinate axes.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+3,
+4,
+5
+],
+"caption": "Vector components 3i, 4j, 5k along coordinate axes"
+},
+"Magnitude via Components: Calculated as the square root of the sum of squares of components.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+3,
+4,
+12
+],
+"caption": "Magnitude |a| = sqrt(3^2 + 4^2 + 12^2) = 13"
+},
+"Vector Addition in Components: Add corresponding i, j, k coefficients of two vectors separately.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+1,
+2,
+3
+],
+"b": [
+4,
+5,
+6
+],
+"caption": "Vector addition: (1+4)i + (2+5)j + (3+6)k"
+},
+"Vector Subtraction in Components: Subtract corresponding i, j, k coefficients of two vectors separately.": {
+"family": "vecalg",
+"kind": "sub",
+"a": [
+5,
+5,
+5
+],
+"b": [
+1,
+2,
+3
+],
+"caption": "Vector subtraction: (5-1)i + (5-2)j + (5-3)k"
+},
+"Equality Condition: Two vectors in component form are equal if all three scalar components match exactly.": {
+"family": "vecalg",
+"kind": "equal",
+"a": [
+2,
+3,
+4
+],
+"A": [
+0,
+0,
+0
+],
+"B": [
+3,
+0,
+0
+],
+"caption": "Equality: vectors match if all scalar components match"
+},
+"Multiplication Distributivity: Scalar k multiplies every component of the vector i-hat, j-hat, and k-hat.": {
+"family": "vecalg",
+"kind": "scale",
+"a": [
+1,
+2,
+3
+],
+"lambda": 3,
+"caption": "Distributivity: 3(i + 2j + 3k) = 3i + 6j + 9k"
+},
+"Proportionality for Collinearity: Ratio of corresponding components of two collinear vectors must be constant.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+2,
+4,
+6
+],
+"lambda": 0.5,
+"caption": "Proportional components for collinear vectors"
+},
+"Vector Joining Points: P1P2-bar is terminal point coordinates minus initial point coordinates in component form.": {
+"family": "dr2pt",
+"P": [
+1,
+2,
+3
+],
+"Q": [
+4,
+5,
+7
+],
+"caption": "Vector PQ = (4-1)i + (5-2)j + (7-3)k"
+},
+"Basis Orthogonality: Dot product of identical unit basis vectors is 1; distinct ones is 0.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+1,
+0,
+0
+],
+"caption": "Basis orthogonality: i.i = 1"
+},
+"Triangle Inequality: Magnitude of a+b is less than or equal to sum of magnitudes |a|+|b|.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+3,
+0,
+0
+],
+"b": [
+0,
+4,
+0
+],
+"caption": "Triangle inequality: |a+b| <= |a| + |b|"
+},
+"Identity |a+b|^2: Magnitude squared of sum is |a|^2 + |b|^2 + 2(a dot b).": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+2,
+1,
+0
+],
+"b": [
+1,
+2,
+0
+],
+"caption": "Identity: |a+b|^2 = |a|^2 + |b|^2 + 2(a.b)"
+},
+"Identity |a-b|^2: Magnitude squared of difference is |a|^2 + |b|^2 - 2(a dot b).": {
+"family": "vecalg",
+"kind": "sub",
+"a": [
+4,
+2,
+0
+],
+"b": [
+1,
+3,
+0
+],
+"caption": "Identity: |a-b|^2 = |a|^2 + |b|^2 - 2(a.b)"
+},
+"Polarizer Application: Projection used to resolve vector forces or components along arbitrary lines.": {
+"family": "vec2d",
+"kind": "components",
+"a": [
+3,
+4
+],
+"caption": "Resolving force vector into orthogonal components"
+},
+"Non-Commutativity: Swapping cross product order reverses the resulting vector direction: a x b = -(b x a).": {
+"family": "vec2d",
+"kind": "cross",
+"a": [
+2,
+1
+],
+"b": [
+1,
+2
+],
+"caption": "Non-commutativity: a x b = -(b x a)"
+},
+"Area of Triangle: Half the magnitude of the cross product of two adjacent side vectors.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+4,
+0
+],
+[
+0,
+3
+]
+],
+"caption": "Area of triangle: 0.5 * |a x b| = 6 sq units"
+},
+"Scalars possess only magnitude (real numbers) whereas vectors possess both magnitude and a specific direction.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 45,
+"mag": 5,
+"label": "v"
+}
+],
+"resultant": null
+},
+"A directed line segment restricted to points A and B represents a vector AB-bar.": {
+"family": "dr2pt",
+"P": [
+1,
+1,
+1
+],
+"Q": [
+2,
+3,
+4
+]
+},
+"Direction Angles: Angles alpha, beta, gamma made by a vector with positive x, y, z axes.": {
+"family": "dirangles",
+"dr": [
+2,
+2,
+1
+],
+"reverse": false
+},
+"Direction Cosines: The values cos(alpha), cos(beta), cos(gamma), denoted as l, m, n.": {
+"family": "dirangles",
+"dr": [
+1,
+0,
+0
+],
+"reverse": false
+},
+"Direction Ratios: Numbers a, b, c proportional to direction cosines; coordinates P(lr, mr, nr).": {
+"family": "dirangles",
+"dr": [
+3,
+4,
+0
+],
+"reverse": false
+},
+"Zero Vector: Initial and terminal points coincide; magnitude 0; direction is indeterminate or any direction.": {
+"family": "vecalg",
+"kind": "zero",
+"A": [
+2,
+2,
+2
+]
+},
+"Unit Vector: Vector having exactly one unit of magnitude; denoted by a-hat in direction a.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+0.6,
+0.8,
+0
+]
+},
+"Collinear Vectors: Vectors parallel to the same line regardless of their magnitudes or directions.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+1,
+1,
+1
+],
+"b": [
+2,
+2,
+2
+],
+"lambda": 2
+},
+"Equal Vectors: Two vectors having identical magnitude and direction, independent of their initial point positions.": {
+"family": "vecalg",
+"kind": "equal",
+"a": [
+2,
+1,
+3
+],
+"b": [
+2,
+1,
+3
+]
+},
+"Negative of a Vector: Same magnitude but exactly opposite direction; vector BA equals negative vector AB.": {
+"family": "vecalg",
+"kind": "scale",
+"a": [
+2,
+1,
+3
+],
+"lambda": -1
+},
+"Parallelogram Law: If two vectors share a vertex, their sum is the diagonal through that vertex.": {
+"family": "vec2d",
+"kind": "sum",
+"a": [
+3,
+1
+],
+"b": [
+1,
+2
+]
+},
+"Scalar Product: Multiplying vector a-bar by scalar lambda results in a vector collinear to a-bar.": {
+"family": "vecalg",
+"kind": "scale",
+"a": [
+1,
+2,
+3
+],
+"lambda": 2
+},
+"Scalar Multiplication Direction: Same direction if lambda is positive; opposite direction if lambda is negative.": {
+"family": "vecalg",
+"kind": "scale",
+"a": [
+1,
+1,
+1
+],
+"lambda": -2
+},
+"Scaling Magnitude: The magnitude of lambda*a-bar is the absolute value of lambda times magnitude a-bar.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+6,
+8,
+0
+]
+},
+"Unit Vector Construction: Dividing a non-zero vector by its own magnitude creates a unit vector.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+3,
+4,
+0
+]
+},
+"Collinearity Condition: Vector b is collinear to a if b equals lambda times a.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+1,
+2,
+3
+],
+"b": [
+-1,
+-2,
+-3
+],
+"lambda": -1
+},
+"Unit Vector Expression: Unit vector a-hat is written using direction cosines l, m, n coefficients.": {
+"family": "dirangles",
+"dr": [
+2,
+2,
+1
+],
+"reverse": false
+},
+"Angle between vectors: theta must lie in the closed interval from 0 to pi radians.": {
+"family": "vec2d",
+"kind": "dot",
+"a": [
+1,
+1
+],
+"b": [
+0,
+1
+]
+},
+"Scalar Nature: Unlike addition, the dot product operation results in a scalar, not a vector.": {
+"family": "vec2d",
+"kind": "dot",
+"a": [
+2,
+3
+],
+"b": [
+4,
+1
+]
+},
+"Self Dot Product: The dot product of a vector with itself equals its magnitude squared.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+3,
+4,
+12
+]
+},
+"Projection onto Axes: Vector components are the scalar projections of the vector onto coordinate axes.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 10,
+"label": "v",
+"components": true,
+"x_comp": "v_x",
+"y_comp": "v_y"
+}
+],
+"resultant": null
+},
+"Dot Product Application: Calculating work done as the dot product of force and displacement vectors.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "d"
+},
+{
+"deg": 30,
+"mag": 5,
+"label": "F"
+}
+],
+"resultant": null
+},
+"Cross Product Definition: a cross b = |a||b|sin(theta) n-hat, producing a perpendicular vector.": {
+"family": "vec2d",
+"kind": "cross",
+"a": [
+2,
+1
+],
+"b": [
+-1,
+3
+]
+},
+"Collinearity Check: Cross product of non-zero vectors is the zero vector iff vectors are parallel.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+1,
+1,
+1
+],
+"b": [
+3,
+3,
+3
+],
+"lambda": 3
+},
+"Collinear Points Condition: Points A, B, C are collinear if AB-bar cross BC-bar equals zero vector.": {
+"family": "detarea",
+"pts": [
+[
+1,
+1
+],
+[
+3,
+3
+],
+[
+5,
+5
+]
+]
+},
+"Unit Orthogonal Basis: i-hat, j-hat, k-hat denote unit vectors along x, y, and z axes.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+1,
+0,
+0
+],
+"caption": "Unit vector i-hat along the x-axis"
+},
+"Self-Cross Product: Any vector crossed with itself yields the zero vector because sin(0)=0.": {
+"family": "vec2d",
+"kind": "cross",
+"a": [
+2,
+2
+],
+"b": [
+2,
+2
+],
+"caption": "Self-cross product a x a equals zero vector"
+},
+"Perpendicular Unit Vector: Found by dividing a cross b by its own magnitude.": {
+"family": "vec2d",
+"kind": "cross",
+"a": [
+1,
+1
+],
+"b": [
+-1,
+1
+],
+"caption": "Unit vector perpendicular to vectors a and b"
+},
+"Area of Parallelogram: Magnitude of the cross product of its two adjacent side vectors.": {
+"family": "vec2d",
+"kind": "cross",
+"a": [
+4,
+1
+],
+"b": [
+1,
+3
+],
+"caption": "Area of parallelogram as |a x b|"
+}
+},
+"report": {
+"template_planned": 59,
+"spec_written": 56,
+"code_ok": 33,
+"judged_ok": 54,
+"ideas": 92,
+"template_coverage_after": 0.587,
+"memo_reused": 0,
+"second_pass_added": 29,
+"memo_skipped_failed": 0
+},
+"why": {
+"Direction Angles: Angles alpha, beta, gamma made by a vector with positive x, y, z axes.": "Vector magnitude for (1,1,1) is sqrt(3) ~ 1.732, but diagram says 1.73",
+"Direction Cosines: The values cos(alpha), cos(beta), cos(gamma), denoted as l, m, n.": "Vector (3,4,0) has magnitude 5, angles 53.1 deg, 36.9 deg, 90 deg correct, but formatting error in text",
+"Direction Ratios: Numbers a, b, c proportional to direction cosines; coordinates P(lr, mr, nr).": "Direction angles alpha, beta, gamma shown for DRs (2,2,1) are incorrect",
+"Unit Vector: Vector having exactly one unit of magnitude; denoted by a-hat in direction a.": "Unit vector diagram has axis labels incorrect or inconsistent",
+"Associative Property: Grouping of three vectors in addition does not affect the final sum.": "Shows addition of two vectors, not associative grouping of three.",
+"Self Dot Product: The dot product of a vector with itself equals its magnitude squared.": "Vector has 0 for k-hat component, math is inconsistent.",
+"Collinearity Check: Cross product of non-zero vectors is the zero vector iff vectors are parallel.": "Footer text incorrectly mentions parallelogram area instead of collinearity.",
+"Collinear Points Condition: Points A, B, C are collinear if AB-bar cross BC-bar equals zero vector.": "Shows parallel vectors instead of three collinear points.",
+"Distributive Law 1: Scalar k distributes over the sum of two vectors a-bar and b-bar.": "Title and contents show scalar multiplication, not vector sum distribution.",
+"Distributive Law 2: Sum of two scalars k and m distributes over a single vector a-bar.": "Title and contents show scalar multiplication, not scalar sum distribution.",
+"Scalar Projection: Projection of a on b is a dot b-hat, representing 'a cos(theta)'.": "Axis projection shown instead of general vector projection.",
+"Projection Vector: Vector projection is the scalar projection multiplied by the unit target vector.": "Shows axis projection instead of vector projection onto b.",
+"Projection Sign: Positive if the angle is acute; negative if obtuse; zero if perpendicular.": "Diagram shows obtuse vector component, lacks target vector."
+},
+"figplan": {
+"Scalars possess only magnitude (real numbers) whereas vectors possess both magnitude and a specific direction.": "vectors",
+"A directed line segment restricted to points A and B represents a vector AB-bar.": "dr2pt",
+"Vector AB-bar: A is the initial point, B is terminal; distance between them is magnitude.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53900/index.cnxml",
+"Position Vector: Vector OP-bar connects origin O(0,0,0) to any point P(x,y,z) in space.": "vec3d",
+"Magnitude of position vector r-bar is calculated using 3D distance formula: sqrt(x^2 + y^2 + z^2).": "vec3d",
+"Direction Angles: Angles alpha, beta, gamma made by a vector with positive x, y, z axes.": "dirangles",
+"Direction Cosines: The values cos(alpha), cos(beta), cos(gamma), denoted as l, m, n.": "dirangles",
+"Direction Ratios: Numbers a, b, c proportional to direction cosines; coordinates P(lr, mr, nr).": "dirangles",
+"Zero Vector: Initial and terminal points coincide; magnitude 0; direction is indeterminate or any direction.": "vecalg",
+"Unit Vector: Vector having exactly one unit of magnitude; denoted by a-hat in direction a.": "vecalg",
+"Coinitial Vectors: A set of vectors that share the same starting initial point.": "vec2d",
+"Collinear Vectors: Vectors parallel to the same line regardless of their magnitudes or directions.": "vecalg",
+"Equal Vectors: Two vectors having identical magnitude and direction, independent of their initial point positions.": "vecalg",
+"Negative of a Vector: Same magnitude but exactly opposite direction; vector BA equals negative vector AB.": "vecalg",
+"Triangle Law: Displacement from A to B followed by B to C equals displacement A to C.": "vecalg",
+"Resultant vector is the third side of a triangle when two vectors are positioned head-to-tail.": "vecalg",
+"Closed Triangle Property: Sum of three vectors representing sides taken in order equals the zero vector.": "vecalg",
+"Vector Subtraction: Finding the difference a-b by adding a and the negative vector -b.": "vecalg",
+"Parallelogram Law: If two vectors share a vertex, their sum is the diagonal through that vertex.": "vec2d",
+"Commutativity: The order of vector addition does not change the resulting vector sum.": "vecalg",
+"Associative Property: Grouping of three vectors in addition does not affect the final sum.": "web:https://commons.wikimedia.org/wiki/File:Associativity_of_real_number_addition.svg",
+"Scalar Product: Multiplying vector a-bar by scalar lambda results in a vector collinear to a-bar.": "vecalg",
+"Scalar Multiplication Direction: Same direction if lambda is positive; opposite direction if lambda is negative.": "vecalg",
+"Scaling Magnitude: The magnitude of lambda*a-bar is the absolute value of lambda times magnitude a-bar.": "vecalg",
+"Unit Vector Construction: Dividing a non-zero vector by its own magnitude creates a unit vector.": "vecalg",
+"Unit Orthogonal Basis: i-hat, j-hat, k-hat denote unit vectors along x, y, and z axes.": "vecalg",
+"Component Form: Vector r-bar expressed as x(i-hat) + y(j-hat) + z(k-hat) for coordinates (x,y,z).": "vec3d",
+"Scalar Components: The coefficients x, y, z in the component form of a vector.": "vec3d",
+"Vector Components: The directed parts x(i-hat), y(j-hat), and z(k-hat) along the coordinate axes.": "vec3d",
+"Magnitude via Components: Calculated as the square root of the sum of squares of components.": "vecalg",
+"Vector Addition in Components: Add corresponding i, j, k coefficients of two vectors separately.": "vecalg",
+"Vector Subtraction in Components: Subtract corresponding i, j, k coefficients of two vectors separately.": "vecalg",
+"Equality Condition: Two vectors in component form are equal if all three scalar components match exactly.": "vecalg",
+"Multiplication Distributivity: Scalar k multiplies every component of the vector i-hat, j-hat, and k-hat.": "vecalg",
+"Distributive Law 1: Scalar k distributes over the sum of two vectors a-bar and b-bar.": "concept",
+"Distributive Law 2: Sum of two scalars k and m distributes over a single vector a-bar.": "concept",
+"Collinearity Condition: Vector b is collinear to a if b equals lambda times a.": "vecalg",
+"Proportionality for Collinearity: Ratio of corresponding components of two collinear vectors must be constant.": "vecalg",
+"Direction Cosines Property: l^2 + m^2 + n^2 equals 1 for any non-zero vector.": "concept",
+"Unit Vector Expression: Unit vector a-hat is written using direction cosines l, m, n coefficients.": "dirangles",
+"Vector Joining Points: P1P2-bar is terminal point coordinates minus initial point coordinates in component form.": "dr2pt",
+"Internal Section Formula: PV of point R dividing AB in ratio m:n is (mb+na)/(m+n).": "web:https://commons.wikimedia.org/wiki/File:Internal_division.png",
+"External Section Formula: PV of point R dividing AB externally in ratio m:n is (mb-na)/(m-n).": "web:https://commons.wikimedia.org/wiki/File:Internal_division.png",
+"Midpoint Formula: The position vector of the midpoint of AB is (a+b)/2.": "concept",
+"Dot Product Definition: a dot b = |a||b| cos(theta), yielding a scalar real number.": "concept",
+"Angle between vectors: theta must lie in the closed interval from 0 to pi radians.": "vec2d",
+"Scalar Nature: Unlike addition, the dot product operation results in a scalar, not a vector.": "vec2d",
+"Orthogonality: Dot product of two non-zero vectors is zero if and only if they are perpendicular.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Self Dot Product: The dot product of a vector with itself equals its magnitude squared.": "vecalg",
+"Basis Orthogonality: Dot product of identical unit basis vectors is 1; distinct ones is 0.": "vecalg",
+"Max/Min Dot Product: Maximum value when parallel (theta=0); minimum when exactly opposite (theta=pi).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Commutativity: Dot product is symmetric; a dot b always equals b dot a.": "concept",
+"Distributivity: a dot (b + c) = a dot b + a dot c for any three vectors.": "web:https://commons.wikimedia.org/wiki/File:Dot_product_distributive_law.svg",
+"Scalar Associativity: Dot product allows moving scalar coefficients: (ka) dot b = k(a dot b).": "concept",
+"Cartesian Dot Product: Sum of products of corresponding scalar components: a1b1 + a2b2 + a3b3.": "concept",
+"Cosine Angle Calculation: cos(theta) equals the dot product divided by the product of magnitudes.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Scalar Projection: Projection of a on b is a dot b-hat, representing 'a cos(theta)'.": "web:https://commons.wikimedia.org/wiki/File:Scalar_Projection.png",
+"Projection Vector: Vector projection is the scalar projection multiplied by the unit target vector.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Projection Sign: Positive if the angle is acute; negative if obtuse; zero if perpendicular.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Projection onto Axes: Vector components are the scalar projections of the vector onto coordinate axes.": "vectors",
+"Cauchy-Schwarz Inequality: Absolute value of dot product is less than or equal to product of magnitudes.": "web:https://commons.wikimedia.org/wiki/File:Cauchy-Schwarz_geometry.svg",
+"Triangle Inequality: Magnitude of a+b is less than or equal to sum of magnitudes |a|+|b|.": "vecalg",
+"Identity |a+b|^2: Magnitude squared of sum is |a|^2 + |b|^2 + 2(a dot b).": "vecalg",
+"Identity |a-b|^2: Magnitude squared of difference is |a|^2 + |b|^2 - 2(a dot b).": "vecalg",
+"Difference of Squares: (a+b) dot (a-b) equals |a|^2 - |b|^2.": "web:https://commons.wikimedia.org/wiki/File:Difference_of_two_squares.svg",
+"Dot Product Application: Calculating work done as the dot product of force and displacement vectors.": "vectors",
+"Polarizer Application: Projection used to resolve vector forces or components along arbitrary lines.": "vec2d",
+"Dot product of unit vectors equals the cosine of the angle between them.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Cross Product Definition: a cross b = |a||b|sin(theta) n-hat, producing a perpendicular vector.": "vec2d",
+"Right Hand Rule: Direction of n-hat follows right hand curl from vector a toward b.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"Non-Commutativity: Swapping cross product order reverses the resulting vector direction: a x b = -(b x a).": "vec2d",
+"Collinearity Check: Cross product of non-zero vectors is the zero vector iff vectors are parallel.": "vecalg",
+"Self-Cross Product: Any vector crossed with itself yields the zero vector because sin(0)=0.": "vec2d",
+"Cyclic Basis Products: i x j = k; j x k = i; k x i = j (cyclic order).": "concept",
+"Anti-Cyclic Basis: Reversing basis order yields negative unit vectors: j x i = -k.": "concept",
+"Sine of Angle: Magnitude of cross product divided by product of magnitudes equals sin(theta).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"Perpendicular Unit Vector: Found by dividing a cross b by its own magnitude.": "vec2d",
+"Area of Triangle: Half the magnitude of the cross product of two adjacent side vectors.": "detarea",
+"Area of Parallelogram: Magnitude of the cross product of its two adjacent side vectors.": "vec2d",
+"Area via Diagonals: Half the magnitude of the cross product of two diagonal vectors.": "web:https://commons.wikimedia.org/wiki/File:Parallelogram_with_diagonals_and_squares.svg",
+"Distributive Property: Cross product distributes over vector addition: a x (b + c).": "concept",
+"Determinant Formula: Cross product calculated by evaluating 3x3 determinant with i, j, k in row 1.": "concept",
+"Triangular PV Area: Half the magnitude of vector product (AB cross AC) using position vectors.": "concept",
+"Collinear Points Condition: Points A, B, C are collinear if AB-bar cross BC-bar equals zero vector.": "detarea",
+"Torque: The physical moment of force calculated as vector r crossed with vector F.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"Lagrange Identity: Square of cross magnitude equals product of squared magnitudes minus square of dot.": "concept",
+"Scalar Triple Product (STP): a dot (b cross c), giving volume of a parallelepiped.": "concept",
+"STP Cyclic Property: Value remains unchanged if vector order undergoes a cyclic permutation.": "concept",
+"Coplanarity Condition: Three vectors are coplanar if and only if their STP equals zero.": "concept",
+"Volume of Tetrahedron: Calculated as 1/6th of the absolute value of the scalar triple product.": "concept",
+"Vector Triple Product (VTP): a x (b x c) equals (a.c)b - (a.b)c.": "concept",
+"Jacobi Identity: Sum of cyclic vector triple products of a, b, c equals zero vector.": "concept"
+},
+"sp_tried": {
+"Vector AB-bar: A is the initial point, B is terminal; distance between them is magnitude.": "b8686be4ed",
+"Associative Property: Grouping of three vectors in addition does not affect the final sum.": "b8686be4ed",
+"Distributive Law 1: Scalar k distributes over the sum of two vectors a-bar and b-bar.": "b8686be4ed",
+"Distributive Law 2: Sum of two scalars k and m distributes over a single vector a-bar.": "b8686be4ed",
+"Direction Cosines Property: l^2 + m^2 + n^2 equals 1 for any non-zero vector.": "b8686be4ed",
+"Internal Section Formula: PV of point R dividing AB in ratio m:n is (mb+na)/(m+n).": "b8686be4ed",
+"External Section Formula: PV of point R dividing AB externally in ratio m:n is (mb-na)/(m-n).": "b8686be4ed",
+"Midpoint Formula: The position vector of the midpoint of AB is (a+b)/2.": "b8686be4ed",
+"Dot Product Definition: a dot b = |a||b| cos(theta), yielding a scalar real number.": "b8686be4ed",
+"Orthogonality: Dot product of two non-zero vectors is zero if and only if they are perpendicular.": "b8686be4ed",
+"Max/Min Dot Product: Maximum value when parallel (theta=0); minimum when exactly opposite (theta=pi).": "b8686be4ed",
+"Commutativity: Dot product is symmetric; a dot b always equals b dot a.": "b8686be4ed",
+"Distributivity: a dot (b + c) = a dot b + a dot c for any three vectors.": "b8686be4ed",
+"Scalar Associativity: Dot product allows moving scalar coefficients: (ka) dot b = k(a dot b).": "b8686be4ed",
+"Cartesian Dot Product: Sum of products of corresponding scalar components: a1b1 + a2b2 + a3b3.": "b8686be4ed",
+"Cosine Angle Calculation: cos(theta) equals the dot product divided by the product of magnitudes.": "b8686be4ed",
+"Scalar Projection: Projection of a on b is a dot b-hat, representing 'a cos(theta)'.": "b8686be4ed",
+"Projection Vector: Vector projection is the scalar projection multiplied by the unit target vector.": "b8686be4ed",
+"Projection Sign: Positive if the angle is acute; negative if obtuse; zero if perpendicular.": "b8686be4ed",
+"Cauchy-Schwarz Inequality: Absolute value of dot product is less than or equal to product of magnitudes.": "b8686be4ed",
+"Difference of Squares: (a+b) dot (a-b) equals |a|^2 - |b|^2.": "b8686be4ed",
+"Dot product of unit vectors equals the cosine of the angle between them.": "b8686be4ed",
+"Right Hand Rule: Direction of n-hat follows right hand curl from vector a toward b.": "b8686be4ed",
+"Cyclic Basis Products: i x j = k; j x k = i; k x i = j (cyclic order).": "b8686be4ed",
+"Anti-Cyclic Basis: Reversing basis order yields negative unit vectors: j x i = -k.": "b8686be4ed",
+"Sine of Angle: Magnitude of cross product divided by product of magnitudes equals sin(theta).": "b8686be4ed",
+"Area via Diagonals: Half the magnitude of the cross product of two diagonal vectors.": "b8686be4ed",
+"Distributive Property: Cross product distributes over vector addition: a x (b + c).": "b8686be4ed",
+"Determinant Formula: Cross product calculated by evaluating 3x3 determinant with i, j, k in row 1.": "b8686be4ed",
+"Triangular PV Area: Half the magnitude of vector product (AB cross AC) using position vectors.": "b8686be4ed",
+"Torque: The physical moment of force calculated as vector r crossed with vector F.": "b8686be4ed",
+"Lagrange Identity: Square of cross magnitude equals product of squared magnitudes minus square of dot.": "b8686be4ed",
+"Scalar Triple Product (STP): a dot (b cross c), giving volume of a parallelepiped.": "b8686be4ed",
+"STP Cyclic Property: Value remains unchanged if vector order undergoes a cyclic permutation.": "b8686be4ed",
+"Coplanarity Condition: Three vectors are coplanar if and only if their STP equals zero.": "b8686be4ed",
+"Volume of Tetrahedron: Calculated as 1/6th of the absolute value of the scalar triple product.": "b8686be4ed",
+"Vector Triple Product (VTP): a x (b x c) equals (a.c)b - (a.b)c.": "b8686be4ed",
+"Jacobi Identity: Sum of cyclic vector triple products of a, b, c equals zero vector.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Vector AB-bar: A is the initial point, B is terminal; distance between them is magnitude.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53900/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_01_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_01_001.jpg",
+"title": "Vectors in the Plane. (a) A vector is represented by a directed line segment from its initial point to its terminal point. (b) Vectors v 1 through v 5 are equiv",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Associative Property: Grouping of three vectors in addition does not affect the final sum.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Associativity_of_real_number_addition.svg",
+"licence": "CC BY 3.0",
+"author": "Stephan Kulla ( User:Stephan Kulla )",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Associativity_of_real_number_addition.svg/330px-Associativity_of_real_number_addition.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Associativity_of_real_number_addition.svg/960px-Associativity_of_real_number_addition.svg.png",
+"title": "Associative property: Associativity_of_real_number_addition.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Distributive Law 1: Scalar k distributes over the sum of two vectors a-bar and b-bar.": null,
+"Distributive Law 2: Sum of two scalars k and m distributes over a single vector a-bar.": null,
+"Direction Cosines Property: l^2 + m^2 + n^2 equals 1 for any non-zero vector.": null,
+"Internal Section Formula: PV of point R dividing AB in ratio m:n is (mb+na)/(m+n).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Internal_division.png",
+"licence": "CC BY-SA 4.0",
+"author": "Huzaifa abedeen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Internal_division.png/330px-Internal_division.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/df/Internal_division.png",
+"title": "Section formula: Internal_division.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"External Section Formula: PV of point R dividing AB externally in ratio m:n is (mb-na)/(m-n).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Internal_division.png",
+"licence": "CC BY-SA 4.0",
+"author": "Huzaifa abedeen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Internal_division.png/330px-Internal_division.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/df/Internal_division.png",
+"title": "Section formula: Internal_division.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Midpoint Formula: The position vector of the midpoint of AB is (a+b)/2.": null,
+"Dot Product Definition: a dot b = |a||b| cos(theta), yielding a scalar real number.": null,
+"Orthogonality: Dot product of two non-zero vectors is zero if and only if they are perpendicular.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_003.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_003.jpg",
+"title": "The Dot Product. Vectors p and q form a right angle when their initial points are aligned. This figure is the 3-dimensional coordinate system. There are two vec",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Max/Min Dot Product: Maximum value when parallel (theta=0); minimum when exactly opposite (theta=pi).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_009.jpg",
+"title": "The Dot Product. (a) An acute angle has 0 < cos θ < 1 . (b) An obtuse angle has −1 < cos θ < 0 . (c) A straight line has cos θ = −1 . (d) If the vectors have th",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Commutativity: Dot product is symmetric; a dot b always equals b dot a.": null,
+"Distributivity: a dot (b + c) = a dot b + a dot c for any three vectors.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Dot_product_distributive_law.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Slawekb",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Dot_product_distributive_law.svg/330px-Dot_product_distributive_law.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Dot_product_distributive_law.svg/960px-Dot_product_distributive_law.svg.png",
+"title": "Dot_product_distributive_law.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Scalar Associativity: Dot product allows moving scalar coefficients: (ka) dot b = k(a dot b).": null,
+"Cartesian Dot Product: Sum of products of corresponding scalar components: a1b1 + a2b2 + a3b3.": null,
+"Cosine Angle Calculation: cos(theta) equals the dot product divided by the product of magnitudes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_001.jpg",
+"title": "The Dot Product. Let θ be the angle between two nonzero vectors u and v such that 0 ≤ θ ≤ π . This figure is two vectors with the same initial point. The first ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Scalar Projection: Projection of a on b is a dot b-hat, representing 'a cos(theta)'.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Scalar_Projection.png",
+"licence": "CC BY-SA 3.0",
+"author": "User:Sanchom",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Scalar_Projection.png/330px-Scalar_Projection.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Scalar_Projection.png",
+"title": "Scalar_Projection.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Projection Vector: Vector projection is the scalar projection multiplied by the unit target vector.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_006.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_006.jpg",
+"title": "The Dot Product. The projection of v onto u shows the component of vector v in the direction of u . This image has a vector labeled “v.” There is also a vector ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"Projection Sign: Positive if the angle is acute; negative if obtuse; zero if perpendicular.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_009.jpg",
+"title": "The Dot Product. (a) An acute angle has 0 < cos θ < 1 . (b) An obtuse angle has −1 < cos θ < 0 . (c) A straight line has cos θ = −1 . (d) If the vectors have th",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Cauchy-Schwarz Inequality: Absolute value of dot product is less than or equal to product of magnitudes.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Cauchy-Schwarz_geometry.svg",
+"licence": "CC0",
+"author": "Adamant.pwn",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Cauchy-Schwarz_geometry.svg/330px-Cauchy-Schwarz_geometry.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Cauchy-Schwarz_geometry.svg/960px-Cauchy-Schwarz_geometry.svg.png",
+"title": "Cauchy-Schwarz_geometry.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Difference of Squares: (a+b) dot (a-b) equals |a|^2 - |b|^2.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Difference_of_two_squares.svg",
+"licence": "Public domain",
+"author": "Krishnavedala",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Difference_of_two_squares.svg/330px-Difference_of_two_squares.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Difference_of_two_squares.svg/960px-Difference_of_two_squares.svg.png",
+"title": "Difference of two squares: Difference_of_two_squares.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Dot product of unit vectors equals the cosine of the angle between them.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_001.jpg",
+"title": "The Dot Product. Let θ be the angle between two nonzero vectors u and v such that 0 ≤ θ ≤ π . This figure is two vectors with the same initial point. The first ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Right Hand Rule: Direction of n-hat follows right hand curl from vector a toward b.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_001.jpg",
+"title": "The Cross Product. The direction of u × v is determined by the right-hand rule. This figure has two images. The first image has three vectors with the same init",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Cyclic Basis Products: i x j = k; j x k = i; k x i = j (cyclic order).": null,
+"Anti-Cyclic Basis: Reversing basis order yields negative unit vectors: j x i = -k.": null,
+"Sine of Angle: Magnitude of cross product divided by product of magnitudes equals sin(theta).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_005.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_005.jpg",
+"title": "The Cross Product. The parallelogram with adjacent sides u and v has base ‖ u ‖ and height ‖ v ‖ sin θ . This figure is a parallelogram. One side is represented",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Area via Diagonals: Half the magnitude of the cross product of two diagonal vectors.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Parallelogram_with_diagonals_and_squares.svg",
+"licence": "Public domain",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Parallelogram_with_diagonals_and_squares.svg/330px-Parallelogram_with_diagonals_and_squares.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Parallelogram_with_diagonals_and_squares.svg/960px-Parallelogram_with_diagonals_and_squares.svg.png",
+"title": "Parallelogram_with_diagonals_and_squares.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Distributive Property: Cross product distributes over vector addition: a x (b + c).": null,
+"Determinant Formula: Cross product calculated by evaluating 3x3 determinant with i, j, k in row 1.": null,
+"Triangular PV Area: Half the magnitude of vector product (AB cross AC) using position vectors.": null,
+"Torque: The physical moment of force calculated as vector r crossed with vector F.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_009.jpg",
+"title": "The Cross Product. Torque measures how a force causes an object to rotate. This figure has a vector r from an “axis of rotation”. At the terminal point of r the",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Lagrange Identity: Square of cross magnitude equals product of squared magnitudes minus square of dot.": null
+}
+}

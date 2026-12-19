@@ -1,0 +1,89 @@
+{
+"specs": {
+"In α Thalassemia, α-globin molecule production decreases as the number of affected genes increases.": {
+"family": "graph",
+"x": {
+"label": "Affected genes",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "α-globin production (%)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100-25*x",
+"label": "α-globin synthesis"
+}
+],
+"caption": "α-globin production vs number of affected genes"
+},
+"In XO determination, all eggs have an X; fertilisation by X-bearing sperm produces females.": {
+"family": "sexdet",
+"kind": "XO",
+"caption": "XO sex determination: X-bearing sperm produces female"
+},
+"In XO determination, eggs fertilised by sperms lacking an X-chromosome develop into males.": {
+"family": "sexdet",
+"kind": "XO",
+"caption": "XO sex determination: sperm without X produces male"
+},
+"Self-pollination of F1 Tt plants produces TT, Tt, and tt genotypes in 1:2:1 ratio.": {
+"family": "punnett",
+"p1": "Tt",
+"p2": "Tt",
+"caption": "F2 genotypes from Tt self-pollination"
+},
+"Co-dominance is a phenomenon where the F1 generation simultaneously resembles both parental phenotypes.": {
+"family": "abo",
+"p1": "IAIA",
+"p2": "IBIB",
+"caption": "ABO blood group: example of co-dominance"
+},
+"Three alleles of the I gene result in six different possible genotypes for human ABO blood types.": {
+"family": "abo",
+"p1": "IAi",
+"p2": "IBi",
+"caption": "ABO blood group: 6 genotypes from 3 alleles"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 6,
+"ideas": 20,
+"template_coverage_after": 0.3
+},
+"why": {
+"Drones (male honey bees) develop via parthenogenesis and produce sperms through mitosis.": "Sperm fertilization loop for diploid zygote is scientifically incorrect.",
+"Male honey bees lack fathers and sons but possess grandfathers and can have grandsons.": "Lineage hierarchy boxes and labels are inverted."
+},
+"figplan": {
+"Genetic disorders are classified into two broad categories: Mendelian disorders and Chromosomal disorders.": "concept",
+"α Thalassemia results from the mutation or deletion of one or more of four α-globin genes.": "concept",
+"In α Thalassemia, α-globin molecule production decreases as the number of affected genes increases.": "graph",
+"A normal human cell contains a total of 46 chromosomes, arranged in 23 pairs.": "photo:human karyotype",
+"Down’s syndrome: flat head/face, finger loops. Turner’s syndrome: short stature, absent secondary sexual characters.": "photo:affected individuals",
+"Within each chromatid, a single DNA helix exists in a highly supercoiled form.": "photo:supercoiled DNA",
+"Mutagens are physical or chemical agents, such as UV radiation, that induce genetic mutations.": "photo:UV lamp",
+"In XO determination, all eggs have an X; fertilisation by X-bearing sperm produces females.": "sexdet",
+"In XO determination, eggs fertilised by sperms lacking an X-chromosome develop into males.": "sexdet",
+"Drones (male honey bees) develop via parthenogenesis and produce sperms through mitosis.": "concept",
+"Male honey bees lack fathers and sons but possess grandfathers and can have grandsons.": "concept",
+"Crossing yellow-round and green-wrinkled parents yields F1 seeds that are all yellow and round.": "concept",
+"The phenotypic ratio observed in the F2 generation of a Mendelian dihybrid cross is 9:3:3:1.": "punnett",
+"Biologists initially rejected Mendel’s work because his mathematical approach to biological phenomena was entirely new.": "concept",
+"In genetic notation, dominant wild-type alleles are often designated with a (+) sign in superscript.": "concept",
+"Self-pollination of F1 Tt plants produces TT, Tt, and tt genotypes in 1:2:1 ratio.": "punnett",
+"Contrasting traits: Tall/dwarf, Violet/white; Violet (V) is dominant over white (v) in test crosses.": "concept",
+"Mendel’s two general rules for monohybrid inheritance are the Law of Dominance and Law of Segregation.": "concept",
+"A modified allele can produce a normal/less efficient enzyme, a non-functional enzyme, or no enzyme.": "concept",
+"Co-dominance is a phenomenon where the F1 generation simultaneously resembles both parental phenotypes.": "abo",
+"In the ABO blood group system, the alleles IA and IB are completely dominant over i.": "abo",
+"Three alleles of the I gene result in six different possible genotypes for human ABO blood types.": "abo",
+"Mendel utilized artificial pollination or cross-pollination techniques to conduct his hybridization experiments on peas.": "photo:emasculation process"
+}
+}

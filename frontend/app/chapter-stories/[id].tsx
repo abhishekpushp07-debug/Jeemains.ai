@@ -10,7 +10,7 @@ import { encodePicks, uuid } from "@/src/rapid/api";
 import { useMarks } from "@/src/witcards/data";
 
 export default function ChapterStoriesScreen() {
-  const { id, sub, card } = useLocalSearchParams<{ id: string; sub?: string; card?: string }>();
+  const { id, sub, card: askedCard } = useLocalSearchParams<{ id: string; sub?: string; card?: string }>();
   const router = useRouter();
   const { seen } = useMarks();
   const [pack, setPack] = useState<Pack | null | undefined>(() => peekPack(String(id)) ?? undefined);
@@ -19,10 +19,19 @@ export default function ChapterStoriesScreen() {
   // The opening place is decided once, from the marks as they were when the story opened.
   const [opened] = useState(() => seen);
   const rings = useMemo(() => (pack ? ringsOf(pack.chapter, pack.cards).filter((r) => r.cards.length) : []), [pack]);
+  // iteration 97: a retired card id (kept as an alias of the card that replaced it) opens that live card
+  const card = useMemo(() => {
+    if (!askedCard || !pack) return askedCard;
+    const hit = pack.cards.find((c) => c.id === askedCard || ((c as { aliases?: string[] }).aliases ?? []).includes(askedCard));
+    return hit?.id ?? askedCard;
+  }, [askedCard, pack]);
   const start = useMemo(() => {
-    const k = sub ? rings.findIndex((r) => r.key === sub) : rings.findIndex((r) => r.cards.some((c) => !opened.includes(c.id)));
+    // iteration 93: ?card= alone opens the topic that holds that card
+    const k = sub ? rings.findIndex((r) => r.key === sub)
+      : card && rings.some((r) => r.cards.some((c) => c.id === card)) ? rings.findIndex((r) => r.cards.some((c) => c.id === card))
+      : rings.findIndex((r) => r.cards.some((c) => !opened.includes(c.id)));
     return Math.max(0, k);
-  }, [rings, sub, opened]);
+  }, [rings, sub, card, opened]);
   const startCard = useMemo(() => {
     const r = rings[start];
     if (!r) return 0;

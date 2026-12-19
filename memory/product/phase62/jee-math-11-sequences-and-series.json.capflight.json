@@ -1,0 +1,761 @@
+{
+"specs": {
+"Sequence definition: An ordered collection with an identified first, second, and third member.": {
+"family": "seq",
+"kind": "AP",
+"a": 2,
+"d": 3,
+"n": 5,
+"caption": "Arithmetic sequence: 2, 5, 8, 11, 14"
+},
+"Terms of a sequence: Individual numbers denoted as a1, a2, ..., an with positional subscripts.": {
+"family": "seq",
+"kind": "AP",
+"a": 1,
+"d": 2,
+"n": 6,
+"caption": "Terms a1 to a6 of the sequence of odd numbers"
+},
+"Finite sequence: A sequence containing a fixed, countable number of terms.": {
+"family": "seq",
+"kind": "GP",
+"a": 3,
+"r": 2,
+"n": 4,
+"caption": "Finite geometric sequence with 4 terms"
+},
+"Infinite sequence: A sequence that continues indefinitely without a final term.": {
+"family": "seq",
+"kind": "AP",
+"a": 5,
+"d": 5,
+"n": 10,
+"caption": "Infinite sequence 5, 10, 15, ... (first 10 terms shown)"
+},
+"Functional perspective: A sequence is a function whose domain is the set of natural numbers.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+2,
+4,
+6,
+8
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+4
+],
+[
+3,
+6
+],
+[
+4,
+8
+]
+],
+"caption": "Sequence f(n)=2n as a mapping from natural numbers"
+},
+"Finite series: A series associated with a finite sequence, having a specific number of terms.": {
+"family": "seq",
+"kind": "AP",
+"a": 1,
+"d": 1,
+"n": 5,
+"caption": "Finite series: 1 + 2 + 3 + 4 + 5"
+},
+"Even natural numbers sequence: Represented by the general term an = 2n.": {
+"family": "seq",
+"kind": "AP",
+"a": 2,
+"d": 2,
+"n": 5,
+"caption": "Sequence of even numbers: an = 2n"
+},
+"Summing alternating sequences: Handling (-1)^(n-1) factors that flip signs between terms.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": -1,
+"n": 5,
+"caption": "Alternating sequence: 1, -1, 1, -1, 1"
+},
+"Constructing a series: Writing out the summation expression corresponding to a recursive sequence.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4,
+"caption": "Constructing series from recursive sequence"
+},
+"Geometric Progression (G.P.): Sequence where each term bears a constant ratio to the preceding term.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 3,
+"n": 4,
+"caption": "Geometric Progression: Constant ratio between terms"
+},
+"Standard G.P. form: Represented as a, ar, ar², ar³, ..., arn-1.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"r": 3,
+"n": 4,
+"caption": "Standard GP form: a, ar, ar^2..."
+},
+"Non-zero condition: Every term in a G.P. must be non-zero for the ratio to exist.": {
+"family": "seq",
+"kind": "GP",
+"a": 5,
+"r": 0.5,
+"n": 4,
+"caption": "Non-zero terms in a GP sequence"
+},
+"Finding n: Using powers of the common ratio to solve for the term's position.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"r": 2,
+"n": 8,
+"caption": "Solving for n in GP where an = 256"
+},
+"Sum of n terms (Sn) for r = 1: The sum is simply na.": {
+"family": "seq",
+"kind": "GP",
+"a": 5,
+"r": 1,
+"n": 6,
+"caption": "Sum of GP when r = 1: Sn = na"
+},
+"Sum of n terms (Sn) for r ≠ 1: Formula Sn = a(1 - rⁿ) / (1 - r).": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 5,
+"caption": "Sum of GP for r != 1: Sn = a(1 - r^n)/(1 - r)"
+},
+"Alternative Sn formula: Sn = a(rⁿ - 1) / (r - 1), often used when |r| > 1.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 3,
+"n": 4,
+"caption": "Alternative Sn formula for |r| > 1"
+},
+"Three-term G.P. selection: Use a/r, a, ar to simplify product-based problems.": {
+"family": "seq",
+"kind": "GP",
+"a": 10,
+"r": 2,
+"n": 3,
+"caption": "Three-term GP selection: 5, 10, 20"
+},
+"Non-G.P. to G.P. conversion: Solving 7, 77, 777... by multiplying by 9/7 and using (10ⁿ-1).": {
+"family": "seq",
+"kind": "GP",
+"a": 7,
+"r": 10,
+"n": 3,
+"caption": "Solving 7, 77, 777... using 10^n - 1"
+},
+"Geometric Mean (G.M.) of a and b: Defined as the square root of their product, √ab.": {
+"family": "stats",
+"data": [
+4,
+16
+],
+"caption": "Geometric Mean of 4 and 16 is sqrt(4*16) = 8"
+},
+"G.M. property: If a, G, b are in G.P., then G² = ab.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"r": 3,
+"n": 3,
+"caption": "G^2 = ab for GP terms 2, 6, 18"
+},
+"Inserting G.M.s: Adding numbers between a and b to maintain a geometric progression.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 5,
+"caption": "Inserting three GMs between 1 and 16"
+},
+"Sum of products: Corresponding terms of two G.P.s (ai and Ai) form a new G.P.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 6,
+"n": 3,
+"caption": "Product of corresponding GP terms forms a new GP"
+},
+"Common ratio of product G.P.: The new ratio is the product of the original ratios (rR).": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 6,
+"n": 3,
+"caption": "Common ratio of product GP is the product of ratios"
+},
+"Ratio of sums: Sum of first n terms divided by sum of next n terms is 1/rⁿ.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4,
+"caption": "Ratio of consecutive sum blocks in a GP"
+},
+"Continuous G.P. condition: For a, b, c, d in G.P., (b/a) = (c/b) = (d/c).": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"r": 3,
+"n": 4,
+"caption": "Continuous GP condition: b/a = c/b = d/c"
+},
+"Compound Interest: Amount A = P(1 + i)ⁿ forms a G.P. with common ratio (1+i).": {
+"family": "seq",
+"kind": "GP",
+"a": 1000,
+"r": 1.1,
+"n": 5,
+"caption": "Compound Interest growth as a GP"
+},
+"Power of terms: If a, b, c, d are in G.P., then aⁿ, bⁿ, cⁿ, dⁿ are also in G.P.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 4,
+"n": 3,
+"caption": "Powers of GP terms (a^n, b^n...) form a new GP"
+},
+"Arithmetic Mean (A.M.): The average of two numbers, A = (a + b) / 2.": {
+"family": "stats",
+"data": [
+10,
+20
+],
+"caption": "Arithmetic Mean of 10 and 20 is 15"
+},
+"Property of p, q, s: If these are 5th, 8th, 11th terms of G.P., then q² = ps.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 11,
+"caption": "Relation q^2 = ps for specific GP term indices"
+},
+"Sum of squares zero: (ap-b)² + (bp-c)² + (cp-d)² = 0 implies a, b, c, d are in G.P.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4,
+"caption": "Sum of squares condition implying a GP"
+},
+"Inequality proof for G.P.: Using (a²p² - 2abp + b²) logic to prove a, b, c, d progression.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4,
+"caption": "Inequality logic to prove a, b, c, d in GP"
+},
+"Functional equation f(x+y)=f(x)f(y): Implies terms f(1), f(2), ... form a G.P.": {
+"family": "fplot",
+"f": "2**x",
+"x": [
+0,
+4
+],
+"caption": "Functional equation f(x+y)=f(x)f(y) implies a GP"
+},
+"G.P. term index relation: If p, q, r are in A.P., then aₚ, a_q, a_r are in G.P.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+2,
+4,
+8
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+4
+],
+[
+3,
+8
+]
+],
+"caption": "Indices in AP map to terms in GP"
+},
+"Identity P²Rⁿ = Sⁿ: Relates product P, sum S, and sum of reciprocals R in G.P.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 3,
+"caption": "Identity P^2 * R^n = S^n in Geometric Progression"
+},
+"Sum of even terms: Total sum of G.P. with 2n terms is (1+r) times sum of odd terms.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 6,
+"caption": "Sum of even terms vs odd terms in a GP"
+},
+"G.P. under Reciprocals: If a1, a2... is G.P. with ratio r, reciprocals form G.P. with ratio 1/r.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 0.5,
+"n": 4,
+"caption": "Reciprocals of GP terms form a new GP with ratio 1/r"
+},
+"Product of n G.M.s: The product of n geometric means between a and b is (√ab)ⁿ.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 5,
+"caption": "Product of n geometric means inserted between a and b"
+},
+"Minimizing x + 1/x: For x > 0, the minimum value is 2 (attained when x = 1/x).": {
+"family": "numline",
+"intervals": [
+[
+2,
+"inf",
+"[)"
+]
+],
+"inequality": "x + 1/x ≥ 2",
+"caption": "Minimum value of x + 1/x for positive x is 2"
+},
+"Inequality (a²+b²+c²)(b²+c²+d²) ≥ (ab+bc+cd)²: Cauchy-Schwarz variant in G.P. contexts.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4,
+"caption": "Cauchy-Schwarz inequality application in GP"
+},
+"G.P. term power property: aⁿ · bᵐ = cᵏ type relations using log or powers of r.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 3,
+"caption": "Power property of terms in a Geometric Progression"
+},
+"Functional notation: Using a(n) interchangeably with an to emphasize the natural number domain.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+"a1",
+"a2",
+"a3",
+"a4"
+],
+"pairs": [
+[
+1,
+"a1"
+],
+[
+2,
+"a2"
+],
+[
+3,
+"a3"
+],
+[
+4,
+"a4"
+]
+]
+},
+"Series definition: The expression formed by the indicated sum of a sequence's terms.": {
+"family": "seq",
+"kind": "AP",
+"a": 2,
+"d": 3,
+"n": 5
+},
+"'Sum of a series': The actual numeric result obtained by adding the indicated terms.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 0.5,
+"n": 5
+},
+"Recursive series generation: Finding terms sequentially when an depends on an-1.": {
+"family": "seq",
+"kind": "GP",
+"a": 5,
+"r": 2,
+"n": 5
+},
+"Common ratio (r): The constant factor r = ak+1 / ak for all k ≥ 1.": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"r": 2,
+"n": 4
+},
+"General term of a G.P.: Calculated using the formula an = arn-1.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"r": 3,
+"n": 4
+}
+},
+"report": {
+"template_planned": 2,
+"spec_written": 0,
+"code_ok": 0,
+"judged_ok": 0,
+"ideas": 46,
+"template_coverage_after": 0.0,
+"memo_reused": 46,
+"memo_skipped_failed": 46
+},
+"why": {},
+"figplan": {
+"Sequence definition: An ordered collection with an identified first, second, and third member.": "seq",
+"Terms of a sequence: Individual numbers denoted as a1, a2, ..., an with positional subscripts.": "seq",
+"General term (an): The algebraic rule or formula defining the number at the nth position.": "concept",
+"Finite sequence: A sequence containing a fixed, countable number of terms.": "seq",
+"Infinite sequence: A sequence that continues indefinitely without a final term.": "seq",
+"Generating sequences from formulas: Substituting n = 1, 2, 3... to find specific terms.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53758/index.cnxml",
+"Even natural numbers sequence: Represented by the general term an = 2n.": "seq",
+"Odd natural numbers sequence: Represented by the general term an = 2n - 1.": "concept",
+"Recurrence relations: Defining a term based on one or more preceding terms.": "concept",
+"Fibonacci sequence definition: a1 = a2 = 1 and an = an-2 + an-1 for n > 2.": "web:https://commons.wikimedia.org/wiki/File:Fibonacci_Squares.svg",
+"Prime number sequence: A sequence defined by a verbal rule rather than an algebraic formula.": "concept",
+"Functional perspective: A sequence is a function whose domain is the set of natural numbers.": "mapping",
+"Functional notation: Using a(n) interchangeably with an to emphasize the natural number domain.": "mapping",
+"Pattern recognition: Identifying a theoretical scheme or rule to generate terms in succession.": "web:https://commons.wikimedia.org/wiki/File:Seriation_task_w_shapes.jpg",
+"Ancestral growth: Example of a sequence doubling every generation (2, 4, 8...).": "concept",
+"Successive quotients: Example of an infinite sequence from division (e.g., 10 divided by 3).": "concept",
+"Series definition: The expression formed by the indicated sum of a sequence's terms.": "seq",
+"Sigma notation (Σ): Compact representation for a sum, indicating starting and ending indices.": "web:https://commons.wikimedia.org/wiki/File:Sigma_summation_notation.svg",
+"Finite series: A series associated with a finite sequence, having a specific number of terms.": "seq",
+"Infinite series: A series associated with an infinite sequence, denoted with trailing ellipses.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53743/index.cnxml",
+"'Sum of a series': The actual numeric result obtained by adding the indicated terms.": "seq",
+"Finding terms from an: Substituting integer values of n into a defined algebraic expression.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53758/index.cnxml",
+"Recursive series generation: Finding terms sequentially when an depends on an-1.": "seq",
+"Evaluating the 20th term: Direct substitution of n=20 into the general term formula.": "concept",
+"Summing alternating sequences: Handling (-1)^(n-1) factors that flip signs between terms.": "seq",
+"Constructing a series: Writing out the summation expression corresponding to a recursive sequence.": "seq",
+"Geometric Progression (G.P.): Sequence where each term bears a constant ratio to the preceding term.": "seq",
+"Common ratio (r): The constant factor r = ak+1 / ak for all k ≥ 1.": "seq",
+"Standard G.P. form: Represented as a, ar, ar², ar³, ..., arn-1.": "seq",
+"Non-zero condition: Every term in a G.P. must be non-zero for the ratio to exist.": "seq",
+"General term of a G.P.: Calculated using the formula an = arn-1.": "seq",
+"Determining r: Divide any term by its immediate predecessor (e.g., a2/a1).": "concept",
+"Finding n: Using powers of the common ratio to solve for the term's position.": "seq",
+"G.P. with negative r: Terms alternate in sign (e.g., 1/9, -1/27, 1/81).": "concept",
+"Sum of n terms (Sn) for r = 1: The sum is simply na.": "seq",
+"Sum of n terms (Sn) for r ≠ 1: Formula Sn = a(1 - rⁿ) / (1 - r).": "seq",
+"Alternative Sn formula: Sn = a(rⁿ - 1) / (r - 1), often used when |r| > 1.": "seq",
+"Relating terms: The 10th term a10 is a multiplied by r raised to power 9.": "concept",
+"Ratio of two terms: (ar^m) / (ar^k) = r^(m-k), useful for finding r.": "concept",
+"Three-term G.P. selection: Use a/r, a, ar to simplify product-based problems.": "seq",
+"Product of three terms: In the form (a/r)(a)(ar) = a³, the ratio r cancels out.": "concept",
+"Non-G.P. to G.P. conversion: Solving 7, 77, 777... by multiplying by 9/7 and using (10ⁿ-1).": "seq",
+"Biological growth G.P.: Bacteria doubling every hour follows the sequence a, 2a, 4a...": "photo:bacteria culture",
+"Geometric Mean (G.M.) of a and b: Defined as the square root of their product, √ab.": "stats",
+"G.M. property: If a, G, b are in G.P., then G² = ab.": "seq",
+"Inserting G.M.s: Adding numbers between a and b to maintain a geometric progression.": "seq",
+"Sum of products: Corresponding terms of two G.P.s (ai and Ai) form a new G.P.": "seq",
+"Common ratio of product G.P.: The new ratio is the product of the original ratios (rR).": "seq",
+"Product of n terms: If first term is a and nth is b, Product P² = (ab)ⁿ.": "concept",
+"Ratio of sums: Sum of first n terms divided by sum of next n terms is 1/rⁿ.": "seq",
+"Continuous G.P. condition: For a, b, c, d in G.P., (b/a) = (c/b) = (d/c).": "seq",
+"Compound Interest: Amount A = P(1 + i)ⁿ forms a G.P. with common ratio (1+i).": "seq",
+"Power of terms: If a, b, c, d are in G.P., then aⁿ, bⁿ, cⁿ, dⁿ are also in G.P.": "seq",
+"Arithmetic Mean (A.M.): The average of two numbers, A = (a + b) / 2.": "stats",
+"Relationship A.M. ≥ G.M.: For positive real numbers a and b, A.M. is never less than G.M.": "concept",
+"Proof of A ≥ G: Derived from the non-negative square (√a - √b)² ≥ 0.": "concept",
+"A - G expression: A - G = (√a - √b)² / 2, which is always ≥ 0.": "concept",
+"Equality case: A.M. equals G.M. if and only if the numbers a and b are equal.": "concept",
+"Solving for numbers: Given A and G, the numbers are roots of x² - 2Ax + G² = 0.": "concept",
+"Root formula for a and b: x = A ± √(A² - G²).": "concept",
+"Factored root form: x = A ± √((A + G)(A - G)).": "concept",
+"A.M./G.M. of roots: If A and G of roots are given, the quadratic is x² - (2A)x + G².": "concept",
+"Component and Dividendo: Technique to find ratio a:b from (a+b) and √(ab).": "concept",
+"G.M. condition for n: Value of n such that (aⁿ⁺¹ + bⁿ⁺¹)/(aⁿ + bⁿ) = √ab.": "concept",
+"Property of p, q, s: If these are 5th, 8th, 11th terms of G.P., then q² = ps.": "seq",
+"Sum of squares zero: (ap-b)² + (bp-c)² + (cp-d)² = 0 implies a, b, c, d are in G.P.": "seq",
+"Inequality proof for G.P.: Using (a²p² - 2abp + b²) logic to prove a, b, c, d progression.": "seq",
+"Functional equation f(x+y)=f(x)f(y): Implies terms f(1), f(2), ... form a G.P.": "fplot",
+"Sum of terms from (n+1) to 2n: Calculated as S₂ₙ - Sₙ.": "concept",
+"Ratio of consecutive sum blocks: (Sₙ) / (S₂ₙ - Sₙ) = 1 / rⁿ.": "concept",
+"G.P. term index relation: If p, q, r are in A.P., then aₚ, a_q, a_r are in G.P.": "mapping",
+"Identity P²Rⁿ = Sⁿ: Relates product P, sum S, and sum of reciprocals R in G.P.": "seq",
+"A.M. and G.M. constraint: Sum of two numbers is k times their G.M.": "concept",
+"Ratio calculation: If a+b=6√ab, then a:b = (3+2√2):(3-2√2).": "concept",
+"Insertion of two G.M.s: Solving r³ = b/a to find G1 and G2.": "concept",
+"Sum of even terms: Total sum of G.P. with 2n terms is (1+r) times sum of odd terms.": "seq",
+"G.P. under Reciprocals: If a1, a2... is G.P. with ratio r, reciprocals form G.P. with ratio 1/r.": "seq",
+"Product of n G.M.s: The product of n geometric means between a and b is (√ab)ⁿ.": "seq",
+"Minimizing x + 1/x: For x > 0, the minimum value is 2 (attained when x = 1/x).": "numline",
+"Maxmizing product given sum: For constant a+b, product ab is max when a=b.": "concept",
+"Inequality (a²+b²+c²)(b²+c²+d²) ≥ (ab+bc+cd)²: Cauchy-Schwarz variant in G.P. contexts.": "seq",
+"Finding r from sum blocks: If S₃ = 16 and S₆ - S₃ = 128, then r³ = 128/16 = 8.": "concept",
+"G.P. term power property: aⁿ · bᵐ = cᵏ type relations using log or powers of r.": "seq",
+"Geometric Mean of n numbers: Generalization G = (a1·a2·...·an)^(1/n).": "web:https://commons.wikimedia.org/wiki/File:Right_angle_altitude.svg",
+"Condition for roots in G.P.: Product of roots relationship in higher order equations.": "concept",
+"Proving G.P. from sums: If a+bn, b+cn, c+dn are in G.P., then a, b, c, d are in G.P.": "concept",
+"Logarithmic link: If a, b, c are in G.P., then log a, log b, log c are in A.P.": "concept",
+"Geometric Mean geometric construction: Altitude to the hypotenuse of a right triangle.": "web:https://commons.wikimedia.org/wiki/File:Geometric_Mean_Construction.png",
+"Scaling property: If A.M. and G.M. of a, b are A, G, then for ka, kb they are kA, kG.": "concept",
+"Triangle inequality vs A.M.-G.M.: Comparing different bounds for sums of terms.": "web:https://commons.wikimedia.org/wiki/File:Triangle_inequality_metric.png",
+"Reciprocal sum R: R = Sₙ / (a · arⁿ⁻¹), where a · arⁿ⁻¹ is the product of first and last terms.": "concept",
+"A.M.-G.M. for non-distinct terms: Equality holds even if set contains identical values.": "concept"
+},
+"sp_tried": {
+"General term (an): The algebraic rule or formula defining the number at the nth position.": "b8686be4ed",
+"Generating sequences from formulas: Substituting n = 1, 2, 3... to find specific terms.": "b8686be4ed",
+"Odd natural numbers sequence: Represented by the general term an = 2n - 1.": "b8686be4ed",
+"Recurrence relations: Defining a term based on one or more preceding terms.": "b8686be4ed",
+"Fibonacci sequence definition: a1 = a2 = 1 and an = an-2 + an-1 for n > 2.": "b8686be4ed",
+"Prime number sequence: A sequence defined by a verbal rule rather than an algebraic formula.": "b8686be4ed",
+"Pattern recognition: Identifying a theoretical scheme or rule to generate terms in succession.": "b8686be4ed",
+"Ancestral growth: Example of a sequence doubling every generation (2, 4, 8...).": "b8686be4ed",
+"Successive quotients: Example of an infinite sequence from division (e.g., 10 divided by 3).": "b8686be4ed",
+"Sigma notation (Σ): Compact representation for a sum, indicating starting and ending indices.": "b8686be4ed",
+"Infinite series: A series associated with an infinite sequence, denoted with trailing ellipses.": "b8686be4ed",
+"Finding terms from an: Substituting integer values of n into a defined algebraic expression.": "b8686be4ed",
+"Evaluating the 20th term: Direct substitution of n=20 into the general term formula.": "b8686be4ed",
+"Determining r: Divide any term by its immediate predecessor (e.g., a2/a1).": "b8686be4ed",
+"G.P. with negative r: Terms alternate in sign (e.g., 1/9, -1/27, 1/81).": "b8686be4ed",
+"Relating terms: The 10th term a10 is a multiplied by r raised to power 9.": "b8686be4ed",
+"Ratio of two terms: (ar^m) / (ar^k) = r^(m-k), useful for finding r.": "b8686be4ed",
+"Product of three terms: In the form (a/r)(a)(ar) = a³, the ratio r cancels out.": "b8686be4ed",
+"Biological growth G.P.: Bacteria doubling every hour follows the sequence a, 2a, 4a...": "b8686be4ed",
+"Product of n terms: If first term is a and nth is b, Product P² = (ab)ⁿ.": "b8686be4ed",
+"Relationship A.M. ≥ G.M.: For positive real numbers a and b, A.M. is never less than G.M.": "b8686be4ed",
+"Proof of A ≥ G: Derived from the non-negative square (√a - √b)² ≥ 0.": "b8686be4ed",
+"A - G expression: A - G = (√a - √b)² / 2, which is always ≥ 0.": "b8686be4ed",
+"Equality case: A.M. equals G.M. if and only if the numbers a and b are equal.": "b8686be4ed",
+"Solving for numbers: Given A and G, the numbers are roots of x² - 2Ax + G² = 0.": "b8686be4ed",
+"Root formula for a and b: x = A ± √(A² - G²).": "b8686be4ed",
+"Factored root form: x = A ± √((A + G)(A - G)).": "b8686be4ed",
+"A.M./G.M. of roots: If A and G of roots are given, the quadratic is x² - (2A)x + G².": "b8686be4ed",
+"Component and Dividendo: Technique to find ratio a:b from (a+b) and √(ab).": "b8686be4ed",
+"G.M. condition for n: Value of n such that (aⁿ⁺¹ + bⁿ⁺¹)/(aⁿ + bⁿ) = √ab.": "b8686be4ed",
+"Sum of terms from (n+1) to 2n: Calculated as S₂ₙ - Sₙ.": "b8686be4ed",
+"Ratio of consecutive sum blocks: (Sₙ) / (S₂ₙ - Sₙ) = 1 / rⁿ.": "b8686be4ed",
+"A.M. and G.M. constraint: Sum of two numbers is k times their G.M.": "b8686be4ed",
+"Ratio calculation: If a+b=6√ab, then a:b = (3+2√2):(3-2√2).": "b8686be4ed",
+"Insertion of two G.M.s: Solving r³ = b/a to find G1 and G2.": "b8686be4ed",
+"Maxmizing product given sum: For constant a+b, product ab is max when a=b.": "b8686be4ed",
+"Finding r from sum blocks: If S₃ = 16 and S₆ - S₃ = 128, then r³ = 128/16 = 8.": "b8686be4ed",
+"Geometric Mean of n numbers: Generalization G = (a1·a2·...·an)^(1/n).": "b8686be4ed",
+"Condition for roots in G.P.: Product of roots relationship in higher order equations.": "b8686be4ed",
+"Proving G.P. from sums: If a+bn, b+cn, c+dn are in G.P., then a, b, c, d are in G.P.": "b8686be4ed",
+"Logarithmic link: If a, b, c are in G.P., then log a, log b, log c are in A.P.": "b8686be4ed",
+"Geometric Mean geometric construction: Altitude to the hypotenuse of a right triangle.": "b8686be4ed",
+"Scaling property: If A.M. and G.M. of a, b are A, G, then for ka, kb they are kA, kG.": "b8686be4ed",
+"Triangle inequality vs A.M.-G.M.: Comparing different bounds for sums of terms.": "b8686be4ed",
+"Reciprocal sum R: R = Sₙ / (a · arⁿ⁻¹), where a · arⁿ⁻¹ is the product of first and last terms.": "b8686be4ed",
+"A.M.-G.M. for non-distinct terms: Equality holds even if set contains identical values.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"General term (an): The algebraic rule or formula defining the number at the nth position.": null,
+"Generating sequences from formulas: Substituting n = 1, 2, 3... to find specific terms.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53758/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_01_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_01_002.jpg",
+"title": "Sequences. (a) The terms in the sequence become arbitrarily large as n → ∞ . (b) The terms in the sequence approach 1 as n → ∞ . (c) The terms in the sequence a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Odd natural numbers sequence: Represented by the general term an = 2n - 1.": null,
+"Recurrence relations: Defining a term based on one or more preceding terms.": null,
+"Fibonacci sequence definition: a1 = a2 = 1 and an = an-2 + an-1 for n > 2.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Fibonacci_Squares.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Romain",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Fibonacci_Squares.svg/330px-Fibonacci_Squares.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Fibonacci_Squares.svg/960px-Fibonacci_Squares.svg.png",
+"title": "Fibonacci sequence: Fibonacci_Squares.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Prime number sequence: A sequence defined by a verbal rule rather than an algebraic formula.": null,
+"Pattern recognition: Identifying a theoretical scheme or rule to generate terms in succession.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Seriation_task_w_shapes.jpg",
+"licence": "CC BY-SA 4.0",
+"author": "MehreenH",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Seriation_task_w_shapes.jpg/330px-Seriation_task_w_shapes.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/18/Seriation_task_w_shapes.jpg",
+"title": "Pattern recognition (psychology): Seriation_task_w_shapes.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Ancestral growth: Example of a sequence doubling every generation (2, 4, 8...).": null,
+"Successive quotients: Example of an infinite sequence from division (e.g., 10 divided by 3).": null,
+"Sigma notation (Σ): Compact representation for a sum, indicating starting and ending indices.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Sigma_summation_notation.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Lina Maria Garcia and Sascha Lill took the figures from Wikibooks and edited the",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sigma_summation_notation.svg/330px-Sigma_summation_notation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sigma_summation_notation.svg/960px-Sigma_summation_notation.svg.png",
+"title": "Sigma_summation_notation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Infinite series: A series associated with an infinite sequence, denoted with trailing ellipses.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53743/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_05_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_05_002.jpg",
+"title": "Alternating Series. For an alternating series b 1 − b 2 + b 3 − ⋯ in which b 1 > b 2 > b 3 > ⋯ , the odd terms S 2 k + 1 in the sequence of partial sums are dec",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Finding terms from an: Substituting integer values of n into a defined algebraic expression.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53758/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 2",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_01_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_09_01_002.jpg",
+"title": "Sequences. (a) The terms in the sequence become arbitrarily large as n → ∞ . (b) The terms in the sequence approach 1 as n → ∞ . (c) The terms in the sequence a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Evaluating the 20th term: Direct substitution of n=20 into the general term formula.": null,
+"Determining r: Divide any term by its immediate predecessor (e.g., a2/a1).": null,
+"G.P. with negative r: Terms alternate in sign (e.g., 1/9, -1/27, 1/81).": null,
+"Relating terms: The 10th term a10 is a multiplied by r raised to power 9.": null,
+"Ratio of two terms: (ar^m) / (ar^k) = r^(m-k), useful for finding r.": null,
+"Product of three terms: In the form (a/r)(a)(ar) = a³, the ratio r cancels out.": null,
+"Product of n terms: If first term is a and nth is b, Product P² = (ab)ⁿ.": null,
+"Relationship A.M. ≥ G.M.: For positive real numbers a and b, A.M. is never less than G.M.": null,
+"Proof of A ≥ G: Derived from the non-negative square (√a - √b)² ≥ 0.": null,
+"A - G expression: A - G = (√a - √b)² / 2, which is always ≥ 0.": null,
+"Equality case: A.M. equals G.M. if and only if the numbers a and b are equal.": null,
+"Solving for numbers: Given A and G, the numbers are roots of x² - 2Ax + G² = 0.": null,
+"Root formula for a and b: x = A ± √(A² - G²).": null,
+"Factored root form: x = A ± √((A + G)(A - G)).": null,
+"A.M./G.M. of roots: If A and G of roots are given, the quadratic is x² - (2A)x + G².": null,
+"Component and Dividendo: Technique to find ratio a:b from (a+b) and √(ab).": null,
+"G.M. condition for n: Value of n such that (aⁿ⁺¹ + bⁿ⁺¹)/(aⁿ + bⁿ) = √ab.": null,
+"Sum of terms from (n+1) to 2n: Calculated as S₂ₙ - Sₙ.": null,
+"Ratio of consecutive sum blocks: (Sₙ) / (S₂ₙ - Sₙ) = 1 / rⁿ.": null,
+"A.M. and G.M. constraint: Sum of two numbers is k times their G.M.": null,
+"Ratio calculation: If a+b=6√ab, then a:b = (3+2√2):(3-2√2).": null,
+"Insertion of two G.M.s: Solving r³ = b/a to find G1 and G2.": null,
+"Maxmizing product given sum: For constant a+b, product ab is max when a=b.": null,
+"Finding r from sum blocks: If S₃ = 16 and S₆ - S₃ = 128, then r³ = 128/16 = 8.": null,
+"Geometric Mean of n numbers: Generalization G = (a1·a2·...·an)^(1/n).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Right_angle_altitude.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Cmglee",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Right_angle_altitude.svg/330px-Right_angle_altitude.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Right_angle_altitude.svg/960px-Right_angle_altitude.svg.png",
+"title": "Geometric mean: Right_angle_altitude.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Condition for roots in G.P.: Product of roots relationship in higher order equations.": null,
+"Proving G.P. from sums: If a+bn, b+cn, c+dn are in G.P., then a, b, c, d are in G.P.": null,
+"Logarithmic link: If a, b, c are in G.P., then log a, log b, log c are in A.P.": null,
+"Geometric Mean geometric construction: Altitude to the hypotenuse of a right triangle.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Geometric_Mean_Construction.png",
+"licence": "CC BY-SA 4.0",
+"author": "Ssaikkonen",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Geometric_Mean_Construction.png/330px-Geometric_Mean_Construction.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/2/27/Geometric_Mean_Construction.png",
+"title": "Geometric_Mean_Construction.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Scaling property: If A.M. and G.M. of a, b are A, G, then for ka, kb they are kA, kG.": null,
+"Triangle inequality vs A.M.-G.M.: Comparing different bounds for sums of terms.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Triangle_inequality_metric.png",
+"licence": "CC0",
+"author": "Toba",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Triangle_inequality_metric.png/330px-Triangle_inequality_metric.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/3/34/Triangle_inequality_metric.png",
+"title": "Triangle_inequality_metric.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Reciprocal sum R: R = Sₙ / (a · arⁿ⁻¹), where a · arⁿ⁻¹ is the product of first and last terms.": null,
+"A.M.-G.M. for non-distinct terms: Equality holds even if set contains identical values.": null
+}
+}

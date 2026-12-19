@@ -27,8 +27,10 @@ export default function SubjectPage() {
   const { subject } = useLocalSearchParams<{ subject: string }>();
   const router = useRouter();
   const { exam } = usePrefs();
-  const ex = exam ?? "JEE";
   const sid = isSubjectId(subject) ? subject : "physics";
+  // iteration 93: Biology exists only in the NEET syllabus - a cold load must not paint the JEE syllabus (empty Class 11 grid)
+  // while prefs are still settling, and a stale syllabus reply must never overwrite the current exam's
+  const ex = sid === "biology" ? "NEET" : exam ?? "JEE";
   const name = SUBJECTS[sid].name;
   const [cls, setCls] = useState<Cls>("Class 11");
   const [syl, setSyl] = useState<Awaited<ReturnType<typeof loadSyllabus>> | undefined>(undefined);
@@ -36,7 +38,13 @@ export default function SubjectPage() {
   const tabKey = `witcards.tab.${sid}`;
 
   useEffect(() => { void storage.getItem<string>(tabKey, "Class 11").then((v) => setCls(v === "Class 12" ? "Class 12" : "Class 11")); }, [tabKey]);
-  useEffect(() => { void loadSyllabus(ex).then(setSyl); void loadCounts(ex).then((c) => setCounts(c ?? {})); }, [ex]);
+  useEffect(() => {
+    let live = true;
+    setSyl(undefined);
+    void loadSyllabus(ex).then((v) => { if (live) setSyl(v); });
+    void loadCounts(ex).then((c) => { if (live) setCounts(c ?? {}); });
+    return () => { live = false; };
+  }, [ex]);
   const blocks = useMemo(() => subjectChapters(syl ?? null, name, cls), [syl, name, cls]);
   const seenBy = useSeenByChapter(counts);
   const { fav_chapters } = useMarks();

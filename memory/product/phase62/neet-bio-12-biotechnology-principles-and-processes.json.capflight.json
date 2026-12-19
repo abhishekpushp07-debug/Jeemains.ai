@@ -1,0 +1,605 @@
+{
+"specs": {
+"Genetic engineering: Altering DNA/RNA chemistry to introduce into hosts and change host phenotype.": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "Genetic engineering: Introduction of DNA into a host"
+},
+"Origin of Replication (ori): Specific DNA sequence responsible for initiating replication in a chromosome.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Origin of replication (ori) in a plasmid vector"
+},
+"Alien DNA multiplication: Linking alien DNA with 'ori' allows it to replicate within the host.": {
+"family": "rdna",
+"highlight": "Transform",
+"caption": "Replication of alien DNA linked to ori in host"
+},
+"Source of first rDNA: Antibiotic resistance gene isolated from a native Salmonella plasmid.": {
+"family": "plasmid",
+"site": "ampR",
+"caption": "Antibiotic resistance gene used in first rDNA"
+},
+"Molecular scissors: Discovery of restriction enzymes enabled cutting DNA at specific, reproducible locations.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "EcoRI cutting DNA at a specific recognition sequence"
+},
+"Plasmid vectors: Act as delivery vehicles for alien DNA, analogous to mosquito malarial vectors.": {
+"family": "rdna",
+"highlight": "Transform",
+"caption": "Plasmid vector delivering alien DNA into host cell"
+},
+"DNA ligase: Enzyme that joins the ends of cut DNA molecules to create circular rDNA.": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "DNA ligase joining ends to form circular rDNA"
+},
+"DNA Palindrome: Sequence where 5'→3' reading is identical on both complementary DNA strands.": {
+"family": "dnapair",
+"seq": "GAATTC",
+"caption": "Palindromic DNA sequence (EcoRI site)"
+},
+"Cutting pattern: Cuts slightly away from center of palindrome, between same two bases on opposite strands.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "Staggered cut between G and A in a palindrome"
+},
+"Sticky ends: Single-stranded overhanging stretches that facilitate H-bonding with complementary cut counterparts.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "Formation of single-stranded sticky ends"
+},
+"Gel Electrophoresis principle: Separates DNA fragments based on negative charge moving towards the anode (+).": {
+"family": "gel",
+"lanes": {
+"Cathode (-)": [
+10000,
+8000
+],
+"Anode (+)": [
+500,
+200
+]
+},
+"caption": "Electrophoresis: DNA moving toward positive anode"
+},
+"Agarose gel matrix: Natural polymer from seaweeds providing a sieving effect for DNA separation.": {
+"family": "gel",
+"lanes": {
+"DNA Ladder": [
+5000,
+2500,
+1000
+],
+"Sample": [
+3000
+]
+},
+"caption": "DNA separation within agarose gel matrix"
+},
+"Sieving effect: Smaller DNA fragments move farther and faster through the agarose pores.": {
+"family": "gel",
+"lanes": {
+"Lane 1": [
+10000,
+5000,
+1000,
+100
+]
+},
+"caption": "Sieving effect: smaller fragments moving farther"
+},
+"Loading site: DNA samples are loaded into wells at the cathode (-) end of the gel.": {
+"family": "gel",
+"lanes": {
+"Wells": [
+10000,
+10000
+]
+},
+"caption": "DNA samples loaded in wells at the cathode end"
+},
+"Visual appearance: Separated DNA appears as bright orange bands under UV light after staining.": {
+"family": "gel",
+"lanes": {
+"UV View": [
+4000,
+2000,
+500
+]
+},
+"caption": "DNA visualized as bright orange bands under UV"
+},
+"Elution: The process of cutting out and extracting DNA fragments from the agarose gel.": {
+"family": "gel",
+"lanes": {
+"Elution": [
+2000
+]
+},
+"caption": "Extraction of DNA fragment from the gel matrix"
+},
+"Vector characteristic: Plasmids and bacteriophages replicate independently of host chromosomal control.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Plasmid replicating independently of host chromosome"
+},
+"Transformation: Procedure where a piece of DNA is introduced into a host bacterium.": {
+"family": "competent",
+"caption": "Transformation: Introduction of rDNA into host cell"
+},
+"Competent cells: Host cells treated with divalent cations (Ca2+) to increase DNA uptake efficiency.": {
+"family": "competent",
+"caption": "Ca2+ treatment to create competent host cells"
+},
+"Heat shock method: DNA-cell mixture incubated on ice, then 42°C, then back to ice.": {
+"family": "competent",
+"caption": "Heat shock method: 42°C incubation for DNA uptake"
+},
+"Digestion monitoring: Agarose gel electrophoresis checks if the source and vector DNA are properly cut.": {
+"family": "gel",
+"lanes": {
+"Uncut": [
+10000
+],
+"Digested": [
+6000,
+4000
+]
+},
+"caption": "Monitoring DNA digestion by gel electrophoresis"
+},
+"Recombinant DNA preparation: Mixing 'gene of interest' with cut vector and adding DNA ligase.": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "Preparation of rDNA by ligating gene and vector"
+},
+"PCR (Polymerase Chain Reaction): In vitro technique to synthesize multiple copies of target DNA.": {
+"family": "pcr",
+"cycles": 30,
+"start": 1,
+"caption": "PCR: In vitro amplification of target DNA"
+},
+"PCR Primers: Small chemically synthesized oligonucleotides complementary to the ends of the target region.": {
+"family": "pcr",
+"cycles": 1,
+"start": 1,
+"caption": "Oligonucleotide primers binding to DNA ends"
+},
+"PCR Step 1 (Denaturation): High temperature (94-96°C) to separate double-stranded DNA into single strands.": {
+"family": "pcr",
+"cycles": 1,
+"start": 1,
+"caption": "Denaturation: Strand separation at high heat"
+},
+"PCR Step 2 (Annealing): Lower temperature to allow primers to bind to their complementary sequences.": {
+"family": "pcr",
+"cycles": 1,
+"start": 1,
+"caption": "Annealing: Primers binding to single strands"
+},
+"PCR Step 3 (Extension): DNA polymerase extends primers using dNTPs and template DNA.": {
+"family": "pcr",
+"cycles": 1,
+"start": 1,
+"caption": "Extension: DNA polymerase synthesizing new strands"
+},
+"Taq Polymerase: Thermostable enzyme from Thermus aquaticus that survives high-temperature denaturation steps.": {
+"family": "pcr",
+"cycles": 30,
+"start": 1,
+"caption": "Taq polymerase extending DNA from Thermus aquaticus"
+},
+"PCR Yield: Approximately 1 billion copies of a DNA segment after 30 amplification cycles.": {
+"family": "pcr",
+"cycles": 30,
+"start": 1,
+"caption": "Exponential yield: 1 billion copies after 30 cycles"
+},
+"Large-scale production: Necessary for commercial feasibility; utilizes bioreactors (100-1000 liters).": {
+"family": "bioreactor",
+"caption": "Large-scale 1000L bioreactor for production"
+},
+"Continuous culture system: Fresh medium added while used medium is drained to maintain log phase.": {
+"family": "graph",
+"x": {
+"label": "t (h)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Cells",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10*2**x",
+"label": "Log Phase"
+}
+],
+"caption": "Continuous culture maintaining exponential growth"
+},
+"Downstream processing: Series of processes including separation and purification of the biosynthesized product.": {
+"family": "downstream",
+"caption": "Separation and purification in downstream processing"
+},
+"Product formulation: Addition of preservatives and clinical trials (for drugs) before marketing.": {
+"family": "downstream",
+"caption": "Final product formulation and quality testing"
+},
+"First recombinant DNA construction: Stanley Cohen and Herbert Boyer, 1972, using Salmonella typhimurium.": {
+"family": "rdna",
+"highlight": "Ligate",
+"caption": "First construction of recombinant DNA (1972)"
+},
+"First restriction endonuclease: Hind II; its functioning depends on a specific 6 bp recognition sequence.": {
+"family": "restriction",
+"site": "GTCGAC",
+"cut": 3,
+"enzyme": "HindII",
+"caption": "Hind II recognition sequence (6 bp)"
+},
+"Endonucleases: Nucleases that make internal cuts at specific positions within the DNA molecule.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "Endonuclease making internal cuts at specific sites"
+},
+"Mechanism: Enzyme 'inspects' DNA length, binds recognition sequence, and cuts sugar-phosphate backbones.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "EcoRI cutting sugar-phosphate backbone"
+},
+"Vector engineering: Designed for easy linking of foreign DNA and selection of transformants.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Cloning vector pBR322"
+},
+"Origin of replication (ori): Site initiating replication and controlling the copy number of linked DNA.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Origin of replication (ori) in pBR322"
+},
+"Selectable marker: Gene that helps identify and eliminate non-transformants while permitting transformant growth.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Selectable markers ampR and tetR in pBR322"
+},
+"E. coli markers: Genes conferring resistance to ampicillin, chloramphenicol, tetracycline, or kanamycin.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Antibiotic resistance genes as selectable markers"
+},
+"Cloning sites: Specific recognition sequences; preferably only one site for a given restriction enzyme.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Unique BamHI recognition site in pBR322 tetR gene"
+},
+"Ligation strategy: Ligating foreign DNA at a restriction site located within a selectable marker gene.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Ligating foreign DNA into the BamHI site"
+},
+"Insertional inactivation: Loss of a marker's function (e.g., antibiotic resistance) due to DNA insertion.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Insertional inactivation of the tetR gene"
+},
+"pBR322 BamHI insertion: Recombinant DNA loses tetracycline resistance but retains ampicillin resistance.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "pBR322 recombinant (ampR retains, tetR lost)"
+},
+"Restriction digestion setup: Purified DNA incubated with restriction enzyme at optimal temperature and pH.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI",
+"caption": "Restriction digestion of purified DNA"
+},
+"Selection of transformants: Using antibiotic resistance (e.g., ampicillin) to identify cells that took up rDNA.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "Selection using ampicillin resistance marker"
+},
+"Stirred-tank bioreactor design: Cylindrical with curved base to facilitate mixing and oxygen distribution.": {
+"family": "bioreactor",
+"caption": "Simple stirred-tank bioreactor design"
+},
+"Oxygen delivery: Provided by the stirrer (agitator) system or by bubbling air through the reactor.": {
+"family": "bioreactor",
+"caption": "Oxygen delivery via stirrer agitator system"
+},
+"Bioreactor control systems: Monitor and regulate temperature, pH, substrate, salts, vitamins, and oxygen.": {
+"family": "bioreactor",
+"caption": "Bioreactor monitoring and control systems"
+},
+"Sparged stirred-tank: Increases surface area for oxygen transfer by bubbling air through the medium.": {
+"family": "bioreactor",
+"caption": "Sparged stirred-tank bioreactor for oxygen transfer"
+},
+"Bioprocess engineering: Maintaining sterile conditions for mass growth of specific microbes or eukaryotic cells.": {
+"family": "bioreactor"
+},
+"Sexual reproduction vs. Asexual: Variation and unique combinations versus preservation of genetic information.": {
+"family": "gameto",
+"diploid": 46
+},
+"Cloning: The process of making multiple identical copies of any template DNA sequence.": {
+"family": "pcr",
+"cycles": 3,
+"start": 1
+},
+"Naming convention (Order): Roman numerals indicate the order of isolation from that bacterial strain.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI"
+},
+"DNA Ligase role: Joins sticky ends of source DNA and vector DNA end-to-end.": {
+"family": "rdna",
+"highlight": "Ligate"
+},
+"Recombinant DNA formation: Requires cutting both vector and source DNA with the same restriction enzyme.": {
+"family": "restriction",
+"site": "GAATTC",
+"cut": 1,
+"enzyme": "EcoRI"
+},
+"Selection of pBR322 recombinants: Grow on ampicillin (selects transformants), then replica plate on tetracycline.": {
+"family": "plasmid",
+"site": "BamHI"
+},
+"Recombinant vs Non-recombinant: Recombinants die on the antibiotic whose gene was inactivated by insertion.": {
+"family": "plasmid",
+"site": "PstI"
+},
+"Small-scale production: Laboratory cultures used for initial extraction and protein purification.": {
+"family": "bioreactor"
+}
+},
+"report": {
+"template_planned": 57,
+"spec_written": 56,
+"code_ok": 55,
+"judged_ok": 60,
+"ideas": 92,
+"template_coverage_after": 0.652,
+"memo_reused": 0,
+"second_pass_added": 27,
+"memo_skipped_failed": 0
+},
+"why": {
+"First restriction endonuclease: Hind II; its functioning depends on a specific 6 bp recognition sequence.": "Incorrect base sequence for Hind II recognition site.",
+"Exonucleases: Nucleases that remove nucleotides specifically from the 5' or 3' ends of DNA.": "Incorrect representation of exonuclease action.",
+"Endonucleases: Nucleases that make internal cuts at specific positions within the DNA molecule.": "Incorrect endonuclease cut location and description.",
+"Mechanism: Enzyme 'inspects' DNA length, binds recognition sequence, and cuts sugar-phosphate backbones.": "Incorrect cut positions for EcoRI mechanism.",
+"Cloning sites: Specific recognition sequences; preferably only one site for a given restriction enzyme.": "Uses incorrect plasmid diagram showing tetR and ampR genes.",
+"Ligation strategy: Ligating foreign DNA at a restriction site located within a selectable marker gene.": "Incorrect text summary stating recombinants grow on ampicillin only.",
+"Insertional inactivation: Loss of a marker's function (e.g., antibiotic resistance) due to DNA insertion.": "Incorrect text summary: insert at tetR should inactivate it.",
+"pBR322 BamHI insertion: Recombinant DNA loses tetracycline resistance but retains ampicillin resistance.": "Uses identical plasmid template instead of recombinant visualization.",
+"Ti plasmid usage: Disarmed to lose pathogenicity while remaining a vector for plant transformation.": "Uses bacterial pBR322 plasmid instead of Ti plasmid.",
+"Stirred-tank bioreactor design: Cylindrical with curved base to facilitate mixing and oxygen distribution.": "Generic reactor diagram used for specific design concept.",
+"Oxygen delivery: Provided by the stirrer (agitator) system or by bubbling air through the reactor.": "Generic reactor diagram used for oxygen delivery concept.",
+"Bioreactor control systems: Monitor and regulate temperature, pH, substrate, salts, vitamins, and oxygen.": "Generic reactor diagram used for control systems concept.",
+"Sparged stirred-tank: Increases surface area for oxygen transfer by bubbling air through the medium.": "Generic reactor diagram used for sparged tank concept.",
+"DNA Ligase role: Joins sticky ends of source DNA and vector DNA end-to-end.": "Reuses tile #0 workflow instead of illustrating DNA ligase action.",
+"Recombinant DNA formation: Requires cutting both vector and source DNA with the same restriction enzyme.": "Reuses tile #0 workflow instead of vector/source restriction cutting.",
+"Genetic engineering advantage: Isolates and introduces only desirable genes without bringing in undesirable ones.": "Incorrect diagram; shows generic cloning steps instead of genetic advantage.",
+"Requirement for inheritance: Alien DNA must integrate into host genome to replicate with host DNA.": "Incorrect diagram; shows cloning steps instead of genome integration.",
+"Initial cloning host: Escherichia coli, closely related to Salmonella, used to replicate the recombinant plasmid.": "Incorrect diagram; shows cloning steps instead of initial cloning host.",
+"Disarmed pathogen vectors: Using modified viruses/bacteria to infect cells and transfer rDNA.": "All tiles reuse identical generic workflow chart instead of specific idea.",
+"Summary of tools: Restriction enzymes, polymerases, ligases, vectors, and a competent host organism.": "All tiles reuse identical generic workflow chart instead of specific idea.",
+"rDNA steps: Isolation, fragmentation, fragment selection, ligation, transfer, host culture, and extraction.": "All tiles reuse identical generic workflow chart instead of specific idea.",
+"Recombinant protein: A protein encoded by a foreign gene expressed in a heterologous host.": "All tiles reuse identical generic workflow chart instead of specific idea."
+},
+"figplan": {
+"Genetic engineering: Altering DNA/RNA chemistry to introduce into hosts and change host phenotype.": "rdna",
+"Bioprocess engineering: Maintaining sterile conditions for mass growth of specific microbes or eukaryotic cells.": "bioreactor",
+"Sexual reproduction vs. Asexual: Variation and unique combinations versus preservation of genetic information.": "gameto",
+"Limitation of traditional hybridization: Often leads to inclusion/multiplication of undesirable genes with desired ones.": "concept",
+"Genetic engineering advantage: Isolates and introduces only desirable genes without bringing in undesirable ones.": "concept",
+"Fate of unintegrated alien DNA: Cannot multiply in progeny cells as it lacks replication ability.": "concept",
+"Requirement for inheritance: Alien DNA must integrate into host genome to replicate with host DNA.": "concept",
+"Origin of Replication (ori): Specific DNA sequence responsible for initiating replication in a chromosome.": "plasmid",
+"Alien DNA multiplication: Linking alien DNA with 'ori' allows it to replicate within the host.": "rdna",
+"Cloning: The process of making multiple identical copies of any template DNA sequence.": "pcr",
+"First recombinant DNA construction: Stanley Cohen and Herbert Boyer, 1972, using Salmonella typhimurium.": "rdna",
+"Source of first rDNA: Antibiotic resistance gene isolated from a native Salmonella plasmid.": "plasmid",
+"Molecular scissors: Discovery of restriction enzymes enabled cutting DNA at specific, reproducible locations.": "restriction",
+"Plasmid vectors: Act as delivery vehicles for alien DNA, analogous to mosquito malarial vectors.": "rdna",
+"DNA ligase: Enzyme that joins the ends of cut DNA molecules to create circular rDNA.": "rdna",
+"Initial cloning host: Escherichia coli, closely related to Salmonella, used to replicate the recombinant plasmid.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"Basic step 1 of GMO: Identification of DNA sequences containing the desired genes.": "concept",
+"Basic steps 2 & 3 of GMO: Introduction into host; maintenance and transfer to progeny.": "concept",
+"1963 E. coli discovery: Two enzymes identified that restrict bacteriophage growth (methylation vs. cutting).": "concept",
+"First restriction endonuclease: Hind II; its functioning depends on a specific 6 bp recognition sequence.": "restriction",
+"Restriction enzyme diversity: Over 900 enzymes isolated from 230+ bacterial strains with unique sequences.": "concept",
+"Naming convention: 1st letter genus, next 2 letters species (e.g., Eco from Escherichia coli).": "concept",
+"Naming convention (Strain): The 4th letter indicates the specific bacterial strain (e.g., R in EcoRI).": "concept",
+"Naming convention (Order): Roman numerals indicate the order of isolation from that bacterial strain.": "restriction",
+"Exonucleases: Nucleases that remove nucleotides specifically from the 5' or 3' ends of DNA.": "concept",
+"Endonucleases: Nucleases that make internal cuts at specific positions within the DNA molecule.": "restriction",
+"Mechanism: Enzyme 'inspects' DNA length, binds recognition sequence, and cuts sugar-phosphate backbones.": "restriction",
+"DNA Palindrome: Sequence where 5'→3' reading is identical on both complementary DNA strands.": "dnapair",
+"Cutting pattern: Cuts slightly away from center of palindrome, between same two bases on opposite strands.": "restriction",
+"Sticky ends: Single-stranded overhanging stretches that facilitate H-bonding with complementary cut counterparts.": "restriction",
+"DNA Ligase role: Joins sticky ends of source DNA and vector DNA end-to-end.": "rdna",
+"Recombinant DNA formation: Requires cutting both vector and source DNA with the same restriction enzyme.": "restriction",
+"Gel Electrophoresis principle: Separates DNA fragments based on negative charge moving towards the anode (+).": "gel",
+"Agarose gel matrix: Natural polymer from seaweeds providing a sieving effect for DNA separation.": "gel",
+"Sieving effect: Smaller DNA fragments move farther and faster through the agarose pores.": "gel",
+"Loading site: DNA samples are loaded into wells at the cathode (-) end of the gel.": "gel",
+"DNA visualization: Requires Ethidium bromide staining followed by exposure to UV radiation.": "photo:UV transilluminator",
+"Visual appearance: Separated DNA appears as bright orange bands under UV light after staining.": "gel",
+"Elution: The process of cutting out and extracting DNA fragments from the agarose gel.": "gel",
+"Vector characteristic: Plasmids and bacteriophages replicate independently of host chromosomal control.": "plasmid",
+"Copy number: Bacteriophages (high) vs. Plasmids (1-100+ copies per cell).": "concept",
+"Vector engineering: Designed for easy linking of foreign DNA and selection of transformants.": "plasmid",
+"Origin of replication (ori): Site initiating replication and controlling the copy number of linked DNA.": "plasmid",
+"Selectable marker: Gene that helps identify and eliminate non-transformants while permitting transformant growth.": "plasmid",
+"Transformation: Procedure where a piece of DNA is introduced into a host bacterium.": "competent",
+"E. coli markers: Genes conferring resistance to ampicillin, chloramphenicol, tetracycline, or kanamycin.": "plasmid",
+"Cloning sites: Specific recognition sequences; preferably only one site for a given restriction enzyme.": "plasmid",
+"Multiple recognition sites: Problematic because they generate many fragments, complicating the cloning process.": "concept",
+"Ligation strategy: Ligating foreign DNA at a restriction site located within a selectable marker gene.": "plasmid",
+"Insertional inactivation: Loss of a marker's function (e.g., antibiotic resistance) due to DNA insertion.": "plasmid",
+"pBR322 BamHI insertion: Recombinant DNA loses tetracycline resistance but retains ampicillin resistance.": "plasmid",
+"Selection of pBR322 recombinants: Grow on ampicillin (selects transformants), then replica plate on tetracycline.": "plasmid",
+"Recombinant vs Non-recombinant: Recombinants die on the antibiotic whose gene was inactivated by insertion.": "plasmid",
+"Alternative markers: Selection based on chromogenic substrates that produce color upon enzyme action.": "concept",
+"Alpha-complementation: Insertion of DNA into the lacZ gene (coding for beta-galactosidase).": "concept",
+"Blue-white screening: Non-recombinants produce blue colonies; recombinants (inactivated lacZ) produce white colonies.": "concept",
+"Agrobacterium tumefaciens: Natural genetic engineer that delivers T-DNA into plant cells to cause tumors.": "concept",
+"Ti plasmid usage: Disarmed to lose pathogenicity while remaining a vector for plant transformation.": "concept",
+"Retroviral vectors: Disarmed viruses used to deliver desirable genes into animal cells.": "concept",
+"Competent cells: Host cells treated with divalent cations (Ca2+) to increase DNA uptake efficiency.": "competent",
+"Heat shock method: DNA-cell mixture incubated on ice, then 42°C, then back to ice.": "competent",
+"Micro-injection: Recombinant DNA is directly injected into the nucleus of an animal cell.": "concept",
+"Biolistics (Gene gun): Cells bombarded with high-velocity gold/tungsten particles coated with DNA.": "photo:gene gun",
+"Disarmed pathogen vectors: Using modified viruses/bacteria to infect cells and transfer rDNA.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"Summary of tools: Restriction enzymes, polymerases, ligases, vectors, and a competent host organism.": "concept",
+"rDNA steps: Isolation, fragmentation, fragment selection, ligation, transfer, host culture, and extraction.": "concept",
+"Isolation of DNA: Breaking cells open to release DNA along with RNA and proteins.": "concept",
+"Cell wall enzymes: Lysozyme (bacteria), Cellulase (plants), Chitinase (fungi) to release cellular contents.": "concept",
+"RNA and Protein removal: Treatment with ribonuclease (RNase) and protease respectively.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"DNA precipitation: Addition of chilled ethanol causes purified DNA to precipitate as fine threads.": "concept",
+"Spooling: Method of collecting precipitated DNA threads by winding them onto a rod.": "concept",
+"Restriction digestion setup: Purified DNA incubated with restriction enzyme at optimal temperature and pH.": "restriction",
+"Digestion monitoring: Agarose gel electrophoresis checks if the source and vector DNA are properly cut.": "gel",
+"Recombinant DNA preparation: Mixing 'gene of interest' with cut vector and adding DNA ligase.": "rdna",
+"PCR (Polymerase Chain Reaction): In vitro technique to synthesize multiple copies of target DNA.": "pcr",
+"PCR Primers: Small chemically synthesized oligonucleotides complementary to the ends of the target region.": "pcr",
+"PCR Step 1 (Denaturation): High temperature (94-96°C) to separate double-stranded DNA into single strands.": "pcr",
+"PCR Step 2 (Annealing): Lower temperature to allow primers to bind to their complementary sequences.": "pcr",
+"PCR Step 3 (Extension): DNA polymerase extends primers using dNTPs and template DNA.": "pcr",
+"Taq Polymerase: Thermostable enzyme from Thermus aquaticus that survives high-temperature denaturation steps.": "pcr",
+"PCR Yield: Approximately 1 billion copies of a DNA segment after 30 amplification cycles.": "pcr",
+"Selection of transformants: Using antibiotic resistance (e.g., ampicillin) to identify cells that took up rDNA.": "plasmid",
+"Recombinant protein: A protein encoded by a foreign gene expressed in a heterologous host.": "concept",
+"Small-scale production: Laboratory cultures used for initial extraction and protein purification.": "bioreactor",
+"Large-scale production: Necessary for commercial feasibility; utilizes bioreactors (100-1000 liters).": "bioreactor",
+"Continuous culture system: Fresh medium added while used medium is drained to maintain log phase.": "graph",
+"Stirred-tank bioreactor design: Cylindrical with curved base to facilitate mixing and oxygen distribution.": "bioreactor",
+"Oxygen delivery: Provided by the stirrer (agitator) system or by bubbling air through the reactor.": "bioreactor",
+"Bioreactor control systems: Monitor and regulate temperature, pH, substrate, salts, vitamins, and oxygen.": "bioreactor",
+"Sparged stirred-tank: Increases surface area for oxygen transfer by bubbling air through the medium.": "bioreactor",
+"Downstream processing: Series of processes including separation and purification of the biosynthesized product.": "downstream",
+"Product formulation: Addition of preservatives and clinical trials (for drugs) before marketing.": "downstream"
+},
+"sp_tried": {
+"Limitation of traditional hybridization: Often leads to inclusion/multiplication of undesirable genes with desired ones.": "41520932d7",
+"Genetic engineering advantage: Isolates and introduces only desirable genes without bringing in undesirable ones.": "41520932d7",
+"Fate of unintegrated alien DNA: Cannot multiply in progeny cells as it lacks replication ability.": "41520932d7",
+"Requirement for inheritance: Alien DNA must integrate into host genome to replicate with host DNA.": "41520932d7",
+"Initial cloning host: Escherichia coli, closely related to Salmonella, used to replicate the recombinant plasmid.": "41520932d7",
+"Basic step 1 of GMO: Identification of DNA sequences containing the desired genes.": "41520932d7",
+"Basic steps 2 & 3 of GMO: Introduction into host; maintenance and transfer to progeny.": "41520932d7",
+"1963 E. coli discovery: Two enzymes identified that restrict bacteriophage growth (methylation vs. cutting).": "41520932d7",
+"Restriction enzyme diversity: Over 900 enzymes isolated from 230+ bacterial strains with unique sequences.": "41520932d7",
+"Naming convention: 1st letter genus, next 2 letters species (e.g., Eco from Escherichia coli).": "41520932d7",
+"Naming convention (Strain): The 4th letter indicates the specific bacterial strain (e.g., R in EcoRI).": "41520932d7",
+"Exonucleases: Nucleases that remove nucleotides specifically from the 5' or 3' ends of DNA.": "41520932d7",
+"DNA visualization: Requires Ethidium bromide staining followed by exposure to UV radiation.": "41520932d7",
+"Copy number: Bacteriophages (high) vs. Plasmids (1-100+ copies per cell).": "41520932d7",
+"Multiple recognition sites: Problematic because they generate many fragments, complicating the cloning process.": "41520932d7",
+"Alternative markers: Selection based on chromogenic substrates that produce color upon enzyme action.": "41520932d7",
+"Alpha-complementation: Insertion of DNA into the lacZ gene (coding for beta-galactosidase).": "41520932d7",
+"Blue-white screening: Non-recombinants produce blue colonies; recombinants (inactivated lacZ) produce white colonies.": "41520932d7",
+"Agrobacterium tumefaciens: Natural genetic engineer that delivers T-DNA into plant cells to cause tumors.": "41520932d7",
+"Ti plasmid usage: Disarmed to lose pathogenicity while remaining a vector for plant transformation.": "41520932d7",
+"Retroviral vectors: Disarmed viruses used to deliver desirable genes into animal cells.": "41520932d7",
+"Micro-injection: Recombinant DNA is directly injected into the nucleus of an animal cell.": "41520932d7",
+"Biolistics (Gene gun): Cells bombarded with high-velocity gold/tungsten particles coated with DNA.": "41520932d7",
+"Disarmed pathogen vectors: Using modified viruses/bacteria to infect cells and transfer rDNA.": "41520932d7",
+"Summary of tools: Restriction enzymes, polymerases, ligases, vectors, and a competent host organism.": "41520932d7",
+"rDNA steps: Isolation, fragmentation, fragment selection, ligation, transfer, host culture, and extraction.": "41520932d7",
+"Isolation of DNA: Breaking cells open to release DNA along with RNA and proteins.": "41520932d7",
+"Cell wall enzymes: Lysozyme (bacteria), Cellulase (plants), Chitinase (fungi) to release cellular contents.": "41520932d7",
+"RNA and Protein removal: Treatment with ribonuclease (RNase) and protease respectively.": "41520932d7",
+"DNA precipitation: Addition of chilled ethanol causes purified DNA to precipitate as fine threads.": "41520932d7",
+"Spooling: Method of collecting precipitated DNA threads by winding them onto a rod.": "41520932d7",
+"Recombinant protein: A protein encoded by a foreign gene expressed in a heterologous host.": "41520932d7"
+},
+"famkey": "41520932d7",
+"web": {
+"Limitation of traditional hybridization: Often leads to inclusion/multiplication of undesirable genes with desired ones.": null,
+"Genetic engineering advantage: Isolates and introduces only desirable genes without bringing in undesirable ones.": null,
+"Fate of unintegrated alien DNA: Cannot multiply in progeny cells as it lacks replication ability.": null,
+"Requirement for inheritance: Alien DNA must integrate into host genome to replicate with host DNA.": null,
+"Initial cloning host: Escherichia coli, closely related to Salmonella, used to replicate the recombinant plasmid.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_17_01_06.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_17_01_06.png",
+"title": "Biotechnology. This diagram shows the steps involved in molecular cloning. This figure illustrates the steps in molecular cloning into a plasmid called a clonin",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Basic step 1 of GMO: Identification of DNA sequences containing the desired genes.": null,
+"Basic steps 2 & 3 of GMO: Introduction into host; maintenance and transfer to progeny.": null,
+"1963 E. coli discovery: Two enzymes identified that restrict bacteriophage growth (methylation vs. cutting).": null,
+"Restriction enzyme diversity: Over 900 enzymes isolated from 230+ bacterial strains with unique sequences.": null,
+"Naming convention: 1st letter genus, next 2 letters species (e.g., Eco from Escherichia coli).": null,
+"Naming convention (Strain): The 4th letter indicates the specific bacterial strain (e.g., R in EcoRI).": null,
+"Exonucleases: Nucleases that remove nucleotides specifically from the 5' or 3' ends of DNA.": null,
+"Copy number: Bacteriophages (high) vs. Plasmids (1-100+ copies per cell).": null,
+"Multiple recognition sites: Problematic because they generate many fragments, complicating the cloning process.": null,
+"Alternative markers: Selection based on chromogenic substrates that produce color upon enzyme action.": null,
+"Alpha-complementation: Insertion of DNA into the lacZ gene (coding for beta-galactosidase).": null,
+"Agrobacterium tumefaciens: Natural genetic engineer that delivers T-DNA into plant cells to cause tumors.": null,
+"Retroviral vectors: Disarmed viruses used to deliver desirable genes into animal cells.": null,
+"Micro-injection: Recombinant DNA is directly injected into the nucleus of an animal cell.": null,
+"Disarmed pathogen vectors: Using modified viruses/bacteria to infect cells and transfer rDNA.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66545/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B22_02_10.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_B22_02_10.png",
+"title": "Structure of Prokaryotes: Bacteria and Archaea. Gene transfer mechanisms in prokaryotes. There are three mechanisms by which prokaryotes can exchange DNA. In (a",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Summary of tools: Restriction enzymes, polymerases, ligases, vectors, and a competent host organism.": null,
+"rDNA steps: Isolation, fragmentation, fragment selection, ligation, transfer, host culture, and extraction.": null,
+"Isolation of DNA: Breaking cells open to release DNA along with RNA and proteins.": null,
+"Cell wall enzymes: Lysozyme (bacteria), Cellulase (plants), Chitinase (fungi) to release cellular contents.": null,
+"RNA and Protein removal: Treatment with ribonuclease (RNase) and protease respectively.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66511/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_17_01_02-c2e7.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_17_01_02-c2e7.jpg",
+"title": "Biotechnology. This diagram shows the basic method of DNA extraction. This illustration shows the four main steps of D N A extraction. In the first step, cells ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"DNA precipitation: Addition of chilled ethanol causes purified DNA to precipitate as fine threads.": null,
+"Spooling: Method of collecting precipitated DNA threads by winding them onto a rod.": null,
+"Recombinant protein: A protein encoded by a foreign gene expressed in a heterologous host.": null
+}
+}

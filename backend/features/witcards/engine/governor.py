@@ -16,6 +16,7 @@ def floor_for(chapter: str, n_sections: int) -> int:
 PER_SECTION_MAX = 14  # the most distinct card ideas one NCERT section carries (the planner may return fewer: never padding)
 SUBJECT = {"Physics": "physics", "Chemistry": "chemistry", "Mathematics": "maths", "Biology": "biology"}
 RESERVE_MIN = 5.0
+BORROW = {"chemistry": 1.00}  # root (17 Dec): chemistry may take up to $1.00 from the reserve to keep the 60-card floor (reserve stays >= $4.38)
 
 
 class BudgetShort(Exception):
@@ -36,10 +37,14 @@ def chapters() -> dict[str, int]:
 def cards_for(subject: str, n_sections: int, chapters_left: int, per_card: float, spent: float | None = None, supported: int | None = None,
               chapter: str = "") -> int:
     left = BUCKETS[subject] - (Run.spent_bucket(subject) if spent is None else spent)
-    afford = int(left / max(1, chapters_left) / per_card)
+    afford = int(left / max(1, chapters_left) / (per_card * 1.3))  # iteration 99: the waste guard lets a chapter spend 1.3x its estimate -
+    # the plan leaves that headroom in the bucket, so a chapter can never stall at the bucket cap with nothing imported
     supported = supported or n_sections * PER_SECTION_MAX
     floor = min(floor_for(chapter, n_sections) if chapter else FLOOR, supported)
-    if afford < floor:
+    if afford < floor:  # root (17 Dec): the floor holds chapter by chapter while the bucket (+ its reserve loan) pays for it
+        loan = BORROW.get(subject, 0.0) - max(0.0, (Run.spent_bucket(subject) if spent is None else spent) - BUCKETS[subject])
+        if left + max(0.0, loan) >= floor * per_card * 1.1:
+            return floor
         raise BudgetShort(f"{subject}: ${left:.2f} left for {chapters_left} chapters buys {afford} cards/chapter at ${per_card:.4f}; floor {floor}")
     return max(floor, min(TARGET[subject], afford, supported))
 

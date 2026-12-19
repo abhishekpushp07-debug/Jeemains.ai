@@ -1,0 +1,984 @@
+{
+"specs": {
+"An Event E is defined mathematically as any subset of the Sample Space S.": {
+"family": "venn",
+"a_title": "Event E",
+"b_title": "Sample Space S",
+"a": "{ω₁}",
+"both": "E ⊂ S",
+"b": "{ω₂}"
+},
+"Occurrence of an event: Event E occurs if the experimental outcome ω belongs to set E.": {
+"family": "venn",
+"a_title": "Event E",
+"b_title": "Outcome ω",
+"a": "ω ∈ E",
+"both": "Occurs",
+"b": "ω"
+},
+"Non-occurrence: If outcome ω does not belong to E, then event E has not occurred.": {
+"family": "venn",
+"a_title": "Event E",
+"b_title": "Outcome ω",
+"a": "E",
+"both": "",
+"b": "ω ∉ E"
+},
+"Event 'A or B': Corresponds to the union A ∪ B, occurring if A, B, or both occur.": {
+"family": "venn2",
+"op": "union",
+"nA": 30,
+"nB": 30,
+"nAB": 10,
+"nU": 100
+},
+"Event 'A and B': Corresponds to the intersection A ∩ B, occurring only if both occur simultaneously.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 30,
+"nB": 30,
+"nAB": 10,
+"nU": 100
+},
+"Event 'A but not B': Corresponds to the set difference A - B.": {
+"family": "venn2",
+"op": "difference",
+"nA": 35,
+"nB": 25,
+"nAB": 10,
+"nU": 100
+},
+"Algebraic Identity for 'A but not B': A - B is equivalent to A ∩ B'.": {
+"family": "venn2",
+"op": "difference",
+"nA": 35,
+"nB": 25,
+"nAB": 10,
+"nU": 100
+},
+"Mutually Exclusive Events: Events A and B are mutually exclusive if A ∩ B = φ.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 20,
+"nB": 20,
+"nAB": 0,
+"nU": 100
+},
+"Disjoint Sets: Mutually exclusive events cannot happen at the same time; they are disjoint.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 25,
+"nB": 25,
+"nAB": 0,
+"nU": 100
+},
+"Exhaustive Events: Events E1, E2, ..., En are exhaustive if their union equals the sample space S.": {
+"family": "venn",
+"a_title": "E1 ∪ E2",
+"b_title": "S",
+"a": "E1",
+"both": "E1 ∪ E2 = S",
+"b": "E2"
+},
+"Mutually Exclusive and Exhaustive: A partition of S where events are disjoint and their union is S.": {
+"family": "venn",
+"a_title": "E1",
+"b_title": "E2",
+"a": "P(E1)",
+"both": "φ",
+"b": "P(E2)"
+},
+"Subset Relation: If event A is a subset of B, the occurrence of A implies B occurred.": {
+"family": "venn2",
+"op": "difference",
+"nA": 20,
+"nB": 50,
+"nAB": 20,
+"nU": 100
+},
+"At least one of A or B occurs: Represented by the region A ∪ B.": {
+"family": "venn2",
+"op": "union",
+"nA": 40,
+"nB": 40,
+"nAB": 20,
+"nU": 100
+},
+"Exactly one of A or B occurs: Represented by (A - B) ∪ (B - A).": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 40,
+"nB": 40,
+"nAB": 15,
+"nU": 100
+},
+"Axiomatic Probability: A real-valued function P mapping the power set of S to the interval [0, 1].": {
+"family": "mapping",
+"A": [
+"S",
+"E",
+"φ"
+],
+"B": [
+1,
+0.5,
+0
+],
+"pairs": [
+[
+"S",
+1
+],
+[
+"φ",
+0
+],
+[
+"E",
+0.5
+]
+]
+},
+"Axiom 3 (Additivity): For mutually exclusive E and F, P(E ∪ F) = P(E) + P(F).": {
+"family": "venn2",
+"op": "union",
+"nA": 30,
+"nB": 40,
+"nAB": 0,
+"nU": 100
+},
+"Addition Theorem: P(A ∪ B) = P(A) + P(B) - P(A ∩ B) for any two events.": {
+"family": "venn2",
+"op": "union",
+"nA": 50,
+"nB": 40,
+"nAB": 20,
+"nU": 100
+},
+"Derivation of Addition Theorem: Subtracting the intersection once because it is counted in both P(A) and P(B).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 50,
+"nB": 40,
+"nAB": 20,
+"nU": 100
+},
+"Probability of 'At least one of A or B': P(A ∪ B) = 1 - P(A' ∩ B').": {
+"family": "venn2",
+"op": "union",
+"nA": 40,
+"nB": 40,
+"nAB": 20,
+"nU": 100
+},
+"Probability Range: The value of P(E) is strictly bounded by 0 and 1.": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"[]"
+]
+],
+"inequality": "0 ≤ P(E) ≤ 1"
+},
+"Event Inclusion Property: P(A ∩ B) ≤ P(A) ≤ P(A ∪ B).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 40,
+"nB": 60,
+"nAB": 30,
+"nU": 100
+},
+"Probability with Combinations: P(E) = [Ways to pick E] / [Total ways to pick].": {
+"family": "perm",
+"n": 52,
+"r": 5
+},
+"Selecting k objects from n: Total outcomes n(S) = nCk.": {
+"family": "perm",
+"n": 10,
+"r": 3
+},
+"Mutually Exclusive vs Independent: ME means A∩B=φ; Independence is a product of probabilities (JEE distinction).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 30,
+"nB": 30,
+"nAB": 0,
+"nU": 100
+},
+"Geometric Probability (Length): Probability = Length of Event Interval / Length of Sample Interval.": {
+"family": "numline",
+"intervals": [
+[
+2,
+5,
+"[]"
+]
+],
+"inequality": "2 ≤ x ≤ 5 in [0, 10]"
+},
+"Geometric Probability (Area): Probability = Area of region E / Area of total region S.": {
+"family": "area",
+"f": "1",
+"g": "0",
+"a": 0.2,
+"b": 0.8
+},
+"Sampling with Replacement: n(S) remains constant for each draw.": {
+"family": "ptree",
+"first": [
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+],
+"second": [
+[
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+],
+[
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+]
+],
+"event": "RR"
+},
+"Sampling without Replacement: n(S) decreases after each draw.": {
+"family": "ptree",
+"first": [
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+],
+"second": [
+[
+[
+"R",
+0.44
+],
+[
+"B",
+0.56
+]
+],
+[
+[
+"R",
+0.56
+],
+[
+"B",
+0.44
+]
+]
+],
+"event": "RR"
+},
+"Case: At least two heads in 3 coin tosses; E = {HHT, HTH, THH, HHH}.": {
+"family": "ptree",
+"first": [
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+],
+"second": [
+[
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+],
+[
+[
+"H",
+0.5
+],
+[
+"T",
+0.5
+]
+]
+],
+"event": "HH"
+},
+"Probability as a Measure: Interpreting P(A) as the 'weight' assigned to set A.": {
+"family": "area",
+"f": "x",
+"g": "0",
+"a": 0,
+"b": 1
+},
+"Coin Tossing: P(at least one Head in n tosses) = 1 - (1/2)^n.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 1,
+"max": 5
+},
+"y": {
+"label": "P",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1 - 0.5**x",
+"label": "1 - (1/2)^n"
+}
+]
+},
+"Die Rolling: P(not getting 6 in n rolls) = (5/6)^n.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 1,
+"max": 5
+},
+"y": {
+"label": "P",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "(5/6)**x",
+"label": "(5/6)^n"
+}
+]
+},
+"Symmetric Difference: P(A Δ B) = P(A ∪ B) - P(A ∩ B).": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 40,
+"nB": 40,
+"nAB": 15,
+"nU": 100
+},
+"Sample Space S is the universal set containing all possible outcomes of a random experiment.": {
+"family": "venn2",
+"op": "union",
+"nA": 0,
+"nB": 0,
+"nAB": 0,
+"nU": 50,
+"caption": "Sample space S containing all possible outcomes"
+},
+"Impossible Event: The empty set φ, containing no outcomes, is called an impossible event.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 0,
+"nB": 0,
+"nAB": 0,
+"nU": 50,
+"caption": "Impossible event shown as an empty set"
+},
+"Sure Event: The entire sample space S is called a sure event as it always occurs.": {
+"family": "venn2",
+"op": "union",
+"nA": 50,
+"nB": 0,
+"nAB": 0,
+"nU": 50,
+"caption": "Sure event S covering the whole sample space"
+},
+"Simple Event: An event that contains exactly one sample point of the sample space.": {
+"family": "venn2",
+"op": "union",
+"nA": 1,
+"nB": 0,
+"nAB": 0,
+"nU": 10,
+"caption": "Simple event with exactly one sample point"
+},
+"Counting Simple Events: A sample space with n distinct elements has exactly n simple events.": {
+"family": "tree",
+"root": "S",
+"children": [
+{
+"label": "ω1"
+},
+{
+"label": "ω2"
+},
+{
+"label": "ω3"
+},
+{
+"label": "ω4"
+}
+],
+"caption": "Sample space with 4 simple events"
+},
+"Compound Event: An event that contains more than one sample point of the sample space.": {
+"family": "venn2",
+"op": "union",
+"nA": 3,
+"nB": 0,
+"nAB": 0,
+"nU": 10,
+"caption": "Compound event with more than one sample point"
+},
+"Complementary Event: For event A, 'not A' (denoted A') contains all outcomes in S not in A.": {
+"family": "venn2",
+"op": "complement",
+"nA": 15,
+"nB": 0,
+"nAB": 0,
+"nU": 50,
+"caption": "Complementary event A' containing outcomes not in A"
+},
+"Set Difference for Complement: A' = S - A = {ω : ω ∈ S and ω ∉ A}.": {
+"family": "venn2",
+"op": "complement",
+"nA": 15,
+"nB": 0,
+"nAB": 0,
+"nU": 50,
+"caption": "Complement A' as the set difference S - A"
+},
+"Total Events: For a sample space with n elements, there are 2^n possible events.": {
+"family": "tree",
+"root": "Events",
+"children": [
+{
+"label": "{}"
+},
+{
+"label": "{ω1}"
+},
+{
+"label": "{ω2}"
+},
+{
+"label": "{ω3}"
+},
+{
+"label": "{ω1,ω2}"
+},
+{
+"label": "{ω1,ω3}"
+},
+{
+"label": "{ω2,ω3}"
+},
+{
+"label": "S"
+}
+],
+"caption": "Power set containing 2^3 = 8 possible events"
+},
+"Axiom 1 (Non-negativity): For any event E, P(E) must be greater than or equal to 0.": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"[]"
+]
+],
+"inequality": "P(E) ≥ 0",
+"caption": "Axiom 1: Probability is non-negative"
+},
+"Axiom 2 (Certainty): The probability of the sure event S is exactly 1, P(S) = 1.": {
+"family": "numline",
+"intervals": [
+[
+1,
+1,
+"[]"
+]
+],
+"inequality": "P(S) = 1",
+"caption": "Axiom 2: Probability of a sure event is 1"
+},
+"Proof of P(φ) = 0: Derived from Axiom 3 using E ∪ φ = E and E ∩ φ = φ.": {
+"family": "numline",
+"intervals": [
+[
+0,
+0,
+"[]"
+]
+],
+"inequality": "P(φ) = 0",
+"caption": "Probability of an impossible event is 0"
+},
+"Outcome Probabilities: For S = {ω1, ..., ωn}, each 0 ≤ P(ωi) ≤ 1.": {
+"family": "stats",
+"data": [
+0.2,
+0.3,
+0.5
+],
+"caption": "Probabilities assigned to individual outcomes"
+},
+"Normalization: The sum of probabilities of all elementary outcomes in S must equal 1.": {
+"family": "stats",
+"data": [
+0.1,
+0.2,
+0.3,
+0.4
+],
+"caption": "Total probability of all outcomes sums to 1"
+},
+"Probability of Event A: The sum of probabilities of all individual outcomes ωi contained in A.": {
+"family": "venn2",
+"op": "union",
+"nA": 3,
+"nB": 0,
+"nAB": 0,
+"nU": 10,
+"caption": "P(A) as sum of probabilities of outcomes in A"
+},
+"Validating Assignments: Check if all pi ≥ 0 and Σ pi = 1.": {
+"family": "stats",
+"data": [
+0.4,
+0.6
+],
+"caption": "Validating assignment: sum = 1, all p ≥ 0"
+},
+"Equally Likely Outcomes: If all n outcomes have same chance, P(ωi) = 1/n for all i.": {
+"family": "stats",
+"data": [
+0.25,
+0.25,
+0.25,
+0.25
+],
+"caption": "Equally likely outcomes with P = 1/n"
+},
+"Classical Definition: For equally likely outcomes, P(E) = n(E) / n(S).": {
+"family": "venn2",
+"nA": 5,
+"nB": 0,
+"nAB": 0,
+"nU": 20,
+"op": "union",
+"caption": "Classical probability defined as n(E)/n(S)"
+},
+"Probability of 'A but not B': P(A - B) = P(A) - P(A ∩ B).": {
+"family": "venn2",
+"op": "difference",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "P(A - B) = P(A) - P(A ∩ B)"
+},
+"Probability of 'Exactly one of A or B': P(A) + P(B) - 2P(A ∩ B).": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Probability of exactly one of A or B"
+},
+"Calculating Probability from Odds: If odds in favor are a:b, then P(E) = a / (a + b).": {
+"family": "stats",
+"data": [
+3,
+7
+],
+"caption": "P(E) = 3/(3+7) = 0.3 derived from odds 3:7"
+},
+"Calculating Odds from Probability: If P(E) = p, odds in favor are p : (1-p).": {
+"family": "stats",
+"data": [
+0.4,
+0.6
+],
+"caption": "Odds in favor 0.4 : 0.6 = 2:3 from probability"
+},
+"Symmetry in Coins: P(k heads in n tosses) = P(k tails in n tosses).": {
+"family": "stats",
+"data": [
+1,
+3,
+3,
+1
+],
+"caption": "Symmetry in binomial distribution P(kH) = P(kT)"
+},
+"Probability of 'Exactly A': P(A ∩ B').": {
+"family": "venn2",
+"op": "difference",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Probability of event A occurring exclusively"
+},
+"Bounds for P(A ∩ B): Max(0, P(A) + P(B) - 1) is the lower bound.": {
+"family": "numline",
+"intervals": [
+[
+0.2,
+0.5,
+"[]"
+]
+],
+"inequality": "P(A∩B) ≥ P(A)+P(B)-1",
+"caption": "Lower bound for the intersection of two events"
+},
+"Bounds for P(A ∪ B): P(A) + P(B) is the upper bound (if ME).": {
+"family": "numline",
+"intervals": [
+[
+0.4,
+0.7,
+"[]"
+]
+],
+"inequality": "P(A∪B) ≤ P(A)+P(B)",
+"caption": "Upper bound for the union of two events"
+},
+"Partitioning the Sample Space: Σ P(Ai) = 1 if Ai are ME and exhaustive.": {
+"family": "ptree",
+"first": [
+[
+"A1",
+0.3
+],
+[
+"A2",
+0.3
+],
+[
+"A3",
+0.4
+]
+],
+"second": [
+[
+[
+"E",
+0.5
+],
+[
+"F",
+0.5
+]
+],
+[
+[
+"E",
+0.5
+],
+[
+"F",
+0.5
+]
+],
+[
+[
+"E",
+0.5
+],
+[
+"F",
+0.5
+]
+]
+],
+"event": "E",
+"caption": "Partition of S into mutually exclusive events"
+},
+"Sub-additivity: P(A) = P(A ∩ B) + P(A ∩ B').": {
+"family": "venn2",
+"nA": 20,
+"nB": 10,
+"nAB": 4,
+"nU": 40,
+"op": "intersection",
+"caption": "Decomposition P(A) = P(A ∩ B) + P(A ∩ B')"
+},
+"Axiomatic consistency: P(E) > 1 is always an invalid assignment.": {
+"family": "numline",
+"intervals": [
+[
+1.2,
+1.2,
+"[]"
+]
+],
+"inequality": "P(E) = 1.2 (Invalid)",
+"caption": "Invalid probability assignment where P(E) > 1"
+},
+"De Morgan's Law I: The event 'neither A nor B' is (A ∪ B)' = A' ∩ B'.": {
+"family": "venn2",
+"op": "complement",
+"nA": 30,
+"nB": 30,
+"nAB": 10,
+"nU": 100,
+"caption": "De Morgan's Law I: (A ∪ B)' = A' ∩ B'"
+},
+"Multiple Valid Assignments: Different probability values can be validly assigned if they satisfy the axioms.": {
+"family": "mapping",
+"A": [
+"ω₁",
+"ω₂",
+"ω₃",
+"ω₄"
+],
+"B": [
+"0.1",
+"0.2",
+"0.3",
+"0.4"
+],
+"pairs": [
+[
+"ω₁",
+"0.1"
+],
+[
+"ω₂",
+"0.2"
+],
+[
+"ω₃",
+"0.3"
+],
+[
+"ω₄",
+"0.4"
+]
+],
+"caption": "A valid probability assignment to outcomes"
+},
+"Probability of 'Not A': P(A') = 1 - P(A) based on S = A ∪ A'.": {
+"family": "venn2",
+"op": "complement",
+"nA": 40,
+"nB": 0,
+"nAB": 0,
+"nU": 100,
+"caption": "Venn diagram showing event A and its complement A'"
+},
+"Probability of 'Neither A nor B': P(A' ∩ B') = 1 - P(A ∪ B).": {
+"family": "venn2",
+"op": "complement",
+"nA": 25,
+"nB": 25,
+"nAB": 5,
+"nU": 100,
+"caption": "Venn diagram for the region 'Neither A nor B'"
+},
+"Limiting Case: As n → ∞ in a fair coin toss, relative frequency → 0.5.": {
+"family": "fplot",
+"f": "0.5 + 0.4 * sin(x) / x",
+"x": [
+1,
+50
+],
+"caption": "Convergence of relative frequency to 0.5"
+}
+},
+"report": {
+"template_planned": 64,
+"spec_written": 62,
+"code_ok": 47,
+"judged_ok": 67,
+"ideas": 92,
+"template_coverage_after": 0.728,
+"second_pass_added": 34
+},
+"why": {
+"De Morgan's Law I: The event 'neither A nor B' is (A ∪ B)' = A' ∩ B'.": "Shading is incorrect for A' intersection B'.",
+"Probability of 'Not A': P(A') = 1 - P(A) based on S = A ∪ A'.": "Incorrect diagram: shows number line instead of Venn diagram",
+"Probability of 'A but not B': P(A - B) = P(A) - P(A ∩ B).": "Shading is incorrect for A - B, intersection should not be shaded.",
+"Monotonicity: If A is a subset of B, then P(A) ≤ P(B).": "Shows Venn diagram instead of monotonicity subset property",
+"Probability of 'Exactly one of A or B': P(A) + P(B) - 2P(A ∩ B).": "Shading shows union instead of exactly one of A or B.",
+"Probability of 'Neither A nor B': P(A' ∩ B') = 1 - P(A ∪ B).": "Label equation inconsistent with Venn diagram region shaded for neither A nor B.",
+"Probability of 'Exactly A': P(A ∩ B').": "Venn diagram numbers do not match standard mutually exclusive regions",
+"Sub-additivity: P(A) = P(A ∩ B) + P(A ∩ B').": "Venn diagram numbers inconsistent with sub-additivity formula",
+"Odds in Favor: The ratio P(E) : P(E').": "Incorrect plot showing discrete distribution instead of odds ratio",
+"Odds Against: The ratio P(E') : P(E).": "Incorrect plot showing discrete distribution instead of odds ratio",
+"Empty Set Probability: P(φ) = 0 is a necessary consequence of axioms.": "Incorrect representation of empty set probability assignment.",
+"Limiting Case: As n → ∞ in a fair coin toss, relative frequency → 0.5.": "Wrong curve representing coin toss relative frequency convergence.",
+"Event intersection bound: P(A ∩ B) ≤ Min(P(A), P(B)).": "Incorrect use of number line for probability bound.",
+"Event union bound: P(A ∪ B) ≥ Max(P(A), P(B)).": "Incorrect use of number line for probability bound.",
+"Total Probability: The logic that S can be split into any A and A'.": "Shows general union of A and B, not A and A'."
+},
+"figplan": {
+"Sample Space S is the universal set containing all possible outcomes of a random experiment.": "venn2",
+"An Event E is defined mathematically as any subset of the Sample Space S.": "venn",
+"Occurrence of an event: Event E occurs if the experimental outcome ω belongs to set E.": "venn",
+"Non-occurrence: If outcome ω does not belong to E, then event E has not occurred.": "venn",
+"Impossible Event: The empty set φ, containing no outcomes, is called an impossible event.": "venn2",
+"Sure Event: The entire sample space S is called a sure event as it always occurs.": "venn2",
+"Rolling a die: Event 'multiple of 7' is φ (Impossible) as S = {1,2,3,4,5,6}.": "photo:six-sided die",
+"Rolling a die: Event 'number is odd or even' is S (Sure event).": "photo:six-sided die",
+"Simple Event: An event that contains exactly one sample point of the sample space.": "venn2",
+"Counting Simple Events: A sample space with n distinct elements has exactly n simple events.": "tree",
+"Compound Event: An event that contains more than one sample point of the sample space.": "venn2",
+"Complementary Event: For event A, 'not A' (denoted A') contains all outcomes in S not in A.": "venn2",
+"Set Difference for Complement: A' = S - A = {ω : ω ∈ S and ω ∉ A}.": "venn2",
+"Event 'A or B': Corresponds to the union A ∪ B, occurring if A, B, or both occur.": "venn2",
+"Event 'A and B': Corresponds to the intersection A ∩ B, occurring only if both occur simultaneously.": "venn2",
+"Event 'A but not B': Corresponds to the set difference A - B.": "venn2",
+"Algebraic Identity for 'A but not B': A - B is equivalent to A ∩ B'.": "venn2",
+"Mutually Exclusive Events: Events A and B are mutually exclusive if A ∩ B = φ.": "venn2",
+"Disjoint Sets: Mutually exclusive events cannot happen at the same time; they are disjoint.": "venn2",
+"Exhaustive Events: Events E1, E2, ..., En are exhaustive if their union equals the sample space S.": "venn",
+"Mutually Exclusive and Exhaustive: A partition of S where events are disjoint and their union is S.": "venn",
+"De Morgan's Law I: The event 'neither A nor B' is (A ∪ B)' = A' ∩ B'.": "venn2",
+"De Morgan's Law II: The event 'not A or not B' is (A ∩ B)' = A' ∪ B'.": "web:https://commons.wikimedia.org/wiki/File:De_Morgan%27s_law_with_set_subtraction_operation.png",
+"Subset Relation: If event A is a subset of B, the occurrence of A implies B occurred.": "venn2",
+"Total Events: For a sample space with n elements, there are 2^n possible events.": "tree",
+"Standard Case: Tossing two coins, S = {HH, HT, TH, TT}, simple events = 4.": "photo:two coins",
+"Standard Case: Tossing three coins, S has 2^3 = 8 outcomes.": "concept",
+"At least one of A or B occurs: Represented by the region A ∪ B.": "venn2",
+"Exactly one of A or B occurs: Represented by (A - B) ∪ (B - A).": "venn2",
+"Axiomatic Probability: A real-valued function P mapping the power set of S to the interval [0, 1].": "mapping",
+"Axiom 1 (Non-negativity): For any event E, P(E) must be greater than or equal to 0.": "numline",
+"Axiom 2 (Certainty): The probability of the sure event S is exactly 1, P(S) = 1.": "numline",
+"Axiom 3 (Additivity): For mutually exclusive E and F, P(E ∪ F) = P(E) + P(F).": "venn2",
+"Proof of P(φ) = 0: Derived from Axiom 3 using E ∪ φ = E and E ∩ φ = φ.": "numline",
+"Outcome Probabilities: For S = {ω1, ..., ωn}, each 0 ≤ P(ωi) ≤ 1.": "stats",
+"Normalization: The sum of probabilities of all elementary outcomes in S must equal 1.": "stats",
+"Probability of Event A: The sum of probabilities of all individual outcomes ωi contained in A.": "venn2",
+"Multiple Valid Assignments: Different probability values can be validly assigned if they satisfy the axioms.": "mapping",
+"Validating Assignments: Check if all pi ≥ 0 and Σ pi = 1.": "stats",
+"Equally Likely Outcomes: If all n outcomes have same chance, P(ωi) = 1/n for all i.": "stats",
+"Classical Definition: For equally likely outcomes, P(E) = n(E) / n(S).": "venn2",
+"Addition Theorem: P(A ∪ B) = P(A) + P(B) - P(A ∩ B) for any two events.": "venn2",
+"Derivation of Addition Theorem: Subtracting the intersection once because it is counted in both P(A) and P(B).": "venn2",
+"Probability of 'Not A': P(A') = 1 - P(A) based on S = A ∪ A'.": "venn2",
+"Probability of 'A but not B': P(A - B) = P(A) - P(A ∩ B).": "venn2",
+"Monotonicity: If A is a subset of B, then P(A) ≤ P(B).": "concept",
+"Probability of 'Exactly one of A or B': P(A) + P(B) - 2P(A ∩ B).": "venn2",
+"Probability of 'Neither A nor B': P(A' ∩ B') = 1 - P(A ∪ B).": "venn2",
+"Probability of 'At least one of A or B': P(A ∪ B) = 1 - P(A' ∩ B').": "venn2",
+"Addition Theorem for Three Events: P(A∪B∪C) = ΣP(A) - ΣP(A∩B) + P(A∩B∩C).": "concept",
+"Probability Range: The value of P(E) is strictly bounded by 0 and 1.": "numline",
+"Odds in Favor: The ratio P(E) : P(E').": "web:https://commons.wikimedia.org/wiki/File:Probability_vs_odds.svg",
+"Odds Against: The ratio P(E') : P(E).": "concept",
+"Calculating Probability from Odds: If odds in favor are a:b, then P(E) = a / (a + b).": "stats",
+"Calculating Odds from Probability: If P(E) = p, odds in favor are p : (1-p).": "stats",
+"Event Inclusion Property: P(A ∩ B) ≤ P(A) ≤ P(A ∪ B).": "venn2",
+"Sum of Dice Method: Using a 6x6 grid to find P(Sum = k).": "concept",
+"Symmetry in Coins: P(k heads in n tosses) = P(k tails in n tosses).": "stats",
+"Probability with Combinations: P(E) = [Ways to pick E] / [Total ways to pick].": "perm",
+"Selecting k objects from n: Total outcomes n(S) = nCk.": "perm",
+"Birthdays Problem: P(at least two share birthday) = 1 - P(all unique).": "web:https://commons.wikimedia.org/wiki/File:Birthday_problem_approximation.svg",
+"Boole's Inequality: P(∪ Ai) ≤ Σ P(Ai).": "concept",
+"Inclusion-Exclusion Principle: Alternating sums for the probability of the union of n events.": "concept",
+"Mutually Exclusive vs Independent: ME means A∩B=φ; Independence is a product of probabilities (JEE distinction).": "venn2",
+"Geometric Probability (Length): Probability = Length of Event Interval / Length of Sample Interval.": "numline",
+"Geometric Probability (Area): Probability = Area of region E / Area of total region S.": "area",
+"Deck of Cards: 52 total; 26 red, 26 black; 4 suits of 13 each.": "photo:deck of cards",
+"Face Cards: King, Queen, Jack (12 total in a deck).": "photo:face cards",
+"Sampling with Replacement: n(S) remains constant for each draw.": "ptree",
+"Sampling without Replacement: n(S) decreases after each draw.": "ptree",
+"Probability of 'Exactly A': P(A ∩ B').": "venn2",
+"Probability of 'Only A, B but not C' in 3 sets: P(A ∩ B ∩ C').": "concept",
+"Bounds for P(A ∩ B): Max(0, P(A) + P(B) - 1) is the lower bound.": "numline",
+"Bounds for P(A ∪ B): P(A) + P(B) is the upper bound (if ME).": "numline",
+"Case: At least two heads in 3 coin tosses; E = {HHT, HTH, THH, HHH}.": "ptree",
+"Case: Sum of digits on two dice is prime.": "concept",
+"Partitioning the Sample Space: Σ P(Ai) = 1 if Ai are ME and exhaustive.": "ptree",
+"Empty Set Probability: P(φ) = 0 is a necessary consequence of axioms.": "concept",
+"Probability as a Measure: Interpreting P(A) as the 'weight' assigned to set A.": "area",
+"Limiting Case: As n → ∞ in a fair coin toss, relative frequency → 0.5.": "fplot",
+"Sub-additivity: P(A) = P(A ∩ B) + P(A ∩ B').": "venn2",
+"Event intersection bound: P(A ∩ B) ≤ Min(P(A), P(B)).": "concept",
+"Event union bound: P(A ∪ B) ≥ Max(P(A), P(B)).": "concept",
+"Probability of 'At least one' of n events = 1 - P(None occur).": "concept",
+"Coin Tossing: P(at least one Head in n tosses) = 1 - (1/2)^n.": "graph",
+"Die Rolling: P(not getting 6 in n rolls) = (5/6)^n.": "graph",
+"Identifying regions: A ∩ B ∩ C is the central region in a 3-set Venn.": "concept",
+"Probability of Exactly Two Events: Σ P(A∩B) - 3P(A∩B∩C).": "concept",
+"Probability of Exactly Three Events: Simply P(A ∩ B ∩ C).": "concept",
+"Symmetric Difference: P(A Δ B) = P(A ∪ B) - P(A ∩ B).": "venn2",
+"Axiomatic consistency: P(E) > 1 is always an invalid assignment.": "numline",
+"Total Probability: The logic that S can be split into any A and A'.": "concept"
+},
+"web": {
+"De Morgan's Law II: The event 'not A or not B' is (A ∩ B)' = A' ∪ B'.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:De_Morgan%27s_law_with_set_subtraction_operation.png",
+"licence": "CC BY-SA 4.0",
+"author": "Goodphy",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/De_Morgan%27s_law_with_set_subtraction_operation.png/330px-De_Morgan%27s_law_with_set_subtraction_operation.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/5/5e/De_Morgan%27s_law_with_set_subtraction_operation.png",
+"title": "De Morgan's laws: De_Morgan's_law_with_set_subtraction_operation.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Standard Case: Tossing three coins, S has 2^3 = 8 outcomes.": null,
+"Monotonicity: If A is a subset of B, then P(A) ≤ P(B).": null,
+"Addition Theorem for Three Events: P(A∪B∪C) = ΣP(A) - ΣP(A∩B) + P(A∩B∩C).": null,
+"Odds in Favor: The ratio P(E) : P(E').": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Probability_vs_odds.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Cmglee",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Probability_vs_odds.svg/330px-Probability_vs_odds.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Probability_vs_odds.svg/960px-Probability_vs_odds.svg.png",
+"title": "Odds: Probability_vs_odds.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.4
+},
+"Odds Against: The ratio P(E') : P(E).": null,
+"Sum of Dice Method: Using a 6x6 grid to find P(Sum = k).": null,
+"Birthdays Problem: P(at least two share birthday) = 1 - P(all unique).": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Birthday_problem_approximation.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Xinwenfu",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Birthday_problem_approximation.svg/330px-Birthday_problem_approximation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Birthday_problem_approximation.svg/960px-Birthday_problem_approximation.svg.png",
+"title": "Birthday_problem_approximation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Boole's Inequality: P(∪ Ai) ≤ Σ P(Ai).": null
+}
+}

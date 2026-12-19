@@ -20,6 +20,7 @@ import { ArenaWait } from "@/src/jl/rapid/ArenaWait";
 import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/jl/rapid/arena";
 import { CardClock } from "@/src/jl/rapid/CardClock";
 import { RapidDiagram } from "@/src/jl/rapid/Diagram";
+import { RapidPicture } from "@/src/jl/rapid/Picture";
 import { Radar } from "@/src/jl/rapid/juice";
 import { Lineup, ScoreStrip } from "@/src/jl/rapid/MatchParts";
 import { MatchResult } from "@/src/jl/rapid/MatchResult";
@@ -235,6 +236,7 @@ function DuelScreen() {
         </View>
         <RapidText text={card.prompt} size={20} testID="duel-card-prompt" />
         <RapidDiagram diagram={(card as any).diagram} testID="duel-card-diagram" />
+        <RapidPicture picture={(card as any).picture} sourceLabel={(card as any).source_label} testID="duel-card-picture" />
         {card.formula && (!card.formula_after || shown) ? <View style={styles.formula}><RapidText text={card.formula} size={20} testID="duel-card-formula" /></View> : null}
         <View style={{ gap: space.sm }}>
           {card.options.map((o, k) => {

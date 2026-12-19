@@ -1,0 +1,479 @@
+{
+"specs": {
+"VNTR size range: Varies from 0.1 to 20 kb in size.": {
+"family": "gel",
+"lanes": {
+"VNTR Range": [
+20000,
+10000,
+5000,
+2000,
+500,
+100
+]
+},
+"caption": "VNTR size range from 0.1 to 20 kb"
+},
+"Paternity testing basis: Inheritable polymorphism patterns passed from parents to children.": {
+"family": "pedigree",
+"gens": [
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+],
+[
+[
+"M",
+1
+],
+[
+"F",
+0
+]
+]
+],
+"caption": "Paternity testing: polymorphism inheritance"
+},
+"Blotting step: Transfer of separated DNA fragments to nitrocellulose or nylon membranes.": {
+"family": "gel",
+"lanes": {
+"Agarose Gel": [
+5000,
+2000
+],
+"Nitrocellulose": [
+5000,
+2000
+]
+},
+"caption": "Southern Blotting: DNA transfer to membrane"
+},
+"HGP Launch: A 13-year mega project started in 1990 and completed in 2003.": {
+"family": "timeline",
+"events": [
+{
+"t": "1990",
+"label": "HGP Launch"
+},
+{
+"t": "2003",
+"label": "HGP Completion"
+}
+],
+"caption": "Human Genome Project (13-year mega project)"
+},
+"EST methodology: Approach focusing solely on sequencing genes expressed as RNA.": {
+"family": "flow",
+"steps": [
+"Identify mRNA",
+"Convert to cDNA",
+"Sequence fragments",
+"Label as ESTs"
+],
+"caption": "Expressed Sequence Tags (EST) Methodology"
+},
+"Sequence Annotation: Blindly sequencing whole genomes before assigning functions to regions.": {
+"family": "flow",
+"steps": [
+"Whole Genome Sequencing",
+"Sequence Assembly",
+"Annotation",
+"Function Assignment"
+],
+"caption": "Sequence Annotation Strategy"
+},
+"Chromosome 1 completion: The last chromosome to be sequenced, finished in May 2006.": {
+"family": "timeline",
+"events": [
+{
+"t": "2003",
+"label": "Most Chromosomes"
+},
+{
+"t": "2006",
+"label": "Chromosome 1 Finished"
+}
+],
+"caption": "Completion of Chromosome 1 sequencing (May 2006)"
+},
+"Total BP count: The human genome consists of 3164.7 million base pairs.": {
+"family": "graph",
+"x": {
+"label": "Genome",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (millions)",
+"min": 0,
+"max": 4000
+},
+"bars": [
+{
+"x": 1,
+"y": 3164.7,
+"label": "Total Content"
+}
+],
+"caption": "Total base pairs in human genome"
+},
+"Gene size range: Average gene is 3000 bases; Dystrophin is 2.4 million bases.": {
+"family": "graph",
+"x": {
+"label": "Gene Type",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Bases",
+"min": 0,
+"max": 2500000
+},
+"bars": [
+{
+"x": 1,
+"y": 3000,
+"label": "Average"
+},
+{
+"x": 2,
+"y": 2400000,
+"label": "Dystrophin"
+}
+],
+"caption": "Comparison of average vs largest gene size"
+},
+"Gene count revision: 30,000 total genes, much lower than the expected 140,000.": {
+"family": "graph",
+"x": {
+"label": "Estimate",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Genes",
+"min": 0,
+"max": 150000
+},
+"bars": [
+{
+"x": 1,
+"y": 140000,
+"label": "Expected"
+},
+{
+"x": 2,
+"y": 30000,
+"label": "HGP Actual"
+}
+],
+"caption": "HGP gene count revision"
+},
+"SNP significance: 1.4 million locations identified with single nucleotide polymorphisms for disease mapping.": {
+"family": "graph",
+"x": {
+"label": "Markers",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Locations (millions)",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1.4,
+"label": "SNPs"
+}
+],
+"caption": "Identified Single Nucleotide Polymorphisms"
+},
+"Unknown gene function: Over 50% of discovered genes have functions yet to be determined.": {
+"family": "graph",
+"x": {
+"label": "Genes",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percentage (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 50,
+"label": "Unknown Function"
+},
+{
+"x": 2,
+"y": 50,
+"label": "Known Function"
+}
+],
+"caption": "Functional knowledge status of human genes"
+},
+"Metabolic regulation: E. coli beta-galactosidase synthesis depends on environmental lactose availability.": {
+"family": "flow",
+"steps": [
+"Lactose Entry",
+"Inducer binding",
+"Inactivation of repressor",
+"Enzyme Synthesis"
+],
+"caption": "Metabolic induction of Lac Operon"
+},
+"Operon definition: A polycistronic structural gene regulated by a common promoter/operator.": {
+"family": "lacoperon",
+"lactose": true,
+"caption": "The Lac Operon in 'On' state"
+},
+"UTR locations: Untranslated regions at 5' (before AUG) and 3' (after stop) ends.": {
+"family": "flow",
+"steps": [
+"5' Cap",
+"5' UTR",
+"AUG Start",
+"UAA Stop",
+"3' UTR"
+],
+"caption": "Untranslated Regions (UTR) in mRNA"
+},
+"Translation termination: Release factor binds stop codon to release the complete polypeptide.": {
+"family": "flow",
+"steps": [
+"Stop Codon (UAG)",
+"Release Factor binds",
+"Polypeptide release",
+"Ribosome dissociation"
+],
+"caption": "Termination of translation"
+},
+"Transcription selectivity: Only a specific segment and single strand of DNA are copied.": {
+"family": "flow",
+"steps": [
+"Promoter Recognition",
+"Strand Separation",
+"Template Selection",
+"RNA Elongation"
+],
+"caption": "Selectivity in DNA transcription"
+},
+"Doubling time: E. coli completes replication in approximately 18-20 minutes.": {
+"family": "cycle",
+"steps": [
+"Initiation (0m)",
+"Replication (10m)",
+"Termination (18m)",
+"Division (20m)"
+],
+"caption": "E. coli replication cycle duration"
+},
+"Lagging strand: Discontinuous synthesis occurs on the 5'→3' template.": {
+"family": "repfork",
+"caption": "Lagging strand synthesis on 5' to 3' template"
+},
+"DNA Ligase: Essential enzyme that seals gaps between discontinuously synthesized fragments.": {
+"family": "repfork",
+"caption": "DNA Ligase sealing Okazaki fragments"
+},
+"Polyploidy risk: Failure of cytokinesis after DNA replication leads to chromosomal anomalies.": {
+"family": "mitosis",
+"stage": "telophase",
+"caption": "Telophase: Risk of polyploidy if cytokinesis fails"
+},
+"Vector requirement: DNA propagation requires an origin of replication provided by a vector.": {
+"family": "plasmid",
+"site": "ori",
+"caption": "Vector origin of replication requirement"
+},
+"Purification logic: Avery et al. isolated proteins, DNA, and RNA to identify the active transformer.": {
+"family": "flow",
+"steps": [
+"Heat-killed S",
+"Extract P, R, D",
+"Add to R-strain",
+"Identify Transformer"
+],
+"caption": "Avery et al. transformation experiments"
+},
+"Chargaff's Parity Rule: A/T = 1 and G/C = 1; Purines = Pyrimidines in DS-DNA.": {
+"family": "graph",
+"x": {
+"label": "Bases",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Ratio (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 30,
+"label": "A"
+},
+{
+"x": 2,
+"y": 30,
+"label": "T"
+},
+{
+"x": 3,
+"y": 20,
+"label": "G"
+},
+{
+"x": 4,
+"y": 20,
+"label": "C"
+}
+],
+"caption": "Chargaff's Rule: Parity of purines and pyrimidines"
+},
+"Helix Diameter: Constant distance maintained because a purine always pairs with a pyrimidine.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "Constant helix diameter (Purine + Pyrimidine)"
+}
+},
+"report": {
+"template_planned": 36,
+"spec_written": 36,
+"code_ok": 32,
+"judged_ok": 25,
+"ideas": 86,
+"template_coverage_after": 0.291
+},
+"why": {
+"Enzymatic proof: Transformation inhibited only by DNase, not by proteases or RNase.": "Text inside boxes is contradictory/confusing regarding transformation.",
+"Bacteriophage tagging: Phosphorus-32 labels DNA; Sulfur-35 labels the protein coat.": "Flowchart boxes do not visually show P-32 and S-35 tagging.",
+"Genetic Material Criterion 1: Must be capable of generating its replica (replication).": "Flowchart layout and arrows are confusing and lack clarity.",
+"Reverse Dogma: Flow of information from RNA to DNA in specific viruses.": "Standard central dogma diagram, missing reverse transcription flow path emphasis."
+},
+"figplan": {
+"Human genome uniqueness: Only 0.1% sequence variation creates unique phenotypes.": "concept",
+"Centrifugation of repetitive DNA: Separates into satellite DNA (minor) and bulk DNA (major) peaks.": "graph",
+"Satellite classification: Micro- vs. Mini-satellites based on base composition, length, and repeat units.": "concept",
+"DNA Polymorphism frequency: Defined as an allele occurring with frequency > 0.01 in population.": "graph",
+"Non-coding DNA mutations: Accumulate easily as they rarely impact immediate reproductive fitness.": "concept",
+"VNTR classification: A type of mini-satellite with tandemly arranged small DNA sequences.": "concept",
+"VNTR size range: Varies from 0.1 to 20 kb in size.": "gel",
+"Paternity testing basis: Inheritable polymorphism patterns passed from parents to children.": "pedigree",
+"Fingerprint tissue consistency: DNA from blood, hair, skin, or sperm shows identical polymorphism.": "photo:forensic samples",
+"Blotting step: Transfer of separated DNA fragments to nitrocellulose or nylon membranes.": "gel",
+"Monozygotic twins: The only exception where individuals share identical DNA fingerprints.": "photo:identical twins",
+"Population diversity: DNA fingerprinting applications extend to determining genetic and population diversities.": "concept",
+"HGP Launch: A 13-year mega project started in 1990 and completed in 2003.": "timeline",
+"Economic magnitude: Estimated cost of $3 per base pair, totaling $9 billion.": "concept",
+"Storage scale: 3300 books (1000 pages each) needed to store one human genome.": "photo:library books",
+"Bioinformatics: Emerged from the need for high-speed computational data storage and retrieval.": "concept",
+"HGP Goal: Identify all approximately 20,000–25,000 genes in human DNA.": "concept",
+"ELSI: Addressing Ethical, Legal, and Social Issues arising from genomic sequencing.": "concept",
+"Model organisms: Sequencing of bacteria, yeast, C. elegans, Drosophila, rice, and Arabidopsis.": "concept",
+"EST methodology: Approach focusing solely on sequencing genes expressed as RNA.": "flow",
+"Sequence Annotation: Blindly sequencing whole genomes before assigning functions to regions.": "flow",
+"BAC and YAC: Specialized vectors used for cloning large DNA fragments in bacteria/yeast.": "concept",
+"Automated sequencing: Principle developed by Frederick Sanger for DNA and protein sequences.": "concept",
+"Chromosome 1 completion: The last chromosome to be sequenced, finished in May 2006.": "timeline",
+"Total BP count: The human genome consists of 3164.7 million base pairs.": "graph",
+"Gene size range: Average gene is 3000 bases; Dystrophin is 2.4 million bases.": "graph",
+"Gene count revision: 30,000 total genes, much lower than the expected 140,000.": "graph",
+"Base identity: 99.9% of nucleotide bases are exactly the same in all humans.": "concept",
+"SNP significance: 1.4 million locations identified with single nucleotide polymorphisms for disease mapping.": "graph",
+"Unknown gene function: Over 50% of discovered genes have functions yet to be determined.": "graph",
+"Eukaryotic regulation levels: Transcription, splicing, mRNA transport, and translational levels of control.": "concept",
+"Metabolic regulation: E. coli beta-galactosidase synthesis depends on environmental lactose availability.": "flow",
+"Operon definition: A polycistronic structural gene regulated by a common promoter/operator.": "lacoperon",
+"z, y, and a gene products: Beta-gal, permease, and transacetylase respectively.": "concept",
+"Inducer identity: Lactose or allolactose acts as the inducer for the lac operon.": "lacoperon",
+"Repressor-Operator binding: Physically prevents RNA polymerase from transcribing the lac operon.": "lacoperon",
+"Basal expression: Permease must always exist at low levels to allow lactose entry.": "flow",
+"Non-inducer molecules: Glucose and galactose cannot act as inducers for the lac operon.": "concept",
+"Negative vs Positive regulation: The repressor system is negative; complex positive controls also exist.": "concept",
+"Peptide bond energy: ATP-driven activation of amino acids (charging) must precede polymerization.": "flow",
+"Ribosome structure: Small subunit initiates; large subunit provides two binding sites for tRNAs.": "ribosome",
+"Ribozyme: 23S rRNA in bacteria acts as a catalyst for peptide bond formation.": "concept",
+"UTR locations: Untranslated regions at 5' (before AUG) and 3' (after stop) ends.": "flow",
+"Translation termination: Release factor binds stop codon to release the complete polypeptide.": "flow",
+"Triplet code math: 4^3 combinations (64) provide enough codons for 20 amino acids.": "concept",
+"Har Gobind Khorana: Developed chemical methods to synthesize RNA homopolymers and copolymers.": "concept",
+"Marshall Nirenberg: Used a cell-free system to finally decipher the genetic code.": "concept",
+"Severo Ochoa enzyme: Polynucleotide phosphorylase allows template-independent enzymatic RNA synthesis.": "concept",
+"Codon count: 61 sense codons for amino acids and 3 stop codons.": "concept",
+"Degeneracy: Multiple codons coding for one amino acid (e.g., UUU and UUC).": "concept",
+"Contiguous reading: The code is read without punctuations or pauses in mRNA.": "concept",
+"Universality exceptions: Slight code variations found in mitochondria and some protozoans.": "concept",
+"Stop codon names: UAA, UAG, and UGA terminate the translation process.": "concept",
+"Sickle cell anemia: Point mutation (GAA to GUA) changing Glutamate to Valine.": "concept",
+"Frameshift threshold: Insertion/deletion of 3 (or multiples) bases preserves downstream reading frame.": "flow",
+"Transcription selectivity: Only a specific segment and single strand of DNA are copied.": "flow",
+"Template vs Coding polarity: 3'→5' strand acts as template for 5'→3' RNA synthesis.": "concept",
+"Coding strand sequence: Identical to mRNA except Thymine is replaced by Uracil.": "concept",
+"Upstream/Downstream: Defined relative to the 5' and 3' ends of the coding strand.": "concept",
+"Strand identity switch: Reversing promoter and terminator positions flips template and coding strands.": "concept",
+"Cistron: Segment of DNA coding for a single polypeptide.": "concept",
+"Polycistronic vs Monocistronic: Bacteria (polycistronic) vs Eukaryotes (monocistronic/split genes).": "concept",
+"Exons vs Introns: Exons appear in mature RNA; introns are intervening non-coding sequences.": "flow",
+"Bacterial RNA types: mRNA (template), tRNA (adapter), rRNA (catalytic/structural).": "concept",
+"Sigma factor (σ): Associates with RNA polymerase to initiate transcription at the promoter.": "flow",
+"Rho factor (ρ): Associates with RNA polymerase to terminate the transcription process.": "flow",
+"RNA Pol I: Specifically transcribes rRNAs (28S, 18S, and 5.8S).": "concept",
+"RNA Pol II: Responsible for transcribing hnRNA, the precursor to mRNA.": "concept",
+"RNA Pol III: Responsible for transcribing tRNA, 5S rRNA, and snRNAs.": "concept",
+"Doubling time: E. coli completes replication in approximately 18-20 minutes.": "cycle",
+"Centrifugation medium: Cesium chloride (CsCl) used for density gradient separation of DNA.": "graph",
+"Meselson-Stahl Generation 1: Resulted in 100% hybrid DNA density.": "graph",
+"Meselson-Stahl Generation 2: Resulted in 50% hybrid and 50% light DNA.": "graph",
+"Polymerization rate: Average speed of 2000 base pairs per second in E. coli.": "concept",
+"dNTP energy: Two terminal phosphates provide energy for the polymerization reaction.": "concept",
+"Lagging strand: Discontinuous synthesis occurs on the 5'→3' template.": "repfork",
+"DNA Ligase: Essential enzyme that seals gaps between discontinuously synthesized fragments.": "repfork",
+"Eukaryotic timing: DNA replication occurs specifically during the S-phase of the cell cycle.": "cellcycle",
+"Polyploidy risk: Failure of cytokinesis after DNA replication leads to chromosomal anomalies.": "mitosis",
+"Vector requirement: DNA propagation requires an origin of replication provided by a vector.": "plasmid",
+"RNA as Catalyst: Splicing and metabolism evolved around reactive, catalytic RNA molecules.": "concept",
+"Evolution of DNA: DNA derived from RNA through modifications for superior chemical stability.": "concept",
+"S-strain vs R-strain: Smooth colonies (polysaccharide coat) are virulent; rough colonies are not.": "photo:Petri dish",
+"Heat-killing Streptococcus: Thermal treatment destroys bacterial life but not the 'transforming principle'.": "concept",
+"Griffith's logic: R-strain transformed into S-strain by acquiring genetic material from heat-killed cells.": "concept",
+"Purification logic: Avery et al. isolated proteins, DNA, and RNA to identify the active transformer.": "flow",
+"Enzymatic proof: Transformation inhibited only by DNase, not by proteases or RNase.": "concept",
+"Bacteriophage tagging: Phosphorus-32 labels DNA; Sulfur-35 labels the protein coat.": "concept",
+"Hershey-Chase blending: Agitation separates viral 'ghosts' from the surface of bacteria.": "flow",
+"Centrifugation result: Radioactive DNA found in the pellet; radioactive protein in the supernatant.": "concept",
+"Genetic Material Criterion 1: Must be capable of generating its replica (replication).": "concept",
+"Genetic Material Criterion 2: Chemical and structural stability across life stages.": "concept",
+"Genetic Material Criterion 3: Scope for slow mutations to allow evolution.": "concept",
+"Genetic Material Criterion 4: Expression as Mendelian characters through translation.": "concept",
+"RNA as genetic material: Found in Tobacco Mosaic Virus and QB bacteriophage.": "photo:TMV",
+"2'-OH Reactivity: RNA's extra hydroxyl group makes it labile and easily degradable.": "concept",
+"DNA for storage: Superior stability makes DNA the preferred long-term storage of information.": "concept",
+"Genome size (phi X 174): Contains 5386 nucleotides (single-stranded characteristic).": "concept",
+"Human genome scale: Haploid content of human DNA is 3.3 x 10^9 bp.": "concept",
+"Phosphodiester linkage: 3'-5' bond joining nucleotides into a dinucleotide chain.": "concept",
+"N-glycosidic linkage: Links a nitrogenous base to the 1'C of the pentose sugar.": "concept",
+"Phosphoester linkage: Links a phosphate group to the 5'C of a nucleoside.": "concept",
+"5' end identity: End of the polymer with a free 5'-phosphate moiety.": "concept",
+"3' end identity: End of the polymer with a free 3'-OH group.": "concept",
+"RNA stability: 2'-OH group in ribose makes RNA chemically reactive and unstable.": "concept",
+"5-methyl uracil: The alternative chemical name for Thymine (found in DNA).": "concept",
+"Wilkins and Franklin: Provided the X-ray diffraction data crucial for proposing the helix.": "photo:X-ray diffraction",
+"Chargaff's Parity Rule: A/T = 1 and G/C = 1; Purines = Pyrimidines in DS-DNA.": "graph",
+"Helix Diameter: Constant distance maintained because a purine always pairs with a pyrimidine.": "dnapair",
+"B-DNA Pitch: 3.4 nm per turn, containing approximately 10 base pairs.": "concept",
+"Base Stacking: Stacking of planes provides stability via hydrogen bonds and hydrophobic interactions.": "concept",
+"Reverse Dogma: Flow of information from RNA to DNA in specific viruses.": "concept"
+}
+}

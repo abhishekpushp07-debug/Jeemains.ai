@@ -1,0 +1,102 @@
+{
+"specs": {
+"The degree of movability at joints varies depending on several different structural and functional factors.": {
+"family": "joints",
+"highlight": "Synovial",
+"caption": "Variability of movability in synovial joints"
+},
+"Cardiac muscles are involuntary because they are not directly controlled by the voluntary nervous system.": {
+"family": "muscletypes",
+"highlight": "Cardiac",
+"caption": "Cardiac muscle: Involuntary control"
+},
+"Muscle relaxation is defined by the 'Z' lines returning to their original resting position.": {
+"family": "sarcomere",
+"L": 2.5,
+"A": 1.6,
+"H": 0.5,
+"Lc": 2.0,
+"caption": "Muscle relaxation: Z lines returning to rest"
+},
+"Figure 17.4 illustrates cross-bridge formation, head rotation (power stroke), and cross-bridge detachment.": {
+"family": "crossbridge",
+"caption": "Cross-bridge cycle: Formation, stroke, and detachment"
+}
+},
+"report": {
+"template_planned": 41,
+"spec_written": 21,
+"code_ok": 21,
+"judged_ok": 4,
+"ideas": 44,
+"template_coverage_after": 0.091
+},
+"why": {
+"The ball and socket joint is located specifically between the humerus and the pectoral girdle.": "Shows joint classification tree instead of humerus and pectoral girdle.",
+"Figure 17.10 provides a frontal view of the right pelvic girdle and lower limb bones.": "Shows skeleton bone count breakdown instead of pelvic girdle and limb.",
+"The sacral region of the human vertebral column consists of one fused vertebra.": "Shows skeletal system bone count instead of sacral region vertebra.",
+"The coccygeal region is located at the column's end, consisting of one fused vertebra.": "Shows skeletal system bone count instead of coccygeal region vertebra.",
+"The scapula is a large, triangular flat bone positioned between the second and seventh ribs.": "Shows skeletal system bone count instead of scapula and ribs.",
+"The acromion is a flat, expanded process projecting from the spine of the scapula.": "Shows generic skeletal bone count instead of scapula and acromion.",
+"The glenoid cavity is a depression below the acromion that articulates with the humerus head.": "Shows generic skeletal bone count instead of glenoid cavity.",
+"The pelvic girdle is composed of two identical halves, each consisting of a coxal bone.": "Shows generic skeletal bone count instead of pelvic girdle halves.",
+"Each coxal bone is formed by the fusion of three bones: ilium, ischium, and pubis.": "Shows generic skeletal bone count instead of coxal bone fusion.",
+"The acetabulum is the fusion-point cavity where the thigh bone articulates with the pelvic girdle.": "Shows generic skeletal bone count instead of acetabulum cavity.",
+"The two halves of the pelvic girdle meet ventrally to form the pubic symphysis.": "Shows generic skeletal bone count instead of pubic symphysis.",
+"The pubic symphysis is a ventral joint composed of fibrous cartilage between coxal bones.": "Shows joint classification flowchart instead of pubic symphysis diagram.",
+"Myosin returns to its relaxed state by releasing ADP and inorganic phosphate (P1).": "Cycle diagram repeats ATP/contraction steps instead of myosin relaxation.",
+"The binding of a new ATP molecule to the myosin head breaks the existing cross-bridge.": "Cycle diagram is identical to tile 19, incorrect for ATP binding step.",
+"White muscle fibres contain a high amount of sarcoplasmic reticulum for rapid calcium release.": "Shows muscle hierarchy flowchart instead of sarcoplasmic reticulum detail.",
+"Cardiac muscles are structurally striated and branched, but functionally involuntary in nature.": "Shows all three muscle types instead of cardiac muscle specifically.",
+"The human body contains three distinct muscle types: skeletal, visceral, and cardiac.": "Tile 40 is identical to tile 36."
+},
+"figplan": {
+"The degree of movability at joints varies depending on several different structural and functional factors.": "joints",
+"The ball and socket joint is located specifically between the humerus and the pectoral girdle.": "concept",
+"Figure 17.10 provides a frontal view of the right pelvic girdle and lower limb bones.": "concept",
+"Bone is characterized by a very hard matrix resulting from the presence of calcium salts.": "photo:bone tissue",
+"Cartilage possesses a slightly pliable matrix due to the presence of chondroitin salts.": "photo:cartilage tissue",
+"Each middle ear contains three tiny bones: the Malleus, Incus, and Stapes.": "cardface",
+"The Malleus, Incus, and Stapes are collectively known as the ear ossicles.": "ear",
+"The sacral region of the human vertebral column consists of one fused vertebra.": "concept",
+"The coccygeal region is located at the column's end, consisting of one fused vertebra.": "concept",
+"The scapula is a large, triangular flat bone positioned between the second and seventh ribs.": "concept",
+"The acromion is a flat, expanded process projecting from the spine of the scapula.": "concept",
+"The glenoid cavity is a depression below the acromion that articulates with the humerus head.": "concept",
+"The pelvic girdle is composed of two identical halves, each consisting of a coxal bone.": "concept",
+"Each coxal bone is formed by the fusion of three bones: ilium, ischium, and pubis.": "concept",
+"The acetabulum is the fusion-point cavity where the thigh bone articulates with the pelvic girdle.": "concept",
+"The two halves of the pelvic girdle meet ventrally to form the pubic symphysis.": "concept",
+"The pubic symphysis is a ventral joint composed of fibrous cartilage between coxal bones.": "concept",
+"Animals move generally for food, shelter, mates, breeding, better climates, or protection from predators.": "concept",
+"Cilia and flagella are specialized structural outgrowths of the cell's plasma membrane.": "concept",
+"Flagellar movement is the primary mechanism enabling the swimming of spermatozoa.": "concept",
+"Sponges rely on flagellar movement to maintain a constant water current through their canal system.": "concept",
+"Flagellar movement provides the primary means of locomotion for Protists such as Euglena.": "photo:Euglena",
+"Cardiac muscles are involuntary because they are not directly controlled by the voluntary nervous system.": "muscletypes",
+"Figure 17.1 labels include muscle bundles (fascicles), muscle fibres, the sarcolemma, and blood capillaries.": "concept",
+"Myosin returns to its relaxed state by releasing ADP and inorganic phosphate (P1).": "concept",
+"The binding of a new ATP molecule to the myosin head breaks the existing cross-bridge.": "concept",
+"Muscle relaxation is defined by the 'Z' lines returning to their original resting position.": "sarcomere",
+"The reaction time of muscle fibres can vary significantly between different types of muscles.": "concept",
+"Repeated activation of muscles leads to the physiological accumulation of lactic acid.": "concept",
+"Lactic acid accumulates in muscles due to the anaerobic breakdown of stored glycogen.": "concept",
+"Muscle fatigue is caused by the exhaustion of energy and accumulation of lactic acid.": "concept",
+"Myoglobin is a red-colored, oxygen-storing pigment found within the sarcoplasm of muscle fibres.": "concept",
+"Red fibres appear reddish because they possess a high concentration of the pigment myoglobin.": "concept",
+"Red fibres utilize stored oxygen in their abundant mitochondria to produce significant ATP.": "concept",
+"Red fibres are commonly referred to as aerobic muscles due to their oxygen-dependent energy profile.": "concept",
+"White fibres appear pale or whitish because they contain very little myoglobin.": "concept",
+"White muscle fibres are characterized by having relatively few mitochondria.": "concept",
+"White muscle fibres contain a high amount of sarcoplasmic reticulum for rapid calcium release.": "concept",
+"White fibres primarily depend on anaerobic processes for energy during contraction.": "concept",
+"Figure 17.4 illustrates cross-bridge formation, head rotation (power stroke), and cross-bridge detachment.": "crossbridge",
+"Movement is an essential and characteristic feature shared by all living beings.": "concept",
+"Cardiac muscles are structurally striated and branched, but functionally involuntary in nature.": "concept",
+"Repeated or prolonged stimulation of muscles inevitably leads to the state of fatigue.": "concept",
+"Muscles are classified into Red and White fibres based on myoglobin pigment concentration.": "cardface",
+"Chapter 17 covers movement types, muscles, the skeletal system, joints, and associated disorders.": "concept",
+"Animals exhibit diverse movements ranging from ciliary action to the movement of fins and limbs.": "concept",
+"The human body contains three distinct muscle types: skeletal, visceral, and cardiac.": "concept"
+}
+}

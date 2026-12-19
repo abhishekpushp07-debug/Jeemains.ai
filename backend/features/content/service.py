@@ -107,7 +107,11 @@ async def report() -> tuple[bytes, str]:
     db = get_db()
     meta = await db["content_meta"].find_one({"_id": "copy"}) or {}
     col = db["content_cards"]
-    stored = await col.aggregate([{"$group": {"_id": {"exam": "$wc.exam", "subject": "$subject"}, "n": {"$sum": 1}}}]).to_list(None)
+    # iteration 93: the copy is the reference bank only; Witcircle's own questions (expansion candidates + card factory,
+    # provenance "Witcircle ...") are counted on their own
+    stored = await col.aggregate([{"$match": {"provenance": {"$not": {"$regex": "^Witcircle"}}}},
+                                  {"$group": {"_id": {"exam": "$wc.exam", "subject": "$subject"}, "n": {"$sum": 1}}}]).to_list(None)
+    factory = await col.count_documents({"provenance": {"$regex": "^Witcircle"}})
     served = await col.aggregate([
         {"$match": {"wc.served": True}}, {"$project": {"_id": 0, "subject": 1, "origin": "$wc.exam", "l": "$wc.links"}}, {"$unwind": "$l"},
         {"$group": {"_id": {"chapter_id": "$l", "subject": "$subject", "origin": "$origin"}, "n": {"$sum": 1}}}]).to_list(None)
@@ -158,7 +162,7 @@ async def report() -> tuple[bytes, str]:
     payload = {
         "copied_at": meta.get("at"), "copy_runs": meta.get("runs", 0),
         "copy": {"ours": total, "source_unique_ids": meta.get("unique_ids"), "source_rows": meta.get("source_rows"),
-                 "same_id_in_both_banks": meta.get("duplicates_merged"), "complete": total == meta.get("unique_ids"), "by_subject": copy_rows},
+                 "same_id_in_both_banks": meta.get("duplicates_merged"), "complete": total == meta.get("unique_ids"), "by_subject": copy_rows, "witcircle_cards": factory},
         "serving": {"note": "own = the exam's own cards; shared = JEE Physics / Chemistry cards whose chapter is in the NEET syllabus (REQ-117b). "
                             "NEET cards asking the same question as a JEE card are stored but not served (kept once).",
                     "by_exam": sorted(exam_totals.values(), key=lambda x: x["exam"]), "by_subject": serving,

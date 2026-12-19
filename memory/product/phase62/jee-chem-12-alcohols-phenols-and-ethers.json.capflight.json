@@ -1,0 +1,1045 @@
+{
+"specs": {
+"Alcohols are classified as mono, di, tri, or polyhydric based on hydroxyl group count.": {
+"family": "skeletal",
+"smiles": "OCC(O)CO",
+"name": "glycerol (trihydric alcohol)"
+},
+"Allylic alcohols: hydroxyl group is attached to an sp3 carbon adjacent to a carbon-carbon double bond.": {
+"family": "skeletal",
+"smiles": "C=CCO",
+"name": "prop-2-en-1-ol (allylic alcohol)"
+},
+"Allylic alcohols can be sub-classified as primary (1°), secondary (2°), or tertiary (3°).": {
+"family": "skeletal",
+"smiles": "CC(O)C=C",
+"name": "but-3-en-2-ol (2° allylic alcohol)"
+},
+"Benzylic alcohols: -OH group is attached to an sp3 carbon atom next to an aromatic ring.": {
+"family": "skeletal",
+"smiles": "OCc1ccccc1",
+"name": "benzyl alcohol"
+},
+"Phenols: hydroxyl group is attached directly to the sp2 carbon of an aryl ring.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1",
+"name": "phenol"
+},
+"Phenols are classified as monohydric, dihydric, or trihydric depending on the number of aryl -OH groups.": {
+"family": "skeletal",
+"smiles": "Oc1c(O)cccc1",
+"name": "catechol (dihydric phenol)"
+},
+"Simple (symmetrical) ethers: alkyl or aryl groups attached to the oxygen atom are the same.": {
+"family": "skeletal",
+"smiles": "CCOCC",
+"name": "ethoxyethane (symmetrical)"
+},
+"Mixed (unsymmetrical) ethers: the two groups attached to the oxygen atom are different.": {
+"family": "skeletal",
+"smiles": "COCC",
+"name": "methoxyethane (unsymmetrical)"
+},
+"Cyclic alcohols: use prefix 'cyclo' and assign C-1 to the carbon bearing the -OH group.": {
+"family": "skeletal",
+"smiles": "OC1CCCCC1",
+"name": "cyclohexanol"
+},
+"Phenol is the simplest hydroxybenzene; 'phenol' is both a common and accepted IUPAC name.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1",
+"name": "phenol (hydroxybenzene)"
+},
+"Benzene dihydroxy derivatives: Catechol (1,2), Resorcinol (1,3), and Hydroquinone/Quinol (1,4).": {
+"family": "skeletal",
+"smiles": "Oc1cc(O)ccc1",
+"name": "resorcinol (1,3-dihydroxybenzene)"
+},
+"Anisole (methoxybenzene) and Phenetole (ethoxybenzene) are commonly used and accepted IUPAC names.": {
+"family": "skeletal",
+"smiles": "COc1ccccc1",
+"name": "anisole (methoxybenzene)"
+},
+"Phenol C-O bond (136 pm) is shorter than methanol (142 pm) due to partial double bond character.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1",
+"name": "phenol (C-O bond: 136 pm)"
+},
+"Mechanism Step 2: Nucleophilic attack of a water molecule on the carbocation.": {
+"family": "scheme",
+"reactants": [
+"C[CH+]C",
+"O"
+],
+"products": [
+"CC([OH2+])C"
+],
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+1
+]
+]
+]
+},
+"Mechanism Step 3: Deprotonation by water to yield the final alcohol product.": {
+"family": "scheme",
+"reactants": [
+"CC([OH2+])C",
+"O"
+],
+"products": [
+"CC(O)C",
+"[OH3+]"
+],
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+2
+]
+],
+[
+[
+0,
+2,
+1
+],
+[
+0,
+1
+]
+]
+]
+},
+"Hydroboration-oxidation results in Anti-Markovnikov addition of water to an alkene.": {
+"family": "scheme",
+"reactants": [
+"CC=C"
+],
+"products": [
+"CCCO"
+],
+"conditions": "1. B2H6, 2. H2O2/OH-",
+"arrows": []
+},
+"Hydroboration-oxidation gives excellent yields of primary alcohols from terminal alkenes.": {
+"family": "scheme",
+"reactants": [
+"CCCCC=C"
+],
+"products": [
+"CCCCCCO"
+],
+"conditions": "Hydroboration-Oxidation",
+"arrows": []
+},
+"LiAlH4 reduces carboxylic acids directly to primary alcohols in high yield.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O"
+],
+"products": [
+"CCO"
+],
+"conditions": "1. LiAlH4, 2. H2O",
+"arrows": []
+},
+"Commercial reduction: Acids are converted to esters, then hydrogenated with a catalyst.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"CO"
+],
+"products": [
+"CC(=O)OC",
+"CCO"
+],
+"conditions": "H+, then H2/Pd",
+"arrows": []
+},
+"Grignard mechanism: Nucleophilic addition to carbonyl carbon followed by acid hydrolysis.": {
+"family": "scheme",
+"reactants": [
+"[CH3-]",
+"C=O"
+],
+"products": [
+"CC[O-]"
+],
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+],
+[
+[
+1,
+0,
+1
+],
+[
+1,
+1
+]
+]
+]
+},
+"Phenol preparation: Chlorobenzene fused with NaOH at 623K/320atm (Dow's Process).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1Cl"
+],
+"products": [
+"c1ccccc1O"
+],
+"conditions": "NaOH, 623K, 320atm",
+"arrows": []
+},
+"Diazonium salt hydrolysis: Aniline to benzene diazonium chloride, then warming with water.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N",
+"O"
+],
+"products": [
+"c1ccccc1O"
+],
+"conditions": "warm",
+"arrows": []
+},
+"Alcohol/phenol boiling points increase with carbon count due to van der Waals forces.": {
+"family": "graph",
+"x": {
+"label": "Carbon Count",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 450
+},
+"curves": [
+{
+"fn": "18*x + 320",
+"label": "Primary Alcohols"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 338
+},
+{
+"x": 2,
+"y": 351
+},
+{
+"x": 3,
+"y": 370
+},
+{
+"x": 4,
+"y": 391
+}
+]
+},
+"In alcohols, branching decreases boiling point by reducing surface area and van der Waals forces.": {
+"family": "graph",
+"x": {
+"label": "Isomer",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "BP (K)",
+"min": 340,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 391,
+"label": "n-butanol"
+},
+{
+"x": 2,
+"y": 373,
+"label": "sec-butanol"
+},
+{
+"x": 3,
+"y": 355,
+"label": "t-butanol"
+}
+]
+},
+"Solubility of alcohols in water decreases as the hydrophobic alkyl chain length increases.": {
+"family": "graph",
+"x": {
+"label": "Carbon Count",
+"min": 1,
+"max": 6
+},
+"y": {
+"label": "Solubility",
+"min": 0,
+"max": 12
+},
+"points": [
+{
+"x": 4,
+"y": 7.3
+},
+{
+"x": 5,
+"y": 2.7
+},
+{
+"x": 6,
+"y": 0.6
+}
+]
+},
+"Esterification: Alcohols/phenols react with carboxylic acids/anhydrides in the presence of acid.": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"CC(=O)O"
+],
+"products": [
+"CC(=O)OCC",
+"O"
+],
+"conditions": "H+",
+"arrows": []
+},
+"Aspirin (acetylsalicylic acid) is synthesized by the acetylation of salicylic acid.": {
+"family": "skeletal",
+"smiles": "CC(=O)Oc1ccccc1C(=O)O",
+"name": "aspirin"
+},
+"Oxidation: 1° alcohols to aldehydes using PCC (pyridinium chlorochromate) to prevent further oxidation.": {
+"family": "scheme",
+"reactants": [
+"CCCO"
+],
+"products": [
+"CCC=O"
+],
+"conditions": "PCC",
+"arrows": []
+},
+"Strong oxidation: 1° alcohols to carboxylic acids using acidified KMnO4 or K2Cr2O7.": {
+"family": "scheme",
+"reactants": [
+"CCCO"
+],
+"products": [
+"CCC(=O)O"
+],
+"conditions": "KMnO4/H+",
+"arrows": []
+},
+"2° alcohols are oxidized to ketones by CrO3 in anhydrous conditions.": {
+"family": "scheme",
+"reactants": [
+"CC(O)C"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "CrO3",
+"arrows": []
+},
+"Dehydrogenation: Alcohols over heated Cu at 573K yield aldehydes (1°) or ketones (2°).": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"CC=O"
+],
+"conditions": "Cu, 573K",
+"arrows": []
+},
+"Tertiary alcohols undergo dehydration over heated Cu (573K) to yield alkenes.": {
+"family": "scheme",
+"reactants": [
+"CC(C)(C)O"
+],
+"products": [
+"CC(C)=C"
+],
+"conditions": "Cu, 573K",
+"arrows": []
+},
+"Reimer-Tiemann reaction: Phenol + Chloroform + NaOH yields salicylaldehyde.": {
+"family": "scheme",
+"reactants": [
+"Oc1ccccc1",
+"ClC(Cl)Cl"
+],
+"products": [
+"Oc1ccccc1C=O"
+],
+"conditions": "NaOH",
+"arrows": []
+},
+"Bromination of phenol in CS2 yields monobromophenol; in water yields 2,4,6-tribromophenol.": {
+"family": "scheme",
+"reactants": [
+"Oc1ccccc1",
+"BrBr"
+],
+"products": [
+"Oc1ccc(Br)cc1"
+],
+"conditions": "CS2, 273K",
+"arrows": []
+},
+"Acidic dehydration of 1° alcohols at 413 K produces symmetrical ethers.": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"CCO"
+],
+"products": [
+"CCOCC",
+"O"
+],
+"conditions": "H2SO4, 413K",
+"arrows": []
+},
+"Dehydration to ether follows SN2 mechanism: nucleophilic attack of alcohol on protonated alcohol.": {
+"family": "scheme",
+"reactants": [
+"CC[OH2+]",
+"CCO"
+],
+"products": [
+"CC[OH+](CC)"
+],
+"arrows": [
+[
+[
+1,
+2
+],
+[
+0,
+1
+]
+]
+]
+},
+"Acidic dehydration fails for 2°/3° alcohols because elimination predominates to form alkenes.": {
+"family": "scheme",
+"reactants": [
+"CC(C)O"
+],
+"products": [
+"CC=C"
+],
+"conditions": "H2SO4, 440K",
+"arrows": []
+},
+"Williamson Synthesis: Reaction between an alkyl halide and a sodium alkoxide/phenoxide.": {
+"family": "scheme",
+"reactants": [
+"CC[O-]",
+"CI"
+],
+"products": [
+"CCOC"
+],
+"arrows": [
+[
+[
+0,
+2
+],
+[
+1,
+1
+]
+]
+]
+},
+"Using a 3° alkyl halide in Williamson Synthesis yields an alkene exclusively due to elimination.": {
+"family": "scheme",
+"reactants": [
+"CC(C)(C)Br",
+"CC[O-]"
+],
+"products": [
+"CC(C)=C",
+"CCO"
+],
+"conditions": "Elimination",
+"arrows": []
+},
+"Sodium phenoxide reacts with alkyl halides (Williamson) to form alkyl aryl ethers.": {
+"family": "skeletal",
+"smiles": "COc1ccccc1",
+"name": "anisole from sodium phenoxide and CH3I"
+},
+"Ethers have low boiling points, comparable to alkanes, due to the absence of H-bonding.": {
+"family": "graph",
+"x": {
+"label": "Mol Mass",
+"min": 40,
+"max": 80
+},
+"y": {
+"label": "BP (K)",
+"min": 250,
+"max": 350
+},
+"points": [
+{
+"x": 74,
+"y": 308,
+"label": "Ether"
+},
+{
+"x": 72,
+"y": 309,
+"label": "Alkane"
+}
+]
+},
+"Cleavage Mechanism Step 1: Protonation of ether oxygen to form an oxonium ion.": {
+"family": "scheme",
+"reactants": [
+"CCOCC",
+"[H+]"
+],
+"products": [
+"CC[OH+](CC)"
+],
+"arrows": [
+[
+[
+0,
+2
+],
+[
+1,
+0
+]
+]
+]
+},
+"Cleavage Mechanism Step 2: Nucleophilic attack of halide ion (I-) on the oxonium ion.": {
+"family": "scheme",
+"reactants": [
+"CC[OH+](CC)",
+"[I-]"
+],
+"products": [
+"CCI",
+"CCO"
+],
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+1
+]
+]
+]
+},
+"With 1°/2° alkyl groups, halide attack occurs at the smaller, less hindered alkyl group (SN2).": {
+"family": "scheme",
+"reactants": [
+"COCC",
+"[I-]"
+],
+"products": [
+"CI",
+"CCO"
+],
+"conditions": "SN2 at methyl",
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+0
+]
+]
+]
+},
+"Anisole cleavage: The O-CH3 bond breaks because the O-C6H5 bond has partial double bond character.": {
+"family": "skeletal",
+"smiles": "COc1ccccc1",
+"name": "anisole (O-CH3 bond is weaker than O-aryl bond)"
+},
+"Bromination of anisole with Br2 in ethanoic acid yields para-bromoanisole as the major product.": {
+"family": "scheme",
+"reactants": [
+"COc1ccccc1",
+"BrBr"
+],
+"products": [
+"COc1ccc(Br)cc1"
+],
+"conditions": "CH3COOH",
+"arrows": []
+},
+"Friedel-Crafts Alkylation of anisole: reaction with alkyl halide and anhydrous AlCl3.": {
+"family": "scheme",
+"reactants": [
+"COc1ccccc1",
+"CCl"
+],
+"products": [
+"COc1ccc(C)cc1"
+],
+"conditions": "anh. AlCl3",
+"arrows": []
+},
+"Friedel-Crafts Acetylation of anisole: reaction with acetyl chloride and anhydrous AlCl3.": {
+"family": "scheme",
+"reactants": [
+"COc1ccccc1",
+"CC(=O)Cl"
+],
+"products": [
+"COc1ccc(C(C)=O)cc1"
+],
+"conditions": "anh. AlCl3",
+"arrows": []
+},
+"The polar nature of the C-O bond gives ethers a small net dipole moment.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 180,
+"mag": 1.3,
+"label": "μ1"
+},
+{
+"deg": 68.3,
+"mag": 1.3,
+"label": "μ2"
+}
+],
+"resultant": "R",
+"caption": "Net dipole moment of dimethyl ether (μ ≈ 1.3 D)"
+},
+"Vinylic alcohols: -OH group is bonded directly to a carbon-carbon double bond (vinylic carbon).": {
+"family": "skeletal",
+"smiles": "C=CO",
+"name": "ethenol (vinylic alcohol)"
+},
+"IUPAC naming: replace 'e' of alkane with 'ol'; number chain from end nearest to -OH.": {
+"family": "skeletal",
+"smiles": "CCC(O)CC",
+"name": "pentan-3-ol"
+},
+"Polyhydric alcohols: retain 'e' of alkane, use multiplicative prefixes (di, tri) before 'ol'.": {
+"family": "skeletal",
+"smiles": "OCC(O)CO",
+"name": "propane-1,2,3-triol (glycerol)"
+},
+"Substituted phenols use ortho (1,2), meta (1,3), and para (1,4) prefixes in common naming.": {
+"family": "skeletal",
+"smiles": "Oc1cccc(C)c1",
+"name": "m-cresol (3-methylphenol)"
+},
+"Ether common names: list alkyl/aryl groups alphabetically followed by the word 'ether'.": {
+"family": "skeletal",
+"smiles": "CCOCC",
+"name": "diethyl ether"
+},
+"IUPAC ethers: name as alkoxyalkanes, choosing the larger group as the parent hydrocarbon.": {
+"family": "skeletal",
+"smiles": "COCC",
+"name": "1-methoxyethane"
+},
+"Acid-catalyzed hydration of alkenes follows Markovnikov’s rule for unsymmetrical alkenes.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"O"
+],
+"products": [
+"CC(O)C"
+],
+"conditions": "H+",
+"arrows": []
+},
+"In hydroboration, the boron atom attaches to the sp2 carbon with more hydrogen atoms.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"B"
+],
+"products": [
+"CCCB"
+],
+"conditions": "hydroboration",
+"arrows": []
+},
+"Cumene process: Isopropylbenzene is oxidized to cumene hydroperoxide, then cleaved by acid.": {
+"family": "scheme",
+"reactants": [
+"CC(C)c1ccccc1"
+],
+"products": [
+"CC(C)(OO)c1ccccc1"
+],
+"conditions": "O2, oxidation",
+"arrows": []
+},
+"Cumene process by-product: Acetone is produced in large, commercially valuable quantities.": {
+"family": "skeletal",
+"smiles": "CC(=O)C",
+"name": "acetone (by-product)"
+},
+"Electron-withdrawing groups (e.g., -NO2) at ortho/para positions increase the acidity of phenol.": {
+"family": "skeletal",
+"smiles": "Oc1ccc([N+](=O)[O-])cc1",
+"name": "p-nitrophenol"
+},
+"Electron-releasing groups (e.g., -CH3) decrease the acidity of phenol.": {
+"family": "skeletal",
+"smiles": "Oc1ccc(C)cc1",
+"name": "p-cresol"
+},
+"Nitration of phenol with dilute HNO3 yields ortho and para nitrophenols (separable by steam distillation).": {
+"family": "scheme",
+"reactants": [
+"Oc1ccccc1"
+],
+"products": [
+"Oc1ccc([N+](=O)[O-])cc1",
+"Oc1c([N+](=O)[O-])cccc1"
+],
+"conditions": "dilute HNO3",
+"arrows": []
+},
+"Ethanol is commercially prepared by fermentation of sugars using enzymes invertase and zymase.": {
+"family": "scheme",
+"reactants": [
+"C(C1C(C(C(C(O1)O)O)O)O)O"
+],
+"products": [
+"CCO"
+],
+"conditions": "Zymase",
+"arrows": []
+},
+"Williamson Synthesis follows SN2 pathway; the alkyl halide must be primary (1°).": {
+"family": "scheme",
+"reactants": [
+"CCI",
+"[O-]C(C)(C)C"
+],
+"products": [
+"COC(C)(C)C",
+"[I-]"
+],
+"conditions": "SN2",
+"arrows": []
+},
+"Alkyl aryl ethers always cleave at the alkyl-oxygen bond, yielding phenol and alkyl halide.": {
+"family": "scheme",
+"reactants": [
+"COc1ccccc1",
+"I"
+],
+"products": [
+"Oc1ccccc1",
+"CI"
+],
+"conditions": "Cleavage",
+"arrows": []
+},
+"If one alkyl group is 3°, the reaction follows SN1 mechanism, forming a 3° halide.": {
+"family": "scheme",
+"reactants": [
+"CC(C)(C)OC",
+"I"
+],
+"products": [
+"CC(C)(C)I",
+"CO"
+],
+"conditions": "SN1 mechanism",
+"arrows": []
+},
+"Excess HI converts the alcohol formed in ether cleavage into a second alkyl iodide.": {
+"family": "scheme",
+"reactants": [
+"CCOCC",
+"I",
+"I"
+],
+"products": [
+"CCI",
+"CCI"
+],
+"conditions": "Excess HI",
+"arrows": []
+},
+"Nitration of anisole: reaction with conc. H2SO4/HNO3 yields 2- and 4-nitroanisole.": {
+"family": "scheme",
+"reactants": [
+"COc1ccccc1"
+],
+"products": [
+"COc1ccc([N+](=O)[O-])cc1",
+"COc1c([N+](=O)[O-])cccc1"
+],
+"conditions": "conc. H2SO4/HNO3",
+"arrows": []
+},
+"Mechanism Step 1: Electrophilic attack of H3O+ on alkene to form a carbocation.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"[OH3+]"
+],
+"products": [
+"C[CH+]C",
+"O"
+],
+"conditions": "H+",
+"arrows": [
+[
+[
+0,
+1,
+2
+],
+[
+1,
+1
+]
+],
+[
+[
+1,
+0,
+1
+],
+[
+1,
+0
+]
+]
+],
+"caption": "Mechanism: Electrophilic attack of hydronium on propene"
+},
+"Catalytic hydrogenation of aldehydes yields primary alcohols; ketones yield secondary alcohols.": {
+"family": "scheme",
+"reactants": [
+"CCC=O"
+],
+"products": [
+"CCCO"
+],
+"conditions": "H2 / Ni",
+"caption": "Catalytic hydrogenation of propanal to propan-1-ol"
+},
+"NaBH4 and LiAlH4 are common hydride reducing agents for aldehydes and ketones.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=O"
+],
+"products": [
+"CC(O)C"
+],
+"conditions": "NaBH4",
+"caption": "NaBH4 reduction of propanone to propan-2-ol"
+},
+"Phenol from benzenesulphonic acid: Fusion of sodium benzenesulphonate with molten NaOH.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1S(=O)(=O)[O-].[Na+]",
+"[OH-]"
+],
+"products": [
+"c1ccccc1O"
+],
+"conditions": "1. Fusion, 573K / 2. H+",
+"caption": "Synthesis of phenol from sodium benzenesulphonate"
+},
+"Alcohols/Phenols react with active metals (Na, K, Al) to release hydrogen gas.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1O",
+"[Na]"
+],
+"products": [
+"c1ccccc1[O-].[Na+]",
+"[H][H]"
+],
+"caption": "Reaction of phenol with sodium to form sodium phenoxide"
+},
+"Kolbe’s reaction: Sodium phenoxide + CO2 at high pressure yields salicylic acid.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[O-].[Na+]",
+"O=C=O"
+],
+"products": [
+"Oc1ccccc1C(=O)O"
+],
+"conditions": "1. 400K, 4-7 atm / 2. H+",
+"caption": "Kolbe's reaction: Synthesis of salicylic acid"
+},
+"In anisole substitution, para-isomers are major due to less steric hindrance than ortho.": {
+"family": "skeletal",
+"smiles": "COc1ccc(cc1)C(C)=O",
+"name": "4-methoxyacetophenone",
+"caption": "Para isomer (major) in anisole Friedel-Crafts acylation"
+}
+},
+"report": {
+"template_planned": 82,
+"spec_written": 80,
+"code_ok": 62,
+"judged_ok": 75,
+"ideas": 92,
+"template_coverage_after": 0.815,
+"second_pass_added": 26
+},
+"why": {
+"Vinylic alcohols: -OH group is bonded directly to a carbon-carbon double bond (vinylic carbon).": "Structure drawn is prop-2-en-1-ol, not ethenol (vinylic alcohol).",
+"Alcohol C-O-H angle is slightly less than 109.5° due to lone pair-lone pair repulsions on oxygen.": "Incorrect coordinate axis representation for molecular bond angle.",
+"Ether C-O-C angle is slightly larger than 109.5° due to repulsion between bulky alkyl groups.": "Incorrect coordinate axis labels for two C-O bonds.",
+"Acid-catalyzed hydration of alkenes follows Markovnikov’s rule for unsymmetrical alkenes.": "Markovnikov addition product is incorrect or poorly drawn.",
+"Mechanism Step 1: Electrophilic attack of H3O+ on alkene to form a carbocation.": "Mechanism equation and carbocation structure are incorrect.",
+"In hydroboration, the boron atom attaches to the sp2 carbon with more hydrogen atoms.": "Incorrect alkene structure and regiochemistry for hydroboration.",
+"NaBH4 and LiAlH4 are common hydride reducing agents for aldehydes and ketones.": "Ketone reduction yields a secondary alcohol, product structure is wrong.",
+"Electron-withdrawing groups (e.g., -NO2) at ortho/para positions increase the acidity of phenol.": "Shows aliphatic chain instead of phenol ring with -NO2",
+"Electron-releasing groups (e.g., -CH3) decrease the acidity of phenol.": "Shows aliphatic chain instead of phenol ring with -CH3",
+"High temperature (443 K) in alcohol dehydration favors alkene formation over ether.": "Bar chart for ethanol dehydration shows incorrect product yields.",
+"Williamson Synthesis follows SN2 pathway; the alkyl halide must be primary (1°).": "Alkoxide is secondary, but Williamson requires a primary alkyl halide.",
+"Ethers are soluble in water to the same extent as isomeric alcohols via H-bonding.": "Shows water-water H-bonding, not ether-water solubility H-bonding.",
+"In anisole substitution, para-isomers are major due to less steric hindrance than ortho.": "Formula C9H10O2 is incorrect for 4-methoxyacetophenone (C9H10O2 is correct, wait C9H10O2? No, 9 carbons, 10 hydrogens, 2 oxygens is correct, but let's check structure: anisole ring +COCH3 is 4-methoxyacetophenone, formula is C9H10O2. Wait, C6H4(OCH3)(COCH3) -> 6 + 1(methoxy) + 3(acetyl) = 10 carbons? Let's count: benzene ring (6) + O-CH3 (1) + CO-CH3 (2) = 9 carbons. H: 4 on ring + 3 on methyl + 3 on acetyl = 10 H. O: 2. So formula is C9H10O2. But wait, carbonyl oxygen is shown with double bond O, but structure drawn has single line to O with red circle? Carbonyl is C=O, drawn as C-O with red O. Incorrect carbonyl group drawing.",
+"Methanol is industrially produced by catalytic hydrogenation of carbon monoxide at high pressure/temp.": "Chemical formulas and structure in equation are incorrect.",
+"Ether C-O bond cleavage requires concentrated HI or HBr at high temperatures.": "Reaction equation shows incorrect products and bond types."
+},
+"figplan": {
+"Alcohols are classified as mono, di, tri, or polyhydric based on hydroxyl group count.": "skeletal",
+"Allylic alcohols: hydroxyl group is attached to an sp3 carbon adjacent to a carbon-carbon double bond.": "skeletal",
+"Allylic alcohols can be sub-classified as primary (1°), secondary (2°), or tertiary (3°).": "skeletal",
+"Benzylic alcohols: -OH group is attached to an sp3 carbon atom next to an aromatic ring.": "skeletal",
+"Vinylic alcohols: -OH group is bonded directly to a carbon-carbon double bond (vinylic carbon).": "skeletal",
+"Phenols: hydroxyl group is attached directly to the sp2 carbon of an aryl ring.": "skeletal",
+"Phenols are classified as monohydric, dihydric, or trihydric depending on the number of aryl -OH groups.": "skeletal",
+"Simple (symmetrical) ethers: alkyl or aryl groups attached to the oxygen atom are the same.": "skeletal",
+"Mixed (unsymmetrical) ethers: the two groups attached to the oxygen atom are different.": "skeletal",
+"IUPAC naming: replace 'e' of alkane with 'ol'; number chain from end nearest to -OH.": "skeletal",
+"Polyhydric alcohols: retain 'e' of alkane, use multiplicative prefixes (di, tri) before 'ol'.": "skeletal",
+"Cyclic alcohols: use prefix 'cyclo' and assign C-1 to the carbon bearing the -OH group.": "skeletal",
+"Phenol is the simplest hydroxybenzene; 'phenol' is both a common and accepted IUPAC name.": "skeletal",
+"Substituted phenols use ortho (1,2), meta (1,3), and para (1,4) prefixes in common naming.": "skeletal",
+"Benzene dihydroxy derivatives: Catechol (1,2), Resorcinol (1,3), and Hydroquinone/Quinol (1,4).": "skeletal",
+"Ether common names: list alkyl/aryl groups alphabetically followed by the word 'ether'.": "skeletal",
+"IUPAC ethers: name as alkoxyalkanes, choosing the larger group as the parent hydrocarbon.": "skeletal",
+"Anisole (methoxybenzene) and Phenetole (ethoxybenzene) are commonly used and accepted IUPAC names.": "skeletal",
+"Alcohol C-O-H angle is slightly less than 109.5° due to lone pair-lone pair repulsions on oxygen.": "concept",
+"Phenol C-O bond (136 pm) is shorter than methanol (142 pm) due to partial double bond character.": "skeletal",
+"Ether C-O-C angle is slightly larger than 109.5° due to repulsion between bulky alkyl groups.": "concept",
+"Acid-catalyzed hydration of alkenes follows Markovnikov’s rule for unsymmetrical alkenes.": "scheme",
+"Mechanism Step 1: Electrophilic attack of H3O+ on alkene to form a carbocation.": "scheme",
+"Mechanism Step 2: Nucleophilic attack of a water molecule on the carbocation.": "scheme",
+"Mechanism Step 3: Deprotonation by water to yield the final alcohol product.": "scheme",
+"Hydroboration-oxidation results in Anti-Markovnikov addition of water to an alkene.": "scheme",
+"In hydroboration, the boron atom attaches to the sp2 carbon with more hydrogen atoms.": "scheme",
+"Hydroboration-oxidation gives excellent yields of primary alcohols from terminal alkenes.": "scheme",
+"Catalytic hydrogenation of aldehydes yields primary alcohols; ketones yield secondary alcohols.": "scheme",
+"NaBH4 and LiAlH4 are common hydride reducing agents for aldehydes and ketones.": "scheme",
+"LiAlH4 reduces carboxylic acids directly to primary alcohols in high yield.": "scheme",
+"Commercial reduction: Acids are converted to esters, then hydrogenated with a catalyst.": "scheme",
+"Grignard reagent + Methanal (formaldehyde) yields a primary alcohol.": "concept",
+"Grignard reagent + any aldehyde (except methanal) yields a secondary alcohol.": "concept",
+"Grignard reagent + ketone yields a tertiary alcohol.": "concept",
+"Grignard mechanism: Nucleophilic addition to carbonyl carbon followed by acid hydrolysis.": "scheme",
+"Phenol preparation: Chlorobenzene fused with NaOH at 623K/320atm (Dow's Process).": "scheme",
+"Phenol from benzenesulphonic acid: Fusion of sodium benzenesulphonate with molten NaOH.": "scheme",
+"Diazonium salt hydrolysis: Aniline to benzene diazonium chloride, then warming with water.": "scheme",
+"Cumene process: Isopropylbenzene is oxidized to cumene hydroperoxide, then cleaved by acid.": "scheme",
+"Cumene process by-product: Acetone is produced in large, commercially valuable quantities.": "skeletal",
+"Alcohol/phenol boiling points increase with carbon count due to van der Waals forces.": "graph",
+"In alcohols, branching decreases boiling point by reducing surface area and van der Waals forces.": "graph",
+"Alcohols have significantly higher boiling points than alkanes/ethers due to intermolecular hydrogen bonding.": "concept",
+"Solubility of alcohols in water decreases as the hydrophobic alkyl chain length increases.": "graph",
+"Alcohols/Phenols react with active metals (Na, K, Al) to release hydrogen gas.": "scheme",
+"Phenols are stronger acids than alcohols due to resonance stabilization of the phenoxide ion.": "concept",
+"Electron-withdrawing groups (e.g., -NO2) at ortho/para positions increase the acidity of phenol.": "skeletal",
+"Electron-releasing groups (e.g., -CH3) decrease the acidity of phenol.": "skeletal",
+"Esterification: Alcohols/phenols react with carboxylic acids/anhydrides in the presence of acid.": "scheme",
+"Aspirin (acetylsalicylic acid) is synthesized by the acetylation of salicylic acid.": "skeletal",
+"Lucas Test: 3° alcohols react instantly; 2° in 5 mins; 1° only on heating.": "concept",
+"Oxidation: 1° alcohols to aldehydes using PCC (pyridinium chlorochromate) to prevent further oxidation.": "scheme",
+"Strong oxidation: 1° alcohols to carboxylic acids using acidified KMnO4 or K2Cr2O7.": "scheme",
+"2° alcohols are oxidized to ketones by CrO3 in anhydrous conditions.": "scheme",
+"Dehydrogenation: Alcohols over heated Cu at 573K yield aldehydes (1°) or ketones (2°).": "scheme",
+"Tertiary alcohols undergo dehydration over heated Cu (573K) to yield alkenes.": "scheme",
+"Kolbe’s reaction: Sodium phenoxide + CO2 at high pressure yields salicylic acid.": "scheme",
+"Reimer-Tiemann reaction: Phenol + Chloroform + NaOH yields salicylaldehyde.": "scheme",
+"Bromination of phenol in CS2 yields monobromophenol; in water yields 2,4,6-tribromophenol.": "scheme",
+"Nitration of phenol with dilute HNO3 yields ortho and para nitrophenols (separable by steam distillation).": "scheme",
+"Methanol is industrially produced by catalytic hydrogenation of carbon monoxide at high pressure/temp.": "concept",
+"Ethanol is commercially prepared by fermentation of sugars using enzymes invertase and zymase.": "scheme",
+"Denatured alcohol is made unfit for drinking by adding copper sulphate and pyridine.": "photo:blue ethanol",
+"Acidic dehydration of 1° alcohols at 413 K produces symmetrical ethers.": "scheme",
+"High temperature (443 K) in alcohol dehydration favors alkene formation over ether.": "concept",
+"Dehydration to ether follows SN2 mechanism: nucleophilic attack of alcohol on protonated alcohol.": "scheme",
+"Acidic dehydration fails for 2°/3° alcohols because elimination predominates to form alkenes.": "scheme",
+"Williamson Synthesis: Reaction between an alkyl halide and a sodium alkoxide/phenoxide.": "scheme",
+"Williamson Synthesis follows SN2 pathway; the alkyl halide must be primary (1°).": "scheme",
+"Using a 3° alkyl halide in Williamson Synthesis yields an alkene exclusively due to elimination.": "scheme",
+"Sodium phenoxide reacts with alkyl halides (Williamson) to form alkyl aryl ethers.": "skeletal",
+"Ethers have low boiling points, comparable to alkanes, due to the absence of H-bonding.": "graph",
+"Ethers are soluble in water to the same extent as isomeric alcohols via H-bonding.": "concept",
+"Ether C-O bond cleavage requires concentrated HI or HBr at high temperatures.": "concept",
+"Halogen acid reactivity order for ether cleavage: HI > HBr > HCl.": "concept",
+"Alkyl aryl ethers always cleave at the alkyl-oxygen bond, yielding phenol and alkyl halide.": "scheme",
+"Cleavage Mechanism Step 1: Protonation of ether oxygen to form an oxonium ion.": "scheme",
+"Cleavage Mechanism Step 2: Nucleophilic attack of halide ion (I-) on the oxonium ion.": "scheme",
+"With 1°/2° alkyl groups, halide attack occurs at the smaller, less hindered alkyl group (SN2).": "scheme",
+"If one alkyl group is 3°, the reaction follows SN1 mechanism, forming a 3° halide.": "scheme",
+"3° ether cleavage via SN1 is driven by the formation of a stable 3° carbocation.": "concept",
+"Excess HI converts the alcohol formed in ether cleavage into a second alkyl iodide.": "scheme",
+"Anisole cleavage: The O-CH3 bond breaks because the O-C6H5 bond has partial double bond character.": "skeletal",
+"Anisole undergoes electrophilic substitution: the methoxy group is ortho-para directing.": "concept",
+"Bromination of anisole with Br2 in ethanoic acid yields para-bromoanisole as the major product.": "scheme",
+"Friedel-Crafts Alkylation of anisole: reaction with alkyl halide and anhydrous AlCl3.": "scheme",
+"Friedel-Crafts Acetylation of anisole: reaction with acetyl chloride and anhydrous AlCl3.": "scheme",
+"Nitration of anisole: reaction with conc. H2SO4/HNO3 yields 2- and 4-nitroanisole.": "scheme",
+"In anisole substitution, para-isomers are major due to less steric hindrance than ortho.": "skeletal",
+"Ethers are generally the least reactive functional groups, resistant to bases and reducing agents.": "concept",
+"The polar nature of the C-O bond gives ethers a small net dipole moment.": "vectors"
+}
+}

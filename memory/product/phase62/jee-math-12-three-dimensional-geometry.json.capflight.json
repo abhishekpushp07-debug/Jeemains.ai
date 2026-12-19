@@ -1,0 +1,1144 @@
+{
+"specs": {
+"Direction cosines (l,m,n) are cosines of angles α, β, γ line makes with positive axes.": {
+"family": "dirangles",
+"dr": [
+2,
+3,
+6
+],
+"reverse": false,
+"caption": "Direction angles α, β, γ for line with DRs (2, 3, 6)"
+},
+"A directed line has unique DC set; reversing direction changes signs of all DCs.": {
+"family": "dirangles",
+"dr": [
+2,
+3,
+6
+],
+"reverse": true,
+"caption": "Direction cosines for reversed line with DRs (2, 3, 6)"
+},
+"DRs of line joining P(x1,y1,z1) and Q(x2,y2,z2) are (x2-x1), (y2-y1), (z2-z1).": {
+"family": "dr2pt",
+"P": [
+1,
+2,
+3
+],
+"Q": [
+4,
+5,
+9
+],
+"caption": "Direction ratios (3, 3, 6) of segment PQ"
+},
+"Length PQ between two points is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": {
+"family": "dr2pt",
+"P": [
+1,
+-1,
+0
+],
+"Q": [
+3,
+1,
+1
+],
+"caption": "Length of segment PQ = 3 units"
+},
+"Unit vector along a line with DCs l, m, n is r_hat = lî + mĵ + nk̂.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+0,
+0,
+0
+],
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+0.6,
+0.8,
+0
+],
+"caption": "Unit vector r_hat with components (0.6, 0.8, 0)"
+},
+"A set of DRs (a,b,c) defines vector aî + bĵ + ck̂ parallel to the line.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+0,
+0,
+0
+],
+"a1": [
+1,
+2,
+3
+],
+"b1": [
+2,
+-1,
+4
+],
+"caption": "Vector 2i - j + 4k parallel to a line"
+},
+"Angles α, β, γ cannot be arbitrary; they must satisfy cos²α + cos²β + cos²γ = 1.": {
+"family": "dirangles",
+"dr": [
+1,
+1,
+0
+],
+"reverse": false,
+"caption": "Direction angles satisfying cos²α + cos²β + cos²γ = 1"
+},
+"The ratio of DRs of two lines equals the ratio of their parallel vectors' components.": {
+"family": "vecalg",
+"kind": "collinear",
+"a": [
+2,
+-4,
+8
+],
+"b": [
+1,
+-2,
+4
+],
+"caption": "Parallel vectors with proportional DRs"
+},
+"Vector b represents the line's direction; its components are the line's direction ratios.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+3,
+4,
+12
+],
+"caption": "Magnitude of direction vector b = 3i + 4j + 12k"
+},
+"Vector equation of line passing through two points A(a) and B(b): r = a + λ(b-a).": {
+"family": "vec3d",
+"kind": "line",
+"a1": [
+1,
+2,
+3
+],
+"b1": [
+1,
+1,
+1
+],
+"caption": "Line passing through points (1,2,3) and (2,3,4)"
+},
+"The vector (b-a) represents the direction ratios of the line segment AB.": {
+"family": "dr2pt",
+"P": [
+1,
+2,
+3
+],
+"Q": [
+3,
+5,
+7
+],
+"caption": "DRs of segment AB from point coordinates"
+},
+"SD is the magnitude of the projection of (a2-a1) on the vector (b1 × b2).": {
+"family": "vec3d",
+"kind": "skew",
+"a1": [
+1,
+0,
+0
+],
+"b1": [
+0,
+1,
+0
+],
+"a2": [
+0,
+0,
+1
+],
+"b2": [
+1,
+0,
+0
+],
+"caption": "SD as projection of (a2-a1) on (b1 x b2)"
+},
+"Distance from point to a line segment: check if foot lies within segment bounds.": {
+"family": "numline",
+"intervals": [
+[
+-2,
+4,
+"[]"
+]
+],
+"inequality": "-2 ≤ x ≤ 4",
+"caption": "Checking if foot of perpendicular lies on segment [-2, 4]"
+},
+"DCs of any line satisfy the fundamental identity l² + m² + n² = 1.": {
+"family": "dirangles",
+"dr": [
+1,
+1,
+1
+],
+"caption": "Fundamental identity: l² + m² + n² = 1"
+},
+"Angle between two lines: cos θ = |l1 l2 + m1 m2 + n1 n2|.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+-1,
+0
+]
+],
+"point": [
+0,
+0
+],
+"caption": "Angle θ between two lines from their direction cosines"
+},
+"Three points are collinear if DRs of AB are proportional to DRs of BC.": {
+"family": "detarea",
+"pts": [
+[
+1,
+2
+],
+[
+2,
+4
+],
+[
+3,
+6
+]
+],
+"caption": "Points are collinear if area of triangle ABC is zero"
+},
+"Projection of segment PQ on a line with DCs (l,m,n) is |l(x2-x1)+m(y2-y1)+n(z2-z1)|.": {
+"family": "dr2pt",
+"P": [
+1,
+2,
+3
+],
+"Q": [
+4,
+6,
+8
+],
+"caption": "Projection of segment PQ on a line with DCs (l,m,n)"
+},
+"Coordinate of point P at distance r from A(x1,y1,z1) is (x1+lr, y1+mr, z1+nr).": {
+"family": "line2d",
+"lines": [
+[
+0.5,
+1
+]
+],
+"point": [
+3,
+2.5
+],
+"caption": "Coordinates of point P at distance r from A(x1,y1,z1)"
+},
+"DRs (a1,b1,c1) and (a2,b2,c2) are parallel if a1/a2 = b1/b2 = c1/c2.": {
+"family": "line2d",
+"lines": [
+[
+1.5,
+0
+],
+[
+1.5,
+3
+]
+],
+"caption": "Lines are parallel if DRs are proportional"
+},
+"Direction cosines of a line perpendicular to both X and Y axes are (0,0,1).": {
+"family": "dirangles",
+"dr": [
+0,
+0,
+1
+],
+"caption": "Line perpendicular to X and Y axes has DCs (0,0,1)"
+},
+"Vector equation of line through point A(vector a) parallel to vector b: r = a + λb.": {
+"family": "vec3d",
+"kind": "line",
+"a1": [
+1,
+2,
+3
+],
+"b1": [
+4,
+5,
+6
+],
+"caption": "Vector equation of a line: r = a + λb"
+},
+"Cartesian equation of line through (x1,y1,z1) with DRs (a,b,c): (x-x1)/a = (y-y1)/b = (z-z1)/c.": {
+"family": "dirangles",
+"dr": [
+1,
+2,
+3
+],
+"caption": "Cartesian equation of line through (x1,y1,z1) with DRs"
+},
+"If a DR is zero (e.g., c=0), the equation is written: (x-x1)/a = (y-y1)/b, z = z1.": {
+"family": "dirangles",
+"dr": [
+1,
+2,
+0
+],
+"caption": "Line equation where direction ratio c = 0"
+},
+"To find a specific point on line, assign a specific real value to parameter λ.": {
+"family": "line2d",
+"lines": [
+[
+1,
+2
+]
+],
+"point": [
+2,
+4
+],
+"caption": "Finding a specific point on a line for a parameter λ"
+},
+"General point on a line is used to find intersections with planes or other lines.": {
+"family": "line2d",
+"lines": [
+[
+1,
+1
+]
+],
+"point": [
+5,
+6
+],
+"caption": "General point on a line used for intersections"
+},
+"Two lines are perpendicular if a1a2 + b1b2 + c1c2 = 0.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+-1,
+2
+]
+],
+"caption": "Lines are perpendicular if Σa1a2 = 0"
+},
+"Two lines are parallel if a1/a2 = b1/b2 = c1/c2.": {
+"family": "line2d",
+"lines": [
+[
+2,
+1
+],
+[
+2,
+4
+]
+],
+"caption": "Lines are parallel if a1/a2 = b1/b2 = c1/c2"
+},
+"Vector form angle: cos θ = |b1·b2| / (|b1||b2|), where b1, b2 are direction vectors.": {
+"family": "vec3d",
+"kind": "line",
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+1,
+0,
+0
+],
+"a2": [
+0,
+0,
+0
+],
+"b2": [
+0,
+1,
+0
+],
+"caption": "Angle θ between lines with direction vectors b1 and b2"
+},
+"For non-intersecting lines, angle is the angle between their parallel translations through a common point.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Angle between skew lines from parallel translations"
+},
+"A line with DRs (a,b,c) is perpendicular to the Z-axis if c = 0.": {
+"family": "dirangles",
+"dr": [
+1,
+1,
+0
+],
+"caption": "Line with DRs (a,b,c) perpendicular to Z-axis if c=0"
+},
+"If two lines are parallel, the angle between them is 0° or 180°.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+1,
+3
+]
+],
+"caption": "Angle between parallel lines is 0° or 180°"
+},
+"Direction vector of line perpendicular to b1 and b2 is b1 × b2.": {
+"family": "vec3d",
+"kind": "skew",
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+1,
+0,
+0
+],
+"a2": [
+0,
+1,
+0
+],
+"b2": [
+0,
+0,
+1
+],
+"caption": "Common perpendicular direction given by b1 × b2"
+},
+"Two lines are coplanar if they either intersect or are parallel.": {
+"family": "vec3d",
+"kind": "line",
+"a1": [
+1,
+0,
+0
+],
+"b1": [
+0,
+1,
+0
+],
+"a2": [
+1,
+0,
+0
+],
+"b2": [
+0,
+0,
+1
+],
+"caption": "Coplanar lines either intersect or are parallel"
+},
+"Coordinates of foot of perpendicular are found by setting (P_gen - P_ext) · b = 0.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+]
+],
+"point": [
+3,
+4
+],
+"caption": "Finding foot of perpendicular using orthogonality"
+},
+"In a cube, SD between non-intersecting face diagonals can be calculated via vector formula.": {
+"family": "vec3d",
+"kind": "skew",
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+1,
+1,
+0
+],
+"a2": [
+0,
+0,
+1
+],
+"b2": [
+0,
+1,
+1
+],
+"caption": "Shortest distance between non-intersecting face diagonals"
+},
+"The vector (b1 × b2) represents the normal to the plane containing L1 and parallel to L2.": {
+"family": "vec3d",
+"kind": "skew",
+"caption": "Normal vector (b1 × b2) to a plane containing L1"
+},
+"If lines are parallel, b1 × b2 = 0; use the specific parallel distance formula.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+1,
+5
+]
+],
+"caption": "Distance between parallel lines where b1 × b2 = 0"
+},
+"Perpendicular distance from P to line is √(|AP|² - (AP·b_hat)²).": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+]
+],
+"point": [
+1,
+2
+],
+"caption": "Perpendicular distance formula √(|AP|² - (AP·b̂)²)"
+},
+"Area of triangle formed by point P and line segment AB helps find perpendicular distance.": {
+"family": "detarea",
+"pts": [
+[
+0,
+0
+],
+[
+4,
+0
+],
+[
+2,
+3
+]
+],
+"caption": "Area of triangle PAB helps find perpendicular distance"
+},
+"For parallel lines, SD is constant at every point along the lines.": {
+"family": "line2d",
+"lines": [
+[
+1,
+0
+],
+[
+1,
+5
+]
+],
+"caption": "Shortest distance is constant for parallel lines"
+},
+"The magnitude |b1 × b2| in denominator normalizes the common perpendicular vector.": {
+"family": "vec3d",
+"kind": "skew",
+"caption": "Normalizing the common perpendicular vector |b1 × b2|"
+},
+"Shortest distance is zero if the numerator determinant of Cartesian form vanishes.": {
+"family": "detarea",
+"pts": [
+[
+1,
+2
+],
+[
+2,
+4
+],
+[
+3,
+6
+]
+],
+"caption": "SD is zero if Cartesian numerator determinant vanishes"
+},
+"A line r = a + λb is parallel to plane n·r = d if b·n = 0.": {
+"family": "vec3d",
+"kind": "line",
+"a1": [
+1,
+1,
+1
+],
+"b1": [
+1,
+-1,
+0
+],
+"caption": "Line parallel to plane n·r = d if b·n = 0"
+},
+"Direction Ratios (a,b,c) are any three numbers proportional to the direction cosines l, m, n.": {
+"family": "dirangles",
+"dr": [
+2,
+3,
+6
+],
+"reverse": false,
+"caption": "Direction ratios (2,3,6) and direction cosines (l,m,n)."
+},
+"For non-zero λ, if a=λl, b=λm, c=λn, then a, b, c are direction ratios.": {
+"family": "dirangles",
+"dr": [
+3,
+4,
+12
+],
+"reverse": false,
+"caption": "Direction ratios (a,b,c) proportional to cosines (l,m,n)."
+},
+"Converting DRs (a,b,c) to DCs: l = ±a/√(a²+b²+c²), m = ±b/√(a²+b²+c²), n = ±c/√(a²+b²+c²).": {
+"family": "dirangles",
+"dr": [
+8,
+9,
+12
+],
+"reverse": false,
+"caption": "Converting DRs (8,9,12) to DCs by normalization."
+},
+"Sum of squares of sines of direction angles: sin²α + sin²β + sin²γ = 2.": {
+"family": "dirangles",
+"dr": [
+1,
+1,
+0
+],
+"reverse": false,
+"caption": "Angles satisfying sin²α + sin²β + sin²γ = 2."
+},
+"Skew lines are non-parallel, non-intersecting, and non-coplanar.": {
+"family": "vec3d",
+"kind": "skew",
+"p": [
+0,
+0,
+0
+],
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+1,
+0,
+0
+],
+"a2": [
+0,
+1,
+0
+],
+"b2": [
+0,
+0,
+1
+],
+"caption": "Skew lines: non-parallel and non-intersecting in 3D."
+},
+"To find intersection point, equate general coordinates (x1+a1λ = x2+a2μ etc.) and solve.": {
+"family": "line2d",
+"lines": [
+[
+1,
+1
+],
+[
+-1,
+3
+]
+],
+"point": [
+1,
+2
+],
+"caption": "Finding the intersection point (1,2) of two lines."
+},
+"Coplanarity condition: Triple scalar product [a2-a1, b1, b2] = 0.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+1,
+1,
+1
+],
+"a1": [
+1,
+0,
+0
+],
+"b1": [
+0,
+1,
+0
+],
+"caption": "Coplanar lines satisfying [a2-a1, b1, b2] = 0."
+},
+"Lines r = a1 + λb1 and r = a2 + μb2 lie in one plane if [a2-a1, b1, b2]=0.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+0,
+0,
+0
+],
+"a1": [
+1,
+1,
+0
+],
+"b1": [
+0,
+1,
+1
+],
+"caption": "Two intersecting lines lying in a single plane."
+},
+"Shortest distance between two lines on the same plane is 0 (unless parallel).": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+2,
+2,
+2
+],
+"a1": [
+1,
+0,
+0
+],
+"b1": [
+0,
+1,
+0
+],
+"caption": "Zero shortest distance for lines in the same plane."
+},
+"Vector SD formula for skew lines: d = |(b1 × b2) · (a2 - a1)| / |b1 × b2|.": {
+"family": "vecalg",
+"kind": "sub",
+"a": [
+2,
+3,
+2
+],
+"b": [
+1,
+1,
+0
+],
+"caption": "Vector (a2 - a1) component calculation for SD"
+},
+"Foot of perpendicular from a point P to a line L: point on L where vector PQ⊥b.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+1,
+2,
+3
+],
+"a1": [
+0,
+1,
+0
+],
+"b1": [
+1,
+0,
+0
+],
+"caption": "Foot of perpendicular from point P to line L"
+},
+"Distance of point P(vector alpha) from line r = a + λb: |(a - alpha) × b| / |b|.": {
+"family": "vec3d",
+"kind": "line",
+"p": [
+2,
+1,
+2
+],
+"a1": [
+0,
+0,
+0
+],
+"b1": [
+1,
+1,
+1
+],
+"caption": "Distance of point P from line r = a + λb"
+},
+"If dot product (a2 - a1) · (b1 × b2) is non-zero, lines are definitely skew.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+1,
+-1,
+1
+],
+"caption": "Magnitude of (b1 x b2) for the skew line check"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 40,
+"template_coverage_after": 0.1,
+"memo_reused": 52,
+"memo_skipped_failed": 40
+},
+"why": {},
+"figplan": {
+"Direction cosines (l,m,n) are cosines of angles α, β, γ line makes with positive axes.": "dirangles",
+"A directed line has unique DC set; reversing direction changes signs of all DCs.": "dirangles",
+"DCs of any line satisfy the fundamental identity l² + m² + n² = 1.": "dirangles",
+"For a line not through origin, DCs equal those of a parallel line through origin.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49436/index.cnxml",
+"Direction Ratios (a,b,c) are any three numbers proportional to the direction cosines l, m, n.": "dirangles",
+"For non-zero λ, if a=λl, b=λm, c=λn, then a, b, c are direction ratios.": "dirangles",
+"Converting DRs (a,b,c) to DCs: l = ±a/√(a²+b²+c²), m = ±b/√(a²+b²+c²), n = ±c/√(a²+b²+c²).": "dirangles",
+"A line has infinitely many sets of DRs, but only two sets of DCs.": "concept",
+"DRs of line joining P(x1,y1,z1) and Q(x2,y2,z2) are (x2-x1), (y2-y1), (z2-z1).": "dr2pt",
+"Length PQ between two points is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "dr2pt",
+"DCs of X-axis are (1,0,0); Y-axis (0,1,0); Z-axis (0,0,1).": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Sum of squares of sines of direction angles: sin²α + sin²β + sin²γ = 2.": "dirangles",
+"Unit vector along a line with DCs l, m, n is r_hat = lî + mĵ + nk̂.": "vec3d",
+"Angle between two lines: cos θ = |l1 l2 + m1 m2 + n1 n2|.": "line2d",
+"A set of DRs (a,b,c) defines vector aî + bĵ + ck̂ parallel to the line.": "vec3d",
+"If l=m=n for a line, then l = m = n = 1/√3 (equally inclined).": "concept",
+"Three points are collinear if DRs of AB are proportional to DRs of BC.": "detarea",
+"Projection of segment PQ on a line with DCs (l,m,n) is |l(x2-x1)+m(y2-y1)+n(z2-z1)|.": "dr2pt",
+"Coordinate of point P at distance r from A(x1,y1,z1) is (x1+lr, y1+mr, z1+nr).": "line2d",
+"Angles α, β, γ cannot be arbitrary; they must satisfy cos²α + cos²β + cos²γ = 1.": "dirangles",
+"DRs (a1,b1,c1) and (a2,b2,c2) are parallel if a1/a2 = b1/b2 = c1/c2.": "line2d",
+"Direction cosines of a line perpendicular to both X and Y axes are (0,0,1).": "dirangles",
+"If a line makes angle α with X, β with Y, then γ must satisfy cos²γ = sin²α - cos²β.": "concept",
+"The ratio of DRs of two lines equals the ratio of their parallel vectors' components.": "vecalg",
+"Vector equation of line through point A(vector a) parallel to vector b: r = a + λb.": "vec3d",
+"Vector b represents the line's direction; its components are the line's direction ratios.": "vecalg",
+"Cartesian equation of line through (x1,y1,z1) with DRs (a,b,c): (x-x1)/a = (y-y1)/b = (z-z1)/c.": "dirangles",
+"Parametric form: x = x1 + aλ, y = y1 + bλ, z = z1 + cλ.": "concept",
+"Vector equation of line passing through two points A(a) and B(b): r = a + λ(b-a).": "vec3d",
+"Two-point Cartesian form: (x-x1)/(x2-x1) = (y-y1)/(y2-y1) = (z-z1)/(z2-z1).": "concept",
+"If a DR is zero (e.g., c=0), the equation is written: (x-x1)/a = (y-y1)/b, z = z1.": "dirangles",
+"To find a specific point on line, assign a specific real value to parameter λ.": "line2d",
+"The vector (b-a) represents the direction ratios of the line segment AB.": "dr2pt",
+"Standard form requires coefficients of x, y, z in numerator to be +1.": "concept",
+"General point on a line is used to find intersections with planes or other lines.": "line2d",
+"Angle θ between lines with DRs (a1,b1,c1) and (a2,b2,c2): cos θ = |Σa1a2| / [√(Σa1²)√(Σa2²)].": "web:https://commons.wikimedia.org/wiki/File:Intersecting_lines_angle_el.svg",
+"Two lines are perpendicular if a1a2 + b1b2 + c1c2 = 0.": "line2d",
+"Two lines are parallel if a1/a2 = b1/b2 = c1/c2.": "line2d",
+"Vector form angle: cos θ = |b1·b2| / (|b1||b2|), where b1, b2 are direction vectors.": "vec3d",
+"If lines are given by DCs (l1,m1,n1) and (l2,m2,n2), then cos θ = |l1l2+m1m2+n1n2|.": "concept",
+"Sine of angle θ: sin²θ = Σ(a1b2 - a2b1)² / [(Σa1²)(Σa2²)].": "concept",
+"For non-intersecting lines, angle is the angle between their parallel translations through a common point.": "line2d",
+"A line with DRs (a,b,c) is perpendicular to the Z-axis if c = 0.": "dirangles",
+"If two lines are parallel, the angle between them is 0° or 180°.": "line2d",
+"The acute angle is typically found using the absolute value of the cosine.": "concept",
+"Direction vector of line perpendicular to b1 and b2 is b1 × b2.": "vec3d",
+"Angle between line (x-x1)/a ... and axis X is cos⁻¹(a/√(a²+b²+c²)).": "concept",
+"Shortest distance (SD) between intersecting lines is zero.": "concept",
+"Skew lines are non-parallel, non-intersecting, and non-coplanar.": "vec3d",
+"The line of shortest distance is perpendicular to both skew lines.": "concept",
+"Vector SD formula for skew lines: d = |(b1 × b2) · (a2 - a1)| / |b1 × b2|.": "vecalg",
+"Cartesian SD formula uses a determinant of (x2-x1, y2-y1, z2-z1) and DRs.": "concept",
+"SD between parallel lines r = a1 + λb and r = a2 + μb: d = |b × (a2 - a1)| / |b|.": "concept",
+"SD is the magnitude of the projection of (a2-a1) on the vector (b1 × b2).": "vec3d",
+"Condition for two lines to intersect: (a2 - a1) · (b1 × b2) = 0.": "concept",
+"To find intersection point, equate general coordinates (x1+a1λ = x2+a2μ etc.) and solve.": "line2d",
+"Foot of perpendicular from a point P to a line L: point on L where vector PQ⊥b.": "vec3d",
+"Image of a point P in a line: Q such that the foot is the midpoint of PQ.": "concept",
+"Distance of point P(vector alpha) from line r = a + λb: |(a - alpha) × b| / |b|.": "vec3d",
+"Step 1 for SD: Identify position vectors a1, a2 and direction vectors b1, b2.": "concept",
+"Step 2 for SD: Compute cross product b1 × b2 for common perpendicular direction.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"Step 3 for SD: Compute dot product of (a2-a1) with the common perpendicular direction.": "concept",
+"Length of perpendicular from origin to (x-x1)/a = (y-y1)/b = (z-z1)/c involves projection on direction.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"Two lines are coplanar if they either intersect or are parallel.": "vec3d",
+"Direction of line of shortest distance is b1 × b2.": "concept",
+"If dot product (a2 - a1) · (b1 × b2) is non-zero, lines are definitely skew.": "vecalg",
+"Coordinates of foot of perpendicular are found by setting (P_gen - P_ext) · b = 0.": "line2d",
+"In a cube, SD between non-intersecting face diagonals can be calculated via vector formula.": "vec3d",
+"Finding shortest distance between line and a coordinate axis (e.g., X: r = λî).": "concept",
+"The vector (b1 × b2) represents the normal to the plane containing L1 and parallel to L2.": "vec3d",
+"Shortest distance is scalar; always take absolute value in formulas.": "concept",
+"Equation of the line of shortest distance can be found as intersection of two planes.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53870/index.cnxml",
+"If lines are parallel, b1 × b2 = 0; use the specific parallel distance formula.": "line2d",
+"Intersection point exists only if the system of 3 equations in λ, μ is consistent.": "concept",
+"Perpendicular distance from P to line is √(|AP|² - (AP·b_hat)²).": "line2d",
+"Area of triangle formed by point P and line segment AB helps find perpendicular distance.": "detarea",
+"Two lines x = ay + b, z = cy + d (asymmetric form) to symmetric form conversion.": "concept",
+"Coplanarity condition: Triple scalar product [a2-a1, b1, b2] = 0.": "vec3d",
+"For parallel lines, SD is constant at every point along the lines.": "line2d",
+"Finding point on line closest to a given point: optimization of distance squared function.": "concept",
+"Projection of a point on a line is the foot of the perpendicular.": "web:https://commons.wikimedia.org/wiki/File:Projection_point_el.svg",
+"The magnitude |b1 × b2| in denominator normalizes the common perpendicular vector.": "vec3d",
+"Shortest distance is zero if the numerator determinant of Cartesian form vanishes.": "detarea",
+"Lines r = a1 + λb1 and r = a2 + μb2 lie in one plane if [a2-a1, b1, b2]=0.": "vec3d",
+"Distance from point to a line segment: check if foot lies within segment bounds.": "numline",
+"Geometry: SD line segment is the only segment perpendicular to both skew lines.": "concept",
+"Reflection of a line r = a + λb: reflect point a and direction vector b.": "concept",
+"Shortest distance between two lines on the same plane is 0 (unless parallel).": "vec3d",
+"A line r = a + λb is parallel to plane n·r = d if b·n = 0.": "vec3d",
+"The distance between two parallel planes containing the respective skew lines is the SD.": "web:https://commons.wikimedia.org/wiki/File:Distance_of_parallel_planes_el.svg",
+"SD between lines x=2, y=3 and z-axis is √(2²+3²).": "concept",
+"Geometric definition: SD is the length of the common perpendicular.": "web:https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53870/index.cnxml"
+},
+"sp_tried": {
+"For a line not through origin, DCs equal those of a parallel line through origin.": "b8686be4ed",
+"A line has infinitely many sets of DRs, but only two sets of DCs.": "b8686be4ed",
+"DCs of X-axis are (1,0,0); Y-axis (0,1,0); Z-axis (0,0,1).": "b8686be4ed",
+"If l=m=n for a line, then l = m = n = 1/√3 (equally inclined).": "b8686be4ed",
+"If a line makes angle α with X, β with Y, then γ must satisfy cos²γ = sin²α - cos²β.": "b8686be4ed",
+"Parametric form: x = x1 + aλ, y = y1 + bλ, z = z1 + cλ.": "b8686be4ed",
+"Two-point Cartesian form: (x-x1)/(x2-x1) = (y-y1)/(y2-y1) = (z-z1)/(z2-z1).": "b8686be4ed",
+"Standard form requires coefficients of x, y, z in numerator to be +1.": "b8686be4ed",
+"Angle θ between lines with DRs (a1,b1,c1) and (a2,b2,c2): cos θ = |Σa1a2| / [√(Σa1²)√(Σa2²)].": "b8686be4ed",
+"If lines are given by DCs (l1,m1,n1) and (l2,m2,n2), then cos θ = |l1l2+m1m2+n1n2|.": "b8686be4ed",
+"Sine of angle θ: sin²θ = Σ(a1b2 - a2b1)² / [(Σa1²)(Σa2²)].": "b8686be4ed",
+"The acute angle is typically found using the absolute value of the cosine.": "b8686be4ed",
+"Angle between line (x-x1)/a ... and axis X is cos⁻¹(a/√(a²+b²+c²)).": "b8686be4ed",
+"Shortest distance (SD) between intersecting lines is zero.": "b8686be4ed",
+"The line of shortest distance is perpendicular to both skew lines.": "b8686be4ed",
+"Cartesian SD formula uses a determinant of (x2-x1, y2-y1, z2-z1) and DRs.": "b8686be4ed",
+"SD between parallel lines r = a1 + λb and r = a2 + μb: d = |b × (a2 - a1)| / |b|.": "b8686be4ed",
+"Condition for two lines to intersect: (a2 - a1) · (b1 × b2) = 0.": "b8686be4ed",
+"Image of a point P in a line: Q such that the foot is the midpoint of PQ.": "b8686be4ed",
+"Step 1 for SD: Identify position vectors a1, a2 and direction vectors b1, b2.": "b8686be4ed",
+"Step 2 for SD: Compute cross product b1 × b2 for common perpendicular direction.": "b8686be4ed",
+"Step 3 for SD: Compute dot product of (a2-a1) with the common perpendicular direction.": "b8686be4ed",
+"Length of perpendicular from origin to (x-x1)/a = (y-y1)/b = (z-z1)/c involves projection on direction.": "b8686be4ed",
+"Direction of line of shortest distance is b1 × b2.": "b8686be4ed",
+"Finding shortest distance between line and a coordinate axis (e.g., X: r = λî).": "b8686be4ed",
+"Shortest distance is scalar; always take absolute value in formulas.": "b8686be4ed",
+"Equation of the line of shortest distance can be found as intersection of two planes.": "b8686be4ed",
+"Intersection point exists only if the system of 3 equations in λ, μ is consistent.": "b8686be4ed",
+"Two lines x = ay + b, z = cy + d (asymmetric form) to symmetric form conversion.": "b8686be4ed",
+"Finding point on line closest to a given point: optimization of distance squared function.": "b8686be4ed",
+"Projection of a point on a line is the foot of the perpendicular.": "b8686be4ed",
+"Geometry: SD line segment is the only segment perpendicular to both skew lines.": "b8686be4ed",
+"Reflection of a line r = a + λb: reflect point a and direction vector b.": "b8686be4ed",
+"The distance between two parallel planes containing the respective skew lines is the SD.": "b8686be4ed",
+"SD between lines x=2, y=3 and z-axis is √(2²+3²).": "b8686be4ed",
+"Geometric definition: SD is the length of the common perpendicular.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"For a line not through origin, DCs equal those of a parallel line through origin.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49436/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_08_003.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_09_08_003.jpg",
+"title": "Solving Systems with Cramer's Rule.  Two parallel lines are graphed on an xy-plane. The blue line represents y = (3/2)x and passes through the origin. The orang",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"A line has infinitely many sets of DRs, but only two sets of DCs.": null,
+"DCs of X-axis are (1,0,0); Y-axis (0,1,0); Z-axis (0,0,1).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_004_new.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_004_new.jpg",
+"title": "The Dot Product. Angle α is formed by vector v and unit vector i . Angle β is formed by vector v and unit vector j . Angle γ is formed by vector v and unit vect",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"If l=m=n for a line, then l = m = n = 1/√3 (equally inclined).": null,
+"If a line makes angle α with X, β with Y, then γ must satisfy cos²γ = sin²α - cos²β.": null,
+"Parametric form: x = x1 + aλ, y = y1 + bλ, z = z1 + cλ.": null,
+"Two-point Cartesian form: (x-x1)/(x2-x1) = (y-y1)/(y2-y1) = (z-z1)/(z2-z1).": null,
+"Standard form requires coefficients of x, y, z in numerator to be +1.": null,
+"Angle θ between lines with DRs (a1,b1,c1) and (a2,b2,c2): cos θ = |Σa1a2| / [√(Σa1²)√(Σa2²)].": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Intersecting_lines_angle_el.svg",
+"licence": "CC0",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Intersecting_lines_angle_el.svg/330px-Intersecting_lines_angle_el.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Intersecting_lines_angle_el.svg/960px-Intersecting_lines_angle_el.svg.png",
+"title": "Intersecting_lines_angle_el.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"If lines are given by DCs (l1,m1,n1) and (l2,m2,n2), then cos θ = |l1l2+m1m2+n1n2|.": null,
+"Sine of angle θ: sin²θ = Σ(a1b2 - a2b1)² / [(Σa1²)(Σa2²)].": null,
+"The acute angle is typically found using the absolute value of the cosine.": null,
+"Angle between line (x-x1)/a ... and axis X is cos⁻¹(a/√(a²+b²+c²)).": null,
+"Shortest distance (SD) between intersecting lines is zero.": null,
+"The line of shortest distance is perpendicular to both skew lines.": null,
+"Cartesian SD formula uses a determinant of (x2-x1, y2-y1, z2-z1) and DRs.": null,
+"SD between parallel lines r = a1 + λb and r = a2 + μb: d = |b × (a2 - a1)| / |b|.": null,
+"Condition for two lines to intersect: (a2 - a1) · (b1 × b2) = 0.": null,
+"Image of a point P in a line: Q such that the foot is the midpoint of PQ.": null,
+"Step 1 for SD: Identify position vectors a1, a2 and direction vectors b1, b2.": null,
+"Step 2 for SD: Compute cross product b1 × b2 for common perpendicular direction.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53903/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_04_001.jpg",
+"title": "The Cross Product. The direction of u × v is determined by the right-hand rule. This figure has two images. The first image has three vectors with the same init",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Step 3 for SD: Compute dot product of (a2-a1) with the common perpendicular direction.": null,
+"Length of perpendicular from origin to (x-x1)/a = (y-y1)/b = (z-z1)/c involves projection on direction.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53902/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_006.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_03_006.jpg",
+"title": "The Dot Product. The projection of v onto u shows the component of vector v in the direction of u . This image has a vector labeled “v.” There is also a vector ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Direction of line of shortest distance is b1 × b2.": null,
+"Finding shortest distance between line and a coordinate axis (e.g., X: r = λî).": null,
+"Shortest distance is scalar; always take absolute value in formulas.": null,
+"Equation of the line of shortest distance can be found as intersection of two planes.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53870/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_05_009.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_05_009.jpg",
+"title": "Equations of Lines and Planes in Space. The intersection of two nonparallel planes is always a line. This figure is two planes that are intersecting. The inters",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Intersection point exists only if the system of 3 equations in λ, μ is consistent.": null,
+"Two lines x = ay + b, z = cy + d (asymmetric form) to symmetric form conversion.": null,
+"Finding point on line closest to a given point: optimization of distance squared function.": null,
+"Projection of a point on a line is the foot of the perpendicular.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Projection_point_el.svg",
+"licence": "CC0",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Projection_point_el.svg/330px-Projection_point_el.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Projection_point_el.svg/960px-Projection_point_el.svg.png",
+"title": "Projection_point_el.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Geometry: SD line segment is the only segment perpendicular to both skew lines.": null,
+"Reflection of a line r = a + λb: reflect point a and direction vector b.": null,
+"The distance between two parallel planes containing the respective skew lines is the SD.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Distance_of_parallel_planes_el.svg",
+"licence": "CC0",
+"author": "Dimitris131",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Distance_of_parallel_planes_el.svg/330px-Distance_of_parallel_planes_el.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Distance_of_parallel_planes_el.svg/960px-Distance_of_parallel_planes_el.svg.png",
+"title": "Distance_of_parallel_planes_el.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"SD between lines x=2, y=3 and z-axis is √(2²+3²).": null,
+"Geometric definition: SD is the length of the common perpendicular.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53870/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Calculus Volume 3",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_05_002.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-calculus-bundle/main/media/CNX_Calc_Figure_12_05_002.jpg",
+"title": "Equations of Lines and Planes in Space. The distance from point M to line L is the length of M P — . This figure has two line segments. The first line is labele",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+}
+}
+}

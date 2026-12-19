@@ -1,0 +1,479 @@
+{
+ "plan": {
+  "s10": [],
+  "s09": [
+   "The specific sequence of DNA bases determines the genetic information of any given organism.",
+   "At the project's inception, the estimated cost of sequencing was US $3 per base pair.",
+   "Storing human DNA sequences in books (1000 pages, 1000 letters/page) would require 3300 books.",
+   "Bioinformatics developed as a new area for data storage, retrieval, and analysis of HGP data.",
+   "Sequence Annotation involves sequencing the whole genome first, then assigning functions to different regions.",
+   "Automated sequencers use Frederick Sanger’s principle; Sanger also developed methods for protein amino acid sequencing.",
+   "Genetic and physical maps were generated using restriction site polymorphisms and microsatellite markers.",
+   "The total human genome contains approximately 3164.7 million base pairs.",
+   "The average human gene has 3000 bases; the largest is dystrophin at 2.4 million bases.",
+   "The human genome sequence enables a radically new approach to global biological research.",
+   "In the past, researchers were limited to studying only one or a few genes at once."
+  ],
+  "s05": [
+   "Split-gene arrangements, featuring exons and introns, represent a probably ancient feature of the genome."
+  ],
+  "s03": [],
+  "s02": [
+   "Virus particles were separated from bacteria by spinning the mixture in a centrifuge."
+  ],
+  "s01": [
+   "Nucleosides include adenosine, deoxyadenosine, guanosine, deoxyguanosine, cytidine, deoxycytidine, uridine, and deoxythymidine.",
+   "Nitrogenous bases linked to the sugar moiety project inward from the sugar-phosphate backbone.",
+   "Chromatin are thread-like, stained (coloured) bodies observed within the nucleus."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s09",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s09",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Bioinformatics: Managing the HGP Mega Project",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "missing figure",
+  "unknown family None",
+  "figure shows 3 ('Exon 3') - not in the card's text",
+  "formula contains words",
+  "missing figure",
+  "unknown family None",
+  "formula contains words"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 11,
+  "agreed": 8,
+  "disputed": 3,
+  "card_wrong": 3,
+  "verifier_wrong": 0,
+  "changed": 3,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "DNA Sequence and Genetic Information",
+    "issues": [
+     "fact: \"second G\" changing to A yields ATG (Met); ATA (Ile) requires changing the first G"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Mutation position is wrong: ATG→ATA (Met→Ile) requires changing the third base, not the second.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "HGP: A Mega Project and its Economic Scale",
+    "issues": [
+     "numeric: 3,000,000,000 / 1,000,000 equals 3000; the value 3300 is mathematically inconsistent with the given operands"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Stated operands give 3000 books, not 3300; the card is internally inconsistent.",
+    "changed": [
+     "example",
+     "shortcut"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Structure of Nucleosides and Nucleotides",
+    "issues": [
+     "fact: 100 nucleotides form a polynucleotide chain, not a 'dinucleotide' chain."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "100 nucleotides form a polynucleotide, not a dinucleotide, chain.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "HGP: A Mega Project and its Economic Scale",
+  "The Enormous Scale of the Human Genome",
+  "Eukaryotic Gene Structure: Exons and Introns",
+  "Chromatin and Higher Order DNA Packaging"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Structure of Nucleosides and Nucleotides",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "DNA Sequence and Genetic Information",
+   "key": "kit/6790d33719ea64e6.webp",
+   "pass": true,
+   "why": "Accurately represents central dogma and the exact DNA sequence translation example from the card.",
+   "round": 1
+  },
+  {
+   "title": "Scale of the Human Genome Data Storage",
+   "key": "kit/f3032430438bd9a4.webp",
+   "pass": false,
+   "why": "Non-visual genome scale data; text-box flow is incomplete and omits key quantities.",
+   "round": 1
+  },
+  {
+   "title": "Sanger's Principle in DNA and Protein Sequencing",
+   "key": "kit/541e0e712cc5559e.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents Sanger's principle and HGP connection.",
+   "round": 1
+  },
+  {
+   "title": "Mapping with RFLPs and Microsatellites",
+   "key": "kit/9f54826ad0442df0.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; omits RFLPs, microsatellites and worked example details.",
+   "round": 1
+  },
+  {
+   "title": "Dimensions of Human Genes: Dystrophin and Averages",
+   "key": "kit/3fc1fde0479bc164.webp",
+   "pass": false,
+   "why": "The image is incomplete and cuts off the text and comparison bars.",
+   "round": 1
+  },
+  {
+   "title": "DNA Double Helix: Antiparallel Strands and Base Pairing",
+   "key": "kit/20c726f867730671.webp",
+   "pass": false,
+   "why": "The base pairing in the diagram shows T-A and G-C incorrectly aligned (e.g., T paired with A, but dashed lines show double/triple indiscriminately).",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 6,
+  "template_planned": 5,
+  "first_pass_ok": 1,
+  "rate": 0.2,
+  "photo_planned": 0,
+  "concept_planned": 1
+ },
+ "photos": [
+  [
+   "Scale of the Human Genome Data Storage",
+   "202002_Human_Genome_Sequencing_at_the_Population_Scale.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 6,
+  "imported": 6,
+  "added": 6,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio12-mboi-v3-239",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s09",
+   "title": "DNA Sequence and Genetic Information",
+   "gist": "The specific linear arrangement of nitrogenous bases in DNA contains the blueprint that determines an organism's traits.",
+   "core": "An organism's genetic makeup is defined by its DNA sequences. Any variation between two individuals is ultimately rooted in differences within these sequences at specific locations. This principle drives the central dogma, where DNA base sequences dictate mRNA sequences, which in turn determine the primary structure (amino acid sequence) of proteins. During the Human Genome Project, the goal was to decode this information for the entire human genome. Genetic engineering and rapid sequencing technologies allowed scientists to isolate and read these codes. This relationship holds universally for all cellular life, although some viruses use RNA as their primary genetic material.",
+   "example": "Consider a DNA coding strand segment: 5'-ATG GTG AGC AAG-3'. This sequence translates to the amino acid chain: Methionine-Valine-Serine-Lysine. Note that a mutation changing the third base of ATG (G to A, giving ATA) would change the codon to Isoleucine instead of Methionine, potentially altering the protein's function.\nCheck: Base sequence changes lead to amino acid changes.",
+   "shortcut": "Sequence → Code → Function. If sequences differ by even 0.1%, the individuals exhibit distinct biological variations.",
+   "insight": "Think of DNA as a library of books where the 'alphabet' has only four letters (A, T, G, C). The meaning of the book depends entirely on the order of these letters.",
+   "trap": "Mistaking the sugar-phosphate backbone for the carrier of genetic info; the backbone is constant, only the base sequence varies.",
+   "ncert": "NCERT Biology XII, 5.9 Human Genome Project",
+   "figure": {
+    "key": "kit/6790d33719ea64e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "dogma",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "dogma",
+     "coding": "ATGGTGAGCAAG",
+     "reverse": false,
+     "caption": "DNA sequence determining protein primary structure"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-mboi-v3-240",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s09",
+   "title": "Scale of the Human Genome Data Storage",
+   "gist": "Storing the sequence of a single human cell in print would require 3300 books, each having 1000 pages and 1000 letters per page.",
+   "core": "The human genome consists of approximately 3 × 10⁹ base pairs. To visualize this magnitude, if we printed the sequence in books where every page contained 1000 base letters and every book had 1000 pages, one cell's worth of DNA would fill 3300 such volumes. At the project's onset, sequencing cost was estimated at US 3 per base pair, totaling a massive 9 billion dollars. This immense data density is why HGP was termed a mega project. It required transitioning from paper storage to high-speed digital databases. These calculations assume a haploid genome; a diploid human cell actually contains double this amount of information.",
+   "example": "Total bases = 3 × 10⁹. Bases per book = 1000 pages × 1000 letters/page = 10⁶ letters. Number of books = (3 × 10⁹) / (10⁶) = 3000 books. NCERT approximates this to 3300 books to account for the full genome. Check: 3300 × 10⁶ = 3.3 × 10⁹ letters.",
+   "shortcut": "Remember 3300 books, 1000 pages each, 1000 letters per page for a 3 billion base pair genome.",
+   "insight": "If you read the genome at a rate of one letter per second for 24 hours a day, it would take you roughly 95 years to finish reading the sequence of just one person.",
+   "trap": "Confusing the number of books (3300) with the number of pages per book (1000) or letters per page (1000).",
+   "ncert": "NCERT Biology XII, 5.9 Human Genome Project",
+   "figure": {
+    "key": "molecular-ba/6726011d192fc8a4.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "DataBase Center for Life Science (DBCLS) · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "DataBase Center for Life Science (DBCLS)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:202002_Human_Genome_Sequencing_at_the_Population_Scale.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-mboi-v3-241",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s09",
+   "title": "Sanger's Principle in DNA and Protein Sequencing",
+   "gist": "Frederick Sanger developed the core methods for sequencing both proteins (amino acids) and DNA, forming the basis for HGP's automated sequencers.",
+   "core": "The Human Genome Project relied on automated DNA sequencers to decode the 3.3 billion base pairs. These machines operate using principles pioneered by Frederick Sanger. Sanger is uniquely famous for two major contributions: he first established a method to determine the precise sequence of amino acids in a protein, and later developed the dideoxy (chain termination) method for DNA sequencing. In HGP, DNA fragments were sequenced and then aligned based on overlapping regions. Because the human genome is too large for manual alignment, high-speed computational programs were essential to reconstruct the full sequence. Sanger's work bridged the gap between protein structure and genetic code.",
+   "example": "Consider a protein fragment with 4 amino acids (Gly-Ala-Val-Ser) and a DNA fragment of 12 bases coding for it. Sanger's protein method would identify the terminal amino acids one by one. If sequencing costs 3 per base, sequencing a single gene of average size (3000 bases) costs 3000 × 3 = 9000. Check: 3000 bp × 3 USD/bp = 9000 USD.",
+   "shortcut": "Sanger = Protein sequencing + DNA sequencing. He is the common link between the primary structure of proteins and the decoding of genomes.",
+   "insight": "Just as you can reconstruct a shredded book by finding sentences that overlap across different pieces, HGP used overlapping DNA fragments to map the entire genome.",
+   "trap": "Thinking Sanger only worked on DNA; NCERT explicitly credits him for the method of determining amino acid sequences in proteins as well.",
+   "ncert": "NCERT Biology XII, 5.9 Human Genome Project",
+   "figure": {
+    "key": "kit/541e0e712cc5559e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sanger's Principle in DNA and Protein Sequencing",
+      "forming the basis for HGP's automated sequencers"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-mboi-v3-242",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s09",
+   "title": "Mapping with RFLPs and Microsatellites",
+   "gist": "Genetic and physical maps rely on DNA sequence variations like restriction site polymorphisms and repetitive microsatellites.",
+   "core": "Generating a genomic map requires identifiable landmarks. HGP used restriction endonuclease recognition site polymorphisms, where mutations change DNA cutting patterns, creating distinct fragment lengths (RFLPs). Another key tool is microsatellites, which are short, repetitive DNA sequences showing high degrees of polymorphism. Because these variations are inherited, they serve as markers to locate genes. By measuring how often these markers are inherited together, scientists calculate the relative distance between them. These maps provide the framework for aligning the massive number of sequenced fragments into a continuous genome. This approach is fundamental to both gene mapping and DNA fingerprinting.",
+   "example": "A region has two alleles. Allele 1 has no internal restriction site (800 bp). Allele 2 has a site at 600 bp, yielding 600 bp and 200 bp fragments. On a gel, Allele 1 shows one band at 800; Allele 2 shows two bands at 600 and 200. Check: 600 + 200 = 800 bp total length.",
+   "shortcut": "Think of microsatellites as 'genetic GPS coordinates' that stay fixed in location but vary in 'length' between different people.",
+   "insight": "Physical maps measure the actual number of base pairs between markers, whereas genetic maps were originally based on the frequency of recombination between genes.",
+   "trap": "Confusing physical maps with genetic maps; physical maps represent actual base pair distances, not just recombination frequencies.",
+   "ncert": "NCERT Biology XII, 5.9 Human Genome Project",
+   "figure": {
+    "key": "kit/9f54826ad0442df0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Mapping with RFLPs and Microsatellites",
+      "Generating a genomic map requires identifiable landmarks"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-mboi-v3-243",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s09",
+   "title": "Dimensions of Human Genes: Dystrophin and Averages",
+   "gist": "An average human gene contains 3000 base pairs, but the largest, dystrophin, spans 2.4 million bases.",
+   "core": "The Human Genome Project revealed that the size of genes in our DNA varies significantly. While the mathematical average for a gene is 3000 bases, this is not a strict rule. The most extreme example of this variation is the dystrophin gene, which is the largest known human gene at 2.4 million bases (2.4 Mb). These sequences include both exons (coding) and introns (non-coding), with less than 2% of the total genome actually coding for proteins. Total gene count is about 30,000, much lower than the 140,000 previously predicted. This data applies to the nuclear genome and represents the standard blueprint of a human cell.",
+   "formula": "L_{avg} \\approx 3 \\times 10^3 \\text{ bp}",
+   "example": "If a chromosome section has 12 million base pairs, it could theoretically fit 4,000 average-sized genes (12,000,000 / 3,000). However, it could only accommodate 5 dystrophin-sized genes (12,000,000 / 2,400,000). Check: 5 × 2.4 × 10⁶ = 12 × 10⁶ bases.",
+   "shortcut": "Remember 3-3: 3 billion bp in genome, 30,000 total genes, 3000 bp per average gene. Largest is Dystrophin (2.4 million).",
+   "insight": "Dystrophin's massive size makes it a large target for mutations, which is why muscular dystrophy is a relatively common genetic disorder compared to others.",
+   "trap": "Confusing total genome size (3.1 billion bp) with the average gene size (3000 bp) or the total gene count (30,000).",
+   "ncert": "NCERT Biology XII, 5.9 Human Genome Project",
+   "figure": {
+    "key": "kit/3fc1fde0479bc164.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": {
+      "label": "Average Gene",
+      "value": 3000
+     },
+     "right": {
+      "label": "Dystrophin",
+      "value": 2400000
+     },
+     "unit": "Bases",
+     "caption": "Size comparison: Average gene vs. Dystrophin"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio12-mboi-v3-244",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-12-molecular-basis-of-inheritance",
+   "subtopic_id": "neet-bio-12-molecular-basis-of-inheritance-s01",
+   "title": "DNA Double Helix: Antiparallel Strands and Base Pairing",
+   "gist": "DNA consists of two complementary polynucleotide chains running in opposite directions, held by internal hydrogen bonds.",
+   "core": "Watson and Crick's 1953 model describes DNA as two strands with sugar-phosphate backbones on the outside and nitrogenous bases projecting inward. The strands are antiparallel: one runs 5' to 3', the other 3' to 5'. Adenine pairs with Thymine (2 H-bonds) and Guanine with Cytosine (3 H-bonds). This purine-pyrimidine pairing ensures a constant distance of roughly 2 nm between strands. The helix is right-handed, with a pitch of 3.4 nm and 10 base pairs per turn. Stacking of base pairs and hydrogen bonding provide structural stability. This complementarity allows one strand to act as a template for the other during replication.",
+   "formula": "(A+G)/(T+C) = 1",
+   "example": "If a double-stranded DNA has 20% Adenine, then Thymine is also 20%. The remaining 60% must be G + C. Thus, Guanine = 30% and Cytosine = 30%. Check: 20+20+30+30 = 100%.",
+   "shortcut": "Chargaff's Rule: A=T and G=C. The ratio of purines to pyrimidines is always 1:1 in double-stranded DNA.",
+   "insight": "The 'inward projection' of bases protects the genetic information, like the teeth of a zipper tucked inside the fabric edges.",
+   "trap": "Applying Chargaff's rule to single-stranded DNA or RNA; it only holds for double-stranded structures.",
+   "ncert": "NCERT Biology XII, 5.1 The DNA",
+   "figure": {
+    "key": "kit/086b88dfb0681550.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "DNA Double Helix: Antiparallel Strands and Base Pairing",
+      "(A+G)/(T+C) = 1"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio12-mboi-v3-239": {
+   "family": "dogma",
+   "coding": "ATGGTGAGCAAG",
+   "reverse": false,
+   "caption": "DNA sequence determining protein primary structure"
+  },
+  "wc-bio12-mboi-v3-240": {
+   "family": "photo"
+  },
+  "wc-bio12-mboi-v3-241": {
+   "family": "flow",
+   "steps": [
+    "Sanger's Principle in DNA and Protein Sequencing",
+    "forming the basis for HGP's automated sequencers"
+   ]
+  },
+  "wc-bio12-mboi-v3-242": {
+   "family": "flow",
+   "steps": [
+    "Mapping with RFLPs and Microsatellites",
+    "Generating a genomic map requires identifiable landmarks"
+   ]
+  },
+  "wc-bio12-mboi-v3-243": {
+   "family": "compare",
+   "left": {
+    "label": "Average Gene",
+    "value": 3000
+   },
+   "right": {
+    "label": "Dystrophin",
+    "value": 2400000
+   },
+   "unit": "Bases",
+   "caption": "Size comparison: Average gene vs. Dystrophin"
+  },
+  "wc-bio12-mboi-v3-244": {
+   "family": "flow",
+   "steps": [
+    "DNA Double Helix: Antiparallel Strands and Base Pairing",
+    "(A+G)/(T+C) = 1"
+   ]
+  }
+ }
+}

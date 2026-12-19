@@ -1,0 +1,401 @@
+{
+"specs": {
+"Centroid G of triangle ABC: ((x1+x2+x3)/3, (y1+y2+y3)/3, (z1+z2+z3)/3).": {
+"family": "centroid",
+"pts": [
+[
+0,
+0
+],
+[
+6,
+0
+],
+[
+3,
+9
+]
+],
+"caption": "Centroid G(3,3) for triangle vertices (0,0), (6,0), (3,9)"
+},
+"If centroid G and two vertices A, B are known, use centroid formula for C.": {
+"family": "centroid",
+"pts": [
+[
+1,
+2
+],
+[
+5,
+4
+],
+[
+3,
+9
+]
+],
+"caption": "Vertex C(3,9) found from G(3,5) and A(1,2), B(5,4)"
+},
+"Midpoint M of segment PQ: ((x1+x2)/2, (y1+y2)/2, (z1+z2)/2).": {
+"family": "dr2pt",
+"P": [
+2,
+4,
+6
+],
+"Q": [
+8,
+10,
+12
+],
+"caption": "Midpoint M(5,7,9) for segment P(2,4,6) and Q(8,10,12)"
+},
+"Median length calculation: Distance from a vertex to the midpoint of the opposite side.": {
+"family": "centroid",
+"pts": [
+[
+0,
+0
+],
+[
+10,
+0
+],
+[
+5,
+12
+]
+],
+"caption": "Median from vertex (5,12) to midpoint of side on x-axis"
+},
+"If the origin is the centroid, then the sum of coordinates of vertices is zero.": {
+"family": "centroid",
+"pts": [
+[
+4,
+2
+],
+[
+-1,
+-5
+],
+[
+-3,
+3
+]
+],
+"caption": "Centroid G at origin for vertices (4,2), (-1,-5), (-3,3)"
+},
+"Three-dimensional position requires three perpendicular distances from three mutually perpendicular planes.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+3,
+4
+],
+"caption": "Point P(x, y, z) in 3D space"
+},
+"Z-axis direction: Upward from the XY-plane is positive; downward is negative.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+0,
+0,
+3
+],
+"caption": "Positive z-axis direction (upward)"
+},
+"Y-axis direction: Right of the ZX-plane is positive; left is negative.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+0,
+3,
+0
+],
+"caption": "Positive y-axis direction (right)"
+},
+"Standard orientation: Typically, XY-plane is horizontal and Z-axis is vertical.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+3,
+4
+],
+"caption": "Standard 3D orientation: Z-axis is vertical"
+},
+"Drop perpendicular PM from P to XY-plane; M is the foot of the perpendicular.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+3,
+4,
+5
+],
+"caption": "Foot of perpendicular M on the XY-plane"
+},
+"From M in the XY-plane, drop perpendicular ML to the x-axis to find x-coordinate.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+5,
+3
+],
+"caption": "Perpendicular ML from M to the x-axis"
+},
+"Distance MP (perpendicular to XY-plane) corresponds to the z-coordinate of point P.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+4,
+2,
+6
+],
+"caption": "The z-coordinate as distance MP"
+},
+"The x-coordinate is the directed distance of point P from the YZ-plane.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+4,
+3
+],
+"caption": "x-coordinate: distance from the YZ-plane"
+},
+"The z-coordinate is the directed distance of point P from the XY-plane.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+3,
+6,
+2
+],
+"caption": "z-coordinate: distance from the XY-plane"
+},
+"Any point lying in the YZ-plane has an x-coordinate equal to zero.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+0,
+5,
+6
+],
+"caption": "Point in the YZ-plane (x = 0)"
+},
+"Any point lying in the ZX-plane has a y-coordinate equal to zero.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+4,
+0,
+6
+],
+"caption": "Point in the ZX-plane (y = 0)"
+},
+"The foot of the perpendicular from P(x, y, z) on the XY-plane is (x, y, 0).": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+2,
+3,
+4
+],
+"caption": "Foot of perpendicular (x, y, 0) on XY-plane"
+}
+},
+"report": {
+"template_planned": 35,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 17,
+"ideas": 92,
+"template_coverage_after": 0.185,
+"memo_reused": 0,
+"second_pass_added": 12,
+"memo_skipped_failed": 0
+},
+"why": {
+"Collinearity check: Points A, B, C are collinear if AB + BC = AC.": "Shows vector components instead of point collinearity check via distances.",
+"Distance of P(x, y, z) from the XY-plane is simply |z|.": "Calculates origin distance instead of distance from the XY-plane.",
+"Distance of P(x, y, z) from the ZX-plane is simply |y|.": "Calculates origin distance instead of distance from the ZX-plane.",
+"Collinearity of (-2, 3, 5), (1, 2, 3), (7, 0, -1): Ratios of distances match exactly.": "Shows vector cross components instead of collinearity of specific points.",
+"For parallelogram ABCD, AB must equal CD in length and vector direction.": "Missing parallelogram diagram; only shows vector components."
+},
+"figplan": {
+"Three-dimensional position requires three perpendicular distances from three mutually perpendicular planes.": "vec3d",
+"In a room analogy, the floor and two adjacent walls represent the coordinate planes.": "photo:room corner",
+"The intersection of three mutually perpendicular planes forms the x, y, and z axes.": "concept",
+"X'OX, Y'OY, and Z'OZ are the mutually perpendicular coordinate axes meeting at origin O.": "concept",
+"The XY-plane contains the x and y axes and is perpendicular to the z-axis.": "concept",
+"The YZ-plane contains the y and z axes and is perpendicular to the x-axis.": "concept",
+"The ZX-plane contains the z and x axes and is perpendicular to the y-axis.": "concept",
+"Z-axis direction: Upward from the XY-plane is positive; downward is negative.": "vec3d",
+"X-axis direction: Front of the YZ-plane is positive; back is negative.": "concept",
+"Y-axis direction: Right of the ZX-plane is positive; left is negative.": "vec3d",
+"The three coordinate planes divide the entire space into eight distinct parts called octants.": "concept",
+"Octant I is defined by the region where X, Y, and Z are all positive.": "concept",
+"Octants are denoted by Roman numerals I through VIII based on coordinate signs.": "concept",
+"The origin O(0,0,0) is the meeting point of all three axes and planes.": "concept",
+"Naming an octant: e.g., X'OYZ involves the negative x-axis and positive y/z axes.": "concept",
+"Octants V-VIII are the reflections of I-IV across the XY-plane (negative z).": "concept",
+"Visualizing octants: Four lie above the XY-plane and four lie below it.": "concept",
+"A point's position in space is represented by an ordered triplet (x, y, z).": "concept",
+"The rectangular coordinate system is defined by these three mutually perpendicular lines.": "concept",
+"Standard orientation: Typically, XY-plane is horizontal and Z-axis is vertical.": "vec3d",
+"Drop perpendicular PM from P to XY-plane; M is the foot of the perpendicular.": "vec3d",
+"From M in the XY-plane, drop perpendicular ML to the x-axis to find x-coordinate.": "vec3d",
+"Distance OL on the x-axis corresponds to the x-coordinate of point P.": "concept",
+"Distance LM (parallel to y-axis) corresponds to the y-coordinate of point P.": "concept",
+"Distance MP (perpendicular to XY-plane) corresponds to the z-coordinate of point P.": "vec3d",
+"One-to-one correspondence exists between every point in space and a unique triplet (x, y, z).": "concept",
+"Alternative definition: x, y, z relate to planes drawn through P parallel to coordinate planes.": "concept",
+"The x-coordinate is the directed distance of point P from the YZ-plane.": "vec3d",
+"The y-coordinate is the directed distance of point P from the ZX-plane.": "concept",
+"The z-coordinate is the directed distance of point P from the XY-plane.": "vec3d",
+"Coordinates of any point on the x-axis are of the form (x, 0, 0).": "concept",
+"Coordinates of any point on the y-axis are of the form (0, y, 0).": "concept",
+"Coordinates of any point on the z-axis are of the form (0, 0, z).": "concept",
+"Any point lying in the XY-plane has a z-coordinate equal to zero.": "concept",
+"Any point lying in the YZ-plane has an x-coordinate equal to zero.": "vec3d",
+"Any point lying in the ZX-plane has a y-coordinate equal to zero.": "vec3d",
+"Octant signs: (+, +, +) is I; (-, +, +) is II; (-, -, +) is III.": "concept",
+"Octant signs: (+, -, +) is IV; (+, +, -) is V; (-, +, -) is VI.": "concept",
+"Octant signs: (-, -, -) is VII; (+, -, -) is VIII.": "concept",
+"The foot of the perpendicular from P(x, y, z) on the XY-plane is (x, y, 0).": "vec3d",
+"Projection of P(x, y, z) on the x-axis is the point (x, 0, 0).": "concept",
+"Point P(2, 4, 5) projected onto the ZX-plane results in point (2, 0, 5).": "concept",
+"Determining octant: Sign of z differentiates between top four (I-IV) and bottom four (V-VIII).": "concept",
+"A point's octant is uniquely determined by the intersection of three half-spaces.": "concept",
+"Distance between P(x1, y1, z1) and Q(x2, y2, z2) is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "concept",
+"Derivation: P and Q are opposite vertices of a rectangular parallelepiped.": "concept",
+"In triangle PAQ, PQ² = PA² + AQ² where diagonal AQ lies in a plane.": "concept",
+"In the base triangle ANQ, AQ² = AN² + NQ² (2D Pythagoras).": "concept",
+"Distance of point P(x, y, z) from the origin is √(x² + y² + z²).": "concept",
+"Collinearity check: Points A, B, C are collinear if AB + BC = AC.": "concept",
+"Distance calculation for P(1, -3, 4) and Q(-4, 1, 2) involves summing three squared differences.": "concept",
+"To prove an isosceles triangle, show that exactly two side lengths are equal.": "concept",
+"To prove an equilateral triangle, show all three side lengths are equal.": "concept",
+"Right-angled triangle verification: Check if the sum of squares of two sides equals the third square.": "concept",
+"Points A, B, C form a right triangle at B if AB² + BC² = AC².": "concept",
+"A quadrilateral is a parallelogram if opposite sides are equal (AB=CD and BC=DA).": "concept",
+"Parallelogram property: The diagonals bisect each other (same midpoint).": "concept",
+"To distinguish a rectangle from a parallelogram, check if the diagonals are equal.": "concept",
+"Square verification: All sides equal AND diagonals equal.": "concept",
+"Rhombus verification: All sides equal but diagonals may be unequal.": "concept",
+"Locus of points equidistant from A and B is the perpendicular bisector plane.": "concept",
+"Equation of set of points P such that PA = PB: Expand distance formula and simplify.": "concept",
+"The equation PA² + PB² = k² represents a sphere (if k is large enough).": "concept",
+"Sum of distances PA + PB = constant (where constant > AB) represents an ellipsoid.": "concept",
+"Centroid G of triangle ABC: ((x1+x2+x3)/3, (y1+y2+y3)/3, (z1+z2+z3)/3).": "centroid",
+"If centroid G and two vertices A, B are known, use centroid formula for C.": "centroid",
+"Midpoint M of segment PQ: ((x1+x2)/2, (y1+y2)/2, (z1+z2)/2).": "dr2pt",
+"Distance of P(x, y, z) from the x-axis: √(y² + z²).": "concept",
+"Distance of P(x, y, z) from the y-axis: √(x² + z²).": "concept",
+"Distance of P(x, y, z) from the z-axis: √(x² + y²).": "concept",
+"Distance of P(x, y, z) from the XY-plane is simply |z|.": "concept",
+"Distance of P(x, y, z) from the YZ-plane is simply |x|.": "concept",
+"Distance of P(x, y, z) from the ZX-plane is simply |y|.": "concept",
+"Median length calculation: Distance from a vertex to the midpoint of the opposite side.": "centroid",
+"If the origin is the centroid, then the sum of coordinates of vertices is zero.": "centroid",
+"Parallelogram 4th vertex: Use the fact that midpoints of diagonals AC and BD are identical.": "concept",
+"The distance between (2, 3, 5) and (4, 3, 1) is √[2² + 0² + (-4)²] = √20.": "concept",
+"Collinearity of (-2, 3, 5), (1, 2, 3), (7, 0, -1): Ratios of distances match exactly.": "concept",
+"A point P(x, y, z) such that PA² + PB² = 2k² results in a quadratic locus equation.": "concept",
+"Triangle inequality: Sum of lengths of any two sides must be greater than the third.": "concept",
+"Area of a triangle with vertices in space: Use 1/2 |AB x AC| (JEE extension).": "concept",
+"Section formula preview: A point dividing a distance in ratio m:n.": "concept",
+"Reflection of (x, y, z) about the XY plane is (x, y, -z).": "concept",
+"Reflection of (x, y, z) about the origin is (-x, -y, -z).": "concept",
+"The distance formula remains valid for any orientation of the rectangular axes.": "concept",
+"Distance between (-1, 3, -4) and (1, -3, 4) is √[2² + (-6)² + 8²] = √104.": "concept",
+"A triangle with squared side lengths 686, 4571, 2709 is not right-angled.": "concept",
+"Finding equation of points equidistant from (1, 2, 3) and (3, 2, -1): results in 4x - 8z = 8.": "concept",
+"For parallelogram ABCD, AB must equal CD in length and vector direction.": "concept",
+"Centroid of a tetrahedron (4 vertices): Average of all four sets of coordinates.": "concept",
+"Condition for a point to lie on a sphere: Distance from center equals radius.": "concept",
+"Distance between two points is zero if and only if the points coincide.": "concept"
+},
+"sp_tried": {
+"In a room analogy, the floor and two adjacent walls represent the coordinate planes.": "b8686be4ed",
+"The intersection of three mutually perpendicular planes forms the x, y, and z axes.": "b8686be4ed",
+"X'OX, Y'OY, and Z'OZ are the mutually perpendicular coordinate axes meeting at origin O.": "b8686be4ed",
+"The XY-plane contains the x and y axes and is perpendicular to the z-axis.": "b8686be4ed",
+"The YZ-plane contains the y and z axes and is perpendicular to the x-axis.": "b8686be4ed",
+"The ZX-plane contains the z and x axes and is perpendicular to the y-axis.": "b8686be4ed",
+"X-axis direction: Front of the YZ-plane is positive; back is negative.": "b8686be4ed",
+"The three coordinate planes divide the entire space into eight distinct parts called octants.": "b8686be4ed",
+"Octant I is defined by the region where X, Y, and Z are all positive.": "b8686be4ed",
+"Octants are denoted by Roman numerals I through VIII based on coordinate signs.": "b8686be4ed",
+"The origin O(0,0,0) is the meeting point of all three axes and planes.": "b8686be4ed",
+"Naming an octant: e.g., X'OYZ involves the negative x-axis and positive y/z axes.": "b8686be4ed",
+"Octants V-VIII are the reflections of I-IV across the XY-plane (negative z).": "b8686be4ed",
+"Visualizing octants: Four lie above the XY-plane and four lie below it.": "b8686be4ed",
+"A point's position in space is represented by an ordered triplet (x, y, z).": "b8686be4ed",
+"The rectangular coordinate system is defined by these three mutually perpendicular lines.": "b8686be4ed",
+"Distance OL on the x-axis corresponds to the x-coordinate of point P.": "b8686be4ed",
+"Distance LM (parallel to y-axis) corresponds to the y-coordinate of point P.": "b8686be4ed",
+"One-to-one correspondence exists between every point in space and a unique triplet (x, y, z).": "b8686be4ed",
+"Alternative definition: x, y, z relate to planes drawn through P parallel to coordinate planes.": "b8686be4ed",
+"The y-coordinate is the directed distance of point P from the ZX-plane.": "b8686be4ed",
+"Coordinates of any point on the x-axis are of the form (x, 0, 0).": "b8686be4ed",
+"Coordinates of any point on the y-axis are of the form (0, y, 0).": "b8686be4ed",
+"Coordinates of any point on the z-axis are of the form (0, 0, z).": "b8686be4ed",
+"Any point lying in the XY-plane has a z-coordinate equal to zero.": "b8686be4ed",
+"Octant signs: (+, +, +) is I; (-, +, +) is II; (-, -, +) is III.": "b8686be4ed",
+"Octant signs: (+, -, +) is IV; (+, +, -) is V; (-, +, -) is VI.": "b8686be4ed",
+"Octant signs: (-, -, -) is VII; (+, -, -) is VIII.": "b8686be4ed",
+"Projection of P(x, y, z) on the x-axis is the point (x, 0, 0).": "b8686be4ed",
+"Point P(2, 4, 5) projected onto the ZX-plane results in point (2, 0, 5).": "b8686be4ed",
+"Determining octant: Sign of z differentiates between top four (I-IV) and bottom four (V-VIII).": "b8686be4ed",
+"A point's octant is uniquely determined by the intersection of three half-spaces.": "b8686be4ed",
+"Distance between P(x1, y1, z1) and Q(x2, y2, z2) is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "b8686be4ed",
+"Derivation: P and Q are opposite vertices of a rectangular parallelepiped.": "b8686be4ed",
+"In triangle PAQ, PQ² = PA² + AQ² where diagonal AQ lies in a plane.": "b8686be4ed",
+"In the base triangle ANQ, AQ² = AN² + NQ² (2D Pythagoras).": "b8686be4ed",
+"Distance of point P(x, y, z) from the origin is √(x² + y² + z²).": "b8686be4ed",
+"Collinearity check: Points A, B, C are collinear if AB + BC = AC.": "b8686be4ed",
+"Distance calculation for P(1, -3, 4) and Q(-4, 1, 2) involves summing three squared differences.": "b8686be4ed",
+"To prove an isosceles triangle, show that exactly two side lengths are equal.": "b8686be4ed",
+"To prove an equilateral triangle, show all three side lengths are equal.": "b8686be4ed",
+"Right-angled triangle verification: Check if the sum of squares of two sides equals the third square.": "b8686be4ed",
+"Points A, B, C form a right triangle at B if AB² + BC² = AC².": "b8686be4ed",
+"A quadrilateral is a parallelogram if opposite sides are equal (AB=CD and BC=DA).": "b8686be4ed",
+"Parallelogram property: The diagonals bisect each other (same midpoint).": "b8686be4ed",
+"To distinguish a rectangle from a parallelogram, check if the diagonals are equal.": "b8686be4ed",
+"Square verification: All sides equal AND diagonals equal.": "b8686be4ed",
+"Rhombus verification: All sides equal but diagonals may be unequal.": "b8686be4ed",
+"Locus of points equidistant from A and B is the perpendicular bisector plane.": "b8686be4ed",
+"Equation of set of points P such that PA = PB: Expand distance formula and simplify.": "b8686be4ed",
+"The equation PA² + PB² = k² represents a sphere (if k is large enough).": "b8686be4ed",
+"Sum of distances PA + PB = constant (where constant > AB) represents an ellipsoid.": "b8686be4ed",
+"Distance of P(x, y, z) from the x-axis: √(y² + z²).": "b8686be4ed",
+"Distance of P(x, y, z) from the y-axis: √(x² + z²).": "b8686be4ed",
+"Distance of P(x, y, z) from the z-axis: √(x² + y²).": "b8686be4ed",
+"Distance of P(x, y, z) from the XY-plane is simply |z|.": "b8686be4ed",
+"Distance of P(x, y, z) from the YZ-plane is simply |x|.": "b8686be4ed",
+"Distance of P(x, y, z) from the ZX-plane is simply |y|.": "b8686be4ed",
+"Parallelogram 4th vertex: Use the fact that midpoints of diagonals AC and BD are identical.": "b8686be4ed",
+"The distance between (2, 3, 5) and (4, 3, 1) is √[2² + 0² + (-4)²] = √20.": "b8686be4ed",
+"Collinearity of (-2, 3, 5), (1, 2, 3), (7, 0, -1): Ratios of distances match exactly.": "b8686be4ed",
+"A point P(x, y, z) such that PA² + PB² = 2k² results in a quadratic locus equation.": "b8686be4ed",
+"Triangle inequality: Sum of lengths of any two sides must be greater than the third.": "b8686be4ed",
+"Area of a triangle with vertices in space: Use 1/2 |AB x AC| (JEE extension).": "b8686be4ed",
+"Section formula preview: A point dividing a distance in ratio m:n.": "b8686be4ed",
+"Reflection of (x, y, z) about the XY plane is (x, y, -z).": "b8686be4ed",
+"Reflection of (x, y, z) about the origin is (-x, -y, -z).": "b8686be4ed",
+"The distance formula remains valid for any orientation of the rectangular axes.": "b8686be4ed",
+"Distance between (-1, 3, -4) and (1, -3, 4) is √[2² + (-6)² + 8²] = √104.": "b8686be4ed",
+"A triangle with squared side lengths 686, 4571, 2709 is not right-angled.": "b8686be4ed",
+"Finding equation of points equidistant from (1, 2, 3) and (3, 2, -1): results in 4x - 8z = 8.": "b8686be4ed",
+"For parallelogram ABCD, AB must equal CD in length and vector direction.": "b8686be4ed",
+"Centroid of a tetrahedron (4 vertices): Average of all four sets of coordinates.": "b8686be4ed",
+"Condition for a point to lie on a sphere: Distance from center equals radius.": "b8686be4ed",
+"Distance between two points is zero if and only if the points coincide.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {}
+}

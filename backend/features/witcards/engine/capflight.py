@@ -68,6 +68,11 @@ def _sheets(tiles: list) -> list[str]:
 def capability(run, ideas: dict, figplan: dict, doc_for) -> dict:
     """{idea: spec} for ideas whose template drew their own case; figplan is updated in place for the re-assigned ones."""
     from .figures import KIT_SYS, VISION
+    from .famfit import fits
+    for v in ideas.values():  # root (18 Dec): a family takes only the ideas its spec can draw exactly; the rest go to the second pass
+        for i in v:
+            if figplan.get(i) in kit.FAMILIES and not fits(figplan[i], i):
+                figplan[i] = "concept"
     items = [(i, figplan[i]) for v in ideas.values() for i in v if figplan.get(i) in kit.FAMILIES]
     if not items:
         return {"specs": {}, "report": {"template_planned": 0}}
@@ -120,7 +125,13 @@ def second_pass(run, cres: dict, ideas: dict, figplan: dict, families: tuple, do
         return cres
     from .gold import _json
     fams = [f for f in families if f in kit.FAMILIES]
-    lines = "\n".join(f"{n}) {i}" + (f"  [previous figure failed: {why[i]}]" if i in why else "") for n, i in enumerate(todo))
+    from .famfit import allowed, fits, SUBJECT
+    if SUBJECT[0] == "maths":  # each idea may only take a family whose cues it carries; an idea with none stays a text box
+        todo = [i for i in todo if allowed(fams, i)]
+        if not todo:
+            return cres
+    lines = "\n".join(f"{n}) {i}" + (f"  [only: {', '.join(allowed(fams, i))}]" if SUBJECT[0] == "maths" else "")
+                      + (f"  [previous figure failed: {why[i]}]" if i in why else "") for n, i in enumerate(todo))
     r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "Reply with JSON only.",
                      "For each revision-card idea below choose the ONE Kit template from this chapter's list that draws THIS idea's own "
                      "set-up or case (not a neighbouring idea), and write its spec with realistic values plus \"caption\" (<= 60 chars). "
@@ -132,7 +143,7 @@ def second_pass(run, cres: dict, ideas: dict, figplan: dict, families: tuple, do
         if isinstance(x, dict) and isinstance(x.get("n"), int) and 0 <= x["n"] < len(todo) and isinstance(x.get("figure"), dict):
             sp = x["figure"]
             idea = todo[x["n"]]
-            if sp.get("family") in fams and _code_ok(idea, sp["family"], sp):
+            if sp.get("family") in fams and fits(sp["family"], idea) and _code_ok(idea, sp["family"], sp):
                 try:
                     tiles.append((len(items), kit.render(sp)[0]))
                     ok_code[len(items)] = sp

@@ -10,11 +10,12 @@
 // - Reduce Motion: the faces cross-fade (no cube), no confetti, no shimmer; the timing is unchanged.
 // Phase 39b: the same engine runs the College Story viewer through `mode` (its own pages, per-page timing, seen marks,
 // names and end card); without a mode it is exactly the Chapter Stories viewer.
+import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { Easing, FadeIn, FadeOut, ReduceMotion, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { Easing, ReduceMotion, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PrimaryButton } from "@/src/account/ui";
@@ -75,6 +76,35 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
   useEffect(() => { at.value = index; top.value = 0; }, [index, at, top]);
 
   const fullySeen = useCallback((r: Ring, extra?: string) => r.cards.every((c) => c.id === extra || seen.includes(c.id)), [seen]);
+  // Iteration 97 (measured): while the cube turns, the incoming face is a 3D-rotated element; its tap area's box sits partly off
+  // screen, so a tap at the screen's right edge landed on nothing (a 6 s stall per topic). During the turn one flat, invisible
+  // tap layer takes the taps with the same semantics (left 30 % back, else next); it goes away when the turn settles.
+  // Iteration 101 (measured with the tester's tap-through): who owns the tap. "layer" during the turn - the flat layer holds the tap
+  // testID, so a tap point taken from its box is always on screen (the rotating card's box is partly off screen); "none" for a short
+  // grace after the turn - the layer still takes taps but no element holds the testID, so a lookup waits; then "card".
+  const [phase, setPhase] = useState<"layer" | "none" | "card">("card");
+  const turning = phase !== "card";
+  const turnT = useRef<ReturnType<typeof setTimeout> | null>(null), graceT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endTurn = useCallback(() => {
+    if (turnT.current) clearTimeout(turnT.current);
+    turnT.current = null;
+    setPhase((p) => (p === "layer" ? "none" : p));
+    if (graceT.current) clearTimeout(graceT.current);
+    graceT.current = setTimeout(() => setPhase("card"), 100);
+  }, []);
+  const startTurn = useCallback(() => {
+    if (graceT.current) clearTimeout(graceT.current);
+    setPhase("layer");
+    if (turnT.current) clearTimeout(turnT.current);
+    turnT.current = setTimeout(endTurn, 600); // iteration 100: the spring is flat by ~0.3 s
+  }, [endTurn]);
+  useEffect(() => () => { if (turnT.current) clearTimeout(turnT.current); if (graceT.current) clearTimeout(graceT.current); }, []);
+  // Iteration 100 (measured): the spring reports "finished" only when its energy is tiny, well after the face looks flat, so the layer
+  // covered the card for the whole fallback. The turn now ends as soon as the face is within ~6 px of its place.
+  // Within ~1.5 px it also lands exactly (the spring's sub-pixel tail kept the card "moving" for another second); never mid-drag.
+  useAnimatedReaction(() => axis.value === 0 && Math.abs(x.value - at.value) < 0.004, (near, was) => {
+    if (near && was === false) { x.value = at.value; runOnJS(endTurn)(); }
+  }, [endTurn]);
   const go = useCallback((to: number, from?: string) => {
     if (to >= n || to < 0) { if (to >= n) onClose(); else x.value = withSpring(index, SPRING); return; }
     if (to !== index) {
@@ -82,11 +112,22 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
         const k = rings.filter((r) => fullySeen(r, from)).length;
         setDone(`Topic done ✓ ${k} / ${rings.length}`);
       }
-      setIndex(to); tapFeedback();
+      setIndex(to); tapFeedback(); startTurn();
     }
-    x.value = still ? withTiming(to, { duration: 220, reduceMotion: ReduceMotion.Never }) : withSpring(to, SPRING);
-  }, [n, index, onClose, x, still, ring, rings, fullySeen, mode]);
+    const end = (fin?: boolean) => { "worklet"; if (fin) runOnJS(endTurn)(); };
+    x.value = still ? withTiming(to, { duration: 220, reduceMotion: ReduceMotion.Never }, end) : withSpring(to, SPRING, end);
+  }, [n, index, onClose, x, still, ring, rings, fullySeen, mode, startTurn, endTurn]);
   useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(null), 1600); return () => clearTimeout(t); }, [done]);
+  // Iteration 96: the chip fades with a plain opacity value, not entering/exiting layout animations (an exiting view could take the tap).
+  const doneO = useSharedValue(0);
+  const [chip, setChip] = useState<string | null>(null); // the chip's text, kept through its 220 ms fade-out
+  useEffect(() => {
+    if (done) { setChip(done); doneO.value = still ? 1 : withTiming(1, { duration: 180 }); return; }
+    doneO.value = still ? 0 : withTiming(0, { duration: 220 });
+    const t = setTimeout(() => setChip(null), still ? 0 : 220);
+    return () => clearTimeout(t);
+  }, [done, still, doneO]);
+  const doneStyle = useAnimatedStyle(() => ({ opacity: doneO.value }));
 
   const step = useCallback((dir: 1 | -1) => {
     if (!ring) { if (dir < 0) go(index - 1); return; } // on the finish card
@@ -192,12 +233,16 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
                 <Face key={k} k={k} x={x} W={W} still={still} fade testID={`${P}-face-${k}`}>
                   {k < rings.length ? (
                     <TopicPage ring={rings[k]} k={k} m={rings.length} i={k === index ? i : Math.min(pos[k] ?? 0, rings[k].cards.length - 1)} active={k === index}
-                      pack={pack} onTap={stepAt} onHold={hold} onScrolled={resetOnScroll} top={top} chrome={chromeStyle} mode={mode} />
+                      pack={pack} onTap={stepAt} onHold={hold} onScrolled={resetOnScroll} top={top} chrome={chromeStyle} mode={mode} turning={turning} />
                   ) : mode ? mode.finish(k === index) : (
                     <Finish active={k === index} still={still} seen={seenAll} total={pack!.cards.length} name={pack!.chapter.name} next={pack!.next?.name ?? null} onRapid={onRapid!} onNext={onNext!} />
                   )}
                 </Face>
               ))}
+              {/* flat, full-screen and always mounted (never detached mid-tap); it takes the taps only during a turn and passes them to the
+                  card otherwise. Iteration 101: it keeps taking taps through a 100 ms grace after the turn (no element holds the testID then),
+                  so a click resolved on it just as the turn ended still lands */}
+              <Pressable testID={phase === "layer" ? `${P}-tap` : undefined} onPress={(e) => { tapLog(`layer-press-${phase}`, e.nativeEvent.pageX); stepAt(e.nativeEvent.pageX); }} accessibilityRole="none" pointerEvents={turning ? "auto" : "none"} style={styles.turnLayer} />
             </View>
           </GestureDetector>
           <Animated.View style={[styles.buttons, { top: insets.top + 18 }, chromeStyle]}>
@@ -211,10 +256,10 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
             </PressScale>
           </Animated.View>
           {flameChip ? <View pointerEvents="none" style={[styles.doneWrap, { top: insets.top + 132 }]}><StreakChip days={flameChip} still={still} /></View> : null}
-          {done ? (
-            <Animated.View entering={still ? undefined : FadeIn.duration(180)} exiting={still ? undefined : FadeOut.duration(220)} pointerEvents="none" style={[styles.doneWrap, { bottom: insets.bottom + 56 }]}>
-              <View testID="chapter-story-done" style={[styles.done, { backgroundColor: story.chip, borderColor: story.chipRim }]}>
-                <T variant="label" style={{ color: story.palette.text }}>{done}</T>
+          {chip ? (
+            <Animated.View pointerEvents="none" style={[styles.doneWrap, { bottom: insets.bottom + 56 }, doneStyle]}>
+              <View testID={done ? "chapter-story-done" : undefined} pointerEvents="none" style={[styles.done, { backgroundColor: story.chip, borderColor: story.chipRim }]}>
+                <T variant="label" style={{ color: story.palette.text }}>{chip}</T>
               </View>
             </Animated.View>
           ) : null}
@@ -229,9 +274,12 @@ const PauseIcon = () => (
 );
 
 /** One topic's story: its segments, its name and the card in front (scrolls inside the face when long). */
-const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, onHold, onScrolled, top, chrome, mode }: {
+// Iteration 101: opt-in tap log for checks (set globalThis.__wcTapLog = [] in the page); a no-op otherwise.
+const tapLog = (ev: string, x?: number) => { const g = globalThis as { __wcTapLog?: unknown[] }; if (g.__wcTapLog) g.__wcTapLog.push([Date.now(), ev, x]); };
+
+const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, onHold, onScrolled, top, chrome, mode, turning }: {
   ring: Ring; k: number; m: number; i: number; active: boolean; pack?: Pack; onTap: (px: number) => void; onHold: (on: boolean) => void; onScrolled: () => void;
-  top: SharedValue<number>; chrome: ReturnType<typeof useAnimatedStyle>; mode?: StoryMode;
+  top: SharedValue<number>; chrome: ReturnType<typeof useAnimatedStyle>; mode?: StoryMode; turning?: boolean;
 }) {
   const P = mode?.tid ?? "chapter-story";
   const { width: W, height: H } = useWindowDimensions();
@@ -256,19 +304,39 @@ const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, 
   const segs = useMemo(() => ring.cards.map((c, j) => ({ id: c.id, on: j <= i })), [ring.cards, i]);
   const bleed = !!mode && !!card && mode.bleed(card);
   const names = mode ? mode.names(ring, k, m, i) : [`${ring.section ? `${ring.section} ` : ""}${ring.name}`, pack!.chapter.name, `Card ${i + 1} / ${ring.cards.length} · Topic ${k + 1} / ${m}`];
-  const tapProps = { onPress: (e: any) => onTap(e.nativeEvent.pageX), onLongPress: () => { long.current = true; onHold(true); }, delayLongPress: 260,
-    onPressOut: () => { if (long.current) { long.current = false; onHold(false); } }, accessibilityRole: "none" as const };
+  // Iteration 96: every tap registers. The face may still be settling from the cube turn when the finger lands; a press the
+  // responder cancels for that motion (no onPress, no long press, no drag) still counts as the same tap.
+  const press = useRef({ t: 0, x: 0, y: 0, fired: false });
+  const tapProps = {
+    onPressIn: (e: any) => { tapLog("card-in", e.nativeEvent.pageX); press.current = { t: Date.now(), x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, fired: false }; },
+    onPress: (e: any) => { tapLog("card-press", e.nativeEvent.pageX); press.current.fired = true; onTap(e.nativeEvent.pageX); },
+    onLongPress: () => { press.current.fired = true; long.current = true; onHold(true); }, delayLongPress: 260,
+    onPressOut: (e: any) => {
+      tapLog("card-out", e?.nativeEvent?.pageX);
+      if (long.current) { long.current = false; onHold(false); return; }
+      const p = press.current, ex = e?.nativeEvent?.pageX ?? p.x, ey = e?.nativeEvent?.pageY ?? p.y;
+      if (p.t && !p.fired && Date.now() - p.t < 260 && Math.abs(ex - p.x) < 10 && Math.abs(ey - p.y) < 10) {
+        setTimeout(() => { if (!press.current.fired && press.current.t === p.t) { press.current.fired = true; onTap(p.x); } }, 0);
+      }
+    },
+    pressRetentionOffset: { top: H, bottom: H, left: W, right: W }, accessibilityRole: "none" as const };
+  // Iteration 96: the next 3 cards' figures are fetched ahead, so fast taps never show a grey placeholder.
+  useEffect(() => {
+    if (!active) return;
+    const urls = ring.cards.slice(i + 1, i + 4).map((c) => c.figure?.url).filter((u): u is string => !!u);
+    if (urls.length) Image.prefetch(urls, "memory-disk").catch(() => {});
+  }, [active, ring.cards, i]);
   return (
     <View testID={`${P}-topic-${ring.key}`} style={styles.fill}>
       {mode && card && !bleed ? mode.backdrop?.(ring, card) : null}
       {bleed ? (
-        <Pressable testID={active ? `${P}-tap` : undefined} {...tapProps} style={StyleSheet.absoluteFill}>
+        <Pressable testID={active && !turning ? `${P}-tap` : undefined} {...tapProps} style={StyleSheet.absoluteFill}>
           {mode!.render(card, { width: W, active, ring })}
         </Pressable>
       ) : <ScrollView ref={ref} style={styles.fill} contentContainerStyle={{ paddingTop: chromeH + 8, paddingBottom: insets.bottom + 40, minHeight: H }} showsVerticalScrollIndicator={false}
         onScroll={onScroll} scrollEventThrottle={64} onLayout={(e) => { const v = e.nativeEvent.layout.height; setBox((b) => (b.view === v ? b : { ...b, view: v })); }}
         onContentSizeChange={(_, h) => setBox((b) => (b.content === h ? b : { ...b, content: h }))}>
-        <Pressable testID={active ? `${P}-tap` : undefined} {...tapProps} style={styles.tapArea}>
+        <Pressable testID={active && !turning ? `${P}-tap` : undefined} {...tapProps} style={styles.tapArea}>
           {card && mode ? mode.render(card, { width: cardW, active, ring }) : card ? (
             <WitCardView bare card={card} glyphs={pack!.glyphs} subtopic={undefined} width={cardW} index={i + 1} total={ring.cards.length}
               starred={fav_cards.includes(card.id)} onStar={() => toggleCard(card.id)} />
@@ -342,6 +410,7 @@ function Bit({ b, t }: { b: (typeof BITS)[number]; t: SharedValue<number> }) {
 }
 
 const styles = StyleSheet.create({
+  turnLayer: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 3 }, // above the two turning faces (zIndex 1-2), below the chrome
   root: { flex: 1 },
   sheet: { flex: 1, overflow: "hidden" },
   fill: { flex: 1 },

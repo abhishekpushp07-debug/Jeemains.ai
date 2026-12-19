@@ -1,0 +1,677 @@
+{
+ "plan": {
+  "at": "2026-12-17T20:15:31+00:00",
+  "source": "github",
+  "commit": {
+   "sha": "529ec685f4dd5e91f855007e9db1ab7cee0f5e9a",
+   "date": "2026-12-17T19:36:37Z",
+   "label": "abhishekpushp07-debug/Jeemains.ai@emergent-dec-17"
+  },
+  "deep": false,
+  "had_state": true,
+  "files": {
+   "card_files": 226,
+   "read": 0,
+   "gone": []
+  },
+  "calls": {
+   "listing": 5,
+   "file": 0,
+   "cached": 0
+  },
+  "new": [],
+  "changed": [],
+  "unchanged": 23761,
+  "removed": [],
+  "secondary_copies": 0,
+  "flagged": [],
+  "rank": [
+   {
+    "file": "bitsat_cutoffs.json",
+    "blob_sha": "99452ee4447ced98221beaa54cbf31c928ef98c4",
+    "ours_blob_sha": "99452ee4447ced98221beaa54cbf31c928ef98c4",
+    "status": "unchanged"
+   },
+   {
+    "file": "comedk_2026.json",
+    "blob_sha": "9cb08328a795544d2fa6d75444d42c8baa128b3c",
+    "ours_blob_sha": "9cb08328a795544d2fa6d75444d42c8baa128b3c",
+    "status": "unchanged"
+   },
+   {
+    "file": "fonts/FreeSans.ttf",
+    "blob_sha": "7c09d284907dab5c8accf871b6f53b8bcbbf1ae5",
+    "ours_blob_sha": "7c09d284907dab5c8accf871b6f53b8bcbbf1ae5",
+    "status": "unchanged"
+   },
+   {
+    "file": "fonts/FreeSansBold.ttf",
+    "blob_sha": "50d68ca52d3648a0cf351178b3f348c7bc34d843",
+    "ours_blob_sha": "50d68ca52d3648a0cf351178b3f348c7bc34d843",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_adv_2026.json.gz",
+    "blob_sha": "194ce11de5d931d33af072892bb010ac27a88384",
+    "ours_blob_sha": "194ce11de5d931d33af072892bb010ac27a88384",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2025_close.json.gz",
+    "blob_sha": "01db48972dcc5bb251f4b7afbcc264d5abe4f093",
+    "ours_blob_sha": "01db48972dcc5bb251f4b7afbcc264d5abe4f093",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2026.json.gz",
+    "blob_sha": "6b4da791dd9e29835a9ee8d604377e3d419e41ca",
+    "ours_blob_sha": "6b4da791dd9e29835a9ee8d604377e3d419e41ca",
+    "status": "unchanged"
+   },
+   {
+    "file": "jee_main_2026_seat_matrix.json",
+    "blob_sha": "5902eda69441ef4898c3ce68b49daef2131b954e",
+    "ours_blob_sha": "5902eda69441ef4898c3ce68b49daef2131b954e",
+    "status": "unchanged"
+   },
+   {
+    "file": "neet_2026.json.gz",
+    "blob_sha": "0c20b43878835cf7a7e55f08eb8bfe67cbae48fe",
+    "ours_blob_sha": null,
+    "status": "new (staged, not wired)"
+   },
+   {
+    "file": "wbjee_2026.json.gz",
+    "blob_sha": "30129939c41c9004c7bc4eca55fdf556de72f85e",
+    "ours_blob_sha": "30129939c41c9004c7bc4eca55fdf556de72f85e",
+    "status": "unchanged"
+   }
+  ],
+  "hold": null,
+  "tree": {
+   "BITSAT|English|Adjectives & Adverbs": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Antonyms": {
+    "unchanged": 84
+   },
+   "BITSAT|English|Articles & Determiners": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Idioms & Phrases": {
+    "unchanged": 88
+   },
+   "BITSAT|English|Linkers & Connectives": {
+    "unchanged": 75
+   },
+   "BITSAT|English|Modals": {
+    "unchanged": 75
+   },
+   "BITSAT|English|One-Word Substitution": {
+    "unchanged": 85
+   },
+   "BITSAT|English|Parallel Construction": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Phrasal Verbs & Collocations": {
+    "unchanged": 87
+   },
+   "BITSAT|English|Prepositions": {
+    "unchanged": 78
+   },
+   "BITSAT|English|Question Tags": {
+    "unchanged": 64
+   },
+   "BITSAT|English|Relative Pronouns & Clauses": {
+    "unchanged": 55
+   },
+   "BITSAT|English|Sentence Rearrangement": {
+    "unchanged": 67
+   },
+   "BITSAT|English|Spelling & Homophones": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Subject-Verb Agreement": {
+    "unchanged": 47
+   },
+   "BITSAT|English|Synonyms": {
+    "unchanged": 90
+   },
+   "BITSAT|English|Time & Tense": {
+    "unchanged": 63
+   },
+   "BITSAT|English|Voice & Narration": {
+    "unchanged": 74
+   },
+   "BITSAT|English|Word Analogy & Odd Word": {
+    "unchanged": 80
+   },
+   "BITSAT|Logical Reasoning|Blood Relations": {
+    "unchanged": 76
+   },
+   "BITSAT|Logical Reasoning|Classification (Odd One Out)": {
+    "unchanged": 74
+   },
+   "BITSAT|Logical Reasoning|Coding-Decoding": {
+    "unchanged": 63
+   },
+   "BITSAT|Logical Reasoning|Direction Sense": {
+    "unchanged": 90
+   },
+   "BITSAT|Logical Reasoning|Letter & Alphanumeric Series": {
+    "unchanged": 73
+   },
+   "BITSAT|Logical Reasoning|Number & Letter Analogy": {
+    "unchanged": 83
+   },
+   "BITSAT|Logical Reasoning|Number Series": {
+    "unchanged": 80
+   },
+   "BITSAT|Logical Reasoning|Ranking & Order": {
+    "unchanged": 65
+   },
+   "BITSAT|Logical Reasoning|Rule Detection": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Statements & Conclusions": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Syllogisms": {
+    "unchanged": 69
+   },
+   "BITSAT|Logical Reasoning|Verbal Analogy": {
+    "unchanged": 101
+   },
+   "JEE|Chemistry|Alcohols Phenols & Ethers": {
+    "unchanged": 191
+   },
+   "JEE|Chemistry|Aldehydes Ketones & Carboxylic Acids": {
+    "unchanged": 203
+   },
+   "JEE|Chemistry|Amines": {
+    "unchanged": 184
+   },
+   "JEE|Chemistry|Atomic Structure": {
+    "unchanged": 218
+   },
+   "JEE|Chemistry|Biomolecules": {
+    "unchanged": 230
+   },
+   "JEE|Chemistry|Chemical Bonding": {
+    "unchanged": 226
+   },
+   "JEE|Chemistry|Chemical Equilibrium": {
+    "unchanged": 176
+   },
+   "JEE|Chemistry|Chemical Kinetics": {
+    "unchanged": 166
+   },
+   "JEE|Chemistry|Chemical Thermodynamics": {
+    "unchanged": 176
+   },
+   "JEE|Chemistry|Coordination Compounds": {
+    "unchanged": 207
+   },
+   "JEE|Chemistry|Electrochemistry": {
+    "unchanged": 192
+   },
+   "JEE|Chemistry|General Organic Chemistry": {
+    "unchanged": 193
+   },
+   "JEE|Chemistry|Haloalkanes & Haloarenes": {
+    "unchanged": 188
+   },
+   "JEE|Chemistry|Hydrocarbons": {
+    "unchanged": 214
+   },
+   "JEE|Chemistry|Ionic Equilibrium": {
+    "unchanged": 164
+   },
+   "JEE|Chemistry|Mole Concept": {
+    "unchanged": 168
+   },
+   "JEE|Chemistry|Periodic Properties": {
+    "unchanged": 213
+   },
+   "JEE|Chemistry|Practical Chemistry": {
+    "unchanged": 242
+   },
+   "JEE|Chemistry|Purification & Characterisation": {
+    "unchanged": 168
+   },
+   "JEE|Chemistry|Redox Reactions": {
+    "unchanged": 205
+   },
+   "JEE|Chemistry|Solutions": {
+    "unchanged": 169
+   },
+   "JEE|Chemistry|d & f Block": {
+    "unchanged": 181
+   },
+   "JEE|Chemistry|p-Block": {
+    "unchanged": 218
+   },
+   "JEE|Mathematics|3D Geometry": {
+    "unchanged": 168
+   },
+   "JEE|Mathematics|Application of Derivatives": {
+    "unchanged": 150
+   },
+   "JEE|Mathematics|Area under Curves": {
+    "unchanged": 86
+   },
+   "JEE|Mathematics|Binomial Theorem": {
+    "unchanged": 151
+   },
+   "JEE|Mathematics|Circle": {
+    "unchanged": 166
+   },
+   "JEE|Mathematics|Complex Numbers": {
+    "unchanged": 160
+   },
+   "JEE|Mathematics|Continuity & Differentiability": {
+    "unchanged": 185
+   },
+   "JEE|Mathematics|Definite Integration": {
+    "unchanged": 140
+   },
+   "JEE|Mathematics|Differential Equations": {
+    "unchanged": 154
+   },
+   "JEE|Mathematics|Ellipse": {
+    "unchanged": 157
+   },
+   "JEE|Mathematics|Hyperbola": {
+    "unchanged": 144
+   },
+   "JEE|Mathematics|Indefinite Integration": {
+    "unchanged": 144
+   },
+   "JEE|Mathematics|Inverse Trigonometric Functions": {
+    "unchanged": 170
+   },
+   "JEE|Mathematics|Limits": {
+    "unchanged": 165
+   },
+   "JEE|Mathematics|Logarithms": {
+    "unchanged": 146
+   },
+   "JEE|Mathematics|Matrices and Determinants": {
+    "unchanged": 192
+   },
+   "JEE|Mathematics|Parabola": {
+    "unchanged": 151
+   },
+   "JEE|Mathematics|Permutations and Combinations": {
+    "unchanged": 158
+   },
+   "JEE|Mathematics|Probability": {
+    "unchanged": 141
+   },
+   "JEE|Mathematics|Quadratic Equations": {
+    "unchanged": 131
+   },
+   "JEE|Mathematics|Sequences & Series": {
+    "unchanged": 169
+   },
+   "JEE|Mathematics|Sets Relations & Functions": {
+    "unchanged": 162
+   },
+   "JEE|Mathematics|Statistics": {
+    "unchanged": 141
+   },
+   "JEE|Mathematics|Straight Lines": {
+    "unchanged": 171
+   },
+   "JEE|Mathematics|Trigonometry": {
+    "unchanged": 177
+   },
+   "JEE|Mathematics|Vectors": {
+    "unchanged": 167
+   },
+   "JEE|Physics|Alternating Current": {
+    "unchanged": 179
+   },
+   "JEE|Physics|Atoms": {
+    "unchanged": 171
+   },
+   "JEE|Physics|Capacitance": {
+    "unchanged": 187
+   },
+   "JEE|Physics|Centre of Mass & Collisions": {
+    "unchanged": 148
+   },
+   "JEE|Physics|Circular Motion": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Current Electricity": {
+    "unchanged": 177
+   },
+   "JEE|Physics|Dual Nature": {
+    "unchanged": 161
+   },
+   "JEE|Physics|Elasticity": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Electromagnetic Induction": {
+    "unchanged": 199
+   },
+   "JEE|Physics|Electromagnetic Waves": {
+    "unchanged": 165
+   },
+   "JEE|Physics|Electrostatics": {
+    "unchanged": 195
+   },
+   "JEE|Physics|Experimental Skills": {
+    "unchanged": 90
+   },
+   "JEE|Physics|Fluid Mechanics": {
+    "unchanged": 180
+   },
+   "JEE|Physics|Gravitation": {
+    "unchanged": 170
+   },
+   "JEE|Physics|Kinematics": {
+    "unchanged": 183
+   },
+   "JEE|Physics|Kinetic Theory": {
+    "unchanged": 162
+   },
+   "JEE|Physics|Laws of Motion": {
+    "unchanged": 180
+   },
+   "JEE|Physics|Magnetic Effects of Current": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Magnetism & Matter": {
+    "unchanged": 192
+   },
+   "JEE|Physics|Nuclei": {
+    "unchanged": 177
+   },
+   "JEE|Physics|Oscillations": {
+    "unchanged": 164
+   },
+   "JEE|Physics|Ray Optics": {
+    "unchanged": 187
+   },
+   "JEE|Physics|Rotational Motion": {
+    "unchanged": 193
+   },
+   "JEE|Physics|Semiconductors": {
+    "unchanged": 193
+   },
+   "JEE|Physics|Thermal Properties": {
+    "unchanged": 194
+   },
+   "JEE|Physics|Thermodynamics": {
+    "unchanged": 172
+   },
+   "JEE|Physics|Units & Measurements": {
+    "unchanged": 215
+   },
+   "JEE|Physics|Wave Optics": {
+    "unchanged": 175
+   },
+   "JEE|Physics|Waves": {
+    "unchanged": 178
+   },
+   "JEE|Physics|Work Energy Power": {
+    "unchanged": 171
+   },
+   "NEET|Biology|Anatomy of Flowering Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Animal Kingdom": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biodiversity and Conservation": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biological Classification": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biomolecules": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biotechnology and its Applications": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Biotechnology: Principles and Processes": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Body Fluids and Circulation": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Breathing and Exchange of Gases": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Cell Cycle and Cell Division": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Cell: The Unit of Life": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Chemical Coordination and Integration": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Ecosystem": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Evolution": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Excretory Products and their Elimination": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Human Health and Disease": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Human Reproduction": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Locomotion and Movement": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Microbes in Human Welfare": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Molecular Basis of Inheritance": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Morphology of Flowering Plants": {
+    "unchanged": 96
+   },
+   "NEET|Biology|Neural Control and Coordination": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Organisms and Populations": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Photosynthesis in Higher Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Plant Growth and Development": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Plant Kingdom": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Principles of Inheritance and Variation": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Reproductive Health": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Respiration in Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Sexual Reproduction in Flowering Plants": {
+    "unchanged": 90
+   },
+   "NEET|Biology|Structural Organisation in Animals": {
+    "unchanged": 90
+   },
+   "NEET|Biology|The Living World": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Alcohols Phenols & Ethers": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Aldehydes Ketones & Carboxylic Acids": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Amines": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Atomic Structure": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Biomolecules": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Bonding": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Equilibrium": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Kinetics": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Chemical Thermodynamics": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Coordination Compounds": {
+    "unchanged": 100
+   },
+   "NEET|Chemistry|Electrochemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|General Organic Chemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Haloalkanes & Haloarenes": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Hydrocarbons": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Ionic Equilibrium": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Mole Concept": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Periodic Properties": {
+    "unchanged": 95
+   },
+   "NEET|Chemistry|Practical Chemistry": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Purification & Characterisation": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Redox Reactions": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|Solutions": {
+    "unchanged": 90
+   },
+   "NEET|Chemistry|d & f Block": {
+    "unchanged": 97
+   },
+   "NEET|Chemistry|p-Block": {
+    "unchanged": 93
+   },
+   "NEET|Physics|Alternating Current": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Atoms": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Capacitance": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Centre of Mass & Collisions": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Circular Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Current Electricity": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Dual Nature": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Elasticity": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electromagnetic Induction": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electromagnetic Waves": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Electrostatics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Fluid Mechanics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Gravitation": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Kinematics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Kinetic Theory": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Laws of Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Magnetic Effects of Current": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Magnetism & Matter": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Nuclei": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Oscillations": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Ray Optics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Rotational Motion": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Semiconductors": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Thermal Properties": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Thermodynamics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Units & Measurements": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Wave Optics": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Waves": {
+    "unchanged": 90
+   },
+   "NEET|Physics|Work Energy Power": {
+    "unchanged": 90
+   }
+  }
+ },
+ "applied": null
+}

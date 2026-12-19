@@ -4,14 +4,24 @@ from features.cups.clock import tonight
 from p21_helpers import B, C, M, guest
 
 
+def _tonight(now):
+    """features.cups.clock.tonight in its own process: the suite's cached async DB client is bound to an earlier, closed event
+    loop, so asyncio.run() here failed with 'Event loop is closed' only when other tests ran first (order-dependent)."""
+    import json, subprocess, sys
+    r = subprocess.run([sys.executable, "-c", "import asyncio, json, sys; from features.cups.clock import tonight; "
+                        "print(json.dumps(asyncio.run(tonight(float(sys.argv[1])))))", str(now)],
+                       cwd="/app/backend", capture_output=True, text=True, check=True)
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
 def test_wall_real_champion_shown_blocked_hidden():
     now = time.time()
-    t = asyncio.run(tonight(now))
+    t = _tonight(now)
     if t["doors"] <= now < t["start"]:
         h, _ = guest()
         assert C.get(f"{B}/rf/cups/champions", headers=h).json()["items"] == []
         return
-    night = t["base"] if now >= t["start"] else asyncio.run(tonight(now - 86400))["base"]
+    night = t["base"] if now >= t["start"] else _tonight(now - 86400)["base"]
     (hc, uc), (hv, uv), (hb, ub), (hx, ux) = guest(name="TSC Champ"), guest(), guest(), guest()
     cid, bid = "tscheck-p21-" + uuid.uuid4().hex[:8], "tscheck-p21-" + uuid.uuid4().hex[:8]
     M.rf_cups.insert_many([

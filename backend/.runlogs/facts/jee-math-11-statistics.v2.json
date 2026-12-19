@@ -1,0 +1,1274 @@
+[
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Absolute values of deviations are taken in mean deviation to prevent deviations from canceling among themselves.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "An alternative to absolute values for overcoming sign difficulties is taking squares of all deviations.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Squares of deviations are always non-negative.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "If the sum of squared deviations is zero, all observations are equal to the mean.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "A zero sum of squared deviations implies there is no dispersion at all.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "A small sum of squared deviations indicates observations are close to the mean, showing a lower degree of dispersion.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "A large sum of squared deviations indicates a higher degree of dispersion from the mean.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Set A observations: 5, 15, 25, 35, 45, 55; Mean = 30; Sum of squares of deviations = 1750.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Set B observations: 31 values from 15 to 45; Mean = 30; Sum of squares of deviations = 2480.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The sum of squares of first n natural numbers equals n(n+1)(2n+1)/6.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The range of deviations for set A is -25 to 25.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The range of deviations for set B is -15 to 15.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The sum of squares of deviations from the mean is not a proper measure of dispersion.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Variance is the mean of the squares of the deviations from the mean.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Variance is denoted by the symbol \u03c3\u00b2 (sigma square).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Variance formula for n observations: \u03c3\u00b2 = (1/n) \u03a3 (xi - x\u0304)\u00b2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Units of variance are different from units of individual observations because variance involves squares.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Standard deviation is the positive square-root of the variance.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Standard deviation is usually denoted by the symbol \u03c3.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Standard deviation formula (1): \u03c3 = sqrt[ (1/n) \u03a3 (xi - x\u0304)\u00b2 ].",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.7 (Example 8): Observations xi = 6, 8, 10, 12, 14, 16, 18, 20, 22, 24; n = 10.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.7: Sum of (xi - x\u0304)\u00b2 for the dataset is 330.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Example 8: Mean = 15; Variance = 33; Standard deviation = 5.74.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In discrete frequency distributions, standard deviation \u03c3 = sqrt[ (1/N) \u03a3 fi(xi - x\u0304)\u00b2 ], where N = \u03a3 fi.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.8 (Example 9): Sum of fi = 30; Sum of fixi = 420; Sum of fi(xi - x\u0304)\u00b2 = 1374.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Example 9: Mean = 14; Variance = 45.8; Standard deviation = 6.77.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Continuous frequency distributions are represented as discrete by replacing each class with its mid-point.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Alternative Variance formula: \u03c3\u00b2 = (1/N) \u03a3 fixi\u00b2 - (x\u0304)\u00b2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Alternative Standard deviation formula: \u03c3 = (1/N) sqrt[ N \u03a3 fixi\u00b2 - (\u03a3 fixi)\u00b2 ].",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The standard deviation formula is \u03c3 = \u221a[1/N \u03a3 fi(xi - x\u0304)\u00b2].",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 10, the Mean of the distribution is 62.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 10, the Variance (\u03c3\u00b2) is calculated as 201.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 10, the Standard deviation (\u03c3) is approximately 14.18.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 1: Class 30-40, Frequency 3, Mid-point 35, fixi 105, (xi-x\u0304)\u00b2 729, fi(xi-x\u0304)\u00b2 2187.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 2: Class 40-50, Frequency 7, Mid-point 45, fixi 315, (xi-x\u0304)\u00b2 289, fi(xi-x\u0304)\u00b2 2023.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 3: Class 50-60, Frequency 12, Mid-point 55, fixi 660, (xi-x\u0304)\u00b2 49, fi(xi-x\u0304)\u00b2 588.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 4: Class 60-70, Frequency 15, Mid-point 65, fixi 975, (xi-x\u0304)\u00b2 9, fi(xi-x\u0304)\u00b2 135.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 5: Class 70-80, Frequency 8, Mid-point 75, fixi 600, (xi-x\u0304)\u00b2 169, fi(xi-x\u0304)\u00b2 1352.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 6: Class 80-90, Frequency 3, Mid-point 85, fixi 255, (xi-x\u0304)\u00b2 529, fi(xi-x\u0304)\u00b2 1587.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Row 7: Class 90-100, Frequency 2, Mid-point 95, fixi 190, (xi-x\u0304)\u00b2 1089, fi(xi-x\u0304)\u00b2 2178.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.9 Totals: Frequency N=50, fixi=3100, fi(xi-x\u0304)\u00b2=10050.",
+  "type": "Table 13.9 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The standard deviation formula for discrete frequency distributions is \u03c3 = 1/N \u221a[N \u03a3 fi xi\u00b2 - (\u03a3 fi xi)\u00b2].",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 11, the Standard deviation (\u03c3) for the given data is 6.12.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The step-deviation yi is defined as (xi - A) / h, where A is assumed mean and h is class width.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The relationship between mean of x and mean of y is x\u0304 = A + h\u0233.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The variance of variable x (\u03c3x\u00b2) equals h\u00b2 multiplied by the variance of variable yi (\u03c3y\u00b2).",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Standard deviation \u03c3x = h * \u03c3y.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Shortcut formula for \u03c3x = (h/N) \u221a[N \u03a3 fi yi\u00b2 - (\u03a3 fi yi)\u00b2].",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 12, the assumed mean A is 65 and class width h is 10.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Table 13.11 Total values: N = 50, \u03a3 fi yi = -15, \u03a3 fi yi\u00b2 = 105.",
+  "type": "Table 13.11 row"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Exercise 13.2, diameter data must be made continuous by adjusting classes to 32.5-36.5, 36.5-40.5, etc.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "If each observation is multiplied by a constant k, the new variance becomes k\u00b2 times the original variance.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 13, multiplying 20 observations (variance 5) by 2 results in a new variance of 20.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "If each observation is increased by a constant 'a', the variance remains unchanged.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In Example 14, if mean of 5 observations is 4.4 and variance 8.24, with three observations 1, 2, 6, the others are 4, 9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Adding or subtracting a positive number to each observation of a group does not affect the variance.",
+  "type": "rule"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The variance of new observations remains same as original observations when a constant is added or subtracted.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Correct mean is calculated by dividing the correct sum of observations by the total number of observations (n).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Correct sum of observations equals incorrect sum minus the incorrect value plus the correct value.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Standard deviation (\u03c3) is the square root of variance.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "If each observation is multiplied by a non-zero constant 'a', the new mean becomes 'a' times the original mean.",
+  "type": "rule"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "If each observation is multiplied by 'a', the new variance becomes 'a' squared times the original variance.",
+  "type": "rule"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Measures of dispersion include Range, Quartile deviation, mean deviation, variance, and standard deviation.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Range equals Maximum Value minus Minimum Value.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Mean deviation for ungrouped data (x\u0304) is the sum of absolute deviations from mean divided by n.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Mean deviation for ungrouped data (M) is the sum of absolute deviations from median divided by n.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Variance (\u03c3\u00b2) for ungrouped data is the average of the squared deviations from the mean.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "In discrete frequency distributions, variance involves the sum of products of frequencies and squared deviations from mean.",
+  "type": "structure"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The shortcut method for variance uses the formula h squared over N squared times bracketed terms involving y_i.",
+  "type": "structure"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The variable y_i in the shortcut method is calculated as (x_i minus A) divided by h.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The word 'Statistics' is derived from the Latin word 'status', meaning a political state.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Perhaps the first census was held in Egypt in the year 3050 B.C.",
+  "type": "historical event"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "India had an efficient system for collecting administrative statistics during Chandra Gupta Maurya's regime (324-300 B.C.).",
+  "type": "historical event"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Collecting data on births and deaths is mentioned in Kautilya\u2019s Arthshastra (around 300 B.C.).",
+  "type": "historical event"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Abul Fazl wrote Ain-I-Akbari, giving a detailed account of administrative surveys during Akbar\u2019s regime.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Captain John Graunt (1620-1674) is known as the father of vital statistics.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Jacob Bernoulli (1654-1705) stated the Law of Large numbers in his book 'Ars Conjectandi' (1713).",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "The theoretical development of statistics began mid-seventeenth century with theory of games and chance.",
+  "type": "historical event"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Francis Galton (1822-1921) pioneered the use of statistical methods in the field of Biometry.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Karl Pearson (1857-1936) discovered the Chi square test and founded a statistical laboratory in England (1911).",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Sir Ronald A. Fisher (1890-1962) is known as the Father of modern statistics.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s04",
+  "section": "13.5",
+  "fact": "Sir Ronald A. Fisher applied statistics to Genetics, Biometry, Education, and Agriculture.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Deviation of an observation x from a fixed value \u2018a\u2019 is the difference x \u2013 a.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Sum of the deviations of observations from their mean (x\u0304) is zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Absolute value of the difference of two numbers represents the distance between them on a number line.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation is the mean of the absolute values of the deviations of observations from a central value \u2018a\u2019.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation from a central value \u2018a\u2019 is denoted as M.D. (a).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation is most commonly calculated from the mean or the median in statistical studies.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Step 1 for ungrouped data mean deviation involves calculating the measure of central tendency 'a'.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Step 2 for ungrouped data mean deviation involves finding deviations (xi \u2013 a) for each observation.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Step 3 for ungrouped data mean deviation involves taking the absolute values |xi \u2013 a| by dropping minus signs.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Step 4 for ungrouped data mean deviation involves finding the mean of the absolute values: M.D.(a) = \u03a3|xi - a| / n.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about mean for ungrouped data is M.D.(x\u0304) = (1/n) \u03a3 |xi - x\u0304|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about median for ungrouped data is M.D.(M) = (1/n) \u03a3 |xi - M|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In this chapter, the symbol M is used to denote median unless stated otherwise.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 1 mean deviation about mean for 6, 7, 10, 12, 13, 4, 8, 12 is 2.75.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 2 mean deviation about mean for the provided 20 observations is 6.2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "To find median for ungrouped data with n observations, arrange data in ascending order.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "If n is odd, Median is the ((n + 1) / 2)th observation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 3 mean deviation about median for the 11 observations provided is 5.27.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Grouped data is categorized into Discrete frequency distribution and Continuous frequency distribution.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In discrete frequency distribution, observations x1, x2, ..., xn occur with frequencies f1, f2, ..., fn.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean (x\u0304) for discrete frequency distribution is (\u03a3 fi * xi) / N, where N = \u03a3 fi.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about mean for discrete frequency distribution is M.D.(x\u0304) = (1/N) \u03a3 fi |xi - x\u0304|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "To find median for discrete frequency distribution, identify observation with cumulative frequency equal to or just greater than N/2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about median for discrete frequency distribution is M.D.(M) = (1/N) \u03a3 fi |xi - M|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 1: xi=2, fi=2, fixi=4, |xi-x\u0304|=5.5, fi|xi-x\u0304|=11.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 2: xi=5, fi=8, fixi=40, |xi-x\u0304|=2.5, fi|xi-x\u0304|=20.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 3: xi=6, fi=10, fixi=60, |xi-x\u0304|=1.5, fi|xi-x\u0304|=15.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 4: xi=8, fi=7, fixi=56, |xi-x\u0304|=0.5, fi|xi-x\u0304|=3.5.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 5: xi=10, fi=8, fixi=80, |xi-x\u0304|=2.5, fi|xi-x\u0304|=20.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.1 row 6: xi=12, fi=5, fixi=60, |xi-x\u0304|=4.5, fi|xi-x\u0304|=22.5.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 4 Totals: N=40, \u03a3fixi=300, \u03a3fi|xi-x\u0304|=92.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 4 results: Mean x\u0304 = 7.5, M.D.(x\u0304) = 2.3.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Example 5, N equals 30, which is an even number.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Median for N=30 is the mean of the 15th and 16th observations.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "The 15th and 16th observations lie in the cumulative frequency 18, corresponding to observation 13.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Median (M) is calculated as (13 + 13) / 2 = 13.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.2 Row 1 (xi): 3, 6, 9, 12, 13, 15, 21, 22.",
+  "type": "Table 13.2"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.2 Row 2 (fi): 3, 4, 5, 2, 4, 5, 4, 3.",
+  "type": "Table 13.2"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.2 Row 3 (c.f.): 3, 7, 12, 14, 18, 23, 27, 30.",
+  "type": "Table 13.2"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Sum of absolute deviations multiplied by frequency (\u03a3 fi |xi - M|) for Example 5 is 149.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about median (M.D. (M)) for Example 5 is 149/30 = 4.97.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "A continuous frequency distribution classifies data into class-intervals without gaps with respective frequencies.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Continuous distribution example: 100 students' marks across intervals 0-10, 10-20, 20-30, 30-40, 40-50, 50-60.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In continuous frequency distributions, frequencies are assumed to be centered at the mid-point of each class.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 6 total number of students (N) is 40.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.4 sum of fixi is 1800.",
+  "type": "Table 13.4"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.4 sum of fi|xi - x\u0304| is 400.",
+  "type": "Table 13.4"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean (x\u0304) for Example 6 is 1800 / 40 = 45.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about mean (M.D. (x\u0304)) for Example 6 is 400 / 40 = 10.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Shortcut method for mean uses an assumed mean (a) close to the middle of the data.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Taking deviations from the assumed mean is described as shifting origin from zero on the number line.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Step-deviations (di) are calculated by dividing deviations by a common factor (h), representing a change of scale.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "The formula for di is (xi - a) / h.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean by step-deviation method is x\u0304 = a + ( (\u03a3 fi di) / N ) * h.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Figure 13.3 illustrates the shifting of origin.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Figure 13.4 illustrates the change of scale.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Table 13.5, assumed mean 'a' is 45 and common factor 'h' is 10.",
+  "type": "Table 13.5"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.5 sum of fi di is 0.",
+  "type": "Table 13.5"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "The median class is the class interval whose cumulative frequency is just greater than or equal to N / 2.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Continuous distribution median formula: l + [ (N/2 - C) / f ] * h.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In median formula: l is lower limit, f is frequency, h is width, C is preceding cumulative frequency.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 7 total frequency (N) is 50.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Table 13.6 sum of fi |xi - Median| is 508.",
+  "type": "Table 13.6"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Example 7, N/2 = 25; the median class is 20-30.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Example 7 median values: l=20, C=13, f=15, h=10.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Median (M) for Example 7 is 20 + 8 = 28.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about median (M.D. (M)) for Example 7 is 508 / 50 = 10.16.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In a series with 35-145 and 145-155 cm ranges, the number of boys is 9, 13, 26, 30, 12, and 10 respectively.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Question 11 uses marks 0-10, 10-20, 20-30, 30-40, 40-50, 50-60 to find mean deviation about median.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 0-10 is 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 10-20 is 8.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 20-30 is 14.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 30-40 is 16.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 40-50 is 4.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 11, the number of girls for marks 50-60 is 2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Question 12 requires calculating mean deviation about median age for 100 persons.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 16-20 is 5.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 21-25 is 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 26-30 is 12.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 31-35 is 14.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 36-40 is 26.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 41-45 is 12.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 46-50 is 16.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "In Question 12, the number of persons aged 51-55 is 9.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "To convert data into continuous frequency distribution, subtract 0.5 from the lower limit of each class interval.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "To convert data into continuous frequency distribution, add 0.5 to the upper limit of each class interval.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "The median is not a representative central tendency when the degree of variability is very high.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about median cannot be fully relied upon in series with high variability.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "The sum of deviations from mean (minus signs ignored) is more than the sum of deviations from median.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation about the mean is described as not very scientific.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Mean deviation is calculated based on absolute values of deviations.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Because mean deviation uses absolute values, it cannot be subjected to further algebraic treatment.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "13.4",
+  "fact": "Standard deviation is a measure of dispersion that addresses the limitations of mean deviation.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "The Range of a series is defined as the Maximum value minus the Minimum value.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Variability in scores for two batsmen A and B can be determined using minimum and maximum runs.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "The Range of data for batsman A is 117 \u2013 0 = 117.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "The Range of data for batsman B is 60 \u2013 46 = 14.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Range of A is greater than Range of B.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Scores are scattered or dispersed in case of batsman A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Scores of batsman B are close to each other compared to A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "The range of data gives a rough idea of variability or scatter.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Range does not tell about the dispersion of data from a measure of central tendency.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Measures of variability depend upon the difference or deviation of values from the central tendency.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Mean deviation is an important measure of dispersion depending on deviations from a central tendency.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "13.3",
+  "fact": "Standard deviation is an important measure of dispersion depending on deviations from a central tendency.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Statistics deals with data collected for specific purposes.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Mean (arithmetic mean), median, and mode are three measures of central tendency.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "A measure of central tendency gives a rough idea where data points are centred.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Interpretation of data requires knowing how data are scattered or bunched around a measure of central tendency.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Batsman A runs: 30, 91, 0, 64, 42, 80, 30, 5, 117, 71.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Batsman B runs: 53, 46, 48, 50, 53, 53, 58, 60, 57, 52.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Mean of Batsman A is 53.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Mean of Batsman B is 53.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Median of Batsman A is 53.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Median of Batsman B is 53.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Mean is calculated by dividing the sum of observations by the number of observations.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Mean formula: x\u0304 = (1/n) \u03a3 xi (from i=1 to n).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Karl Pearson lived from 1857 to 1936.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Median calculation requires first arranging data in ascending or descending order.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "If n is odd, median is the ((n+1)/2)th observation.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "If n is even, median is the mean of (n/2)th and ((n/2)+1)th observations.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Variability in scores of Batsman A is from 0 (minimum) to 117 (maximum).",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Range of runs scored by Batsman B is from 46 to 60.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Fig 13.1 shows dots for Batsman A are scattered or more spread out.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Fig 13.2 shows dots for Batsman B are clustering around the measure of central tendency.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Measures of central tendency are not sufficient to give complete information about a given data.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Variability is a factor required to be studied under statistics.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Measure of dispersion is a single number used to describe variability.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Four measures of dispersion: Range, Quartile deviation, Mean deviation, Standard deviation.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "13.2",
+  "fact": "Chapter 13 studies Range, Mean deviation, and Standard deviation, excluding quartile deviation.",
+  "type": "exception"
+ }
+]

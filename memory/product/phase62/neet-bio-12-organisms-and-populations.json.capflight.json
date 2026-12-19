@@ -1,0 +1,787 @@
+{
+"specs": {
+"Natural selection operates at the population level to evolve desired traits in species.": {
+"family": "selection",
+"kind": "directional",
+"caption": "Directional selection evolving desired species traits"
+},
+"Birth rate formula: (Number of new offspring) / (Initial population size) per time unit.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Count",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": 40,
+"label": "Initial N"
+},
+{
+"x": 1.5,
+"y": 10,
+"label": "Births"
+}
+],
+"caption": "Components for calculating population birth rate"
+},
+"Death rate formula: (Number of deaths) / (Initial population size) per time unit.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Count",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 0.5,
+"y": 80,
+"label": "Initial N"
+},
+{
+"x": 1.5,
+"y": 8,
+"label": "Deaths"
+}
+],
+"caption": "Components for calculating population death rate"
+},
+"Ecological investigations evaluate outcomes like competition or predation impact through changes in population size.": {
+"family": "popgrowth",
+"N0": 200,
+"r": -0.2,
+"K": 300,
+"t": 15,
+"caption": "Population decline due to competition or predation"
+},
+"Density changes provide insight into whether a population is flourishing or declining.": {
+"family": "popgrowth",
+"N0": 10,
+"r": 0.6,
+"K": 1000,
+"t": 12,
+"caption": "Exponential growth reflecting a flourishing population"
+},
+"Natality and immigration are the two processes that increase population density.": {
+"family": "popgrowth",
+"N0": 30,
+"r": 0.5,
+"K": 1000,
+"t": 20,
+"caption": "Positive density shift from natality and immigration"
+},
+"Population genetics studies how allele frequencies change within a population over time.": {
+"family": "hardy",
+"q2": 0.09,
+"caption": "Allele frequency distribution in population genetics"
+},
+"Environmental factors like adverse weather can cause sudden drops in population density.": {
+"family": "popgrowth",
+"N0": 400,
+"r": -0.95,
+"K": 500,
+"t": 4,
+"caption": "Sudden drop in N due to adverse weather"
+},
+"Emigration can occur due to resource depletion or high density in the current habitat.": {
+"family": "popgrowth",
+"N0": 800,
+"r": -0.6,
+"K": 800,
+"t": 15,
+"caption": "Emigration driven by resource depletion"
+},
+"Predation pressure is a biotic factor that limits population growth by increasing mortality.": {
+"family": "foodchain",
+"chain": [
+"Producer",
+"Herbivore",
+"Predator"
+],
+"E0": 10000,
+"caption": "Predation pressure limiting population growth"
+},
+"Mortality refers to the count of individuals removed from the population by death.": {
+"family": "popgrowth",
+"N0": 150,
+"r": -0.15,
+"K": 200,
+"t": 20,
+"caption": "Population removal through mortality"
+},
+"Example: 8 new lotus plants added to 20 initial plants gives a birth rate of 0.4.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "Lotus Count",
+"min": 0,
+"max": 40
+},
+"points": [
+{
+"x": 0,
+"y": 20,
+"label": "Initial N"
+},
+{
+"x": 1,
+"y": 28,
+"label": "N + 8"
+}
+],
+"caption": "Birth rate: 8 new plants added to 20 initial lotus"
+},
+"Example: 4 deaths in a laboratory population of 40 fruitflies gives a death rate of 0.1.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "Fly Count",
+"min": 0,
+"max": 50
+},
+"points": [
+{
+"x": 0,
+"y": 40,
+"label": "Initial N"
+},
+{
+"x": 1,
+"y": 36,
+"label": "N - 4"
+}
+],
+"caption": "Death rate: 4 deaths in population of 40 fruitflies"
+},
+"A population's sex ratio might be expressed as percentages, like 60% females and 40% males.": {
+"family": "graph",
+"x": {
+"label": "Sex",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Percent",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 60,
+"label": "Females"
+},
+{
+"x": 2,
+"y": 40,
+"label": "Males"
+}
+],
+"caption": "Population sex ratio: 60% females and 40% males"
+},
+"Biomass is the best measure for reporting density in dense laboratory bacterial cultures.": {
+"family": "graph",
+"x": {
+"label": "t (h)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Biomass (mg/L)",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10*exp(0.5*x)",
+"label": "Biomass"
+}
+],
+"caption": "Density measured as biomass in bacterial cultures"
+},
+"Natality (B) is the number of births added to initial density during a period.": {
+"family": "graph",
+"x": {
+"label": "Period",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Natality",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 35,
+"label": "B"
+}
+],
+"caption": "Natality (B): number of births added in a period"
+},
+"Mortality (D) represents the number of deaths in a population during a period.": {
+"family": "graph",
+"x": {
+"label": "Period",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Mortality",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 15,
+"label": "D"
+}
+],
+"caption": "Mortality (D): number of deaths in a period"
+},
+"Immigration (I) is same-species individuals moving into a habitat from elsewhere.": {
+"family": "graph",
+"x": {
+"label": "Period",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Immigration",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 10,
+"label": "I"
+}
+],
+"caption": "Immigration (I): individuals moving into the habitat"
+},
+"Emigration (E) is the number of individuals leaving the habitat population during a period.": {
+"family": "graph",
+"x": {
+"label": "Period",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Emigration",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 5,
+"label": "E"
+}
+],
+"caption": "Emigration (E): individuals leaving the habitat"
+},
+"Mortality and emigration are the two processes that decrease population density.": {
+"family": "graph",
+"x": {
+"label": "Process",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Density Loss",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 25,
+"label": "D"
+},
+{
+"x": 2,
+"y": 10,
+"label": "E"
+}
+],
+"caption": "Processes decreasing population density: D and E"
+},
+"Ecological processes like pesticide application impacts are evaluated by measuring changes in N.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 100
+},
+"points": [
+{
+"x": 2,
+"y": 80,
+"label": "Pre-pesticide"
+},
+{
+"x": 8,
+"y": 15,
+"label": "Post-pesticide"
+}
+],
+"caption": "Evaluating pesticide impact by measuring changes in N"
+},
+"Natality refers to births specifically added to the initial density (N) of the period.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 60
+},
+"points": [
+{
+"x": 0,
+"y": 40,
+"label": "N0"
+},
+{
+"x": 1,
+"y": 55,
+"label": "N0 + B"
+}
+],
+"caption": "Natality: births added to initial density N"
+},
+"Population density N designation refers to the number of individuals per unit area/volume.": {
+"family": "graph",
+"x": {
+"label": "Area",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Individuals",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "10*x",
+"label": "N per unit area"
+}
+],
+"caption": "Population density N as individuals per unit area"
+}
+},
+"report": {
+"template_planned": 45,
+"spec_written": 45,
+"code_ok": 17,
+"judged_ok": 23,
+"ideas": 92,
+"template_coverage_after": 0.25,
+"memo_reused": 0,
+"second_pass_added": 12,
+"memo_skipped_failed": 0
+},
+"why": {
+"Sex ratio is a population attribute; an individual is simply male or female.": "Mentions sex determination instead of sex ratio population attribute",
+"Mortality (D) represents the number of deaths in a population during a period.": "Shows negative growth curves instead of mortality rate count D.",
+"Emigration (E) is the number of individuals leaving the habitat population during a period.": "Shows negative growth curves instead of emigration count E.",
+"Mortality and emigration are the two processes that decrease population density.": "Shows decreasing curves labeled as negative shift instead of net decrease.",
+"Ecological processes like pesticide application impacts are evaluated by measuring changes in N.": "Shows decreasing curves instead of ecological pesticide impact on N.",
+"Natality refers to births specifically added to the initial density (N) of the period.": "Shows growth curves instead of natality births added to N0.",
+"Using total numbers underestimates the ecological role of a Banyan compared to carrot grass.": "Title text is cut off on the left.",
+"Resource competition within a population is a primary driver of natural selection.": "Shows types of natural selection instead of resource competition.",
+"The individual is the unit that copes with the environment; populations evolve traits.": "Both tiles show selection types instead of the specified concepts.",
+"Ecologists focus on population levels because it is where evolutionary changes become visible.": "Both tiles show selection types instead of the specified concepts."
+},
+"figplan": {
+"Ecology studies interactions among organisms and between organisms and their physical (abiotic) environment.": "concept",
+"Ecology focuses on four biological organization levels: organisms, populations, communities, and biomes.": "concept",
+"A population consists of individuals in a defined area sharing resources and potentially interbreeding.": "concept",
+"Ecological studies consider groups resulting from asexual reproduction as populations despite the interbreeding definition.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66609/index.cnxml",
+"All cormorants inhabiting a specific wetland constitute a population.": "concept",
+"Rats living in an abandoned dwelling are considered an ecological population.": "concept",
+"Teakwood trees in a specific forest tract represent a population.": "photo:teakwood forest",
+"Bacteria growing in a laboratory culture plate represent a population.": "photo:bacteria petri dish",
+"Lotus plants growing in a pond are an example of a population.": "concept",
+"Natural selection operates at the population level to evolve desired traits in species.": "selection",
+"Population ecology links ecological interactions to population genetics and evolutionary biology.": "concept",
+"Individuals possess births and deaths; populations possess birth rates and death rates.": "concept",
+"Population birth and death rates refer to per capita changes in numbers.": "concept",
+"Birth rates are expressed as the increase in members relative to the initial population.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Birth rate formula: (Number of new offspring) / (Initial population size) per time unit.": "graph",
+"Example: 8 new lotus plants added to 20 initial plants gives a birth rate of 0.4.": "graph",
+"Death rate formula: (Number of deaths) / (Initial population size) per time unit.": "graph",
+"Example: 4 deaths in a laboratory population of 40 fruitflies gives a death rate of 0.1.": "graph",
+"Sex ratio is a population attribute; an individual is simply male or female.": "concept",
+"A population's sex ratio might be expressed as percentages, like 60% females and 40% males.": "graph",
+"Age distribution is the percentage of individuals in different age groups within a population.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"An age pyramid is a diagrammatic representation plotting age distribution for a population.": "concept",
+"Human age pyramids typically display the age distribution of both males and females.": "concept",
+"The shape of an age pyramid reflects the growth status of a population.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Age pyramids indicate whether a population is currently growing, stable, or declining.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"A growing population pyramid features a broad base with many pre-reproductive individuals.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"A stable population pyramid shows nearly equal pre-reproductive and reproductive age groups.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"A declining population pyramid has a narrow base with fewer pre-reproductive than reproductive individuals.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Population size (density), designated as N, indicates a species' status in its habitat.": "concept",
+"Ecological investigations evaluate outcomes like competition or predation impact through changes in population size.": "popgrowth",
+"Population size in nature ranges from less than 10 to many millions.": "web:https://commons.wikimedia.org/wiki/File:Northern_elephant_seal_combats.jpg",
+"Example: Siberian cranes at Bharatpur wetlands may number fewer than 10 in a year.": "concept",
+"Example: Chlamydomonas in a pond can reach population sizes in the millions.": "concept",
+"Total number is generally the most appropriate measure for population density N.": "concept",
+"Total number measurement can be meaningless or difficult in specific ecological scenarios.": "concept",
+"Example: 200 Parthenium (carrot grass) plants versus a single huge Banyan tree.": "photo:Banyan tree",
+"Using total numbers underestimates the ecological role of a Banyan compared to carrot grass.": "concept",
+"Biomass or percent cover is more meaningful for assessing species with large size variations.": "concept",
+"Counting individuals is not adoptable if the population is huge and counting is impossible.": "photo:bacterial culture",
+"Biomass is the best measure for reporting density in dense laboratory bacterial cultures.": "graph",
+"Relative densities serve ecological investigations well when absolute numbers are not required.": "concept",
+"Fish caught per trap is a measure of relative density for lake fish populations.": "photo:fish trap",
+"Ecologists often estimate population sizes indirectly without seeing or counting every individual.": "concept",
+"Tiger census in national parks is frequently based on pug marks and fecal pellets.": "photo:tiger pug mark",
+"Population size is not static; it changes based on food, predation, and weather.": "concept",
+"Density changes provide insight into whether a population is flourishing or declining.": "popgrowth",
+"Four basic processes fluctuate population density: natality, mortality, immigration, and emigration.": "concept",
+"Natality (B) is the number of births added to initial density during a period.": "graph",
+"Mortality (D) represents the number of deaths in a population during a period.": "graph",
+"Immigration (I) is same-species individuals moving into a habitat from elsewhere.": "graph",
+"Emigration (E) is the number of individuals leaving the habitat population during a period.": "graph",
+"Natality and immigration are the two processes that increase population density.": "popgrowth",
+"Mortality and emigration are the two processes that decrease population density.": "graph",
+"The individual is the unit that copes with the environment; populations evolve traits.": "concept",
+"Per capita birth rate units are offspring per individual per time (e.g., lotus per year).": "concept",
+"Per capita death rate units are individuals per individual per time (e.g., fruitfly per week).": "concept",
+"Age pyramids utilize age groups: pre-reproductive, reproductive, and post-reproductive.": "web:https://commons.wikimedia.org/wiki/File:United_States_Age_Pyramid.svg",
+"Ecological processes like pesticide application impacts are evaluated by measuring changes in N.": "graph",
+"Relative density is sufficient to compare population sizes across different habitats.": "concept",
+"Fecal pellet analysis is a modern indirect method used for mammalian population surveys.": "photo:fecal pellets",
+"Natality refers to births specifically added to the initial density (N) of the period.": "graph",
+"The time period under consideration must be specified for all density change processes.": "concept",
+"Reproductive status of a population is visually summarized by the pyramid's base and middle.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Biomass is preferred when individual counting is too time-consuming for ecological research.": "concept",
+"Population density N designation refers to the number of individuals per unit area/volume.": "graph",
+"High natality relative to mortality results in an expanding or growing age pyramid.": "concept",
+"Equivalence between natality and mortality generally leads to a stable population pyramid.": "concept",
+"High mortality or low natality results in a declining or urn-shaped age pyramid.": "concept",
+"The Bharatpur wetland is a key site for monitoring Siberian crane population trends.": "concept",
+"Tiger reserves use unique pug marks as a proxy for individual tiger identification.": "photo:tiger pug mark",
+"Population genetics studies how allele frequencies change within a population over time.": "hardy",
+"Interbreeding implies sexual reproduction but is applied broadly in ecological population definitions.": "concept",
+"Biological organization levels are hierarchical: organism < population < community < biome.": "concept",
+"Resource competition within a population is a primary driver of natural selection.": "concept",
+"Changes in N give a direct idea of what is happening to a population.": "concept",
+"Absolute density is the actual number of individuals in a specific geographic area.": "concept",
+"Indirect counts are necessary when species are elusive, rare, or dangerous to track.": "concept",
+"A single Banyan tree provides more biomass and canopy cover than 200 carrot grasses.": "photo:banyan tree",
+"Ecological role is better represented by biomass than count in canopy-dominant species.": "concept",
+"Age pyramids illustrate the demographic history and future potential of human populations.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"Environmental factors like adverse weather can cause sudden drops in population density.": "popgrowth",
+"Immigration provides a source of new individuals and genetic variety from other habitats.": "concept",
+"Emigration can occur due to resource depletion or high density in the current habitat.": "popgrowth",
+"The per capita rate indicates the probability of birth or death for an individual member.": "concept",
+"Total number measurement fails when individual organisms cannot be easily distinguished.": "photo:bacterial colony",
+"Ecologists focus on population levels because it is where evolutionary changes become visible.": "concept",
+"Percent cover is calculated by the area occupied by a species in a sample plot.": "concept",
+"Status of a population in a habitat is effectively measured by its density.": "concept",
+"Predation pressure is a biotic factor that limits population growth by increasing mortality.": "foodchain",
+"Food availability is a critical factor determining the carrying capacity and size of populations.": "concept",
+"Mortality refers to the count of individuals removed from the population by death.": "popgrowth",
+"Age distribution data is essential for predicting future population growth trends.": "concept"
+},
+"sp_tried": {
+"Ecology studies interactions among organisms and between organisms and their physical (abiotic) environment.": "ccb673b694",
+"Ecology focuses on four biological organization levels: organisms, populations, communities, and biomes.": "ccb673b694",
+"A population consists of individuals in a defined area sharing resources and potentially interbreeding.": "ccb673b694",
+"Ecological studies consider groups resulting from asexual reproduction as populations despite the interbreeding definition.": "ccb673b694",
+"All cormorants inhabiting a specific wetland constitute a population.": "ccb673b694",
+"Rats living in an abandoned dwelling are considered an ecological population.": "ccb673b694",
+"Teakwood trees in a specific forest tract represent a population.": "ccb673b694",
+"Bacteria growing in a laboratory culture plate represent a population.": "ccb673b694",
+"Lotus plants growing in a pond are an example of a population.": "ccb673b694",
+"Population ecology links ecological interactions to population genetics and evolutionary biology.": "ccb673b694",
+"Individuals possess births and deaths; populations possess birth rates and death rates.": "ccb673b694",
+"Population birth and death rates refer to per capita changes in numbers.": "ccb673b694",
+"Birth rates are expressed as the increase in members relative to the initial population.": "ccb673b694",
+"Sex ratio is a population attribute; an individual is simply male or female.": "ccb673b694",
+"Age distribution is the percentage of individuals in different age groups within a population.": "ccb673b694",
+"An age pyramid is a diagrammatic representation plotting age distribution for a population.": "ccb673b694",
+"Human age pyramids typically display the age distribution of both males and females.": "ccb673b694",
+"The shape of an age pyramid reflects the growth status of a population.": "ccb673b694",
+"Age pyramids indicate whether a population is currently growing, stable, or declining.": "ccb673b694",
+"A growing population pyramid features a broad base with many pre-reproductive individuals.": "ccb673b694",
+"A stable population pyramid shows nearly equal pre-reproductive and reproductive age groups.": "ccb673b694",
+"A declining population pyramid has a narrow base with fewer pre-reproductive than reproductive individuals.": "ccb673b694",
+"Population size (density), designated as N, indicates a species' status in its habitat.": "ccb673b694",
+"Population size in nature ranges from less than 10 to many millions.": "ccb673b694",
+"Example: Siberian cranes at Bharatpur wetlands may number fewer than 10 in a year.": "ccb673b694",
+"Example: Chlamydomonas in a pond can reach population sizes in the millions.": "ccb673b694",
+"Total number is generally the most appropriate measure for population density N.": "ccb673b694",
+"Total number measurement can be meaningless or difficult in specific ecological scenarios.": "ccb673b694",
+"Example: 200 Parthenium (carrot grass) plants versus a single huge Banyan tree.": "ccb673b694",
+"Using total numbers underestimates the ecological role of a Banyan compared to carrot grass.": "ccb673b694",
+"Biomass or percent cover is more meaningful for assessing species with large size variations.": "ccb673b694",
+"Counting individuals is not adoptable if the population is huge and counting is impossible.": "ccb673b694",
+"Relative densities serve ecological investigations well when absolute numbers are not required.": "ccb673b694",
+"Fish caught per trap is a measure of relative density for lake fish populations.": "ccb673b694",
+"Ecologists often estimate population sizes indirectly without seeing or counting every individual.": "ccb673b694",
+"Tiger census in national parks is frequently based on pug marks and fecal pellets.": "ccb673b694",
+"Population size is not static; it changes based on food, predation, and weather.": "ccb673b694",
+"Four basic processes fluctuate population density: natality, mortality, immigration, and emigration.": "ccb673b694",
+"The individual is the unit that copes with the environment; populations evolve traits.": "ccb673b694",
+"Per capita birth rate units are offspring per individual per time (e.g., lotus per year).": "ccb673b694",
+"Per capita death rate units are individuals per individual per time (e.g., fruitfly per week).": "ccb673b694",
+"Age pyramids utilize age groups: pre-reproductive, reproductive, and post-reproductive.": "ccb673b694",
+"Relative density is sufficient to compare population sizes across different habitats.": "ccb673b694",
+"Fecal pellet analysis is a modern indirect method used for mammalian population surveys.": "ccb673b694",
+"The time period under consideration must be specified for all density change processes.": "ccb673b694",
+"Reproductive status of a population is visually summarized by the pyramid's base and middle.": "ccb673b694",
+"Biomass is preferred when individual counting is too time-consuming for ecological research.": "ccb673b694",
+"High natality relative to mortality results in an expanding or growing age pyramid.": "ccb673b694",
+"Equivalence between natality and mortality generally leads to a stable population pyramid.": "ccb673b694",
+"High mortality or low natality results in a declining or urn-shaped age pyramid.": "ccb673b694",
+"The Bharatpur wetland is a key site for monitoring Siberian crane population trends.": "ccb673b694",
+"Tiger reserves use unique pug marks as a proxy for individual tiger identification.": "ccb673b694",
+"Interbreeding implies sexual reproduction but is applied broadly in ecological population definitions.": "ccb673b694",
+"Biological organization levels are hierarchical: organism < population < community < biome.": "ccb673b694",
+"Resource competition within a population is a primary driver of natural selection.": "ccb673b694",
+"Changes in N give a direct idea of what is happening to a population.": "ccb673b694",
+"Absolute density is the actual number of individuals in a specific geographic area.": "ccb673b694",
+"Indirect counts are necessary when species are elusive, rare, or dangerous to track.": "ccb673b694",
+"A single Banyan tree provides more biomass and canopy cover than 200 carrot grasses.": "ccb673b694",
+"Ecological role is better represented by biomass than count in canopy-dominant species.": "ccb673b694",
+"Age pyramids illustrate the demographic history and future potential of human populations.": "ccb673b694",
+"Immigration provides a source of new individuals and genetic variety from other habitats.": "ccb673b694",
+"The per capita rate indicates the probability of birth or death for an individual member.": "ccb673b694",
+"Total number measurement fails when individual organisms cannot be easily distinguished.": "ccb673b694",
+"Ecologists focus on population levels because it is where evolutionary changes become visible.": "ccb673b694",
+"Percent cover is calculated by the area occupied by a species in a sample plot.": "ccb673b694",
+"Status of a population in a habitat is effectively measured by its density.": "ccb673b694",
+"Food availability is a critical factor determining the carrying capacity and size of populations.": "ccb673b694",
+"Age distribution data is essential for predicting future population growth trends.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Ecology studies interactions among organisms and between organisms and their physical (abiotic) environment.": null,
+"Ecology focuses on four biological organization levels: organisms, populations, communities, and biomes.": null,
+"Ecological studies consider groups resulting from asexual reproduction as populations despite the interbreeding definition.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66609/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_32_03_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_32_03_02.jpg",
+"title": "Asexual Reproduction. A stolon, or runner, is a stem that runs along the ground. At the nodes, it forms adventitious roots and buds that grow into a new plant. ",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Population ecology links ecological interactions to population genetics and evolutionary biology.": null,
+"Individuals possess births and deaths; populations possess birth rates and death rates.": null,
+"Population birth and death rates refer to per capita changes in numbers.": null,
+"Birth rates are expressed as the increase in members relative to the initial population.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Sex ratio is a population attribute; an individual is simply male or female.": null,
+"Age distribution is the percentage of individuals in different age groups within a population.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"An age pyramid is a diagrammatic representation plotting age distribution for a population.": null,
+"Human age pyramids typically display the age distribution of both males and females.": null,
+"The shape of an age pyramid reflects the growth status of a population.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Age pyramids indicate whether a population is currently growing, stable, or declining.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 6.8
+},
+"A growing population pyramid features a broad base with many pre-reproductive individuals.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"A stable population pyramid shows nearly equal pre-reproductive and reproductive age groups.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"A declining population pyramid has a narrow base with fewer pre-reproductive than reproductive individuals.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Population size in nature ranges from less than 10 to many millions.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Northern_elephant_seal_combats.jpg",
+"licence": "CC BY 2.0",
+"author": "Mike Baird",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Northern_elephant_seal_combats.jpg/330px-Northern_elephant_seal_combats.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/d/df/Northern_elephant_seal_combats.jpg",
+"title": "Small population size: Northern_elephant_seal_combats.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Example: Siberian cranes at Bharatpur wetlands may number fewer than 10 in a year.": null,
+"Total number is generally the most appropriate measure for population density N.": null,
+"Using total numbers underestimates the ecological role of a Banyan compared to carrot grass.": null,
+"Four basic processes fluctuate population density: natality, mortality, immigration, and emigration.": null,
+"Per capita birth rate units are offspring per individual per time (e.g., lotus per year).": null,
+"Per capita death rate units are individuals per individual per time (e.g., fruitfly per week).": null,
+"Age pyramids utilize age groups: pre-reproductive, reproductive, and post-reproductive.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:United_States_Age_Pyramid.svg",
+"licence": "Public domain",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/United_States_Age_Pyramid.svg/330px-United_States_Age_Pyramid.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/United_States_Age_Pyramid.svg/960px-United_States_Age_Pyramid.svg.png",
+"title": "United_States_Age_Pyramid.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Relative density is sufficient to compare population sizes across different habitats.": null,
+"The time period under consideration must be specified for all density change processes.": null,
+"Reproductive status of a population is visually summarized by the pyramid's base and middle.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"High natality relative to mortality results in an expanding or growing age pyramid.": null,
+"Equivalence between natality and mortality generally leads to a stable population pyramid.": null,
+"High mortality or low natality results in a declining or urn-shaped age pyramid.": null,
+"Interbreeding implies sexual reproduction but is applied broadly in ecological population definitions.": null,
+"Biological organization levels are hierarchical: organism < population < community < biome.": null,
+"Absolute density is the actual number of individuals in a specific geographic area.": null,
+"Age pyramids illustrate the demographic history and future potential of human populations.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66696/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_45_05_03.png",
+"title": "Human Population Growth. Typical age structure diagrams are shown. The rapid growth diagram narrows to a point, indicating that the number of individuals decrea",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Immigration provides a source of new individuals and genetic variety from other habitats.": null,
+"The per capita rate indicates the probability of birth or death for an individual member.": null
+}
+}

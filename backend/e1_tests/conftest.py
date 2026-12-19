@@ -45,3 +45,14 @@ def pytest_collection_modifyitems(config, items):
         for k, why in _STALE.items():
             if nid.startswith(k) if k.endswith("::") else nid.split("[")[0] == k:
                 it.add_marker(_pt.mark.skip(reason="stale (iteration 80): " + why))
+
+
+@_pt.fixture(autouse=True)
+def _reset_auth_ip_limits():
+    """Root (iteration 98): every test starts with a fresh per-IP sign-in budget. The whole suite signs in from one IP, so the
+    production per-IP limit (unchanged) would otherwise answer 429 late in the run. Per-phone PIN lockouts are untouched; the tests
+    that check them build their own state inside the test."""
+    import os as _os
+    from pymongo import MongoClient as _MC
+    _MC(_os.environ.get("MONGO_URL", "mongodb://localhost:27017"))[_os.environ.get("DB_NAME", "test_database")]["auth_limits"].delete_many({"key": {"$regex": "^ip:"}})
+    yield

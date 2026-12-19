@@ -1,0 +1,511 @@
+{
+"specs": {
+"Pascal’s Triangle is a geometric arrangement of binomial coefficients in rows starting from n=0.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "Pascal's Triangle structure from row n=0"
+},
+"The coefficient of x^r in the expansion of (1 + x)^n is simply nCr.": {
+"family": "perm",
+"n": 6,
+"r": 3,
+"caption": "Coefficient of x^3 in (1+x)^6 is 6C3"
+},
+"Ratio of consecutive coefficients: nCr / nC(r-1) = (n - r + 1) / r.": {
+"family": "perm",
+"n": 7,
+"r": 4,
+"caption": "Ratio of consecutive terms 7C4 / 7C3"
+},
+"Relation: n * nC(r-1) = (n-r+1) * nCr is false; check formula nCr = (n/r) * (n-1)C(r-1).": {
+"family": "perm",
+"n": 10,
+"r": 3,
+"caption": "Formula relation: 10C3 = (10/3) * 9C2"
+},
+"The expansion of (a + b)^4 results in five terms with coefficients 1, 4, 6, 4, 1.": {
+"family": "pascal",
+"n": 4,
+"caption": "Coefficients for (a + b)^4: 1, 4, 6, 4, 1"
+},
+"The row for index n in Pascal's Triangle contains n+1 coefficients.": {
+"family": "pascal",
+"n": 5,
+"caption": "Row n=5 contains 6 coefficients"
+},
+"Each row in Pascal's Triangle starts and ends with the number 1.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "Every row starts and ends with 1"
+},
+"Interior numbers in Pascal's Triangle are the sum of the two numbers directly above them.": {
+"family": "pascal",
+"n": 3,
+"r": 1,
+"caption": "Interior number 3 is the sum of 1 and 2 above it"
+},
+"Pascal's Triangle exhibits vertical symmetry; coefficients are the same from left-to-right and right-to-left.": {
+"family": "pascal",
+"n": 4,
+"caption": "Vertical symmetry in row 4: 1, 4, 6, 4, 1"
+},
+"The row for n=5 coefficients is 1, 5, 10, 10, 5, 1.": {
+"family": "pascal",
+"n": 5,
+"caption": "Row n=5: 1, 5, 10, 10, 5, 1"
+},
+"The coefficient of the first term, nC0, is always 1 for any positive integer n.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "The first coefficient nC0 is always 1"
+},
+"The coefficient of the last term, nCn, is always 1 for any positive integer n.": {
+"family": "pascal",
+"n": 4,
+"r": 4,
+"caption": "The last coefficient nCn is always 1"
+},
+"Pascal's Triangle can be rewritten entirely using nCr notation for each entry.": {
+"family": "pascal",
+"n": 3,
+"caption": "Pascal's Triangle structure in nCr notation"
+},
+"The Binomial Theorem formula: (a + b)^n = nC0 a^n + nC1 a^(n-1)b + ... + nCn b^n.": {
+"family": "pascal",
+"n": 4,
+"caption": "Binomial coefficients for the n=4 expansion"
+},
+"The variable k in the general term nCk a^(n-k) b^k represents the power of 'b'.": {
+"family": "pascal",
+"n": 5,
+"r": 2,
+"caption": "The value nC2 corresponds to the power b^2"
+},
+"The coefficient kCk is replaced by (k+1)C(k+1) because both are equal to 1.": {
+"family": "pascal",
+"n": 5,
+"r": 5,
+"caption": "Boundary identity: 5C5 = 4C4 = 1"
+},
+"Sum of coefficients of odd-positioned terms equals sum of even-positioned terms: 2^(n-1).": {
+"family": "pascal",
+"n": 4,
+"caption": "Symmetry: Sum of odd and even positioned terms"
+},
+"The middle term depends on whether the index n is even or odd.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "The middle term of the binomial expansion"
+},
+"If n is even, there is one middle term: the ((n/2) + 1)-th term.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "Single middle term for even n=4 at r=2"
+},
+"If n is odd, there are two middle terms: ((n+1)/2)-th and ((n+3)/2)-th terms.": {
+"family": "pascal",
+"n": 5,
+"r": 2,
+"caption": "One of two middle terms for odd n=5"
+},
+"The middle term coefficient is the largest binomial coefficient in any given row.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "The largest coefficient is at the middle term"
+},
+"To find the r-th term from the end of (a + b)^n, expand (b + a)^n.": {
+"family": "pascal",
+"n": 5,
+"r": 4,
+"caption": "Finding the 2nd term from the end of (a + b)^5"
+},
+"The value of nCr increases until r reaches n/2, then decreases due to symmetry.": {
+"family": "pascal",
+"n": 6,
+"caption": "Coefficients increase to the middle then decrease"
+},
+"The Binomial Theorem provides an expansion for (a + b)^n where n is any positive integer.": {
+"family": "pascal",
+"n": 5,
+"r": 2,
+"caption": "Pascal's Triangle for Binomial Expansion coefficients"
+},
+"Expansion of (a + b)^2 = a^2 + 2ab + b^2 follows the pattern 1, 2, 1.": {
+"family": "pascal",
+"n": 2,
+"r": 1,
+"caption": "Power 2: (a + b)^2 coefficients follow 1, 2, 1"
+},
+"Expansion of (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 follows the pattern 1, 3, 3, 1.": {
+"family": "pascal",
+"n": 3,
+"r": 1,
+"caption": "Power 3: (a + b)^3 coefficients follow 1, 3, 3, 1"
+},
+"Observation: The total number of terms in (a + b)^n is always n + 1.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "Row n=4 has n + 1 = 5 terms"
+},
+"Example: Expanding (2x + 3y)^5 requires identifying the 6th row of Pascal's Triangle.": {
+"family": "pascal",
+"n": 5,
+"r": 0,
+"caption": "The 6th row of Pascal's Triangle corresponds to n=5"
+},
+"Induction Basis: For n = 1, (a + b)^1 = 1C0 a + 1C1 b = a + b.": {
+"family": "pascal",
+"n": 1,
+"r": 0,
+"caption": "Induction Basis: (a + b)^1 = 1C0 a + 1C1 b"
+},
+"Example expansion (x + 2)^6 yields 7 terms with coefficients scaled by powers of 2.": {
+"family": "pascal",
+"n": 6,
+"r": 2,
+"caption": "Coefficients for (x + 2)^6 expansion (n=6)"
+},
+"The term T_(r+1) in (a + b)^n expansion is defined as nCr * a^(n-r) * b^r.": {
+"family": "perm",
+"n": 5,
+"r": 2,
+"caption": "General term T3 coefficient 5C2 = 10"
+},
+"The general term of (a - b)^n is (-1)^r * nCr * a^(n-r) * b^r.": {
+"family": "perm",
+"n": 5,
+"r": 3,
+"caption": "General term T4 of (a - b)^5 uses (-1)^3 * 5C3"
+},
+"The coefficient of x^r in (1 - x)^n is (-1)^r * nCr.": {
+"family": "perm",
+"n": 5,
+"r": 2,
+"caption": "Coefficient of x^2 in (1-x)^5 is (-1)^2 * 5C2"
+},
+"To find the sum of all coefficients in (a + b)^n, substitute a = 1 and b = 1.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "Sum of coefficients for n=4 is 2^4 = 16"
+},
+"Numerically Greatest Term (NGT) is found using the inequality |T_(r+1) / T_r| ≥ 1.": {
+"family": "numline",
+"intervals": [
+[
+5,
+6,
+"[]"
+]
+],
+"inequality": "r values for NGT when n=10, x=1",
+"caption": "Range of r for Numerically Greatest Term"
+},
+"Sum of (a + b)^n + (a - b)^n contains only terms where 'b' has even powers.": {
+"family": "pascal",
+"n": 4,
+"r": 0,
+"caption": "Even powers of b in (a+b)^4 + (a-b)^4"
+},
+"Greatest coefficient in (1+x)^n is nC(n/2) if n is even.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "Greatest coefficient 4C2 = 6 for even n=4"
+},
+"In (1+x)^n, if n is odd, the greatest coefficients are nC((n-1)/2) and nC((n+1)/2).": {
+"family": "pascal",
+"n": 5,
+"r": 2,
+"caption": "Greatest coefficients 5C2, 5C3 = 10 for odd n=5"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 16,
+"code_ok": 9,
+"judged_ok": 38,
+"ideas": 92,
+"template_coverage_after": 0.413,
+"memo_reused": 0,
+"second_pass_added": 34,
+"memo_skipped_failed": 0
+},
+"why": {
+"Each row in Pascal's Triangle starts and ends with the number 1.": "Highlights the 1 at the boundary, but text says 4C0 = 1",
+"Interior numbers in Pascal's Triangle are the sum of the two numbers directly above them.": "Highlights a 3 in row 4, but explanation is for row 3",
+"Pascal's Triangle exhibits vertical symmetry; coefficients are the same from left-to-right and right-to-left.": "Highlights a 4 in row 4, but text below mentions T2 of (a+b)^4",
+"Combination formula nCr = n! / [r!(n - r)!] calculates the coefficient for any specific term.": "Shows permutations 5P2 instead of combination formula nCr.",
+"Pascal's Triangle can be rewritten entirely using nCr notation for each entry.": "Highlights 3 instead of showing nCr notation entries across triangle",
+"Observation: The total number of terms in (a + b)^n is always n + 1.": "Redundant diagram identical to #6, does not highlight n+1 terms",
+"Example: Expanding (2x + 3y)^5 requires identifying the 6th row of Pascal's Triangle.": "Uses row 5 triangle for (2x+3y)^5, but text says 6th row",
+"Manually constructing Pascal’s Triangle becomes tedious and slow for very large indices like n=12.": "Pascal's triangle shows row 8 instead of large index n=12.",
+"Induction Basis: For n = 1, (a + b)^1 = 1C0 a + 1C1 b = a + b.": "Formula 1C2 = 0 is mathematically incorrect.",
+"To prove for n = k + 1, express (a + b)^(k+1) as (a + b) * (a + b)^k.": "Step k+1 description uses n=5 instead of general k.",
+"The coefficient kC0 is replaced by (k+1)C0 because both are equal to 1.": "Footer states n=5 instead of boundary identity nC0=1.",
+"Example expansion (x + 2)^6 yields 7 terms with coefficients scaled by powers of 2.": "Footer says T3 of (a+b)^6, but title says (x+2)^6.",
+"The term T_(r+1) in (a + b)^n expansion is defined as nCr * a^(n-r) * b^r.": "Footer says T3 of (a+b)^5: 5C2 = 10 instead of T3.",
+"The general term of (a - b)^n is (-1)^r * nCr * a^(n-r) * b^r.": "Footer says T4 of (a+b)^5: 5C3 = 10 instead of negative sign.",
+"The coefficient of x^r in (1 - x)^n is (-1)^r * nCr.": "Footer says T3 of (a+b)^5: 5C2 = 10 instead of 5C2.",
+"To find the sum of all coefficients in (a + b)^n, substitute a = 1 and b = 1.": "Footer says T3 of (a+b)^4: 4C2 = 6 instead of sum.",
+"For approximating decimals like (1.01)^5, use the first few terms of the binomial expansion.": "Incorrect diagram: shows Pascal's triangle instead of decimal approximation.",
+"Binomial coefficients nC0, nC1, nC2... are often denoted simply as C0, C1, C2...": "Incorrect diagram: shows Pascal's triangle instead of binomial coefficients notation.",
+"The coefficient of x^k in (ax^p + b/x^q)^n is found by setting n*p - r(p+q) = k.": "Incorrect diagram: shows Pascal's triangle instead of specific coefficient formula.",
+"Any non-zero binomial raised to the power 0, (a + b)^0, is equal to 1.": "Shows power 1 instead of power 0.",
+"The expansion of (a + b)^1 results in the binomial itself, a + b.": "Subtitle formula references power 1 incorrectly.",
+"Every term in (a+b)^n except the first is divisible by b.": "T2 of (a+b)^3 is 3C1, but Pascal row 3 is 1 3 3 1.",
+"Every term in (a+b)^n except the last is divisible by a.": "T1 of (a+b)^3 contains a^3, but card states 3C0 divisible by a."
+},
+"figplan": {
+"Repeated multiplication is inefficient for calculating high binomial powers like (98)^5 or (101)^6.": "concept",
+"The Binomial Theorem provides an expansion for (a + b)^n where n is any positive integer.": "pascal",
+"Any non-zero binomial raised to the power 0, (a + b)^0, is equal to 1.": "concept",
+"The expansion of (a + b)^1 results in the binomial itself, a + b.": "concept",
+"Expansion of (a + b)^2 = a^2 + 2ab + b^2 follows the pattern 1, 2, 1.": "pascal",
+"Expansion of (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 follows the pattern 1, 3, 3, 1.": "pascal",
+"The expansion of (a + b)^4 results in five terms with coefficients 1, 4, 6, 4, 1.": "pascal",
+"Observation: The total number of terms in (a + b)^n is always n + 1.": "pascal",
+"Observation: Powers of 'a' decrease by 1 in each successive term from n down to 0.": "concept",
+"Observation: Powers of 'b' increase by 1 in each successive term from 0 up to n.": "concept",
+"Observation: The sum of indices of 'a' and 'b' in any term is always n.": "concept",
+"Pascal’s Triangle is a geometric arrangement of binomial coefficients in rows starting from n=0.": "pascal",
+"The row for index n in Pascal's Triangle contains n+1 coefficients.": "pascal",
+"Each row in Pascal's Triangle starts and ends with the number 1.": "pascal",
+"Interior numbers in Pascal's Triangle are the sum of the two numbers directly above them.": "pascal",
+"Pascal's Triangle exhibits vertical symmetry; coefficients are the same from left-to-right and right-to-left.": "pascal",
+"The row for n=5 coefficients is 1, 5, 10, 10, 5, 1.": "pascal",
+"Example: Expanding (2x + 3y)^5 requires identifying the 6th row of Pascal's Triangle.": "pascal",
+"Manually constructing Pascal’s Triangle becomes tedious and slow for very large indices like n=12.": "web:https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49449/index.cnxml",
+"Combination formula nCr = n! / [r!(n - r)!] calculates the coefficient for any specific term.": "web:https://commons.wikimedia.org/wiki/File:Pascal%27s_triangle_5.svg",
+"The coefficient of the first term, nC0, is always 1 for any positive integer n.": "pascal",
+"The coefficient of the last term, nCn, is always 1 for any positive integer n.": "pascal",
+"Pascal's Triangle can be rewritten entirely using nCr notation for each entry.": "pascal",
+"Row 7 in combination notation is 7C0, 7C1, 7C2, 7C3, 7C4, 7C5, 7C6, 7C7.": "concept",
+"The Binomial Theorem formula: (a + b)^n = nC0 a^n + nC1 a^(n-1)b + ... + nCn b^n.": "pascal",
+"The general summation form of the Binomial Theorem is Σ (k=0 to n) nCk a^(n-k) b^k.": "concept",
+"In the summation notation Σ, k = 0 represents the first term and k = n the last.": "concept",
+"The variable k in the general term nCk a^(n-k) b^k represents the power of 'b'.": "pascal",
+"Principle of Mathematical Induction is used to prove the Binomial Theorem for all positive integers.": "web:https://commons.wikimedia.org/wiki/File:Dominoeffect.png",
+"Induction Basis: For n = 1, (a + b)^1 = 1C0 a + 1C1 b = a + b.": "pascal",
+"Induction Hypothesis: Assume the expansion is true for n = k.": "concept",
+"To prove for n = k + 1, express (a + b)^(k+1) as (a + b) * (a + b)^k.": "concept",
+"Multiplying the k-th expansion by 'a' shifts all powers of 'a' up by 1.": "concept",
+"Multiplying the k-th expansion by 'b' shifts all powers of 'b' up by 1.": "concept",
+"Grouping like terms after multiplication creates sums of consecutive combinations like kCr + kC(r-1).": "concept",
+"The identity kCr + kC(r-1) = (k+1)Cr is the critical step in the induction proof.": "concept",
+"The coefficient kC0 is replaced by (k+1)C0 because both are equal to 1.": "concept",
+"The coefficient kCk is replaced by (k+1)C(k+1) because both are equal to 1.": "pascal",
+"The proof concludes that if P(k) is true, then P(k+1) must be true.": "concept",
+"Example expansion (x + 2)^6 yields 7 terms with coefficients scaled by powers of 2.": "pascal",
+"The term T_(r+1) in (a + b)^n expansion is defined as nCr * a^(n-r) * b^r.": "perm",
+"Note that 'r' in T_(r+1) is one less than the term's position number.": "concept",
+"Expansion of (a - b)^n is derived by replacing 'b' with '-b' in the standard formula.": "concept",
+"In (a - b)^n, terms alternate in sign: positive, negative, positive, negative...": "concept",
+"The general term of (a - b)^n is (-1)^r * nCr * a^(n-r) * b^r.": "perm",
+"In (a - b)^n, terms with even powers of 'b' are positive; odd powers are negative.": "concept",
+"Expansion of (1 + x)^n = nC0 + nC1 x + nC2 x^2 + ... + nCn x^n.": "concept",
+"The coefficient of x^r in the expansion of (1 + x)^n is simply nCr.": "perm",
+"Expansion of (1 - x)^n = 1 - nC1 x + nC2 x^2 - ... + (-1)^n nCn x^n.": "concept",
+"The coefficient of x^r in (1 - x)^n is (-1)^r * nCr.": "perm",
+"To find the sum of all coefficients in (a + b)^n, substitute a = 1 and b = 1.": "pascal",
+"The sum nC0 + nC1 + nC2 + ... + nCn equals 2^n.": "concept",
+"Sum of coefficients of odd-positioned terms equals sum of even-positioned terms: 2^(n-1).": "pascal",
+"The middle term depends on whether the index n is even or odd.": "pascal",
+"If n is even, there is one middle term: the ((n/2) + 1)-th term.": "pascal",
+"If n is odd, there are two middle terms: ((n+1)/2)-th and ((n+3)/2)-th terms.": "pascal",
+"The middle term coefficient is the largest binomial coefficient in any given row.": "pascal",
+"To find the r-th term from the end of (a + b)^n, expand (b + a)^n.": "pascal",
+"Alternatively, r-th term from the end is the (n - r + 2)-th term from the beginning.": "concept",
+"Divisibility check: (1 + x)^n = 1 + nx + [terms containing x^2, x^3...].": "concept",
+"To show 2^(3n) - 7n - 1 is divisible by 49, rewrite 2^(3n) as 8^n = (1 + 7)^n.": "concept",
+"To compare (1.1)^10000 and 1000, expand (1 + 0.1)^10000 and take the first two terms.": "concept",
+"The term independent of x is the term where the net exponent of x is zero.": "concept",
+"To find the independent term, write T_(r+1) and solve for r such that x-power = 0.": "concept",
+"Ratio of consecutive coefficients: nCr / nC(r-1) = (n - r + 1) / r.": "perm",
+"Numerically Greatest Term (NGT) is found using the inequality |T_(r+1) / T_r| ≥ 1.": "numline",
+"The value of nCr increases until r reaches n/2, then decreases due to symmetry.": "pascal",
+"Sum of (a + b)^n + (a - b)^n contains only terms where 'b' has even powers.": "pascal",
+"(a + b)^n + (a - b)^n = 2 [nC0 a^n + nC2 a^(n-2)b^2 + ...].": "concept",
+"Sum of (a + b)^n - (a - b)^n contains only terms where 'b' has odd powers.": "concept",
+"(a + b)^n - (a - b)^n = 2 [nC1 a^(n-1)b + nC3 a^(n-3)b^3 + ...].": "concept",
+"The number of terms in (a + b)^n + (a - b)^n is (n/2 + 1) for even n.": "concept",
+"The number of terms in (a + b)^n + (a - b)^n is (n+1)/2 for odd n.": "concept",
+"Expansion of trinomials (a + b + c)^n can be done by grouping: ((a+b) + c)^n.": "concept",
+"The total number of terms in (x + y + z)^n is (n+1)(n+2)/2.": "concept",
+"For approximating decimals like (1.01)^5, use the first few terms of the binomial expansion.": "concept",
+"Binomial Theorem can find the last few digits of numbers like 3^400 by using (10-1)^200.": "concept",
+"The constant term in (x + 1/x)^n exists only if n is even.": "concept",
+"Binomial coefficients nC0, nC1, nC2... are often denoted simply as C0, C1, C2...": "concept",
+"The coefficient of x^k in (ax^p + b/x^q)^n is found by setting n*p - r(p+q) = k.": "concept",
+"Relation: n * nC(r-1) = (n-r+1) * nCr is false; check formula nCr = (n/r) * (n-1)C(r-1).": "perm",
+"Property: C1 + 2C2 + 3C3 + ... + nCn = n * 2^(n-1).": "concept",
+"Property: C0 + C1/2 + C2/3 + ... + Cn/(n+1) = (2^(n+1) - 1) / (n+1).": "concept",
+"Integral part 'I' of (√A + B)^n is related to its fractional part 'f' via (I+f)(I-f) logic.": "concept",
+"If (√3 + 1)^(2n) = I + f, then I is always an odd integer.": "concept",
+"The sum of coefficients in any polynomial (ax^2 + bx + c)^n is (a + b + c)^n.": "concept",
+"Greatest coefficient in (1+x)^n is nC(n/2) if n is even.": "pascal",
+"In (1+x)^n, if n is odd, the greatest coefficients are nC((n-1)/2) and nC((n+1)/2).": "pascal",
+"The product of r consecutive integers is always divisible by r!.": "concept",
+"Using Binomial Theorem for remainders: 5^99 divided by 13 uses 5^2=25=2(13)-1.": "concept",
+"Every term in (a+b)^n except the first is divisible by b.": "concept",
+"Every term in (a+b)^n except the last is divisible by a.": "concept"
+},
+"sp_tried": {
+"Repeated multiplication is inefficient for calculating high binomial powers like (98)^5 or (101)^6.": "b8686be4ed",
+"Any non-zero binomial raised to the power 0, (a + b)^0, is equal to 1.": "b8686be4ed",
+"The expansion of (a + b)^1 results in the binomial itself, a + b.": "b8686be4ed",
+"Observation: Powers of 'a' decrease by 1 in each successive term from n down to 0.": "b8686be4ed",
+"Observation: Powers of 'b' increase by 1 in each successive term from 0 up to n.": "b8686be4ed",
+"Observation: The sum of indices of 'a' and 'b' in any term is always n.": "b8686be4ed",
+"Manually constructing Pascal’s Triangle becomes tedious and slow for very large indices like n=12.": "b8686be4ed",
+"Combination formula nCr = n! / [r!(n - r)!] calculates the coefficient for any specific term.": "b8686be4ed",
+"Row 7 in combination notation is 7C0, 7C1, 7C2, 7C3, 7C4, 7C5, 7C6, 7C7.": "b8686be4ed",
+"The general summation form of the Binomial Theorem is Σ (k=0 to n) nCk a^(n-k) b^k.": "b8686be4ed",
+"In the summation notation Σ, k = 0 represents the first term and k = n the last.": "b8686be4ed",
+"Principle of Mathematical Induction is used to prove the Binomial Theorem for all positive integers.": "b8686be4ed",
+"Induction Hypothesis: Assume the expansion is true for n = k.": "b8686be4ed",
+"To prove for n = k + 1, express (a + b)^(k+1) as (a + b) * (a + b)^k.": "b8686be4ed",
+"Multiplying the k-th expansion by 'a' shifts all powers of 'a' up by 1.": "b8686be4ed",
+"Multiplying the k-th expansion by 'b' shifts all powers of 'b' up by 1.": "b8686be4ed",
+"Grouping like terms after multiplication creates sums of consecutive combinations like kCr + kC(r-1).": "b8686be4ed",
+"The identity kCr + kC(r-1) = (k+1)Cr is the critical step in the induction proof.": "b8686be4ed",
+"The coefficient kC0 is replaced by (k+1)C0 because both are equal to 1.": "b8686be4ed",
+"The proof concludes that if P(k) is true, then P(k+1) must be true.": "b8686be4ed",
+"Note that 'r' in T_(r+1) is one less than the term's position number.": "b8686be4ed",
+"Expansion of (a - b)^n is derived by replacing 'b' with '-b' in the standard formula.": "b8686be4ed",
+"In (a - b)^n, terms alternate in sign: positive, negative, positive, negative...": "b8686be4ed",
+"In (a - b)^n, terms with even powers of 'b' are positive; odd powers are negative.": "b8686be4ed",
+"Expansion of (1 + x)^n = nC0 + nC1 x + nC2 x^2 + ... + nCn x^n.": "b8686be4ed",
+"Expansion of (1 - x)^n = 1 - nC1 x + nC2 x^2 - ... + (-1)^n nCn x^n.": "b8686be4ed",
+"The sum nC0 + nC1 + nC2 + ... + nCn equals 2^n.": "b8686be4ed",
+"Alternatively, r-th term from the end is the (n - r + 2)-th term from the beginning.": "b8686be4ed",
+"Divisibility check: (1 + x)^n = 1 + nx + [terms containing x^2, x^3...].": "b8686be4ed",
+"To show 2^(3n) - 7n - 1 is divisible by 49, rewrite 2^(3n) as 8^n = (1 + 7)^n.": "b8686be4ed",
+"To compare (1.1)^10000 and 1000, expand (1 + 0.1)^10000 and take the first two terms.": "b8686be4ed",
+"The term independent of x is the term where the net exponent of x is zero.": "b8686be4ed",
+"To find the independent term, write T_(r+1) and solve for r such that x-power = 0.": "b8686be4ed",
+"(a + b)^n + (a - b)^n = 2 [nC0 a^n + nC2 a^(n-2)b^2 + ...].": "b8686be4ed",
+"Sum of (a + b)^n - (a - b)^n contains only terms where 'b' has odd powers.": "b8686be4ed",
+"(a + b)^n - (a - b)^n = 2 [nC1 a^(n-1)b + nC3 a^(n-3)b^3 + ...].": "b8686be4ed",
+"The number of terms in (a + b)^n + (a - b)^n is (n/2 + 1) for even n.": "b8686be4ed",
+"The number of terms in (a + b)^n + (a - b)^n is (n+1)/2 for odd n.": "b8686be4ed",
+"Expansion of trinomials (a + b + c)^n can be done by grouping: ((a+b) + c)^n.": "b8686be4ed",
+"The total number of terms in (x + y + z)^n is (n+1)(n+2)/2.": "b8686be4ed",
+"For approximating decimals like (1.01)^5, use the first few terms of the binomial expansion.": "b8686be4ed",
+"Binomial Theorem can find the last few digits of numbers like 3^400 by using (10-1)^200.": "b8686be4ed",
+"The constant term in (x + 1/x)^n exists only if n is even.": "b8686be4ed",
+"Binomial coefficients nC0, nC1, nC2... are often denoted simply as C0, C1, C2...": "b8686be4ed",
+"The coefficient of x^k in (ax^p + b/x^q)^n is found by setting n*p - r(p+q) = k.": "b8686be4ed",
+"Property: C1 + 2C2 + 3C3 + ... + nCn = n * 2^(n-1).": "b8686be4ed",
+"Property: C0 + C1/2 + C2/3 + ... + Cn/(n+1) = (2^(n+1) - 1) / (n+1).": "b8686be4ed",
+"Integral part 'I' of (√A + B)^n is related to its fractional part 'f' via (I+f)(I-f) logic.": "b8686be4ed",
+"If (√3 + 1)^(2n) = I + f, then I is always an odd integer.": "b8686be4ed",
+"The sum of coefficients in any polynomial (ax^2 + bx + c)^n is (a + b + c)^n.": "b8686be4ed",
+"The product of r consecutive integers is always divisible by r!.": "b8686be4ed",
+"Using Binomial Theorem for remainders: 5^99 divided by 13 uses 5^2=25=2(13)-1.": "b8686be4ed",
+"Every term in (a+b)^n except the first is divisible by b.": "b8686be4ed",
+"Every term in (a+b)^n except the last is divisible by a.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Repeated multiplication is inefficient for calculating high binomial powers like (98)^5 or (101)^6.": null,
+"Any non-zero binomial raised to the power 0, (a + b)^0, is equal to 1.": null,
+"The expansion of (a + b)^1 results in the binomial itself, a + b.": null,
+"Observation: Powers of 'a' decrease by 1 in each successive term from n down to 0.": null,
+"Observation: Powers of 'b' increase by 1 in each successive term from 0 up to n.": null,
+"Observation: The sum of indices of 'a' and 'b' in any term is always n.": null,
+"Manually constructing Pascal’s Triangle becomes tedious and slow for very large indices like n=12.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49449/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Precalculus 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_11_06_001.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-college-algebra-bundle/main/media/CNX_Precalc_Figure_11_06_001.jpg",
+"title": "Binomial Theorem.  Pascal's Triangle",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Combination formula nCr = n! / [r!(n - r)!] calculates the coefficient for any specific term.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Pascal%27s_triangle_5.svg",
+"licence": "CC BY-SA 3.0",
+"author": "User:Conrad.Irwin originally User:Drini",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Pascal%27s_triangle_5.svg/330px-Pascal%27s_triangle_5.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Pascal%27s_triangle_5.svg/960px-Pascal%27s_triangle_5.svg.png",
+"title": "Binomial coefficient: Pascal's_triangle_5.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Row 7 in combination notation is 7C0, 7C1, 7C2, 7C3, 7C4, 7C5, 7C6, 7C7.": null,
+"The general summation form of the Binomial Theorem is Σ (k=0 to n) nCk a^(n-k) b^k.": null,
+"In the summation notation Σ, k = 0 represents the first term and k = n the last.": null,
+"Principle of Mathematical Induction is used to prove the Binomial Theorem for all positive integers.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Dominoeffect.png",
+"licence": "CC BY-SA 3.0",
+"author": "Wikimedia Commons contributor",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Dominoeffect.png/330px-Dominoeffect.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/9/92/Dominoeffect.png",
+"title": "Mathematical induction: Dominoeffect.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Induction Hypothesis: Assume the expansion is true for n = k.": null,
+"To prove for n = k + 1, express (a + b)^(k+1) as (a + b) * (a + b)^k.": null,
+"Multiplying the k-th expansion by 'a' shifts all powers of 'a' up by 1.": null,
+"Multiplying the k-th expansion by 'b' shifts all powers of 'b' up by 1.": null,
+"Grouping like terms after multiplication creates sums of consecutive combinations like kCr + kC(r-1).": null,
+"The identity kCr + kC(r-1) = (k+1)Cr is the critical step in the induction proof.": null,
+"The coefficient kC0 is replaced by (k+1)C0 because both are equal to 1.": null,
+"The proof concludes that if P(k) is true, then P(k+1) must be true.": null,
+"Note that 'r' in T_(r+1) is one less than the term's position number.": null,
+"Expansion of (a - b)^n is derived by replacing 'b' with '-b' in the standard formula.": null,
+"In (a - b)^n, terms alternate in sign: positive, negative, positive, negative...": null,
+"In (a - b)^n, terms with even powers of 'b' are positive; odd powers are negative.": null,
+"Expansion of (1 + x)^n = nC0 + nC1 x + nC2 x^2 + ... + nCn x^n.": null,
+"Expansion of (1 - x)^n = 1 - nC1 x + nC2 x^2 - ... + (-1)^n nCn x^n.": null,
+"The sum nC0 + nC1 + nC2 + ... + nCn equals 2^n.": null,
+"Alternatively, r-th term from the end is the (n - r + 2)-th term from the beginning.": null,
+"Divisibility check: (1 + x)^n = 1 + nx + [terms containing x^2, x^3...].": null,
+"To show 2^(3n) - 7n - 1 is divisible by 49, rewrite 2^(3n) as 8^n = (1 + 7)^n.": null,
+"To compare (1.1)^10000 and 1000, expand (1 + 0.1)^10000 and take the first two terms.": null,
+"The term independent of x is the term where the net exponent of x is zero.": null,
+"To find the independent term, write T_(r+1) and solve for r such that x-power = 0.": null,
+"(a + b)^n + (a - b)^n = 2 [nC0 a^n + nC2 a^(n-2)b^2 + ...].": null,
+"Sum of (a + b)^n - (a - b)^n contains only terms where 'b' has odd powers.": null,
+"(a + b)^n - (a - b)^n = 2 [nC1 a^(n-1)b + nC3 a^(n-3)b^3 + ...].": null,
+"The number of terms in (a + b)^n + (a - b)^n is (n/2 + 1) for even n.": null,
+"The number of terms in (a + b)^n + (a - b)^n is (n+1)/2 for odd n.": null,
+"Expansion of trinomials (a + b + c)^n can be done by grouping: ((a+b) + c)^n.": null,
+"The total number of terms in (x + y + z)^n is (n+1)(n+2)/2.": null,
+"For approximating decimals like (1.01)^5, use the first few terms of the binomial expansion.": null,
+"Binomial Theorem can find the last few digits of numbers like 3^400 by using (10-1)^200.": null,
+"The constant term in (x + 1/x)^n exists only if n is even.": null,
+"Binomial coefficients nC0, nC1, nC2... are often denoted simply as C0, C1, C2...": null,
+"The coefficient of x^k in (ax^p + b/x^q)^n is found by setting n*p - r(p+q) = k.": null,
+"Property: C1 + 2C2 + 3C3 + ... + nCn = n * 2^(n-1).": null,
+"Property: C0 + C1/2 + C2/3 + ... + Cn/(n+1) = (2^(n+1) - 1) / (n+1).": null,
+"Integral part 'I' of (√A + B)^n is related to its fractional part 'f' via (I+f)(I-f) logic.": null,
+"If (√3 + 1)^(2n) = I + f, then I is always an odd integer.": null,
+"The sum of coefficients in any polynomial (ax^2 + bx + c)^n is (a + b + c)^n.": null,
+"The product of r consecutive integers is always divisible by r!.": null,
+"Using Binomial Theorem for remainders: 5^99 divided by 13 uses 5^2=25=2(13)-1.": null,
+"Every term in (a+b)^n except the first is divisible by b.": null
+}
+}

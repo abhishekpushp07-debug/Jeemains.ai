@@ -1,0 +1,808 @@
+{
+"specs": {
+"Hypothalamus: Basal part of diencephalon (forebrain) containing groups of neurosecretory cells called nuclei.": {
+"family": "brain",
+"highlight": "hypothalamus",
+"caption": "Hypothalamus: Basal Part of the Diencephalon"
+},
+"Posterior pituitary regulation: It is under direct neural control of the hypothalamus via axons.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "axon",
+"caption": "Direct Neural Regulation of the Posterior Pituitary"
+},
+"Neurohypophysis (Pars nervosa): Stores and releases hormones actually synthesized in the hypothalamus.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "axon",
+"caption": "Neurohypophysis: Axonal Storage of Hormones"
+},
+"Prolactin (PRL): Regulates the growth of mammary glands and formation of milk within them.": {
+"family": "mammary",
+"caption": "Prolactin: Mammary Growth and Milk Formation"
+},
+"LH in males: Stimulates the synthesis and secretion of androgens (testosterone) from the testis.": {
+"family": "gonadaxis",
+"caption": "LH: Stimulating Androgen Secretion in Males"
+},
+"Oxytocin Milk Action: Stimulates the ejection of milk from the mammary glands after birth.": {
+"family": "mammary",
+"caption": "Oxytocin: Stimulating Milk Ejection After Birth"
+},
+"Vasopressin (ADH): Increases water/electrolyte resorption in distal renal tubules, reducing water loss (diuresis).": {
+"family": "nephron",
+"highlight": "dct",
+"caption": "Vasopressin: Water Reabsorption in Distal Tubules"
+},
+"Axonal transport: Oxytocin and Vasopressin are transported axonally from hypothalamic neurons to posterior pituitary.": {
+"family": "neuron",
+"myelinated": false,
+"highlight": "axon",
+"caption": "Axonal Transport of Oxytocin and Vasopressin"
+},
+"Pineal Gland: Located on the dorsal side of the forebrain.": {
+"family": "brain",
+"highlight": "forebrain",
+"caption": "Pineal Gland: Located on the Dorsal Forebrain"
+},
+"Thyrocalcitonin (TCT): A thyroid protein hormone; lowers blood calcium levels (hypocalcemic).": {
+"family": "graph",
+"x": {
+"label": "t (h)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "[Ca2+] (mg/dL)",
+"min": 5,
+"max": 12
+},
+"curves": [
+{
+"fn": "10-2*(1-exp(-x))",
+"label": "Blood Calcium Level"
+}
+],
+"caption": "TCT: Lowering Blood Calcium Levels"
+},
+"T-lymphocyte differentiation: Thymosins facilitate cell-mediated immunity through T-cell maturation.": {
+"family": "bcell",
+"kind": "animal",
+"highlight": "nucleus",
+"caption": "T-lymphocyte Maturation in the Thymus"
+},
+"Adrenal Gland: One pair, located at the anterior part of each kidney.": {
+"family": "kidney",
+"highlight": "cortex",
+"caption": "Adrenal Gland: Located at the Anterior Pole of Kidney"
+},
+"Mineralocorticoids: Adrenal cortex hormones (e.g., Aldosterone) regulating water and electrolyte balance.": {
+"family": "raas",
+"highlight": "Renin",
+"caption": "Mineralocorticoids: Water and Electrolyte Balance"
+},
+"Aldosterone: Acts on renal tubules to reabsorb Na+/water and excrete K+/phosphate ions.": {
+"family": "raas",
+"highlight": "Renin",
+"caption": "Aldosterone: Na+/Water Reabsorption and K+ Excretion"
+},
+"Estrogen: Secreted by growing ovarian follicles; regulates female secondary sex characteristics and behavior.": {
+"family": "follicle",
+"highlight": "Graafian",
+"caption": "Estrogen Secretion from Growing Ovarian Follicles"
+},
+"Progesterone: Secreted by corpus luteum; supports pregnancy and stimulates mammary milk secretion.": {
+"family": "mammary",
+"caption": "Progesterone: Pregnancy and Mammary Milk Secretion"
+},
+"Atrial Natriuretic Factor (ANF): Secreted by heart's atrial wall; dilates vessels to decrease blood pressure.": {
+"family": "heart",
+"highlight": "RA",
+"caption": "ANF: Vasodilation to Decrease Blood Pressure"
+},
+"Erythropoietin: A peptide hormone from renal juxtaglomerular (JG) cells; stimulates RBC formation.": {
+"family": "kidney",
+"highlight": "cortex",
+"caption": "Erythropoietin: JG Cells Stimulating RBC Formation"
+},
+"Releasing hormones: Hypothalamic secretions (e.g., GnRH) that stimulate the release of pituitary hormones.": {
+"family": "gonadaxis",
+"highlight": "GnRH",
+"caption": "GnRH: A hypothalamic releasing hormone."
+},
+"Luteinizing Hormone (LH): Triggers ovulation of Graafian follicles and maintains the corpus luteum in females.": {
+"family": "menstrual",
+"days": 28,
+"caption": "LH surge at mid-cycle (Day 14) triggers ovulation."
+},
+"Follicle Stimulating Hormone (FSH): Stimulates development of ovarian follicles (females) and regulates spermatogenesis (males).": {
+"family": "follicle",
+"highlight": "Graafian",
+"caption": "FSH stimulates the development of ovarian follicles."
+},
+"PTH Mechanism: Stimulates bone resorption (dissolution) and Ca2+ reabsorption in renal tubules.": {
+"family": "nephron",
+"highlight": "pct",
+"caption": "PTH increases Ca2+ reabsorption in the renal tubules."
+},
+"Catecholamine heart action: Increases heart rate, strength of heart contraction, and respiration rate.": {
+"family": "ecg",
+"hr": 110,
+"caption": "Increased heart rate during fight-or-flight response."
+},
+"Beta cells (β): Islet cells that secrete the hypoglycemic hormone Insulin.": {
+"family": "insulin",
+"caption": "Insulin hormone produced by pancreatic beta cells."
+},
+"Leydig Cells: Interstitial cells in testis; secrete androgens (mostly testosterone) under LH stimulation.": {
+"family": "semtubule",
+"caption": "Leydig cells in the testis secrete androgens."
+},
+"Androgen & FSH: Collaboratively regulate spermatogenesis in the seminiferous tubules.": {
+"family": "semtubule",
+"caption": "FSH and androgens regulate spermatogenesis."
+},
+"Hypothalamic function: Regulates the synthesis and secretion of all hormones of the pituitary gland.": {
+"family": "gonadaxis",
+"caption": "Hypothalamic GnRH regulating pituitary hormone secretion."
+},
+"Pituitary location: Sits in a bony cavity called sella tursica, attached to hypothalamus by stalk.": {
+"family": "brain",
+"highlight": "pituitary",
+"caption": "Pituitary gland located below the hypothalamus."
+},
+"Diabetes Insipidus: Deficiency of ADH/Vasopressin leading to excessive water loss and dehydration.": {
+"family": "gfr",
+"gfr": 125,
+"reabsorbed": 82,
+"caption": "Diabetes Insipidus: Diuresis due to ADH deficiency."
+},
+"Diabetes Mellitus: Prolonged hyperglycemia leading to glucose loss in urine and ketone body formation.": {
+"family": "gfr",
+"gfr": 125,
+"reabsorbed": 96,
+"caption": "Diabetes Mellitus: Glucose in urine causing water loss."
+},
+"Anterior pituitary regulation: Hypothalamic hormones reach it through a special portal circulatory system.": {
+"family": "gonadaxis",
+"caption": "Hypothalamic-anterior pituitary portal regulation"
+},
+"Thyroid Stimulating Hormone (TSH): Stimulates the synthesis and secretion of thyroid hormones from thyroid.": {
+"family": "flow",
+"steps": [
+"TRH (Hypothalamus)",
+"TSH (Ant. Pituitary)",
+"Thyroid Gland"
+],
+"caption": "TSH: Stimulating Secretion of Thyroid Hormones"
+},
+"Adrenocorticotrophic Hormone (ACTH): Stimulates the adrenal cortex to secrete steroid glucocorticoids.": {
+"family": "flow",
+"steps": [
+"CRH (Hypothalamus)",
+"ACTH (Ant. Pituitary)",
+"Adrenal Cortex"
+],
+"caption": "ACTH: Stimulating Glucocorticoid Secretion"
+},
+"Catecholamine metabolic action: Stimulates glycogenolysis, increasing blood glucose, and breaks down lipids/proteins.": {
+"family": "flow",
+"steps": [
+"Catecholamines",
+"Glycogenolysis (Glucose Up)",
+"Lipid/Protein Breakdown"
+],
+"caption": "Metabolic Actions of Adrenaline and Noradrenaline"
+},
+"Glucagon: Acts on hepatocytes to stimulate glycogenolysis and gluconeogenesis, raising blood glucose.": {
+"family": "flow",
+"steps": [
+"Glucagon",
+"Hepatocytes",
+"Glycogenolysis",
+"Increased Blood Glucose"
+],
+"caption": "Glucagon: Increasing Blood Sugar Levels"
+},
+"Chemical Classes: (1) Peptides/Proteins, (2) Steroids, (3) Iodothyronines, (4) Amino-acid derivatives.": {
+"family": "tree",
+"root": "Chemical Classes",
+"children": [
+{
+"label": "Peptides, Proteins, Polypeptides"
+},
+{
+"label": "Steroids (e.g., Cortisol)"
+},
+{
+"label": "Iodothyronines (Thyroid hormones)"
+},
+{
+"label": "Amino-acid derivatives (Epinephrine)"
+}
+],
+"caption": "Chemical classification of hormones"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 10,
+"code_ok": 10,
+"judged_ok": 31,
+"ideas": 57,
+"template_coverage_after": 0.775,
+"memo_reused": 35,
+"second_pass_added": 1,
+"memo_skipped_failed": 52
+},
+"why": {
+"Gastrin: Gastrointestinal hormone stimulating HCl and pepsinogen secretion from gastric glands.": "Incorrectly reuses a generic digestive tract chart instead of gastrin pathway.",
+"Secretin: Stimulates the exocrine pancreas to secrete water and bicarbonate ions.": "Incorrectly reuses a generic digestive tract chart instead of secretin pathway.",
+"Cholecystokinin (CCK): Stimulates secretion of pancreatic enzymes and bile juice from the gallbladder.": "Incorrectly reuses a generic digestive tract chart instead of CCK pathway.",
+"Gastric Inhibitory Peptide (GIP): Inhibits gastric secretion and slows down gastric motility.": "Shows general digestive tract instead of GIP inhibition specifically."
+},
+"figplan": {
+"Endocrine glands are ductless; they release hormones directly into the fluid bathing the gland (blood).": "concept",
+"Classical hormone definition: Chemicals produced by endocrine glands, released into blood, acting on distant target organs.": "concept",
+"Modern hormone definition: Non-nutrient chemicals acting as intercellular messengers, produced in trace amounts.": "concept",
+"Invertebrates possess simple endocrine systems with few hormones, whereas vertebrates have many coordinating chemicals.": "concept",
+"The system includes organized endocrine glands and diffused hormone-producing tissues/cells in various organs.": "concept",
+"Hypothalamus: Basal part of diencephalon (forebrain) containing groups of neurosecretory cells called nuclei.": "brain",
+"Hypothalamic function: Regulates the synthesis and secretion of all hormones of the pituitary gland.": "gonadaxis",
+"Releasing hormones: Hypothalamic secretions (e.g., GnRH) that stimulate the release of pituitary hormones.": "gonadaxis",
+"Inhibiting hormones: Hypothalamic secretions (e.g., somatostatin) that inhibit the release of pituitary hormones.": "concept",
+"Anterior pituitary regulation: Hypothalamic hormones reach it through a special portal circulatory system.": "gonadaxis",
+"Posterior pituitary regulation: It is under direct neural control of the hypothalamus via axons.": "neuron",
+"Pituitary location: Sits in a bony cavity called sella tursica, attached to hypothalamus by stalk.": "concept",
+"Pituitary anatomy: Divided into Adenohypophysis (anterior/middle) and Neurohypophysis (posterior).": "web:https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg",
+"Adenohypophysis: Comprised of Pars distalis (anterior pituitary) and Pars intermedia.": "concept",
+"Neurohypophysis (Pars nervosa): Stores and releases hormones actually synthesized in the hypothalamus.": "neuron",
+"Growth Hormone (GH): Regulates body growth; over-secretion leads to gigantism, low secretion leads to dwarfism.": "web:https://commons.wikimedia.org/wiki/File:Endocrine_growth_regulation.svg",
+"Acromegaly: Adult GH excess causing severe disfigurement, especially of the face; hard to detect early.": "concept",
+"Prolactin (PRL): Regulates the growth of mammary glands and formation of milk within them.": "mammary",
+"Thyroid Stimulating Hormone (TSH): Stimulates the synthesis and secretion of thyroid hormones from thyroid.": "flow",
+"Adrenocorticotrophic Hormone (ACTH): Stimulates the adrenal cortex to secrete steroid glucocorticoids.": "flow",
+"Luteinizing Hormone (LH): Triggers ovulation of Graafian follicles and maintains the corpus luteum in females.": "menstrual",
+"Follicle Stimulating Hormone (FSH): Stimulates development of ovarian follicles (females) and regulates spermatogenesis (males).": "follicle",
+"LH in males: Stimulates the synthesis and secretion of androgens (testosterone) from the testis.": "gonadaxis",
+"Melanocyte Stimulating Hormone (MSH): Secreted by pars intermedia; regulates skin pigmentation via melanocytes.": "web:https://commons.wikimedia.org/wiki/File:%CE%91-melanocyte-stimulating_hormone.svg",
+"Oxytocin: Stimulates smooth muscle contraction, particularly vigorous uterine contractions during childbirth (fetal ejection).": "concept",
+"Oxytocin Milk Action: Stimulates the ejection of milk from the mammary glands after birth.": "mammary",
+"Vasopressin (ADH): Increases water/electrolyte resorption in distal renal tubules, reducing water loss (diuresis).": "nephron",
+"Diabetes Insipidus: Deficiency of ADH/Vasopressin leading to excessive water loss and dehydration.": "gfr",
+"Axonal transport: Oxytocin and Vasopressin are transported axonally from hypothalamic neurons to posterior pituitary.": "neuron",
+"In humans, the pars intermedia is almost entirely merged with the pars distalis.": "concept",
+"Pineal Gland: Located on the dorsal side of the forebrain.": "brain",
+"Melatonin: Secreted by pineal; regulates 24-hour diurnal rhythms like sleep-wake cycle and body temperature.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66626/index.cnxml",
+"Melatonin (secondary): Influences metabolism, pigmentation, menstrual cycle, and the body's defense capability.": "web:https://commons.wikimedia.org/wiki/File:Circadian_rhythm.svg",
+"Thyroid Anatomy: Two lobes on either side of the trachea, interconnected by the isthmus.": "web:https://commons.wikimedia.org/wiki/File:Anterior_thyroid.jpg",
+"Thyroid Follicles: Composed of follicular cells enclosing a cavity, surrounded by stromal tissue.": "web:https://commons.wikimedia.org/wiki/File:Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg",
+"Iodothyronines: T4 (tetraiodothyronine/thyroxine) and T3 (triiodothyronine) synthesized by follicular cells.": "web:https://commons.wikimedia.org/wiki/File:Thyroxine2.svg",
+"Iodine requirement: Essential for maintaining a normal rate of hormone synthesis in the thyroid.": "concept",
+"Goitre: Enlargement of the thyroid gland caused by iodine deficiency (hypothyroidism).": "web:https://commons.wikimedia.org/wiki/File:Struma_001.jpg",
+"Cretinism: Hypothyroidism during pregnancy; causes stunted growth, mental retardation, and abnormal skin.": "concept",
+"Exophthalmic Goitre (Grave’s Disease): Hyperthyroidism; causes protruded eyeballs, high BMR, and weight loss.": "web:https://commons.wikimedia.org/wiki/File:Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+"Basal Metabolic Rate (BMR): Thyroid hormones play a primary role in its regulation.": "concept",
+"Erythropoiesis: Thyroid hormones support the process of red blood cell formation.": "concept",
+"Thyroid Metabolism: Regulates the metabolism of carbohydrates, proteins, and fats.": "web:https://commons.wikimedia.org/wiki/File:Thyroid_system.svg",
+"Water-Electrolyte Balance: Influenced significantly by the Action of thyroid hormones.": "concept",
+"Thyrocalcitonin (TCT): A thyroid protein hormone; lowers blood calcium levels (hypocalcemic).": "graph",
+"Thyroid Hormone Synthesis: Follicular cells produce T3 and T4 and store them in the cavity.": "web:https://commons.wikimedia.org/wiki/File:Thyroid_hormone_synthesis.svg",
+"Parathyroid Gland: Four glands located on the back side of the thyroid gland.": "web:https://commons.wikimedia.org/wiki/File:Illu_thyroid_parathyroid.jpg",
+"Parathyroid Hormone (PTH): Peptide hormone that increases blood calcium levels (hypercalcemic).": "concept",
+"PTH Mechanism: Stimulates bone resorption (dissolution) and Ca2+ reabsorption in renal tubules.": "nephron",
+"Calcium balance: PTH and TCT act antagonistically to maintain blood calcium homeostasis.": "concept",
+"Thymus Gland: Lobular structure between lungs, behind sternum, on the ventral side of aorta.": "web:https://commons.wikimedia.org/wiki/File:Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg",
+"Thymosins: Peptide hormones secreted by thymus; essential for the development of immune system.": "concept",
+"T-lymphocyte differentiation: Thymosins facilitate cell-mediated immunity through T-cell maturation.": "bcell",
+"Thymus degeneration: Shrinks in old people, leading to decreased thymosins and weakened immunity.": "concept",
+"Adrenal Gland: One pair, located at the anterior part of each kidney.": "kidney",
+"Adrenal Medulla: Central part of the gland; secretes Adrenaline (Epinephrine) and Noradrenaline (Norepinephrine).": "web:https://commons.wikimedia.org/wiki/File:Adrenal_gland_hariadhi.svg",
+"Catecholamines: Collective name for Adrenaline and Noradrenaline.": "concept",
+"Emergency Hormones: Catecholamines trigger 'fight or flight' responses (alertness, pupil dilation, piloerection).": "concept",
+"Catecholamine heart action: Increases heart rate, strength of heart contraction, and respiration rate.": "ecg",
+"Catecholamine metabolic action: Stimulates glycogenolysis, increasing blood glucose, and breaks down lipids/proteins.": "flow",
+"Adrenal Cortex: Outer part; divided into Zona reticularis (inner), fasciculata (middle), glomerulosa (outer).": "web:https://commons.wikimedia.org/wiki/File:Adrenal_Steroids_Pathways_-_edited.svg",
+"Glucocorticoids: Adrenal cortex hormones (e.g., Cortisol) involved in carbohydrate metabolism.": "concept",
+"Mineralocorticoids: Adrenal cortex hormones (e.g., Aldosterone) regulating water and electrolyte balance.": "raas",
+"Cortisol: Stimulates gluconeogenesis, lipolysis, proteolysis; inhibits cellular uptake of amino acids.": "concept",
+"Cortisol (other): Produces anti-inflammatory reactions, suppresses immune response, and stimulates RBC production.": "concept",
+"Aldosterone: Acts on renal tubules to reabsorb Na+/water and excrete K+/phosphate ions.": "raas",
+"Addison's Disease: Deficiency of adrenal cortex hormones altering carbohydrate metabolism; causes acute weakness.": "web:https://commons.wikimedia.org/wiki/File:ACTH_Negative_Feedback.svg",
+"Pancreas Islets: 1-2 million Islets of Langerhans (endocrine part) representing 1-2% of pancreatic tissue.": "web:https://commons.wikimedia.org/wiki/File:Endocrine_Pancreas_%28NIH_BioArt_701%29.svg",
+"Alpha cells (α): Islet cells that secrete the hyperglycemic hormone Glucagon.": "concept",
+"Beta cells (β): Islet cells that secrete the hypoglycemic hormone Insulin.": "insulin",
+"Glucagon: Acts on hepatocytes to stimulate glycogenolysis and gluconeogenesis, raising blood glucose.": "flow",
+"Insulin: Enhances cellular glucose uptake (hepatocytes/adipocytes) and stimulates glycogenesis (glucose to glycogen).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66471/index.cnxml",
+"Diabetes Mellitus: Prolonged hyperglycemia leading to glucose loss in urine and ketone body formation.": "gfr",
+"Leydig Cells: Interstitial cells in testis; secrete androgens (mostly testosterone) under LH stimulation.": "semtubule",
+"Androgen effects: Regulate male accessory organs, muscle growth, libido, and male secondary characteristics.": "concept",
+"Androgen & FSH: Collaboratively regulate spermatogenesis in the seminiferous tubules.": "semtubule",
+"Estrogen: Secreted by growing ovarian follicles; regulates female secondary sex characteristics and behavior.": "follicle",
+"Progesterone: Secreted by corpus luteum; supports pregnancy and stimulates mammary milk secretion.": "mammary",
+"Atrial Natriuretic Factor (ANF): Secreted by heart's atrial wall; dilates vessels to decrease blood pressure.": "heart",
+"Erythropoietin: A peptide hormone from renal juxtaglomerular (JG) cells; stimulates RBC formation.": "kidney",
+"Gastrin: Gastrointestinal hormone stimulating HCl and pepsinogen secretion from gastric glands.": "concept",
+"Secretin: Stimulates the exocrine pancreas to secrete water and bicarbonate ions.": "concept",
+"Cholecystokinin (CCK): Stimulates secretion of pancreatic enzymes and bile juice from the gallbladder.": "web:https://commons.wikimedia.org/wiki/File:Effects_of_CCK_on_the_gastrointestinal_tract.svg",
+"Gastric Inhibitory Peptide (GIP): Inhibits gastric secretion and slows down gastric motility.": "concept",
+"Hormone Receptors: Specific proteins in target tissues; can be membrane-bound or intracellular (nuclear).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66628/index.cnxml",
+"Hormone-Receptor Complex: Formed when a hormone binds its specific receptor, triggering biochemical changes.": "concept",
+"Chemical Classes: (1) Peptides/Proteins, (2) Steroids, (3) Iodothyronines, (4) Amino-acid derivatives.": "tree",
+"Peptide examples: Insulin, glucagon, pituitary/hypothalamic hormones. Steroid examples: Cortisol, Testosterone, Estrogen.": "concept",
+"Amino-Acid Derivative: Epinephrine; Iodothyronines: Thyroid hormones (T3/T4).": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66626/index.cnxml",
+"Membrane-bound receptor mechanism: Hormones (peptides) generate second messengers (cAMP, IP3, Ca++) inside.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66628/index.cnxml",
+"Intracellular receptor mechanism: Steroids/iodothyronines enter cells to regulate gene expression or chromosome function.": "web:https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"Target tissue specificity: Each receptor is specific to only one hormone, ensuring precise coordination.": "concept"
+},
+"sp_tried": {
+"Endocrine glands are ductless; they release hormones directly into the fluid bathing the gland (blood).": "ccb673b694",
+"Classical hormone definition: Chemicals produced by endocrine glands, released into blood, acting on distant target organs.": "ccb673b694",
+"Modern hormone definition: Non-nutrient chemicals acting as intercellular messengers, produced in trace amounts.": "ccb673b694",
+"Invertebrates possess simple endocrine systems with few hormones, whereas vertebrates have many coordinating chemicals.": "ccb673b694",
+"The system includes organized endocrine glands and diffused hormone-producing tissues/cells in various organs.": "ccb673b694",
+"Inhibiting hormones: Hypothalamic secretions (e.g., somatostatin) that inhibit the release of pituitary hormones.": "ccb673b694",
+"Pituitary anatomy: Divided into Adenohypophysis (anterior/middle) and Neurohypophysis (posterior).": "ccb673b694",
+"Adenohypophysis: Comprised of Pars distalis (anterior pituitary) and Pars intermedia.": "ccb673b694",
+"Growth Hormone (GH): Regulates body growth; over-secretion leads to gigantism, low secretion leads to dwarfism.": "ccb673b694",
+"Acromegaly: Adult GH excess causing severe disfigurement, especially of the face; hard to detect early.": "ccb673b694",
+"Melanocyte Stimulating Hormone (MSH): Secreted by pars intermedia; regulates skin pigmentation via melanocytes.": "ccb673b694",
+"Oxytocin: Stimulates smooth muscle contraction, particularly vigorous uterine contractions during childbirth (fetal ejection).": "ccb673b694",
+"In humans, the pars intermedia is almost entirely merged with the pars distalis.": "ccb673b694",
+"Melatonin (secondary): Influences metabolism, pigmentation, menstrual cycle, and the body's defense capability.": "ccb673b694",
+"Thyroid Anatomy: Two lobes on either side of the trachea, interconnected by the isthmus.": "ccb673b694",
+"Thyroid Follicles: Composed of follicular cells enclosing a cavity, surrounded by stromal tissue.": "ccb673b694",
+"Iodothyronines: T4 (tetraiodothyronine/thyroxine) and T3 (triiodothyronine) synthesized by follicular cells.": "ccb673b694",
+"Iodine requirement: Essential for maintaining a normal rate of hormone synthesis in the thyroid.": "ccb673b694",
+"Goitre: Enlargement of the thyroid gland caused by iodine deficiency (hypothyroidism).": "ccb673b694",
+"Cretinism: Hypothyroidism during pregnancy; causes stunted growth, mental retardation, and abnormal skin.": "ccb673b694",
+"Exophthalmic Goitre (Grave’s Disease): Hyperthyroidism; causes protruded eyeballs, high BMR, and weight loss.": "ccb673b694",
+"Basal Metabolic Rate (BMR): Thyroid hormones play a primary role in its regulation.": "ccb673b694",
+"Erythropoiesis: Thyroid hormones support the process of red blood cell formation.": "ccb673b694",
+"Thyroid Metabolism: Regulates the metabolism of carbohydrates, proteins, and fats.": "ccb673b694",
+"Water-Electrolyte Balance: Influenced significantly by the Action of thyroid hormones.": "ccb673b694",
+"Thyroid Hormone Synthesis: Follicular cells produce T3 and T4 and store them in the cavity.": "ccb673b694",
+"Parathyroid Gland: Four glands located on the back side of the thyroid gland.": "ccb673b694",
+"Parathyroid Hormone (PTH): Peptide hormone that increases blood calcium levels (hypercalcemic).": "ccb673b694",
+"Calcium balance: PTH and TCT act antagonistically to maintain blood calcium homeostasis.": "ccb673b694",
+"Thymus Gland: Lobular structure between lungs, behind sternum, on the ventral side of aorta.": "ccb673b694",
+"Thymosins: Peptide hormones secreted by thymus; essential for the development of immune system.": "ccb673b694",
+"Thymus degeneration: Shrinks in old people, leading to decreased thymosins and weakened immunity.": "ccb673b694",
+"Adrenal Medulla: Central part of the gland; secretes Adrenaline (Epinephrine) and Noradrenaline (Norepinephrine).": "ccb673b694",
+"Catecholamines: Collective name for Adrenaline and Noradrenaline.": "ccb673b694",
+"Emergency Hormones: Catecholamines trigger 'fight or flight' responses (alertness, pupil dilation, piloerection).": "ccb673b694",
+"Glucocorticoids: Adrenal cortex hormones (e.g., Cortisol) involved in carbohydrate metabolism.": "ccb673b694",
+"Cortisol: Stimulates gluconeogenesis, lipolysis, proteolysis; inhibits cellular uptake of amino acids.": "ccb673b694",
+"Cortisol (other): Produces anti-inflammatory reactions, suppresses immune response, and stimulates RBC production.": "ccb673b694",
+"Addison's Disease: Deficiency of adrenal cortex hormones altering carbohydrate metabolism; causes acute weakness.": "ccb673b694",
+"Pancreas Islets: 1-2 million Islets of Langerhans (endocrine part) representing 1-2% of pancreatic tissue.": "ccb673b694",
+"Alpha cells (α): Islet cells that secrete the hyperglycemic hormone Glucagon.": "ccb673b694",
+"Androgen effects: Regulate male accessory organs, muscle growth, libido, and male secondary characteristics.": "ccb673b694",
+"Gastrin: Gastrointestinal hormone stimulating HCl and pepsinogen secretion from gastric glands.": "ccb673b694",
+"Secretin: Stimulates the exocrine pancreas to secrete water and bicarbonate ions.": "ccb673b694",
+"Cholecystokinin (CCK): Stimulates secretion of pancreatic enzymes and bile juice from the gallbladder.": "ccb673b694",
+"Gastric Inhibitory Peptide (GIP): Inhibits gastric secretion and slows down gastric motility.": "ccb673b694",
+"Hormone Receptors: Specific proteins in target tissues; can be membrane-bound or intracellular (nuclear).": "ccb673b694",
+"Hormone-Receptor Complex: Formed when a hormone binds its specific receptor, triggering biochemical changes.": "ccb673b694",
+"Peptide examples: Insulin, glucagon, pituitary/hypothalamic hormones. Steroid examples: Cortisol, Testosterone, Estrogen.": "ccb673b694",
+"Amino-Acid Derivative: Epinephrine; Iodothyronines: Thyroid hormones (T3/T4).": "ccb673b694",
+"Target tissue specificity: Each receptor is specific to only one hormone, ensuring precise coordination.": "ccb673b694"
+},
+"famkey": "ccb673b694",
+"web": {
+"Endocrine glands are ductless; they release hormones directly into the fluid bathing the gland (blood).": null,
+"Classical hormone definition: Chemicals produced by endocrine glands, released into blood, acting on distant target organs.": null,
+"Modern hormone definition: Non-nutrient chemicals acting as intercellular messengers, produced in trace amounts.": null,
+"Invertebrates possess simple endocrine systems with few hormones, whereas vertebrates have many coordinating chemicals.": null,
+"The system includes organized endocrine glands and diffused hormone-producing tissues/cells in various organs.": null,
+"Anterior pituitary regulation: Hypothalamic hormones reach it through a special portal circulatory system.": null,
+"Pituitary anatomy: Divided into Adenohypophysis (anterior/middle) and Neurohypophysis (posterior).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg",
+"licence": "CC BY 3.0",
+"author": "OpenStax College",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/1806_The_Hypothalamus-Pituitary_Complex.jpg/330px-1806_The_Hypothalamus-Pituitary_Complex.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/1/1c/1806_The_Hypothalamus-Pituitary_Complex.jpg",
+"title": "Pituitary gland: 1806_The_Hypothalamus-Pituitary_Complex.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Growth Hormone (GH): Regulates body growth; over-secretion leads to gigantism, low secretion leads to dwarfism.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Endocrine_growth_regulation.svg",
+"licence": "Public domain",
+"author": "Mikael Häggström . When using this image in external works, it may be cited as: ",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Endocrine_growth_regulation.svg/330px-Endocrine_growth_regulation.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Endocrine_growth_regulation.svg/960px-Endocrine_growth_regulation.svg.png",
+"title": "Growth hormone: Endocrine_growth_regulation.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Melanocyte Stimulating Hormone (MSH): Secreted by pars intermedia; regulates skin pigmentation via melanocytes.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:%CE%91-melanocyte-stimulating_hormone.svg",
+"licence": "Public domain",
+"author": "Innerstream",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%CE%91-melanocyte-stimulating_hormone.svg/330px-%CE%91-melanocyte-stimulating_hormone.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%CE%91-melanocyte-stimulating_hormone.svg/960px-%CE%91-melanocyte-stimulating_hormone.svg.png",
+"title": "Α-melanocyte-stimulating_hormone.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.4
+},
+"Oxytocin: Stimulates smooth muscle contraction, particularly vigorous uterine contractions during childbirth (fetal ejection).": null,
+"Melatonin: Secreted by pineal; regulates 24-hour diurnal rhythms like sleep-wake cycle and body temperature.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66626/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_01_02ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_01_02ab.jpg",
+"title": "Types of Hormones. (a) The hormone epinephrine, which triggers the fight-or-flight response, is derived from the amino acid tyrosine. (b) The hormone melatonin,",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Melatonin (secondary): Influences metabolism, pigmentation, menstrual cycle, and the body's defense capability.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Circadian_rhythm.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Srruhh",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Circadian_rhythm.svg/330px-Circadian_rhythm.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Circadian_rhythm.svg/960px-Circadian_rhythm.svg.png",
+"title": "Melatonin: Circadian_rhythm.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Thyroid Anatomy: Two lobes on either side of the trachea, interconnected by the isthmus.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Anterior_thyroid.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "CFCF",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Anterior_thyroid.jpg/330px-Anterior_thyroid.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Anterior_thyroid.jpg",
+"title": "Thyroid: Anterior_thyroid.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Thyroid Follicles: Composed of follicular cells enclosing a cavity, surrounded by stromal tissue.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg",
+"licence": "CC0",
+"author": "Mikael Häggström , M.D. Author info - Reusing images - Conflicts of interest: No",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg/330px-Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg",
+"title": "Histopathology_of_diffuse_thyroid_hyperplasia_with_variably_sized_follicles.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Iodothyronines: T4 (tetraiodothyronine/thyroxine) and T3 (triiodothyronine) synthesized by follicular cells.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Thyroxine2.svg",
+"licence": "CC0",
+"author": "Boghog",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Thyroxine2.svg/330px-Thyroxine2.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Thyroxine2.svg/960px-Thyroxine2.svg.png",
+"title": "Thyroxine: Thyroxine2.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Iodine requirement: Essential for maintaining a normal rate of hormone synthesis in the thyroid.": null,
+"Goitre: Enlargement of the thyroid gland caused by iodine deficiency (hypothyroidism).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Struma_001.jpg",
+"licence": "CC BY-SA 3.0",
+"author": "Drahreg01",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Struma_001.jpg/330px-Struma_001.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Struma_001.jpg",
+"title": "Goitre: Struma_001.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.4
+},
+"Exophthalmic Goitre (Grave’s Disease): Hyperthyroidism; causes protruded eyeballs, high BMR, and weight loss.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+"licence": "CC BY 3.0",
+"author": "Jonathan Trobe, M.D. - University of Michigan Kellogg Eye Center",
+"small": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+"title": "Graves' disease: Proptosis_and_lid_retraction_from_Graves'_Disease.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Basal Metabolic Rate (BMR): Thyroid hormones play a primary role in its regulation.": null,
+"Erythropoiesis: Thyroid hormones support the process of red blood cell formation.": null,
+"Thyroid Metabolism: Regulates the metabolism of carbohydrates, proteins, and fats.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Thyroid_system.svg",
+"licence": "Public domain",
+"author": "Mikael Häggström",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Thyroid_system.svg/330px-Thyroid_system.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Thyroid_system.svg/960px-Thyroid_system.svg.png",
+"title": "Thyroid-stimulating hormone: Thyroid_system.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Thyroid Hormone Synthesis: Follicular cells produce T3 and T4 and store them in the cavity.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Thyroid_hormone_synthesis.svg",
+"licence": "CC0",
+"author": "Mikael Häggström",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thyroid_hormone_synthesis.svg/330px-Thyroid_hormone_synthesis.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thyroid_hormone_synthesis.svg/960px-Thyroid_hormone_synthesis.svg.png",
+"title": "Thyroid_hormone_synthesis.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Parathyroid Gland: Four glands located on the back side of the thyroid gland.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Illu_thyroid_parathyroid.jpg",
+"licence": "Public domain",
+"author": "CFCF",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Illu_thyroid_parathyroid.jpg/330px-Illu_thyroid_parathyroid.jpg",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Illu_thyroid_parathyroid.jpg",
+"title": "Parathyroid gland: Illu_thyroid_parathyroid.jpg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Thymus Gland: Lobular structure between lungs, behind sternum, on the ventral side of aorta.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg",
+"licence": "CC BY-SA 4.0",
+"author": "喵叫授",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg/330px-Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg/960px-Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg.png",
+"title": "Diagram_showing_the_position_of_the_thymus_gland_CRUK_362_zh.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Thymosins: Peptide hormones secreted by thymus; essential for the development of immune system.": null,
+"Thymus degeneration: Shrinks in old people, leading to decreased thymosins and weakened immunity.": null,
+"Adrenal Medulla: Central part of the gland; secretes Adrenaline (Epinephrine) and Noradrenaline (Norepinephrine).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Adrenal_gland_hariadhi.svg",
+"licence": "CC BY-SA 4.0",
+"author": "Hariadhi",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Adrenal_gland_hariadhi.svg/330px-Adrenal_gland_hariadhi.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Adrenal_gland_hariadhi.svg/960px-Adrenal_gland_hariadhi.svg.png",
+"title": "Adrenal medulla: Adrenal_gland_hariadhi.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Adrenal Cortex: Outer part; divided into Zona reticularis (inner), fasciculata (middle), glomerulosa (outer).": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Adrenal_Steroids_Pathways_-_edited.svg",
+"licence": "CC BY-SA 3.0",
+"author": "Matthew Colo",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Adrenal_Steroids_Pathways_-_edited.svg/330px-Adrenal_Steroids_Pathways_-_edited.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Adrenal_Steroids_Pathways_-_edited.svg/960px-Adrenal_Steroids_Pathways_-_edited.svg.png",
+"title": "Adrenal cortex: Adrenal_Steroids_Pathways_-_edited.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Glucocorticoids: Adrenal cortex hormones (e.g., Cortisol) involved in carbohydrate metabolism.": null,
+"Cortisol: Stimulates gluconeogenesis, lipolysis, proteolysis; inhibits cellular uptake of amino acids.": null,
+"Cortisol (other): Produces anti-inflammatory reactions, suppresses immune response, and stimulates RBC production.": null,
+"Addison's Disease: Deficiency of adrenal cortex hormones altering carbohydrate metabolism; causes acute weakness.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:ACTH_Negative_Feedback.svg",
+"licence": "CC BY 3.0",
+"author": "DRosenbach",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/ACTH_Negative_Feedback.svg/330px-ACTH_Negative_Feedback.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/ACTH_Negative_Feedback.svg/960px-ACTH_Negative_Feedback.svg.png",
+"title": "Addison's disease: ACTH_Negative_Feedback.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Pancreas Islets: 1-2 million Islets of Langerhans (endocrine part) representing 1-2% of pancreatic tissue.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Endocrine_Pancreas_%28NIH_BioArt_701%29.svg",
+"licence": "CC BY 4.0",
+"author": "Courtesy of the Human Reference Atlas Rachel Bajema",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Endocrine_Pancreas_%28NIH_BioArt_701%29.svg/330px-Endocrine_Pancreas_%28NIH_BioArt_701%29.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Endocrine_Pancreas_%28NIH_BioArt_701%29.svg/960px-Endocrine_Pancreas_%28NIH_BioArt_701%29.svg.png",
+"title": "Endocrine_Pancreas_(NIH_BioArt_701).svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.2
+},
+"Alpha cells (α): Islet cells that secrete the hyperglycemic hormone Glucagon.": null,
+"Glucagon: Acts on hepatocytes to stimulate glycogenolysis and gluconeogenesis, raising blood glucose.": null,
+"Insulin: Enhances cellular glucose uptake (hepatocytes/adipocytes) and stimulates glycogenesis (glucose to glycogen).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66471/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_07_07_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_07_07_01.png",
+"title": "Regulation of Cellular Respiration. GLUT4 is a glucose transporter that is stored in vesicles. A cascade of events that occurs upon insulin binding to a recepto",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Androgen effects: Regulate male accessory organs, muscle growth, libido, and male secondary characteristics.": null,
+"Gastrin: Gastrointestinal hormone stimulating HCl and pepsinogen secretion from gastric glands.": null,
+"Cholecystokinin (CCK): Stimulates secretion of pancreatic enzymes and bile juice from the gallbladder.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Effects_of_CCK_on_the_gastrointestinal_tract.svg",
+"licence": "CC BY-SA 4.0",
+"author": "McortNGHH",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Effects_of_CCK_on_the_gastrointestinal_tract.svg/330px-Effects_of_CCK_on_the_gastrointestinal_tract.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Effects_of_CCK_on_the_gastrointestinal_tract.svg/960px-Effects_of_CCK_on_the_gastrointestinal_tract.svg.png",
+"title": "Effects_of_CCK_on_the_gastrointestinal_tract.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Hormone Receptors: Specific proteins in target tissues; can be membrane-bound or intracellular (nuclear).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66628/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_02_01.png",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_02_01.png",
+"title": "How Hormones Work. An intracellular nuclear receptor (NR) is located in the cytoplasm bound to a heat shock protein (HSP). Upon hormone binding, the receptor di",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"Chemical Classes: (1) Peptides/Proteins, (2) Steroids, (3) Iodothyronines, (4) Amino-acid derivatives.": null,
+"Amino-Acid Derivative: Epinephrine; Iodothyronines: Thyroid hormones (T3/T4).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66626/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_01_02ab.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_01_02ab.jpg",
+"title": "Types of Hormones. (a) The hormone epinephrine, which triggers the fight-or-flight response, is derived from the amino acid tyrosine. (b) The hormone melatonin,",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Membrane-bound receptor mechanism: Hormones (peptides) generate second messengers (cAMP, IP3, Ca++) inside.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66628/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_02_02.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_37_02_02.jpg",
+"title": "How Hormones Work. The amino acid-derived hormones epinephrine and norepinephrine bind to beta-adrenergic receptors on the plasma membrane of cells. Hormone bin",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Intracellular receptor mechanism: Steroids/iodothyronines enter cells to regulate gene expression or chromosome function.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66378/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Biology 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_03.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-biology-bundle/main/media/Figure_09_01_03.jpg",
+"title": "Signaling Molecules and Cellular Receptors. Hydrophobic signaling molecules typically diffuse across the plasma membrane and interact with intracellular recepto",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+}
+},
+"text_fallback": {
+"Melatonin: Secreted by pineal; regulates 24-hour diurnal rhythms like sleep-wake cycle and body temperature.": {
+"family": "cycle",
+"steps": [
+"Pineal gland secretes melatonin",
+"Induction of sleep and low body temp",
+"Light exposure during day",
+"Suppression of melatonin secretion"
+],
+"caption": "Melatonin and the 24-hour diurnal sleep-wake cycle"
+},
+"Adrenal Cortex: Outer part; divided into Zona reticularis (inner), fasciculata (middle), glomerulosa (outer).": {
+"family": "tree",
+"root": "Adrenal Cortex",
+"children": [
+{
+"label": "Zona glomerulosa (outer layer)"
+},
+{
+"label": "Zona fasciculata (middle layer)"
+},
+{
+"label": "Zona reticularis (inner layer)"
+}
+],
+"caption": "Histological layers of the Adrenal Cortex"
+},
+"Insulin: Enhances cellular glucose uptake (hepatocytes/adipocytes) and stimulates glycogenesis (glucose to glycogen).": {
+"family": "flow",
+"steps": [
+"Insulin binds to membrane receptors",
+"Enhanced glucose uptake by hepatocytes",
+"Stimulation of glycogenesis",
+"Blood glucose levels decrease"
+],
+"caption": "Insulin-mediated glucose uptake and glycogenesis"
+},
+"Membrane-bound receptor mechanism: Hormones (peptides) generate second messengers (cAMP, IP3, Ca++) inside.": {
+"family": "flow",
+"steps": [
+"Hormone binds to membrane receptor",
+"Generation of second messenger (cAMP/IP3)",
+"Biochemical response cascade",
+"Physiological response (e.g., ovarian growth)"
+],
+"caption": "Mechanism of action for membrane-bound receptors"
+},
+"Intracellular receptor mechanism: Steroids/iodothyronines enter cells to regulate gene expression or chromosome function.": {
+"family": "flow",
+"steps": [
+"Hormone diffuses through cell membrane",
+"Binding to intracellular receptor in nucleus",
+"Interaction of H-R complex with chromosome",
+"Regulation of gene expression and protein synthesis"
+],
+"caption": "Mechanism of action for intracellular receptors"
+}
+}
+}

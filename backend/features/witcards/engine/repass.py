@@ -107,6 +107,8 @@ def main(chapter: str, cap: float):
 
 
 if __name__ == "__main__":
+    from .supervised import require
+    require("repass")  # root (iteration 96): lanes run only under the watchdog
     ap = argparse.ArgumentParser()
     ap.add_argument("chapter")
     ap.add_argument("--cap", type=float, default=3.5)

@@ -1,0 +1,955 @@
+{
+"specs": {
+"Saturated hydrocarbons with open chains are alkanes; closed chains are termed cycloalkanes.": {
+"family": "skeletal",
+"smiles": "C1CCCCC1",
+"name": "Cyclohexane: A representative cycloalkane"
+},
+"Pentane (C5H12) has three chain isomers: n-pentane, isopentane (2-methylbutane), and neopentane (2,2-dimethylpropane).": {
+"family": "skeletal",
+"smiles": "CC(C)(C)C",
+"name": "Neopentane (2,2-dimethylpropane)"
+},
+"Primary (1°) carbon is attached to zero or one carbon; terminal carbons are always primary.": {
+"family": "skeletal",
+"smiles": "CC",
+"name": "Ethane: Both carbons are primary (1°)"
+},
+"Secondary (2°) and tertiary (3°) carbons are attached to two and three carbon atoms respectively.": {
+"family": "skeletal",
+"smiles": "CCC(C)C",
+"name": "Isopentane: Contains 1°, 2°, and 3° carbons"
+},
+"Quaternary (4°) or neo carbon atoms are attached to four other carbon atoms.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)C",
+"name": "Neopentane: Contains a quaternary (4°) carbon"
+},
+"The number of isomers increases drastically with carbon count: C6H14 has five, C10H22 has 75.": {
+"family": "graph",
+"x": {
+"label": "Carbon Count (n)",
+"min": 4,
+"max": 12
+},
+"y": {
+"label": "Number of Isomers",
+"min": 0,
+"max": 80
+},
+"points": [
+{
+"x": 6,
+"y": 5,
+"label": "C6H14 (5)"
+},
+{
+"x": 10,
+"y": 75,
+"label": "C10H22 (75)"
+}
+]
+},
+"Alkyl groups (CnH2n+1) form by removing one hydrogen atom from an alkane molecule.": {
+"family": "skeletal",
+"smiles": "C",
+"name": "Methyl group (CH3-) derived from methane"
+},
+"IUPAC nomenclature requires identifying the longest continuous carbon chain containing the maximum substituents.": {
+"family": "skeletal",
+"smiles": "CCCC(C)C",
+"name": "2-methylpentane: Identifying the longest chain"
+},
+"Number the principal chain from the end that gives lower locants to the substituents.": {
+"family": "skeletal",
+"smiles": "CCCC(C)C",
+"name": "2-methylpentane: Numbered from the right end"
+},
+"If different alkyl groups are at equivalent positions, number based on alphabetical order.": {
+"family": "skeletal",
+"smiles": "CCC(CC)C(C)CCC",
+"name": "3-ethyl-4-methylheptane: Alphabetical numbering"
+},
+"Conformations are spatial arrangements of atoms resulting from free rotation around C-C single bonds.": {
+"family": "newman",
+"phi": 60
+},
+"Newman projections view the C-C bond head-on; Sawhorse projections view it from an oblique angle.": {
+"family": "newman",
+"phi": 60
+},
+"Eclipsed conformation has hydrogens on adjacent carbons as close as possible, causing maximum repulsion.": {
+"family": "newman",
+"phi": 0
+},
+"Staggered conformation has hydrogens as far apart as possible, minimizing torsional strain.": {
+"family": "newman",
+"phi": 60
+},
+"The energy difference between staggered and eclipsed ethane is roughly 12.5 kJ/mol.": {
+"family": "newman",
+"phi": 0
+},
+"Staggered is more stable than eclipsed because it lacks torsional strain from electron cloud repulsion.": {
+"family": "newman",
+"phi": 60
+},
+"Double bonds consist of one strong sigma bond and one weak pi bond.": {
+"family": "sigmapi",
+"molecule": "C2H4"
+},
+"Sigma bonds involve head-on overlap of sp2 orbitals; pi bonds involve lateral p-orbital overlap.": {
+"family": "sigmapi",
+"molecule": "C2H4"
+},
+"The pi bond provides a source of loosely held mobile electrons, attracting electrophilic reagents.": {
+"family": "sigmapi",
+"molecule": "C2H4"
+},
+"Cis-isomer: Identical groups are on the same side of the double bond axis.": {
+"family": "skeletal",
+"smiles": "C/C=C\\C",
+"name": "cis-But-2-ene: Groups on the same side"
+},
+"Trans-isomer: Identical groups are on opposite sides of the double bond axis.": {
+"family": "skeletal",
+"smiles": "C/C=C/C",
+"name": "trans-But-2-ene: Groups on opposite sides"
+},
+"Cis-isomers of polar alkenes generally have higher dipole moments than their trans-isomers.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 70,
+"mag": 1.9,
+"label": "mu"
+},
+{
+"deg": 110,
+"mag": 1.9,
+"label": "mu"
+}
+],
+"resultant": "R"
+},
+"Trans-isomers are usually more stable and have higher melting points due to better crystal packing.": {
+"family": "graph",
+"x": {
+"label": "Isomer",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 100,
+"max": 200
+},
+"bars": [
+{
+"x": 1,
+"y": 134,
+"label": "cis-But-2-ene"
+},
+{
+"x": 2,
+"y": 167,
+"label": "trans-But-2-ene"
+}
+]
+},
+"Alkenes are prepared from alkynes by partial reduction with Lindlar’s catalyst or sodium/liquid ammonia.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"[H][H]"
+],
+"products": [
+"C=C"
+],
+"conditions": "Lindlar catalyst",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Dehydration of alcohols with concentrated sulfuric acid at high temperatures produces alkenes.": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"C=C"
+],
+"conditions": "conc. H2SO4, 443K",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Dehydrohalogenation of alkyl halides with alcoholic KOH follows beta-elimination to yield alkenes.": {
+"family": "scheme",
+"reactants": [
+"CC(Br)C"
+],
+"products": [
+"CC=C"
+],
+"conditions": "alcoholic KOH",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Saytzeff’s rule: The more highly substituted alkene is the preferred product in elimination reactions.": {
+"family": "skeletal",
+"smiles": "CC=C(C)C",
+"name": "2-methylbut-2-ene: Preferred Saytzeff product"
+},
+"Markownikoff’s rule: In asymmetric addition, the electrophile adds to the carbon with more hydrogens.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"Br"
+],
+"products": [
+"CC(Br)C"
+],
+"conditions": "Markownikoff addition",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"IUPAC suffix 'yne' replaces 'ane'; numbering identifies the first triply bonded carbon.": {
+"family": "skeletal",
+"smiles": "C#CC",
+"name": "Prop-1-yne (propyne)"
+},
+"Ethyne is linear (180°) with sp hybridized carbons forming one sigma and two pi bonds.": {
+"family": "sigmapi",
+"molecule": "C2H2"
+},
+"C≡C bond length is 120 pm; bond enthalpy is 823 kJ/mol, the strongest hydrocarbon bond.": {
+"family": "sigmapi",
+"molecule": "C2H2"
+},
+"Pi electron clouds are cylindrically symmetrical around the internuclear axis of the triple bond.": {
+"family": "sigmapi",
+"molecule": "C2H2"
+},
+"Ethyne and propyne have no isomers; butyne has two position isomers (1-yne and 2-yne).": {
+"family": "skeletal",
+"smiles": "CC#CC",
+"name": "But-2-yne: A position isomer of but-1-yne"
+},
+"Vicinal dihalides undergo double dehydrohalogenation using alcoholic KOH and sodamide to form alkynes.": {
+"family": "scheme",
+"reactants": [
+"CC(Br)C(Br)"
+],
+"products": [
+"C#C"
+],
+"conditions": "1. alc. KOH, 2. NaNH2",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Physical properties follow alkane trends; they are weakly polar and lighter than water.": {
+"family": "graph",
+"x": {
+"label": "Carbon Count",
+"min": 1,
+"max": 6
+},
+"y": {
+"label": "Boiling Point (K)",
+"min": 150,
+"max": 350
+},
+"curves": [
+{
+"fn": "40*x + 100",
+"label": "BP trend"
+}
+]
+},
+"Benzenoids contain at least one benzene ring; non-benzenoids are aromatic without a benzene ring.": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "Benzene: A typical benzenoid aromatic"
+},
+"Benzene (C6H6) is a stable, cyclic molecule with alternating double and single bonds.": {
+"family": "skeletal",
+"smiles": "C1=CC=CC=C1",
+"name": "Benzene: Alternating double bonds"
+},
+"Kekulé proposed a hexagonal ring with oscillating double bonds to explain equivalent C-H bonds.": {
+"family": "skeletal",
+"smiles": "C1=CC=CC=C1",
+"name": "Kekulé structure of benzene"
+},
+"Benzene forms only one monosubstituted product, confirming all six hydrogens are identical.": {
+"family": "skeletal",
+"smiles": "c1ccccc1Cl",
+"name": "Chlorobenzene: Monosubstituted product"
+},
+"Disubstituted benzenes have three isomers: ortho (1,2), meta (1,3), and para (1,4).": {
+"family": "skeletal",
+"smiles": "c1ccc(Cl)c(Cl)c1",
+"name": "o-dichlorobenzene: A disubstituted isomer"
+},
+"Modern theory describes benzene as a resonance hybrid of two Kekulé structures.": {
+"family": "skeletal",
+"resonance": [
+"C1=CC=CC=C1",
+"C1C=CC=CC=1"
+]
+},
+"Resonance energy: Benzene is 152 kJ/mol more stable than hypothetical 1,3,5-cyclohexatriene.": {
+"family": "energy",
+"levels": [
+152,
+0
+],
+"names": [
+"1,3,5-cyclohexatriene",
+"Benzene"
+]
+},
+"Hückel’s Rule: Aromaticity requires a planar, cyclic, conjugated system with (4n + 2) pi electrons.": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "Benzene: 4n+2 (n=1) pi electrons"
+},
+"Benzene undergoes electrophilic substitution reactions like nitration, halogenation, and sulfonation.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"ClCl"
+],
+"products": [
+"c1ccccc1Cl"
+],
+"conditions": "FeCl3",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Nitration uses a mixture of concentrated nitric and sulfuric acids to introduce -NO2.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"O=[N+]([O-])O"
+],
+"products": [
+"c1ccccc1[N+](=O)[O-]"
+],
+"conditions": "conc. H2SO4",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous AlCl3.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"CCl"
+],
+"products": [
+"c1ccccc1C"
+],
+"conditions": "anh. AlCl3",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Friedel-Crafts acylation: Benzene reacts with an acyl halide using anhydrous AlCl3.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"CC(=O)Cl"
+],
+"products": [
+"c1ccccc1C(=O)C"
+],
+"conditions": "anh. AlCl3",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+]
+},
+"Substituents influence the reactivity and orientation (directive influence) of further substitutions.": {
+"family": "skeletal",
+"smiles": "c1ccccc1O",
+"name": "Phenol: Directive influence of -OH"
+},
+"Ortho/para-directing groups (e.g., -OH, -CH3) increase electron density at those positions.": {
+"family": "skeletal",
+"smiles": "c1ccccc1O",
+"name": "Phenol: Ortho/para-directing group"
+},
+"Meta-directing groups (e.g., -NO2, -CN) are electron-withdrawing and deactivate the ring.": {
+"family": "skeletal",
+"smiles": "c1ccccc1[N+](=O)[O-]",
+"name": "Nitrobenzene: Meta-directing group"
+},
+"Halogens are deactivating due to -I effect but ortho/para-directing due to +R effect.": {
+"family": "skeletal",
+"smiles": "c1ccccc1Cl",
+"name": "Chlorobenzene: Deactivating but o/p directing"
+},
+"Benzene and polynuclear hydrocarbons with fused rings are toxic and often carcinogenic.": {
+"family": "skeletal",
+"smiles": "c1ccc2ccccc2c1",
+"name": "Naphthalene: A polynuclear carcinogenic hydrocarbon"
+},
+"Alkanes are prepared by catalytic hydrogenation of alkenes/alkynes using platinum, palladium, or nickel.": {
+"family": "scheme",
+"reactants": [
+"C=C"
+],
+"products": [
+"CC"
+],
+"conditions": "H2, Pt/Pd/Ni",
+"arrows": []
+},
+"Alkyl halides reduce to alkanes using zinc and dilute hydrochloric acid.": {
+"family": "scheme",
+"reactants": [
+"CCCl"
+],
+"products": [
+"CC"
+],
+"conditions": "Zn, H+",
+"arrows": []
+},
+"Wurtz reaction: alkyl halides react with sodium in dry ether to form higher alkanes.": {
+"family": "scheme",
+"reactants": [
+"CCCl",
+"[Na]"
+],
+"products": [
+"CCCC"
+],
+"conditions": "dry ether",
+"arrows": []
+},
+"Alkenes are called olefins (oil-forming) because ethene reacts with chlorine to form oily liquids.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"ClCl"
+],
+"products": [
+"ClCCCl"
+],
+"conditions": "",
+"arrows": []
+},
+"IUPAC suffix 'ene' replaces 'ane'; numbering starts from the end nearest the double bond.": {
+"family": "skeletal",
+"smiles": "C=CCC",
+"name": "but-1-ene"
+},
+"Vicinal dihalides react with zinc dust to eliminate ZnX2 and form alkenes.": {
+"family": "scheme",
+"reactants": [
+"ClCCCl"
+],
+"products": [
+"C=C"
+],
+"conditions": "Zn dust",
+"arrows": []
+},
+"Terminal alkynes are acidic; they react with sodium metal or sodamide to form acetylides.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"[Na]"
+],
+"products": [
+"C#C[Na]"
+],
+"conditions": "",
+"arrows": []
+},
+"Aromatic hydrocarbons, or arenes, often have pleasant odors; most contain a benzene ring.": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "benzene"
+},
+"Ethane is derived from methane by replacing one hydrogen atom with a -CH3 group.": {
+"family": "scheme",
+"reactants": [
+"C"
+],
+"products": [
+"CC"
+],
+"conditions": "-H, +CH3",
+"caption": "Deriving ethane from methane by methyl group replacement"
+},
+"Halogenation of alkanes follows a free radical mechanism involving initiation, propagation, and termination steps.": {
+"family": "scheme",
+"reactants": [
+"ClCl"
+],
+"products": [
+"[Cl]",
+"[Cl]"
+],
+"conditions": "hν",
+"arrows": [
+[
+[
+0,
+0,
+1
+],
+[
+0,
+0
+]
+],
+[
+[
+0,
+0,
+1
+],
+[
+0,
+1
+]
+]
+],
+"caption": "Initiation: Homolytic cleavage of chlorine molecule"
+},
+"Ethyne (acetylene) is the first stable member, used in oxyacetylene flames for welding.": {
+"family": "skeletal",
+"smiles": "C#C",
+"name": "ethyne",
+"caption": "Chemical structure of ethyne (acetylene)"
+}
+},
+"report": {
+"template_planned": 79,
+"spec_written": 76,
+"code_ok": 71,
+"judged_ok": 63,
+"ideas": 92,
+"template_coverage_after": 0.685,
+"second_pass_added": 11
+},
+"why": {
+"Ethane is derived from methane by replacing one hydrogen atom with a -CH3 group.": "Only shows a line and label, missing derivation visual.",
+"Alkanes have H-C-H bond angles of 109.5 degrees and sp3 hybridized carbon atoms.": "Incorrect duplicate structure reused from tile #2.",
+"The C-C and C-H bond lengths in alkanes are 154 pm and 112 pm respectively.": "Shows ethane structure instead of bond lengths.",
+"Sigma bonds form by head-on overlapping of carbon sp3 hybrid orbitals and hydrogen 1s orbitals.": "Incorrect duplicate structure reused from tile #1.",
+"Higher alkanes exhibit structural isomerism; butane (C4H10) has two chain isomers: n-butane and isobutane.": "Shows pentane isomers instead of butane isomers.",
+"Alkanes are prepared by catalytic hydrogenation of alkenes/alkynes using platinum, palladium, or nickel.": "Alkene hydrogenation diagram is malformed and graphically incorrect.",
+"Alkyl halides reduce to alkanes using zinc and dilute hydrochloric acid.": "Incomplete alkyl halide structure missing the carbon chain.",
+"Wurtz reaction: alkyl halides react with sodium in dry ether to form higher alkanes.": "Incomplete alkyl halide and product structures missing carbon chains.",
+"Decarboxylation of sodium salts of carboxylic acids with soda-lime yields alkanes with fewer carbons.": "Formatting error in product formula showing separate sodium carbonate ions.",
+"C=C bond length (134 pm) is shorter than C-C bond length (154 pm).": "Does not show bond length comparison between C=C and C-C.",
+"C=C bond enthalpy (681 kJ/mol) is higher than C-C (348 kJ/mol) due to the double bond.": "Incorrect representation of bond enthalpy as a reaction potential energy profile.",
+"IUPAC suffix 'ene' replaces 'ane'; numbering starts from the end nearest the double bond.": "Does not illustrate IUPAC naming rules or numbering from the double bond.",
+"Alkenes with four or more carbons exhibit chain and position structural isomerism.": "Shows only one isomer, lacking the comparison for chain and position isomerism.",
+"But-1-ene and But-2-ene are position isomers; 2-methylprop-1-ene is a chain isomer of both.": "Shows only one structure (but-1-ene), missing position and chain isomer comparisons.",
+"Geometrical isomerism arises from restricted rotation around the carbon-carbon double bond.": "Shows a single isomer instead of demonstrating restricted rotation or geometrical pairs.",
+"Terminal alkynes are acidic; they react with sodium metal or sodamide to form acetylides.": "Reaction shows sodium metal but mechanism notation is incorrect.",
+"The delocalized pi-electron cloud is represented by a circle inside the hexagon.": "Missing the delocalized pi-electron circle inside the hexagon.",
+"Methane's structure is tetrahedral with carbon at the center and four hydrogens at corners.": "Only shows text formula, missing tetrahedral structure.",
+"The boiling point of n-butane (273 K) is higher than branched isobutane (261 K).": "Shows pentane boiling points instead of butane.",
+"Structural isomers differ in the arrangement of carbon atoms and have distinct physical properties.": "Shows straight-chain alkane boiling points instead of structural isomers.",
+"Ethyne (acetylene) is the first stable member, used in oxyacetylene flames for welding.": "Missing ethyne chemical structure, only parallel lines drawn.",
+"Kolbe’s electrolytic method produces alkanes at the anode from aqueous alkali metal carboxylates.": "Messy overlapping text and chemical formula in products."
+},
+"figplan": {
+"Hydrocarbons classify into three categories: saturated, unsaturated, and aromatic based on carbon-carbon bonds.": "concept",
+"Saturated hydrocarbons with open chains are alkanes; closed chains are termed cycloalkanes.": "skeletal",
+"Carbon is tetravalent and hydrogen is monovalent in both open and closed chain models.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"Alkanes are saturated open-chain hydrocarbons with the general homologous formula CnH2n+2.": "web:https://chem.libretexts.org/Workbench/CHEM_3B%3A_Introductory_Organic_and_Biochemistry/02%3A_Alkanes_and_Cycloalkanes/2.02%3A_Structures_and_Names_of_Alkanes",
+"Methane, the first member, is a gas found in coal mines and marshy places.": "photo:marshy ground",
+"Ethane is derived from methane by replacing one hydrogen atom with a -CH3 group.": "scheme",
+"Methane's structure is tetrahedral with carbon at the center and four hydrogens at corners.": "web:https://commons.wikimedia.org/wiki/File:Methane_tetrahedral_lines.svg",
+"Alkanes have H-C-H bond angles of 109.5 degrees and sp3 hybridized carbon atoms.": "concept",
+"The C-C and C-H bond lengths in alkanes are 154 pm and 112 pm respectively.": "web:https://commons.wikimedia.org/wiki/File:Methane-2D-dimensions.svg",
+"Sigma bonds form by head-on overlapping of carbon sp3 hybrid orbitals and hydrogen 1s orbitals.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68745/index.cnxml",
+"Alkanes are called paraffins because they are relatively inert toward acids, bases, and reagents.": "concept",
+"Higher alkanes exhibit structural isomerism; butane (C4H10) has two chain isomers: n-butane and isobutane.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"The boiling point of n-butane (273 K) is higher than branched isobutane (261 K).": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68761/index.cnxml",
+"Pentane (C5H12) has three chain isomers: n-pentane, isopentane (2-methylbutane), and neopentane (2,2-dimethylpropane).": "skeletal",
+"Structural isomers differ in the arrangement of carbon atoms and have distinct physical properties.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"Primary (1°) carbon is attached to zero or one carbon; terminal carbons are always primary.": "skeletal",
+"Secondary (2°) and tertiary (3°) carbons are attached to two and three carbon atoms respectively.": "skeletal",
+"Quaternary (4°) or neo carbon atoms are attached to four other carbon atoms.": "skeletal",
+"The number of isomers increases drastically with carbon count: C6H14 has five, C10H22 has 75.": "graph",
+"Alkyl groups (CnH2n+1) form by removing one hydrogen atom from an alkane molecule.": "skeletal",
+"IUPAC nomenclature requires identifying the longest continuous carbon chain containing the maximum substituents.": "skeletal",
+"Number the principal chain from the end that gives lower locants to the substituents.": "skeletal",
+"If different alkyl groups are at equivalent positions, number based on alphabetical order.": "skeletal",
+"Conformations are spatial arrangements of atoms resulting from free rotation around C-C single bonds.": "newman",
+"Newman projections view the C-C bond head-on; Sawhorse projections view it from an oblique angle.": "newman",
+"Eclipsed conformation has hydrogens on adjacent carbons as close as possible, causing maximum repulsion.": "newman",
+"Staggered conformation has hydrogens as far apart as possible, minimizing torsional strain.": "newman",
+"The energy difference between staggered and eclipsed ethane is roughly 12.5 kJ/mol.": "newman",
+"Staggered is more stable than eclipsed because it lacks torsional strain from electron cloud repulsion.": "newman",
+"Alkanes are prepared by catalytic hydrogenation of alkenes/alkynes using platinum, palladium, or nickel.": "scheme",
+"Alkyl halides reduce to alkanes using zinc and dilute hydrochloric acid.": "scheme",
+"Wurtz reaction: alkyl halides react with sodium in dry ether to form higher alkanes.": "scheme",
+"Decarboxylation of sodium salts of carboxylic acids with soda-lime yields alkanes with fewer carbons.": "concept",
+"Kolbe’s electrolytic method produces alkanes at the anode from aqueous alkali metal carboxylates.": "concept",
+"Halogenation of alkanes follows a free radical mechanism involving initiation, propagation, and termination steps.": "scheme",
+"Alkenes are unsaturated hydrocarbons containing at least one C=C double bond, formula CnH2n.": "web:https://chem.libretexts.org/Courses/College_of_the_Canyons/CHEM_202%3A_General_Chemistry_II_OER/01%3A_Introduction_to_Organic_Chemistry/1.04%3A_Unsaturated_Hydrocarbons",
+"Alkenes are called olefins (oil-forming) because ethene reacts with chlorine to form oily liquids.": "scheme",
+"Double bonds consist of one strong sigma bond and one weak pi bond.": "sigmapi",
+"Sigma bonds involve head-on overlap of sp2 orbitals; pi bonds involve lateral p-orbital overlap.": "sigmapi",
+"The pi bond provides a source of loosely held mobile electrons, attracting electrophilic reagents.": "sigmapi",
+"C=C bond length (134 pm) is shorter than C-C bond length (154 pm).": "concept",
+"C=C bond enthalpy (681 kJ/mol) is higher than C-C (348 kJ/mol) due to the double bond.": "concept",
+"IUPAC suffix 'ene' replaces 'ane'; numbering starts from the end nearest the double bond.": "skeletal",
+"Methene (CH2) is the first theoretical member but is too unstable to exist.": "concept",
+"Alkenes with four or more carbons exhibit chain and position structural isomerism.": "concept",
+"But-1-ene and But-2-ene are position isomers; 2-methylprop-1-ene is a chain isomer of both.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"Geometrical isomerism arises from restricted rotation around the carbon-carbon double bond.": "concept",
+"Cis-isomer: Identical groups are on the same side of the double bond axis.": "skeletal",
+"Trans-isomer: Identical groups are on opposite sides of the double bond axis.": "skeletal",
+"Cis-isomers of polar alkenes generally have higher dipole moments than their trans-isomers.": "vectors",
+"Trans-isomers are usually more stable and have higher melting points due to better crystal packing.": "graph",
+"Alkenes are prepared from alkynes by partial reduction with Lindlar’s catalyst or sodium/liquid ammonia.": "scheme",
+"Dehydration of alcohols with concentrated sulfuric acid at high temperatures produces alkenes.": "scheme",
+"Dehydrohalogenation of alkyl halides with alcoholic KOH follows beta-elimination to yield alkenes.": "scheme",
+"Saytzeff’s rule: The more highly substituted alkene is the preferred product in elimination reactions.": "skeletal",
+"Vicinal dihalides react with zinc dust to eliminate ZnX2 and form alkenes.": "scheme",
+"Markownikoff’s rule: In asymmetric addition, the electrophile adds to the carbon with more hydrogens.": "scheme",
+"Alkynes are unsaturated hydrocarbons with at least one C≡C triple bond, formula CnH2n-2.": "web:https://chem.libretexts.org/Courses/College_of_the_Canyons/CHEM_202%3A_General_Chemistry_II_OER/01%3A_Introduction_to_Organic_Chemistry/1.04%3A_Unsaturated_Hydrocarbons",
+"Ethyne (acetylene) is the first stable member, used in oxyacetylene flames for welding.": "skeletal",
+"IUPAC suffix 'yne' replaces 'ane'; numbering identifies the first triply bonded carbon.": "skeletal",
+"Ethyne is linear (180°) with sp hybridized carbons forming one sigma and two pi bonds.": "sigmapi",
+"C≡C bond length is 120 pm; bond enthalpy is 823 kJ/mol, the strongest hydrocarbon bond.": "sigmapi",
+"Pi electron clouds are cylindrically symmetrical around the internuclear axis of the triple bond.": "sigmapi",
+"Ethyne and propyne have no isomers; butyne has two position isomers (1-yne and 2-yne).": "skeletal",
+"Industrial preparation: Treating calcium carbide (CaC2) with water produces ethyne gas.": "concept",
+"Vicinal dihalides undergo double dehydrohalogenation using alcoholic KOH and sodamide to form alkynes.": "scheme",
+"Physical properties follow alkane trends; they are weakly polar and lighter than water.": "graph",
+"Terminal alkynes are acidic; they react with sodium metal or sodamide to form acetylides.": "scheme",
+"Acidity increases with s-character: ethyne (sp) > ethene (sp2) > ethane (sp3).": "concept",
+"Aromatic hydrocarbons, or arenes, often have pleasant odors; most contain a benzene ring.": "skeletal",
+"Benzenoids contain at least one benzene ring; non-benzenoids are aromatic without a benzene ring.": "skeletal",
+"Benzene (C6H6) is a stable, cyclic molecule with alternating double and single bonds.": "skeletal",
+"Kekulé proposed a hexagonal ring with oscillating double bonds to explain equivalent C-H bonds.": "skeletal",
+"Benzene forms only one monosubstituted product, confirming all six hydrogens are identical.": "skeletal",
+"Disubstituted benzenes have three isomers: ortho (1,2), meta (1,3), and para (1,4).": "skeletal",
+"Modern theory describes benzene as a resonance hybrid of two Kekulé structures.": "skeletal",
+"The delocalized pi-electron cloud is represented by a circle inside the hexagon.": "concept",
+"All carbon atoms in benzene are sp2 hybridized, forming a planar hexagonal structure.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68746/index.cnxml",
+"Benzene's C-C bond length is 139 pm, intermediate between single and double bonds.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68746/index.cnxml",
+"Resonance energy: Benzene is 152 kJ/mol more stable than hypothetical 1,3,5-cyclohexatriene.": "energy",
+"Hückel’s Rule: Aromaticity requires a planar, cyclic, conjugated system with (4n + 2) pi electrons.": "skeletal",
+"Benzene undergoes electrophilic substitution reactions like nitration, halogenation, and sulfonation.": "scheme",
+"Nitration uses a mixture of concentrated nitric and sulfuric acids to introduce -NO2.": "scheme",
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous AlCl3.": "scheme",
+"Friedel-Crafts acylation: Benzene reacts with an acyl halide using anhydrous AlCl3.": "scheme",
+"Substituents influence the reactivity and orientation (directive influence) of further substitutions.": "skeletal",
+"Ortho/para-directing groups (e.g., -OH, -CH3) increase electron density at those positions.": "skeletal",
+"Meta-directing groups (e.g., -NO2, -CN) are electron-withdrawing and deactivate the ring.": "skeletal",
+"Halogens are deactivating due to -I effect but ortho/para-directing due to +R effect.": "skeletal",
+"Benzene and polynuclear hydrocarbons with fused rings are toxic and often carcinogenic.": "skeletal",
+"These compounds form during the incomplete combustion of tobacco, coal, and petroleum.": "concept",
+"Inside the body, they undergo biochemical reactions that damage DNA and trigger cancer.": "web:https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68858/index.cnxml"
+},
+"web": {
+"Hydrocarbons classify into three categories: saturated, unsaturated, and aromatic based on carbon-carbon bonds.": null,
+"Carbon is tetravalent and hydrogen is monovalent in both open and closed chain models.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_alkanes.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_alkanes.jpg",
+"title": "Hydrocarbons. Pictured are the Lewis structures, ball-and-stick models, and space-filling models for molecules of methane, ethane, and pentane. The figure illus",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Alkanes are saturated open-chain hydrocarbons with the general homologous formula CnH2n+2.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Workbench/CHEM_3B%3A_Introductory_Organic_and_Biochemistry/02%3A_Alkanes_and_Cycloalkanes/2.02%3A_Structures_and_Names_of_Alkanes",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/27398/12.1.jpg?revision=1",
+"big": "https://chem.libretexts.org/@api/deki/files/27398/12.1.jpg?revision=1",
+"title": "2.02%3A_Structures_and_Names_of_Alkanes",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/27398/12.1.jpg?revision=1",
+"total": 9.4
+},
+"Methane's structure is tetrahedral with carbon at the center and four hydrogens at corners.": {
+"source": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Methane_tetrahedral_lines.svg",
+"licence": "CC0",
+"author": "Hbf878",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Methane_tetrahedral_lines.svg/330px-Methane_tetrahedral_lines.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Methane_tetrahedral_lines.svg/960px-Methane_tetrahedral_lines.svg.png",
+"title": "Methane_tetrahedral_lines.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Alkanes have H-C-H bond angles of 109.5 degrees and sp3 hybridized carbon atoms.": null,
+"The C-C and C-H bond lengths in alkanes are 154 pm and 112 pm respectively.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Methane-2D-dimensions.svg",
+"licence": "Public domain",
+"author": "Original: Benjah-bmm27 Vector: Jynto",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Methane-2D-dimensions.svg/330px-Methane-2D-dimensions.svg.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Methane-2D-dimensions.svg/960px-Methane-2D-dimensions.svg.png",
+"title": "Carbon–hydrogen bond: Methane-2D-dimensions.svg",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Sigma bonds form by head-on overlapping of carbon sp3 hybrid orbitals and hydrogen 1s orbitals.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68745/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_02_ethane.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_02_ethane.jpg",
+"title": "Hybrid Atomic Orbitals. (a) In the ethane molecule, C 2 H 6 , each carbon has four sp 3 orbitals. (b) These four orbitals overlap to form seven σ bonds. Two dia",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+},
+"Alkanes are called paraffins because they are relatively inert toward acids, bases, and reagents.": null,
+"Higher alkanes exhibit structural isomerism; butane (C4H10) has two chain isomers: n-butane and isobutane.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_butane_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_butane_img.jpg",
+"title": "Hydrocarbons. These three representations of the structure of n-butane are not isomers because they all contain the same arrangement of atoms and bonds. The fig",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.2
+},
+"The boiling point of n-butane (273 K) is higher than branched isobutane (261 K).": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68761/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_01_PentIso.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_10_01_PentIso.jpg",
+"title": "Intermolecular Forces. The strength of the dispersion forces increases with the contact area between molecules, as demonstrated by the boiling points of these p",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.0
+},
+"Structural isomers differ in the arrangement of carbon atoms and have distinct physical properties.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_butane_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_butane_img.jpg",
+"title": "Hydrocarbons. These three representations of the structure of n-butane are not isomers because they all contain the same arrangement of atoms and bonds. The fig",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.6
+},
+"Decarboxylation of sodium salts of carboxylic acids with soda-lime yields alkanes with fewer carbons.": null,
+"Kolbe’s electrolytic method produces alkanes at the anode from aqueous alkali metal carboxylates.": null,
+"Alkenes are unsaturated hydrocarbons containing at least one C=C double bond, formula CnH2n.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/College_of_the_Canyons/CHEM_202%3A_General_Chemistry_II_OER/01%3A_Introduction_to_Organic_Chemistry/1.04%3A_Unsaturated_Hydrocarbons",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"big": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"title": "1.04%3A_Unsaturated_Hydrocarbons",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"total": 9.0
+},
+"C=C bond length (134 pm) is shorter than C-C bond length (154 pm).": null,
+"C=C bond enthalpy (681 kJ/mol) is higher than C-C (348 kJ/mol) due to the double bond.": null,
+"Methene (CH2) is the first theoretical member but is too unstable to exist.": null,
+"Alkenes with four or more carbons exhibit chain and position structural isomerism.": null,
+"But-1-ene and But-2-ene are position isomers; 2-methylprop-1-ene is a chain isomer of both.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68846/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_geoIsomers_img.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_20_01_geoIsomers_img.jpg",
+"title": "Hydrocarbons. These molecular models show the structural and geometric isomers of butene. The figure illustrates three ways to represent isomers of butene. In t",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 10.0
+},
+"Geometrical isomerism arises from restricted rotation around the carbon-carbon double bond.": null,
+"Alkynes are unsaturated hydrocarbons with at least one C≡C triple bond, formula CnH2n-2.": {
+"source": "LibreTexts",
+"page": "https://chem.libretexts.org/Courses/College_of_the_Canyons/CHEM_202%3A_General_Chemistry_II_OER/01%3A_Introduction_to_Organic_Chemistry/1.04%3A_Unsaturated_Hydrocarbons",
+"licence": "unknown / used with credit",
+"author": "LibreTexts",
+"small": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"big": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"title": "1.04%3A_Unsaturated_Hydrocarbons",
+"blob": null,
+"tier": 3,
+"site": "LibreTexts",
+"image_url": "https://chem.libretexts.org/@api/deki/files/27200/unsaturated.jpg?revision=1&amp;size=bestfit&amp;width=730&amp;height=224",
+"total": 8.2
+},
+"Industrial preparation: Treating calcium carbide (CaC2) with water produces ethyne gas.": null,
+"Acidity increases with s-character: ethyne (sp) > ethene (sp2) > ethane (sp3).": null,
+"The delocalized pi-electron cloud is represented by a circle inside the hexagon.": null,
+"All carbon atoms in benzene are sp2 hybridized, forming a planar hexagonal structure.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68746/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_03_C6H6.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_03_C6H6.jpg",
+"title": "Multiple Bonds. Each carbon atom in benzene, C 6 H 6 , is sp 2 hybridized, independently of which resonance form is considered. The electrons in the π bonds are",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 7.8
+},
+"Benzene's C-C bond length is 139 pm, intermediate between single and double bonds.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68746/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_03_C6H6.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_08_03_C6H6.jpg",
+"title": "Multiple Bonds. Each carbon atom in benzene, C 6 H 6 , is sp 2 hybridized, independently of which resonance form is considered. The electrons in the π bonds are",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.6
+},
+"These compounds form during the incomplete combustion of tobacco, coal, and petroleum.": null,
+"Inside the body, they undergo biochemical reactions that damage DNA and trigger cancer.": {
+"source": "OpenStax",
+"page": "https://github.com/openstax/osbooks-chemistry-bundle/blob/main/modules/m68858/index.cnxml",
+"licence": "CC BY 4.0",
+"author": "OpenStax, Chemistry 2E",
+"small": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_21_06_Damage1.jpg",
+"big": "https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/media/CNX_Chem_21_06_Damage1.jpg",
+"title": "Biological Effects of Radiation. Radiation can harm biological systems by damaging the DNA of cells. If this damage is not properly repaired, the cells may divi",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 9.0
+}
+}
+}

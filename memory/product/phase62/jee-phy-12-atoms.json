@@ -3996,10 +3996,41 @@
    "family": "photo"
   },
   "wc-phy12-a-v3-004": {
-   "family": "flow",
-   "steps": [
-    "The Watermelon Analogy for Thomson",
-    "Check: E is 0 at the center"
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 1.5
+   },
+   "y": {
+    "label": "E",
+    "min": 0,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "E ∝ r (inside)",
+     "range": [
+      0,
+      1
+     ]
+    },
+    {
+     "fn": "1/(x**2)",
+     "label": "E ∝ 1/r² (outside)",
+     "range": [
+      1,
+      1.5
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "E=0 at center"
+    }
    ]
   },
   "wc-phy12-a-v3-005": {
@@ -4013,10 +4044,13 @@
    ]
   },
   "wc-phy12-a-v3-007": {
-   "family": "flow",
-   "steps": [
-    "The Balmer Formula for Hydrogen",
-    "1/λ = R ( 1/2² - 1/n² )"
+   "family": "hseries",
+   "series": "balmer",
+   "from": [
+    3,
+    4,
+    5,
+    6
    ]
   },
   "wc-phy12-a-v3-008": {
@@ -4027,11 +4061,7 @@
    ]
   },
   "wc-phy12-a-v3-009": {
-   "family": "flow",
-   "steps": [
-    "The Geiger-Marsden Alpha Scattering",
-    "In 1911"
-   ]
+   "family": "rutherford"
   },
   "wc-phy12-a-v3-010": {
    "family": "flow",
@@ -4058,10 +4088,23 @@
    ]
   },
   "wc-phy12-a-v3-013": {
-   "family": "flow",
-   "steps": [
-    "The Rotatable Scintillation Detector",
-    "Check: Unit is counts"
+   "family": "circle",
+   "plane": "horizontal",
+   "radius_label": "r",
+   "bodies": [
+    {
+     "id": "D",
+     "at_deg": 90,
+     "label": "ZnS Screen"
+    }
+   ],
+   "forces": [
+    {
+     "on": "D",
+     "dir": "tangent",
+     "label": "v_rot",
+     "kind": "velocity"
+    }
    ]
   },
   "wc-phy12-a-v3-014": {
@@ -4088,11 +4131,22 @@
    ]
   },
   "wc-phy12-a-v3-017": {
-   "family": "flow",
-   "steps": [
-    "Alpha Particle Scattering",
-    "Δ N ∝ 1/(sin⁴(θ/2))",
-    "Check: 1400 / 1"
+   "family": "graph",
+   "x": {
+    "label": "θ (deg)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "N(θ)",
+    "min": 0,
+    "max": 1500
+   },
+   "curves": [
+    {
+     "fn": "1400/(x+1)",
+     "label": "Scattering N"
+    }
    ]
   },
   "wc-phy12-a-v3-018": {
@@ -4170,11 +4224,22 @@
    ]
   },
   "wc-phy12-a-v3-026": {
-   "family": "flow",
-   "steps": [
-    "Alpha Particles",
-    "qα = +2e, mα ≈ 4u",
-    "Significant deflection only occurs"
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "alpha",
+     "at_deg": 0,
+     "label": "+2e"
+    }
+   ],
+   "forces": [
+    {
+     "on": "alpha",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
    ]
   },
   "wc-phy12-a-v3-027": {
@@ -4235,11 +4300,8 @@
    ]
   },
   "wc-phy12-a-v3-034": {
-   "family": "flow",
-   "steps": [
-    "Experimental Verification by Geiger",
-    "Check: Unitless ratio"
-   ]
+   "family": "rutherford",
+   "caption": "Geiger-Marsden: N(θ) matches 1/sin⁴(θ/2)"
   },
   "wc-phy12-a-v3-035": {
    "family": "flow",
@@ -4319,10 +4381,34 @@
    "caption": "Scattering intensity vs target atomic number Z"
   },
   "wc-phy12-a-v3-040": {
-   "family": "flow",
-   "steps": [
-    "Scattering Dependence on Kinetic",
-    "Check: 400 particles"
+   "family": "graph",
+   "x": {
+    "label": "K (MeV)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "N",
+    "min": 0,
+    "max": 2000
+   },
+   "curves": [
+    {
+     "fn": "1600*(2/x)**2",
+     "label": "N ∝ 1/K²"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 1600,
+     "label": "1600"
+    },
+    {
+     "x": 4,
+     "y": 400,
+     "label": "400"
+    }
    ]
   },
   "wc-phy12-a-v3-041": {
@@ -4362,22 +4448,71 @@
    "caption": "Head-on collision showing massive nucleus recoil"
   },
   "wc-phy12-a-v3-046": {
-   "family": "timeline",
-   "caption": "Rutherford's milestones in atomic physics"
+   "family": "modern",
+   "kind": "decay_chain",
+   "start": {
+    "A": 232,
+    "Z": 90
+   },
+   "steps": [
+    "alpha",
+    "beta-",
+    "beta-",
+    "alpha"
+   ],
+   "note": "Rutherford and the Discovery of Isotopes",
+   "seed": 85
   },
   "wc-phy12-a-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Nuclear vs Atomic Radius",
-    "Check: Ratio = 10⁵"
+   "family": "graph",
+   "x": {
+    "label": "r (m)",
+    "min": 0,
+    "max": 150
+   },
+   "y": {
+    "label": "Scale",
+    "min": 0,
+    "max": 2
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Nucleus (1mm)"
+    },
+    {
+     "x": 100,
+     "y": 0,
+     "label": "Electron (100m away)"
+    }
    ]
   },
   "wc-phy12-a-v3-048": {
-   "family": "flow",
-   "steps": [
-    "Planetary Model Flaw",
-    "Check: Unit of power is Watts (J/s)"
-   ]
+   "family": "circle",
+   "plane": "vertical",
+   "bodies": [
+    {
+     "id": "e",
+     "at_deg": 45,
+     "label": "e⁻"
+    }
+   ],
+   "forces": [
+    {
+     "on": "e",
+     "dir": "centre",
+     "label": "F_c",
+     "kind": "force"
+    },
+    {
+     "on": "e",
+     "dir": "tangent_back",
+     "label": "P_rad",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r = 5.3e-11 m"
   },
   "wc-phy12-a-v3-049": {
    "family": "circle",
@@ -4401,11 +4536,34 @@
    "caption": "Centripetal acceleration a = v²/r of revolving electron"
   },
   "wc-phy12-a-v3-050": {
-   "family": "flow",
-   "steps": [
-    "Spiral Collapse",
-    "leading to Bohr's postulates",
-    "Check: E is negative for bound states"
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "E",
+    "min": -30,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-13.6/x",
+     "label": "E ∝ -1/r"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": -13.6,
+     "label": "r₁"
+    },
+    {
+     "x": 0.5,
+     "y": -27.2,
+     "label": "r₂"
+    }
    ]
   },
   "wc-phy12-a-v3-051": {
@@ -4444,11 +4602,34 @@
    ]
   },
   "wc-phy12-a-v3-053": {
-   "family": "flow",
-   "steps": [
-    "Frequency Change in Spiralling",
-    "f = v/(2π r)",
-    "Check: Ratio f₂/f₁ is dimensionless"
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0.1,
+    "max": 1
+   },
+   "y": {
+    "label": "f",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "1/(x**1.5)",
+     "label": "f ∝ r⁻¹·⁵"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "f₁"
+    },
+    {
+     "x": 0.5,
+     "y": 2.82,
+     "label": "f₂"
+    }
    ]
   },
   "wc-phy12-a-v3-054": {
@@ -4464,11 +4645,34 @@
    "caption": "Comparison of Classical vs. Quantum Atomic Models"
   },
   "wc-phy12-a-v3-055": {
-   "family": "flow",
-   "steps": [
-    "Nuclear Mass Concentration",
-    "N(θ) ∝ 1/(sin⁴(θ/2))",
-    "Check: unitless ratio"
+   "family": "graph",
+   "x": {
+    "label": "θ (deg)",
+    "min": 10,
+    "max": 170
+   },
+   "y": {
+    "label": "N(θ)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "1/(sin(x*pi/360)**4)",
+     "label": "1/sin⁴(θ/2)"
+    }
+   ],
+   "points": [
+    {
+     "x": 60,
+     "y": 16,
+     "label": "4e6"
+    },
+    {
+     "x": 90,
+     "y": 4,
+     "label": "1e6"
+    }
    ]
   },
   "wc-phy12-a-v3-056": {
@@ -4764,5 +4968,91 @@
     "2π rₙ = nλ"
    ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-a-v3-013",
+   "wc-phy12-a-v3-026",
+   "wc-phy12-a-v3-047"
+  ],
+  "unresolved": {
+   "wc-phy12-a-v3-008": [
+    "label (115, 11, 365, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-012": [
+    "text family again"
+   ],
+   "wc-phy12-a-v3-014": [
+    "judge: Diagram shows photons and incorrect formulas instead of alpha particles hitting a phosphor screen."
+   ],
+   "wc-phy12-a-v3-015": [
+    "curve '1/(sin(x*pi/360)**4)' uses 360 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-a-v3-016": [
+    "judge: The nucleus is drawn on the atomic boundary instead of at the center."
+   ],
+   "wc-phy12-a-v3-019": [
+    "label (123, 11, 357, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-020": [
+    "judge: The nucleus is at the center, but the diagram misplaces it on the edge."
+   ],
+   "wc-phy12-a-v3-021": [
+    "text family again"
+   ],
+   "wc-phy12-a-v3-023": [
+    "judge: Diagram shows Bohr model orbits instead of the nuclear vs atomic size scale."
+   ],
+   "wc-phy12-a-v3-024": [
+    "label (111, 11, 369, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-025": [
+    "judge: Missing gold nucleus, distance r, and incorrect representation of alpha scattering setup."
+   ],
+   "wc-phy12-a-v3-028": [
+    "label (138, 11, 342, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-029": [
+    "label (130, 11, 350, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-031": [
+    "label (125, 11, 355, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-032": [
+    "label (115, 11, 365, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-033": [
+    "point (60, 1000) is not on its curve",
+    "point (90, 250) is not on its curve"
+   ],
+   "wc-phy12-a-v3-035": [
+    "judge: Incorrect representation; alpha particle and nucleus are shown as sliding blocks on a surface."
+   ],
+   "wc-phy12-a-v3-037": [
+    "label (165, 11, 315, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-041": [
+    "label (171, 11, 309, 25) touches a line"
+   ],
+   "wc-phy12-a-v3-043": [
+    "curve 'exp(-(x-0.00055)**2/0.0001)' uses 0.00055 - not in the card's text (plot the card's own equation)",
+    "curve 'exp(-(x-0.00055)**2/0.0001)' uses 0.0001 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-a-v3-052": [
+    "judge: Diagram shows Bohr atomic transitions instead of the Rutherford spiraling electron continuous spectrum paradox."
+   ],
+   "wc-phy12-a-v3-054": [
+    "point (30, 7.7) is not on its curve",
+    "figure shows 30 ('d = 30 fm') - not in the card's text"
+   ],
+   "wc-phy12-a-v3-056": [
+    "figure shows 724 ('724 layers') - not in the card's text",
+    "curve 'x/0.29' uses 0.29 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-a-v3-057": [
+    "no spec"
+   ]
+  },
+  "stopped": null
  }
 }

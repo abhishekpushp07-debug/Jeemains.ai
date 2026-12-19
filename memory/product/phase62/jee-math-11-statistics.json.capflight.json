@@ -1,0 +1,465 @@
+{
+"specs": {
+"Central tendency identifies the data center but fails to describe how observations are scattered or spread.": {
+"family": "stats",
+"data": [
+2,
+4,
+6,
+8,
+10
+],
+"caption": "Central tendency of {2, 4, 6, 8, 10} at the center 6"
+},
+"Range (Max - Min) measures total spread but is highly sensitive to extreme outliers.": {
+"family": "numline",
+"intervals": [
+[
+4,
+13,
+"[]"
+]
+],
+"inequality": "4 ≤ x ≤ 13",
+"caption": "Range [4, 13] for the dataset {4, 6, 7, 13}"
+},
+"Sum of deviations of all observations from their arithmetic mean is always zero.": {
+"family": "stats",
+"data": [
+2,
+4,
+6
+],
+"caption": "Deviations from mean summing to zero for {2, 4, 6}"
+},
+"The absolute value |x - a| represents the geometric distance between x and a on a number line.": {
+"family": "numline",
+"intervals": [
+[
+3,
+7,
+"[]"
+]
+],
+"inequality": "3 ≤ x ≤ 7",
+"caption": "Distance between x=7 and a=3 on a number line"
+},
+"Mean Deviation (M.D.) is the arithmetic mean of the absolute values of deviations from a central value.": {
+"family": "stats",
+"data": [
+2,
+4,
+6,
+8
+],
+"caption": "Absolute deviations from the mean for {2, 4, 6, 8}"
+},
+"M.D.(a) formula for ungrouped data: sum of absolute deviations divided by number of observations n.": {
+"family": "stats",
+"data": [
+10,
+15,
+20
+],
+"caption": "Mean Deviation for ungrouped data {10, 15, 20}"
+},
+"Calculation Step 1: Compute the chosen measure of central tendency (mean or median) for the dataset.": {
+"family": "stats",
+"data": [
+3,
+6,
+9,
+12,
+15
+],
+"caption": "Step 1: Calculating the mean for {3, 6, 9, 12, 15}"
+},
+"Calculation Step 3: Take the absolute value |xi - a| for every deviation, removing negative signs.": {
+"family": "stats",
+"data": [
+1,
+5,
+9
+],
+"caption": "Step 3: Calculating |xi - 5| for dataset {1, 5, 9}"
+},
+"Calculation Step 4: Find the average of these absolute values to obtain the Mean Deviation.": {
+"family": "stats",
+"data": [
+2,
+8
+],
+"caption": "Step 4: Average of absolute deviations for {2, 8}"
+},
+"Formula for Mean Deviation about Mean: M.D.(x̄) = (1/n) Σ |xi - x̄|.": {
+"family": "stats",
+"data": [
+4,
+8,
+12
+],
+"caption": "Mean Deviation about the Mean for {4, 8, 12}"
+},
+"Formula for Mean Deviation about Median: M.D.(M) = (1/n) Σ |xi - M|.": {
+"family": "stats",
+"data": [
+3,
+5,
+7,
+9,
+11
+],
+"caption": "Mean Deviation about the Median for {3, 5, 7, 9, 11}"
+},
+"For median-based MD, data must be arranged in ascending or descending order first.": {
+"family": "stats",
+"data": [
+2,
+5,
+7,
+10,
+15
+],
+"caption": "Data {2, 5, 7, 10, 15} sorted for median calculation"
+},
+"Measures of dispersion quantify the variability or how data points cluster around a central representative value.": {
+"family": "stats",
+"data": [
+2,
+4,
+4,
+4,
+5,
+5,
+7,
+9
+],
+"caption": "Data dispersion around the mean"
+},
+"Arithmetic Mean (x̄) for ungrouped data is the sum of all observations divided by their count.": {
+"family": "stats",
+"data": [
+10,
+20,
+30,
+40,
+50
+],
+"caption": "Arithmetic Mean x̄ = 30 for ungrouped data"
+},
+"Median is the sorted middle value for odd n; the average of middle two for even n.": {
+"family": "stats",
+"data": [
+3,
+5,
+7,
+9,
+11
+],
+"caption": "Median (7) as the sorted middle value"
+},
+"Standard measures of dispersion include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.": {
+"family": "stats",
+"data": [
+10,
+15,
+20,
+25,
+30
+],
+"caption": "Standard measures: Range, MD, and SD"
+},
+"Lower dispersion indicates that data points are more consistent, stable, and clustered closely around the mean.": {
+"family": "stats",
+"data": [
+5,
+5,
+6,
+6,
+6,
+7,
+7
+],
+"caption": "Consistent data with low dispersion"
+},
+"Deviation of observation x from a fixed value 'a' is defined as x minus a.": {
+"family": "stats",
+"data": [
+10,
+12,
+15
+],
+"caption": "Deviations (xi - a) from fixed value a=12"
+},
+"Summing |xi - 9| for {6, 7, 10, 12, 13, 4, 8, 12} gives a total absolute deviation of 22.": {
+"family": "stats",
+"data": [
+6,
+7,
+10,
+12,
+13,
+4,
+8,
+12
+],
+"caption": "Total absolute deviation Σ|xi - 9| = 22"
+},
+"Discrete frequency distribution consists of distinct values xi occurring with respective frequencies fi.": {
+"family": "stats",
+"data": [
+2,
+2,
+2,
+5,
+8,
+8
+],
+"caption": "Discrete frequency distribution with xi and fi"
+},
+"Total number of observations N in grouped data is the sum of all frequencies Σ fi.": {
+"family": "stats",
+"data": [
+1,
+1,
+2,
+2,
+2,
+3,
+3
+],
+"caption": "Total observations N = Σ fi = 7"
+},
+"Arithmetic mean (x̄) for discrete frequency distribution: Σ (fi * xi) divided by N.": {
+"family": "stats",
+"data": [
+10,
+10,
+20,
+20,
+20,
+30
+],
+"caption": "Mean calculation for discrete frequency data"
+},
+"M.D.(x̄) for discrete frequency: (1/N) Σ fi |xi - x̄|, weighting each absolute deviation by frequency.": {
+"family": "stats",
+"data": [
+2,
+2,
+6,
+6
+],
+"caption": "M.D.(x̄) for discrete distribution [2,2,6,6]"
+},
+"Mean deviation about Median for discrete data: (1/N) Σ fi |xi - M|.": {
+"family": "stats",
+"data": [
+1,
+1,
+1,
+5,
+5
+],
+"caption": "M.D. about Median for [1, 1, 1, 5, 5]"
+},
+"JEE Property: Mean Deviation is least when calculated about the median of the data.": {
+"family": "stats",
+"data": [
+1,
+2,
+9
+],
+"caption": "M.D. is least when calculated about the median"
+},
+"Linearity: Mean Deviation is a linear measure of dispersion, unlike Variance which is squared.": {
+"family": "stats",
+"data": [
+2,
+4,
+6
+],
+"caption": "Mean Deviation as a linear measure of dispersion"
+},
+"Change of Origin: Adding a constant to all observations does not change the Mean Deviation.": {
+"family": "stats",
+"data": [
+10,
+20,
+30
+],
+"caption": "MD invariant under change of origin (addition)"
+},
+"Mean Deviation has the same units as the original observations and the central tendency.": {
+"family": "stats",
+"data": [
+5,
+10,
+15
+],
+"caption": "M.D. retains units of the original observations"
+},
+"Coefficient of Mean Deviation: A relative measure defined as M.D.(a) divided by 'a'.": {
+"family": "stats",
+"data": [
+10,
+20,
+30
+],
+"caption": "Coefficient of MD: a relative dispersion measure"
+},
+"Mean deviation is less sensitive to extreme outliers compared to standard deviation.": {
+"family": "stats",
+"data": [
+1,
+2,
+3,
+100
+],
+"caption": "M.D. robustness against outlier (100)"
+},
+"The sum Σ fi |xi - x̄| represents the total distance of all points from the mean.": {
+"family": "stats",
+"data": [
+2,
+4,
+6,
+8
+],
+"caption": "Sum of absolute distances from the mean"
+},
+"In M.D.(M) for discrete data, cumulative frequencies are used to locate the median value M.": {
+"family": "stats",
+"data": [
+1,
+1,
+2,
+2,
+2,
+3
+],
+"caption": "Locating Median M in frequency data"
+},
+"Comparison: Unlike Range, Mean Deviation utilizes every observation in the dataset.": {
+"family": "stats",
+"data": [
+1,
+2,
+3,
+4,
+100
+],
+"caption": "M.D. utilizing all values vs Range"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 24,
+"code_ok": 24,
+"judged_ok": 33,
+"ideas": 43,
+"template_coverage_after": 0.767,
+"memo_reused": 0,
+"second_pass_added": 21,
+"memo_skipped_failed": 0
+},
+"why": {
+"If n is odd, median M is the [(n+1)/2]-th observation in the sorted list.": "Shows bar chart with n=5 instead of formula explanation.",
+"If n is even, median M is the arithmetic mean of (n/2)-th and (n/2 + 1)-th observations.": "Shows bar chart with n=6 instead of formula explanation.",
+"Example calculation: For observations {6, 7, 10, 12, 13, 4, 8, 12}, the mean x̄ is 9.": "Mean is 9, but dataset sum 72/8 = 9; graph shows incorrect frequencies.",
+"Summing |xi - 9| for {6, 7, 10, 12, 13, 4, 8, 12} gives a total absolute deviation of 22.": "Irrelevant variance and standard deviation stats shown.",
+"Total number of observations N in grouped data is the sum of all frequencies Σ fi.": "Incorrect statistics generated for the grouped frequency distribution.",
+"Arithmetic mean (x̄) for discrete frequency distribution: Σ (fi * xi) divided by N.": "Incorrect formula application and statistics for discrete distribution.",
+"M.D.(x̄) for discrete frequency: (1/N) Σ fi |xi - x̄|, weighting each absolute deviation by frequency.": "Incorrect mean calculation for dataset [2,2,6,6].",
+"Mean deviation about Median for discrete data: (1/N) Σ fi |xi - M|.": "Incorrect mean and median for dataset [1,1,1,5,5].",
+"Change of Scale: Multiplying observations by k multiplies the Mean Deviation by |k|.": "Incorrect mean calculation for dataset [2,4,6].",
+"The sum Σ fi |xi - x̄| represents the total distance of all points from the mean.": "Incorrect variance and standard deviation values.",
+"In M.D.(M) for discrete data, cumulative frequencies are used to locate the median value M.": "Incorrect mean and median for dataset [1,1,2,2,2,3].",
+"Comparison: Unlike Range, Mean Deviation utilizes every observation in the dataset.": "Incorrect mean and median for dataset [1,2,3,4,100].",
+"Notation: M.D.(a) denotes the mean deviation calculated about a specific central tendency 'a'.": "Uses bar charts instead of showing notation M.D.(a).",
+"Mean deviation is most commonly calculated about the arithmetic mean (x̄) or the median (M).": "Shows bar chart instead of mean deviation about mean/median.",
+"Calculation Step 2: Subtract the central value 'a' from each observation xi to find raw deviations.": "Shows vector subtraction table instead of calculating data deviations."
+},
+"figplan": {
+"Central tendency identifies the data center but fails to describe how observations are scattered or spread.": "stats",
+"Measures of dispersion quantify the variability or how data points cluster around a central representative value.": "stats",
+"Arithmetic Mean (x̄) for ungrouped data is the sum of all observations divided by their count.": "stats",
+"Median is the sorted middle value for odd n; the average of middle two for even n.": "stats",
+"Range (Max - Min) measures total spread but is highly sensitive to extreme outliers.": "numline",
+"Standard measures of dispersion include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.": "stats",
+"Lower dispersion indicates that data points are more consistent, stable, and clustered closely around the mean.": "stats",
+"Deviation of observation x from a fixed value 'a' is defined as x minus a.": "stats",
+"Sum of deviations of all observations from their arithmetic mean is always zero.": "stats",
+"Measure of dispersion requires distance from center; absolute values prevent negative deviations from cancelling positive ones.": "concept",
+"The absolute value |x - a| represents the geometric distance between x and a on a number line.": "numline",
+"Mean Deviation (M.D.) is the arithmetic mean of the absolute values of deviations from a central value.": "stats",
+"Notation: M.D.(a) denotes the mean deviation calculated about a specific central tendency 'a'.": "concept",
+"M.D.(a) formula for ungrouped data: sum of absolute deviations divided by number of observations n.": "stats",
+"Mean deviation is most commonly calculated about the arithmetic mean (x̄) or the median (M).": "concept",
+"Calculation Step 1: Compute the chosen measure of central tendency (mean or median) for the dataset.": "stats",
+"Calculation Step 2: Subtract the central value 'a' from each observation xi to find raw deviations.": "concept",
+"Calculation Step 3: Take the absolute value |xi - a| for every deviation, removing negative signs.": "stats",
+"Calculation Step 4: Find the average of these absolute values to obtain the Mean Deviation.": "stats",
+"Formula for Mean Deviation about Mean: M.D.(x̄) = (1/n) Σ |xi - x̄|.": "stats",
+"Formula for Mean Deviation about Median: M.D.(M) = (1/n) Σ |xi - M|.": "stats",
+"For median-based MD, data must be arranged in ascending or descending order first.": "stats",
+"If n is odd, median M is the [(n+1)/2]-th observation in the sorted list.": "concept",
+"If n is even, median M is the arithmetic mean of (n/2)-th and (n/2 + 1)-th observations.": "web:https://commons.wikimedia.org/wiki/File:Finding_the_median.png",
+"Example calculation: For observations {6, 7, 10, 12, 13, 4, 8, 12}, the mean x̄ is 9.": "concept",
+"Summing |xi - 9| for {6, 7, 10, 12, 13, 4, 8, 12} gives a total absolute deviation of 22.": "stats",
+"Discrete frequency distribution consists of distinct values xi occurring with respective frequencies fi.": "stats",
+"Total number of observations N in grouped data is the sum of all frequencies Σ fi.": "stats",
+"Arithmetic mean (x̄) for discrete frequency distribution: Σ (fi * xi) divided by N.": "stats",
+"M.D.(x̄) for discrete frequency: (1/N) Σ fi |xi - x̄|, weighting each absolute deviation by frequency.": "stats",
+"Discrete MD calculation table requires columns: xi, fi, fi*xi, |xi - x̄|, and fi|xi - x̄|.": "concept",
+"Mean deviation about Median for discrete data: (1/N) Σ fi |xi - M|.": "stats",
+"JEE Property: Mean Deviation is least when calculated about the median of the data.": "stats",
+"Linearity: Mean Deviation is a linear measure of dispersion, unlike Variance which is squared.": "stats",
+"Change of Origin: Adding a constant to all observations does not change the Mean Deviation.": "stats",
+"Change of Scale: Multiplying observations by k multiplies the Mean Deviation by |k|.": "concept",
+"Mean Deviation has the same units as the original observations and the central tendency.": "stats",
+"Coefficient of Mean Deviation: A relative measure defined as M.D.(a) divided by 'a'.": "stats",
+"M.D. = 0 if and only if all observations in the dataset are identical.": "concept",
+"Mean deviation is less sensitive to extreme outliers compared to standard deviation.": "stats",
+"The sum Σ fi |xi - x̄| represents the total distance of all points from the mean.": "stats",
+"In M.D.(M) for discrete data, cumulative frequencies are used to locate the median value M.": "stats",
+"Comparison: Unlike Range, Mean Deviation utilizes every observation in the dataset.": "stats"
+},
+"sp_tried": {
+"Measure of dispersion requires distance from center; absolute values prevent negative deviations from cancelling positive ones.": "b8686be4ed",
+"Notation: M.D.(a) denotes the mean deviation calculated about a specific central tendency 'a'.": "b8686be4ed",
+"Mean deviation is most commonly calculated about the arithmetic mean (x̄) or the median (M).": "b8686be4ed",
+"Calculation Step 2: Subtract the central value 'a' from each observation xi to find raw deviations.": "b8686be4ed",
+"If n is odd, median M is the [(n+1)/2]-th observation in the sorted list.": "b8686be4ed",
+"If n is even, median M is the arithmetic mean of (n/2)-th and (n/2 + 1)-th observations.": "b8686be4ed",
+"Example calculation: For observations {6, 7, 10, 12, 13, 4, 8, 12}, the mean x̄ is 9.": "b8686be4ed",
+"Discrete MD calculation table requires columns: xi, fi, fi*xi, |xi - x̄|, and fi|xi - x̄|.": "b8686be4ed",
+"Change of Scale: Multiplying observations by k multiplies the Mean Deviation by |k|.": "b8686be4ed",
+"M.D. = 0 if and only if all observations in the dataset are identical.": "b8686be4ed"
+},
+"famkey": "b8686be4ed",
+"web": {
+"Measure of dispersion requires distance from center; absolute values prevent negative deviations from cancelling positive ones.": null,
+"Notation: M.D.(a) denotes the mean deviation calculated about a specific central tendency 'a'.": null,
+"Mean deviation is most commonly calculated about the arithmetic mean (x̄) or the median (M).": null,
+"Calculation Step 2: Subtract the central value 'a' from each observation xi to find raw deviations.": null,
+"If n is odd, median M is the [(n+1)/2]-th observation in the sorted list.": null,
+"If n is even, median M is the arithmetic mean of (n/2)-th and (n/2 + 1)-th observations.": {
+"source": "Wikipedia (en) · Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Finding_the_median.png",
+"licence": "CC BY-SA 4.0",
+"author": "Blythwood",
+"small": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Finding_the_median.png/330px-Finding_the_median.png",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Finding_the_median.png",
+"title": "Median: Finding_the_median.png",
+"blob": null,
+"tier": 1,
+"site": null,
+"image_url": null,
+"total": 8.8
+},
+"Example calculation: For observations {6, 7, 10, 12, 13, 4, 8, 12}, the mean x̄ is 9.": null,
+"Discrete MD calculation table requires columns: xi, fi, fi*xi, |xi - x̄|, and fi|xi - x̄|.": null,
+"Change of Scale: Multiplying observations by k multiplies the Mean Deviation by |k|.": null
+}
+}

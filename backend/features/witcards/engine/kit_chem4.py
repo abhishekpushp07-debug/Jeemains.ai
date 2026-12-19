@@ -36,10 +36,14 @@ def oxidation_numbers(formula: str, charge_given=None) -> tuple[dict, int, str]:
         cnt[e] = cnt.get(e, 0) + (int(n) if n else 1)
     on: dict = {}
     els = list(cnt)
+    if len(els) == 1:  # an element (O.N. 0) or a monatomic / homonuclear ion (charge shared equally)
+        return {els[0]: charge / cnt[els[0]]}, charge, els[0]
     metal = any(e in G1 - {"H"} or e in G2 for e in els)
     for e in els:
         if e == "F":
             on[e] = -1
+        elif e == "O" and formula.replace(" ", "") in ("KO2", "KO₂", "RbO2", "RbO₂", "CsO2", "CsO₂"):
+            on[e] = -0.5  # superoxide
         elif e == "O":
             on[e] = 2 if "F" in cnt else (-1 if formula.replace(" ", "") in ("H2O2", "H₂O₂", "Na2O2", "Na₂O₂", "BaO2", "BaO₂") else -2)
         elif e == "H":
@@ -285,7 +289,50 @@ def _nernst(g: Svg, s: dict):
     _m(g).update({"E": f(lq)})
 
 
-NEW = {"oxnum": _oxnum, "eseries": _eseries, "halfrxn": _halfrxn, "inductive": _inductive, "cstab": _cstab, "cleave": _cleave,
+def _key(sp: str):
+    on, _, x = oxidation_numbers(sp)
+    return x, on[x]
+
+
+def _onchange(g: Svg, s: dict):
+    """A reaction with the oxidation number of each species' key element written above it (NCERT rules by code); elements whose O.N.
+    rises are oxidised, falls are reduced; one element doing both = disproportionation; no change = not a redox reaction."""
+    R, P = s.get("reactants") or ["Zn", "Cu²⁺"], s.get("products") or ["Zn²⁺", "Cu"]
+    sp = [(t, "R") for t in R] + [(t, "P") for t in P]
+    n = len(sp)
+    xs = [50 + k * (380 / max(1, n - 1)) for k in range(n)] if n > 1 else [240]
+    info = {}
+    for (t, side), x in zip(sp, xs):
+        el, v = _key(t)
+        info.setdefault(el, {"R": [], "P": []})[side].append(v)
+        disp = re.sub(r"(\d+)", lambda mm: mm.group(1).translate(SUB), re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]$", "", t)) + (re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]$", t).group(0) if re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]$", t) else "")
+        g.text(x, 150, disp, 15, INK, weight=700), g.text(x, 118, _frac(v) if v else "0", 12, BLUE, weight=700)
+    g.text((xs[len(R) - 1] + xs[len(R)]) / 2 if len(R) < n else 240, 150, "→", 18, INK, weight=700)
+    lines, kinds = [], set()
+    for el, d in info.items():
+        if not d["R"] or not d["P"]:
+            continue
+        r0 = d["R"][0]
+        ups = [p for p in d["P"] if p > r0 + 1e-9]
+        dns = [p for p in d["P"] if p < r0 - 1e-9]
+        if ups and dns:
+            kinds.add("disp")
+            lines.append(f"{el}: {_frac(r0)} → {_frac(ups[0])} and {_frac(dns[0])} (disproportionation)")
+        elif ups:
+            kinds.add("ox")
+            lines.append(f"{el}: {_frac(r0)} → {_frac(ups[0])}, O.N. rises: oxidised (reducing agent)")
+        elif dns:
+            kinds.add("red")
+            lines.append(f"{el}: {_frac(r0)} → {_frac(dns[0])}, O.N. falls: reduced (oxidising agent)")
+    for k, ln in enumerate(lines[:3]):
+        g.text(240, 200 + k * 24, ln, 12, RED if "oxidised" in ln else BLUE if "reduced" in ln else ORANGE, weight=700)
+    verdict = "disproportionation (redox)" if "disp" in kinds else "redox reaction" if kinds else "no oxidation number changes: not a redox reaction"
+    g.text(240, 60, "oxidation numbers above each species", 12, SOFT)
+    g.text(240, 296, verdict, 14, INK, weight=700)
+    _m(g).update({"redox": bool(kinds), "kinds": sorted(kinds)})
+
+
+NEW = {"onchange": _onchange, "oxnum": _oxnum, "eseries": _eseries, "halfrxn": _halfrxn, "inductive": _inductive, "cstab": _cstab, "cleave": _cleave,
        "newman": _newman, "alkanebp": _alkanebp, "raoult": _raoult, "henry": _henry, "osmosis": _osmosis, "molarcond": _molarcond,
        "nernst": _nernst}
 kit.DRAW.update(NEW)

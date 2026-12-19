@@ -41,4 +41,7 @@ def test_v2_bad_figures_and_examples_refused():
 def test_chapter_payload_shape_unchanged_for_v1():
     r = httpx.get(f"{API}/witcards/chapter/jee-math-12-integrals")  # Phase 60: Laws of Motion became the v2 pilot
     cards = r.json()["cards"]
-    assert len(cards) == 10 and all("format" not in c and "figure" not in c for c in cards)
+    # root (19 Dec): Integrals XII was rebuilt as a v3 chapter; the 10 legacy v1 cards are retired as aliases of the new ones
+    assert len(cards) >= 60 and all("format" not in c and c.get("figure") for c in cards)
+    al = {a for c in cards for a in (c.get("aliases") or [])}
+    assert {f"wc-math12-int-{k:02d}" for k in range(1, 11)} <= al

@@ -15,6 +15,7 @@ import { useAccount } from "@/src/account/AccountProvider";
 import { inviteMoment, useInviteBusy } from "@/src/account/invite/Invite";
 import { CardClock } from "@/src/jl/rapid/CardClock";
 import { RapidDiagram } from "@/src/jl/rapid/Diagram";
+import { RapidPicture } from "@/src/jl/rapid/Picture";
 import { LevelUpOverlay, RewardPanel } from "@/src/jl/components/game";
 import { Button, Card, Empty, ErrorBox, Icon, Press, Sheet, Skeleton, Stat, T, buzz, tap } from "@/src/jl/rapid/ui";
 import { RapidText } from "@/src/jl/rapid/RapidText";
@@ -93,6 +94,7 @@ function Summary({ s, cards, historical, onRepeat, onAgain, onExit }: { s: Sprin
             <T w="bold" size={11} color={colors.muted}>{c.chapter}</T>
             <RapidText testID={`rf-review-prompt-${c.id}`} text={c.prompt} size={16} />
             <RapidDiagram diagram={c.diagram} testID={`rf-review-diagram-${c.id}`} />
+            <RapidPicture picture={c.picture} sourceLabel={c.source_label} testID={`rf-review-picture-${c.id}`} />
             {c.formula ? <RapidText testID={`rf-review-formula-${c.id}`} text={c.formula} size={18} /> : null}
             <RapidText testID={`rf-review-chosen-${c.id}`} size={13} w="regular" color={colors.error} text={m.outcome === "timed_out" ? "⏱ Timed out" : m.outcome === "skipped" ? "↷ Skipped" : `✗ You chose: ${c.options[m.choice ?? 0]}`} />
             <RapidText testID={`rf-review-correct-${c.id}`} size={13} w="bold" color={colors.success} text={`✓ Correct: ${c.options[c.answer]}`} />
@@ -416,6 +418,7 @@ const CardFace = React.memo(function CardFace({ card, choice, locked, timedOut, 
     <View style={[styles.tick, { backgroundColor: tint }]} />
     <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
     <RapidDiagram diagram={card.diagram} testID="rf-card-diagram" />
+    <RapidPicture picture={card.picture} sourceLabel={card.source_label} testID="rf-card-picture" />
     {formulaShown ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
     <View style={{ gap: space.sm }}>
       {card.options.map((o, k) => {

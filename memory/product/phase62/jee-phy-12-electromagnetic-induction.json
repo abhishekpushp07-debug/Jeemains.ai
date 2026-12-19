@@ -2494,17 +2494,40 @@
    ]
   },
   "wc-phy12-ei-v3-006": {
-   "family": "flow",
-   "steps": [
-    "Experiment 6.3",
-    "Current can be induced in a stationary"
-   ]
+   "family": "coils",
+   "kind": "mutual",
+   "M": 0.2,
+   "dIdt": 0.025
   },
   "wc-phy12-ei-v3-007": {
-   "family": "flow",
-   "steps": [
-    "Induced current at 'make'",
-    "Current is induced in a stationary"
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "I_sec (units)",
+    "min": -12,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "10*exp(-20*(x-1)**2) - 10*exp(-20*(x-4)**2)",
+     "label": "Induced current"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 10,
+     "label": "Make"
+    },
+    {
+     "x": 4,
+     "y": -10,
+     "label": "Break"
+    }
    ]
   },
   "wc-phy12-ei-v3-008": {
@@ -2529,12 +2552,11 @@
    "omega": 100
   },
   "wc-phy12-ei-v3-011": {
-   "family": "flow",
-   "steps": [
-    "Lenz’s Law",
-    "Direction ∝ -ΔΦ",
-    "Check: Flux direction"
-   ]
+   "family": "faraday",
+   "pole": "N",
+   "motion": "toward",
+   "note": "Lenz’s Law: The Direction of Induced EMF",
+   "seed": 87
   },
   "wc-phy12-ei-v3-012": {
    "family": "graph",
@@ -2562,12 +2584,9 @@
    }
   },
   "wc-phy12-ei-v3-013": {
-   "family": "flow",
-   "steps": [
-    "Approaching North Pole",
-    "Frepulsive ∝ -v",
-    "Check: Counter-clockwise direction"
-   ]
+   "family": "lenz",
+   "pole": "N",
+   "motion": "toward"
   },
   "wc-phy12-ei-v3-014": {
    "family": "flow",
@@ -2578,18 +2597,22 @@
    ]
   },
   "wc-phy12-ei-v3-015": {
-   "family": "compare",
-   "left_label": "Lenz Law",
-   "right_label": "Conservation",
-   "middle_label": "="
+   "family": "pair",
+   "kind": "push",
+   "a": "Magnet",
+   "b": "Coil",
+   "label_a": "F_repulsive",
+   "label_b": "F_opposition",
+   "note": "Work -> Heat"
   },
   "wc-phy12-ei-v3-016": {
-   "family": "flow",
-   "steps": [
-    "Joule Heating and Mechanical Work",
-    "P = I² R = Fext v",
-    "Check: Watts (Power)"
-   ]
+   "family": "pair",
+   "kind": "push",
+   "a": "Magnet",
+   "b": "Coil",
+   "label_a": "0.5 N",
+   "label_b": "-0.5 N",
+   "note": "P = 2 W"
   },
   "wc-phy12-ei-v3-017": {
    "family": "flow",
@@ -2601,12 +2624,11 @@
    ]
   },
   "wc-phy12-ei-v3-018": {
-   "family": "flow",
-   "steps": [
-    "Stationary Loops",
-    "the zero-emf result fails",
-    "Check: ε = 0 V"
-   ]
+   "family": "flux",
+   "B": 10,
+   "A": 0.0314,
+   "theta": 0,
+   "N": 1
   },
   "wc-phy12-ei-v3-019": {
    "family": "graph",
@@ -2659,21 +2681,19 @@
    ]
   },
   "wc-phy12-ei-v3-024": {
-   "family": "flow",
-   "steps": [
-    "Work Done and EMF Equivalence",
-    "ε = W/q = Blv",
-    "Check: 2 T × 0.5 m × 10 m/s = 10 V"
-   ]
+   "family": "motional",
+   "B": 2.0,
+   "l": 0.5,
+   "v": 10,
+   "field": "in",
+   "R": 5
   },
   "wc-phy12-ei-v3-025": {
-   "family": "flow",
-   "steps": [
-    "Induced Electric Fields",
-    "F⃗ = q E⃗",
-    "applies whenever dB/dt is non-zero",
-    "Check: V/m = N/C, the unit of E"
-   ]
+   "family": "field",
+   "kind": "solenoid",
+   "current": "out",
+   "front": "up",
+   "note": "Induced circular E-field: E = 8 mV/m"
   },
   "wc-phy12-ei-v3-026": {
    "family": "flow",
@@ -2755,12 +2775,11 @@
    ]
   },
   "wc-phy12-ei-v3-032": {
-   "family": "flow",
-   "steps": [
-    "Flux Linkage in Multi-turn Coils",
-    "Flux Linkage = NΦB",
-    "Check: 500 × 0.002 = 1.0"
-   ]
+   "family": "flux",
+   "B": 0.002,
+   "A": 1,
+   "theta": 0,
+   "N": 500
   },
   "wc-phy12-ei-v3-033": {
    "family": "circuit",
@@ -2844,11 +2863,28 @@
    ]
   },
   "wc-phy12-ei-v3-037": {
-   "family": "flow",
-   "steps": [
-    "The Henry : SI Unit of Inductance",
-    "In electronics",
-    "Check: 0.1 H × 50 A/s = 5 V"
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "battery",
+     "label": "5 V",
+     "side": "left"
+    },
+    {
+     "type": "inductor",
+     "label": "0.1 H",
+     "side": "top"
+    },
+    {
+     "type": "switch",
+     "label": "S",
+     "side": "right",
+     "closed": false
+    }
+   ],
+   "labels": [
+    "dI/dt = -50 A/s"
    ]
   },
   "wc-phy12-ei-v3-038": {
@@ -2867,11 +2903,29 @@
    "label": "B₂ = 3.77 mT"
   },
   "wc-phy12-ei-v3-040": {
-   "family": "flow",
-   "steps": [
-    "Total Turns and Turn Density",
-    "N = n l",
-    "Check: N is a dimensionless count"
+   "family": "graph",
+   "x": {
+    "label": "l (m)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "N",
+    "min": 0,
+    "max": 2000
+   },
+   "curves": [
+    {
+     "fn": "2000*x",
+     "label": "N = n × l"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.5,
+     "y": 1000,
+     "label": "n=2000, l=0.5"
+    }
    ]
   },
   "wc-phy12-ei-v3-041": {
@@ -2882,12 +2936,11 @@
    ]
   },
   "wc-phy12-ei-v3-042": {
-   "family": "flow",
-   "steps": [
-    "Mutual Inductance of Two Long",
-    "M = μ₀ n₁ n₂ π r₁² l",
-    "Check: Units work out to H"
-   ]
+   "family": "field",
+   "kind": "solenoid",
+   "current": "out",
+   "front": "up",
+   "note": "Two solenoids: M = mu_0 * n1 * n2 * A_inner * l"
   },
   "wc-phy12-ei-v3-043": {
    "family": "field",
@@ -2912,20 +2965,19 @@
    ]
   },
   "wc-phy12-ei-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Inductance in a Permeable Medium",
-    "M = μᵣ μ₀ n₁ n₂ π r₁² l",
-    "Check: M is proportional to μᵣ"
-   ]
+   "family": "coils",
+   "kind": "mutual",
+   "M": 1.6,
+   "dIdt": 1,
+   "note": "Iron Core μ_r = 800"
   },
   "wc-phy12-ei-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Factors Affecting Mutual Inductance",
-    "M ∝ orientation, separation",
-    "Check: M decreases as coupling weakens"
-   ]
+   "family": "coils",
+   "kind": "mutual",
+   "M": 0.01,
+   "dIdt": 0,
+   "note": "Factors Affecting Mutual Inductance",
+   "seed": 77
   },
   "wc-phy12-ei-v3-048": {
    "family": "flow",
@@ -2943,10 +2995,56 @@
    ]
   },
   "wc-phy12-ei-v3-050": {
-   "family": "flow",
-   "steps": [
-    "Magnitude of Induced Mutual Emf",
-    "|ε| = M | dI/dt |"
+   "family": "coils",
+   "kind": "mutual",
+   "M": 1.5,
+   "dIdt": 20
+  },
+  "wc-phy12-ei-v3-056": {
+   "family": "faraday",
+   "pole": "N",
+   "motion": "toward"
+  },
+  "wc-phy12-ei-v3-061": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "inductor",
+     "label": "ε",
+     "side": "top"
+    },
+    {
+     "type": "resistor",
+     "label": "R = 0.5 Ω",
+     "side": "bottom"
+    }
+   ]
+  },
+  "wc-phy12-ei-v3-064": {
+   "family": "flux",
+   "B": 0.5,
+   "A": 0.0314,
+   "theta": 0,
+   "N": 1
+  },
+  "wc-phy12-ei-v3-060": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Φ (Wb)",
+    "min": 0,
+    "max": 6
+   },
+   "curves": [
+    {
+     "fn": "5",
+     "label": "Steady Field: ε=0"
+    }
    ]
   }
  },
@@ -3052,6 +3150,56 @@
    ],
    "wc-phy12-ei-v3-042": [
     "judge: Diagram shows separated coils instead of co-axial solenoids as specified in the card."
+   ]
+  },
+  "stopped": null
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-ei-v3-025",
+   "wc-phy12-ei-v3-047",
+   "wc-phy12-ei-v3-060",
+   "wc-phy12-ei-v3-042"
+  ],
+  "unresolved": {
+   "wc-phy12-ei-v3-009": [
+    "judge: Diagram text contains numbers inconsistent with the card's worked example (e.g. 250 V vs 1.0 V)."
+   ],
+   "wc-phy12-ei-v3-014": [
+    "judge: The coil drawing is overlapping and distorted, failing clean rendering rules."
+   ],
+   "wc-phy12-ei-v3-026": [
+    "judge: Top title text is cut off and incomplete. Diagram mixes magnetic field with induced E-field loops."
+   ],
+   "wc-phy12-ei-v3-027": [
+    "judge: Diagram shows AC generator instead of rotating rod generating constant emf."
+   ],
+   "wc-phy12-ei-v3-029": [
+    "judge: Diagram shows AC generator instead of rotating multi-spoke wheel."
+   ],
+   "wc-phy12-ei-v3-035": [
+    "text family again"
+   ],
+   "wc-phy12-ei-v3-036": [
+    "text family again"
+   ],
+   "wc-phy12-ei-v3-038": [
+    "judge: Diagram introduces extra formulas and values not present in the card's specific statement."
+   ],
+   "wc-phy12-ei-v3-041": [
+    "judge: Fails to show two co-axial solenoids with different radii; depicts single solenoid incorrectly."
+   ],
+   "wc-phy12-ei-v3-045": [
+    "figure shows 0.01 ('Concentric: r=0.01, R=1.0') - not in the card's text"
+   ],
+   "wc-phy12-ei-v3-048": [
+    "judge: Shows two separate solenoids instead of concentric co-planar circular loops."
+   ],
+   "wc-phy12-ei-v3-049": [
+    "judge: The calculated emf value in text (-40 V vs 40 V) contradicts the worked example."
+   ],
+   "wc-phy12-ei-v3-057": [
+    "duplicate figure"
    ]
   },
   "stopped": null

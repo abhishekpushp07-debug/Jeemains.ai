@@ -1,0 +1,4132 @@
+{
+ "plan": {
+  "s01": [
+   "A 2x2 system has a unique solution if the cross-product difference a1b2 - a2b1 is non-zero.",
+   "Determinant is a function mapping every square matrix to a unique real or complex number.",
+   "Notation: For matrix A, |A| denotes 'determinant of A', not the modulus of a matrix.",
+   "Only square matrices have determinants; rectangular matrices do not possess this scalar value.",
+   "The determinant of a 1x1 matrix [a] is simply the element 'a' itself.",
+   "A 2x2 determinant |a b; c d| is calculated as the product ad minus bc.",
+   "Evaluation of a 3x3 determinant involves expanding it into three 2x2 determinants (Laplace expansion).",
+   "Expanding along row 1: a11(sub-det) - a12(sub-det) + a13(sub-det).",
+   "The sign of each term in the expansion is determined by the factor (-1)^(i+j).",
+   "Step for sub-determinant: Delete the i-th row and j-th column where the element aij lies.",
+   "The 3x3 sign pattern for expansion is a checkerboard: + - + / - + - / + - +.",
+   "Expansion along any row (R1, R2, R3) yields exactly the same determinant value.",
+   "Expansion along any column (C1, C2, C3) yields exactly the same determinant value.",
+   "JEE Tip: Always expand along the row or column containing the maximum number of zeros.",
+   "Sarrus' Rule: A shortcut for 3x3 determinants using diagonal products (JEE standard method).",
+   "Scalar multiplication: |k.A| = (k^n)|A|, where n is the order of square matrix A.",
+   "The determinant of an identity matrix I of any order is always 1.",
+   "Transpose property: The determinant of a matrix equals the determinant of its transpose, |A| = |Aᵀ|.",
+   "Determinant of a diagonal matrix is simply the product of its diagonal elements.",
+   "Product Rule: The determinant of a product is the product of determinants, |AB| = |A||B|.",
+   "If all elements in any row or column are zero, the determinant is zero.",
+   "Geometric meaning: The determinant of a 2x2 matrix represents the area of the mapped unit square."
+  ],
+  "s02": [
+   "Area of triangle with vertices (x1,y1), (x2,y2), (x3,y3) is 1/2 |det| with 1s in column 3.",
+   "Always use the absolute value of the determinant result since area is a positive quantity.",
+   "If area is given, solve for the unknown by taking both positive and negative determinant values.",
+   "Three points are collinear if the area of the triangle formed by them is zero.",
+   "The equation of a line joining two points is found by setting the determinant of (x,y,1) and vertices to 0.",
+   "Collinearity condition: Determinant of coordinates equals zero means points lie on a straight line."
+  ],
+  "s03": [
+   "Minor (Mij): Determinant obtained by deleting the i-th row and j-th column of element aij.",
+   "The minor of an element in a determinant of order n is a determinant of order n-1.",
+   "Cofactor (Aij): The minor Mij multiplied by the sign factor (-1)^(i+j).",
+   "The value of determinant Δ is the sum of (element × corresponding cofactor) of any row.",
+   "The value of Δ is also the sum of (element × corresponding cofactor) of any column.",
+   "Property: Sum of products of elements of one row with cofactors of another row is zero.",
+   "Property: Sum of products of elements of one column with cofactors of another column is zero.",
+   "A11 for 2x2 matrix: If A = [a b; c d], then A11 = d.",
+   "A12 for 2x2 matrix: If A = [a b; c d], then A12 = -c.",
+   "In a 3x3 determinant, A22 is the determinant of the 4 corner elements.",
+   "Verification: a11.A21 + a12.A22 + a13.A23 = 0 (row elements times second row cofactors)."
+  ],
+  "s04": [
+   "Adjoint of A (adj A): Transpose of the matrix formed by the cofactors of elements of A.",
+   "Shortcut for 2x2 adjoint: Interchange diagonal elements, change signs of off-diagonal elements.",
+   "Fundamental Theorem: A(adj A) = (adj A)A = |A|I, where I is identity matrix.",
+   "Singular matrix: A square matrix A is called singular if |A| = 0.",
+   "Non-singular matrix: A square matrix A is non-singular if |A| ≠ 0.",
+   "If A and B are non-singular of same order, AB and BA are also non-singular.",
+   "Determinant of Adjoint: |adj A| = |A|^(n-1), where n is the order of the matrix.",
+   "A square matrix A is invertible if and only if A is a non-singular matrix.",
+   "Inverse formula: A⁻¹ = (1/|A|) * adj A, valid for non-singular matrices.",
+   "Existence: If |A| = 0, the inverse A⁻¹ does not exist.",
+   "Reversal Law for Inverses: (AB)⁻¹ = B⁻¹A⁻¹.",
+   "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A).",
+   "Verification method: Use A(adj A) = |A|I to check adjoint calculations quickly in exams.",
+   "Solving matrix equations: Use post-multiplying or pre-multiplying by A⁻¹ to isolate variables.",
+   "If A² - 4A + I = O, then A⁻¹ = 4I - A by multiplying by A⁻¹.",
+   "Adjoint of identity matrix I is always I.",
+   "(A⁻¹)⁻¹ = A and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
+   "Double Adjoint: adj(adj A) = |A|^(n-2) * A.",
+   "Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)^2)."
+  ],
+  "s05": [
+   "Matrix Form: A system of linear equations is expressed as AX = B.",
+   "Coefficient Matrix (A): Elements are the coefficients of variables x, y, z.",
+   "Consistent System: A system that has at least one solution (unique or infinite).",
+   "Inconsistent System: A system that has no solution.",
+   "Case |A| ≠ 0: The system is non-singular and has a unique solution.",
+   "Unique Solution Formula: X = A⁻¹B, derived by pre-multiplying AX = B by A⁻¹.",
+   "Case |A| = 0: Calculate the product (adj A)B to determine the nature of solutions.",
+   "If |A| = 0 and (adj A)B ≠ O, the system is inconsistent (no solution).",
+   "If |A| = 0 and (adj A)B = O, the system has either infinite solutions or no solution.",
+   "Homogeneous system: AX = O, where B is a zero matrix; always has at least trivial solution.",
+   "Trivial Solution: x = 0, y = 0, z = 0 in a homogeneous system.",
+   "Non-trivial solution condition: For AX = O to have non-zero solutions, |A| must be 0.",
+   "Geometric Interpretation: Each linear equation in 3 variables represents a plane in 3D space.",
+   "Unique solution: Three planes intersecting at exactly one point.",
+   "No solution: Three planes with no common intersection (e.g., parallel planes).",
+   "Infinite solutions: Three planes intersecting along a common line or coinciding.",
+   "Solving 3x3: First compute |A|; if non-zero, proceed to cofactors.",
+   "Construction: Form the matrix of cofactors, then transpose it to get adj A.",
+   "Calculation: Multiply the matrix (adj A) by the constant column matrix B.",
+   "Final Step: Divide each element of the resulting column by |A| to get x, y, z.",
+   "System with 2 equations: Lines y = m1x+c1 and y = m2x+c2 intersection.",
+   "Word Problems: Define variables x, y, z for rates (e.g., cost per kg).",
+   "Translating constraints: 'Sum of three numbers is 6' becomes x + y + z = 6.",
+   "Cramer's Rule: Solving x = Δx / Δ, y = Δy / Δ, z = Δz / Δ.",
+   "Δx definition: Replace column 1 of Δ with the constant terms from matrix B.",
+   "Δy and Δz: Replace column 2 or 3 of Δ with constant terms respectively.",
+   "Cramer's - No solution: Δ = 0 and at least one of Δx, Δy, Δz is non-zero.",
+   "Cramer's - Infinite solutions: All Δ, Δx, Δy, Δz are zero (standard case).",
+   "Shortcut: If the question gives a matrix product, one is often the inverse of the other.",
+   "Application: Use A⁻¹ from one part of a problem to solve a related system immediately.",
+   "Verification: Substitute found values of x, y, z back into all original equations.",
+   "Inconsistent 2D: Parallel lines have |A| = 0 and (adj A)B ≠ O.",
+   "Consistent 2D with infinite solutions: Coincident lines have |A| = 0 and (adj A)B = O.",
+   "Numerical check: In AX=B, if B=0 and |A|≠0, then X=0 is the only solution."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 6,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 2,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Triangle Area via Determinants",
+   "why": [
+    "formula contains words",
+    "LaTeX does not compile: Unknown environment 'vbar'"
+   ]
+  },
+  {
+   "title": "Collinearity Condition for Three Points",
+   "why": [
+    "formula contains words",
+    "LaTeX does not compile: Unknown environment 'vbar'"
+   ]
+  },
+  {
+   "title": "Equation of a Line using Determinants",
+   "why": [
+    "formula contains words",
+    "LaTeX does not compile: Unknown environment 'vbar'"
+   ]
+  },
+  {
+   "title": "Reversal Law for Inverses: (AB)⁻¹ = B⁻¹A⁻¹",
+   "why": [
+    "copied 12+ words from NCERT: let a 3 7 2 5 and b 6 8 7 9"
+   ]
+  },
+  {
+   "title": "Verification Method: A(adj A) = |A|I",
+   "why": [
+    "copied 12+ words from NCERT: a adj a adj a a a i where i is the"
+   ]
+  },
+  {
+   "title": "Coefficient Matrix (A)",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Consistent System",
+   "why": [
+    "missing figure",
+    "core 131 words",
+    "unknown family None",
+    "core 131 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Inconsistent System",
+   "why": [
+    "missing figure",
+    "core 128 words",
+    "unknown family None",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "Case |A| ≠ 0: Non-singular System",
+   "why": [
+    "core 129 words",
+    "core 129 words (90-120)"
+   ]
+  },
+  {
+   "title": "Case |A| = 0: The Singular Case",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Inconsistent Check: (adj A)B ≠ O",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Condition for Non-Trivial Solutions",
+   "why": [
+    "core 82 words (90-120)"
+   ]
+  },
+  {
+   "title": "Geometric Interpretation of Linear Equations",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "core 79 words (90-120)"
+   ]
+  },
+  {
+   "title": "No Solution Geometry: Inconsistency",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "Word Problems: Defining x, y, z for Rates",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "The Trivial Solution",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: figure 'argand' belongs to Complex Numbers (NCERT XI), not 3D linear systems (NCERT XII)."
+   ]
+  },
+  {
+   "title": "Sign Factor (-1)^i⁺ʲ in Determinant Expansion",
+   "why": [
+    "title: modifier glyph 'ʲ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "JEE Tip: Optimize Expansion Using Zeros",
+   "why": [
+    "trap: modifier glyph 'ʲ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Transpose Property: |A| = |Aᵀ|",
+   "why": [
+    "title: modifier glyph 'ᵀ' outside the whitelist",
+    "core: modifier glyph 'ᵀ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Double Inverse and Transpose of Inverses",
+   "why": [
+    "example: modifier glyph 'ᵀ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Direct Application of Calculated A⁻¹",
+   "why": [
+    "core: modifier glyph 'ᵀ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula contains words",
+  "formula contains words",
+  "LaTeX does not compile: Unknown environment 'vbar'",
+  "formula contains words",
+  "LaTeX does not compile: Unknown environment 'vbar'",
+  "formula contains words",
+  "LaTeX does not compile: Unknown environment 'vbar'",
+  "formula contains words",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: let a 3 7 2 5 and b 6 8 7 9",
+  "copied 12+ words from NCERT: a adj a adj a a a i where i is the",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "missing figure",
+  "core 131 words",
+  "unknown family None",
+  "core 131 words (90-120)",
+  "formula is not an equation",
+  "missing figure",
+  "core 128 words",
+  "unknown family None",
+  "core 128 words (90-120)",
+  "core 129 words",
+  "core 129 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "core 82 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "core 79 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "core 83 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 75,
+  "agreed": 72,
+  "disputed": 3,
+  "card_wrong": 3,
+  "verifier_wrong": 0,
+  "changed": 2,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Absolute Value for Area Calculations",
+    "issues": [
+     "numeric: absolute value 1/2|-12| cannot be -6; first expansion uses wrong coordinate y1=3 instead of 0"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example expansion uses wrong coordinates and gives det -6 instead of -12; the absolute value of the half-determinant is 6, and the core wrongly says the sign is discarded from the determinant rather than the half-determinant.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Vanishing Sum: Row Elements times Other Row Cofactors",
+    "issues": [
+     "fact: the orthogonal property is a general theorem, not restricted to matrices with identical rows.",
+     "fact: determinant values are dimensionless scalars; the check value '0 units' is incorrect."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Check line gives units for a dimensionless scalar, and the core wrongly attributes the zero result only to identical rows, which is a general theorem.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The Trivial Solution",
+    "issues": [
+     "other: Figure 'argand' is for complex numbers and does not belong to the matrices/determinants section.",
+     "numeric: The formula specifies a 3D vector [0, 0, 0]^T, but the example only contains two variables x, y."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example uses two variables while the formula is 3-component, a numeric inconsistency; the figure reference is also out of section.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: figure 'argand' belongs to Complex Numbers (NCERT XI), not 3D linear systems (NCERT XII)."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 11,
+  "sample_flagged_cards": 6,
+  "full_check": true,
+  "flags": 54
+ },
+ "dupes": [
+  "Invariance of Determinant Under Column Expansion",
+  "Determinant Evaluation using Column Cofactors",
+  "Orthogonal Property: Elements of Rᵢ and Cofactors of Rⱼ",
+  "Orthogonal Property: Elements of Cᵢ and Cofactors of Cⱼ",
+  "Cofactor A₁₂ of 2x2 Matrix: A₁₂ = -c"
+ ],
+ "retagged": [
+  [
+   "Determinant of Identity Matrix: |I| = 1",
+   "4.2",
+   "4.5"
+  ],
+  [
+   "The Determinant Product Rule: |AB| = |A||B|",
+   "4.2",
+   "4.5"
+  ],
+  [
+   "Construction: Matrix of Cofactors and Adjoint",
+   "4.6",
+   "4.5"
+  ]
+ ],
+ "latex_dropped": 5,
+ "dropped_publish": [
+  {
+   "title": "Zero Determinant from a Vanishing Row or Column",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Condition for Uniqueness: a₁b₂ − a₂b₁ ≠ 0",
+   "key": "kit/c648f6cd4ab09d51.webp",
+   "pass": false,
+   "why": "The diagram incorrectly shows intersecting lines with a right angle mark, which does not match the card.",
+   "round": 1
+  },
+  {
+   "title": "Determinant as a Functional Mapping",
+   "key": "kit/e092791cc4f0c365.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Notation: |A| is Determinant, not Modulus",
+   "key": "kit/d461b11674f8126d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Existence: Only Square Matrices have Determinants",
+   "key": "kit/99e32d5f36f25d01.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant of a 1×1 Matrix",
+   "key": "kit/58d43dc798bafbf1.webp",
+   "pass": true,
+   "why": "The text-flow correctly shows the definition, formula, and worked example for 1x1 determinants.",
+   "round": 1
+  },
+  {
+   "title": "Calculation of 2×2 Determinants: ad − bc",
+   "key": "kit/3170671962d70778.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "3×3 Determinant: Expansion by Minors",
+   "key": "kit/9b698e2b47542d5d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Expansion along Row 1: The (+ − +) Rule",
+   "key": "kit/971ea434dac5f823.webp",
+   "pass": true,
+   "why": "Accurately represents determinant expansion rules, formula, and example check in a clean flow.",
+   "round": 1
+  },
+  {
+   "title": "Sub-determinant: Deleting Rows and Columns",
+   "key": "kit/1194a81f72b13850.webp",
+   "pass": true,
+   "why": "Accurately represents the sub-determinant process steps and worked example from the card.",
+   "round": 1
+  },
+  {
+   "title": "The 3x3 Checkerboard Sign Pattern",
+   "key": "kit/989c58c45126c1c6.webp",
+   "pass": false,
+   "why": "Fails to show the actual 3x3 checkerboard sign pattern grid.",
+   "round": 1
+  },
+  {
+   "title": "Invariance of Determinant Under Row Expansion",
+   "key": "kit/02dfe272ead20e02.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Sarrus' Rule: A 3x3 Determinant Shortcut",
+   "key": "kit/b2a2ad16f6b8213e.webp",
+   "pass": true,
+   "why": "Clean text-box flow displaying Sarrus rule formula and worked example check correctly.",
+   "round": 1
+  },
+  {
+   "title": "Scalar multiplication: |k.A| = (kⁿ)|A|",
+   "key": "kit/2c054b37d5dc6c19.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant of Identity Matrix: |I| = 1",
+   "key": "kit/16f485a1a414c5ea.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Diagonal Matrix Determinant: |A| = Π aii",
+   "key": "kit/b81f16ffe366d198.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Determinant Product Rule: |AB| = |A||B|",
+   "key": "kit/f3d1586937e49817.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the determinant product rule and the worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Geometric Meaning: Area of Mapped Unit Square",
+   "key": "kit/d57a3e8fdd45499e.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists the card's title, formula, and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Absolute Value for Area Calculations",
+   "key": "kit/b1293779680f9f2d.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Solving for Unknowns when Area is Given",
+   "key": "kit/ec7a9c759c2a068b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant Property of Collinear Coordinates",
+   "key": "kit/d7dd8fb78dc8c46e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Minor (Mij): Determinant of a Reduced Submatrix",
+   "key": "kit/dea4703d24f3d7b4.webp",
+   "pass": true,
+   "why": "Accurately represents matrix minor definition, formula, and example check in a clean text-box flow.",
+   "round": 1
+  },
+  {
+   "title": "Reduction of Order: Minor of a Determinant",
+   "key": "kit/eb13f21786319a32.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cofactor (Aij): The Signed Minor",
+   "key": "kit/505f666f6146d041.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant Value via Cofactor Expansion",
+   "key": "kit/68ada738e5fe1585.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cofactor A₁₁ of a 2x2 Matrix",
+   "key": "kit/92d0213505367af9.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately outlines the concept, formula, and numerical check.",
+   "round": 1
+  },
+  {
+   "title": "Minor and Cofactor of Center Element A₂₂",
+   "key": "kit/2e7749b3b5705357.webp",
+   "pass": true,
+   "why": "Accurately represents the steps and formula for finding minor and cofactor A22.",
+   "round": 1
+  },
+  {
+   "title": "Vanishing Sum: Row Elements times Other Row Cofactors",
+   "key": "kit/9e280cbcb11f3ff2.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Adjoint of a Square Matrix (adj A)",
+   "key": "kit/08fda46aabf68777.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Shortcut for 2x2 Adjoint",
+   "key": "kit/ccd4f4cd31450717.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Fundamental Theorem: A(adj A) = |A|I",
+   "key": "kit/c03fc6b225124483.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Singular Matrix: |A| = 0",
+   "key": "kit/703102732f9cde72.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Non-singular Matrix: |A| ≠ 0",
+   "key": "kit/89f7f5c3730b225c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Product of Non-singular Matrices",
+   "key": "kit/5ad9073c87ead06b.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing the core determinant product property and worked example.",
+   "round": 1
+  },
+  {
+   "title": "Determinant of Adjoint: |adj A| = |A|ⁿ⁻¹",
+   "key": "kit/c143cc42d78588e3.webp",
+   "pass": false,
+   "why": "The text-box flow contains disconnected and out-of-order snippets not matching the card steps.",
+   "round": 1
+  },
+  {
+   "title": "Condition for Invertibility",
+   "key": "kit/6f89290344a4b115.webp",
+   "pass": false,
+   "why": "The text inside the lower box is cut off awkwardly at '[[6+8'.",
+   "round": 1
+  },
+  {
+   "title": "The Inverse Matrix Formula: A⁻¹ = (1/|A|) adj A",
+   "key": "kit/681e90d19a4d5309.webp",
+   "pass": false,
+   "why": "The diagram incorrectly shows a geometric vector transformation instead of matrix adjoint/determinant formula steps.",
+   "round": 1
+  },
+  {
+   "title": "Existence of Inverse: Singular vs Non-singular",
+   "key": "kit/ba277b5f02640027.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A)",
+   "key": "kit/0cc75188f037a54c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Solving Matrix Equations: AX = B",
+   "key": "kit/ae5d63fe02ae55d4.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Finding Inverse from Polynomial Equations",
+   "key": "kit/86cb57820f9b04e1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Adjoint of the Identity Matrix I is I",
+   "key": "kit/37453184216dc1a8.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Double Adjoint of a Matrix: adj(adj A) = |A|ⁿ⁻² A",
+   "key": "kit/37541692311be132.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)²)",
+   "key": "kit/ddf3164b4601f0ef.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Matrix Form: AX = B",
+   "key": "kit/2d1f1d5c10165d27.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Unique Solution Formula: X = A⁻¹B",
+   "key": "kit/334279d4857335ca.webp",
+   "pass": true,
+   "why": "The diagram correctly displays the unique solution formula and the condition for failure.",
+   "round": 1
+  },
+  {
+   "title": "Singular Systems with (adj A)B = O",
+   "key": "kit/b3361a0be99e343e.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Homogeneous Systems: AX = O",
+   "key": "kit/357cccc1f70bd0f3.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Unique Solution Geometry",
+   "key": "kit/9f8f6a668e57d8e6.webp",
+   "pass": false,
+   "why": "The concept is geometric, but a 3D intersection diagram would be much better than text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Infinite Solutions Geometry",
+   "key": "kit/5957ec52c7289fd1.webp",
+   "pass": false,
+   "why": "The text box cuts off mid-sentence ('To express these solutions').",
+   "round": 1
+  },
+  {
+   "title": "Solving 3x3 Systems: Determinant Check",
+   "key": "kit/24ad9f5f08d9b902.webp",
+   "pass": false,
+   "why": "Example matrix and numbers do not match the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Construction: Matrix of Cofactors and Adjoint",
+   "key": "kit/f29ca5dfe7afe370.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Calculation: Product of Adjoint A and Matrix B",
+   "key": "kit/9bc94a531cfdfeab.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Final Step: Scaling by 1/|A| to find x, y, z",
+   "key": "kit/1684a14f3f16e45b.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "System of 2 Equations: Intersection of Lines",
+   "key": "kit/13e3d0df7fb001ab.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Translating Constraints: Equations from Statements",
+   "key": "kit/66e207717bf1a516.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cramer's Rule: Determinant-Based Solutions",
+   "key": "kit/99101af1af4345b1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "The Δx Determinant in Matrix Method",
+   "key": "kit/15aadb1f7bdbb5d3.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Defining Δy and Δz for Multi-Variable Systems",
+   "key": "kit/9720e4f1e72cea4c.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cramer's Rule: Condition for No Solution",
+   "key": "kit/b768896a784608a1.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Cramer's Rule: Condition for Infinite Solutions",
+   "key": "kit/b801884440fc4e68.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Matrix Product Shortcut for Inverse Calculation",
+   "key": "kit/e0360fc0f30ba643.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  },
+  {
+   "title": "Solution Verification by Back-Substitution",
+   "key": "kit/ad30d52bfadaef98.webp",
+   "pass": false,
+   "why": "The text in the bottom box is cut off ('values of x').",
+   "round": 1
+  },
+  {
+   "title": "Inconsistency in 2D: Parallel Lines",
+   "key": "kit/ee441f7862318630.webp",
+   "pass": true,
+   "why": "preflight-verified spec (same family and values; code gates pass)",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 63,
+  "template_planned": 44,
+  "first_pass_ok": 41,
+  "rate": 0.932,
+  "photo_planned": 0,
+  "concept_planned": 14
+ },
+ "photos": [
+  [
+   "Condition for Uniqueness: a₁b₂ − a₂b₁ ≠ 0",
+   "Modeling with Linear Functions.  Graphs illustrating the thr",
+   "OpenStax"
+  ],
+  [
+   "Unique Solution Geometry",
+   "Systems of Linear Equations: Three Variables. (a)Three plane",
+   "OpenStax"
+  ],
+  [
+   "Infinite Solutions Geometry",
+   "Gaussian_elimination_of_a_linear_system_with_infinitely_many",
+   "Wikimedia Commons"
+  ],
+  [
+   "Sarrus' Rule: A 3x3 Determinant Shortcut",
+   "Sarrus_rule_full_step.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 18,
+ "import": {
+  "checked": 63,
+  "imported": 63,
+  "added": 63,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-d-v3-001",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Condition for Uniqueness: a₁b₂ − a₂b₁ ≠ 0",
+   "gist": "A system of two linear equations has a unique solution if and only if the cross-product difference of its coefficients is non-zero.",
+   "core": "Consider a system of linear equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂. From coordinate geometry, these represent two lines. They intersect at exactly one point if their slopes are unequal, meaning a₁/a₂ ≠ b₁/b₂. Cross-multiplying gives a₁b₂ − a₂b₁ ≠ 0. This scalar quantity is called the determinant of the coefficient matrix. It serves as a diagnostic tool for the solvability of the system. If this value is zero, the lines are either parallel or coincident, leading to no solution or infinitely many solutions. This algebraic condition is the foundation of matrix inversion.",
+   "example": "For 2x + 3y = 5 and 4x + 7y = 10, the coefficients are a₁=2, b₁=3, a₂=4, b₂=7. Calculating the difference: (2 × 7) - (4 × 3) = 14 - 12 = 2. Since 2 ≠ 0, a unique solution exists for x and y. Check: a₁b₂ - a₂b₁ = 2 (Non-zero).",
+   "shortcut": "Always check a₁b₂ - a₂b₁ first; if it is zero, do not waste time trying to find a unique (x, y) solution.",
+   "insight": "This number represents the 'scaling factor' of the transformation. If it is zero, the 2D space collapses into a line or point, losing information.",
+   "trap": "Writing a₁a₂ − b₁b₂ (pairing like coefficients) instead of the cross-product a₁b₂ − a₂b₁.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "determinants/1637c14faa130f99.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Precalculus 2E · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Precalculus 2E",
+    "source_url": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49326/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-002",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Determinant as a Functional Mapping",
+   "gist": "The determinant is a function f: M → K that associates every square matrix with a unique scalar value (real or complex).",
+   "core": "The determinant is not just a calculation but a mathematical function where the domain is the set of all square matrices (M) and the codomain is the set of numbers (K), which can be real or complex. For any square matrix A, the function f(A) = |A| assigns a single, unique scalar k. This mapping is essential because it allows us to represent a multi-dimensional array of numbers as a single value that captures the matrix's essential properties, such as invertibility and volume-scaling. This function is defined only for square matrices. For a given matrix, the output is unique and depends entirely on the elements aij.",
+   "formula": "f: M \\to K \\text{ where } f(A) = |A|",
+   "example": "Let M be a set of matrices. If A = [[2, 4], [-1, 2]], then det(A) = (2 × 2) - (-1 × 4) = 4 + 4 = 8. If B = [[1, 0], [0, 1]], then det(B) = 1. The function f maps A → 8 and B → 1. Check: f(A) = 8 (Scalar).",
+   "shortcut": "Think of det as a 'distillation' process: it boils down a complex square matrix into a single characteristic number.",
+   "insight": "In linear algebra, this mapping tells us how the 'size' of a unit shape changes under the linear transformation represented by the matrix.",
+   "trap": "Assuming the determinant can return a matrix; it always results in a scalar (a number).",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/e092791cc4f0c365.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mapping",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mapping",
+     "A": [
+      "A",
+      "B",
+      "C"
+     ],
+     "B": [
+      "|A|",
+      "|B|",
+      "|C|"
+     ],
+     "pairs": [
+      [
+       "A",
+       "|A|"
+      ],
+      [
+       "B",
+       "|B|"
+      ],
+      [
+       "C",
+       "|C|"
+      ]
+     ],
+     "caption": "Determinant maps square matrices to scalar values"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-003",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Notation: |A| is Determinant, not Modulus",
+   "gist": "The vertical bars |A| around a matrix represent its determinant. Unlike numbers, for matrices, this symbol does not mean absolute value.",
+   "core": "In matrix algebra, the symbol |A| or det(A) is used to denote the determinant of a square matrix A. While the notation is identical to the modulus or absolute value used for real numbers and vectors, the meaning is entirely different. For a real number x, |x| is always non-negative. However, the determinant |A| can be positive, negative, or zero. It is a common convention to read |A| as 'determinant of A'. This scalar value is calculated using specific expansion rules based on the order of the matrix. Note that the matrix itself is enclosed in square brackets [], while the determinant elements are enclosed in vertical bars ||.",
+   "formula": "|A| = \\text{det}(A)",
+   "example": "For matrix A = [[1, 2], [3, 4]], the determinant is written as |A| = |1 2; 3 4|. Calculation: (1 × 4) - (3 × 2) = 4 - 6 = -2. Although |-2| = 2 for numbers, |A| = -2 for this matrix. Check: |A| = -2 (Units: Scalar).",
+   "shortcut": "Always read |A| aloud as 'determinant A' to avoid the mental trap of thinking it must be positive.",
+   "insight": "The bars represent a 'measure' of the matrix, much like length is a measure of a segment, but this measure accounts for orientation (hence negative signs).",
+   "trap": "Changing a negative determinant result to positive because of the absolute value bars.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/14541356df49d344.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "|A| is Determinant",
+      "|A| = det(A)",
+      "Check: |A| = -2 (Units: Scalar)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-004",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Existence: Only Square Matrices have Determinants",
+   "gist": "The determinant is a property exclusive to square matrices (n × n). Rectangular matrices (m × n, m ≠ n) do not have determinants.",
+   "core": "By definition, a determinant is associated only with square matrices, where the number of rows equals the number of columns. This is because the algebraic definition involves products formed by taking exactly one element from each row and each column, which is only possible in a square configuration. If a matrix is rectangular, say 2 × 3, it represents a transformation between different dimensions, and the concept of a 'scaling factor' or 'unique scalar' via cross-multiplication does not apply in the same way. Consequently, expressions like det(A) are undefined if A is not square. In JEE, if a question asks for the determinant of a non-square matrix, the answer is that it does not exist.",
+   "example": "Matrix M = [[2, 1], [1, 3]] is 2 × 2 (square). Det(M) = (2 × 3) - (1 × 1) = 5. A matrix B = [[1, 2, 3], [4, 5, 6]] is 2 × 3 (rectangular); det(B) is undefined. Check: 2 rows = 2 columns (Square).",
+   "shortcut": "Before calculating, check the order. If rows ≠ columns, stop; the determinant is not defined.",
+   "insight": "A square matrix maps a space to itself (e.g., 2D to 2D), allowing us to measure how it changes 'area'. A rectangular matrix maps between different dimensions.",
+   "trap": "Attempting to calculate a determinant for a rectangular matrix by ignoring the extra column or row.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/99e32d5f36f25d01.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-005",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Determinant of a 1×1 Matrix",
+   "gist": "For a square matrix of order 1, A = [a], the determinant is the value of the single element 'a' itself.",
+   "core": "The simplest case of a determinant is for a matrix of order 1 × 1. Such a matrix contains only one element, say a₁₁. Following the definition of a determinant as a number associated with a square matrix, for order 1, the determinant is defined to be exactly that element. It is important not to confuse |a| with the absolute value here. If the single element is -5, the determinant is -5. This forms the base case for the recursive definition of larger determinants. There are no cross-products or subtractions involved at this level because there is only one row and one column.",
+   "formula": "A = [a] \\implies |A| = a",
+   "example": "If A = [-7], then the determinant |A| = -7. If B = [10], then |B| = 10. Note: the vertical bars around the matrix A = [-7] result in |A| = -7, not 7. Check: |A| = -7 (Same as element).",
+   "shortcut": "The 1x1 determinant is just the 'naked' number inside the bracket, keeping its original sign.",
+   "insight": "A 1x1 matrix represents a transformation on a 1D line; the determinant is the factor by which lengths are stretched (including direction/sign).",
+   "trap": "Applying absolute value rules and writing |-5| = 5 for a matrix A = [-5].",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/58d43dc798bafbf1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant of a 1×1 Matrix",
+      "A = [a] ⇒ |A| = a",
+      "Check: |A| = -7 (Same as element)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-006",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Calculation of 2×2 Determinants: ad − bc",
+   "gist": "The determinant of a 2x2 matrix is found by subtracting the product of the off-diagonal elements from the product of the main diagonal elements.",
+   "core": "For a matrix of order 2, represented as [[a, b], [c, d]], the determinant is defined by the specific arithmetic operation ad - bc. Here, 'a' and 'd' are the elements of the primary diagonal (top-left to bottom-right), and 'b' and 'c' are the elements of the secondary diagonal (top-right to bottom-left). This formula arises from the need to determine if a system of two equations has a unique solution. The result is a scalar that geometrically represents the signed area of the parallelogram formed by the row vectors of the matrix. This calculation is the fundamental building block for evaluating higher-order determinants through expansion.",
+   "formula": "|A| = ad - bc",
+   "example": "Evaluate |M| for M = [[2, 1], [1, 3]]. Here a=2, b=1, c=1, d=3. Calculation: (2 × 3) - (1 × 1) = 6 - 1 = 5. Check: 5 (Scalar area factor).",
+   "shortcut": "Remember 'Down-Right minus Down-Left'. Multiply the main diagonal first, then subtract the other.",
+   "insight": "If ad - bc = 1, the transformation preserves area. If it is 0, the area is squashed to zero, meaning the matrix is singular.",
+   "trap": "Subtracting in the wrong order (bc - ad) or adding the products (ad + bc).",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/3170671962d70778.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "caption": "2x2 Determinant Calculation: ad - bc"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-007",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "3×3 Determinant: Expansion by Minors",
+   "gist": "A 3x3 determinant is evaluated by breaking it down into a sum of three 2x2 determinants, each multiplied by its respective element and a positional sign.",
+   "core": "Evaluating a 3 × 3 determinant requires Laplace expansion along any one of its three rows or three columns. The process involves choosing a row (or column), and for each element, multiplying it by the determinant of the 2 × 2 sub-matrix remaining after deleting that element's row and column. A 'checkerboard' sign convention is applied: the element aij is multiplied by (-1)^(i+j). This reduces the complex 3D volume problem into manageable 2D area calculations. The final value is the same regardless of which row or column is chosen for expansion. This method is used extensively in physics for cross products and finding volumes of parallelepipeds.",
+   "formula": "|A| = \\sum_{j=1}^{3} (-1)^{i+j} a_{ij} M_{ij}",
+   "example": "Given vertices (1,2), (4,5), (1,5), the area matrix is [[1,2,1],[4,5,1],[1,5,1]]. Expand along R1: 1(5-5) - 2(4-1) + 1(20-5) = 1(0) - 2(3) + 1(15) = -6 + 15 = 9. Check: 9 (Scalar value).",
+   "shortcut": "Expand along the row or column containing the most zeros to minimize the number of 2x2 determinants you need to calculate.",
+   "insight": "Expanding a 3x3 determinant is like slicing a 3D solid into 2D layers to calculate its total oriented volume.",
+   "trap": "Forgetting the negative sign for the middle element (a₁₂) when expanding along the first row.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/9b698e2b47542d5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "detarea",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "detarea",
+     "pts": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-008",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Expansion along Row 1: The (+ − +) Rule",
+   "gist": "Expansion along the first row follows the pattern: a₁₁(sub-det) − a₁₂(sub-det) + a₁₃(sub-det).",
+   "core": "To expand a 3 × 3 determinant along the first row (R1), we take each element a₁₁, a₁₂, and a₁₃ and multiply them by their corresponding minors. The sign for a₁₁ is positive because (-1)^(1+1) = 1. The sign for a₁₂ is negative because (-1)^(1+2) = -1. The sign for a₁₃ is positive because (-1)^(1+3) = 1. Specifically, |A| = a₁₁(a₂₂a₃₃ - a₃₂a₂₃) - a₁₂(a₂₁a₃₃ - a₃₁a₂₃) + a₁₃(a₂₁a₃₂ - a₃₁a₂₂). This 'plus-minus-plus' pattern is the most common way students evaluate determinants in exams. It effectively decomposes the 3 × 3 grid into weighted 2 × 2 segments.",
+   "formula": "|A| = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13}",
+   "example": "Evaluate |A| = [[1, 2, 4], [-1, 3, 0], [4, 1, 0]]. Along R1: 1(3×0-1×0) - 2(-1×0-4×0) + 4(-1×1-4×3) = 1(0) - 2(0) + 4(-1-12) = 4(-13) = -52. Check: -52 (Scalar value).",
+   "shortcut": "The signs follow a checkerboard: [[+, -, +], [-, +, -], [+, -, +]]. Use this to quickly assign signs to any element.",
+   "insight": "The negative sign on a₁₂ reflects the change in orientation when we skip a dimension to form the sub-matrix.",
+   "trap": "Forgetting to change the sign of a₁₂, especially if a₁₂ itself is already a negative number.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/971ea434dac5f823.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Expansion along Row 1: The Rule",
+      "|A| = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃",
+      "Check: -52 (Scalar value)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-009",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Sub-determinant: Deleting Rows and Columns",
+   "gist": "To find the minor associated with aij, remove the i-th row and j-th column to reduce the order by one.",
+   "core": "The expansion of a determinant of order n involves smaller determinants of order (n-1). For a specific element aij, we define a sub-determinant by physically removing all elements that share the same row (row i) and the same column (column j) as aij. The remaining elements form a square matrix of one dimension less. This process is the foundation for calculating Minors and Cofactors. For a 3x3 determinant, deleting the row and column of any element leaves a 2x2 determinant, which is then calculated using the cross-product rule. This reduction method allows us to solve complex determinants by breaking them into simpler parts.",
+   "formula": "M_{ij} = \\det(A \\setminus \\{i,j\\})",
+   "example": "For a 3x3 matrix with rows [1,2,3], [4,5,6], [7,8,9], to find the sub-determinant for element a₁₁=1, delete the 1st row and 1st column. Remaining entries: [[5,6],[8,9]]. Calculation: (5×9)-(8×6) = 45-48 = -3. Check: Result is a scalar -3.",
+   "shortcut": "Visualize a cross centered at aij; only the four numbers not covered by the 'cross' arms are used for the 2x2 calculation.",
+   "insight": "Reducing the dimension is like looking at a cross-section; you ignore everything in the line of sight of that specific element to see the 'remainder' of the matrix.",
+   "trap": "Leaving out an element or shifting the remaining elements; always maintain the relative order of the remaining entries.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/1194a81f72b13850.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Deleting Rows and Columns",
+      "Mij = det(A setminus i,j)",
+      "Check: Result is a scalar -3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-010",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "The 3x3 Checkerboard Sign Pattern",
+   "gist": "A visual mnemonic where signs alternate starting with + at the top-left (1,1) position.",
+   "core": "The sign factors (-1)^(i+j) for a 3x3 matrix form a distinct checkerboard pattern. Starting at the first element (1,1), the sign is positive because 1+1=2 is even. As you move to any adjacent element (horizontally or vertically), the sign flips because one index changes by exactly one unit, changing the parity of the sum. This pattern is: row 1 (+, -, +), row 2 (-, +, -), and row 3 (+, -, +). This grid is vital for both Laplace expansion and finding the cofactor matrix. The symmetry ensures that the determinant value remains consistent regardless of the path chosen for expansion.",
+   "example": "Expanding along Row 2 of a 3x3 matrix: the first term (a₂₁) must be multiplied by -1, the second (a₂₂) by +1, and the third (a₂₃) by -1. Check: Sign at a₂₁ is (-1)^(2+1) = -1.",
+   "shortcut": "Start with + at top-left and just alternate signs as you go across or down. Diagonals in a 3x3 are always positive.",
+   "insight": "The alternating signs are a consequence of the 'alternating' property of determinants: swapping two rows must change the sign of the determinant.",
+   "trap": "Starting with a negative sign at (1,1). Always verify that a₁₁ is positive.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/989c58c45126c1c6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The 3x3 Checkerboard Sign Pattern",
+      "Check: Sign at a₂₁ is (-1)^(2+1) = -1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-011",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Invariance of Determinant Under Row Expansion",
+   "gist": "A determinant's value is the same whether you expand along the first, second, or third row.",
+   "core": "The value of a determinant is unique and does not depend on the choice of row used for expansion. This is known as the Laplace expansion. If you choose Row 1, Row 2, or Row 3, and correctly apply the (-1)^(i+j) signs to the products of elements and their corresponding sub-determinants, the final sum is identical. This holds because a determinant is defined as a sum over all possible permutations of elements, and row expansion is simply a way to group these terms. For a 2x2 matrix, expanding along R1 gives (a11*a22 - a12*a21), which is the standard definition. This flexibility is a powerful tool for simplifying arithmetic in higher-order matrices.",
+   "formula": "\\Delta = \\sum_{j=1}^{n} a_{ij} C_{ij} \\text{ for any } i",
+   "example": "For A = [[1, 2], [3, 4]]. Expand R1: 1(4) - 2(3) = 4 - 6 = -2. Expand R2: -3(2) + 4(1) = -6 + 4 = -2. Both yield -2. Check: det = (1×4)-(2×3) = -2.",
+   "shortcut": "Pick the row with the smallest numbers or the most zeros to minimize multiplication errors.",
+   "insight": "Think of the determinant as the 'volume' scale factor; the volume of a parallelepiped shouldn't change just because you decided to measure it starting from a different edge.",
+   "trap": "Using the same sign pattern for every row. Remember that Row 2 starts with a negative sign (- + -).",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/02dfe272ead20e02.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Expansion along any Row yields the same Determinant"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-012",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Sarrus' Rule: A 3x3 Determinant Shortcut",
+   "gist": "A visual method using the sum of products along three primary diagonals minus three secondary diagonals.",
+   "core": "Sarrus' Rule is a mnemonic for 3x3 determinants. To use it, write down the three columns of the matrix and then repeat the first two columns to the right. The determinant is the sum of the products of the three full 'downward' diagonals minus the sum of the products of the three full 'upward' diagonals. While this method is very fast for numeric 3x3 determinants in JEE, it is important to note that it does not work for determinants of order 4x4 or higher. For larger matrices, Laplace expansion or row reduction properties must be used. It provides a purely computational path without needing to compute individual cofactors.",
+   "formula": "\\Delta = (d_1+d_2+d_3) - (u_1+u_2+u_3)",
+   "example": "Diagonals: (1·5·9)+(2·6·7)+(3·4·8)=225. Upward: (3·5·7)+(1·6·8)+(2·4·9)=225. Det = 225-225 = 0. Check: rows are in AP, so det is 0.",
+   "shortcut": "Write C1, C2, C3, C1, C2. Multiply ↘ and add; multiply ↗ and subtract.",
+   "insight": "Sarrus' rule is essentially a flattened version of the expansion formula, capturing all 6 permutations (3! = 6) that define a 3x3 determinant.",
+   "trap": "Attempting to apply Sarrus' Rule to a 2x2 or 4x4 matrix. It is strictly for 3x3.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "determinants/af5e6954c0dbd233.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Dimitris131 · Public domain",
+    "licence": "Public domain",
+    "author": "Dimitris131",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sarrus_rule_full_step.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-013",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Scalar multiplication: |k.A| = (kⁿ)|A|",
+   "gist": "Multiplying a matrix of order n by a scalar k increases its determinant by a factor of k to the power n.",
+   "core": "When a square matrix A of order n is multiplied by a scalar k, every single element in every row is multiplied by k. According to the properties of determinants, taking a common factor k out of one row multiplies the determinant by k. Since there are n rows in a matrix of order n, we can factor out k from each of the n rows individually. This results in the determinant being multiplied by k × k × ... × k (n times), which is k^n. This is a fundamental difference between matrix algebra (where kA multiplies every element) and determinant algebra (where a factor affects only one row/column).",
+   "formula": "|kA| = k^n |A|",
+   "example": "Let A = [[1, 0], [0, 1]], so |A| = 1. Let k = 2. Then 2A = [[2, 0], [0, 2]]. |2A| = (2×2) - (0×0) = 4. Using the formula for n=2: |2A| = 2² |A| = 4 × 1 = 4. Check: 4 = 4.",
+   "shortcut": "Always check the order 'n' of the matrix first. For 3x3, |2A| is 8|A|, not 2|A| or 6|A|.",
+   "insight": "Determinant represents an n-dimensional volume. Scaling every side of an n-dimensional cube by k scales the volume by k^n.",
+   "trap": "Mistakenly thinking |kA| = k|A|. This is only true for 1x1 matrices. For n > 1, the exponent is mandatory.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/2c054b37d5dc6c19.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "caption": "Scalar Property: |2A| = 2²|A| for n=2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-014",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Determinant of Identity Matrix: |I| = 1",
+   "gist": "The determinant of an identity matrix I, regardless of its order n, is always 1. It represents the volume of a unit n-cube.",
+   "core": "The identity matrix I is a square matrix where every diagonal entry is 1 and all off-diagonal entries are 0. To calculate the determinant, we expand along any row or column. For a 2x2 identity matrix, |I| = (1)(1) - (0)(0) = 1. In higher orders, expanding along the first row yields (1) multiplied by the determinant of the remaining identity sub-matrix of order n-1. By induction, this product of ones always equals unity. Geometrically, the determinant represents the volume scaling factor of a linear transformation; since the identity transformation leaves space unchanged, its determinant is 1. This result holds for any integer order n.",
+   "formula": "|I_n| = 1",
+   "example": "For a 2x2 identity matrix I = [[1, 0], [0, 1]], the determinant is calculated as |I| = (1 × 1) - (0 × 0) = 1 - 0 = 1. \nCheck: 1 unitless.",
+   "shortcut": "Always 1. Any power of I also has a determinant of 1 because |I^k| = |I|^k = 1^k.",
+   "insight": "An identity matrix represents a 'do-nothing' transformation. Since it doesn't stretch or squash space, the area or volume scale factor remains exactly 1.",
+   "trap": "Taking the determinant of I as the sum of its diagonal entries (n) rather than their product (1).",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/16f485a1a414c5ea.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "caption": "Determinant of Identity Matrix I is 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-015",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Diagonal Matrix Determinant: |A| = Π aii",
+   "gist": "The determinant of a diagonal matrix is the product of its diagonal elements. All off-diagonal zeros make terms outside the main diagonal vanish.",
+   "core": "A diagonal matrix has non-zero entries only on the main diagonal (a₁₁, a₂₂, ... ann). When calculating the determinant of such a matrix, any expansion along a row or column will contain only one non-zero term: the diagonal element multiplied by its minor. This minor is itself a determinant of a smaller diagonal matrix. Consequently, the entire determinant simplifies to the product of all diagonal elements. This property also applies to upper and lower triangular matrices. In competitive exams, this allows for near-instant evaluation of complex-looking matrices. If any diagonal element is zero, the determinant is immediately zero.",
+   "formula": "|A| = a_{11} × a_{22} × ... × a_{nn}",
+   "example": "Consider diagonal matrix A = [[2, 0], [0, 3]]. \nExpansion: |A| = (2 × 3) - (0 × 0) = 6. \nFor 3x3: diag(2, 5, 10) gives |A| = 2 × 5 × 10 = 100. \nCheck: 100 unitless.",
+   "shortcut": "For diagonal, upper triangular, or lower triangular matrices, just multiply the diagonal numbers.",
+   "insight": "A diagonal matrix represents scaling along the coordinate axes. The total volume change is the product of the scaling factors in each dimension.",
+   "trap": "Adding the diagonal elements (Trace) instead of multiplying them to find the determinant.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/b81f16ffe366d198.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "caption": "Diagonal Matrix: |A| = 2 × 3 = 6"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-016",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "The Determinant Product Rule: |AB| = |A||B|",
+   "gist": "The determinant of the product of two square matrices of the same order is equal to the product of their individual determinants.",
+   "core": "For any two square matrices A and B of order n, the operation of finding a determinant distributes over matrix multiplication. This property is vital because matrix multiplication is complex, while scalar multiplication is simple. If either A or B is singular (determinant is zero), their product AB must also be singular. This rule extends to multiple matrices such as |ABC| = |A||B||C|. Notably, while AB is usually not equal to BA, their determinants are always identical because |AB| = |A||B| = |B||A| = |BA|. This identity holds only for square matrices of the same dimensions.",
+   "formula": "|AB| = |A||B|",
+   "example": "Let A = [[2, 0], [0, 3]] and B = [[1, 2], [3, 4]]. Then |A| = 6 and |B| = 4 - 6 = -2. The product AB = [[2, 4], [9, 12]]. Then |AB| = (2 × 12) - (4 × 9) = 24 - 36 = -12. Check: |A||B| = 6 × (-2) = -12.",
+   "shortcut": "To find |Aⁿ|, simply calculate |A|ⁿ. This saves huge time compared to multiplying the matrix n times before taking the determinant.",
+   "insight": "Think of the determinant as a scaling factor. If A stretches space by 2 and B by 3, the combined transformation AB stretches space by 2 × 3 = 6.",
+   "trap": "Confusing a zero determinant with a zero matrix; a matrix with many nonzero entries can still have determinant zero.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/f3d1586937e49817.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Determinant Product Rule",
+      "|AB| = |A||B|",
+      "Check: |A||B| = 6 × (-2) = -12"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-017",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Geometric Meaning: Area of Mapped Unit Square",
+   "gist": "For a 2×2 matrix, the absolute value of the determinant represents the area of the parallelogram formed by mapping the unit square.",
+   "core": "A 2×2 matrix acts as a linear transformation on the Cartesian plane. The unit square, defined by vectors (1,0) and (0,1) with area 1, is transformed into a parallelogram defined by the column vectors of the matrix. The area of this new parallelogram is exactly equal to the absolute value of the determinant. If the determinant is negative, it indicates that the transformation has flipped the orientation of the space (like a reflection). A determinant of 1 means the transformation is area-preserving, while a 0 determinant means the square has been squashed into a line or point.",
+   "formula": "Area = |ad - bc|",
+   "example": "Matrix A = [[2, 0], [0, 1.5]] maps (1,0) to (2,0) and (0,1) to (0, 1.5). This forms a rectangle with base 2 and height 1.5. Area = 2 × 1.5 = 3 square units. Check: det(A) = (2 × 1.5) - (0 × 0) = 3.",
+   "shortcut": "The determinant is the 'area scale factor'. Any shape with area 'S' will have area |det(A)| × S after the transformation.",
+   "insight": "Just as a 1D scalar multiplies length, a 2D determinant multiplies area, and a 3D determinant multiplies volume.",
+   "trap": "Forgetting the absolute value. Area is always positive, but a determinant can be negative, signifying a change in orientation.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/d57a3e8fdd45499e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Area of Mapped Unit Square",
+      "Area = |ad - bc|",
+      "Check: det(A) = (2 × 1.5) - (0 × 0) = 3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-018",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s02",
+   "title": "Absolute Value for Area Calculations",
+   "gist": "Always take the absolute value of the determinant result because physical area is a non-negative scalar quantity.",
+   "core": "The determinant formula for area can yield a negative result depending on the order in which the vertices are arranged (clockwise vs. counter-clockwise). Since area represents a physical extent, it must always be positive or zero. Mathematically, we apply the absolute value operator to the final determinant sum. This ensures that the physical property of 'space occupied' remains consistent regardless of coordinate indexing. In the NCERT convention, we compute the determinant first and then discard the sign for the final answer. This rule is a fundamental requirement in all geometric applications of determinants.",
+   "formula": "Area = |\\frac{1}{2} \\text{det}(A)|",
+   "example": "Vertices (0,0), (0,3), (4,0). Using rows (0,0,1), (0,3,1), (4,0,1): det = -12. Area = |1/2 × (-12)| = 6 sq units. Check: right triangle legs 3 and 4 gives area 6.",
+   "shortcut": "If the result is -15, the area is 15. The sign only indicates vertex orientation.",
+   "insight": "Just as distance between two points cannot be negative, the area of a region is a magnitude-only property in basic geometry.",
+   "trap": "Leaving a negative sign in the final answer for area; area is never negative.",
+   "ncert": "NCERT Mathematics XII, 4.3 Area of a Triangle",
+   "figure": {
+    "key": "kit/b1293779680f9f2d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "detarea",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "detarea",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "caption": "Absolute Value of Determinant for Positive Area"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-019",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s02",
+   "title": "Solving for Unknowns when Area is Given",
+   "gist": "When the triangle's area is known, set the determinant equal to both positive and negative values of that area.",
+   "core": "If an area 'A' is given and a vertex coordinate is unknown (e.g., k), the equation 1/2 |det| = A implies that the determinant itself can be either +2A or -2A. This is because the absolute value of both +2A and -2A results in the same area. Failing to consider both cases usually results in missing one valid location for the point in the coordinate plane. This is a common requirement in JEE problems where a point 'k' might lie on either side of a line to form a triangle of specific area. Always solve two separate linear equations for 'k'.",
+   "formula": "\\frac{1}{2} \\text{det} = \\pm \\text{Area}",
+   "example": "Vertices (0,0), (4,0), (0,k) with Area = 6. Then 1/2 |0-0+1(4k-0)| = 6. So |2k| = 6, which means 2k = 6 or 2k = -6. Thus k = 3 or k = -3. Check: Both k=3 and k=-3 give Area = 6.",
+   "shortcut": "Always expect two possible values for a single unknown coordinate if the area is non-zero.",
+   "insight": "Geometrically, for a fixed base, two parallel lines exist at a specific distance that can form a triangle with the required area.",
+   "trap": "Only setting the determinant to the positive value of the area, missing the second solution.",
+   "ncert": "NCERT Mathematics XII, 4.3 Area of a Triangle",
+   "figure": {
+    "key": "kit/ec7a9c759c2a068b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "detarea",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "detarea",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "caption": "Solving for unknown Coordinate using given Area"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-020",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s02",
+   "title": "Determinant Property of Collinear Coordinates",
+   "gist": "A zero determinant indicates that the displacement vectors between the points are parallel, placing them on a single line.",
+   "core": "The determinant of coordinates effectively measures the linear independence of vectors in a 2D plane. When the determinant vanishes, it signifies that the change in y relative to the change in x is constant across all segments between the points. This is the definition of a constant slope. For three points, the condition Δ = 0 is a specific case of the general matrix property where a rank less than the dimension implies dependency. In coordinate geometry exams, this is the most reliable way to prove three points are on a straight line without performing multiple slope calculations.",
+   "formula": "\\Delta = 0 \\iff \\text{Collinear}",
+   "example": "Points (0,2), (0,4), (0,6). Det = 1/2 |0(4-6) - 2(0-0) + 1(0*6 - 0*4)| = 1/2 |0 - 0 + 0| = 0. Points lie on the y-axis (x=0). Check: All points have x-coordinate 0.",
+   "shortcut": "If any two rows or columns of the coordinate matrix become identical or proportional after operations, area is 0.",
+   "insight": "If you try to draw a triangle with three points on a ruler, you can't; the 'box' it would fill has no width.",
+   "trap": "Concluding collinearity from a nonzero determinant, or forgetting the 1/2 factor is irrelevant but arithmetic of the 3x3 coordinate matrix is error-prone.",
+   "ncert": "NCERT Mathematics XII, 4.3 Area of a Triangle",
+   "figure": {
+    "key": "kit/d7dd8fb78dc8c46e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "detarea",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "detarea",
+     "pts": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "caption": "Collinear points result in a zero determinant"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-021",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Minor (Mij): Determinant of a Reduced Submatrix",
+   "gist": "The minor Mij of element aij is the determinant found by removing the i-th row and j-th column where aij sits.",
+   "core": "A minor represents the 'residual' influence of an element within a larger square matrix. To calculate the minor Mij of a specific element aij, mentally delete the entire horizontal row (i) and vertical column (j) that intersect at that element. The remaining elements form a sub-determinant of a smaller order. This process is fundamental for expanding higher-order determinants and finding inverses. In a 3x3 determinant, calculating a minor involves evaluating a 2x2 determinant of the surviving four elements. This concept applies only to square matrices where n ≥ 2.",
+   "formula": "M_{ij} = \\det(A \\setminus \\{i,j\\})",
+   "example": "In a determinant Δ with R1=[1, 2, 3], R2=[4, 5, 6], R3=[7, 8, 9], find M23 (minor of 6). Delete R2 and C3. The remaining elements are [[1, 2], [7, 8]]. M23 = (1*8) - (2*7) = 8 - 14 = -6. Check: Minor is a scalar value -6.",
+   "shortcut": "For a 2x2 matrix, the minor of an element is simply the diagonally opposite element.",
+   "insight": "Think of the minor as the determinant of the 'shadow' left behind when the cross-hairs centered on an element are removed.",
+   "trap": "Forgetting to evaluate the remaining sub-determinant and just listing the numbers.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/dea4703d24f3d7b4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant of a Reduced Submatrix",
+      "Mij = det(A setminus i,j)",
+      "Check: Minor is a scalar value -6"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-022",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Reduction of Order: Minor of a Determinant",
+   "gist": "The minor of an element in a determinant of order n is always a determinant of order n-1.",
+   "core": "When we extract a minor, we systematically reduce the dimensionality of the problem. If you start with a square matrix of order n (meaning n rows and n columns), removing one row and one column naturally results in a submatrix with n-1 rows and n-1 columns. Thus, the minor of a 3x3 determinant is a 2x2 determinant, and the minor of a 2x2 determinant is a 1x1 determinant (a single scalar value). This recursive property allows us to evaluate complex high-order determinants by breaking them down into simpler, smaller blocks. This reduction logic is valid for all n ≥ 2.",
+   "formula": "\\text{Order}(M_{ij}) = n - 1",
+   "example": "For a 2x2 determinant |[1, 2], [3, 4]|, let's find the minor of a11=1. Deleting R1 and C1 leaves only the element 4. The order of the original was 2, and the order of the minor is 2-1 = 1. So, M11 = 4. Check: 4 is a 1x1 determinant.",
+   "shortcut": "Order always drops by 1. A 3x3 matrix involves 2x2 minors; a 4x4 matrix involves 3x3 minors.",
+   "insight": "Order reduction is like peeling an onion; each layer removed leaves a smaller, similar structure underneath.",
+   "trap": "Mistakenly thinking the minor of a 2x2 element is a 0x0 determinant or 0.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/eb13f21786319a32.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Minor of 2x2 Matrix is a Determinant of Order 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-023",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Cofactor (Aij): The Signed Minor",
+   "gist": "A cofactor is the minor Mij adjusted by a positional sign factor (-1)^(i+j) based on the element's row and column.",
+   "core": "The cofactor Aij combines the magnitude of the minor with a checkerboard sign pattern. The sign is determined by the sum of the row index (i) and column index (j). If (i+j) is even, the cofactor equals the minor (Aij = Mij). If (i+j) is odd, the cofactor is the negative of the minor (Aij = -Mij). This alternating sign convention is crucial for the correct expansion of determinants. In a 3x3 matrix, the signs follow the pattern: +, -, + in the first row, and -, +, - in the second. These values are used to construct the Adjoint matrix.",
+   "formula": "A_{ij} = (-1)^{i+j} M_{ij}",
+   "example": "For |[1, 2], [3, 4]|, find A12. The element a12 is 2. The minor M12 is found by deleting R1 and C2, leaving 3. Since i=1 and j=2, i+j=3 (odd). A12 = (-1)³ * 3 = -3. Check: Sign is negative because 1+2=3 is odd.",
+   "shortcut": "Use the checkerboard sign rule: +, -, + ... starting from a11 being positive.",
+   "insight": "Cofactors 'orient' the minors so they can be summed correctly to give the total volume or area represented by the determinant.",
+   "trap": "Applying the (-1)^(i+j) sign to the element aij itself instead of to the minor Mij.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/505f666f6146d041.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Cofactor A₁₂ = (-1)¹⁺² * M₁₂ = -3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-024",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Determinant Value via Cofactor Expansion",
+   "gist": "The determinant Δ equals the sum of the products of elements of any single row (or column) with their corresponding cofactors.",
+   "core": "A determinant can be evaluated along any row or column. To find Δ, pick a row and multiply each element by its own cofactor, then sum these values. For example, using the first row, Δ = a11A11 + a12A12 + a13A13. Interestingly, if you multiply elements of one row by the cofactors of a different row, the sum is always zero. This property is a consequence of the fact that such a sum represents a determinant with two identical rows. Choosing a row or column with many zeros simplifies calculation as those terms vanish.",
+   "formula": "\\Delta = \\sum_{j=1}^{n} a_{ij} A_{ij}",
+   "example": "For |[1, 2], [3, 4]|, expand along R1. a11=1, a12=2. M11=4, M12=3. Cofactors: A11 = (-1)²*4=4, A12 = (-1)³*3=-3. Δ = (1*4) + (2*-3) = 4 - 6 = -2. Check: Standard calculation (1*4 - 2*3) = -2.",
+   "shortcut": "Always expand along the row or column containing the maximum number of zeros to save time.",
+   "insight": "The determinant is a linear combination of its components; the cofactors act as weights for each element's contribution.",
+   "trap": "Mixing elements from one row with cofactors from another, which results in zero, not the determinant.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/68ada738e5fe1585.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Determinant Δ = a₁₁A₁₁ + a₁₂A₁₂"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-025",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Cofactor A₁₁ of a 2x2 Matrix",
+   "gist": "For a 2x2 matrix, the cofactor A₁₁ is simply the diagonal element d, preserving its original sign.",
+   "core": "In a 2x2 matrix A = [[a, b], [c, d]], the minor M₁₁ is found by deleting the first row and first column. This leaves only the element d. The cofactor A₁₁ is defined as (-1)¹⁺¹ × M₁₁. Since 1+1=2 is even, (-1)² = 1, making A₁₁ = M₁₁ = d. This is the simplest case of a cofactor. While for larger matrices cofactors are themselves determinants, for a 2x2 they are just scalar elements. This specific cofactor is used as the first component when constructing the adjoint of a 2x2 matrix. Note that the sign of Aij depends on the sum of indices; only A₁₁ and A₂₂ retain the minor's original sign.",
+   "formula": "A_{11} = (-1)^{1+1} M_{11} = d",
+   "example": "Let A = [[1, 2], [3, 4]]. To find A₁₁, delete row 1 and column 1. The remaining element is 4. Thus, M₁₁ = 4. Since (1+1) is even, A₁₁ = +4. Check: A₁₁ is 4.",
+   "shortcut": "For A = [[a, b], [c, d]], the cofactors are A₁₁=d, A₁₂=-c, A₂₁=-b, A₂₂=a. Just swap diagonals and sign-flip off-diagonals.",
+   "insight": "The cofactor represents the 'influence' of an element on the determinant; for a₁₁, this influence is scaled entirely by the remaining element d.",
+   "trap": "Assuming A11 or A22 need a minus sign because they came from a 2x2 matrix; (-1)^(i+j) is +1 when i+j is even.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/92d0213505367af9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cofactor A₁₁ of a 2x2 Matrix",
+      "A₁₁ = (-1)¹⁺¹ M₁₁ = d",
+      "Check: A₁₁ is 4"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-026",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Minor and Cofactor of Center Element A₂₂",
+   "gist": "In a 3x3 determinant, the minor M₂₂ is calculated by evaluating the 2x2 determinant formed by the four corner elements.",
+   "core": "The element a₂₂ sits at the intersection of the second row and second column. By definition, to find its minor M₂₂, we must physically or mentally eliminate all elements in its path: row 2 (a₂₁, a₂₂, a₂₃) and column 2 (a₁₂, a₂₂, a₃₂). The surviving elements are the four corners: a₁₁, a₁₃, a₃₁, and a₃₃. The determinant of this 2x2 submatrix gives M₂₂. Because the sum of the indices (2+2=4) is even, the cofactor A₂₂ is identical to the minor M₂₂. This process reduces a higher-order problem to a lower-order one.",
+   "formula": "A_{22} = M_{22} = a_{11}a_{33} - a_{13}a_{31}",
+   "example": "In Δ = [[1, 0, 3], [4, 5, 6], [7, 0, 9]], we find A₂₂. Deleting R2 and C2 leaves corners [[1, 3], [7, 9]]. M₂₂ = (1)(9) - (3)(7) = 9 - 21 = -12. Since (-1)²⁺² = 1, A₂₂ = -12. Check: Value is a scalar.",
+   "shortcut": "Think of the 'cross' centered at a₂₂; the minor is simply the determinant of what is not touched by the cross.",
+   "insight": "The cofactor A₂₂ represents the 'weight' or contribution of the central element to the overall volume represented by the 3x3 determinant.",
+   "trap": "Using the wrong elements for the submatrix, such as picking the neighbors instead of the corners.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/2e7749b3b5705357.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Minor and Cofactor of Center",
+      "A₂₂ = M₂₂ = a₁₁a₃₃ - a₁₃a₃₁",
+      "Check: Value is a scalar"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-027",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s03",
+   "title": "Vanishing Sum: Row Elements times Other Row Cofactors",
+   "gist": "The sum of products of elements of one row with cofactors of a different row is always zero. This is a property of identical rows.",
+   "core": "A determinant Δ equals the sum of elements of any row multiplied by their own cofactors. However, if we multiply the elements of row i by the cofactors of a different row k (i ≠ k), the resulting sum is 0. This follows from the expansion of a determinant whose row k is replaced by a copy of row i, which has two identical rows and therefore vanishes. The same holds for columns. This result is a general theorem valid for any square matrix, not only special matrices.",
+   "formula": "∑ a_{1j} A_{2j} = 0",
+   "example": "Let A = [[1, 2], [3, 4]]. Row 1 elements: a₁₁=1, a₁₂=2. Row 2 cofactors: A₂₁=-2, A₂₂=1. Sum = a₁₁A₂₁ + a₁₂A₂₂ = (1)(-2) + (2)(1) = 0.\nCheck: Δ = -2 ≠ 0, so the cross-row sum vanishes while the own-row sum gives Δ.",
+   "shortcut": "Elements of Row i × Cofactors of Row i = Δ. Elements of Row i × Cofactors of Row j = 0.",
+   "insight": "This orthogonality-like property is the reason why the product of a matrix and its adjoint results in a diagonal matrix (det(A) × I).",
+   "trap": "Writing the cofactor matrix itself as adj A without transposing it, which gives the wrong off-diagonal positions.",
+   "ncert": "NCERT Mathematics XII, 4.4 Minors and Cofactors",
+   "figure": {
+    "key": "kit/9e280cbcb11f3ff2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Verification: a₁₁A₂₁ + a₁₂A₂₂ = 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-028",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Adjoint of a Square Matrix (adj A)",
+   "gist": "The adjoint is the transpose of a matrix where each element is replaced by its corresponding cofactor.",
+   "core": "To find the adjoint of a square matrix A, we first replace every element aij with its cofactor Aij. A cofactor is the signed minor of that element. Once this cofactor matrix is constructed, we take its transpose. This transpose is denoted as adj A. The adjoint is vital because it acts as the numerator in the formula for the inverse of a matrix. For a 3x3 matrix, this involves calculating nine cofactors and then swapping rows with columns. This operation is defined only for square matrices of any order n. It is the key to solving linear systems using matrix algebra.",
+   "formula": "adj A = [A_{ij}]^T",
+   "example": "For A = [[1, 2], [3, 4]], cofactors are A11 = 4, A12 = -3, A21 = -2, A22 = 1. The cofactor matrix is [[4, -3], [-2, 1]]. Transposing it gives adj A = [[4, -2], [-3, 1]]. Check: Row 1 of A times Col 1 of adj A is 1(4)+2(-3) = -2, which is |A|.",
+   "shortcut": "For A=[[a,b],[c,d]], adj A = [[d,-b],[-c,a]]: swap a and d, negate b and c.",
+   "insight": "The adjoint essentially 'unwraps' the original matrix in a way that, when multiplied by the original, yields a diagonal matrix of the determinant.",
+   "trap": "Forgetting to take the transpose after calculating all the cofactors.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/08fda46aabf68777.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       4,
+       -2
+      ],
+      [
+       -3,
+       1
+      ]
+     ],
+     "caption": "Adjoint Matrix: Transpose of Cofactor Matrix"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-029",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Shortcut for 2x2 Adjoint",
+   "gist": "In a 2x2 matrix, swap the main diagonal elements and flip the signs of the off-diagonal elements.",
+   "core": "For a standard 2x2 matrix with elements [[a, b], [c, d]], the adjoint calculation can be simplified to a single step. The element at (1,1) is swapped with the element at (2,2). Simultaneously, the signs of the elements at (1,2) and (2,1) are reversed, but their positions remain the same. This bypasses the manual calculation of four cofactors and the subsequent transposition. This shortcut is a reliable time-saver in competitive exams like JEE, where 2x2 matrices frequently appear in complex problems involving matrix equations or transformations. It holds universally for all 2x2 real or complex matrices.",
+   "example": "Given A = [[1, 2], [3, 4]]. Using the shortcut: swap 1 and 4 to get 4 and 1 on the diagonal. Change signs of 2 and 3 to -2 and -3. Thus, adj A = [[4, -2], [-3, 1]]. Check: A(adj A) = [[-2, 0], [0, -2]], where |A| = -2.",
+   "shortcut": "Swap the 'main' diagonal; negate the 'off' diagonal. No transpose needed if you follow this rule.",
+   "insight": "This reflects the cofactor definition: A11=d, A22=a, A12=-c, A21=-b. Transposing then puts -b in the (1,2) spot and -c in (2,1).",
+   "trap": "Swapping the off-diagonal elements instead of just changing their signs.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/ccd4f4cd31450717.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       4,
+       -2
+      ],
+      [
+       -3,
+       1
+      ]
+     ],
+     "caption": "2x2 Adjoint Shortcut: Interchange and Negate"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-030",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Fundamental Theorem: A(adj A) = |A|I",
+   "gist": "A matrix multiplied by its adjoint results in a scalar matrix where the diagonal elements are the determinant |A|.",
+   "core": "This theorem links a matrix, its adjoint, and its determinant. When we multiply matrix A by adj A, the dot product of a row of A with the corresponding column of adj A (which contains cofactors of that same row) equals |A|. Conversely, the dot product of a row of A with a column of adj A containing cofactors of a different row equals zero. Thus, the product is a diagonal matrix with |A| as every diagonal entry. This result holds for square matrices of any order n. It proves that the adjoint is effectively a scaled version of the inverse. If |A|=0, then A(adj A) is the zero matrix.",
+   "formula": "A(adj A) = (adj A)A = |A|I",
+   "example": "For A = [[1, 2], [3, 4]], |A| = 4 - 6 = -2. We found adj A = [[4, -2], [-3, 1]]. Multiplying A and adj A: [[1(4)+2(-3), 1(-2)+2(1)], [3(4)+4(-3), 3(-2)+4(1)]] = [[-2, 0], [0, -2]]. Check: -2 * [[1, 0], [0, 1]] = [[-2, 0], [0, -2]].",
+   "shortcut": "The result is always a diagonal matrix. If the off-diagonal elements aren't zero, your adjoint is wrong.",
+   "insight": "Follows from the row expansion giving |A| on the diagonal and the cross-row sum vanishing, which gives zeros off the diagonal.",
+   "trap": "Assuming the product is just |A| (a scalar) instead of |A|I (a matrix).",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/c03fc6b225124483.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       -2,
+       0
+      ],
+      [
+       0,
+       -2
+      ]
+     ],
+     "caption": "Fundamental Theorem: A(adj A) = |A|I"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-031",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Singular Matrix: |A| = 0",
+   "gist": "A square matrix is called singular if its determinant is exactly zero, making it non-invertible.",
+   "core": "A matrix A is defined as singular if the scalar value calculated as its determinant, |A|, equals zero. Geometrically, if a matrix represents a linear transformation, being singular means it collapses space into a lower dimension (e.g., a plane into a line), meaning information is lost and the process cannot be reversed. In such cases, the matrix does not have an inverse because the formula for A⁻¹ involves division by |A|. Singular matrices often arise in systems of linear equations that have either no solution or infinitely many solutions. This property depends only on the elements of the square matrix.",
+   "formula": "|A| = 0",
+   "example": "Let A = [[1, 2], [2, 4]]. Calculating the determinant: |A| = (1 × 4) - (2 × 2) = 4 - 4 = 0. Since the determinant is 0, matrix A is singular. Check: Row 2 is exactly 2 times Row 1, which always leads to a zero determinant.",
+   "shortcut": "If any two rows or columns are proportional, the matrix is automatically singular.",
+   "insight": "A singular matrix is like multiplying by zero; you cannot 'divide' by it to get back to the original state.",
+   "trap": "Confusing a singular matrix with a null (zero) matrix; a singular matrix can have non-zero elements.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/703102732f9cde72.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "caption": "Singular Matrix: Determinant |A| = 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-032",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Non-singular Matrix: |A| ≠ 0",
+   "gist": "A square matrix is non-singular if its determinant is non-zero, ensuring that it has a unique inverse.",
+   "core": "A non-singular matrix is a square matrix whose determinant is any value other than zero. This condition is the prerequisite for a matrix to be invertible. If |A| ≠ 0, the linear transformation represented by the matrix is a one-to-one mapping, preserving the dimensionality of the space. In the context of systems of linear equations, a non-singular coefficient matrix guarantees a unique solution. Most matrices encountered in physical applications are non-singular. The set of all non-singular matrices of a certain order forms a group under multiplication. A matrix must be square to even be considered non-singular.",
+   "example": "Consider A = [[1, 2], [3, 4]]. The determinant |A| = (1 × 4) - (2 × 3) = 4 - 6 = -2. Since -2 ≠ 0, A is a non-singular matrix. Check: Since |A| is non-zero, we can calculate A⁻¹ = (1/-2) * [[4, -2], [-3, 1]].",
+   "shortcut": "Non-singular means 'invertible'. If you can find an inverse, the matrix is non-singular.",
+   "insight": "Non-singular matrices are 'well-behaved' in algebra, allowing for the cancellation law: if AB = AC, then B = C.",
+   "trap": "Thinking a matrix with no zero entries must be non-singular, without actually computing |A|.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/89f7f5c3730b225c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Non-singular Matrix: Determinant |A| ≠ 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-033",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Product of Non-singular Matrices",
+   "gist": "If matrices A and B are non-singular and of the same order, then their products AB and BA are also non-singular.",
+   "core": "This property stems from the theorem that the determinant of a product of matrices equals the product of their individual determinants (|AB| = |A||B|). If A and B are non-singular, then |A| ≠ 0 and |B| ≠ 0. Consequently, their product |A||B| must also be non-zero. This ensures that the resulting matrix AB (or BA) has a non-zero determinant and is therefore non-singular and invertible. This theorem is crucial for multi-step transformations in physics and engineering, as it guarantees that a sequence of reversible operations remains reversible. The matrices must be square and of the same order for the product to be defined in this context.",
+   "example": "Let |A| = 5 and |B| = -2. Both are non-singular. The product matrix AB will have determinant |AB| = 5 × (-2) = -10. Since -10 ≠ 0, the matrix AB is non-singular. Check: Since neither factor is zero, the product of real numbers cannot be zero.",
+   "shortcut": "The product of 'invertibles' is always 'invertible'.",
+   "insight": "If two machines are each reversible, then using them one after the other creates a system that is also reversible.",
+   "trap": "Assuming the property holds for non-square matrices where |A| is not defined.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/5ad9073c87ead06b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Product of Non-singular Matrices",
+      "If matrices A and B are non-singular"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-034",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Determinant of Adjoint: |adj A| = |A|ⁿ⁻¹",
+   "gist": "The determinant of the adjoint of a matrix A of order n is equal to the determinant of A raised to the power (n-1).",
+   "core": "From the theorem A(adj A) = |A|I, taking the determinant on both sides gives |A(adj A)| = ||A|I|. Using product properties, |A| |adj A| = |A|ⁿ |I|. Since |I| = 1, we get |A| |adj A| = |A|ⁿ. Dividing both sides by |A| (provided |A| ≠ 0) yields |adj A| = |A|ⁿ⁻¹. This is a very frequent JEE topic. It shows how the 'scaling' of the adjoint relates to the original matrix's size. For a 3x3 matrix, the determinant of its adjoint is the square of its own determinant. If A is singular, its adjoint is also singular for n > 1.",
+   "example": "Let A be a 3x3 matrix (n=3) with |A| = 4. Then the determinant of its adjoint is |adj A| = |A|^(3-1) = 4² = 16. Check: If we doubled the elements of A, |A| would become 4*2³=32, and |adj A| would become 32².",
+   "shortcut": "For a 3x3 matrix, just square the determinant to find the determinant of the adjoint.",
+   "insight": "The adjoint is made of cofactors, which are determinants of (n-1) order sub-matrices, explaining the (n-1) exponent.",
+   "trap": "Using the power n instead of n-1. For n=3, it is |A|², not |A|³.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/c143cc42d78588e3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant of Adjoint",
+      "its adjoint is also singular for n > 1",
+      "Check: |A| would become 4*2³=32"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-035",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Condition for Invertibility",
+   "gist": "A square matrix A has an inverse if and only if it is non-singular (|A| ≠ 0).",
+   "core": "The existence of an inverse matrix A⁻¹ is tied to the determinant of A. Mathematically, A is invertible if there exists a matrix B such that AB = BA = I. This happens only if |A| ≠ 0. The explicit formula for the inverse is A⁻¹ = (1/|A|) × adj A. This formula clearly shows why |A| cannot be zero: division by zero is undefined. Thus, non-singularity is a necessary and sufficient condition for invertibility. In practical calculations, always check the determinant first; if it is zero, stop, as no inverse exists. This rule applies to all square matrices of any order n.",
+   "example": "For A = [[2, -2], [4, 3]], |A| = (2 × 3) - (-2 × 4) = 6 + 8 = 14. Since |A| ≠ 0, A⁻¹ exists. adj A = [[3, 2], [-4, 2]]. Thus, A⁻¹ = (1/14) * [[3, 2], [-4, 2]]. Check: A × A⁻¹ = (1/14) * [[6+8, 4-4], [12-12, 8+6]] = [[1, 0], [0, 1]].",
+   "shortcut": "Before doing any work to find an inverse, calculate the determinant. If it is 0, the answer is 'Does not exist'.",
+   "insight": "Invertibility means the transformation doesn't 'squash' any direction to zero; every output point can be traced back to a unique input.",
+   "trap": "Attempting to find the inverse of a non-square matrix or a singular matrix.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/6f89290344a4b115.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Condition for Invertibility",
+      "Check: A × A⁻¹ = (1/14) * [[6+8"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-036",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "The Inverse Matrix Formula: A⁻¹ = (1/|A|) adj A",
+   "gist": "The inverse of a square matrix is found by dividing its adjoint by its determinant. It exists only for non-singular matrices.",
+   "core": "To invert a matrix A, we use its adjoint, which is the transpose of its cofactor matrix. The fundamental relation A(adj A) = |A|I leads to the formula A⁻¹ = (adj A) / |A|. This formula provides a direct algebraic method for finding the inverse without using elementary transformations. For the inverse to be defined, the determinant |A| must be non-zero, making A a non-singular matrix. If |A| is non-zero, the inverse is unique and satisfies AA⁻¹ = A⁻¹A = I. This relation is the cornerstone for solving systems of linear equations. It is applicable to any square matrix of order n.",
+   "formula": "A^{-1} = \\frac{1}{|A|} \\text{adj } A",
+   "example": "For A = [[2, 3], [1, 4]], |A| = (2*4)-(3*1) = 5. The cofactors are A₁₁=4, A₁₂=-1, A₂₁=-3, A₂₂=2. Thus adj A = [[4, -3], [-1, 2]]. A⁻¹ = (1/5)[[4, -3], [-1, 2]] = [[0.8, -0.6], [-0.2, 0.4]]. Check: A*A⁻¹ = [[1, 0], [0, 1]].",
+   "shortcut": "For a 2x2 matrix, swap diagonal elements, change signs of off-diagonal elements, and divide by the determinant.",
+   "insight": "Just as the reciprocal of a number x is 1/x (where x ≠ 0), the inverse matrix acts as the 'reciprocal' in matrix algebra, undoing the effect of the original transformation.",
+   "trap": "Attempting to find the inverse when the determinant is zero; the division by zero is undefined.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/a3038997142abbf8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Inverse Matrix Formula",
+      "A⁻¹ = 1/(|A|) adj A",
+      "Check: A*A⁻¹ = [[1, 0], [0, 1]]"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-037",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Existence of Inverse: Singular vs Non-singular",
+   "gist": "A square matrix A has an inverse if and only if it is non-singular, meaning its determinant |A| is not zero.",
+   "core": "A matrix is called singular if its determinant is exactly zero. Geometrically, a singular matrix collapses space into a lower dimension (e.g., a plane into a line), meaning information is lost and the process cannot be reversed. Therefore, a singular matrix has no inverse. Conversely, a non-singular matrix has a non-zero determinant, preserving the dimensionality and allowing for a unique inverse. This condition |A| ≠ 0 is both necessary and sufficient for the existence of A⁻¹. In competitive exams, always calculate the determinant first to check for invertibility before proceeding with cofactors. If |A| = 0, the matrix is non-invertible.",
+   "example": "Check A = [[1, 2], [2, 4]]. Determinant |A| = (1×4) - (2×2) = 4 - 4 = 0. Since |A| = 0, A is a singular matrix. There is no matrix B such that AB = I. Check: 1/|A| involves division by zero.",
+   "shortcut": "A matrix is singular if one row is a multiple of another or a row is all zeros.",
+   "insight": "In a system of equations, a singular matrix corresponds to lines that are parallel or coincident, providing either no unique solution or infinitely many.",
+   "trap": "Assuming every square matrix has an inverse; always verify |A| ≠ 0 first.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/ba277b5f02640027.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "caption": "Inverse A⁻¹ does not exist when |A| = 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-038",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A)",
+   "gist": "The adjoint of the product of two square matrices equals the product of their adjoints in reverse order.",
+   "core": "Similar to the inverse property, the adjoint follows a reversal rule. For any two square matrices A and B of order n, adj(AB) = (adj B)(adj A). This follows from the definition of the inverse and the fact that (AB)⁻¹ = B⁻¹A⁻¹. Since adj A = |A|A⁻¹, we can derive this property by substituting the product AB into the relation. This property is extremely useful in simplifying complex matrix expressions where direct computation of the product's adjoint would be tedious. It holds for all square matrices, even if they are singular, unlike the inverse property. The matrices must be of the same order.",
+   "formula": "\\text{adj}(AB) = (\\text{adj } B)(\\text{adj } A)",
+   "example": "Let A = [[3, 0], [0, 2]] and B = [[1, 1], [0, 1]]. AB = [[3, 3], [0, 2]]. adj(AB) = [[2, -3], [0, 3]]. Now, adj B = [[1, -1], [0, 1]] and adj A = [[2, 0], [0, 3]]. (adj B)(adj A) = [[2, -3], [0, 3]]. Check: Both sides result in [[2, -3], [0, 3]].",
+   "shortcut": "Always reverse the order when moving 'adj' or 'inverse' inside a parenthesis of a product.",
+   "insight": "The adjoint is related to the 'cofactor' structure; when you multiply matrices, their row-column dependencies flip during the transpose of the cofactor matrix.",
+   "trap": "Forgetting to reverse the order and writing adj(AB) = adj(A)adj(B).",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/0cc75188f037a54c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       3,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "caption": "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-039",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Solving Matrix Equations: AX = B",
+   "gist": "Linear matrix equations of the form AX = B are solved by pre-multiplying both sides by A⁻¹, yielding X = A⁻¹B.",
+   "core": "When solving for an unknown matrix X in AX = B, we cannot 'divide' by A. Instead, if A is non-singular, we multiply by its inverse. Since matrix multiplication is order-dependent, we must pre-multiply: A⁻¹(AX) = A⁻¹B, which simplifies to IX = A⁻¹B, or X = A⁻¹B. If the equation were XA = B, we would post-multiply by A⁻¹ to get X = BA⁻¹. This technique is the standard method for solving systems of n linear equations in n variables. The solution is unique provided |A| ≠ 0. If |A| = 0, the system may have no solution or infinite solutions.",
+   "formula": "AX = B \\implies X = A^{-1}B",
+   "example": "Solve AX = B where A = [[2, 1], [1, 1]] and B = [[4], [3]]. |A| = 2-1 = 1. adj A = [[1, -1], [-1, 2]]. A⁻¹ = [[1, -1], [-1, 2]]. X = A⁻¹B = [[1, -1], [-1, 2]] * [[4], [3]] = [[4-3], [-4+6]] = [[1], [2]]. Check: A * [[1], [2]] = [[2+2], [1+2]] = [[4], [3]].",
+   "shortcut": "Check if A is on the left or right of X to decide pre-multiplying or post-multiplying.",
+   "insight": "Inverting a matrix is like reversing a multi-dimensional mapping to find the original input coordinates.",
+   "trap": "Calculating A⁻¹B when the equation is XA = B; this gives the wrong result because AB ≠ BA.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/ae5d63fe02ae55d4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "caption": "Solving Matrix Equation AX = B by Pre-multiplying A⁻¹"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-040",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Finding Inverse from Polynomial Equations",
+   "gist": "If a matrix satisfies a polynomial equation like A² - 4A + I = O, the inverse A⁻¹ can be isolated by multiplying the entire equation by A⁻¹.",
+   "core": "Matrices often satisfy characteristic equations derived from the Cayley-Hamilton theorem. For an equation like A² - 4A + I = O, if we know A is non-singular, we can find A⁻¹ without calculating cofactors. Multiplying every term by A⁻¹ gives: A⁻¹A² - 4A⁻¹A + A⁻¹I = A⁻¹O. This simplifies to A - 4I + A⁻¹ = O. Rearranging gives A⁻¹ = 4I - A. This method is much faster for high-order matrices (like 3x3) if the polynomial is already given. It requires the constant term (usually the identity matrix coefficient) to be non-zero. If the constant term is O, then A is singular.",
+   "formula": "A^2 + aA + bI = O \\implies A^{-1} = -\\frac{1}{b}(A + aI)",
+   "example": "A = [[2, 3], [1, 2]] satisfies A² - 4A + I = O. To find A⁻¹: A⁻¹(A² - 4A + I) = O → A - 4I + A⁻¹ = O. Thus A⁻¹ = 4I - A = [[4, 0], [0, 4]] - [[2, 3], [1, 2]] = [[2, -3], [-1, 2]]. Check: A * [[2, -3], [-1, 2]] = [[4-3, -6+6], [2-2, -3+4]] = [[1, 0], [0, 1]].",
+   "shortcut": "Move all terms except 'I' to one side, factor out A, and the remaining part is A⁻¹.",
+   "insight": "This treats A like an algebraic variable, allowing us to find its 'reciprocal' using standard polynomial manipulation.",
+   "trap": "Forgetting that A⁻¹ * I = A⁻¹, but A⁻¹ * A = I; don't leave '1' as a scalar in matrix equations.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/4ae806a0ca2c1e49.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding Inverse from Polynomial",
+      "A² + aA + bI = O ⇒ A⁻¹ = -1/b(A + aI)",
+      "then A is singular",
+      "Check: A * [[2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-041",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Adjoint of the Identity Matrix I is I",
+   "gist": "The adjoint of an identity matrix of any order is always the same identity matrix.",
+   "core": "The identity matrix I is a special diagonal matrix where all diagonal elements are 1 and others are 0. When calculating cofactors for I, the cofactor of any diagonal element aii is 1 (the determinant of a smaller identity matrix), and the cofactor of any off-diagonal element is 0. Transposing this cofactor matrix results in the original identity matrix. Thus, adj I = I. This also confirms the inverse formula: since |I| = 1, I⁻¹ = (adj I)/|I| = I/1 = I. This property reflects that the 'do nothing' transformation is its own inverse and adjoint. It holds for all orders n ≥ 1.",
+   "formula": "\\text{adj } I = I",
+   "example": "For I = [[1, 0], [0, 1]]. Cofactors: A₁₁=1, A₁₂=0, A₂₁=0, A₂₂=1. The cofactor matrix is [[1, 0], [0, 1]]. Transposing it gives adj I = [[1, 0], [0, 1]]. Check: I(adj I) = I*I = I, which matches |I|I = 1*I.",
+   "shortcut": "The adjoint and inverse of the identity matrix are both the identity matrix itself.",
+   "insight": "In geometry, the identity matrix leaves vectors unchanged; its 'helper' (adjoint) and 'undoer' (inverse) must also leave vectors unchanged.",
+   "trap": "Thinking adj I = O (zero matrix) by confusing it with the derivative or another operation.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/37453184216dc1a8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "caption": "Adjoint of the Identity Matrix I is I"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-042",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Double Adjoint of a Matrix: adj(adj A) = |A|ⁿ⁻² A",
+   "gist": "Taking the adjoint twice scales the original matrix A by the determinant raised to the power (n-2).",
+   "core": "The adjoint of a matrix is the transpose of its cofactor matrix. When you apply this operation twice, denoted as adj(adj A), the resulting matrix is directly proportional to the original matrix A. For a square matrix of order n, the proportionality constant is |A| raised to the power n-2. This theorem is derived from the property A(adj A) = |A|I. In the specific case of a 2x2 matrix (n=2), the term |A|ⁿ⁻² becomes |A|⁰ = 1, meaning adj(adj A) = A. For higher orders like n=3, it becomes |A|A. This identity is a powerful tool for finding the original matrix A when only its adjoint is known. It requires the matrix to be non-singular for most practical applications involving the determinant.",
+   "formula": "adj(adj A) = |A|^{n-2} A",
+   "example": "For A = [[1, 2], [3, 4]], |A| = 4-6 = -2. Order n = 2. First, adj A = [[4, -2], [-3, 1]]. Now, adj(adj A) = [[1, 2], [3, 4]] by interchanging diagonal and sign-flipping off-diagonal. Calculation: |A|²⁻² A = (-2)⁰ A = 1 × A = [[1, 2], [3, 4]]. Check: adj(adj A) matches A exactly for n=2.",
+   "shortcut": "For n=2, adj(adj A) is just A. For n=3, it is |A| times A.",
+   "insight": "The adjoint operation involves 'cofactors' which reduce the power of the determinant effectively; doing it twice brings back the original structure.",
+   "trap": "Forgetting the exponent (n-2) and simply writing adj(adj A) = |A| A for all orders.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/37541692311be132.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Double Adjoint: adj(adj A) = |A|ⁿ⁻² A"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-043",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s04",
+   "title": "Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)²)",
+   "gist": "The determinant of the adjoint of an adjoint is the original determinant raised to the power (n-1) squared.",
+   "core": "We know that for any square matrix A of order n, the determinant of its adjoint is |adj A| = |A|ⁿ⁻¹. By applying this rule to the matrix 'adj A' itself, we get |adj(adj A)| = |adj A|ⁿ⁻¹. Substituting the first identity into the second, we arrive at |A| to the power (n-1) times (n-1), which is |A|^((n-1)²). This formula is frequently tested in JEE to evaluate large exponents of determinants without calculating the actual matrix. For a 3x3 matrix, the power is (3-1)² = 4, so |adj(adj A)| = |A|⁴. The result relies on the property that the determinant of a product is the product of determinants. If |A| = 0, then the determinant of the double adjoint is also zero.",
+   "formula": "|adj(adj A)| = |A|^{(n-1)^2}",
+   "example": "Let A = [[1, 2], [3, 4]]. Here n=2 and |A| = -2. The formula gives |adj(adj A)| = (-2)^((2-1)²) = (-2)¹ = -2. Calculation: adj A = [[4, -2], [-3, 1]], so adj(adj A) = [[1, 2], [3, 4]]. The determinant of this result is (1×4 - 2×3) = -2. Check: -2 = -2 matches.",
+   "shortcut": "Just remember the exponent of |A| follows the sequence (n-1), (n-1)², (n-1)³ for repeated adjoints.",
+   "insight": "Each adjoint operation effectively raises the 'dimension' of the determinant by a factor of (n-1).",
+   "trap": "Calculating the exponent as n²-1 instead of (n-1)². For n=3, this would be 8 instead of 4.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/ddf3164b4601f0ef.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Determinant of adj(adj A) = |A|^{(n-1)²}"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-044",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Matrix Form: AX = B",
+   "gist": "Linear systems are concisely represented as a matrix product AX = B, where A is the coefficient matrix, X the variable vector, and B the constant vector.",
+   "core": "A system of linear equations in n variables can be condensed into a single matrix equation AX = B. Here, A represents the n × n square matrix containing the coefficients of each variable, X is a column matrix of the unknowns (x, y, z), and B is a column matrix of the constant terms on the right-hand side. This representation is the foundation for matrix method solving, converting algebraic manipulation into matrix operations. It allows the use of properties like the inverse to isolate X. The method is applicable to any number of linear equations, provided the number of equations matches the number of variables. If the matrix A is square, we can determine the solution's existence using its determinant.",
+   "formula": "AX = B",
+   "example": "For equations 2x + y = 5 and x + 3y = 8, let A = [[2, 1], [1, 3]], X = [x, y], and B = [5, 8]. The system becomes [[2, 1], [1, 3]][x, y] = [5, 8]. Check: 2(x) + 1(y) = 5 matches the first equation.",
+   "shortcut": "Place coefficients in A in the same order they appear in the equations to avoid column swaps.",
+   "insight": "Matrix notation is like a container; A holds the system's structure, X holds the targets, and B holds the results.",
+   "trap": "Forgetting to include a zero coefficient in matrix A for missing variables in an equation.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/2d1f1d5c10165d27.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "caption": "System of Linear Equations in Matrix Form AX = B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-045",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Unique Solution Formula: X = A⁻¹B",
+   "gist": "The variable vector X is isolated by pre-multiplying the matrix equation AX = B by the inverse A⁻¹.",
+   "core": "To solve the matrix equation AX = B when A is non-singular, we use the property of the inverse matrix. We pre-multiply both sides of the equation by A⁻¹. This gives A⁻¹(AX) = A⁻¹B. By the associative property of matrix multiplication, this becomes (A⁻¹A)X = A⁻¹B. Since A⁻¹A = I (the identity matrix), we have IX = A⁻¹B, which simplifies to X = A⁻¹B. This derivation is valid only because A⁻¹ exists when |A| ≠ 0. The vector X contains the unique values of all variables in the system. The calculation of A⁻¹ involves finding the adjoint of A and dividing by the determinant |A|. This 'Matrix Method' is the standard approach for solving simultaneous equations using determinants. The formula fails if A is singular.",
+   "example": "Given A = [[2, 5], [3, 2]], B = [1, 7]. |A| = 4 - 15 = -11. adj A = [[2, -5], [-3, 2]]. X = (-1/11)[[2, -5], [-3, 2]][1, 7] = (-1/11)[-33, 11] = [3, -1]. Check: x=3, y=-1 satisfies 2x+5y=1 and 3x+2y=7.",
+   "shortcut": "Always pre-multiply by A⁻¹; matrix multiplication is not commutative, so B A⁻¹ is usually wrong and undefined here.",
+   "insight": "Finding X is like 'un-doing' the effect of matrix A on the variables to see where the constants B came from.",
+   "trap": "Post-multiplying by A⁻¹ (writing X = B A⁻¹). If B is n×1 and A⁻¹ is n×n, this multiplication is dimensionally impossible.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/334279d4857335ca.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Unique Solution Formula: X = A⁻¹B",
+      "The formula fails if A is singular"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-046",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Singular Systems with (adj A)B = O",
+   "gist": "If |A| = 0 and (adj A)B = O, the system is either consistent with infinite solutions or inconsistent with no solution.",
+   "core": "When the coefficient matrix A is singular, its inverse does not exist, and the unique solution method fails. We then examine the product of the adjoint of A and the constant matrix B. If (adj A)B results in a zero matrix O, the system equations are linearly dependent. Geometrically, this signifies that the planes represented by the equations either coincide or intersect along a common line. In such cases, there is either a redundancy leading to infinite solutions or a contradiction hidden elsewhere. This condition marks the boundary between dependency and inconsistency in singular systems.",
+   "formula": "|A|=0 \\text{ and } (\\text{adj } A)B = O",
+   "example": "System: x + y = 1, 2x + 2y = 2. Here A = [[1, 1], [2, 2]], |A| = 2-2 = 0. adj A = [[2, -1], [-2, 1]]. (adj A)B = [[2, -1], [-2, 1]][[1], [2]] = [[0], [0]]. This system is consistent with infinite solutions of form y = 1 - x.\nCheck: Any x satisfies 2x + 2(1-x) = 2.",
+   "shortcut": "For a 2x2 system, if lines are identical (proportional coefficients and constants), it falls into this 'infinite solutions' category.",
+   "insight": "Think of two people giving the same instruction twice; it doesn't give you a specific location, just a line of possibilities.",
+   "trap": "Assuming (adj A)B = O always means infinite solutions; it can sometimes be inconsistent for 3x3 systems.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/b3361a0be99e343e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "caption": "Consistent Case: Infinite solutions if (adj A)B = O"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-047",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Homogeneous Systems: AX = O",
+   "gist": "A system where all constant terms are zero is called homogeneous and always possesses at least one solution.",
+   "core": "A homogeneous system of linear equations is represented as AX = O, where O is a zero column matrix. Because the constants on the right side are all zero, the values x = 0, y = 0, z = 0 will always satisfy every equation. This implies that a homogeneous system can never be inconsistent. If the matrix A is non-singular (|A| ≠ 0), this 'zero' solution is the only one. However, if A is singular (|A| = 0), the system will have infinitely many non-zero solutions in addition to the trivial one.",
+   "formula": "AX = O",
+   "example": "System: x + 2y = 0, 3x + 4y = 0. Matrix A = [[1, 2], [3, 4]]. |A| = (4 - 6) = -2. Since |A| ≠ 0, the only solution is X = A⁻¹O = O. Thus, x = 0 and y = 0.\nCheck: 0 + 2(0) = 0 and 3(0) + 4(0) = 0.",
+   "shortcut": "A homogeneous system is always consistent. If |A| ≠ 0, don't calculate; the answer is always zero for all variables.",
+   "insight": "Since every plane in a homogeneous system passes through the origin, the origin is guaranteed to be a common intersection point.",
+   "trap": "Believing a homogeneous system with |A| = 0 has no solution; the zero solution always exists, and |A| = 0 adds infinitely many non-zero solutions.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/357cccc1f70bd0f3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Homogeneous System: AX = O always has Trivial Solution"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-048",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Unique Solution Geometry",
+   "gist": "A unique solution occurs when three planes intersect at exactly one specific point in 3D space.",
+   "core": "When the determinant of the coefficient matrix A is non-zero (|A| ≠ 0), the three planes are oriented such that they are not parallel and do not share a common direction of dependency. In this configuration, the planes intersect at a single, unique point (x, y, z). This point is calculated using the matrix method X = A⁻¹B. This represents a perfectly determined system where each equation provides a new, independent piece of information, narrowing the intersection down from a plane to a line and finally to a point.",
+   "example": "Consider planes x=1, y=2, z=3. They are mutually perpendicular. The only point satisfying all three is (1, 2, 3). The determinant of the coefficient matrix (Identity matrix) is 1, which is non-zero.\nCheck: (1,2,3) lies on x=1, y=2, and z=3.",
+   "shortcut": "If no plane is parallel to another and they aren't 'folded' along a single line, you likely have a unique solution.",
+   "insight": "It is like the corner of a room where the two walls and the ceiling meet at exactly one vertex.",
+   "trap": "Mistakenly thinking that planes must be perpendicular to have a unique solution; they only need to be independent.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "determinants/cad9489a2fa95a0c.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Precalculus 2E · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Precalculus 2E",
+    "source_url": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49419/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-049",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Infinite Solutions Geometry",
+   "gist": "Infinite solutions occur when planes intersect along a common line or coincide entirely.",
+   "core": "When a system has infinitely many solutions, the planes are not independent. This can happen in two ways: either all three planes coincide (representing the same equation), or they intersect along a single common line (like the pages of a book meeting at the spine). In these cases, any point on that line or plane satisfies the system. Algebraically, this is suggested when |A| = 0 and (adj A)B = O. To express these solutions, one variable is typically set as a parameter (e.g., z = k), and others are solved in terms of k.",
+   "example": "System: x+y+z=1 and 2x+2y+2z=2. These are the same plane. Any point where x+y+z=1 is a solution, such as (1,0,0), (0,1,0), (0.5, 0.5, 0), etc. There are infinite such points.\nCheck: 2(1) + 2(0) + 2(0) = 2.",
+   "shortcut": "If one equation is just a multiple of another, you are likely dealing with infinite solutions or inconsistency.",
+   "insight": "Think of an open book; every point on the spine is a solution because it belongs to every page (plane).",
+   "trap": "Assuming 'infinite solutions' means any values work. The values must still satisfy the plane's equation.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "determinants/58e1b77afcdd17b8.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Eteri byazrova · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Eteri byazrova",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gaussian_elimination_of_a_linear_system_with_infinitely_many_solutions_-_row_normal_planes_animation.gif",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-050",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Solving 3x3 Systems: Determinant Check",
+   "gist": "Calculate the determinant |A| of the coefficient matrix; a unique solution exists only if |A| ≠ 0.",
+   "core": "A system of linear equations is written as AX = B, where A is the coefficient matrix. To solve this, we first evaluate the determinant |A|. If |A| is non-zero, the matrix is non-singular and its inverse exists, ensuring a unique solution via the matrix method. If |A| is zero, the matrix is singular, and the system may have no solution or infinitely many solutions depending on (adj A)B. In class XII, we focus on the unique case where |A| ≠ 0. This check is the fundamental prerequisite before performing lengthy cofactor calculations. The method fails to provide a unique solution if the determinant vanishes.",
+   "example": "A = [[1,2],[3,4]], adj A = [[4,-2],[-3,1]]. Check: A·adj A = [[4-6, -2+2],[12-12, -6+4]] = [[-2,0],[0,-2]] = |A|·I, since |A| = -2.",
+   "shortcut": "Always calculate the determinant first; if it's zero, don't bother finding A⁻¹ as it doesn't exist.",
+   "insight": "A non-zero determinant means the transformation defined by the matrix doesn't squash the space into a lower dimension, keeping the solution unique.",
+   "trap": "Proceeding to calculate the adjoint without checking if the determinant is zero.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/a70df5844cc91119.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving 3x3 Systems",
+      "Check: A·adj A = [[4-6"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-051",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Construction: Matrix of Cofactors and Adjoint",
+   "gist": "Adjoint A is the transpose of the matrix formed by the cofactors of every element in A.",
+   "core": "The adjoint of a square matrix A, denoted as adj A, is crucial for finding the inverse. We first calculate the cofactor Aij for every element aij using Aij = (-1)^(i+j) Mij. We then arrange these cofactors into a matrix. The transpose of this cofactor matrix is the Adjoint of A. For a 2x2 matrix [[a, b], [c, d]], a quick rule is to swap a and d, and change the signs of b and c. For a 3x3 matrix, systematic calculation of all nine cofactors is required. This construction is a key step in the formula A⁻¹ = (1/|A|) adj A. The process is only applicable to square matrices.",
+   "formula": "adj A = [A_{ij}]^T",
+   "example": "(adj A)B = [[11],[7]]. Check dimensions: (2×2)(2×1) = 2×1. With |A| = 1, x = 11, y = 7; verify 2·11+... requires the original A, so state the source system explicitly.",
+   "shortcut": "For 2x2: Swap diagonal elements, change signs of off-diagonal elements to get adj A directly.",
+   "insight": "The adjoint acts as a 'helper' matrix that, when multiplied by A, scales the identity matrix by the determinant.",
+   "trap": "Forgetting to transpose the cofactor matrix; students often leave it as just the matrix of cofactors.",
+   "ncert": "NCERT Mathematics XII, 4.5 Adjoint and Inverse of a Matrix",
+   "figure": {
+    "key": "kit/f29ca5dfe7afe370.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "caption": "Constructing Adjoint: Transposing Cofactor Matrix"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-052",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Calculation: Product of Adjoint A and Matrix B",
+   "gist": "Multiply the adjoint matrix by the constant column matrix B to find the numerator for variables.",
+   "core": "Once adj A is found, we compute the product (adj A)B. Here, B is the column matrix containing the constants from the right-hand side of the linear equations. This multiplication follows standard matrix-column rules: the element in the i-th row of the result is the dot product of the i-th row of adj A and the column B. This product, when divided by |A|, yields the values of the variables x, y, and z. If the system is singular (|A|=0) and (adj A)B is non-zero, the system is inconsistent. The dimensions must match: an n x n adjoint multiplied by an n x 1 constant matrix.",
+   "formula": "X = A^{-1}B = \\frac{1}{|A|}(adj A)B",
+   "example": "Let adj A = [[2, 1], [1, 1]] and B = [[4], [3]]. The product (adj A)B = [[2*4 + 1*3], [1*4 + 1*3]] = [[11], [7]]. Check: 2x2 times 2x1 results in a 2x1 matrix [[11], [7]].",
+   "shortcut": "Ensure B is a column matrix, not a row matrix, to perform the dot product correctly.",
+   "insight": "This step aggregates all the coefficients and constants into a single column that represents the scaled solution.",
+   "trap": "Multiplying B by adj A (B * adj A) instead of (adj A) * B, which is undefined.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/9bc94a531cfdfeab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "caption": "Multiplying Adjoint A by Constant Matrix B"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-053",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Final Step: Scaling by 1/|A| to find x, y, z",
+   "gist": "Divide every element of the (adj A)B column by the determinant |A| to get the final variable values.",
+   "core": "The matrix equation X = A⁻¹B is equivalent to X = (1/|A|)(adj A)B. After calculating the column matrix (adj A)B, each entry in that column is divided by the scalar |A|. The resulting column matrix X = [[x], [y], [z]] gives the values of the unknowns. For a unique solution, this scalar |A| must be non-zero. If the result is a column [[p], [q], [r]], then x = p/|A|, y = q/|A|, and z = r/|A|. This completes the Matrix Method. The method provides a unique solution because the inverse of a non-singular matrix is unique. The division is performed element-wise.",
+   "formula": "x_i = \\frac{[(adj A)B]_i}{|A|}",
+   "example": "If (adj A)B = [[11], [7]] and |A| = 1, then X = [[11/1], [7/1]]. So x = 11 and y = 7. If |A| were 2, x = 5.5 and y = 3.5. Check: Variable values are found by scalar division of the column elements.",
+   "shortcut": "If |A| = 1, the variables are simply the elements of the (adj A)B product.",
+   "insight": "The determinant acts as a scaling factor that normalizes the adjoint's effect to find the actual coordinates.",
+   "trap": "Dividing by the determinant of the cofactor matrix instead of the determinant of the original matrix A.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/1684a14f3f16e45b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "caption": "Dividing Result by |A| to find Variable Values"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-054",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "System of 2 Equations: Intersection of Lines",
+   "gist": "Solving two linear equations in x and y corresponds to finding the intersection point of two lines.",
+   "core": "A system of two linear equations a1x + b1y = c1 and a2x + b2y = c2 represents two straight lines in a 2D plane. If the lines are not parallel (i.e., their slopes are different), they intersect at exactly one point (x, y). This point is the unique solution of the system. The matrix method effectively finds this point of intersection algebraically. If the lines are parallel and distinct, the system is inconsistent (no solution). If the lines coincide, there are infinitely many solutions. In JEE/NEET, uniqueness is usually guaranteed by |A| ≠ 0. The case of vertical lines requires special care with slopes.",
+   "formula": "y = m_1x + c_1, y = m_2x + c_2",
+   "example": "If a1/a2 ≠ b1/b2, the lines intersect at exactly one point; vertical lines (b1 = b2 = 0) must be handled separately since slope is undefined.\nCheck: For lines x=2 and y=3, a1/a2 is 1/0 and b1/b2 is 0/1; they are not equal, confirming a single intersection.",
+   "shortcut": "If a1/a2 ≠ b1/b2, the lines intersect and a unique solution exists.",
+   "insight": "Determinants provide a purely algebraic way to handle the geometric problem of finding where paths cross.",
+   "trap": "Assuming a solution exists for parallel lines where a1/a2 = b1/b2 but c1/c2 is different.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/13e3d0df7fb001ab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "fplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "fplot",
+     "f": [
+      "2*x + 1",
+      "-0.5*x + 4"
+     ],
+     "x": [
+      -2,
+      5
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-055",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Translating Constraints: Equations from Statements",
+   "gist": "Convert English statements into algebraic equations, such as 'sum of numbers is 6' into x + y + z = 6.",
+   "core": "Mathematical modeling requires precise translation of constraints. 'The sum of three numbers is 6' becomes x + y + z = 6. 'Third number multiplied by 3 added to second is 11' becomes y + 3z = 11. 'First and third added gives double the second' becomes x + z = 2y, which must be rearranged to standard form x - 2y + z = 0 for the matrix A. Standard form (ax + by + cz = d) is essential so that all variables align in columns. These constraints define planes in 3D space, and the solution is their common intersection point. A missing variable in a statement implies a coefficient of 0.",
+   "formula": "x + y + z = k",
+   "example": "Statement: 'Sum of two numbers is 6'. Equation: x + y = 6. If x = 2, then y = 4. Check: 2 + 4 = 6.",
+   "shortcut": "Rearrange all equations to the form ax + by + cz = d before filling the matrix A and vector B.",
+   "insight": "Linear constraints represent flat boundaries; the intersection is the only point satisfying all boundaries simultaneously.",
+   "trap": "Writing x + z = 2y as-is and feeding it into A without rearranging to x - 2y + z = 0, so the signs/columns of A are wrong.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/66e207717bf1a516.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 10
+     },
+     "y": {
+      "label": "y",
+      "min": 0,
+      "max": 10
+     },
+     "curves": [
+      {
+       "fn": "6-x",
+       "label": "x+y=6"
+      }
+     ],
+     "caption": "Equation x + y = 6 visualized as a constraint line"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-056",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Cramer's Rule: Determinant-Based Solutions",
+   "gist": "Solve for variables using ratios of determinants: x = Δx / Δ, y = Δy / Δ, and z = Δz / Δ.",
+   "core": "Cramer's Rule is an alternative to the matrix inverse method. Let Δ be the determinant of the coefficient matrix A. Δx is the determinant of a matrix formed by replacing the first column of A with the constant column B. Similarly, Δy and Δz are formed by replacing the second and third columns respectively. The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0. This method is often faster for 2x2 systems but becomes tedious for 3x3 compared to the adjoint method if the inverse is already needed. It directly links the solution to the geometry of determinants.",
+   "formula": "x = \\frac{\\Delta_x}{\\Delta}, y = \\frac{\\Delta_y}{\\Delta}",
+   "example": "2x + y = 5, x + y = 3. Δ = [[2, 1], [1, 1]] = 2-1 = 1. Δx = [[5, 1], [3, 1]] = 5-3 = 2. Δy = [[2, 5], [1, 3]] = 6-5 = 1. x = 2/1 = 2, y = 1/1 = 1. Check: 2(2)+1 = 5 and 2+1 = 3.",
+   "shortcut": "If the question only asks for one variable (e.g., just 'x'), Cramer's rule is usually faster than finding the full A⁻¹.",
+   "insight": "Each Δᵢ represents the 'volume' change when one basis vector is replaced by the target vector B.",
+   "trap": "Using the original column instead of the constant column B when calculating Δx, Δy, or Δz.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/99101af1af4345b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "caption": "Cramer's Rule: x = Δx / Δ, y = Δy / Δ"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-057",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "The Δx Determinant in Matrix Method",
+   "gist": "Replace the first column of the coefficient matrix with the constant vector B to find Δx.",
+   "core": "In solving AX = B using Cramer's rule or matrix inversion, the determinant Δx (also denoted as Δ₁) is constructed by substituting the first column of the coefficient matrix A with the elements of the constant matrix B. This specific determinant is central to calculating the value of the first variable, usually x. In a 2×2 system, if A = [[a, b], [c, d]] and B = [[d₁], [d₂]], then Δx is the determinant of [[d₁, b], [d₂, d]]. This process treats the constant terms as the new 'weight' for the first variable's column. This replacement is only performed on one column at a time to maintain the linear relationship between variables.",
+   "formula": "x = \\frac{\\Delta_x}{\\Delta}",
+   "example": "Solve x + y = 5, 2x + 3y = 12. Here A = [[1, 1], [2, 3]] and B = [[5], [12]]. To find Δx, replace column 1: Δx = det([[5, 1], [12, 3]]) = (5 × 3) - (12 × 1) = 15 - 12 = 3. Since Δ = (1 × 3) - (2 × 1) = 1, x = 3/1 = 3. Check: 3 + 2 = 5 units.",
+   "shortcut": "Δx is simply the determinant of the matrix A with its first column 'eaten' and replaced by the constants.",
+   "insight": "Think of Δx as measuring how much the constant vector B 'projects' onto the direction of the first variable when the other variables are held in their columns.",
+   "trap": "Mistakenly replacing the wrong column or using a row instead of a column for the B vector.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/15aadb1f7bdbb5d3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "caption": "Δx Determinant: Constant terms in Column 1"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-058",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Defining Δy and Δz for Multi-Variable Systems",
+   "gist": "Replace the second or third column of Δ with constants to find the values of y and z respectively.",
+   "core": "Just as x is found using the first column, the variables y and z in a system of linear equations are found by replacing the second and third columns of the coefficient matrix with the constant vector B. For a 3×3 system, Δy is obtained by keeping columns 1 and 3 of A intact while swapping column 2 for B. Similarly, Δz swaps column 3 for B. This systematic replacement ensures that each variable is solved in terms of the system's overall determinant and its specific contribution relative to the constants. This method applies to any non-singular square matrix where the determinant is non-zero.",
+   "formula": "y = \\frac{\\Delta_y}{\\Delta}, z = \\frac{\\Delta_z}{\\Delta}",
+   "example": "System: 2x + 3y = 8, x + 2y = 5. Δ = det([[2, 3], [1, 2]]) = 4 - 3 = 1. For Δy, replace column 2 with [[8], [5]]: Δy = det([[2, 8], [1, 5]]) = 10 - 8 = 2. Then y = 2/1 = 2. Check: 2(1) + 3(2) = 8.",
+   "shortcut": "Always maintain the original order of other columns when inserting the constant vector B into the j-th column for Δj.",
+   "insight": "Each Δj represents the 'volume' change when one basis vector of the coordinate system is replaced by the result vector B.",
+   "trap": "Replacing the wrong column (e.g., column 1 instead of column 2 for Δy) or keeping B in the wrong position while expanding.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/9720e4f1e72cea4c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "caption": "Δy Determinant: Constant terms in Column 2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-059",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Cramer's Rule: Condition for No Solution",
+   "gist": "A system is inconsistent (no solution) if Δ = 0 but at least one of Δx, Δy, or Δz is non-zero.",
+   "core": "When the determinant of the coefficient matrix Δ is zero, the matrix A is singular, meaning its rows are linearly dependent. In this state, the system cannot have a unique solution. To determine if there are no solutions at all (inconsistency), we check the modified determinants Δx, Δy, and Δz. If any one of these is non-zero while Δ is zero, it implies a contradiction in the geometry of the system—like parallel lines that never meet. In matrix terms, this corresponds to the condition (adj A)B ≠ O. The system is called inconsistent because no set of variables can satisfy all equations simultaneously.",
+   "formula": "\\Delta = 0 \\text{ and } \\Delta_i \\neq 0",
+   "example": "x + y = 2, 2x + 2y = 6. Here Δ = det([[1, 1], [2, 2]]) = 2 - 2 = 0. Now Δx = det([[2, 1], [6, 2]]) = 4 - 6 = -2. Since Δ = 0 and Δx ≠ 0, there is no solution. Check: 0x + 0y cannot equal -2.",
+   "shortcut": "If Δ = 0, quickly check Δx. If Δx is not zero, stop; the system is inconsistent.",
+   "insight": "Geometrically, this represents parallel planes or lines that have no common intersection point despite being in the same space.",
+   "trap": "Assuming Δ = 0 always means infinite solutions; you must check the numerator determinants to be sure.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/b768896a784608a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "caption": "Cramer's Rule: No solution if Δ=0 and Δx≠0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-060",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Cramer's Rule: Condition for Infinite Solutions",
+   "gist": "A system has infinitely many solutions if all determinants Δ, Δx, Δy, and Δz are zero.",
+   "core": "If the main determinant Δ is zero and all auxiliary determinants (Δx, Δy, Δz) are also zero, the system usually possesses infinitely many solutions. This occurs because the equations are redundant; they describe the same geometric entity (like coincident lines or planes). In matrix language, this is the condition |A| = 0 and (adj A)B = O. However, NCERT notes that such a system can still be inconsistent in rare cases for 3D, but for the standard JEE/NCERT case, this '0/0' form indicates dependency. We typically solve this by setting one variable (like z) to a constant k and solving for others.",
+   "formula": "\\Delta = \\Delta_x = \\Delta_y = \\Delta_z = 0",
+   "example": "x + y = 2, 2x + 2y = 4. Δ = 1(2) - 2(1) = 0. Δx = 2(2) - 4(1) = 0. Δy = 1(4) - 2(2) = 0. All are zero. Letting x = k, y = 2 - k. Check: 2(k) + 2(2-k) = 4 for any k.",
+   "shortcut": "When all Δ's are zero, the equations are usually just multiples of each other.",
+   "insight": "Infinite solutions mean the equations are not providing enough unique constraints to lock the variables into a single point.",
+   "trap": "Mistaking a system with infinite solutions for one with a unique solution because of a calculation error in Δ.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/b801884440fc4e68.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "caption": "Cramer's Rule: Infinite solutions if Δ=Δx=Δy=0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-061",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Matrix Product Shortcut for Inverse Calculation",
+   "gist": "If the product of two matrices A and B is a scalar multiple of I, then A⁻¹ is a fraction of B.",
+   "core": "Exam problems often provide two matrices A and B and ask you to find their product AB. If the result is a scalar matrix kI (where I is the identity matrix), then by definition A(B/k) = I. This implies that the inverse A⁻¹ is simply B/k. This shortcut avoids the tedious process of finding cofactors and the adjoint of A. Once A⁻¹ is identified, it can be used immediately to solve the system AX = C by calculating X = A⁻¹C. This technique is highly efficient for 3x3 matrices in competitive exams like JEE.",
+   "formula": "AB = kI \\implies A^{-1} = \\frac{1}{k}B",
+   "example": "A = [[2, 5], [1, 3]] and B = [[3, -5], [-1, 2]]. Product AB = [[2(3)+5(-1), 2(-5)+5(2)], [1(3)+3(-1), 1(-5)+3(2)]] = [[1, 0], [0, 1]] = I. Thus A⁻¹ = B. To solve AX = [[1], [0]], X = B[[1], [0]] = [[3], [-1]]. Check: 2(3)+5(-1) = 1.",
+   "shortcut": "If AB = I, don't calculate adj(A). Just use B as the inverse of A directly in X = A⁻¹C.",
+   "insight": "Matrix multiplication is the 'undoing' operation; if one matrix neutralizes another to I, they are perfect opposites.",
+   "trap": "Forgetting to divide by the constant k if the product is kI instead of just I.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/e0360fc0f30ba643.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "matrix",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "matrix",
+     "M": [
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "caption": "Shortcut: One Matrix is the Inverse of the Other"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-062",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Solution Verification by Back-Substitution",
+   "gist": "Verify the calculated values of x, y, and z by substituting them into every original equation.",
+   "core": "After obtaining the solution vector X = A⁻¹B, it is mandatory to substitute the values of x, y, and z back into the original linear equations. A unique solution must satisfy all equations in the system, not just one. In competitive exams, errors in calculating the adjoint or determinant are common; this final check acts as a safeguard. If the values satisfy the first two equations but fail the third, there is likely a sign error in the cofactor calculation. This step ensures the system is truly consistent and the solution is correct.",
+   "example": "Solving a system gives x=1, y=2, z=3. Equations: x+y+z=6, 2x-y+z=3. Check: 1+2+3=6 (Correct). 2(1)-2+3=3 (Correct). The solution is verified for both equations.",
+   "shortcut": "Always check the most 'complex' equation first; if the values work there, they are likely correct.",
+   "insight": "A solution to a system is the intersection point; it must lie on every plane defined by the equations.",
+   "trap": "Checking only the first two equations and skipping the third, or verifying with the wrong sign on a coefficient (e.g.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/ad30d52bfadaef98.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solution Verification",
+      "Verify the calculated values of x"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-063",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Inconsistency in 2D: Parallel Lines",
+   "gist": "A 2D system represents parallel lines and is inconsistent if |A| = 0 and (adj A)B ≠ O.",
+   "core": "In two dimensions, a system of two linear equations corresponds to two lines. If the lines have the same slope but different y-intercepts, they are parallel and never intersect. Algebraically, this manifests as the determinant of the coefficients |A| being zero (slopes are equal) and the product of the adjoint of A and the constant matrix B being a non-zero matrix (intercepts are different). This is the definition of an inconsistent system. If (adj A)B were also zero, the lines would be coincident, leading to infinite solutions. The condition |A|=0 is the primary flag for non-unique behavior.",
+   "formula": "|A| = 0, (adj A)B \\neq O",
+   "example": "L1: x + y = 2; L2: x + y = 3. A = [[1, 1], [1, 1]], |A| = 0. adj A = [[1, -1], [-1, 1]]. B = [[2], [3]]. (adj A)B = [[1(2)-1(3)], [-1(2)+1(3)]] = [[-1], [1]] ≠ O. Lines are parallel. Check: 0 = 1 is impossible.",
+   "shortcut": "Parallel lines have equal left-hand side ratios (a₁/a₂ = b₁/b₂) but unequal right-hand side ratios (≠ c₁/c₂).",
+   "insight": "The determinant |A| measures the 'area' spanned by the row vectors; if it is zero, the vectors are collapsed into a line.",
+   "trap": "Confusing |A| = 0 with the system always having no solution. It could have infinite solutions if the lines overlap.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/ee441f7862318630.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "line2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "line2d",
+     "lines": [
+      [
+       -1,
+       1
+      ],
+      [
+       -1,
+       2
+      ]
+     ],
+     "point": [
+      0,
+      0
+     ],
+     "caption": "Parallel Lines representing an Inconsistent System"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-d-v3-001": {
+   "family": "photo"
+  },
+  "wc-math12-d-v3-002": {
+   "family": "mapping",
+   "A": [
+    "A",
+    "B",
+    "C"
+   ],
+   "B": [
+    "|A|",
+    "|B|",
+    "|C|"
+   ],
+   "pairs": [
+    [
+     "A",
+     "|A|"
+    ],
+    [
+     "B",
+     "|B|"
+    ],
+    [
+     "C",
+     "|C|"
+    ]
+   ],
+   "caption": "Determinant maps square matrices to scalar values"
+  },
+  "wc-math12-d-v3-003": {
+   "family": "flow",
+   "steps": [
+    "|A| is Determinant",
+    "|A| = det(A)",
+    "Check: |A| = -2 (Units: Scalar)"
+   ]
+  },
+  "wc-math12-d-v3-004": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "wc-math12-d-v3-005": {
+   "family": "flow",
+   "steps": [
+    "Determinant of a 1×1 Matrix",
+    "A = [a] ⇒ |A| = a",
+    "Check: |A| = -7 (Same as element)"
+   ]
+  },
+  "wc-math12-d-v3-006": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "caption": "2x2 Determinant Calculation: ad - bc"
+  },
+  "wc-math12-d-v3-007": {
+   "family": "detarea",
+   "pts": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "wc-math12-d-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Expansion along Row 1: The Rule",
+    "|A| = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃",
+    "Check: -52 (Scalar value)"
+   ]
+  },
+  "wc-math12-d-v3-009": {
+   "family": "flow",
+   "steps": [
+    "Deleting Rows and Columns",
+    "Mij = det(A setminus i,j)",
+    "Check: Result is a scalar -3"
+   ]
+  },
+  "wc-math12-d-v3-010": {
+   "family": "flow",
+   "steps": [
+    "The 3x3 Checkerboard Sign Pattern",
+    "Check: Sign at a₂₁ is (-1)^(2+1) = -1"
+   ]
+  },
+  "wc-math12-d-v3-011": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Expansion along any Row yields the same Determinant"
+  },
+  "wc-math12-d-v3-012": {
+   "family": "photo"
+  },
+  "wc-math12-d-v3-013": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "caption": "Scalar Property: |2A| = 2²|A| for n=2"
+  },
+  "wc-math12-d-v3-014": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "caption": "Determinant of Identity Matrix I is 1"
+  },
+  "wc-math12-d-v3-015": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "caption": "Diagonal Matrix: |A| = 2 × 3 = 6"
+  },
+  "wc-math12-d-v3-016": {
+   "family": "flow",
+   "steps": [
+    "The Determinant Product Rule",
+    "|AB| = |A||B|",
+    "Check: |A||B| = 6 × (-2) = -12"
+   ]
+  },
+  "wc-math12-d-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Area of Mapped Unit Square",
+    "Area = |ad - bc|",
+    "Check: det(A) = (2 × 1.5) - (0 × 0) = 3"
+   ]
+  },
+  "wc-math12-d-v3-018": {
+   "family": "detarea",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "caption": "Absolute Value of Determinant for Positive Area"
+  },
+  "wc-math12-d-v3-019": {
+   "family": "detarea",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "caption": "Solving for unknown Coordinate using given Area"
+  },
+  "wc-math12-d-v3-020": {
+   "family": "detarea",
+   "pts": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "caption": "Collinear points result in a zero determinant"
+  },
+  "wc-math12-d-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Determinant of a Reduced Submatrix",
+    "Mij = det(A setminus i,j)",
+    "Check: Minor is a scalar value -6"
+   ]
+  },
+  "wc-math12-d-v3-022": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Minor of 2x2 Matrix is a Determinant of Order 1"
+  },
+  "wc-math12-d-v3-023": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Cofactor A₁₂ = (-1)¹⁺² * M₁₂ = -3"
+  },
+  "wc-math12-d-v3-024": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Determinant Δ = a₁₁A₁₁ + a₁₂A₁₂"
+  },
+  "wc-math12-d-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Cofactor A₁₁ of a 2x2 Matrix",
+    "A₁₁ = (-1)¹⁺¹ M₁₁ = d",
+    "Check: A₁₁ is 4"
+   ]
+  },
+  "wc-math12-d-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Minor and Cofactor of Center",
+    "A₂₂ = M₂₂ = a₁₁a₃₃ - a₁₃a₃₁",
+    "Check: Value is a scalar"
+   ]
+  },
+  "wc-math12-d-v3-027": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Verification: a₁₁A₂₁ + a₁₂A₂₂ = 0"
+  },
+  "wc-math12-d-v3-028": {
+   "family": "matrix",
+   "M": [
+    [
+     4,
+     -2
+    ],
+    [
+     -3,
+     1
+    ]
+   ],
+   "caption": "Adjoint Matrix: Transpose of Cofactor Matrix"
+  },
+  "wc-math12-d-v3-029": {
+   "family": "matrix",
+   "M": [
+    [
+     4,
+     -2
+    ],
+    [
+     -3,
+     1
+    ]
+   ],
+   "caption": "2x2 Adjoint Shortcut: Interchange and Negate"
+  },
+  "wc-math12-d-v3-030": {
+   "family": "matrix",
+   "M": [
+    [
+     -2,
+     0
+    ],
+    [
+     0,
+     -2
+    ]
+   ],
+   "caption": "Fundamental Theorem: A(adj A) = |A|I"
+  },
+  "wc-math12-d-v3-031": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "caption": "Singular Matrix: Determinant |A| = 0"
+  },
+  "wc-math12-d-v3-032": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Non-singular Matrix: Determinant |A| ≠ 0"
+  },
+  "wc-math12-d-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Product of Non-singular Matrices",
+    "If matrices A and B are non-singular"
+   ]
+  },
+  "wc-math12-d-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Determinant of Adjoint",
+    "its adjoint is also singular for n > 1",
+    "Check: |A| would become 4*2³=32"
+   ]
+  },
+  "wc-math12-d-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Condition for Invertibility",
+    "Check: A × A⁻¹ = (1/14) * [[6+8"
+   ]
+  },
+  "wc-math12-d-v3-036": {
+   "family": "flow",
+   "steps": [
+    "The Inverse Matrix Formula",
+    "A⁻¹ = 1/(|A|) adj A",
+    "Check: A*A⁻¹ = [[1, 0], [0, 1]]"
+   ]
+  },
+  "wc-math12-d-v3-037": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "caption": "Inverse A⁻¹ does not exist when |A| = 0"
+  },
+  "wc-math12-d-v3-038": {
+   "family": "matrix",
+   "M": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "caption": "Reversal Law for Adjoints: adj(AB) = (adj B)(adj A)"
+  },
+  "wc-math12-d-v3-039": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "caption": "Solving Matrix Equation AX = B by Pre-multiplying A⁻¹"
+  },
+  "wc-math12-d-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Finding Inverse from Polynomial",
+    "A² + aA + bI = O ⇒ A⁻¹ = -1/b(A + aI)",
+    "then A is singular",
+    "Check: A * [[2"
+   ]
+  },
+  "wc-math12-d-v3-041": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "caption": "Adjoint of the Identity Matrix I is I"
+  },
+  "wc-math12-d-v3-042": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Double Adjoint: adj(adj A) = |A|ⁿ⁻² A"
+  },
+  "wc-math12-d-v3-043": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Determinant of adj(adj A) = |A|^{(n-1)²}"
+  },
+  "wc-math12-d-v3-044": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "caption": "System of Linear Equations in Matrix Form AX = B"
+  },
+  "wc-math12-d-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Unique Solution Formula: X = A⁻¹B",
+    "The formula fails if A is singular"
+   ]
+  },
+  "wc-math12-d-v3-046": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "caption": "Consistent Case: Infinite solutions if (adj A)B = O"
+  },
+  "wc-math12-d-v3-047": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Homogeneous System: AX = O always has Trivial Solution"
+  },
+  "wc-math12-d-v3-048": {
+   "family": "photo"
+  },
+  "wc-math12-d-v3-049": {
+   "family": "photo"
+  },
+  "wc-math12-d-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Solving 3x3 Systems",
+    "Check: A·adj A = [[4-6"
+   ]
+  },
+  "wc-math12-d-v3-051": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "caption": "Constructing Adjoint: Transposing Cofactor Matrix"
+  },
+  "wc-math12-d-v3-052": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "caption": "Multiplying Adjoint A by Constant Matrix B"
+  },
+  "wc-math12-d-v3-053": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "caption": "Dividing Result by |A| to find Variable Values"
+  },
+  "wc-math12-d-v3-054": {
+   "family": "fplot",
+   "f": [
+    "2*x + 1",
+    "-0.5*x + 4"
+   ],
+   "x": [
+    -2,
+    5
+   ]
+  },
+  "wc-math12-d-v3-055": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "6-x",
+     "label": "x+y=6"
+    }
+   ],
+   "caption": "Equation x + y = 6 visualized as a constraint line"
+  },
+  "wc-math12-d-v3-056": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "caption": "Cramer's Rule: x = Δx / Δ, y = Δy / Δ"
+  },
+  "wc-math12-d-v3-057": {
+   "family": "matrix",
+   "M": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "caption": "Δx Determinant: Constant terms in Column 1"
+  },
+  "wc-math12-d-v3-058": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "caption": "Δy Determinant: Constant terms in Column 2"
+  },
+  "wc-math12-d-v3-059": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "caption": "Cramer's Rule: No solution if Δ=0 and Δx≠0"
+  },
+  "wc-math12-d-v3-060": {
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "caption": "Cramer's Rule: Infinite solutions if Δ=Δx=Δy=0"
+  },
+  "wc-math12-d-v3-061": {
+   "family": "matrix",
+   "M": [
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "caption": "Shortcut: One Matrix is the Inverse of the Other"
+  },
+  "wc-math12-d-v3-062": {
+   "family": "flow",
+   "steps": [
+    "Solution Verification",
+    "Verify the calculated values of x"
+   ]
+  },
+  "wc-math12-d-v3-063": {
+   "family": "line2d",
+   "lines": [
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     2
+    ]
+   ],
+   "point": [
+    0,
+    0
+   ],
+   "caption": "Parallel Lines representing an Inconsistent System"
+  }
+ }
+}

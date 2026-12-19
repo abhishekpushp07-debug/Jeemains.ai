@@ -15,7 +15,8 @@ from features.witcards.importer import check_card, import_cards
 
 from features.accounts.test_accounts import T  # TEST phones/PINs: untracked file, never in code
 API = "http://localhost:8001/api"
-db = MongoClient(MONGO_URL)[DB_NAME]
+db = MongoClient(MONGO_URL)[DB_NAME]  # read-only here: tests/conftest.py blocks every write to the live witcards collection
+TEST_DB = MongoClient(MONGO_URL)[DB_NAME + "_pytest"]  # root (iteration 93): the import test writes only here, and cleans up
 SAMPLE = json.loads(Path("/app/content_kit/samples/sample_phase4.json").read_text())["cards"]
 CH = {"jee-phy-11-laws-of-motion", "jee-chem-11-some-basic-concepts-of-chemistry", "jee-math-12-integrals", "neet-bio-11-cell-the-unit-of-life"}
 
@@ -34,18 +35,34 @@ def test_import_idempotent_and_reports_failures():  # JRN-106
     bad = [{**SAMPLE[0], "id": "wc-test-bad-01", "title": "x", "core": " ".join(["w"] * 61)},
            {**SAMPLE[1], "id": "wc-test-bad-02", "title": "y", "chapter_id": "jee-nope"},
            {**SAMPLE[2], "id": "wc-test-bad-03", "title": "z", "formula": r"\frac{1"}]
-    r = import_cards(db, SAMPLE + bad)
-    assert r["imported"] == 40 and r["added"] == 0
-    reasons = {f["id"]: " ".join(f["reasons"]) for f in r["failures"]}
-    assert "60 words" in reasons["wc-test-bad-01"] and "unknown chapter_id" in reasons["wc-test-bad-02"] and "LaTeX" in reasons["wc-test-bad-03"]
+    TEST_DB.drop_collection("witcards")
+    try:
+        first = import_cards(TEST_DB, SAMPLE)
+        r = import_cards(TEST_DB, SAMPLE + bad)  # idempotent: the same 40 again add nothing
+        assert first["imported"] == 40 and first["added"] == 40
+        assert r["imported"] == 40 and r["added"] == 0
+        reasons = {f["id"]: " ".join(f["reasons"]) for f in r["failures"]}
+        assert "60 words" in reasons["wc-test-bad-01"] and "unknown chapter_id" in reasons["wc-test-bad-02"] and "LaTeX" in reasons["wc-test-bad-03"]
+        assert TEST_DB.witcards.count_documents({"id": {"$regex": "^wc-test-bad"}}) == 0
+    finally:
+        TEST_DB.drop_collection("witcards")
     assert db.witcards.count_documents({"id": {"$regex": "^wc-test-bad"}}) == 0
+
+
+def test_live_witcards_is_write_guarded():  # root (iteration 93)
+    import pytest
+    from features.witcards.importer import LiveWitcardsWrite
+    with pytest.raises(LiveWitcardsWrite):
+        import_cards(db, SAMPLE[:1])
+    with pytest.raises(LiveWitcardsWrite):
+        db.witcards.update_one({"id": "wc-none"}, {"$set": {"x": 1}})
 
 
 def test_chapter_cards_etag_gzip_and_formula_svg():  # JRN-98, Q-30
     r = httpx.get(f"{API}/witcards/chapter/jee-math-12-integrals", headers={"Accept-Encoding": "gzip"})
     assert r.status_code == 200 and r.headers.get("content-encoding") == "gzip"
     cards = r.json()["cards"]
-    assert len(cards) == 10 and all(c["subtopic_key"] for c in cards)
+    assert len(cards) >= 60 and all(c["subtopic_key"] for c in cards)  # Integrals XII rebuilt as v3 (root, 19 Dec)
     assert any((c.get("formula_svg") or "").startswith("<svg") for c in cards)
     r2 = httpx.get(f"{API}/witcards/chapter/jee-math-12-integrals", headers={"If-None-Match": r.headers["etag"]})
     assert r2.status_code == 304
@@ -55,9 +72,9 @@ def test_chapter_cards_etag_gzip_and_formula_svg():  # JRN-98, Q-30
 def test_shared_physics_card_reaches_neet():  # REQ-117b carried into Wit Cards
     n = httpx.get(f"{API}/witcards/counts?exam=NEET").json()
     j = httpx.get(f"{API}/witcards/counts?exam=JEE").json()
-    # Phase 60: Laws of Motion is the engine pilot (>= 120 cards); still shared JEE -> NEET
-    assert j["jee-phy-11-laws-of-motion"] >= 120 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
-    assert n["neet-bio-11-cell-the-unit-of-life"] == 10
+    # Phase 60: Laws of Motion is the engine pilot (120 cards; 3 duplicates retired + aliased in the final audit); still shared JEE -> NEET
+    assert j["jee-phy-11-laws-of-motion"] >= 117 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
+    assert n["neet-bio-11-cell-the-unit-of-life"] >= 70  # Phase 62: Cell drafted (v3), was the 10-card seed
 
 
 def test_marks_roundtrip_and_merge():  # JRN-101..104

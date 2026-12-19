@@ -1,0 +1,183 @@
+{
+"specs": {
+"In C3 plants, some O2 binds to RuBisCO, which decreases the rate of CO2 fixation.": {
+"family": "photoresp",
+"caption": "O2 binding to RuBisCO in C3 plants"
+},
+"Carboxylation: The stage where CO2 and H2O combine with ribulose-1,5-bisphosphate (RuBP).": {
+"family": "calvin",
+"co2": 1,
+"caption": "Carboxylation: CO2 and RuBP combination"
+},
+"Reduction: Carbohydrate is formed using photochemically generated ATP and NADPH as energy sources.": {
+"family": "calvin",
+"co2": 1,
+"caption": "Reduction phase using ATP and NADPH"
+},
+"To synthesize one molecule of glucose, the Calvin cycle requires 18 ATP molecules.": {
+"family": "calvin",
+"co2": 6,
+"caption": "18 ATP required for one glucose molecule"
+},
+"After making one glucose molecule, 18 ADP molecules are released back into the chloroplast.": {
+"family": "calvin",
+"co2": 6,
+"caption": "18 ADP released after synthesis of one glucose"
+},
+"During glucose synthesis, 12 NADP molecules are released from the reduction stage.": {
+"family": "calvin",
+"co2": 6,
+"caption": "12 NADP released from reduction for one glucose"
+},
+"Figure 11.4 shows the LHC including photon, reaction centre, pigment molecules, and primary acceptor.": {
+"family": "zscheme",
+"kind": "noncyclic",
+"caption": "Components of the Light Harvesting Complex"
+},
+"Photosystem II (PS II) is physically located on the inner side of the thylakoid membrane.": {
+"family": "zscheme",
+"kind": "noncyclic",
+"caption": "PS II location on the thylakoid membrane"
+},
+"The conformational change in CF1 enables the enzyme to synthesize energy-packed ATP molecules.": {
+"family": "chemiosmosis",
+"caption": "ATP synthesis via conformational change in CF1"
+},
+"Pigments are organized into two photochemical light harvesting complexes (LHC): PS I and PS II.": {
+"family": "zscheme",
+"kind": "noncyclic",
+"caption": "Organization of PS I and PS II complexes"
+},
+"Chlorophyll a is the most abundant plant pigment found in the world.": {
+"family": "spectrum",
+"caption": "Abundance of Chlorophyll a in plant pigments"
+},
+"Figure 11.3a displays the absorption spectrum for chlorophyll a, b, and the carotenoids.": {
+"family": "spectrum",
+"caption": "Absorption spectra of chl a, b, and carotenoids"
+},
+"There is a clear division of labour for light and dark reactions within the chloroplast.": {
+"family": "chloroplast",
+"highlight": "stroma",
+"caption": "Division of labour in chloroplast: Light and Dark"
+},
+"The chloroplast's membrane system is specifically responsible for trapping light energy.": {
+"family": "chloroplast",
+"highlight": "grana",
+"caption": "Membrane system for light energy trapping"
+},
+"Figure 11.2 shows a diagrammatic representation of a chloroplast section from an electron micrograph.": {
+"family": "chloroplast",
+"highlight": "stroma",
+"caption": "Sectional view of a chloroplast"
+},
+"Joseph Priestley (1770) revealed that air is essential for the growth of green plants.": {
+"family": "belljar",
+"caption": "Priestley's experiment on air and plant growth"
+}
+},
+"report": {
+"template_planned": 69,
+"spec_written": 34,
+"code_ok": 34,
+"judged_ok": 16,
+"ideas": 71,
+"template_coverage_after": 0.225
+},
+"why": {
+"In C3 plants, the entire Calvin cycle occurs within the mesophyll cells.": "Shows photorespiration flowchart instead of Calvin cycle localization.",
+"C3 plants possess only one cell type (mesophyll) involved in fixing CO2.": "Shows photorespiration flowchart instead of single cell type.",
+"C4 plants possess the enzyme PEP Case, whereas C3 plants lack this enzyme.": "Shows photorespiration flowchart instead of PEP Case absence.",
+"In C3 plants, the RuBisCO enzyme is located within the mesophyll cells.": "Shows photorespiration flowchart instead of RuBisCO localization.",
+"The main biosynthetic pathway for sugar production in C4 plants is the C3/Calvin cycle.": "Title says bundle sheath cells, diagram contradicts C4 pathway.",
+"In respiration, protons accumulate in the intermembrane space of the mitochondria during electron transport.": "Mitochondria intermembrane space mentioned, but diagram shows thylakoid membrane.",
+"The primary electron acceptor on the outer membrane transfers electrons directly to an H carrier.": "Diagram shows general thylakoid chemiosmosis instead of primary electron acceptor.",
+"The H carrier removes a proton from the stroma while transporting an electron across.": "Diagram shows general thylakoid chemiosmosis instead of H carrier action.",
+"CF0 carries out the facilitated diffusion of protons across the thylakoid membrane.": "Diagram shows general thylakoid chemiosmosis instead of CF0 specifically.",
+"The CF1 particle of ATP synthase faces the stroma on the thylakoid membrane surface.": "Diagram shows general thylakoid chemiosmosis instead of CF1 orientation.",
+"Each photosystem contains hundreds of pigment molecules except for one molecule of chlorophyll a.": "Shows Z-scheme instead of single photosystem pigment organization.",
+"Figure 11.4 illustrates the components and structure of the Light Harvesting Complex (LHC).": "Shows Z-scheme instead of LHC components and structure."
+},
+"figplan": {
+"Internal plant factors: mesophyll, chloroplasts, internal CO2 concentration, and chlorophyll amount determine photosynthesis rates.": "cardface",
+"Figure 11.10 illustrates the effect of varying light intensity on the rate of photosynthesis.": "concept",
+"CO2 concentrations exceeding 0.05 per cent can become damaging to plants over longer durations.": "concept",
+"At low light conditions, neither C3 nor C4 plants show a response to high CO2.": "concept",
+"Tomatoes are greenhouse crops grown in CO2 enriched atmospheres to achieve higher productivity and yields.": "concept",
+"Bell pepper is grown in CO2 enriched greenhouse atmospheres for higher yields via increased photosynthesis.": "cardface",
+"Light reactions are temperature sensitive but much less affected than enzymatic dark reactions.": "concept",
+"C4 plants respond to higher temperatures and show higher photosynthesis rates compared to C3 plants.": "concept",
+"Water stress causes stomata to close, which reduces CO2 availability for the plant.": "concept",
+"Water stress makes leaves wilt, reducing their surface area and overall metabolic activity.": "concept",
+"Leaves take in necessary carbon dioxide from the atmosphere specifically through their stomata.": "concept",
+"In C3 plants, some O2 binds to RuBisCO, which decreases the rate of CO2 fixation.": "photoresp",
+"In C3 plants, the entire Calvin cycle occurs within the mesophyll cells.": "concept",
+"C3 plants possess only one cell type (mesophyll) involved in fixing CO2.": "concept",
+"C4 plants possess the enzyme PEP Case, whereas C3 plants lack this enzyme.": "concept",
+"In C3 plants, the RuBisCO enzyme is located within the mesophyll cells.": "concept",
+"The optimum temperature for photosynthesis in C3 plants ranges between 20-25°C.": "concept",
+"The temperature optimum for C4 plants is 30-40°C or even above 40°C.": "concept",
+"The main biosynthetic pathway for sugar production in C4 plants is the C3/Calvin cycle.": "concept",
+"Bundle sheath cells can form several distinct layers surrounding the plant's vascular bundles.": "concept",
+"Bundle sheath cells are characterized by containing a large number of chloroplasts.": "concept",
+"Bundle sheath cells have thick walls impervious to gases and lack intercellular spaces.": "concept",
+"Maize and sorghum are examples of C4 plants that exhibit Kranz leaf anatomy.": "concept",
+"The Calvin pathway is common to all plants; it occurs in C3 mesophyll cells.": "concept",
+"Figure 11.9 provides a diagrammatic representation of the cyclic Hatch and Slack Pathway.": "concept",
+"Melvin Calvin discovered that the first CO2 fixation product was a 3-carbon organic acid.": "cardface",
+"Carboxylation: The stage where CO2 and H2O combine with ribulose-1,5-bisphosphate (RuBP).": "calvin",
+"Reduction: Carbohydrate is formed using photochemically generated ATP and NADPH as energy sources.": "calvin",
+"Regeneration: The stage where the CO2 acceptor RuBP is reformed to continue the cycle.": "calvin",
+"To synthesize one molecule of glucose, the Calvin cycle requires 18 ATP molecules.": "calvin",
+"Synthesis of one glucose molecule requires 12 NADPH molecules in the biosynthetic phase.": "calvin",
+"After making one glucose molecule, 18 ADP molecules are released back into the chloroplast.": "calvin",
+"During glucose synthesis, 12 NADP molecules are released from the reduction stage.": "calvin",
+"Figure 11.4 shows the LHC including photon, reaction centre, pigment molecules, and primary acceptor.": "zscheme",
+"Photosystem II (PS II) is physically located on the inner side of the thylakoid membrane.": "zscheme",
+"Phosphorylation is the cellular process of ATP synthesis in mitochondria and chloroplasts.": "concept",
+"Photophosphorylation is the synthesis of ATP from ADP and Pi specifically in light's presence.": "concept",
+"In respiration, protons accumulate in the intermembrane space of the mitochondria during electron transport.": "concept",
+"The primary electron acceptor on the outer membrane transfers electrons directly to an H carrier.": "concept",
+"The H carrier removes a proton from the stroma while transporting an electron across.": "concept",
+"CF0 carries out the facilitated diffusion of protons across the thylakoid membrane.": "concept",
+"The CF1 particle of ATP synthase faces the stroma on the thylakoid membrane surface.": "concept",
+"Proton gradient breakdown provides energy for a conformational change in the ATP synthase CF1 particle.": "chemiosmosis",
+"The conformational change in CF1 enables the enzyme to synthesize energy-packed ATP molecules.": "chemiosmosis",
+"ATP and NADPH from electron movement are used immediately in biosynthetic reactions.": "concept",
+"Pigments are organized into two photochemical light harvesting complexes (LHC): PS I and PS II.": "zscheme",
+"Photosystems I and II are named according to the sequence of their historical discovery.": "concept",
+"The names PS I and II do not reflect the sequence of their functioning.": "concept",
+"Each photosystem contains hundreds of pigment molecules except for one molecule of chlorophyll a.": "concept",
+"Figure 11.4 illustrates the components and structure of the Light Harvesting Complex (LHC).": "concept",
+"Chlorophyll a is the most abundant plant pigment found in the world.": "spectrum",
+"Figure 11.3a displays the absorption spectrum for chlorophyll a, b, and the carotenoids.": "spectrum",
+"Figure 11.3b plots the action spectrum, showing wavelengths where maximum photosynthesis occurs.": "spectrum",
+"Chloroplasts contain a membranous system of grana, stroma lamellae, and a matrix stroma.": "chloroplast",
+"There is a clear division of labour for light and dark reactions within the chloroplast.": "chloroplast",
+"The chloroplast's membrane system is specifically responsible for trapping light energy.": "chloroplast",
+"Figure 11.2 shows a diagrammatic representation of a chloroplast section from an electron micrograph.": "chloroplast",
+"The outer membrane forms the outermost boundary of the chloroplast structure.": "concept",
+"The inner membrane is the layer located just inside the chloroplast's outer membrane.": "concept",
+"Stromal lamellae are membranes that connect different grana stacks within the chloroplast.": "concept",
+"Grana are stacks of membrane-bound structures (thylakoids) found within the chloroplast.": "concept",
+"Ribosomes are present within the matrix (stroma) of the chloroplast for protein synthesis.": "concept",
+"Lipid droplets are distinct structures found within the chloroplast matrix.": "concept",
+"Joseph Priestley (1770) revealed that air is essential for the growth of green plants.": "belljar",
+"By the mid-19th century, photosynthesis was understood as light-driven carbohydrate synthesis from CO2/water.": "concept",
+"Early empirical equation: CO2 + H2O + Light → [CH2O] + O2.": "concept",
+"[CH2O] in the empirical equation represents a carbohydrate, typically a six-carbon sugar like glucose.": "concept",
+"Microbiologist Cornelius van Niel studied purple and green bacteria to understand photosynthesis.": "concept",
+"Van Niel demonstrated that photosynthesis is essentially a light-dependent chemical reaction.": "concept",
+"Photosynthesis involves hydrogen from an oxidisable compound reducing CO2 to form carbohydrates.": "concept",
+"Van Niel's general equation: 2H2A + CO2 + Light → 2A + [CH2O] + H2O.": "cardface",
+"In green plants, H2O serves as the hydrogen donor and is oxidized to O2.": "concept",
+"Some photosynthetic organisms do not release O2 as a byproduct of the reaction.": "concept",
+"In purple and green sulphur bacteria, H2S acts as the hydrogen donor instead of H2O.": "concept",
+"The oxidation product of H2S is either sulphur or sulphate, depending on the organism.": "concept",
+"Van Niel inferred that O2 evolved by green plants comes from H2O, not CO2.": "concept",
+"Radioisotopic techniques eventually proved that the O2 released in photosynthesis originates from water.": "concept",
+"Correct overall equation: 6CO2 + 12H2O + Light → C6H12O6 + 6H2O + 6O2.": "concept",
+"Variegated leaves or leaves partially covered with black paper are used to test for starch.": "photo:variegated leaf",
+"Starch testing confirms that photosynthesis occurs only in green parts of leaves exposed to light.": "photo:starch test"
+}
+}

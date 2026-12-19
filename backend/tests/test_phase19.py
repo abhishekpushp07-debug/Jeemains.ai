@@ -52,8 +52,12 @@ def wait_card(t):
 def test_fairness_ten_days_two_exams():
     """Q-110: same deck for everyone, no card twice across days, the deck's shape, nothing leaks before answering."""
     seen, leaks = {"JEE": set(), "NEET": set()}, 0
+    # iteration 94: ten FRESH fixture days per run (a random January of 1950-1999). Re-using 2020 meant reading decks frozen by
+    # earlier runs (a card later moved to review), and deleting them fights the server's in-memory deck cache.
+    import random as _r
+    year = _r.SystemRandom().randint(1950, 1999)
     for k in range(10):
-        day = f"2020-01-{k + 1:02d}"
+        day = f"{year}-01-{k + 1:02d}"
         clock(f"{day}T10:00:00")
         for exam in ("JEE", "NEET"):
             (h1, _), (h2, _) = guest(), guest()

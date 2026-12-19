@@ -1,4 +1,5 @@
 """Phase 62 chapter report: coverage against the PARSED NCERT section list (root iteration 89), figure mix, gates, spend."""
+import re
 import sys, json, re, os
 sys.path.insert(0, "/app/backend")
 from collections import Counter
@@ -20,7 +21,7 @@ for ch in sys.argv[1:]:
     secs = ncert_sections(Run(ch + "-v3", cap=0, bucket="physics"), ch)
     p = R.run_chapter(ch, 1, 0.01, only_prep=True)
     want = set(secs)  # root (iteration 89): the PARSED NCERT section list, never the plan's keys
-    nums = sorted(int(k.split(".")[1]) for k in secs)
+    nums = sorted(int(re.findall(r"\d+", k)[1]) for k in secs if len(re.findall(r"\d+", k)) > 1)
     chn = next(iter(secs)).split(".")[0]
     gaps = {f"{chn}.{i}" for i in range(nums[0], nums[-1] + 1)} - want  # a heading the PDF lost is still a section to cover
     want |= gaps

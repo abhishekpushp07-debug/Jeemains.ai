@@ -3300,20 +3300,20 @@
    "i": 30
   },
   "wc-phy12-wo-v3-015": {
-   "family": "flow",
-   "steps": [
-    "Wavelength Change During Refraction",
-    "λ = λ₀/n"
-   ]
+   "family": "huygens",
+   "kind": "refraction",
+   "n1": 1.0,
+   "n2": 1.33,
+   "i": 0,
+   "lambda_nm": 540
   },
   "wc-phy12-wo-v3-016": {
-   "family": "flow",
-   "steps": [
-    "Ratio of Wavelengths in Refraction",
-    "λ₁/λ₂ = n₂/n₁",
-    "holds for all harmonic waves",
-    "Check: n₁λ₁ = n₂λ₂ = 720"
-   ]
+   "family": "huygens",
+   "kind": "refraction",
+   "n1": 1.2,
+   "n2": 1.6,
+   "i": 30,
+   "lambda_nm": 600
   },
   "wc-phy12-wo-v3-017": {
    "family": "refraction",
@@ -3371,12 +3371,12 @@
    "caption": "Constructive interference: Crest meets crest"
   },
   "wc-phy12-wo-v3-024": {
-   "family": "flow",
-   "steps": [
-    "Destructive Interference",
-    "S2P - S1P = (n + 1/2)λ",
-    "Check: Δx = λ/2 satisfies the condition"
-   ]
+   "family": "wave",
+   "kind": "superposition",
+   "phase": 180,
+   "ratio": 1.0,
+   "note": "Destructive Interference: Zero Intensity",
+   "seed": 69
   },
   "wc-phy12-wo-v3-025": {
    "family": "flow",
@@ -3416,13 +3416,11 @@
    "caption": "Resultant intensity vs phase for unequal sources"
   },
   "wc-phy12-wo-v3-028": {
-   "family": "flow",
-   "steps": [
-    "Relation Between Phase Difference",
-    "φ = 2π/λ Δ x",
-    "For destructive interference",
-    "Check: Δx/λ = 1.5"
-   ]
+   "family": "wave",
+   "kind": "superposition",
+   "phase": 180,
+   "ratio": 1.0,
+   "note": "φ = 2πΔx/λ"
   },
   "wc-phy12-wo-v3-029": {
    "family": "flow",
@@ -3632,11 +3630,12 @@
    "note": "Absorption of one component"
   },
   "wc-phy12-wo-v3-054": {
-   "family": "flow",
-   "steps": [
-    "The Pass-Axis of a Polariser",
-    "The unique direction in a polaroid"
-   ]
+   "family": "polar",
+   "theta": 0,
+   "I0": 1,
+   "kind": "single",
+   "note": "The Pass-Axis of a Polariser",
+   "seed": 7
   },
   "wc-phy12-wo-v3-055": {
    "family": "flow",
@@ -3796,6 +3795,60 @@
    ],
    "wc-phy12-wo-v3-055": [
     "duplicate figure"
+   ]
+  },
+  "stopped": null
+ },
+ "refigure": {
+  "replaced": [],
+  "unresolved": {
+   "wc-phy12-wo-v3-019": [
+    "judge: Diagram shows flat interface refraction instead of a convex lens wavefront convergence."
+   ],
+   "wc-phy12-wo-v3-020": [
+    "text family again"
+   ],
+   "wc-phy12-wo-v3-029": [
+    "judge: Incoherent sources lack fixed phase relationship, but diagram shows steady phase superposition waves."
+   ],
+   "wc-phy12-wo-v3-031": [
+    "label (176, 11, 304, 25) touches a line"
+   ],
+   "wc-phy12-wo-v3-033": [
+    "text family again"
+   ],
+   "wc-phy12-wo-v3-034": [
+    "judge: Missing primary source S before S1 and S2, diagram shows fringe width values not on card."
+   ],
+   "wc-phy12-wo-v3-039": [
+    "text family again"
+   ],
+   "wc-phy12-wo-v3-040": [
+    "label (125.931640625, 22.560000000000002, 354.068359375, 37.44) overlaps label (178.376953125, 11.18, 301.623046875, 24.82)"
+   ],
+   "wc-phy12-wo-v3-045": [
+    "text family again"
+   ],
+   "wc-phy12-wo-v3-049": [
+    "no spec"
+   ],
+   "wc-phy12-wo-v3-050": [
+    "judge: Shows generic transverse string wave instead of mutually perpendicular electric and magnetic fields."
+   ],
+   "wc-phy12-wo-v3-051": [
+    "unknown family 'wavefront'"
+   ],
+   "wc-phy12-wo-v3-055": [
+    "judge: Diagram shows a second polariser P2, which is outside the scope of this first-polariser card."
+   ],
+   "wc-phy12-wo-v3-056": [
+    "judge: Example values and calculations in diagram do not match the card's 100 W/m\\u00b2 example."
+   ],
+   "wc-phy12-wo-v3-059": [
+    "judge: Shows only two polaroids instead of three crossed polaroids as required by the card."
+   ],
+   "wc-phy12-wo-v3-060": [
+    "judge: Diagram only shows two polaroids instead of three required by the card."
    ]
   },
   "stopped": null

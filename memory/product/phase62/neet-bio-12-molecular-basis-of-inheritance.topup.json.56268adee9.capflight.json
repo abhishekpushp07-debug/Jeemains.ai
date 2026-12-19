@@ -1,0 +1,148 @@
+{
+"specs": {
+"DNA fingerprinting begins with the isolation of DNA from the target cells or tissues.": {
+"family": "gel",
+"lanes": {
+"Genomic DNA": [
+10000
+]
+},
+"caption": "Agarose gel showing isolated high molecular weight DNA"
+},
+"The sixth step of DNA fingerprinting is the detection of hybridised DNA fragments by autoradiography.": {
+"family": "gel",
+"lanes": {
+"Sample": [
+8000,
+5500,
+3000
+],
+"Subject 1": [
+8000,
+5500,
+3000
+],
+"Subject 2": [
+7000,
+4500,
+2000
+]
+},
+"caption": "Autoradiogram of DNA fingerprint bands"
+},
+"The specific sequence of bases in DNA determines the genetic information of any given organism.": {
+"family": "dogma",
+"coding": "ATGCTAGGCTAA",
+"reverse": false,
+"caption": "DNA sequence determining amino acid sequence"
+},
+"Replication and transcription are easily conceptualised because they rely on the principle of complementarity.": {
+"family": "dogma",
+"coding": "TACGGCATATAA",
+"reverse": false,
+"caption": "Complementarity in replication and transcription"
+},
+"Semiconservative DNA replication was first experimentally demonstrated in the bacterium Escherichia coli.": {
+"family": "repfork",
+"caption": "Semiconservative DNA replication in E. coli"
+},
+"Semiconservative replication is also proven to occur in higher organisms like plants and human cells.": {
+"family": "repfork",
+"caption": "Semiconservative replication in higher organisms"
+},
+"DNA polymerases are specialized enzymes that cannot initiate the process of replication on their own.": {
+"family": "repfork",
+"caption": "DNA polymerase extending leading and lagging strands"
+},
+"In E. coli DNA, replication originates at a specific, definite region called the origin of replication.": {
+"family": "plasmid",
+"site": "BamHI",
+"caption": "pBR322 vector showing Origin of Replication (ori)"
+},
+"DNA is a long polymer made of repeating units called deoxyribonucleotides.": {
+"family": "dnapair",
+"seq": "ATGCGTAC",
+"caption": "DNA polymer made of repeating deoxyribonucleotides"
+},
+"Nucleosides include adenosine, deoxyadenosine, guanosine, deoxyguanosine, cytidine, deoxycytidine, uridine, and deoxythymidine.": {
+"family": "nucleotide",
+"caption": "Chemical structure: Nucleoside vs Nucleotide"
+},
+"DNA strands are complementary; knowing the sequence of one allows prediction of the other.": {
+"family": "dnapair",
+"seq": "GATTACAG",
+"caption": "Complementary base pairing (A-T, G-C)"
+},
+"In prokaryotes, negatively charged DNA is organized in large loops held by proteins in a nucleoid.": {
+"family": "procyte",
+"caption": "Prokaryotic nucleoid showing looped DNA"
+},
+"Chromatin fibers coil and condense further at the metaphase stage of cell division to form chromosomes.": {
+"family": "mitosis",
+"stage": "metaphase",
+"caption": "Metaphase: Highly condensed chromosomes at the equator"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 13,
+"code_ok": 13,
+"judged_ok": 13,
+"ideas": 47,
+"template_coverage_after": 0.277
+},
+"why": {},
+"figplan": {
+"DNA fingerprinting begins with the isolation of DNA from the target cells or tissues.": "gel",
+"The sixth step of DNA fingerprinting is the detection of hybridised DNA fragments by autoradiography.": "gel",
+"The size of Variable Number of Tandem Repeats (VNTR) varies from 0.1 to 20 kb.": "concept",
+"DNA fingerprinting is utilized for determining population and genetic diversities in addition to forensic use.": "concept",
+"The specific sequence of bases in DNA determines the genetic information of any given organism.": "dogma",
+"The Human Genome Project (HGP) was called a mega project due to its enormous scale.": "concept",
+"The estimated cost of sequencing at the project's start was US $3 per base pair.": "concept",
+"The total estimated cost of the Human Genome Project was approximately 9 billion US dollars.": "concept",
+"Storing one cell's DNA sequence in 1000-page books (1000 letters/page) would require 3300 books.": "photo:stack of books",
+"Bioinformatics is a new area developed for storage, retrieval, and analysis of massive HGP data.": "concept",
+"Automated DNA sequencers use Frederick Sanger's principles; he also determined amino acid sequences in proteins.": "photo:DNA sequencer",
+"Genetic and physical maps were generated using restriction site polymorphisms and microsatellites as markers.": "concept",
+"The human genome is comprised of approximately 3164.7 million base pairs.": "concept",
+"The average human gene has 3000 bases; the largest known is dystrophin at 2.4 million.": "concept",
+"About 99.9 per cent of nucleotide bases are exactly the same in all human beings.": "concept",
+"The human genome sequence enables a radically new, systematic approach to modern biological research.": "concept",
+"In the past, researchers were typically limited to studying only one or a few genes.": "concept",
+"New high-throughput technologies allow researchers to study all genes in a genome simultaneously and systematically.": "concept",
+"Researchers can now study all the transcripts in a particular tissue, organ, or tumor simultaneously.": "concept",
+"Replication and transcription are easily conceptualised because they rely on the principle of complementarity.": "dogma",
+"61 codons code for amino acids; the code is degenerate as amino acids have multiple codons.": "concept",
+"Mutation studies provide the most effective way to understand the relationships between genes and DNA.": "concept",
+"Insertion or deletion of three or its multiple bases leaves the reading frame unaltered thereafter.": "concept",
+"There are no specialized tRNAs that correspond to the three stop codons.": "concept",
+"The split-gene arrangement in eukaryotes probably represents an ancient feature of the human genome.": "concept",
+"Semiconservative DNA replication was first experimentally demonstrated in the bacterium Escherichia coli.": "repfork",
+"Semiconservative replication is also proven to occur in higher organisms like plants and human cells.": "repfork",
+"In Meselson and Stahl's experiment, E. coli cells were transferred from 15N to 14N medium.": "photo:centrifuge tube",
+"The two terminal phosphates in deoxynucleoside triphosphates are high-energy phosphates, similar to ATP.": "concept",
+"DNA polymerases are specialized enzymes that cannot initiate the process of replication on their own.": "repfork",
+"In E. coli DNA, replication originates at a specific, definite region called the origin of replication.": "plasmid",
+"RNA was the first genetic material and acted as both a store of information and catalyst.": "concept",
+"DNA resists chemical changes by evolving a double-stranded structure and a process of repair.": "concept",
+"Mice injected with heat-killed S and live R bacteria died; living S bacteria were recovered.": "photo:mice",
+"Virus particles were separated from infected bacteria by spinning them at high speeds in a centrifuge.": "photo:centrifuge",
+"Bacteria infected with radioactive DNA phages became radioactive; those with radioactive protein phages did not.": "concept",
+"Genetic material must replicate; proteins are disqualified because they cannot generate their own replica.": "concept",
+"Complementary DNA strands separated by heating will re-associate when appropriate conditions are provided.": "concept",
+"RNA contains a 2'-OH group at every nucleotide, which acts as a reactive chemical group.": "nucleotide",
+"RNA is chemically labile, easily degradable, and acts as a catalyst in biochemical reactions.": "concept",
+"Due to chemical and structural stability, DNA is a better genetic material than RNA.": "concept",
+"Both DNA and RNA are capable of undergoing mutations required for evolution.": "concept",
+"DNA is a long polymer made of repeating units called deoxyribonucleotides.": "dnapair",
+"Nucleosides include adenosine, deoxyadenosine, guanosine, deoxyguanosine, cytidine, deoxycytidine, uridine, and deoxythymidine.": "nucleotide",
+"DNA strands are complementary; knowing the sequence of one allows prediction of the other.": "dnapair",
+"The typical dimension of a cell nucleus is approximately 10^–6 metres.": "photo:nucleus",
+"The total length of the DNA double helix in Escherichia coli is 1.36 mm.": "concept",
+"In prokaryotes, negatively charged DNA is organized in large loops held by proteins in a nucleoid.": "procyte",
+"Chromatin appears as thread-like, stained (coloured) bodies when observed in the nucleus.": "photo:chromatin",
+"Chromatin fibers coil and condense further at the metaphase stage of cell division to form chromosomes.": "mitosis",
+"Non-histone Chromosomal (NHC) proteins are additional proteins required for high-level chromatin packaging.": "concept"
+}
+}
