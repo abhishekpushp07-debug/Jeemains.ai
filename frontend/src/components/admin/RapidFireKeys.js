@@ -5,8 +5,8 @@ import { Zap, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { api, post } from '../../lib/api';
 import { Button } from '../ui/button';
+import { when } from '../../lib/when';
 
-const when = (t) => (t ? new Date(t * 1000).toLocaleString('en-IN') : 'abhi tak nahi');
 const LABEL = { exchange: 'Aakhri sign-in (exchange)', check: 'Aakhri check', push: 'Aakhri sign-out push' };
 
 function Fresh({ k, done }) {

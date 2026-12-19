@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { api, post, downloadFile } from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { RapidFireKeys } from '../../components/admin/RapidFireKeys';
+import { when } from '../../lib/when';
 
 // Phase 109 D: the files the app team needs, owner-only (no key in any of them).
 function TeamFiles() {
@@ -18,7 +19,6 @@ function TeamFiles() {
       data-testid={`app-file-${f.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}><Download size={16} /> {f.name}</Button>)}</div></div>;
 }
 
-const when = (t) => (t ? new Date(t).toLocaleString('en-IN') : 'abhi tak nahi');
 
 function Fresh({ k, done }) {
   const copy = async () => { try { await navigator.clipboard.writeText(k.key); toast.success('Key copy ho gayi'); } catch (e) { toast.error('Copy nahi hua, haath se select karo'); } };

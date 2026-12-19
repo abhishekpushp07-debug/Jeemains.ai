@@ -3,6 +3,10 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-20 NeetLive: App connection dates (owner screenshot "Bani: 22/1/1970")
+- `frontend/src/lib/when.js` (seconds / ms / ISO) is used by AdminAppConnection.js and RapidFireKeys.js; `src/lib/when.test.js` 3 / 3; build OK.
+- e1 blocked: the preview backend refuses to start because SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY were saved in Secrets (19 Dec 21:57) without SUPABASE_BUCKET. Reported to root as an owner action.
+
 ## 2026-12-19 NeetLive Phase 113: NEET Rapid Fire sign-in (CLOSED, iteration_40 7 / 7)
 - `tejas/rapid_fire_link.py`, NeetLive only:
   - The 4 doors follow the app team's contract: built-in return address, `{data, error, meta}`, exchange `{student: {id, name}, link}`, push to `/api/rf/neetlive-signout` with the Rapid Fire key.
