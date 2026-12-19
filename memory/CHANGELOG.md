@@ -3,6 +3,13 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-19 NeetLive Phase 112b: NEET arena address built in (CLOSED, iteration_39)
+- `frontend/src/exam-site.json` gains `rapid_fire_arena`. `lib/appLinks.js` uses the non-empty env value first, else the built-in address, and only when the profile is not JEE Main.
+- `rapidFire.test.js` 21 / 21. Preview Quiz button visible, with class.
+- `host_ledger.py` classes the arena line and the Phase 109 app-team docs as harmless.
+- Owner step: Redeploy only (PENDING_OWNER 24, APP_GO_LIVE).
+- Test-only: `test_p6_hosts_isolated` IndexNow case follows the Phase 89 fail-closed rule (suite 11 / 11).
+
 ## 2026-12-19 NeetLive Phase 112: the Quiz button opens the app's NEET Rapid Fire (CLOSED, iteration_38 5 / 5)
 - **iteration_37 fix:** the signed-out Home card and the Results shortcut now use `arenaHref()` (class always added); the jest 'while empty' cases mock both addresses (17 / 17 either way).
 - NeetLive-only `lib/rapidFire.js`: the arena link gets `class` (11 / 12 / dropper, else 12); Android falls back to the browser arena while there is no Play link; never an App Store button. JeeLive unchanged.

@@ -411,3 +411,25 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 - e1 154 passed, smoke104 16 / 16, yarn build OK.
 
 **Phase 112 CLOSED** after the independent check `/app/e1_test_reports/iteration_38.json` (5 / 5, 0 bugs). The signed-in Results-page Rapid Fire link was checked in the browser.
+
+**Phase 112b** (REQ-752 / 753): the NEET arena address is built into the NeetLive site config.
+- `exam-site.json` now has `rapid_fire_arena`. `lib/appLinks.js` uses a non-empty env value first, else the built-in address. The built-in address applies only when the site profile is not "JEE Main", so JeeLive has none and behaves as before.
+- `rapidFire.test.js` 21 / 21, both with the env empty and with both values set:
+  - NeetLive, env empty: visible, `…exam=neet&class=12` (or the student's class 11 / dropper).
+  - NeetLive Android with no Play Store link: opens the browser arena.
+  - Env set: the env value wins.
+  - JeeLive, env empty: hidden.
+- Preview rebuilt (yarn build OK). The Quiz button is visible on the preview now.
+- Preview walk at desktop 1440, Android 390 and iPhone 390:
+  - Signed out: `landing-rapid-fire-card` → `class=12`.
+  - TEST student `6000000933`: header and bottom tab on /home and /results → class 11 / dropper / 12, following class_level.
+  - class_level restored to null. 0 App Store links, 0 JS errors. The external arena was never opened (blocked in the walk).
+- Ledger: the arena line is classed harmless. The 13 Phase 109 app-team doc rows (owner-only downloads) are also classed harmless. Those 13 rows were open since Phase 109 and were missed then.
+- Still failing, not from 112b: `test_p6_hosts_isolated::test_indexnow_off_without_its_own_site` (the Phase 89 fail-closed rule is stricter than that old test) and the jest `seo/origin.test.js` (failing before 112).
+- e1 154 passed, after re-running `seed_staging107.py`: the partway staging attempt had timed out, as that script's note expects. smoke104 16 / 16.
+- **Owner step: Redeploy only.** Play Store stays empty. `.env` untouched.
+
+**Phase 112b CLOSED** after the independent check `/app/e1_test_reports/iteration_39.json` (6 passed). Its 1 "fail" was the tester's own old check that Rapid Fire stays hidden while empty; REQ-752 replaces that rule, so it is not an app bug.
+- Test-only change: `tests/test_p6_hosts_isolated.py::test_indexnow_off_without_its_own_site` now follows the Phase 89 fail-closed rule. live() is true only when the server runs on the site_url host (neetlive.ai / www); a preview host, another host, or an INDEXNOW_SITE_URL that is not site_url gives false.
+- That suite is 11 / 11. No app code changed.
+- Waiting for the owner's redeploy.

@@ -1,0 +1,21 @@
+{
+ "iteration": 39, "phase": "112b", "mode": "retest",
+ "passed": 6, "failed": 1,
+ "bugs": [
+  {"severity": "low", "type": "note", "title": "Old check rapid-fire-hidden-when-empty no longer matches the spec (REQ-752 replaced it); this is not an app bug", "evidence": "The check expects 0 Rapid Fire marks when the env value is empty and now gets 2. Phase 112b added a built-in NEET arena in exam-site.json (rapid_fire_arena), so links are meant to show. The jest test '112b JeeLive, env empty ... hidden' passes, so JeeLive stays hidden. The check should be retired or rewritten."}
+ ],
+ "action_items": [
+  {"type": "retire_stale_check", "severity": "low", "detail": "Rewrite or delete the browser check rapid-fire-hidden-when-empty. REQ-752 replaced the behaviour it tests."},
+  {"type": "preexisting_failure", "severity": "low", "detail": "backend tests/test_p6_hosts_isolated.py::test_indexnow_off_without_its_own_site fails because it expects live() True for neetlive-x.emergent.host. Under the stricter Phase 89 fail-closed rule, live() is True only when the host is the site_url host (neetlive.ai). backend/tejas/seo_indexnow.py has not changed since commit fb2557d 'post fork init' (14 Dec 2026), and G12_GATE.md:428 already lists the test as failing. So this is not new in 112b. The old test needs updating."}
+ ],
+ "retest_needed": true,
+ "checks": [
+  {"criterion": "REQ-752 built-in NEET arena signed-out desktop 1440", "name": "p112-signed-out-desktop-arena-class12", "lane": "browser", "status": "passed", "evidence": "href=https://jeelive-mobile.emergent.host/api/arena?exam=neet&class=12; one visit landed on 'NEET Rapid Fire'"},
+  {"criterion": "REQ-752 Android/iPhone 390 arena link, no App Store", "name": "p112-android-arena-or-play", "lane": "browser", "status": "passed", "evidence": "Real build: href=.../api/arena?exam=neet&class=12 label 'play in your browser', apple=0"},
+  {"criterion": "REQ-752 landing 390 + JRN-632 results link class", "name": "p112-results-shortcut-class", "lane": "browser", "status": "passed", "evidence": "landing390 class=12; results class 11 -> class=11, null -> class=12; restore 200; pageerrors=0"},
+  {"criterion": "JRN-632 header/bottom-tab class from signed-in student", "name": "p112-signed-in-class-in-arena-link", "lane": "browser", "status": "passed", "evidence": "11->class=11, dropper->class=dropper, null->class=12; no session values in URL; class_level restored with PUT 200"},
+  {"criterion": "(old Phase 7) hidden when env empty, superseded by REQ-752", "name": "rapid-fire-hidden-when-empty", "lane": "browser", "status": "failed", "evidence": "Expected 0 marks, got 2. This is correct under 112b (built-in arena). Stale check, not an app bug."},
+  {"criterion": "REQ-753 JeeLive unchanged (jest)", "name": "frontend src/lib/rapidFire.test.js", "lane": "backend", "status": "passed", "evidence": "react-scripts test: 21/21 with env empty, and 21/21 with REACT_APP_RAPID_FIRE_ARENA_URL set. Includes '112b JeeLive, env empty: no built-in address, hidden'."},
+  {"criterion": "Host guard regression", "name": "backend/tests/test_p6_hosts_isolated.py", "lane": "backend", "status": "passed", "evidence": "10 passed, 1 failed. The failure, test_indexnow_off_without_its_own_site (assert live() is True), was already there before 112b. seo_indexnow.py is unchanged since fork init and the failure is noted in G12_GATE.md:428. All other host-ledger tests pass."}
+ ]
+}

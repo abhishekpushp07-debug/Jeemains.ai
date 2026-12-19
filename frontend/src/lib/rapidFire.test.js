@@ -106,3 +106,58 @@ test('iteration_37: the signed-out Home card and the Results shortcut use the cl
   m.setRapidClass(null);
   expect(m.arenaHref()).toMatch(/[?&]class=12(&|$)/);
 });
+
+// Phase 112b (REQ-752/753): NeetLive's built-in arena address; a non-empty env address wins; JeeLive has none.
+const NEET_ARENA = 'https://jeelive-mobile.emergent.host/api/arena?exam=neet';
+const withSite = ({key = 'NEET UG', site = NEET_ARENA, env = '', android = false} = {}) => {
+  const keep = [process.env.REACT_APP_RAPID_FIRE_ARENA_URL, process.env.REACT_APP_PLAY_STORE_URL];
+  process.env.REACT_APP_RAPID_FIRE_ARENA_URL = env;
+  process.env.REACT_APP_PLAY_STORE_URL = '';
+  let m;
+  try {
+    jest.isolateModules(() => {
+      jest.dontMock('./appLinks');
+      jest.doMock('../exam-site.json', () => ({profile: {key}, ...(site ? {rapid_fire_arena: site} : {})}));
+      jest.doMock('./appFirst', () => ({ANDROID: android, APPLE: false}));
+      jest.doMock('./examProfile', () => ({PROFILE: {key}}));
+      m = require('./rapidFire');
+    });
+  } finally {
+    [process.env.REACT_APP_RAPID_FIRE_ARENA_URL, process.env.REACT_APP_PLAY_STORE_URL] = keep.map(v => v ?? '');
+  }
+  return m;
+};
+
+test('112b NeetLive, env empty: built-in arena, visible, exam=neet&class=12 (class from the student)', () => {
+  const m = withSite();
+  expect(m.ARENA).toBe(NEET_ARENA);
+  expect(m.RAPID_ON).toBe(true);
+  m.setRapidClass(null);
+  expect(m.rapidLink().href).toBe(NEET_ARENA + '&class=12');
+  m.setRapidClass(11);
+  expect(m.rapidLink().href).toBe(NEET_ARENA + '&class=11');
+  m.setRapidClass('dropper');
+  expect(m.rapidLink().href).toBe(NEET_ARENA + '&class=dropper');
+});
+
+test('112b NeetLive Android, env empty, no Play Store: browser arena with class, no App Store', () => {
+  const m = withSite({android: true});
+  expect(m.IN_BROWSER).toBe(true);
+  expect(m.RAPID_ON).toBe(true);
+  expect(m.rapidLink().href).toBe(NEET_ARENA + '&class=12');
+  expect(JSON.stringify(m.rapidLink())).not.toMatch(/apple/);
+});
+
+test('112b NeetLive, env set: the env address wins', () => {
+  const m = withSite({env: 'https://wc-arena.test/api/arena?exam=neet&src=nl'});
+  expect(m.ARENA).toBe('https://wc-arena.test/api/arena?exam=neet&src=nl');
+  expect(m.rapidLink().href).toBe('https://wc-arena.test/api/arena?exam=neet&src=nl&class=12');
+});
+
+test('112b JeeLive, env empty: no built-in address, hidden as before (even if the key were present)', () => {
+  for (const site of ['', NEET_ARENA]) {
+    const m = withSite({key: 'JEE Main', site});
+    expect(m.ARENA).toBe('');
+    expect(m.RAPID_ON).toBe(false);
+  }
+});

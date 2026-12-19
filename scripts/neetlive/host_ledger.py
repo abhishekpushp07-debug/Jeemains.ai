@@ -45,6 +45,10 @@ def classify(rel, line, is_comment, m, n=0):
         return 'tool', 'harmless: NeetLive ledger/walk tool names the hosts it looks for (or blocks)'
     if rel.startswith('frontend/public/downloads/'):
         return 'public file', 'moved: JeeLive app packet → docs/jeelive_archive/downloads/'
+    if rel.startswith('backend/assets/app_team/') and rel.endswith('.md'):
+        return 'docs', 'harmless: owner-only app-team handover doc (Phase 109) naming the app team\'s own host; downloaded by the owner, never served to students'
+    if rel == 'frontend/src/exam-site.json' and '"rapid_fire_arena"' in line:
+        return 'data', 'harmless: owner-approved NEET Rapid Fire arena (Phase 112b, REQ-752), the app team\'s published NEET arena'
     if (rel, n) in BRAND_PROSE:
         return 'brand word', 'harmless: brand named in a sentence (not a link or destination); words change in G2 / G3'
     if rel.startswith(('backend/tests/', 'tests/')) or rel.endswith(('.test.js', '_test.py')) or (rel.count('/') == 1 and rel.startswith('backend/') and Path(rel).name.startswith(('test_', 'backend_test'))):

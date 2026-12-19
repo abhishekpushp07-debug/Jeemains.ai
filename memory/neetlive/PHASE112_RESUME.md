@@ -1,6 +1,6 @@
 # Phase 112 resume note (Quiz button opens the app's NEET Rapid Fire)
 
-**State:** fixed after iteration_37 (the landing card and the Results shortcut use `arenaHref()`); **CLOSED** (iteration_38: 5 / 5, 0 bugs). No .env edit, no deploy.
+**State:** fixed after iteration_37 (the landing card and the Results shortcut use `arenaHref()`); **CLOSED** (iteration_38: 5 / 5, 0 bugs). **112b** (built-in NEET arena address): **CLOSED** (iteration_39). Waiting for the owner redeploy. No .env edit, no deploy.
 
 - **Code:** `frontend/src/lib/rapidFire.js` (`arenaHref`, `setRapidClass`, the Android fallback); `frontend/src/lib/auth.js` (passes `class_level`); `frontend/src/lib/rapidFire.test.js`.
 - **Arena values:**

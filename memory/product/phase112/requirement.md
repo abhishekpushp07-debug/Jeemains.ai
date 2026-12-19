@@ -42,3 +42,10 @@ Q-121 Tag: Regression.JeeLive
      Must: 0
      Plan: 0
 ```
+
+## Addendum 112b (19 Dec 2026) · built-in NEET arena address
+The owner skipped the secure card twice. The arena is published and verified NEET (title "NEET Rapid Fire", PCB content), and the address is public, not a secret. So:
+- REQ-752 [ubiquitous] The NeetLive site config shall carry the default arena address `https://jeelive-mobile.emergent.host/api/arena?exam=neet`. A non-empty `REACT_APP_RAPID_FIRE_ARENA_URL` still overrides it.
+- REQ-753 [ubiquitous] The JeeLive profile shall keep no built-in arena address, so its behaviour is unchanged.
+- The Play Store stays empty, so Android opens the browser arena. There is still no App Store button.
+- Owner step: Redeploy only.

@@ -60,13 +60,22 @@ def test_collector_off_even_with_key(monkeypatch):
 
 
 def test_indexnow_off_without_its_own_site(monkeypatch):
+    # Phase 89 fail-closed rule: live() is true only when the told-about address is the site's own site_url host and the server runs on it.
+    from tejas.exam_site import SITE
+    monkeypatch.setitem(SITE, 'site_url', 'https://neetlive.ai')   # NeetLive's LOCAL value, set here so the check never depends on load order
+    home = 'neetlive.ai'
     monkeypatch.delenv('INDEXNOW_SITE_URL', raising=False)
     for host in ('https://neetlive-x.emergent.host', 'https://jeelive.ai', os.environ['FRONTEND_URL']):
         monkeypatch.setenv('FRONTEND_URL', host)
         assert seo_indexnow.live() is False, host
     monkeypatch.setenv('INDEXNOW_SITE_URL', 'https://neetlive-x.emergent.host')
     monkeypatch.setenv('FRONTEND_URL', 'https://neetlive-x.emergent.host')
-    assert seo_indexnow.live() is True
+    assert seo_indexnow.live() is False   # not the site_url host
+    monkeypatch.delenv('INDEXNOW_SITE_URL')
+    for own in (f'https://{home}', f'https://www.{home}'):
+        monkeypatch.setenv('FRONTEND_URL', own)
+        assert seo_indexnow.live() is True, own
+    assert seo_indexnow.live(came_in_on='x.preview.emergentagent.com') is False
     monkeypatch.setenv('FRONTEND_URL', 'https://other.emergent.host')
     assert seo_indexnow.live() is False
 
