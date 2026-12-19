@@ -2248,3 +2248,5 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 
 ## 19 Dec 2026 — Quiz diamond per exam, Rank = teal water droplet
 - RapidGem.tsx: QUIZ_TONE = red for NEET (paint NEET: app NEET mode + NEET browser arena), blue for JEE; tab bar + sign-in Quiz portal use it (same turn + flame flicker). New tone `drop` (assets/images/rank-drop.webp + rank-drop-flicker.webp, 190x224, made with Gemini image from the gem's style + keyed to transparent): Rank portal on sign-in/sign-up and the Rank guest nudge; floats up/down instead of turning; theme custom_dropTeal / custom_dropTealLight. Testing agent iteration_245: all pass.
+
+- 19 Dec: owner rejected the droplet → Rank's mark is now a powerful arrow board (teal crystal rings, gold rim, golden arrow in a glowing gold bullseye): assets/images/rank-target.webp + rank-target-flicker.webp (Gemini image, keyed to transparent); RapidGem tone `target` beats (scale pulse) instead of turning, drawn at 0.82 of the ring; theme custom_targetTeal / custom_targetTealLight. Droplet assets deleted.

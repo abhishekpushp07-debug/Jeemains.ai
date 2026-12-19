@@ -249,8 +249,8 @@ const dark = {
   custom_chipParrot: "#96EA3A", custom_chipParrotDeep: "#46BE1B", custom_chipParrotInk: "#0F0F12", custom_chipParrotSoft: "#123F08",
   custom_chipParrotGloss: "rgba(255,255,255,0.42)", custom_chipParrotGlint: "rgba(255,255,255,0.85)",
   // Matte royal maroon for exam names; light royal blue that matches the Rapid Fire diamond, light ruby that matches NEET's red one.
-  // Rank's light-teal water droplet of light (the owner, 18 Dec 2026): its ring's glow and its rim.
-  custom_royalMaroon: "#7A1F35", custom_gemBlue: "#8FA8FF", custom_gemRed: "#FF8F9C", custom_dropTeal: "#2DD4BF", custom_dropTealLight: "#99F6E4",
+  // Rank's arrow board (the owner, 19 Dec 2026): its ring's teal glow and its rim.
+  custom_royalMaroon: "#7A1F35", custom_gemBlue: "#8FA8FF", custom_gemRed: "#FF8F9C", custom_targetTeal: "#2DD4BF", custom_targetTealLight: "#99F6E4",
   // Rank Card: brushed graphite with a soft blood-red glow, sparkle-silver serif and blood-red hairlines (same in both palettes).
   custom_rankFrom: "#1C1D22", custom_rankMid: "#0E0F12", custom_rankTo: "#150A0E", custom_rankGlow: "rgba(153,27,27,0.30)",
   custom_rankSheen: "rgba(255,255,255,0.11)", custom_rankBrush: "rgba(255,255,255,0.022)", custom_rankChrome: "rgba(255,255,255,0.26)",

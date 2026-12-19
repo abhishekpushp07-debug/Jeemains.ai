@@ -23,9 +23,9 @@ const ENTER_SAYS = { quiz: `Click to enter Quiz. ${QUIZ_SAYS}`, rank: "Click to 
  *  the same Quiz name, and the game's line in a teal tab. One tap plays Rapid Fire at once as "Guest N", with no
  *  sign-up; signing in stays right below for the whole app.
  *  With `rank` (the app's sign-in and create-account screens; the owner, 17 Dec 2026): the same glass card with two
- *  portals side by side, Quiz's diamond and Rank's light-teal water droplet of light (the owner, 18 Dec 2026),
- *  everything else the same. Rank opens the Rank tab as the same "Guest N", also with no sign-up. The browser arena
- *  (Rapid Fire only) keeps the single Quiz card. */
+ *  portals side by side, Quiz's diamond and Rank's arrow board (the owner, 19 Dec 2026), everything else the same.
+ *  Rank opens the Rank tab as the same "Guest N", also with no sign-up. The browser arena (Rapid Fire only) keeps the
+ *  single Quiz card. */
 export function QuizDoor({ rank = false }: { rank?: boolean }) {
   const { playAsGuest, ready } = useAuth();
   const router = useRouter();
@@ -111,14 +111,14 @@ function GlassBack() {
   </>;
 }
 
-/** A portal's key as the tab bar's Quiz key stands on Home: the turning diamond (or Rank's floating droplet) and its
+/** A portal's key as the tab bar's Quiz key stands on Home: the turning diamond (or Rank's beating arrow board) and its
  *  glowing name on the ink-black dock, set in a thick soft rim of glass. On the sign-in screen's two portals the name
  *  says "CLICK TO ENTER" above it. */
 function Dock({ door, size, pair = false, narrow = false }: { door: Door; size: number; pair?: boolean; narrow?: boolean }) {
   const name = door === "rank" ? "RANK" : "QUIZ";
   return <View style={[styles.halo, pair && styles.haloPair]}>
     <View testID={`entry-${door}-dock`} style={[styles.dock, pair && styles.dockPair]}>
-      <RapidGem size={size} tone={door === "rank" ? "drop" : QUIZ_TONE} testID={`entry-${door}-gem`} />
+      <RapidGem size={size} tone={door === "rank" ? "target" : QUIZ_TONE} testID={`entry-${door}-gem`} />
       {/* Orange-gold with a soft glow, like the fire in the diamond above it (as on the tab bar). */}
       {pair ? <T testID={`entry-${door}-label`} w="bold" size={narrow ? 9.5 : 10.5} numberOfLines={2} color={fx.ember} style={[styles.label, styles.enter]}>
         CLICK TO ENTER{"\n"}<T w="bold" size={13} color={fx.ember} style={styles.label}>{name}</T>
