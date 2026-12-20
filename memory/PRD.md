@@ -126,3 +126,5 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - Ported: Solo/weak/revision/repeat/rival card screen + summary, live duel (ArenaWait, VS EntryShow, MatchResult), new Play Friends challenge screen, room, watch, All India, challenge banner, cheer squad, level-up. Logic and rules unchanged.
 - REQ-600 Badla scope sheet fixed; REQ-610 no bare "Session not found" (saved result or kept round).
 - Measures in product/phase24/report.md (start 1273 ms, tap 93 ms, art 989 KB; smoothness not met in dev preview).
+
+- 2026-12-20 Phase 71 (speed/security/launch hygiene): PIN lock doubling, guest cap/IP, RF integrity (online+offline), 1 MB body cap, Terms/Privacy/Delete public pages (DRAFT legal), Night reminder (local), /design-lab dev-flag gate, client_ip fix. Report: memory/product/phase71/report.md

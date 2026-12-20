@@ -398,10 +398,10 @@ def ncert_sections(run, chapter: str, _url: str | None = None, _num: int | None 
     t = re.sub(r"(\d+\.\d+)(?:\1){2,}", r"\1", t)
     t = re.sub(r"([^\n]{3,40}?)(?:\1){2,}", r"\1", t)
     heads = list(re.finditer(rf"\n({num}\.\d{{1,2}})\s*([A-Z][A-Z’'\-, ?]{{3,}})\n", t))  # "11.7THERMODYNAMIC": no space; "8.1 WHAT IS A CELL?"
-    canon0 = [x for x in (chapter_index().get(chapter) or {}).get("subtopics") or [] if x.get("section")]
+    canon0 = [x for x in (chapter_index().get(chapter) or {}).get("subtopics") or [] if x.get("section") and re.fullmatch(r"[\d.]+", str(x["section"]))]  # iteration 104: no synthetic s9x
     if len(heads) < 3 or ("chem" in chapter and len({m.group(1) for m in heads}) < len(canon0)):  # Chemistry PDFs: mixed-case headings
         old_heads = heads
-        canon = sorted({str(x.get("section")) for x in (chapter_index().get(chapter) or {}).get("subtopics") or [] if x.get("section")}
+        canon = sorted({str(x.get("section")) for x in canon0}
                        | {f"{num}.1"}, key=lambda k: [int(v) for v in k.split(".")])
         heads, pos = [], 0  # walk the chapter's own section numbers in order: the first "\n6.3 Letter" after the previous one
         names = {str(x["section"]): x["name"] for x in canon0}

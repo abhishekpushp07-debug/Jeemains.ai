@@ -134,7 +134,7 @@ function QuickFacts({ c }: { c: College }) {
   const f = quickFacts(c);
   if (!f.length) return null;
   return <View testID="college-facts" style={styles.tiles}>{f.map(([k, v]) => <View key={k} testID={`college-fact-${k.replace(/\s/g, "-").toLowerCase()}`}
-    style={[styles.tile, { backgroundColor: colors.glassTop, borderColor: colors.border }]}>
+    style={[styles.tile, { backgroundColor: colors.glassTop, borderColor: colors.border }, GLOSS]}>
     <T variant="caption" tone="tertiary">{k}</T><T variant="headline">{v}</T>
   </View>)}</View>;
 }
@@ -166,7 +166,7 @@ function Rings({ c, stories }: { c: College; stories: Story[] }) {
 function StoriesButton({ c, label }: { c: College; label: string }) {
   const { colors } = useTheme();
   return <PressScale testID="college-stories-open" accessibilityRole="button" onPress={() => { tapFeedback(); router.push({ pathname: "/colleges/story/[id]", params: { id: c.id } }); }}
-    style={[styles.pill, { backgroundColor: colors.glassTop, borderColor: colors.border, alignSelf: "flex-start" }]}>
+    style={[styles.pill, { backgroundColor: colors.glassTop, borderColor: colors.border, alignSelf: "flex-start" }, GLOSS]}>
     <T variant="label">{label}</T>
   </PressScale>;
 }
@@ -216,7 +216,7 @@ function Actions({ c }: { c: College }) {
 function Pill({ label, icon, on, onPress, testID }: { label: string; icon: IconName; on: boolean; onPress: () => void; testID: string }) {
   const { colors } = useTheme();
   return <View style={{ flex: 1 }}><PressScale testID={testID} onPress={() => { tapFeedback(); onPress(); }} accessibilityRole="button" accessibilityState={{ selected: on }}
-    style={[styles.pill, { backgroundColor: colors.glassTop, borderColor: on ? colors.brandPrimary : colors.border }]}>
+    style={[styles.pill, { backgroundColor: colors.glassTop, borderColor: on ? colors.brandPrimary : colors.border }, GLOSS]}>
     <Icon name={icon} size={15} color={on ? colors.brandPrimary : colors.text} />
     <T variant="label" numberOfLines={1}>{label}</T>
   </PressScale></View>;
@@ -224,6 +224,9 @@ function Pill({ label, icon, on, onPress, testID }: { label: string; icon: IconN
 
 /** Phase 51: a medical college's place without "CHANDIGARH · CHANDIGARH" (city = state); engineering keeps place(). */
 const medPlace = (c: { city: string; state: string }) => (c.city && c.city.toLowerCase() === (c.state || "").toLowerCase() ? c.city : place(c));
+
+// Phase 63c: glass gloss as a style (a bright inner top edge, a soft lower glow, a drop shadow): no extra views in rows
+const GLOSS = { boxShadow: "inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -10px 18px -12px rgba(255,255,255,0.18), 0 8px 22px -14px rgba(0,0,0,0.4)" };
 
 const styles = StyleSheet.create({
   wait: { paddingVertical: space.xl, alignItems: "center" },

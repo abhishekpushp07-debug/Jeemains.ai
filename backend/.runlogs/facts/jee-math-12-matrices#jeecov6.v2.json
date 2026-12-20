@@ -1,0 +1,1424 @@
+[
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A square matrix A of order m is invertible if there exists a square matrix B of order m such that AB = BA = I.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The inverse of a square matrix A is denoted by A\u207b\u00b9.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Matrix B is the inverse of A if AB = BA = I; conversely, A is then the inverse of B.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Example of invertible matrices: A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]].",
+  "type": "example"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A rectangular matrix does not possess an inverse matrix.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Inverse existence requires matrices A and B to be square matrices of the same order for products AB and BA to be defined and equal.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Theorem 3: The inverse of a square matrix, if it exists, is unique.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Proof of Theorem 3 uses the property B = BI = B(AC) = (BA)C = IC = C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Theorem 4: If A and B are invertible matrices of the same order, then (AB)\u207b\u00b9 = B\u207b\u00b9 A\u207b\u00b9.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Matrices A and B are inverses of each other only if AB = BA = I.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Example 23: If A = [[cos\u03b8, sin\u03b8], [-sin\u03b8, cos\u03b8]], then A\u207f = [[cos n\u03b8, sin n\u03b8], [-sin n\u03b8, cos n\u03b8]] for n in N.",
+  "type": "example"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The result for A\u207f in Example 23 is proved using the principle of mathematical induction.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Example 24: If A and B are symmetric matrices of the same order, AB is symmetric if and only if AB = BA.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "For symmetric matrices A and B, (AB)' = B'A' = BA.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Example 25: To solve CD - AB = O for matrix D, D must be a square matrix of order 2 if A, B, and C are order 2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "In Example 25, the calculated values for matrix D are a = -191, b = -110, c = 77, and d = 44.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If A and B are symmetric matrices, then AB - BA is a skew symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The matrix B'AB is symmetric if A is symmetric.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The matrix B'AB is skew symmetric if A is skew symmetric.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If a matrix A is both symmetric and skew symmetric, then A is a zero matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If A is a square matrix such that A\u00b2 = A, then (I + A)\u00b3 - 7A = I.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A matrix is an ordered rectangular array of numbers or functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A matrix with m rows and n columns is called a matrix of order m \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A column matrix is represented as [aij]m \u00d7 1.",
+  "type": "structure"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A row matrix is represented as [aij]1 \u00d7 n.",
+  "type": "structure"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "An m \u00d7 n matrix is a square matrix if m = n.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A diagonal matrix A = [aij]m \u00d7 m has aij = 0 when i \u2260 j.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A scalar matrix has aij = 0 when i \u2260 j and aij = k (constant) when i = j.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "An identity matrix has aij = 1 when i = j and aij = 0 when i \u2260 j.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A zero matrix has all its elements as zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Two matrices A and B are equal if they have the same order and aij = bij for all i and j.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The negative of matrix A is denoted as -A = (-1)A.",
+  "type": "structure"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Matrix addition is commutative: A + B = B + A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Matrix addition is associative: (A + B) + C = A + (B + C).",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Distributive property of scalar multiplication: k(A + B) = kA + kB.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Distributive property of scalar multiplication: (k + l)A = kA + lA.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The distributive property of matrices states that (A + B)C = AC + BC.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If A = [aij]m \u00d7 n, then its transpose A\u2032 or AT is defined as [aji]n \u00d7 m.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The property (A\u2032)\u2032 = A states that the transpose of a transposed matrix is the original matrix.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The property (kA)\u2032 = kA\u2032 states that the transpose of a scalar multiple is the scalar times the transpose.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The property (A + B)\u2032 = A\u2032 + B\u2032 states the transpose of a sum equals the sum of transposes.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The property (AB)\u2032 = B\u2032A\u2032 states the transpose of a product equals the product of transposes in reverse order.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A matrix A is defined as a symmetric matrix if A\u2032 = A.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "A matrix A is defined as a skew symmetric matrix if A\u2032 = \u2013A.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "Any square matrix can be represented as the sum of a symmetric and a skew symmetric matrix.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If AB = BA = I for square matrices A and B, then B is the inverse matrix of A.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The inverse matrix of A is denoted by the symbol A\u20131.",
+  "type": "label"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "If square matrices A and B satisfy AB = BA = I, then A is the inverse of B.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The inverse of a square matrix is unique, provided that it exists.",
+  "type": "property"
+ },
+ {
+  "k": "s06",
+  "section": "3.7",
+  "fact": "The element cij of a product matrix is calculated as the sum from k=1 to n of (aik * bkj).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "A square matrix A = [aij] is symmetric if A\u2032 = A.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "In a symmetric matrix, [aij] = [aji] for all possible values of i and j.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "The matrix with rows [3, 2, 3], [2, -1.5, -1], [3, -1, 1] is a symmetric matrix.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "A square matrix A = [aij] is a skew symmetric matrix if A\u2032 = -A.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "In a skew symmetric matrix, aji = -aij for all possible values of i and j.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "For all i in a skew symmetric matrix, aii = -aii, implying 2aii = 0 or aii = 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "All the diagonal elements of a skew symmetric matrix are zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "The matrix B with rows [0, e, f], [-e, 0, g], [-f, -g, 0] is a skew symmetric matrix.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Theorem 1: For any square matrix A with real number entries, A + A\u2032 is a symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Theorem 1: For any square matrix A with real number entries, A \u2013 A\u2032 is a skew symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Proof of Theorem 1 uses the property (A + B)\u2032 = A\u2032 + B\u2032.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Proof of Theorem 1 uses the property (A\u2032)\u2032 = A.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Theorem 2: Any square matrix can be expressed as the sum of a symmetric and a skew symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "A square matrix A is expressed as 1/2(A + A\u2032) + 1/2(A - A\u2032).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "The matrix 1/2(A + A\u2032) is always a symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "The matrix 1/2(A - A\u2032) is always a skew symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "The property (kA)\u2032 = kA\u2032 is used to prove 1/2(A + A\u2032) is symmetric.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "In Example 22, matrix B is [2, -2, -4], [-1, 3, 4], [1, -2, -3].",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "In Example 22, P = 1/2(B + B') results in the symmetric part of matrix B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "In Example 22, Q = 1/2(B - B') results in the skew symmetric part of matrix B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Matrix A = [1, -1, 5], [-1, 2, 1], [5, 1, 3] is symmetric (Exercise 7i).",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "Matrix A = [0, 1, -1], [-1, 0, 1], [1, -1, 0] is skew symmetric (Exercise 7ii).",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "If A and B are symmetric matrices of same order, then AB - BA is a skew symmetric matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "3.6",
+  "fact": "If A = [cos \u03b1, -sin \u03b1], [sin \u03b1, cos \u03b1] and A + A\u2032 = I, then \u03b1 = \u03c0/3.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "The transpose of a matrix A is obtained by interchanging the rows and columns of A.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "Transpose of the matrix A is denoted by A\u2032 or (AT).",
+  "type": "label"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "If A = [aij]m \u00d7 n, then A\u2032 = [aji]n \u00d7 m.",
+  "type": "structure"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "For any matrix A of suitable order, the property (A\u2032)\u2032 = A holds true.",
+  "type": "property"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "For any matrix A and constant k, the property (kA)\u2032 = kA\u2032 holds true.",
+  "type": "property"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "For any matrices A and B of suitable orders, (A + B)\u2032 = A\u2032 + B\u2032.",
+  "type": "property"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "For any matrices A and B of suitable orders, (AB)\u2032 = B\u2032 A\u2032.",
+  "type": "property"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "In Example 20, matrix A is a 2 x 3 matrix with elements 3, 3, 2 in row one and 4, 2, 0 in row two.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "In Example 20, matrix B is a 2 x 3 matrix with elements 2, -1, 2 and 1, 2, 4.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "In Example 21, matrix A is a column matrix with elements -2, 4, 5.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "In Example 21, matrix B is a row matrix with elements 1, 3, -6.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "The product AB in Example 21 results in a 3 x 3 matrix.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "3.5",
+  "fact": "The property (AB)\u2032 = B\u2032 A\u2032 is verified using A as a 3 x 1 matrix and B as a 1 x 3 matrix in Example 21.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Operations introduced for matrices include addition, multiplication by a scalar, difference, and multiplication.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Fatima\u2019s factories A and B produce sport shoes for boys and girls in three price categories: 1, 2, and 3.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The sum of two matrices is obtained by adding the corresponding elements of the given matrices.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "For matrix addition to be defined, the two matrices must be of the same order.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If A = [aij] and B = [bij] are m \u00d7 n matrices, their sum C = [cij] has elements cij = aij + bij.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 6, the sum of two 2 \u00d7 3 matrices A and B is defined because they have the same order.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix addition is an example of a binary operation on the set of matrices of the same order.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If A is a 2 \u00d7 2 matrix and B is a 2 \u00d7 3 matrix, A + B is not defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Multiplication of a matrix A by a scalar k is obtained by multiplying each element of A by k.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The (i, j)th element of matrix kA is kaij for all possible values of i and j.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The negative of a matrix A is denoted by \u2013A and is defined as \u2013A = (\u20131) A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If A = [aij] and B = [bij] are matrices of order m \u00d7 n, the difference D = A \u2013 B = [aij \u2013 bij].",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The difference A \u2013 B is equivalent to the sum A + (\u20131) B.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Commutative Law: If A and B have the same order, then A + B = B + A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Associative Law: For any three matrices A, B, C of the same order, (A + B) + C = A + (B + C).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Existence of additive identity: An m \u00d7 n zero matrix O satisfies A + O = O + A = A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "O is the additive identity for matrix addition.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Existence of additive inverse: For matrix A, there exists \u2013A = [\u2013aij] such that A + (\u2013A) = (\u2013A) + A = O.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix \u2013A is the additive inverse of A or the negative of A.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Scalar multiplication property (i): k(A + B) = kA + kB, where k is a scalar.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Scalar multiplication property (ii): (k + l)A = kA + lA, where k and l are scalars.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 8, the matrix equation 2A + 3X = 5B is solved using commutative and additive inverse properties.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 9, matrices X and Y are found by adding and subtracting the given matrix equations (X + Y) and (X - Y).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Example 10 requires finding values of x and y from a matrix equation involving scalar multiplication and addition.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In the matrix equation 2x + 3 = 7 and 2y - 4 = 14, the values are x = 2 and y = 9.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Farmers Ramkishan and Gurcharan Singh cultivate three varieties of rice: Basmati, Permal, and Naura.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Sales of rice varieties for Ramkishan and Gurcharan Singh are recorded for the months of September and October.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Combined sales for two months are calculated by adding matrices A and B representing September and October sales.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The decrease in sales from September to October is calculated using matrix subtraction (A - B).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Profit for each farmer is computed as 2% of the gross sales matrix B, or 0.02 \u00d7 B.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In October, Ramkishan receives profit of \u20b9 100, \u20b9 200, and \u20b9 120 for each rice variety respectively.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In October, Gurcharan Singh receives profit of \u20b9 400, \u20b9 200, and \u20b9 200 for each rice variety respectively.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Meera requires 2 pens and 5 story books; Nadeem requires 8 pens and 10 story books.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "At Shop 1 prices (Pen \u20b9 5, Book \u20b9 50), Meera needs \u20b9 260 and Nadeem needs \u20b9 540.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "At Shop 2 prices (Pen \u20b9 4, Book \u20b9 40), Meera needs \u20b9 208 and Nadeem needs \u20b9 432.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix multiplication requires the number of columns in the first matrix to equal the number of rows in the second matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "To get product matrix elements, multiply rows of A by columns of B element-wise and take the sum.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If A is an m x n matrix and B is an n x p matrix, the product matrix C has order m x p.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The (i, k)th element cik is calculated as the sum of a(ij) times b(jk) for j equals 1 to n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 12, matrix A (2x2) and B (2x3) result in a product matrix AB of order 2x3.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If AB is defined, BA need not be defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "AB and BA are both defined if and only if the columns of A equal rows of B, and columns of B equal rows of A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Both AB and BA are defined if A and B are square matrices of the same order.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix multiplication is generally not commutative; even if AB and BA are defined and have the same order, AB may not equal BA.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Multiplication of diagonal matrices of the same order is commutative.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Unlike real numbers, the product of two matrices can be a zero matrix even if neither matrix is a zero matrix.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If the product of two matrices is a zero matrix, it is not necessary that one of the matrices is a zero matrix.",
+  "type": "property"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The associative law for matrix multiplication states (AB) C = A (BC) whenever both sides are defined.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The distributive law (i) states A (B+C) = AB + AC whenever both sides are defined.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The distributive law (ii) states (A+B) C = AC + BC whenever both sides are defined.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "For every square matrix A, there exists an identity matrix I of the same order such that IA = AI = A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The existence of multiplicative identity property applies to every square matrix.",
+  "type": "property"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 19, the three ways a political group promotes candidates are telephone, house calls, and letters.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 19, the cost per contact in paise is 40 for telephone, 100 for housecall, and 50 for letter.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 19, City X made 1000 telephone, 500 housecall, and 5000 letter contacts.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 19, City Y made 3000 telephone, 1000 housecall, and 10,000 letter contacts.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The total amount spent by the group in City X is 340,000 paise or Rs 3400.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The total amount spent by the group in City Y is 720,000 paise or Rs 7200.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix A in Example 18 is a 3 by 3 matrix with elements [1, 2, 3; 3, -2, 1; 4, 2, 1].",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 18, the expression A^3 \u2013 23A \u2013 40I equals the zero matrix O.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 16, matrices A, B, and C are used to show that (AB)C = A(BC).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Example 17, matrices A, B, and C are used to verify that (A + B)C = AC + BC.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Exercise 3.2 Question 13 requires showing that F(x) F(y) = F(x + y) for a given trigonometric matrix F(x).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Exercise 3.2 Question 14 shows that matrix multiplication is generally not commutative through two specific numerical cases.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix A in Exercise 18 is defined with elements 0, -tan(alpha/2), tan(alpha/2), and 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The symbol I represents the identity matrix of order 2.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "A trust fund has a total of ` 30,000 to be invested in two types of bonds.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The first type of bond in the trust fund pays 5% interest per year.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The second type of bond in the trust fund pays 7% interest per year.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Exercise 19(a), the trust fund must obtain an annual total interest of ` 1800.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "In Exercise 19(b), the trust fund must obtain an annual total interest of ` 2000.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The school bookshop contains 10 dozen chemistry books.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The school bookshop contains 8 dozen physics books.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The school bookshop contains 10 dozen economics books.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The selling price for each chemistry book is ` 80.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The selling price for each physics book is ` 60.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "The selling price for each economics book is ` 40.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix X is of order 2 \u00d7 n.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix Y is of order 3 \u00d7 k.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix Z is of order 2 \u00d7 p.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix W is of order n \u00d7 3.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "Matrix P is of order p \u00d7 k.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "For PY + WY to be defined, the restrictions are k = 3 and p = n.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "3.4",
+  "fact": "If n = p, the order of the matrix 7X \u2013 5Z is 2 \u00d7 n.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A matrix is a column matrix if it has only one column.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A = [aij]m \u00d7 1 represents a general column matrix of order m \u00d7 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "The matrix [0, \u221a3, -1, 1/2] transposed is a column matrix of order 4 \u00d7 1.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A matrix is a row matrix if it has only one row.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "B = [bij]1 \u00d7 n represents a general row matrix of order 1 \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "The matrix B = [-1/2, \u221a5, 2, 3] is a row matrix of order 1 \u00d7 4.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A matrix where the number of rows equals the number of columns is a square matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "An m \u00d7 n matrix is a square matrix if m = n.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A square matrix of order m is represented as A = [aij]m \u00d7 m.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "In a square matrix of order n, elements a11, a22, ..., ann constitute the diagonal.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "For matrix A with rows [1, -3, 1], [2, 4, -1], [3, 5, 6], diagonal elements are 1, 4, 6.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A square matrix is a diagonal matrix if all its non-diagonal elements are zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A matrix B = [bij]m \u00d7 m is diagonal if bij = 0 when i \u2260 j.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A = [4] is a diagonal matrix of order 1.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A diagonal matrix is a scalar matrix if its diagonal elements are equal.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A square matrix B = [bij]n \u00d7 n is scalar if bij = 0 when i \u2260 j and bij = k when i = j.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A square matrix with diagonal elements as 1 and others as 0 is an identity matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "An identity matrix of order n is denoted by In.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A scalar matrix is an identity matrix when the constant k = 1.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "Every identity matrix is clearly a scalar matrix.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A matrix is a zero or null matrix if all its elements are zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "The zero matrix is denoted by the symbol O.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "Two matrices are equal if they have the same order.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "Two matrices A and B are equal if each element aij equals corresponding element bij.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "The matrices [2, 3; 0, 1] and [2, 3; 0, 1] are equal matrices.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "The matrices [3, 2; 0, 1] and [2, 3; 0, 1] are not equal matrices.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "If two matrices A and B are equal, it is written symbolically as A = B.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "A = [aij]m \u00d7 n is a square matrix if m = n.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "3.3",
+  "fact": "Number of all possible 3 \u00d7 3 matrices with entries 0 or 1 is 512.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrices simplify work compared to other straightforward methods in mathematics.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "The evolution of matrices resulted from an attempt to obtain compact methods for solving systems of linear equations.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrix notation and operations are used in electronic spreadsheet programs for personal computers.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrices are used in business and science for budgeting, sales projection, cost estimation, and analyzing experiment results.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Physical operations like magnification, rotation, and reflection through a plane can be represented mathematically by matrices.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrices are used in cryptography, genetics, economics, sociology, modern psychology, and industrial management.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A matrix is an ordered rectangular array of numbers or functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "The numbers or functions in a matrix are called the elements or the entries of the matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrices are denoted by capital letters.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Horizontal lines of elements in a matrix constitute rows.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Vertical lines of elements in a matrix constitute columns.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Example matrix A has 3 rows and 2 columns.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Example matrix B has 3 rows and 3 columns.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Example matrix C has 2 rows and 3 columns.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A matrix having m rows and n columns is called a matrix of order m \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Order m \u00d7 n is read as an m by n matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "An m \u00d7 n matrix has a total of mn elements.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "In the notation A = [aij]m \u00d7 n, i represents the row index and j represents the column index.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "The indices i and j in a matrix [aij] belong to the set of natural numbers N.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "The element aij lies in the ith row and jth column, also called the (i, j)th element.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "NCERT Note 1: Notation A = [aij]m \u00d7 n indicates A is a matrix of order m \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "NCERT Note 2: This chapter considers only matrices with real numbers or functions taking real values.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A point (x, y) in a plane can be represented by a column matrix [x; y] or row matrix [x, y].",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Vertices of a closed rectilinear figure can be expressed in the form of a matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Quadrilateral ABCD vertices: A (1, 0), B (3, 2), C (1, 3), D (\u20131, 2).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrix X representing ABCD has order 2 \u00d7 4.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Matrix Y representing ABCD has order 4 \u00d7 2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Factory I has 30 men workers and 25 women workers.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Factory II has 25 men workers and 31 women workers.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "Factory III has 27 men workers and 26 women workers.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "If a matrix has 8 elements, its possible orders are 1 \u00d7 8, 8 \u00d7 1, 4 \u00d7 2, 2 \u00d7 4.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a11 equal to 1.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a12 equal to 5/2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a21 equal to 1/2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a22 equal to 2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a31 equal to 0.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "3.2",
+  "fact": "A 3 \u00d7 2 matrix with aij = 1/2 |i \u2013 3j| has element a32 equal to 3/2.",
+  "type": "number"
+ }
+]

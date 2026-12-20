@@ -1,0 +1,433 @@
+{
+ "plan": {
+  "s06": [
+   "Viruses cause several human diseases, including mumps, smallpox, herpes, influenza, and AIDS."
+  ],
+  "s03": [
+   "We refrigerate food to prevent it from going bad due to bacterial or fungal infections.",
+   "Basidia produce four basidiospores exogenously following the processes of karyogamy and meiosis.",
+   "Basidiomycetes organize their basidia into specialized fruiting bodies called basidiocarps.",
+   "Deuteromycetes, known as imperfect fungi, reproduce only by asexual spores called conidia.",
+   "Alternaria, Colletotrichum, and Trichoderma are common examples of the class Deuteromycetes."
+  ],
+  "s02": [
+   "Kingdom Protista includes Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds, and Protozoans.",
+   "Euglena is a typical freshwater organism that belongs to the Euglenoid group."
+  ],
+  "s01": [
+   "Bacteria occur almost everywhere, including extreme habitats like hot springs, deserts, and snow.",
+   "Bacteria are grouped by shape: Coccus (spherical), Bacillus (rod), Vibrium (comma), and Spirillum (spiral).",
+   "A dividing bacterium reveals key structural components: DNA, the cell wall, and cell membrane.",
+   "Bacteria reproduce mainly by fission, though they may produce spores under unfavorable conditions.",
+   "Mycoplasma are the smallest living cells; they lack a cell wall and survive without oxygen."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s06",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 5,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Habitat Diversity and Ubiquity of Kingdom Monera",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: handful (approx 50g) cannot have hundreds if 1g has millions",
+    "fact: bacterial populations in soil significantly exceed multicellular populations"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: unknown family 'concept'",
+  "unknown family 'concept'",
+  "figure: unknown family 'concept'",
+  "unknown family 'concept'",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure shows 5 ('5') - not in the card's text",
+  "figure shows 6 ('6') - not in the card's text"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 6,
+  "disputed": 4,
+  "card_wrong": 2,
+  "verifier_wrong": 2,
+  "changed": 1,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Basidiospore Formation in Basidiomycetes",
+    "issues": [
+     "fact: figure tag 'tree' is taxonomically incorrect for Agaricus (Kingdom Fungi)."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Card facts are correct; the 'tree' tag concerns a figure label, not card content.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Euglenoids: Mixotrophic Protists with Pellicles",
+    "issues": [
+     "fact: figure tag 'procyte' (prokaryotic) contradicts the eukaryotic status of Euglenoids."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Card text correctly describes eukaryotic Euglenoids; the tag is metadata only.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Habitat Diversity and Ubiquity of Kingdom Monera",
+    "issues": [
+     {
+      "field": "biology",
+      "value": "Hundreds",
+      "type": "fact",
+      "explanation": "fact: NCERT 2.1 states 'Hundreds of bacteria' exist in a handful of soil, not 10^11."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card's bacterial count (10^11 per handful) contradicts NCERT's 'hundreds' per handful of soil.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: handful (approx 50g) cannot have hundreds if 1g has millions",
+      "fact: bacterial populations in soil significantly exceed multicellular populations"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Bacterial Shape Classification: The Four Categories",
+    "issues": [
+     {
+      "field": "biology",
+      "value": "Vibrio",
+      "type": "fact",
+      "explanation": "fact: NCERT terminology for the comma-shaped bacterium is Vibrio, not Vibrium."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card misspells the NCERT term; correct comma-shaped genus name is Vibrio.",
+    "changed": [
+     "core",
+     "gist",
+     "shortcut",
+     "trap"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 3
+ },
+ "dupes": [
+  "Fruiting Bodies: The Basidiocarps",
+  "Deuteromycetes: The Imperfect Fungi",
+  "Euglenoids: Mixotrophic Protists with Pellicles",
+  "Binary Fission: The Primary Mode of Moneran Reproduction"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Refrigeration to Prevent Food Spoilage",
+   "key": "kit/7aa1393d0fe52819.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly represents the refrigeration and food preservation concept.",
+   "round": 1
+  },
+  {
+   "title": "Basidiospore Formation in Basidiomycetes",
+   "key": "kit/5703f153f57c05a1.webp",
+   "pass": false,
+   "why": "The text-box flow is completely empty inside the container.",
+   "round": 1
+  },
+  {
+   "title": "Kingdom Protista: The Single-Celled Eukaryotes",
+   "key": "kit/6c5244ea10d3bc66.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents the single-celled eukaryotic concept of Kingdom Protista.",
+   "round": 1
+  },
+  {
+   "title": "Bacterial Shape Classification: The Four Categories",
+   "key": "kit/78feca765187e542.webp",
+   "pass": false,
+   "why": "Diagram shows prokaryotic vs eukaryotic cells instead of the four bacterial shapes.",
+   "round": 1
+  },
+  {
+   "title": "Mycoplasma: Smallest Cells without Cell Walls",
+   "key": "kit/bbc64ee7e911b91e.webp",
+   "pass": false,
+   "why": "Diagram compares generic prokaryotic and eukaryotic cells, missing specific Mycoplasma size and lack of cell wall details.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 5,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [
+  [
+   "Bacterial Shape Classification: The Four Categories",
+   "Bacteria: E._coli_Bacteria_(7316101966).jpg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 5,
+  "imported": 4,
+  "added": 4,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-bio11-bc-v3-126",
+    "reasons": [
+     "duplicate of existing card wc-bio11-bc-v3-016"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-bio11-bc-v3-124",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-biological-classification",
+   "subtopic_id": "neet-bio-11-biological-classification-s03",
+   "title": "Refrigeration to Prevent Food Spoilage",
+   "gist": "Cold storage in refrigerators inhibits the growth of bacteria and fungi, preventing infection and subsequent decay of food items.",
+   "core": "Fungi and bacteria are ubiquitous organisms found in air, water, and soil. They thrive best under warm and humid conditions, which facilitate their metabolic activities and rapid reproduction. When food is left at room temperature, these microbes infect the organic substrate, leading to decomposition and spoilage. Refrigeration works by lowering the temperature to a point where the enzymatic activities and growth rates of most common food-spoiling pathogens are significantly retarded. This preservation method is essential for maintaining the safety and quality of perishable items like milk, bread, and fruits. However, refrigeration only slows down the process and does not permanently kill all microbes; some psychrotrophic organisms can still grow slowly at low temperatures.",
+   "example": "A loaf of moist bread kept at 30°C may show visible fungal growth (e.g., Rhizopus) within 48 hours. If the same bread is stored in a refrigerator at 4°C, the low temperature increases the microbial lag phase. Spoilage might be delayed for 7 to 10 days compared to the 2-day room temperature limit. Check: 10 days > 2 days.",
+   "shortcut": "Low temperature = Low microbial metabolic rate. Remember: Refrigeration is bacteriostatic/fungistatic, not necessarily bactericidal.",
+   "insight": "Think of temperature as the 'engine speed' for microbes; in a fridge, their biological engines are idling so slowly they can't effectively 'eat' your food.",
+   "trap": "Believing that freezing or chilling food kills all fungi. It only inhibits their growth; spoilage resumes once the food warms up.",
+   "ncert": "NCERT Biology XI, 2.3 Kingdom Fungi",
+   "figure": {
+    "key": "kit/7aa1393d0fe52819.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Refrigeration to Prevent Food Spoilage",
+      "preventing infection and subsequent decay of food items"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-bc-v3-125",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-biological-classification",
+   "subtopic_id": "neet-bio-11-biological-classification-s03",
+   "title": "Basidiospore Formation in Basidiomycetes",
+   "gist": "In basidiomycetes, karyogamy and meiosis occur within the basidium to produce four haploid basidiospores exogenously on its surface.",
+   "core": "The sexual cycle of basidiomycetes begins with plasmogamy, the fusion of two compatible vegetative cells. This leads to a dikaryotic mycelium that eventually develops a basidium. Inside the basidium, two nuclei fuse (karyogamy) to form a diploid zygotic nucleus. This nucleus immediately undergoes meiosis (reduction division) to restore the haploid state, producing four haploid nuclei. These nuclei migrate to the tips of the basidium and are packaged into spores. Unlike ascomycetes, these basidiospores are formed on the outside of the basidium, a process termed exogenous spore formation. This mechanism ensures efficient spore dispersal by wind or rain once the fruiting body matures. The process is restricted to the sexual stage of the life cycle.",
+   "example": "In a single Agaricus basidium: 1 Dikaryotic cell (n+n) → Karyogamy → 1 Diploid nucleus (2n) → Meiosis → 4 Haploid nuclei (n) → 4 Exogenous basidiospores. Check: Total spores produced per basidium = 4.",
+   "shortcut": "Basidio = 4, Exogenous. Asco = 8 (usually), Endogenous. Both involve a dikaryophase (n+n).",
+   "insight": "The basidium acts like a pedestal, holding its four 'children' (spores) out into the air to be swept away by the wind.",
+   "trap": "Confusing the site of spore formation: basidiospores are exogenous (outside), while ascospores are endogenous (inside).",
+   "ncert": "NCERT Biology XI, 2.3 Kingdom Fungi",
+   "figure": {
+    "key": "kit/5703f153f57c05a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "caption": "Basidiospore production pathway"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-bc-v3-126",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-biological-classification",
+   "subtopic_id": "neet-bio-11-biological-classification-s02",
+   "title": "Kingdom Protista: The Single-Celled Eukaryotes",
+   "gist": "Protista houses all unicellular eukaryotes, acting as an evolutionary bridge between Monera and the higher kingdoms like Plants, Animals, and Fungi.",
+   "core": "Kingdom Protista is a diverse group primarily composed of aquatic organisms. It includes Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds, and Protozoans. Because they are eukaryotes, their cells feature a distinct nucleus and membrane-bound organelles. Some possess locomotory structures like cilia or flagella. The kingdom lacks sharp boundaries; a photosynthetic protist for one scientist might be a plant for another. They reproduce both asexually and sexually, the latter involving cell fusion and zygote formation. This kingdom is essential as it links simple prokaryotic life to complex multicellular eukaryotes. This classification is based on cellular complexity rather than a single shared lifestyle or nutrition mode.",
+   "example": "Consider a sample containing Diatoms (Chrysophytes), Gonyaulax (Dinoflagellates), and Paramoecium (Protozoans). Despite Diatoms being producers and Paramoecium being a predatory heterotroph, both are placed in Protista because they are single-celled eukaryotes. \nCheck: Presence of a well-defined nucleus confirms eukaryotic status.",
+   "shortcut": "P.D.E.S.P.: Protista includes (P)hoto-synthetic forms, (D)inoflagellates, (E)uglenoids, (S)lime moulds, and (P)rotozoans.",
+   "insight": "Protista is often called the 'biological scrap drawer' because it contains all eukaryotes that do not fit neatly into Plants, Animals, or Fungi.",
+   "trap": "Confusing Protista with Monera; remember Monera are prokaryotic (no nucleus), while Protists are eukaryotic (with nucleus).",
+   "ncert": "NCERT Biology XI, 2.2 Kingdom Protista",
+   "figure": {
+    "key": "kit/6c5244ea10d3bc66.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Kingdom Protista: The Single-Celled Eukaryotes",
+      "Protista houses all unicellular eukaryotes"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-bc-v3-127",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-biological-classification",
+   "subtopic_id": "neet-bio-11-biological-classification-s01",
+   "title": "Bacterial Shape Classification: The Four Categories",
+   "gist": "Bacteria are categorized by their physical form: Coccus (spherical), Bacillus (rod-like), Vibrio (comma-shaped), and Spirillum (corkscrew-like).",
+   "core": "In Kingdom Monera, morphological grouping is the primary tool for classification. Spherical bacteria are called Cocci (singular: Coccus), which often occur in clusters or chains. Rod-shaped bacteria are known as Bacilli (singular: Bacillus), and some may possess spores for survival. Bacteria exhibiting a single curve, resembling a comma, are termed Vibrio (singular: Vibrio). Spiral or corkscrew-shaped ones are called Spirilla (singular: Spirillum). While their cellular structure is simple, these organisms display immense metabolic diversity, ranging from autotrophy to heterotrophy. This shape-based classification is foundational, though it does not account for their complex behavioral or metabolic differences. Note that shape can change under extreme environmental stress in some pleomorphic species.",
+   "example": "A sample of soil contains 10⁸ bacteria. Under a microscope, 40% are spherical (Cocci), 50% are rods (Bacilli), and 10% are spirals (Spirilla). The count for Bacilli is 0.5 × 10⁸ = 5 × 10⁷ cells. Each shape represents a distinct morphological category despite potential genetic similarities.\nCheck: 40+50+10 = 100% total.",
+   "shortcut": "Memory aid: CBS-V (Coccus-Ball, Bacillus-Stick, Spirillum-Spiral, Vibrio-Comma).",
+   "insight": "Bacterial shape is not just for identification; it influences nutrient uptake, motility, and attachment to surfaces in their often harsh habitats.",
+   "trap": "Mistaking the plural and singular forms: 'Cocci' is plural; 'Coccus' is singular. Also, assuming shape determines metabolic function.",
+   "ncert": "NCERT Biology XI, 2.1 Kingdom Monera",
+   "figure": {
+    "key": "biological-c/869462f3b009d89b.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "NIAID · Public domain",
+    "licence": "Public domain",
+    "author": "NIAID",
+    "source_url": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_%287316101966%29.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-bc-v3-128",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-biological-classification",
+   "subtopic_id": "neet-bio-11-biological-classification-s01",
+   "title": "Mycoplasma: Smallest Cells without Cell Walls",
+   "gist": "Mycoplasma are the smallest known living cells that lack a cell wall, survive without oxygen, and are often pathogenic.",
+   "core": "Mycoplasma belong to Kingdom Monera but are unique because they entirely lack a cell wall, a feature that distinguishes them from most other bacteria. This lack of a wall makes them naturally resistant to antibiotics like penicillin that target wall synthesis. They hold the record for the smallest known living cells. Remarkably, these organisms are facultative or obligate anaerobes, meaning they can survive in the absence of oxygen. Many species within this group act as pathogens, causing diseases in both plants and animals. They represent a limit of biological miniaturization where a cell remains self-replicating. This lack of a rigid boundary allows them to be pleomorphic, changing shape easily.",
+   "example": "A typical Mycoplasma cell has a diameter of about 0.3 μm, so radius r = 0.15 μm. Its volume is V = (4/3)πr³ ≈ 1.4 × 10⁻² μm³. In contrast, a typical eukaryotic cell is 10–100 μm in diameter. This tiny volume must still contain the DNA, ribosomes, and enzymes needed for life.",
+   "shortcut": "Mycoplasma = No Cell Wall + Smallest Cell + Anaerobic + Pathogenic.",
+   "insight": "Think of Mycoplasma as the 'minimalist' version of a cell; they have stripped away the heavy armor (cell wall) to reach the smallest possible size for life.",
+   "trap": "Mistaking Mycoplasma for viruses because they are tiny; unlike viruses, Mycoplasma are living cells with their own metabolism and can grow on cell-free culture media.",
+   "ncert": "NCERT Biology XI, 2.1 Kingdom Monera",
+   "figure": {
+    "key": "kit/39c3e400b0f5e104.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Mycoplasma: Smallest Cells without Cell Walls",
+      "survive without oxygen"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-bio11-bc-v3-124": {
+   "family": "flow",
+   "steps": [
+    "Refrigeration to Prevent Food Spoilage",
+    "preventing infection and subsequent decay of food items"
+   ]
+  },
+  "wc-bio11-bc-v3-125": {
+   "family": "tree",
+   "caption": "Basidiospore production pathway"
+  },
+  "wc-bio11-bc-v3-126": {
+   "family": "flow",
+   "steps": [
+    "Kingdom Protista: The Single-Celled Eukaryotes",
+    "Protista houses all unicellular eukaryotes"
+   ]
+  },
+  "wc-bio11-bc-v3-127": {
+   "family": "photo"
+  },
+  "wc-bio11-bc-v3-128": {
+   "family": "flow",
+   "steps": [
+    "Mycoplasma: Smallest Cells without Cell Walls",
+    "survive without oxygen"
+   ]
+  }
+ }
+}

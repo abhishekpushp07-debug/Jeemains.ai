@@ -25,7 +25,7 @@ APPROVALS = {
     "ground-neet-bio-*": {"bucket": "biology-depth", "cap": 0.03, "scope": {}},  # root: grounding yes/no, flagged pre-fix chapters only
     "factsv2-neet-bio-*": {"bucket": "biology-depth", "cap": 0.12, "scope": {}},  # v2: + tables, captions, boxes, summary
     "facts-neet-bio-*": {"bucket": "biology-depth", "cap": 0.10, "scope": {}},   # one-off fact extraction per chapter
-    "cover-neet-bio-*": {"bucket": "biology-depth", "cap": 0.15, "scope": {}},   # yes/no on borderline facts, per batch
+    "cover-neet-bio-*": {"bucket": "biology-depth", "cap": 0.80, "scope": {}},   # yes/no on borderline facts, per batch
     "depth-topup-neet-bio-*": {"bucket": "biology-depth", "cap": 3.00, "scope": {}},
     # "link depth and breadth cards to live questions ... cheap yes/no check only on candidates" (iteration 96)
     "pyqlink": {"bucket": "repass", "cap": 0.30, "scope": {}},
@@ -69,6 +69,29 @@ APPROVALS = {
     # root (iteration 104, decision 2): finish the 19 unjudged model-confirmed links with the neet-plus remainder
     # root (iteration 104): measure facts + coverage + k on 6 JEE chapters (~$0.60) from maths-fill, ahead of Maths fill batch 2
     "jeecov-*": {"bucket": "maths-fill", "cap": 0.15, "scope": {}},
+    # owner (iteration 104, owner-topup-100): JEE fill lanes, each from its own ring-fenced bucket
+    "depth-topup-jee-chem-*@chem-fill": {"bucket": "chem-fill", "cap": 1.60, "scope": {}},
+    "factcheck-jee-chem-*@chem-fill": {"bucket": "chem-fill", "cap": 0.05, "scope": {}},
+    "numfix-depth-jee-chem-*@chem-fill": {"bucket": "chem-fill", "cap": 0.10, "scope": {"facts_only": False}},
+    "chem-fill-facts-*": {"bucket": "chem-fill", "cap": 0.40, "scope": {}},
+    "chem-fill-cover-*": {"bucket": "chem-fill", "cap": 0.80, "scope": {}},
+    "depth-topup-jee-phy-*@phy-fill": {"bucket": "phy-fill", "cap": 1.60, "scope": {}},
+    "factcheck-jee-phy-*@phy-fill": {"bucket": "phy-fill", "cap": 0.05, "scope": {}},
+    "numfix-depth-jee-phy-*@phy-fill": {"bucket": "phy-fill", "cap": 0.10, "scope": {"facts_only": False}},
+    "phy-fill-facts-*": {"bucket": "phy-fill", "cap": 0.40, "scope": {}},
+    "phy-fill-cover-*": {"bucket": "phy-fill", "cap": 0.80, "scope": {}},
+    "depth-topup-jee-math-*@math-fill2": {"bucket": "math-fill2", "cap": 1.60, "scope": {}},
+    "factcheck-jee-math-*@math-fill2": {"bucket": "math-fill2", "cap": 0.05, "scope": {}},
+    "numfix-depth-jee-math-*@math-fill2": {"bucket": "math-fill2", "cap": 0.10, "scope": {"facts_only": False}},
+    "math-fill2-facts-*": {"bucket": "math-fill2", "cap": 0.40, "scope": {}},
+    "math-fill2-cover-*": {"bucket": "math-fill2", "cap": 0.80, "scope": {}},
+    "visual-repass-*": {"bucket": "visual-repass", "cap": 1.00, "scope": {}},
+    # owner (iteration 104, owner-topup-200 item 3): the AI illustration PILOT - 30 cards, hard cap $2, then STOP for review
+    # PARKED (iteration 106, AI micro-pilot 0/10): "ai-illus-pilot*": {"bucket": "ai-illus", "cap": 2.00, "scop ...
+    # PARKED (iteration 106, AI micro-pilot 0/10): "ai-illus-calib": {"bucket": "ai-illus", "cap": 0.50, "scope ...
+    # PARKED (iteration 106, AI micro-pilot 0/10): "ai-illus-micro": {"bucket": "ai-illus", "cap": 1.00, "scope ...
+    # PARKED (iteration 106, AI micro-pilot 0/10): "ai-illus-pilot2*": {"bucket": "ai-illus", "cap": 4.00, "sco ...
+    "math-fill2-sample-*": {"bucket": "math-fill2", "cap": 0.10, "scope": {}},
     "pyq3-modellink2": {"bucket": "neet-plus", "cap": 0.06, "scope": {}},
     # root (iteration 103): biology-depth +$6.50 from unspent breadth (biology $4.637 then maths $1.863) - see core.BUCKETS  # root: finish the 485 unjudged pairs, canary, ranked by score
     # "Run a grounding check (main fact stated in the source text) on all NEET-plus cards, capped at $0.03 per topic."
@@ -81,10 +104,11 @@ class ScopeError(RuntimeError):
 
 
 def check(name: str, bucket: str, cap: float, **scope):
-    ok = [v for k, v in APPROVALS.items() if fnmatch.fnmatch(name, k)]
+    hits = sorted(((k, v) for k, v in APPROVALS.items() if fnmatch.fnmatch(name, k.split("@")[0])), key=lambda kv: -len(kv[0].split("@")[0]))
+    ok = [v for _, v in hits]  # "pattern@bucket": same pass, another bucket; the most specific pattern wins (pilot2* over pilot*)
     if not ok:
         raise ScopeError(f"paid pass {name!r} has no owner approval - nothing spent")
-    a = ok[0]
+    a = next((v for v in ok if v["bucket"] == bucket), ok[0])
     if bucket != a["bucket"] or cap > a["cap"] + 1e-9:
         raise ScopeError(f"{name!r}: bucket/cap {bucket}/${cap} outside the approval {a['bucket']}/${a['cap']} - nothing spent")
     for k, v in a["scope"].items():

@@ -1,0 +1,205 @@
+{
+"specs": {
+"SiO2 + 2NaOH → Na2SiO3 + H2O: silica dissolves in hot concentrated alkali.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[Na+].[OH-]"
+],
+"products": [
+"[Na+].[Na+].[O-][Si](=O)[O-]",
+"O"
+],
+"conditions": "hot conc. NaOH",
+"caption": "Silica dissolving in hot concentrated alkali"
+},
+"SiO2 + 4HF → SiF4 + 2H2O: silica reacts with hydrogen fluoride.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"conditions": "HF",
+"caption": "Reaction of silica with hydrogen fluoride"
+},
+"Methane combustion: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) with heat.": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "heat",
+"caption": "Combustion of methane"
+},
+"Boric acid in water: B(OH)3 + 2HOH → [B(OH)4]- + H3O+.": {
+"family": "scheme",
+"reactants": [
+"OB(O)O",
+"O"
+],
+"products": [
+"[B-](O)(O)(O)O",
+"[OH3+]"
+],
+"caption": "Boric acid behaving as a Lewis acid in water"
+},
+"General reaction with oxygen: 2E(s) + 3O2(g) → 2E2O3(s).": {
+"family": "scheme",
+"reactants": [
+"[Al]",
+"O=O"
+],
+"products": [
+"O=[Al]O[Al]=O"
+],
+"caption": "Reaction of Group 13 elements with oxygen"
+},
+"General reaction with dinitrogen: 2E(s) + N2(g) → 2EN(s).": {
+"family": "scheme",
+"reactants": [
+"[Al]",
+"N#N"
+],
+"products": [
+"[Al]#N"
+],
+"caption": "Reaction of Group 13 elements with dinitrogen"
+},
+"Al reaction with HCl: 2Al(s) + 6HCl(aq) → 2Al3+(aq) + 6Cl-(aq) + 3H2(g).": {
+"family": "scheme",
+"reactants": [
+"[Al]",
+"Cl"
+],
+"products": [
+"[Al+3]",
+"[Cl-]",
+"[H][H]"
+],
+"caption": "Reaction of aluminium with HCl"
+},
+"Aluminium reacts with aqueous alkali to liberate dihydrogen gas.": {
+"family": "scheme",
+"reactants": [
+"[Al]",
+"[Na+].[OH-]",
+"O"
+],
+"products": [
+"[Na+].[Al-](O)(O)(O)O",
+"[H][H]"
+],
+"caption": "Aluminium reacting with NaOH to liberate H2"
+},
+"Aluminium reacts with aqueous NaOH to form sodium tetrahydroxoaluminate(III).": {
+"family": "scheme",
+"reactants": [
+"[Al]",
+"[Na+].[OH-]",
+"O"
+],
+"products": [
+"[Na+].[Al-](O)(O)(O)O"
+],
+"caption": "Formation of sodium tetrahydroxoaluminate"
+},
+"Trichlorides on hydrolysis in water form tetrahedral [M(OH)4]- species.": {
+"family": "vsepr",
+"bp": 4,
+"lp": 0,
+"A": "Al",
+"X": "OH",
+"formula": "[Al(OH)4]-",
+"caption": "Tetrahedral [M(OH)4]- ion"
+},
+"Aluminium chloride in acidified aqueous solution forms the octahedral [Al(H2O)6]3+ ion.": {
+"family": "vsepr",
+"bp": 6,
+"lp": 0,
+"A": "Al",
+"X": "H2O",
+"formula": "[Al(H2O)6]3+",
+"caption": "Octahedral [Al(H2O)6]3+ complex"
+}
+},
+"report": {
+"template_planned": 34,
+"spec_written": 24,
+"code_ok": 15,
+"judged_ok": 11,
+"ideas": 51,
+"template_coverage_after": 0.216
+},
+"why": {
+"Hybridization state of Al in [Al(H2O)6]3+ complex ion is sp3d2.": "Tile 32 duplicates tile 31 instead of showing hybridization.",
+"General reaction with halogens: 2E(s) + 3X2(g) → 2EX3(s).": "Reaction equation stoichiometry and formula are incorrect."
+},
+"figplan": {
+"SiO2 + 2NaOH → Na2SiO3 + H2O: silica dissolves in hot concentrated alkali.": "scheme",
+"SiO2 + 4HF → SiF4 + 2H2O: silica reacts with hydrogen fluoride.": "scheme",
+"Methane combustion: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) with heat.": "scheme",
+"Lab preparation of CO2: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "concept",
+"Reaction: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Reaction of silica with HF: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Reaction: MeCl + Si (Cu catalyst) → MeSiCl3, Me2SiCl2, Me3SiCl, and Me4Si.": "concept",
+"Graphite structure (Fig 11.4) consists of planar hexagonal rings arranged in layers.": "photo:graphite structure",
+"Delocalised electrons in C60 molecular orbitals provide the molecule with aromatic character.": "concept",
+"Diamond weight is measured in carats, where 1 carat equals 200 mg.": "photo:diamond",
+"Borax hydrolysis: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": "concept",
+"Boric acid in water: B(OH)3 + 2HOH → [B(OH)4]- + H3O+.": "scheme",
+"Heating H3BO3 above 370 K forms metaboric acid (HBO2).": "concept",
+"Diborane preparation: Treating BF3 with LiAlH4 in diethyl ether.": "concept",
+"Lab preparation of diborane: Oxidation of NaBH4 with iodine (I2).": "concept",
+"Industrial diborane production: Reacting BF3 with sodium hydride at 450 K.": "concept",
+"Diborane reacts with Lewis bases like NMe3 to give BH3·NMe3.": "concept",
+"Heating the ammonia-diborane adduct produces borazine (B3N3H6).": "concept",
+"Borazine (B3N3H6) is structurally similar to benzene and called 'inorganic benzene'.": "concept",
+"LiBH4 and NaBH4 are prepared by reacting metal hydrides with B2H6 in ether.": "concept",
+"Orthoboric acid is used as a mild antiseptic.": "photo:boric acid",
+"Aluminium is a bright silvery-white metal with high tensile strength and conductivity.": "photo:aluminium",
+"Aluminium forms alloys with Cu, Mn, Mg, Si, and Zn.": "photo:aluminium alloy",
+"AlCl3 dimerises through halogen bridging to form the Al2Cl6 molecule.": "concept",
+"Gallium has an unusually low melting point of 303 K.": "concept",
+"Gallium's high boiling point (2676 K) allows measurement of high temperatures.": "photo:gallium thermometer",
+"Density of Group 13 elements increases down the group from B to Tl.": "concept",
+"Inert pair effect: ns electrons in heavier G13 elements resist bonding participation.": "concept",
+"Relative stability of +1 oxidation state increases: Al < Ga < In < Tl.": "concept",
+"In thallium, the +1 oxidation state is predominant.": "concept",
+"Thallium in the +3 oxidation state is highly oxidising.": "scheme",
+"Tl+ is more stable in solution than Tl3+.": "concept",
+"Electronegativity: B(2.0), Al(1.5), Ga(1.6), In(1.7), Tl(1.8).": "ptrend",
+"Density (g/cm3): B(2.35), Al(2.70), Ga(5.90), In(7.31), Tl(11.85).": "concept",
+"Melting points (K): B(2453), Al(933), Ga(303), In(430), Tl(576).": "concept",
+"Boiling points (K): B(3923), Al(2740), Ga(2676), In(2353), Tl(1730).": "concept",
+"Ionic radius M3+ (pm): Al(53.5), Ga(62.0), In(80.0), Tl(88.5).": "concept",
+"Standard electrode potential E° for Al3+/Al is -1.66 V.": "concept",
+"Standard electrode potential E° for Tl3+/Tl is +1.26 V.": "ptrend",
+"Indium is more electropositive than thallium.": "concept",
+"Boron is chemically unreactive in its crystalline form.": "photo:boron crystals",
+"Amorphous boron forms B2O3 on heating in air.": "concept",
+"General reaction with oxygen: 2E(s) + 3O2(g) → 2E2O3(s).": "scheme",
+"General reaction with dinitrogen: 2E(s) + N2(g) → 2EN(s).": "scheme",
+"Boron does not react with acids or alkalies at moderate temperature.": "concept",
+"Al reaction with HCl: 2Al(s) + 6HCl(aq) → 2Al3+(aq) + 6Cl-(aq) + 3H2(g).": "scheme",
+"Concentrated nitric acid renders aluminium passive by forming a protective oxide layer.": "photo:aluminium passivation",
+"Aluminium reacts with aqueous alkali to liberate dihydrogen gas.": "scheme",
+"Aluminium reacts with aqueous NaOH to form sodium tetrahydroxoaluminate(III).": "scheme",
+"The formula for sodium tetrahydroxoaluminate(III) is Na+[Al(OH)4]-.": "skeletal",
+"Trichlorides on hydrolysis in water form tetrahedral [M(OH)4]- species.": "vsepr",
+"Aluminium chloride in acidified aqueous solution forms the octahedral [Al(H2O)6]3+ ion.": "vsepr",
+"Hybridization state of Al in [Al(H2O)6]3+ complex ion is sp3d2.": "concept",
+"Thallium does not form the triiodide TlI3.": "concept",
+"General reaction with halogens: 2E(s) + 3X2(g) → 2EX3(s).": "concept",
+"Anhydrous aluminium chloride hydrolyses with atmospheric moisture to release HCl.": "photo:fuming AlCl3",
+"Chlorine is a greenish yellow gas with a pungent and suffocating odour.": "photo:chlorine gas"
+}
+}

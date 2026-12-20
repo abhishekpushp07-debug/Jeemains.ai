@@ -36,6 +36,7 @@ def extract(ch: str, secs: dict, sec_of: dict, bucket: str = "biology-depth", ca
     out = []
     for k, sec in sec_of.items():
         text = re.sub(r"\s+", " ", secs.get(sec) or "")
+        text = text[:40000]  # iteration 104: a mis-parsed last section can hold the rest of the book (P-Block 11.22: 147k) - real ones < 32k
         for i in range(0, len(text), 7000):
             chunk = text[i:i + 7000]
             if len(chunk) < 200:
@@ -85,7 +86,7 @@ def _summary_facts(run, ch: str, secs: dict, sec_of: dict) -> list:
     return out
 
 
-def coverage(ch: str, facts: list, tag: str, bucket: str = "biology-depth", prefix: str = "cover") -> list:
+def coverage(ch: str, facts: list, tag: str, bucket: str = "biology-depth", prefix: str = "cover", only: set | None = None) -> list:
     """Each fact gets 'covered' True/False against the chapter's live cards. A fact once covered stays covered across restarts
     (verdicts kept in {ch}.covered.json), so a fresh process never re-drafts what an earlier pass already settled."""
     cov_fp = f"{DIR}/{ch}.covered.json"
@@ -108,6 +109,8 @@ def coverage(ch: str, facts: list, tag: str, bucket: str = "biology-depth", pref
     for i, x in enumerate(facts):
         if x.get("covered") is True:  # new cards never un-cover a fact: a later pass re-checks only the uncovered ones
             continue
+        if only is not None and x["fact"] not in only:  # iteration 104: after a batch, only the facts its briefs targeted can change
+            continue
         fv = vec[("f", i)]
         ranked = sorted(((sum(a * cv.get(w, 0.0) for w, a in fv.items()), c) for c, cv in cvs), key=lambda t: -t[0])[:3]
         best = ranked[0] if ranked else (0.0, None)
@@ -123,8 +126,9 @@ def coverage(ch: str, facts: list, tag: str, bucket: str = "biology-depth", pref
             border.append(i)
     if border:
         from .approvals import check
-        check(f"{prefix}-{ch}-{tag}t3", bucket, 0.15)
-        run = Run(f"{prefix}-{ch}-{tag}t3", 0.15, bucket=bucket)
+        ccap = round(min(0.80, max(0.15, 0.10 + 0.0012 * len(border))), 2)  # ~$0.0005 per yes/no fact (P-Block, Integrals measured)  # iteration 104: P-Block has ~1,500 facts - the yes/no scales with them
+        check(f"{prefix}-{ch}-{tag}t3", bucket, ccap)
+        run = Run(f"{prefix}-{ch}-{tag}t3", ccap, bucket=bucket)
         by = {c["id"]: c for c in cards}
         for j in range(0, len(border), 20):
             part = border[j:j + 20]

@@ -1,0 +1,408 @@
+{
+ "class": 12,
+ "exam": "JEE",
+ "format": "story.v1",
+ "slides": [
+  {
+   "card_chapter": "jee-math-12-relations-and-functions",
+   "card_id": "wc-math12-raf-v3-001",
+   "chapter": "Relations and Functions",
+   "id": "wc-math12-raf-v3-001",
+   "kind": "formula",
+   "latex": "N = 2^{|A| \\times |B|} = 2^{mn}",
+   "text": "If set A has m elements and B has n elements, there are 2^(mn) distinct relations possible from A to B.",
+   "title": "Total Number of Possible Relations"
+  },
+  {
+   "card_chapter": "jee-math-12-relations-and-functions",
+   "card_id": "wc-math12-raf-v3-003",
+   "chapter": "Relations and Functions",
+   "id": "wc-math12-raf-v3-003",
+   "kind": "formula",
+   "latex": "R = A \\times A",
+   "text": "A relation R in set A is universal if every element is related to every other element, including itself, such that R = A × A.",
+   "title": "The Universal Relation: A × A"
+  },
+  {
+   "card_chapter": "jee-math-12-relations-and-functions",
+   "card_id": "wc-math12-raf-v3-004",
+   "chapter": "Relations and Functions",
+   "id": "wc-math12-raf-v3-004",
+   "kind": "formula",
+   "latex": "R = \\phi \\subset A \\times A \\text{ or } R = A \\times A",
+   "text": "The empty relation (no elements) and the universal relation (all elements) are the two boundary cases known as trivial relations.",
+   "title": "Trivial Relations: Empty and Universal"
+  },
+  {
+   "card_chapter": "jee-math-12-relations-and-functions",
+   "card_id": "wc-math12-raf-v3-014",
+   "chapter": "Relations and Functions",
+   "id": "wc-math12-raf-v3-014",
+   "kind": "formula",
+   "latex": "\\bigcup_{a \\in A} [a] = A",
+   "text": "The collection of all distinct equivalence classes covers every single element of the original set.",
+   "title": "Union of Equivalence Classes Equals Set A"
+  },
+  {
+   "card_chapter": "jee-math-12-inverse-trigonometric-functions",
+   "card_id": "wc-math12-itf-v3-001",
+   "chapter": "Inverse Trigonometric Functions",
+   "id": "wc-math12-itf-v3-001",
+   "kind": "formula",
+   "latex": "f^{-1}(y) = x \\iff f(x) = y",
+   "text": "A function f possesses a unique inverse f⁻¹ if and only if it is both one-one (injective) and onto (surjective).",
+   "title": "Invertibility Condition: Bijective Functions"
+  },
+  {
+   "card_chapter": "jee-math-12-inverse-trigonometric-functions",
+   "card_id": "wc-math12-itf-v3-002",
+   "chapter": "Inverse Trigonometric Functions",
+   "id": "wc-math12-itf-v3-002",
+   "kind": "formula",
+   "latex": "f(x) = f(x + nT), n \\in Z",
+   "text": "Trigonometric functions are periodic and map many x-values to the same y-value, making them non-invertible over R.",
+   "title": "Periodic Nature and Trig Inverses"
+  },
+  {
+   "card_chapter": "jee-math-12-inverse-trigonometric-functions",
+   "card_id": "wc-math12-itf-v3-003",
+   "chapter": "Inverse Trigonometric Functions",
+   "id": "wc-math12-itf-v3-003",
+   "kind": "formula",
+   "latex": "Domain(sin^{-1}) = [-1, 1]",
+   "text": "The domain of an inverse trigonometric function is exactly the same as the range of the original trigonometric function.",
+   "title": "Domain of Inverse Trigonometric Functions"
+  },
+  {
+   "card_chapter": "jee-math-12-inverse-trigonometric-functions",
+   "card_id": "wc-math12-itf-v3-008",
+   "chapter": "Inverse Trigonometric Functions",
+   "id": "wc-math12-itf-v3-008",
+   "kind": "formula",
+   "latex": "-1 \\le x \\le 1",
+   "text": "The domain of sin⁻¹ x is the closed interval [-1, 1], which corresponds to the range of the sine function.",
+   "title": "Domain of the Inverse Sine Function"
+  },
+  {
+   "card_chapter": "jee-math-12-matrices",
+   "card_id": "wc-math12-m-v3-001",
+   "chapter": "Matrices",
+   "id": "wc-math12-m-v3-001",
+   "kind": "formula",
+   "latex": "\\text{Order} = m \\times n",
+   "text": "A matrix with m horizontal rows and n vertical columns has order m × n, containing a total of mn elements.",
+   "title": "Order of a Matrix: A = [aij]m × n"
+  },
+  {
+   "card_chapter": "jee-math-12-matrices",
+   "card_id": "wc-math12-m-v3-002",
+   "chapter": "Matrices",
+   "id": "wc-math12-m-v3-002",
+   "kind": "formula",
+   "latex": "A = [a_{ij}]_{m \\times n}",
+   "text": "An element aij is located at the intersection of the i-th row and the j-th column of a matrix.",
+   "title": "Matrix Entry Notation: aij"
+  },
+  {
+   "card_chapter": "jee-math-12-matrices",
+   "card_id": "wc-math12-m-v3-004",
+   "chapter": "Matrices",
+   "id": "wc-math12-m-v3-004",
+   "kind": "formula",
+   "latex": "m \\times k = n, \\text{ where } m, k \\in \\mathbb{N}",
+   "text": "A matrix with n elements can have any order (m, k) such that the product m * k = n, where m, k are natural numbers.",
+   "title": "Possible Orders for n Elements"
+  },
+  {
+   "card_chapter": "jee-math-12-matrices",
+   "card_id": "wc-math12-m-v3-005",
+   "chapter": "Matrices",
+   "id": "wc-math12-m-v3-005",
+   "kind": "formula",
+   "latex": "A = [a_{ij}]_{m \\times 1}, \\quad B = [b_{ij}]_{1 \\times n}",
+   "text": "A column matrix has exactly one column (m × 1), while a row matrix has exactly one row (1 × n).",
+   "title": "Column and Row Matrices: 1-D Data Arrays"
+  },
+  {
+   "card_chapter": "jee-math-12-determinants",
+   "card_id": "wc-math12-d-v3-002",
+   "chapter": "Determinants",
+   "id": "wc-math12-d-v3-002",
+   "kind": "formula",
+   "latex": "f: M \\to K \\text{ where } f(A) = |A|",
+   "text": "The determinant is a function f: M → K that associates every square matrix with a unique scalar value (real or complex).",
+   "title": "Determinant as a Functional Mapping"
+  },
+  {
+   "card_chapter": "jee-math-12-determinants",
+   "card_id": "wc-math12-d-v3-003",
+   "chapter": "Determinants",
+   "id": "wc-math12-d-v3-003",
+   "kind": "formula",
+   "latex": "|A| = \\text{det}(A)",
+   "text": "The vertical bars |A| around a matrix represent its determinant. Unlike numbers, for matrices, this symbol does not mean absolute value.",
+   "title": "Notation: |A| is Determinant, not Modulus"
+  },
+  {
+   "card_chapter": "jee-math-12-determinants",
+   "card_id": "wc-math12-d-v3-005",
+   "chapter": "Determinants",
+   "id": "wc-math12-d-v3-005",
+   "kind": "formula",
+   "latex": "A = [a] \\implies |A| = a",
+   "text": "For a square matrix of order 1, A = [a], the determinant is the value of the single element 'a' itself.",
+   "title": "Determinant of a 1×1 Matrix"
+  },
+  {
+   "card_chapter": "jee-math-12-determinants",
+   "card_id": "wc-math12-d-v3-006",
+   "chapter": "Determinants",
+   "id": "wc-math12-d-v3-006",
+   "kind": "formula",
+   "latex": "|A| = ad - bc",
+   "text": "The determinant of a 2x2 matrix is found by subtracting the product of the off-diagonal elements from the product of the main diagonal elements.",
+   "title": "Calculation of 2×2 Determinants: ad − bc"
+  },
+  {
+   "card_chapter": "jee-math-12-continuity-and-differentiability",
+   "card_id": "wc-math12-cad-v3-001",
+   "chapter": "Continuity and Differentiability",
+   "id": "wc-math12-cad-v3-001",
+   "kind": "formula",
+   "latex": "\\lim_{x \\to c} f(x) = f(c)",
+   "text": "A function is continuous at c if it is defined there, its limit exists as x approaches c, and the limit matches the function value.",
+   "title": "Continuous at a point: lim f(x) = f(c)"
+  },
+  {
+   "card_chapter": "jee-math-12-continuity-and-differentiability",
+   "card_id": "wc-math12-cad-v3-003",
+   "chapter": "Continuity and Differentiability",
+   "id": "wc-math12-cad-v3-003",
+   "kind": "formula",
+   "latex": "\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x)",
+   "text": "The limit of f(x) at c exists only if the left-hand and right-hand limits are finite and identical.",
+   "title": "The Limit Exists if LHL = RHL"
+  },
+  {
+   "card_chapter": "jee-math-12-continuity-and-differentiability",
+   "card_id": "wc-math12-cad-v3-004",
+   "chapter": "Continuity and Differentiability",
+   "id": "wc-math12-cad-v3-004",
+   "kind": "formula",
+   "latex": "\\lim_{x \\to c} f(x) = f(c)",
+   "text": "A function is continuous at c if f(c) is defined, the limit at c exists, and both values are equal.",
+   "title": "Three Essential Pillars of Continuity"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-derivatives",
+   "card_id": "wc-math12-aod-v3-001",
+   "chapter": "Application of Derivatives",
+   "id": "wc-math12-aod-v3-001",
+   "kind": "formula",
+   "latex": "\\frac{dy}{dx} = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}",
+   "text": "The derivative dy/dx represents how fast y changes with respect to x at a specific moment.",
+   "title": "Derivative dy/dx as Instantaneous Rate of Change"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-derivatives",
+   "card_id": "wc-math12-aod-v3-002",
+   "chapter": "Application of Derivatives",
+   "id": "wc-math12-aod-v3-002",
+   "kind": "formula",
+   "latex": "\\frac{dy}{dx}\\Big|_{x=x_0} = f'(x_0)",
+   "text": "The notation dy/dx evaluated at x=x₀ signifies the exact rate of change of the function at that precise location.",
+   "title": "Rate of Change at a Specific Point x₀"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-derivatives",
+   "card_id": "wc-math12-aod-v3-003",
+   "chapter": "Application of Derivatives",
+   "id": "wc-math12-aod-v3-003",
+   "kind": "formula",
+   "latex": "\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}",
+   "text": "If x and y both change with time t, their relative rate is the ratio of their individual rates with respect to t.",
+   "title": "Chain Rule for Related Rates"
+  },
+  {
+   "card_chapter": "jee-math-12-integrals",
+   "card_id": "wc-math12-i-v3-001",
+   "chapter": "Integrals",
+   "id": "wc-math12-i-v3-001",
+   "kind": "formula",
+   "latex": "\\frac{d}{dx}[F(x)] = f(x) \\iff \\int f(x)dx = F(x) + C",
+   "text": "Integration finds the original function (primitive) whose derivative is given, essentially reversing the differentiation process.",
+   "title": "Integration as an inverse process: F'(x) = f(x)"
+  },
+  {
+   "card_chapter": "jee-math-12-integrals",
+   "card_id": "wc-math12-i-v3-002",
+   "chapter": "Integrals",
+   "id": "wc-math12-i-v3-002",
+   "kind": "formula",
+   "latex": "\\int f(x) \\, dx = F(x) + C",
+   "text": "The indefinite integral ∫ f(x) dx = F(x) + C represents an infinite set of functions that share the same derivative f(x).",
+   "title": "The indefinite integral: A family of curves"
+  },
+  {
+   "card_chapter": "jee-math-12-integrals",
+   "card_id": "wc-math12-i-v3-003",
+   "chapter": "Integrals",
+   "id": "wc-math12-i-v3-003",
+   "kind": "formula",
+   "latex": "y = F(x) + C",
+   "text": "The constant C in F(x) + C shifts the graph of the anti-derivative vertically along the y-axis without changing its shape.",
+   "title": "Geometric meaning of C: Vertical translations"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-integrals",
+   "card_id": "wc-math12-aoi-v3-001",
+   "chapter": "Application of Integrals",
+   "id": "wc-math12-aoi-v3-001",
+   "kind": "formula",
+   "latex": "A = \\int_{a}^{b} f(x) dx",
+   "text": "The definite integral of f(x) from a to b calculates the area between the curve, x-axis, and the vertical lines x = a and x = b.",
+   "title": "Area Bounded by a Curve, x-axis and Ordinates"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-integrals",
+   "card_id": "wc-math12-aoi-v3-003",
+   "chapter": "Application of Integrals",
+   "id": "wc-math12-aoi-v3-003",
+   "kind": "formula",
+   "latex": "dA = y dx = f(x) dx",
+   "text": "The differential area dA of a single vertical strip is the product of the curve's height y and the differential width dx.",
+   "title": "The Elementary Area Formula: dA = y dx"
+  },
+  {
+   "card_chapter": "jee-math-12-application-of-integrals",
+   "card_id": "wc-math12-aoi-v3-004",
+   "chapter": "Application of Integrals",
+   "id": "wc-math12-aoi-v3-004",
+   "kind": "formula",
+   "latex": "A = \\sum dA = \\int_{a}^{b} y dx",
+   "text": "The total area A is found by summing (integrating) all infinitesimal elementary strips dA from the starting point a to the end point b.",
+   "title": "Total Area as Summation of Strips"
+  },
+  {
+   "card_chapter": "jee-math-12-differential-equations",
+   "card_id": "wc-math12-de-v3-001",
+   "chapter": "Differential Equations",
+   "id": "wc-math12-de-v3-001",
+   "kind": "formula",
+   "latex": "F(x, y, y', y'', \\dots, y^{(n)}) = 0",
+   "text": "An equation involving an independent variable, a dependent variable, and its derivatives is a differential equation.",
+   "title": "Structure of a Differential Equation"
+  },
+  {
+   "card_chapter": "jee-math-12-differential-equations",
+   "card_id": "wc-math12-de-v3-003",
+   "chapter": "Differential Equations",
+   "id": "wc-math12-de-v3-003",
+   "kind": "formula",
+   "latex": "\\frac{dy}{dx} = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}",
+   "text": "The symbol dy/dx represents the derivative of y with respect to x, treating it as an operator or a ratio of infinitesimals.",
+   "title": "Leibniz Notation for Derivatives"
+  },
+  {
+   "card_chapter": "jee-math-12-differential-equations",
+   "card_id": "wc-math12-de-v3-006",
+   "chapter": "Differential Equations",
+   "id": "wc-math12-de-v3-006",
+   "kind": "formula",
+   "latex": "\\text{Order} = \\max(n) \\text{ in } y^{(n)}",
+   "text": "The order is the highest power of differentiation present in the differential equation.",
+   "title": "Order of a Differential Equation"
+  },
+  {
+   "card_chapter": "jee-math-12-vector-algebra",
+   "card_id": "wc-math12-va-v3-003",
+   "chapter": "Vector Algebra",
+   "id": "wc-math12-va-v3-003",
+   "kind": "formula",
+   "latex": "|\\vec{AB}|=\\text{length of segment AB}",
+   "text": "A vector starts at the initial point, ends at the terminal point, and its length is called the magnitude.",
+   "title": "Initial Point, Terminal Point, and Magnitude"
+  },
+  {
+   "card_chapter": "jee-math-12-vector-algebra",
+   "card_id": "wc-math12-va-v3-004",
+   "chapter": "Vector Algebra",
+   "id": "wc-math12-va-v3-004",
+   "kind": "formula",
+   "latex": "\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}",
+   "text": "The position vector OP connects the origin O to any point P(x,y,z) in a 3D coordinate system.",
+   "title": "The Position Vector: Locating Points in Space"
+  },
+  {
+   "card_chapter": "jee-math-12-vector-algebra",
+   "card_id": "wc-math12-va-v3-005",
+   "chapter": "Vector Algebra",
+   "id": "wc-math12-va-v3-005",
+   "kind": "formula",
+   "latex": "|\\vec{r}| = \\sqrt{x^2 + y^2 + z^2}",
+   "text": "The magnitude of a position vector r for a point (x,y,z) is the square root of the sum of squares of its components.",
+   "title": "Magnitude Calculation: The 3D Distance Formula"
+  },
+  {
+   "card_chapter": "jee-math-12-three-dimensional-geometry",
+   "card_id": "wc-math12-tdg-v3-001",
+   "chapter": "Three Dimensional Geometry",
+   "id": "wc-math12-tdg-v3-001",
+   "kind": "formula",
+   "latex": "l=\\cos\\alpha, m=\\cos\\beta, n=\\cos\\gamma",
+   "text": "The cosines of the angles a line makes with the positive x, y, and z-axes are its direction cosines.",
+   "title": "Direction Cosines (l, m, n) of a Line"
+  },
+  {
+   "card_chapter": "jee-math-12-three-dimensional-geometry",
+   "card_id": "wc-math12-tdg-v3-002",
+   "chapter": "Three Dimensional Geometry",
+   "id": "wc-math12-tdg-v3-002",
+   "kind": "formula",
+   "latex": "l' = -l, m' = -m, n' = -n",
+   "text": "Reversing a line's direction replaces direction angles with their supplements, flipping the signs of all direction cosines.",
+   "title": "Directed Lines and Sign Reversal"
+  },
+  {
+   "card_chapter": "jee-math-12-three-dimensional-geometry",
+   "card_id": "wc-math12-tdg-v3-003",
+   "chapter": "Three Dimensional Geometry",
+   "id": "wc-math12-tdg-v3-003",
+   "kind": "formula",
+   "latex": "l^2 + m^2 + n^2 = 1",
+   "text": "The sum of the squares of the direction cosines of any line is always equal to unity.",
+   "title": "The Square Sum Identity: l² + m² + n² = 1"
+  },
+  {
+   "card_chapter": "jee-math-12-probability",
+   "card_id": "wc-math12-p-v3-001",
+   "chapter": "Probability",
+   "id": "wc-math12-p-v3-001",
+   "kind": "formula",
+   "latex": "0 \\le P(E) \\le 1",
+   "text": "Probability quantifies the likelihood of outcomes in random experiments based on axiomatic or classical foundations.",
+   "title": "Probability as a Measure of Uncertainty"
+  },
+  {
+   "card_chapter": "jee-math-12-probability",
+   "card_id": "wc-math12-p-v3-002",
+   "chapter": "Probability",
+   "id": "wc-math12-p-v3-002",
+   "kind": "formula",
+   "latex": "P(E|F) = \\frac{P(E \\cap F)}{P(F)}",
+   "text": "P(E|F) represents the probability of event E given that event F has already taken place.",
+   "title": "Conditional Probability: Updated Likelihood"
+  },
+  {
+   "card_chapter": "jee-math-12-probability",
+   "card_id": "wc-math12-p-v3-003",
+   "chapter": "Probability",
+   "id": "wc-math12-p-v3-003",
+   "kind": "formula",
+   "latex": "P(E|F) = \\frac{n(E \\cap F)}{n(F)}",
+   "text": "For symmetric outcomes, P(E|F) is the ratio of the number of elements in E∩F to the number of elements in F.",
+   "title": "P(E|F) for Equally Likely Outcomes"
+  }
+ ],
+ "subject": "Maths"
+}

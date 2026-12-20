@@ -1,6 +1,6 @@
 // The 2×2 glass grid on Home (Revision 2, pocket r2-d): one glass medallion per tile, the name and one quiet line.
 // Phase 26: each tile is a deck folder (DeckFolder.tsx); size, spacing, text and tint unchanged.
-import { useRouter } from "expo-router";
+import { useIsFocused, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { SharedValue, useSharedValue, withSpring } from "react-native-reanimated";
@@ -8,6 +8,7 @@ import { SharedValue, useSharedValue, withSpring } from "react-native-reanimated
 import { DeckPeek } from "@/src/explore/DeckFolder";
 import { GridTile, gridFor } from "@/src/explore/explore";
 import { GlassCard, PressScale } from "@/src/glass/Glass";
+import { LiquidOrb, type OrbTone } from "@/src/glass/liquid";
 import { Icon } from "@/src/icons/Icon";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { GlassMedallion } from "@/src/objects/GlassObjects";
@@ -45,6 +46,22 @@ function DeckSlot({ id, lift, still, index, dark, pressed }: { id: string; lift:
   return on || pressed ? <DeckPeek id={id} lift={lift} still={still} /> : null;
 }
 
+// Phase 63d (REQ-6316): each tile's icon orb holds its own living liquid; speeds and phases differ so they never sync
+const ORB: Record<string, { tone: OrbTone; speed: number; phase: number; bubbles: number; sparks?: boolean }> = {
+  physics: { tone: "cyan", speed: 1.15, phase: 0.3, bubbles: 3, sparks: true },
+  chemistry: { tone: "emerald", speed: 0.9, phase: 2.1, bubbles: 5 },
+  mathematics: { tone: "violet", speed: 0.78, phase: 4.0, bubbles: 3 },
+  colleges: { tone: "gold", speed: 0.66, phase: 5.3, bubbles: 3 },
+};
+
+/** The white line icon floating over the liquid, with a soft shade copy under it so it stays crisp in both looks. */
+function OrbIcon({ name, size }: { name: React.ComponentProps<typeof Icon>["name"]; size: number }) {
+  return <View>
+    <View style={styles.iconShade}><Icon name={name} size={size} color="rgba(10,16,50,0.55)" strokeWidth={2.2} /></View>
+    <Icon name={name} size={size} color="#FFFFFF" strokeWidth={1.8} />
+  </View>;
+}
+
 /** One tile: the approved glass tile, with its deck of cards behind (Phase 26 deck folder). */
 function Tile({ t, compact, index }: { t: GridTile; compact: boolean; index: number }) {
   const router = useRouter();
@@ -54,6 +71,8 @@ function Tile({ t, compact, index }: { t: GridTile; compact: boolean; index: num
   const lift = useSharedValue(0);
   const spring = { damping: 15, stiffness: 260, mass: 0.7 }; // settles in about 250 ms
   const [pressed, setPressed] = useState(false);
+  const focused = useIsFocused();
+  const orb = ORB[t.id];
   return (
     <View style={styles.cell}>
       <PressScale testID={`home-tile-${t.id}`} accessibilityRole="button" accessibilityLabel={`${t.title}. ${t.line}`}
@@ -63,7 +82,9 @@ function Tile({ t, compact, index }: { t: GridTile; compact: boolean; index: num
         <DeckSlot id={t.id} lift={lift} still={!moves} index={index} dark={scheme === "dark"} pressed={pressed} />
         <GlassCard blush radius={22} style={[styles.tile, compact && styles.tileCompact]}>
           <View style={styles.top}>
-            <GlassMedallion blush size={compact ? 42 : 48} icon={t.icon} />
+            {orb ? <LiquidOrb testID={`home-tile-${t.id}-orb`} size={compact ? 42 : 48} level={0.56} tone={orb.tone} speed={orb.speed} phase={orb.phase} bubbles={orb.bubbles} sparks={orb.sparks} paused={!focused} autoPause>
+              <OrbIcon name={t.icon} size={compact ? 19 : 21} />
+            </LiquidOrb> : <GlassMedallion blush size={compact ? 42 : 48} icon={t.icon} />}
             <Icon name="chevronRight" size={16} color={colors.iconMuted} />
           </View>
           <View style={styles.words}>
@@ -77,6 +98,7 @@ function Tile({ t, compact, index }: { t: GridTile; compact: boolean; index: num
 }
 
 const styles = StyleSheet.create({
+  iconShade: { position: "absolute", top: 1, left: 0 },
   grid: {},
   row: { flexDirection: "row" },
   cell: { flex: 1 },

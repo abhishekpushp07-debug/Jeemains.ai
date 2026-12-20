@@ -1,0 +1,162 @@
+{
+"specs": {
+"Hydrolysis of (CH₃)₂SiCl₂ followed by condensation polymerisation produces straight-chain silicone polymers.": {
+"family": "scheme",
+"reactants": [
+"C[Si](C)(Cl)Cl"
+],
+"products": [
+"C[Si](C)(O)O"
+],
+"conditions": "H2O, -HCl",
+"caption": "Hydrolysis of (CH3)2SiCl2 to (CH3)2Si(OH)2"
+},
+"Carbon dioxide is produced by heating carbon in excess oxygen: C(s) + O₂(g) → CO₂(g).": {
+"family": "scheme",
+"reactants": [
+"[C]",
+"O=O"
+],
+"products": [
+"O=C=O"
+],
+"conditions": "heat, excess O2",
+"caption": "Combustion of carbon in excess oxygen to form CO2"
+},
+"Combustion of methane yields carbon dioxide and water: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g).": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "combustion",
+"caption": "Complete combustion of methane"
+},
+"Silica dissolves in hot alkali: SiO₂ + 2NaOH → Na₂SiO₃ + H₂O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[Na+].[OH-]"
+],
+"products": [
+"[O-][Si](=O)[O-].[Na+].[Na+]",
+"O"
+],
+"conditions": "hot NaOH",
+"caption": "Dissolution of silica in hot sodium hydroxide"
+},
+"The chemical reaction of silica with HF is: SiO₂ + 4HF → SiF₄ + 2H₂O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"conditions": null,
+"caption": "Reaction of silica with hydrofluoric acid"
+},
+"Reaction of MeCl with Si produces MeSiCl₃, Me₂SiCl₂, Me₃SiCl, and trace Me₄Si.": {
+"family": "scheme",
+"reactants": [
+"CCl",
+"[Si]"
+],
+"products": [
+"C[Si](C)(Cl)Cl",
+"C[Si](Cl)(Cl)Cl",
+"C[Si](C)(C)Cl"
+],
+"conditions": "Cu powder, 570 K",
+"caption": "Direct synthesis of methylchlorosilanes"
+},
+"Chain length in silicones is controlled by terminating ends with (CH₃)₃SiCl.": {
+"family": "skeletal",
+"smiles": "C[Si](C)(C)O[Si](C)(C)C",
+"name": "hexamethyldisiloxane",
+"caption": "Chain termination using (CH3)3SiCl"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 11,
+"code_ok": 11,
+"judged_ok": 7,
+"ideas": 26,
+"template_coverage_after": 0.269
+},
+"why": {
+"Adding (CH₃)₃SiCl controls silicone chain length by blocking the reactive ends of the polymer.": "Formula of trimethylchlorosilane is C3H9ClSi, structure is incorrect.",
+"Silicones are organosilicon polymers characterized by the repeating unit (R₂SiO).": "Formula C2H8O2Si for dimethylsiloxane repeating unit is incorrect.",
+"ZSM-5 is a specific zeolite used to convert alcohols directly into gasoline.": "Diagram shows general alcohol to alkane, not ZSM-5 mechanism.",
+"Silicones are hydrophobic chains featuring water-repellant alkyl or phenyl groups.": "Structure shows chain terminator instead of pure silicone chain."
+},
+"figplan": {
+"The H₂CO₃/HCO₃⁻ buffer system maintains blood pH within the range of 7.26 to 7.42.": "concept",
+"Carbon dioxide constitutes approximately 0.03% of the atmosphere's volume.": "concept",
+"Hydrolysis of (CH₃)₂SiCl₂ followed by condensation polymerisation produces straight-chain silicone polymers.": "scheme",
+"Adding (CH₃)₃SiCl controls silicone chain length by blocking the reactive ends of the polymer.": "concept",
+"Quartz is used extensively as a piezoelectric material due to its ability to interconvert mechanical/electrical energy.": "photo:quartz crystal",
+"Quartz enables extremely accurate clocks, radio, television broadcasting, and modern mobile communications.": "photo:mobile phone",
+"Silica gel serves as a drying agent and as a support for chromatographic materials and catalysts.": "photo:silica gel",
+"Kieselghur is an amorphous form of silica utilized in filtration plants.": "photo:filtration plant",
+"Silicones are organosilicon polymers characterized by the repeating unit (R₂SiO).": "concept",
+"Silicones are water-repelling because they are surrounded by non-polar hydrophobic alkyl groups.": "concept",
+"Zeolites catalyze hydrocarbon cracking and isomerisation in the petrochemical industry.": "photo:oil refinery",
+"ZSM-5 is a specific zeolite used to convert alcohols directly into gasoline.": "concept",
+"Hydrated zeolites act as ion exchangers for the softening of hard water.": "concept",
+"The H₂CO₃/HCO₃⁻ buffer system maintains human blood pH between 7.26 and 7.42.": "concept",
+"Unlike carbon monoxide (CO), carbon dioxide (CO₂) is not poisonous.": "concept",
+"Silica reacts with sodium hydroxide: SiO₂ + 2NaOH → Na₂SiO₃ + H₂O.": "scheme",
+"Reaction of silica with hydrofluoric acid: SiO₂ + 4HF → SiF₄ + 2H₂O.": "scheme",
+"Quartz is a piezoelectric material vital for accurate clocks and broadcasting equipment.": "photo:quartz clock",
+"Silica gel functions as a drying agent and a support for catalysts and chromatography.": "photo:chromatography column",
+"Kieselghur, an amorphous silica, is commonly used in filtration plants.": "photo:diatomaceous earth",
+"Silicones are organosilicon polymers with (R₂SiO) as their repeating structural unit.": "skeletal",
+"Hydrolysis and condensation of (CH₃)₂SiCl₂ yield straight-chain silicone polymers.": "scheme",
+"The addition of (CH₃)₃SiCl blocks polymer ends to control silicone chain length.": "skeletal",
+"Silicones exhibit water-repelling properties due to their non-polar alkyl groups.": "concept",
+"Silicones are hydrophobic chains featuring water-repellant alkyl or phenyl groups.": "concept",
+"In petrochemical industries, zeolites catalyze hydrocarbon cracking and isomerisation processes.": "photo:industrial catalyst",
+"ZSM-5 is the zeolite used to facilitate the direct conversion of alcohols into gasoline.": "scheme",
+"Ion exchange using hydrated zeolites is a method for softening hard water.": "photo:water softener",
+"Carbon monoxide is a colourless, odourless, and nearly water-insoluble gas.": "concept",
+"Carbon dioxide is produced by heating carbon in excess oxygen: C(s) + O₂(g) → CO₂(g).": "scheme",
+"Combustion of methane yields carbon dioxide and water: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g).": "scheme",
+"Laboratory preparation of CO₂: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l).": "concept",
+"Blood pH is regulated between 7.26 and 7.42 by the H₂CO₃/HCO₃⁻ buffer.": "concept",
+"Carbon dioxide is not poisonous, distinguishing it from carbon monoxide.": "concept",
+"Silica dissolves in hot alkali: SiO₂ + 2NaOH → Na₂SiO₃ + H₂O.": "scheme",
+"Silica reacts with HF to form silicon tetrafluoride: SiO₂ + 4HF → SiF₄ + 2H₂O.": "scheme",
+"Quartz is used in clocks and broadcasting because of its piezoelectric properties.": "photo:radio transmitter",
+"Silica gel is used for drying gases and as a support in chromatography.": "photo:silica gel",
+"Amorphous silica in the form of Kieselghur is used in filtration systems.": "concept",
+"Silicones are defined as organosilicon polymers with the repeating unit (R₂SiO).": "skeletal",
+"Straight-chain silicone polymers form from (CH₃)₂SiCl₂ via hydrolysis and condensation.": "scheme",
+"End-blocking with (CH₃)₃SiCl allows for the control of silicone polymer chain length.": "skeletal",
+"Silicones are hydrophobic (water-repelling) due to the presence of non-polar alkyl groups.": "concept",
+"Silicones possess high thermal stability, high dielectric strength, and resistance to oxidation.": "concept",
+"Zeolites are petrochemical catalysts for cracking and isomerisation of hydrocarbons.": "photo:petrochemical plant",
+"Alcohol is converted into gasoline using the zeolite catalyst ZSM-5.": "scheme",
+"Hard water softening utilizes hydrated zeolites as ion exchangers.": "concept",
+"The pH of blood is maintained between 7.26 and 7.42 by H₂CO₃/HCO₃⁻.": "concept",
+"The chemical reaction of silica with HF is: SiO₂ + 4HF → SiF₄ + 2H₂O.": "scheme",
+"Quartz is extensively utilized as a piezoelectric material in electronics.": "photo:quartz crystal",
+"Quartz technology enables accurate clocks, radio, television, and mobile communication.": "photo:television",
+"Silica gel is a common drying agent and support for catalysts.": "photo:dessicator",
+"Kieselghur is used in filtration plants as an amorphous form of silica.": "photo:filter bed",
+"Silicones are a group of organosilicon polymers having (R₂SiO) repeating units.": "skeletal",
+"Reaction of MeCl with Si produces MeSiCl₃, Me₂SiCl₂, Me₃SiCl, and trace Me₄Si.": "scheme",
+"Hydrolysis of (CH₃)₂SiCl₂ followed by condensation polymerisation produces linear silicones.": "scheme",
+"Chain length in silicones is controlled by terminating ends with (CH₃)₃SiCl.": "skeletal",
+"Non-polar alkyl groups surrounding silicones make them naturally water-repelling.": "concept",
+"In the petrochemical industry, zeolites catalyze hydrocarbon cracking and isomerisation.": "photo:cracking unit",
+"ZSM-5 is the zeolite variety used to convert alcohols into gasoline.": "scheme"
+}
+}

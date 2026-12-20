@@ -3135,11 +3135,31 @@
  ],
  "specs": {
   "wc-bio11-pgad-v3-001": {
-   "family": "flow",
-   "steps": [
-    "Irreversible Growth in Plants",
-    "Growth eventually stops in specific organs"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Size",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Permanent Increase"
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 8,
+     "label": "Irreversible"
+    }
+   ],
+   "caption": "Growth: Permanent increase in size over time"
   },
   "wc-bio11-pgad-v3-002": {
    "family": "flow",
@@ -3153,8 +3173,30 @@
    "caption": "Leaf expansion (Growth) vs Wood swelling (Imbibition)"
   },
   "wc-bio11-pgad-v3-004": {
-   "family": "tree",
-   "caption": "Hierarchy of Determinate vs Indeterminate growth"
+   "family": "graph",
+   "x": {
+    "label": "Age",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Plant Size",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Indeterminate Growth"
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 8,
+     "label": "Meristems Active"
+    }
+   ]
   },
   "wc-bio11-pgad-v3-005": {
    "family": "flow",
@@ -3178,18 +3220,37 @@
    ]
   },
   "wc-bio11-pgad-v3-008": {
-   "family": "flow",
-   "steps": [
-    "Cellular Growth: Protoplasm Increase",
-    "Growth is defined as a permanent"
-   ]
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "cytoplasm",
+   "caption": "Growth as increase in Protoplasm"
   },
   "wc-bio11-pgad-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Maize Root: Growth by Cell Number",
-    "Rate > 17,500 cells/hr"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "t (hours)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Cell Number",
+    "min": 0,
+    "max": 40000
+   },
+   "curves": [
+    {
+     "fn": "17500*x",
+     "label": "Maize Root"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 17500,
+     "label": "17,500 cells/hr"
+    }
+   ],
+   "caption": "Rate of cell division in Maize root"
   },
   "wc-bio11-pgad-v3-010": {
    "family": "flow",
@@ -3216,11 +3277,11 @@
    ]
   },
   "wc-bio11-pgad-v3-014": {
-   "family": "flow",
-   "steps": [
-    "The Elongation Phase: Mechanics of Stretching",
-    "Once a cell leaves this zone, it enters maturation"
-   ]
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "vacuole",
+   "note": "The Elongation Phase: Mechanics of Stretching",
+   "seed": 44
   },
   "wc-bio11-pgad-v3-015": {
    "family": "flow",
@@ -3292,20 +3353,19 @@
    "x": {
     "label": "Time (t)",
     "min": 0,
-    "max": 5
+    "max": 10
    },
    "y": {
     "label": "Length (L)",
     "min": 0,
-    "max": 10
+    "max": 15
    },
    "curves": [
     {
-     "fn": "1.5*x + 1",
-     "label": "Linear curve"
+     "fn": "x+2",
+     "label": "L_t = L_0 + rt"
     }
-   ],
-   "caption": "Linear plot of arithmetic growth"
+   ]
   },
   "wc-bio11-pgad-v3-020": {
    "family": "graph",
@@ -3361,10 +3421,34 @@
    ]
   },
   "wc-bio11-pgad-v3-024": {
-   "family": "flow",
-   "steps": [
-    "Dedifferentiation: Regaining Division Capacity",
-    "actively dividing condition"
+   "family": "graph",
+   "x": {
+    "label": "Time (days)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Divisions/day",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2*(x>2)",
+     "label": "Dedifferentiation"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 0,
+     "label": "Parenchyma"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "label": "Meristematic"
+    }
    ]
   },
   "wc-bio11-pgad-v3-025": {
@@ -3745,32 +3829,27 @@
    "caption": "Diversity and nature of Gibberellic Acids"
   },
   "wc-bio11-pgad-v3-053": {
-   "family": "timeline",
-   "nodes": [
+   "family": "graph",
+   "x": {
+    "label": "Time (days)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "Starch Mobilization",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
     {
-     "id": "d",
-     "label": "Discovery (Bakanae)"
+     "fn": "10/(1+exp(-2*(x-5)))",
+     "label": "Control (5d)"
     },
     {
-     "id": "i",
-     "label": "Isolation of GA3"
-    },
-    {
-     "id": "r",
-     "label": "Research & Industry Standard"
+     "fn": "10/(1+exp(-2*(x-3)))",
+     "label": "GA3 Treated (3d)"
     }
-   ],
-   "edges": [
-    {
-     "from": "d",
-     "to": "i"
-    },
-    {
-     "from": "i",
-     "to": "r"
-    }
-   ],
-   "caption": "Historical prominence of Gibberellic Acid (GA3)"
+   ]
   },
   "wc-bio11-pgad-v3-054": {
    "family": "flow",
@@ -3803,6 +3882,283 @@
     "Synthesis of Natural Cytokinins",
     "primarily root tips"
    ]
+  },
+  "wc-bio11-pgad-v3-067": {
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "chloroplast"
+  },
+  "wc-bio11-pgad-v3-083": {
+   "family": "enzyme",
+   "kind": "temp",
+   "km": 25,
+   "vmax": 100,
+   "note": "Optimum Temperature for Plant Growth",
+   "seed": 22
+  },
+  "wc-bio11-pgad-v3-094": {
+   "family": "graph",
+   "x": {
+    "label": "Time (hr)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Cell Count",
+    "min": 0,
+    "max": 40000
+   },
+   "curves": [
+    {
+     "fn": "17500*x",
+     "label": "Maize Root Growth"
+    }
+   ]
+  },
+  "wc-bio11-pgad-v3-084": {
+   "family": "enzyme",
+   "kind": "temp",
+   "km": 35,
+   "vmax": 100,
+   "note": "Tropical Plant: Heat Denaturation"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-pgad-v3-001",
+   "wc-bio11-pgad-v3-008",
+   "wc-bio11-pgad-v3-009",
+   "wc-bio11-pgad-v3-019",
+   "wc-bio11-pgad-v3-024",
+   "wc-bio11-pgad-v3-053",
+   "wc-bio11-pgad-v3-067",
+   "wc-bio11-pgad-v3-083",
+   "wc-bio11-pgad-v3-094",
+   "wc-bio11-pgad-v3-004",
+   "wc-bio11-pgad-v3-014",
+   "wc-bio11-pgad-v3-084"
+  ],
+  "unresolved": {
+   "wc-bio11-pgad-v3-002": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-003": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-005": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-006": [
+    "label (329.09375, 277.94, 380.90625, 294.06) overlaps label (345.265625, 282.7, 460.0, 301.3)",
+    "label (424.0546875, 277.94, 475.9453125, 294.06) overlaps label (345.265625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-pgad-v3-007": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-010": [
+    "judge: Primordial cell bar is missing or invisible; only mature cell bar is shown."
+   ],
+   "wc-bio11-pgad-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-013": [
+    "judge: Meristematic cells lack large vacuoles and chloroplasts; diagram incorrectly labels a large vacuole."
+   ],
+   "wc-bio11-pgad-v3-015": [
+    "judge: Diagram shows a generic plant cell rather than the specific maturation phase and secondary cell wall thickening."
+   ],
+   "wc-bio11-pgad-v3-017": [
+    "curve '1.5*x+2' uses 1.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-018": [
+    "curve '2*x+5' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-020": [
+    "label (383, 97, 428, 111) touches a line"
+   ],
+   "wc-bio11-pgad-v3-021": [
+    "curve '2*exp(0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-022": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-023": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-025": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-026": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-027": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-028": [
+    "judge: Diagram shows a generic plant cell structure instead of positional control of cell fate."
+   ],
+   "wc-bio11-pgad-v3-031": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-032": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-033": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-034": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-036": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-038": [
+    "curve '10+80*exp(-(x-5)**2)' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10+80*exp(-(x-5)**2)' uses 80 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-039": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-040": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-041": [
+    "label (302.923828125, 277.94, 407.076171875, 294.06) overlaps label (337.82421875, 282.7, 460.0, 301.3)",
+    "label (308.15625, 277.94, 401.84375, 294.06) overlaps label (337.82421875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-pgad-v3-042": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-043": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-044": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-046": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-047": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-049": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-050": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-051": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-052": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-055": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-057": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-058": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-059": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-060": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-061": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-062": [
+    "curve '2+6*exp(-(x-7)**2/0.8)' uses 6 - not in the card's text (plot the card's own equation)",
+    "curve '2+6*exp(-(x-7)**2/0.8)' uses 7 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-063": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-064": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-065": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-066": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-068": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-069": [
+    "curve '10 + 80/(1+exp(-4*(x-2.5)))' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10 + 80/(1+exp(-4*(x-2.5)))' uses 80 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-070": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-071": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-073": [
+    "judge: Diagram shows an energy pyramid (10% law) instead of ethylene plant growth regulator."
+   ],
+   "wc-bio11-pgad-v3-074": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-076": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-077": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-078": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-079": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-080": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-085": [
+    "curve '-2*exp(-0.5*(x-5)**2)' uses 0.5 - not in the card's text (plot the card's own equation)",
+    "curve '-2*exp(-0.5*(x-5)**2)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-086": [
+    "label (431.80859375, 277.94, 468.19140625, 294.06) overlaps label (408.9375, 282.7, 460.0, 301.3)",
+    "label (76.0, 6.699999999999999, 208.796875, 25.3) overlaps label (169.98828125, 11.18, 310.01171875, 24.82)"
+   ],
+   "wc-bio11-pgad-v3-088": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-089": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-092": [
+    "curve '5*exp(-0.2*(x-2)**2)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5*exp(-0.2*(x-2)**2)' uses 0.2 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-093": [
+    "judge: Incorrect biological analogy using a mechanical spring for turgor pressure cell extension."
+   ],
+   "wc-bio11-pgad-pyq-001": [
+    "text family again"
+   ],
+   "wc-bio11-pgad-v3-096": [
+    "curve 'log(x+1)+5' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pgad-v3-097": [
+    "unknown family None"
+   ],
+   "wc-bio11-pgad-v3-098": [
+    "unknown family None",
+    "figure shows 55 ('Final: 55 cm²') - not in the card's text"
+   ],
+   "wc-bio11-pgad-v3-099": [
+    "unknown family None"
+   ]
+  },
+  "stopped": null
  }
 }

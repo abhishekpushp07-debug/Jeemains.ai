@@ -3792,9 +3792,8 @@
    "caption": "LH Surge: mid-cycle peak triggers ovulation"
   },
   "wc-bio12-hr-v3-052": {
-   "family": "menstrual",
-   "days": 28,
-   "caption": "Luteal phase: follicle transforms into corpus luteum"
+   "family": "follicle",
+   "highlight": "Graafian"
   },
   "wc-bio12-hr-v3-053": {
    "family": "menstrual",
@@ -3903,11 +3902,8 @@
    "caption": "Placenta: hCG, hPL, estrogens, and progestogens"
   },
   "wc-bio12-hr-v3-075": {
-   "family": "flow",
-   "steps": [
-    "The late-pregnancy ovary hormone",
-    "Relaxin is secreted by the ovary during"
-   ]
+   "family": "femalerep",
+   "highlight": "ovary"
   },
   "wc-bio12-hr-v3-076": {
    "family": "photo"
@@ -3948,6 +3944,207 @@
     "Colostrum: The First Milk",
     "Check: IgA provides passive immunity"
    ]
+  },
+  "wc-bio12-hr-v3-101": {
+   "family": "femalerep",
+   "highlight": "ampulla"
+  },
+  "wc-bio12-hr-v3-117": {
+   "family": "follicle",
+   "highlight": "Graafian",
+   "note": "Estrogen source: Secreted by growing follicles",
+   "seed": 8
+  },
+  "wc-bio12-hr-v3-145": {
+   "family": "femalerep",
+   "highlight": "ovary",
+   "note": "Ovarian attachment via pelvic and uterine",
+   "seed": 28
+  },
+  "wc-bio12-hr-v3-164": {
+   "family": "malerep",
+   "highlight": "Urethra"
+  },
+  "wc-bio12-hr-v3-178": {
+   "family": "menstrual",
+   "days": 28,
+   "note": "Uterine Regeneration and Ovarian Feedback",
+   "seed": 31
+  },
+  "wc-bio12-hr-v3-104": {
+   "family": "sexdet",
+   "kind": "XY",
+   "note": "50% X, 50% Y Sperms"
+  },
+  "wc-bio12-hr-v3-121": {
+   "family": "graph",
+   "x": {
+    "label": "Age (years)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "Cycle Freq",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "(1/(1+exp(x-50)))",
+     "label": "Menopause ~50y"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-hr-v3-052",
+   "wc-bio12-hr-v3-075",
+   "wc-bio12-hr-v3-101",
+   "wc-bio12-hr-v3-117",
+   "wc-bio12-hr-v3-145",
+   "wc-bio12-hr-v3-164",
+   "wc-bio12-hr-v3-178",
+   "wc-bio12-hr-v3-104",
+   "wc-bio12-hr-v3-121"
+  ],
+  "unresolved": {
+   "wc-bio12-hr-v3-001": [
+    "figure shows 37 ('Core (37°C)') - not in the card's text",
+    "figure shows 34.5 ('Scrotum (34.5°C)') - not in the card's text"
+   ],
+   "wc-bio12-hr-v3-002": [
+    "judge: Diagram shows spermatogenesis stages instead of testicular lobules and dimensions specified on the card."
+   ],
+   "wc-bio12-hr-v3-006": [
+    "judge: Top title is crossed out by a line, making it messy and unreadable."
+   ],
+   "wc-bio12-hr-v3-021": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-024": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-028": [
+    "judge: Includes unrequested oogenesis comparison instead of focusing solely on primary spermatocytes and meiosis I."
+   ],
+   "wc-bio12-hr-v3-030": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-038": [
+    "judge: Includes spermatogenesis comparison instead of focusing solely on oogenesis initiation and embryonic origin."
+   ],
+   "wc-bio12-hr-v3-039": [
+    "judge: Diagram shows general meiosis instead of primary oocyte and meiotic arrest at Prophase-I."
+   ],
+   "wc-bio12-hr-v3-047": [
+    "judge: Diagram shows menstrual cycle hormone graph, not specifically menarche concept."
+   ],
+   "wc-bio12-hr-v3-049": [
+    "judge: The diagram is extremely small, unreadable, and poorly formatted."
+   ],
+   "wc-bio12-hr-v3-061": [
+    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (136.146484375, 11.18, 343.853515625, 24.82)",
+    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (136.146484375, 11.18, 343.853515625, 24.82)"
+   ],
+   "wc-bio12-hr-v3-077": [
+    "judge: Diagram shows fertilization and early cleavage steps instead of embryonic stem cells pluripotency and differentiation."
+   ],
+   "wc-bio12-hr-v3-081": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-083": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-088": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-093": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-094": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-095": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-096": [
+    "no spec"
+   ],
+   "wc-bio12-hr-v3-097": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-099": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-103": [
+    "judge: The card is about female gametes carrying X, but the Punnett square shows XX cross XX."
+   ],
+   "wc-bio12-hr-v3-107": [
+    "judge: Diagram shows general mitosis stages instead of blastomere cleavage stages (2, 4, 8, 16)."
+   ],
+   "wc-bio12-hr-v3-109": [
+    "judge: Diagram shows general fertilization and cleavage stages instead of endometrial encapsulation and rapid cell division."
+   ],
+   "wc-bio12-hr-v3-110": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-114": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-115": [
+    "figure shows 13 ('Follicular phase (D6-13)') - not in the card's text"
+   ],
+   "wc-bio12-hr-v3-137": [
+    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (127.69921875, 11.18, 352.30078125, 24.82)",
+    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (127.69921875, 11.18, 352.30078125, 24.82)"
+   ],
+   "wc-bio12-hr-v3-142": [
+    "judge: Diagram shows general fertilization and cleavage steps instead of oocyte cytoplasm nutrient storage."
+   ],
+   "wc-bio12-hr-v3-150": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-157": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-158": [
+    "judge: Diagram shows detailed spermatogenesis stages instead of testicular lobules and tunica albuginea capsule."
+   ],
+   "wc-bio12-hr-v3-165": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-166": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-167": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-169": [
+    "duplicate figure"
+   ],
+   "wc-bio12-hr-v3-171": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-173": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-174": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-182": [
+    "text family again"
+   ],
+   "wc-bio12-hr-v3-185": [
+    "text family again"
+   ],
+   "wc-bio12-hr-pyq-001": [
+    "text family again"
+   ],
+   "wc-bio12-hr-pyq-002": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,0 +1,89 @@
+{
+"specs": {
+"The equation of the curve with slope 2x/y² passing through (-2, 3) is y = (3x² + 15)¹/³.": {
+"family": "fplot",
+"f": "(3*x**2 + 15)**(1/3)",
+"x": [
+-5,
+5
+],
+"caption": "Curve y = (3x^2 + 15)^(1/3) passing through (-2, 3)"
+},
+"The general solution for dy/dx - y = cos x is y = (sin x - cos x)/2 + Ceˣ.": {
+"family": "fplot",
+"f": "0.5*(sin(x) - cos(x)) + exp(x)",
+"x": [
+-3,
+1
+],
+"caption": "Solution y = (sin x - cos x)/2 + e^x for dy/dx - y = cos x"
+},
+"The particular solution for Example 17 is y = x² - (π² / (4 sin x)).": {
+"family": "fplot",
+"f": "x**2 - (pi**2 / (4 * sin(x)))",
+"x": [
+0.4,
+2.7
+],
+"caption": "Particular solution y = x^2 - pi^2 / (4 sin x)"
+},
+"For y = a cos x + b sin x, the first derivative dy/dx equals – a sin x + b cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of y = a cos x + b sin x with a=1, b=0"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 20,
+"template_coverage_after": 0.2
+},
+"why": {},
+"figplan": {
+"The equation of the curve with slope 2x/y² passing through (-2, 3) is y = (3x² + 15)¹/³.": "fplot",
+"In differential equation applications involving continuous growth, the value of e⁰·⁵ is approximately 1.648.": "concept",
+"A population of 100,000 bacteria that increases by 10% in 2 hours follows dP/dt = kP.": "concept",
+"The general solution process for (x – y) dy/dx = x + 2y involves replacing v with y/x.": "concept",
+"Particular solution for 2y e^(x/y) dx + (y - 2x e^(x/y)) dy = 0 at (0, 1) is 2e^(x/y) + log|y| = 2.": "cardface",
+"The second standard form of a first-order linear differential equation is dx/dy + P₁x = Q₁.": "cardface",
+"Examples of dx/dy + P₁x = Q₁ include dx/dy + x = cos y and dx/dy - 2x/y = y²e⁻ʸ.": "concept",
+"The general solution of dy/dx + Py = Q is given by y(I.F.) = ∫(Q × I.F.) dx + C.": "concept",
+"The general solution for dx/dy + P₁x = Q₁ is given by x(I.F.) = ∫(Q₁ × I.F.) dy + C.": "cardface",
+"In the linear equation Example 14, the Integrating Factor (I.F.) is determined to be e⁻ˣ.": "cardface",
+"The general solution for dy/dx - y = cos x is y = (sin x - cos x)/2 + Ceˣ.": "fplot",
+"The general solution for x dy/dx + 2y = x² is y = x²/4 + C x⁻².": "fplot",
+"The equation y dx - (x + 2y²) dy = 0 is rewritten as dx/dy - x/y = 2y.": "concept",
+"The general solution for y dx - (x + 2y²) dy = 0 is the family x = 2y² + Cy.": "fplot",
+"For Example 17, the integration constant C is -π²/4 when y = 0 and x = π/2.": "concept",
+"The particular solution for Example 17 is y = x² - (π² / (4 sin x)).": "fplot",
+"In the differential equation dy/dx - xy = x, the coefficients are P = -x and Q = x.": "concept",
+"The general solution for the linear equation dy/dx - xy = x is y = -1 + Ce^(x²/2).": "fplot",
+"The particular solution for the curve through (0, 1) with dy/dx = x + xy is y = 2e^(x²/2) - 1.": "fplot",
+"Exercise 9.5 Question 12 specifies the domain restriction y > 0 for (x + 3y²) dy/dx = y.": "concept",
+"The Integrating Factor of (1 - y²) dx/dy + yx = ay for -1 < y < 1 is 1/√(1 - y²).": "cardface",
+"The function y = c₁e^(ax) cos bx + c₂e^(ax) sin bx satisfies d²y/dx² - 2a dy/dx + (a² + b²)y = 0.": "cardface",
+"The function y = eˣ(a cos x + b sin x) satisfies (d²y/dx²) – 2(dy/dx) + 2y = 0.": "cardface",
+"The function y = x sin 3x satisfies the equation (d²y/dx²) + 9y – 6 cos 3x = 0.": "trigplot",
+"The general solution of the differential equation y dx – x dy = 0 is y = Cx.": "tangent",
+"General solution of dx/dy + P₁x = Q₁: x(e^∫P₁dy) = ∫(Q₁ e^∫P₁dy) dy + C.": "cardface",
+"The general solution of the differential equation eˣ dy + (y eˣ + 2x) dx = 0 is y eˣ + x² = C.": "cardface",
+"The method for solving homogeneous first-order differential equations was formulated by Leibnitz in 1692.": "concept",
+"The term 'method of separation of variables' is attributed to John Bernoulli (1667 - 1748).": "concept",
+"Solutions to algebraic equations like x² + 1 = 0 are real or complex numbers.": "concept",
+"For the function y = e⁻³x, the first derivative dy/dx is –3e⁻³x.": "concept",
+"For y = a cos x + b sin x, the first derivative dy/dx equals – a sin x + b cos x.": "trigplot",
+"For y = a cos x + b sin x, the second derivative d²y/dx² equals – a cos x – b sin x.": "trigplot",
+"The function y = cos x + C is a solution to the differential equation y′ + sin x = 0.": "fplot",
+"y = x sin x satisfies xy′ = y + x√(x² – y²) for x ≠ 0 and |x| > |y|.": "concept",
+"The relation xy = log y + C solves y′ = y² / (1 – xy) where xy ≠ 1.": "concept",
+"The function y – cos y = x solves the differential equation (y sin y + cos y + x) y′ = y.": "cardface",
+"NCERT Section 9.4 covers three specific methods for solving first-order, first-degree differential equations.": "concept",
+"The differential equation (d³y/dx³)² + x(d²y/dx²)³ = 0 is of order 3.": "cardface"
+}
+}

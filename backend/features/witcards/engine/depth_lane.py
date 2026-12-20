@@ -25,7 +25,13 @@ from .core import CapReached, Run, db
 BUCKET = os.environ.get("WC_DEPTH_BUCKET", "biology-depth")
 SUFFIX = "" if BUCKET == "biology-depth" else "_" + BUCKET
 COVER_PREFIX = "cover" if BUCKET == "biology-depth" else "mathfill"
+
+
+def _cover_prefix() -> str:
+    """The coverage run's ledger prefix follows the CURRENT bucket (the JEE fill runner switches bucket per chapter)."""
+    return {"biology-depth": "cover", "maths-fill": "mathfill"}.get(BUCKET, f"{BUCKET}-cover")
 PER_CARD = 0.0145
+JEE_FILL = ("chem-fill", "phy-fill", "math-fill2")  # owner-topup-100: full figure ladder, $0.025 / card, batches of 60
 BATCH = 80
 REFILL = ("neet-bio-12-sexual-reproduction-in-flowering-plants", "neet-bio-12-reproductive-health")
 DONE_AT = float(os.environ.get("WC_DEPTH_DONE_AT", "0.95"))  # root: a chapter is done at >= 95 % of its NCERT facts covered
@@ -148,8 +154,9 @@ def deepen(ch: str, target: int = 0) -> dict:
         _save(None)
     p = R.run_chapter(ch, 1, PER_CARD, only_prep=True)
     tags = G.ncert_tags(None, G.BOOK)
-    facts = FP.extract(ch, p["secs"], dict(G.SEC), bucket=BUCKET) if SUFFIX else FP.extract(ch, p["secs"], dict(G.SEC))
-    FP.coverage(ch, facts, f"n{live_n(ch)}", bucket=BUCKET, prefix=COVER_PREFIX)  # tag = the live card set, so a restart re-reads cached yes/no answers (no re-pay)
+    facts = (FP.extract(ch, p["secs"], dict(G.SEC), bucket=BUCKET, run_name=None if BUCKET == "maths-fill" else f"{BUCKET}-facts-{ch}", cap=0.12 if BUCKET == "maths-fill" else 0.40)
+             if SUFFIX else FP.extract(ch, p["secs"], dict(G.SEC)))
+    FP.coverage(ch, facts, f"n{live_n(ch)}", bucket=BUCKET, prefix=_cover_prefix())  # tag = the live card set, so a restart re-reads cached yes/no answers (no re-pay)
     bases = json.load(open(BASE)) if os.path.exists(BASE) else {}
     if ch not in bases:
         bases[ch] = {"before": st["before"], "coverage_before": FP.share(facts), "start": st["start"]}
@@ -177,14 +184,16 @@ def deepen(ch: str, target: int = 0) -> dict:
         G.PLAN_TYPES = {br: ftype.get(br.split(" | ")[0], "") for v in briefs.values() for br in v}
         from . import figladder
         G.DEPTH_DG = figladder.diagrams(ch)  # root (iteration 98): highlight variants of the chapter's verified kit diagrams first
+        G.FULL_LADDER = BUCKET in JEE_FILL  # owner (iteration 104): 'aesthetic appealing' - the full kit / web ladder for JEE fill
         try:
             r = R.topup(ch, extra, PER_CARD, bucket=BUCKET)
         finally:
-            G.PLAN_FACTS, G.PLAN_TYPES, G.DEPTH_DG = {}, {}, {}
+            G.PLAN_FACTS, G.PLAN_TYPES, G.DEPTH_DG, G.FULL_LADDER = {}, {}, {}, False
         state["done"].append("topup"); _save(state)
         out = _post(ch, since, state)
         _save(None)
-        FP.coverage(ch, facts, f"n{live_n(ch)}", bucket=BUCKET, prefix=COVER_PREFIX)
+        aimed = {p.strip() for v in briefs.values() for br in v for p in br.split(" | ")}
+        FP.coverage(ch, facts, f"n{live_n(ch)}", bucket=BUCKET, prefix=_cover_prefix(), only=aimed if SUFFIX else None)
         b = {"briefs": sum(len(v) for v in briefs.values()), "plan_gate_dropped": r.get("plan_gate_dropped", 0),
              "drafted": r.get("added", 0), "draft_dropped": r.get("dropped", 0), "fact_dedup_retired": out["fact"],
              "added": live_n(ch) - n0, "coverage": FP.share(facts), "planned_figures": dict(figladder.LAST_MIX), "spent": round(_depth_usd() - usd_b, 4)}

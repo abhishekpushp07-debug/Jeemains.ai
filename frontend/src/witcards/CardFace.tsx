@@ -77,7 +77,7 @@ const FigureArt = memo(function FigureArt({ card, glyphs, fh, inner, hue }: { ca
  *  labels drawn by the app (AI images carry no text, REQ-1258). */
 function FigureImage({ fig, title, h, inner }: { fig: NonNullable<WitCard["figure"]>; title: string; h: number; inner: number }) {
   const { colors } = useTheme();
-  const credit = fig.kind === "ai" ? "AI figure" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  const credit = fig.kind === "ai" ? "Illustration: AI-generated for Wit Cards" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
   return <View testID="witcard-figure-image" style={[styles.plate, { width: inner, height: h }]}>
     <Image source={{ uri: fig.url }} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />
     {fig.kind === "ai" && fig.labels?.length ? <View testID="witcard-figure-labels" style={styles.labels}>

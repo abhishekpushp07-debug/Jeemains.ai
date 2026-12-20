@@ -1,0 +1,151 @@
+{
+"specs": {
+"Two parallel lines are represented as $y = mx + c_1$ and $y = mx + c_2$.": {
+"family": "line2d",
+"lines": [
+[
+0.5,
+1
+],
+[
+0.5,
+3
+]
+],
+"caption": "Parallel lines y = 0.5x + 1 and y = 0.5x + 3"
+},
+"The y-intercept $c$ is the distance where a line cuts the y-axis.": {
+"family": "line2d",
+"lines": [
+[
+1,
+3
+]
+],
+"point": [
+0,
+3
+],
+"caption": "Y-intercept c=3 where line y = x + 3 cuts y-axis"
+},
+"Example 7(i): Line with $\\tan \\theta = 1/2$, y-intercept $-3/2$ is $x - 2y - 3 = 0$.": {
+"family": "line2d",
+"lines": [
+[
+0.5,
+-1.5
+]
+],
+"caption": "Line with slope 1/2 and y-intercept -3/2"
+},
+"Line parallel to original, crossing y-axis at $y = -2$.": {
+"family": "line2d",
+"lines": [
+[
+1,
+1
+],
+[
+1,
+-2
+]
+],
+"caption": "Parallel line crossing y-axis at y = -2"
+},
+"Condition for parallel lines: Equal inclinations imply equal slopes.": {
+"family": "line2d",
+"lines": [
+[
+1,
+1
+],
+[
+1,
+-1
+]
+],
+"caption": "Parallel lines: Equal inclinations imply equal slopes"
+},
+"Slope of a line with $60^{\\circ}$ inclination is $\\sqrt{3}$.": {
+"family": "incline",
+"kind": "slope",
+"theta": 60,
+"caption": "Line with 60 degree inclination, slope = 1.732"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 19,
+"code_ok": 16,
+"judged_ok": 6,
+"ideas": 39,
+"template_coverage_after": 0.154
+},
+"why": {
+"Perpendicular from origin meets line at $(-2, 9)$.": "Incorrect footer text and line position relative to origin.",
+"Equation of line with midpoint $P(a, b)$ between coordinate axes: $x/a + y/b = 2$.": "Incorrect footer text and midpoint coordinates.",
+"Points $(3, 0), (-2, -2)$, and $(8, 2)$ are collinear.": "Incorrect footer text and plotted point positions."
+},
+"figplan": {
+"Distance $d$ from point $P(x_1, y_1)$ to line $L: Ax + By + C = 0$.": "concept",
+"Line $L$ intersects the x-axis at point $Q(-C/A, 0)$.": "concept",
+"Line $L$ intersects the y-axis at point $R(0, -C/B)$.": "line2d",
+"Distance formula: $d = |Ax_1 + By_1 + C| / \\sqrt{A^2 + B^2}$.": "concept",
+"Two parallel lines are represented as $y = mx + c_1$ and $y = mx + c_2$.": "line2d",
+"Example 9: Distance of $(3, -5)$ from $3x - 4y - 26 = 0$ is $3/5$.": "concept",
+"Example 10: Distance between parallel lines $3x-4y+7=0$ and $3x-4y+5=0$ is $2/5$.": "line2d",
+"Point of intersection for $2x + y - 3 = 0$ and $3x - y - 2 = 0$ is $(1, 1)$.": "line2d",
+"Distance from $P(4, 1)$ to $4x-y=0$ measured along a $135^{\\circ}$ line.": "incline",
+"Example 13: Image of $(1, 2)$ in line $x - 3y + 4 = 0$ is $(6/5, 7/5)$.": "line2d",
+"The mirror line is the perpendicular bisector of the point-image segment.": "concept",
+"Fig 9.17: Point $P(1, 2)$ and its image $Q(h, k)$ across $x - 3y + 4 = 0$.": "concept",
+"Equation of line parallel to $Ax+By+C=0$ through $(x_1, y_1)$ is $A(x-x_1)+B(y-y_1)=0$.": "line2d",
+"Area of triangle formed by lines $y=m_1x+c_1$, $y=m_2x+c_2$, and $y=m_3x+c_3$.": "detarea",
+"Line $y = mx + c$ meets the y-axis ($x=0$) at point $(0, c)$.": "concept",
+"Triangle vertices on x=0 are $(0, c_1)$ and $(0, c_2)$.": "line2d",
+"Third vertex $R$ is $((c_2-c_1)/(m_1-m_2), (m_1c_2-m_2c_1)/(m_1-m_2))$.": "concept",
+"Locus of points equidistant from $3x - 2y = 5$ and $3x + 2y = 5$ is a line.": "concept",
+"Perpendicular distance $d = |Ax_1 + By_1 + C| / \\sqrt{A^2 + B^2}$ for point $(x_1, y_1)$.": "line2d",
+"Every line in a plane contains an infinite number of points.": "concept",
+"Horizontal line at distance $a$ from x-axis has equation $y = a$ or $y = -a$.": "line2d",
+"Vertical line at distance $b$ from y-axis has equation $x = b$ or $x = -b$.": "concept",
+"Lines parallel to axes through $(-2, 3)$ are $y = 3$ and $x = -2$.": "line2d",
+"Line through $(-2, 3)$ with slope $-4$ is $4x + y + 5 = 0$.": "concept",
+"Two-point form involves fixed points $P_1, P_2$ and arbitrary point $P$.": "concept",
+"Example 6: Equation of line through $(1, -1)$ and $(3, 5)$ is $-3x + y + 4 = 0$.": "line2d",
+"The y-intercept $c$ is the distance where a line cuts the y-axis.": "line2d",
+"Equation for line $L$ with slope $m$ and y-intercept $c$: $y = mx + c$.": "line2d",
+"Example 7(i): Line with $\\tan \\theta = 1/2$, y-intercept $-3/2$ is $x - 2y - 3 = 0$.": "line2d",
+"Example 7(ii): Line with $\\tan \\theta = 1/2$, x-intercept $4$ is $x - 2y - 4 = 0$.": "line2d",
+"Intercept form: Line $L$ making x-intercept $a$ and y-intercept $b$.": "line2d",
+"Example 8: Line with x-intercept $-3$ and y-intercept $2$ is $2x - 3y + 6 = 0$.": "line2d",
+"Exercise 9.2 Q8: Vertices $P(2, 1), Q(-2, 3)$, and $R(4, 5)$ form triangle $PQR$.": "concept",
+"Line through $(0, 2)$ making angle $120^{\\circ}$ ($2\\pi/3$) with x-axis.": "concept",
+"Line parallel to original, crossing y-axis at $y = -2$.": "line2d",
+"Perpendicular from origin meets line at $(-2, 9)$.": "concept",
+"Copper rod length $L$ is a linear function of temperature $C$.": "concept",
+"Experiment data: $L = 124.942$ when $C = 20$.": "concept",
+"Experiment data: $L = 125.134$ when $C = 110$.": "concept",
+"Linear relationship $L = f(C)$ is modeled using the two-point form.": "concept",
+"Milk store: Sales of 980 litres at Rs 14/litre.": "concept",
+"Milk store: Sales of 1220 litres at Rs 16/litre.": "graph",
+"Assume demand for milk is a linear function of selling price.": "concept",
+"Calculated demand at Rs 17/litre using milk price-quantity linearity.": "concept",
+"Equation of line with midpoint $P(a, b)$ between coordinate axes: $x/a + y/b = 2$.": "concept",
+"Points $(3, 0), (-2, -2)$, and $(8, 2)$ are collinear.": "concept",
+"René Descartes: Famous French philosopher and mathematician of analytical geometry.": "photo:René Descartes",
+"René Descartes' lifespan was from 1596 to 1650.": "photo:René Descartes",
+"Fig 9.1: Location of points $(6, -4)$ and $(3, 0)$ in XY-plane.": "concept",
+"Position of $(6, -4)$ is 6 units along positive x-axis from y-axis.": "concept",
+"Position of $(6, -4)$ is 4 units along negative y-axis from x-axis.": "line2d",
+"Position of $(3, 0)$ is 3 units along positive x-axis from y-axis.": "line2d",
+"Internal division of $A(1, -3), B(-3, 9)$ in ratio 1:3 gives $(0, 0)$.": "concept",
+"A straight line is the simplest geometric figure.": "concept",
+"Condition for parallel lines: Equal inclinations imply equal slopes.": "line2d",
+"Condition for perpendicular lines: Slopes are negative reciprocals ($m_1 m_2 = -1$).": "concept",
+"Slope of line through $(3, -2)$ and $(-1, 4)$ equals $-3/2$.": "concept",
+"Slope of line through $(3, -2)$ and $(7, -2)$ equals $0$.": "line2d",
+"Slope of line through $(3, -2)$ and $(3, 4)$ is not defined.": "line2d",
+"Slope of a line with $60^{\\circ}$ inclination is $\\sqrt{3}$.": "incline"
+}
+}

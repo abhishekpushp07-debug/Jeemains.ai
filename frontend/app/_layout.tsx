@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AccountProvider } from "@/src/account/AccountProvider";
 import { InviteHost } from "@/src/account/invite/Invite";
 import { Backdrop } from "@/src/background/Backdrop";
+import { BootSplash } from "@/src/boot/BootSplash";
 import { MarksProvider } from "@/src/witcards/data";
 import { MotionProvider } from "@/src/motion/MotionProvider";
 import { NoteProvider } from "@/src/note/Note";
@@ -82,6 +83,8 @@ function ThemedRoot() {
         <InviteHost />
       </NoteProvider>
       </ThemeProvider>
+      {/* Phase 73a: the splash hand-off, on top of everything; it takes no touches */}
+      <BootSplash />
     </View>
   );
 }

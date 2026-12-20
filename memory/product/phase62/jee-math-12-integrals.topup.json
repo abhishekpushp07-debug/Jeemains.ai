@@ -1,0 +1,585 @@
+{
+ "plan": {
+  "s09": [
+   "Value of ∫ (x⁴ - x)^(1/4) / x⁵ dx is (4/15)(1 - x⁻³)^(5/4) + C",
+   "∫_{-1}¹ x¹⁷ cos⁴ x dx equals 0 because the integrand is an odd function",
+   "Integral ∫₀¹ sin⁻¹ x dx evaluated using parts is π/2 - 1",
+   "If f(a + b - x) = f(x), then ∫ₐᵇ x f(x) dx = [(a + b)/2] ∫ₐᵇ f(x) dx",
+   "The integral of the constant 1, ∫ dx, equals x + C",
+   "The integral of the reciprocal function, ∫ 1/x dx, equals log |x| + C",
+   "Partial fraction form for (x-a)^2(x-b): includes both linear and squared terms of (x-a)"
+  ],
+  "s08": [
+   "For ∫ x √(x + 2) dx, the substitution x + 2 = t^2 simplifies the radical",
+   "Evaluate ∫_{-1}¹ 1 / (x^2 + 2x + 5) dx by transforming to 1 / (u^2 + a^2) form"
+  ],
+  "s07": [
+   "The definite integral of 1/(1+x^2) from 1 to sqrt(3) equals pi/12"
+  ],
+  "s05": [
+   "Integral ∫ x² e^(x³) dx is solved by substitution t = x³, yielding (1/3) e^(x³) + C",
+   "In Example 23, the quadratic x^2 + 2x + 5 is rewritten as (x + 1)^2 + 2^2",
+   "Example 23 answer: (1/2)(x+1)√(x^2+2x+5) + 2 log|x+1 + √(x^2+2x+5)| + C",
+   "Exercise 1: Integrate √(4 - x^2) using the standard formula for √(a^2 - x^2)",
+   "Exercise 10: Integral of √(1 + x^2) dx is (x/2)√(1+x^2) + (1/2)log|x + √(1+x^2)| + C"
+  ],
+  "s04": [
+   "Exercise 11: Decompose 5x / [(x + 1)(x - 2)(x + 2)] into three partial fractions",
+   "Exercise 15: Factor x^4 - 1 into (x-1)(x+1)(x^2+1) for partial fraction decomposition",
+   "Exercise 20: Integrate 1 / [x(x^4 – 1)] using substitution t = x^4",
+   "Topic: Integration of rational functions by partial fractions (NCERT page 259)"
+  ],
+  "s03": [
+   "Integral of 1/sqrt(a^2 - x^2) dx equals sin^-1 (x/a) + C",
+   "Prove ∫ 1/(x^2 - a^2) by decomposing into (1/2a) [1/(x - a) - 1/(x + a)]"
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s09",
+   "ideas": 7,
+   "cards": 5
+  },
+  {
+   "sub": "s08",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s07",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s05",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 2
+  }
+ ],
+ "dropped": [
+  {
+   "title": "King's Property of Integrals: ∫ₐᵇ x f(x) dx",
+   "why": [
+    "core 136 words",
+    "core 136 words (90-120)"
+   ]
+  },
+  {
+   "title": "Integral of the Reciprocal Function: ∫ (1/x) dx = log |x| + C",
+   "why": [
+    "title > 60 chars"
+   ]
+  },
+  {
+   "title": "Integral of [(x⁴ - x)¹/⁴ / x⁵] dx by substitution",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.10 covers definite integral properties, not indefinite substitution."
+   ]
+  },
+  {
+   "title": "Integration of Inverse Trig Functions: ∫ sin⁻¹ x dx",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.10 covers definite integral properties, not integration by parts."
+   ]
+  },
+  {
+   "title": "Integral of a Constant: ∫ 1 dx = x + C",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.10 is for definite integral properties, not basic integration."
+   ]
+  },
+  {
+   "title": "Partial Fractions for Repeated Linear Factors",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.10 is for definite integral properties, not partial fractions."
+   ]
+  },
+  {
+   "title": "Integration by Substitution: Integral of x² e^(x³)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.6 is Integration by Parts, not substitution."
+   ]
+  },
+  {
+   "title": "Completing the Square for Quadratic Integrals",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.6 is Integration by Parts, not completing the square."
+   ]
+  },
+  {
+   "title": "Integral of √(x² + a²) via Integration by Parts",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.6 is Integration by Parts; this formula is in 7.7."
+   ]
+  },
+  {
+   "title": "Integral of √(a² - x²): Area of Circular Sectors",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section: 7.6 is Integration by Parts; this formula is in 7.7."
+   ]
+  },
+  {
+   "title": "The Standard Integral ∫√(1 + x²) dx",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: the integral of sqrt(x^2+a^2) is categorized under NCERT section 7.7, not 7.6."
+   ]
+  },
+  {
+   "title": "Partial Fraction: Simple and Repeated Linear Factors",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: formula LHS denominator lacks square on (x-2) to match RHS repeated factor term D/(x-2)^2."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 0.25 ('(x**4-x)**(0.25)/x**5') - not in the card's text",
+  "figure shows 3 ('x**3') - not in the card's text",
+  "figure shows 3 ('Integral of odd function x^3 f') - not in the card's text",
+  "core 136 words",
+  "core 136 words (90-120)",
+  "title > 60 chars"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 19,
+  "agreed": 9,
+  "disputed": 10,
+  "card_wrong": 2,
+  "verifier_wrong": 8,
+  "changed": 0,
+  "dropped": 10,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Integral of [(x⁴ - x)¹/⁴ / x⁵] dx by substitution",
+    "issues": [
+     "fact: section 7.10 covers definite integral properties, not indefinite substitution integrals."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Core and example are correct, but the NCERT reference is wrong: section 7.10 covers definite integral properties, not this substitution.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.10 covers definite integral properties, not indefinite substitution."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Integration of Inverse Trig Functions: ∫ sin⁻¹ x dx",
+    "issues": [
+     "fact: section 7.10 covers properties (P0-P7), while this integral uses standard evaluation methods."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The NCERT section cited is for definite integral properties, not integration by parts.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.10 covers definite integral properties, not integration by parts."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Integral of a Constant: ∫ 1 dx = x + C",
+    "issues": [
+     "fact: section 7.10 covers definite integral properties, not basic fundamental theorem evaluations."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The NCERT section cited is for definite integral properties, not basic integration of a constant.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.10 is for definite integral properties, not basic integration."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Partial Fractions for Repeated Linear Factors",
+    "issues": [
+     "fact: section 7.10 is for definite integral properties; partial fractions are in section 7.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; partial fractions belong to section 7.5, not 7.10 (definite integral properties).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.10 is for definite integral properties, not partial fractions."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Integration by Substitution: Integral of x² e^(x³)",
+    "issues": [
+     "fact: Substitution (t=x³) belongs to NCERT section 7.3, not 7.6 (Integration by Parts)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; substitution is section 7.3, not 7.6 (Integration by Parts).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.6 is Integration by Parts, not substitution."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Completing the Square for Quadratic Integrals",
+    "issues": [
+     "fact: Completing the square belongs to NCERT section 7.4, not 7.6 (Integration by Parts)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; completing the square is not in 7.6 (Integration by Parts) and fits under 7.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.6 is Integration by Parts, not completing the square."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Integral of √(x² + a²) via Integration by Parts",
+    "issues": [
+     "fact: The integral of √(x²+a²) belongs to NCERT section 7.7, not 7.6 (Integration by Parts)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; formula and example are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.6 is Integration by Parts; this formula is in 7.7."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Integral of √(a² - x²): Area of Circular Sectors",
+    "issues": [
+     "fact: The integral of √(a²-x²) belongs to NCERT section 7.7, not 7.6 (Integration by Parts)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; formula and example are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section: 7.6 is Integration by Parts; this formula is in 7.7."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Standard Integral ∫√(1 + x²) dx",
+    "issues": [
+     "fact: section 7.6 is wrong; this integral type belongs to section 7.7.",
+     "numeric: triangle area in check is 0.707, not 0.5."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section wrong and the sanity-check value 0.5 should be 0.707.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: the integral of sqrt(x^2+a^2) is categorized under NCERT section 7.7, not 7.6."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Partial Fraction: Repeated and Simple Linear Factors",
+    "issues": [
+     "self-contradiction: title mentions repeated factors but formula and example only use distinct linear factors."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Title and core claim repeated-factor handling, but the formula and example use only distinct linear factors; the example is numerically correct.",
+    "changed": [
+     "formula",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: formula LHS denominator lacks square on (x-2) to match RHS repeated factor term D/(x-2)^2."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Evaluating ∫ x √(x + 2) dx via Quadratic Substitution",
+  "Definite Integrals of Form 1 / (ax² + bx + c)",
+  "Fundamental Theorem: Definite Integral of 1/(1+x²)",
+  "Factoring Higher Order Denominators: x⁴ - 1",
+  "Proving ∫ 1/(x² - a²) dx via Partial Fractions"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Definite Integral of an Odd Function: ∫₋ₐ^a f(x) dx = 0",
+   "key": "kit/06253c4e1fb1dbc7.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly explaining odd function definite integral properties.",
+   "round": 1
+  },
+  {
+   "title": "Integration of 1/[x(xⁿ - 1)] by Substitution",
+   "key": "kit/e89184de759bb50e.webp",
+   "pass": true,
+   "why": "Clear text flow correctly representing the integration formula and substitution method.",
+   "round": 1
+  },
+  {
+   "title": "Decomposition of Improper Rational Functions",
+   "key": "kit/2cbe30d5028e724c.webp",
+   "pass": false,
+   "why": "Diagram shows a vector parallelogram instead of algebraic long division and partial fractions.",
+   "round": 1
+  },
+  {
+   "title": "Integral of 1/√(a² - x²) dx = sin⁻¹(x/a) + C",
+   "key": "kit/717fcbd0eb864801.webp",
+   "pass": true,
+   "why": "The diagram correctly illustrates the inverse sine function, domain, and specific evaluation from the card.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 4,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 4
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 4,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-math12-i-v3-196",
+    "reasons": [
+     "duplicate of existing card wc-math12-i-v3-175"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-i-v3-195",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s09",
+   "title": "Definite Integral of an Odd Function: ∫₋ₐ^a f(x) dx = 0",
+   "gist": "If a function satisfies f(-x) = -f(x), its integral over a symmetric interval [-a, a] is zero.",
+   "core": "Property P7 states that the integral of a function from -a to a vanishes if the function is odd. A function is odd if f(-x) = -f(x) for all x in its domain. Geometrically, the area to the left of the y-axis is the negative of the area to the right, so they cancel exactly. In the case of x¹⁷ cos⁴ x, x¹⁷ is odd and cos⁴ x is even, making their product odd. This property greatly simplifies JEE problems involving complex trigonometric or polynomial integrands over symmetric limits. The property requires the limits to be exactly symmetric about zero.",
+   "example": "Evaluate I = ∫₋₁¹ x¹⁷ cos⁴ x dx. Let f(x) = x¹⁷ cos⁴ x. f(-x) = (-x)¹⁷ cos⁴(-x) = -x¹⁷ cos⁴ x = -f(x). Since f is odd and limits are [-1, 1], I = 0. Check: Area from -1 to 0 is the negative of area from 0 to 1.",
+   "shortcut": "Always check for odd symmetry when limits are -a and a; it often reduces a hard integral to zero immediately.",
+   "insight": "Odd functions have rotational symmetry about the origin; the signed areas on opposite sides of the origin are equal in magnitude but opposite in sign.",
+   "trap": "Concluding the integral is zero for even functions (cos x, x²), or applying the odd-function rule when limits are not exactly -a to a.",
+   "ncert": "NCERT Mathematics XII, 7.10 Some Properties of Definite Integrals",
+   "figure": {
+    "key": "kit/06253c4e1fb1dbc7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Definite Integral of an Odd Function: ∫₋ₐᵃ f(x) dx = 0",
+      "A function is odd if f(-x) = -f(x) for all x in its domain"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-i-v3-196",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s04",
+   "title": "Integration of 1/[x(xⁿ - 1)] by Substitution",
+   "gist": "Use substitution u = xⁿ to transform non-obvious rational functions into standard partial fraction forms.",
+   "core": "To integrate 1/[x(x⁴-1)], a direct partial fraction decomposition is tedious. Instead, multiply the numerator and denominator by x³ to get x³/[x⁴(x⁴-1)]. Let t = x⁴, then dt = 4x³ dx. The integral becomes (1/4) ∫ dt/[t(t-1)]. This is now a simple proper rational function that can be decomposed into A/t + B/(t-1). Solving gives A = -1 and B = 1. Integrating yields (1/4)[ln|t-1| - ln|t|] + C. Finally, substitute t = x⁴ back to get the answer in terms of x. This strategy works for any integrand of the form 1/[x(xⁿ+k)].",
+   "formula": "∫ \\frac{dx}{x(x^n-1)} = \\frac{1}{n} \\ln|\\frac{x^n-1}{x^n}| + C",
+   "example": "Integrate 1/[x(x^4-1)]. Let t = x^4, dt = 4x^3 dx. The integral is 1/4 ∫ dt/[t(t-1)]. Decompose: 1/[t(t-1)] = 1/(t-1) - 1/t. Integration gives 1/4 [ln|t-1| - ln|t|] = 1/4 ln|(x^4-1)/x^4| + C. Check: d/dx of 1/4 ln|1 - x⁻⁴| = 1/4 * [1/(1-x⁻⁴)] * (4x⁻⁵) = 1/[x^5(1-1/x^4)] = 1/[x(x^4-1)].",
+   "shortcut": "For ∫ dx/[x(xⁿ+1)], the result is always (1/n) ln|xⁿ/(xⁿ+1)| + C.",
+   "insight": "Substitution 'prepares' the integrand by creating a derivative in the numerator that matches the new variable in the denominator.",
+   "trap": "Forgetting the (1/n) factor from the dt = nxⁿ⁻¹ dx step when using substitution.",
+   "ncert": "NCERT Mathematics XII, 7.5 Integration by Partial Fractions",
+   "figure": {
+    "key": "kit/e89184de759bb50e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Integration of 1/[x(xⁿ - 1)] by Substitution",
+      "∫ dx/x(xⁿ-1) = 1/n ln|(xⁿ-1)/xⁿ| + C"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-i-v3-197",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s04",
+   "title": "Decomposition of Improper Rational Functions",
+   "gist": "Perform long division when the numerator's degree is greater than or equal to the denominator's degree before integrating.",
+   "core": "A rational function P(x)/Q(x) is improper if degree(P) ≥ degree(Q). To integrate, we must first divide P(x) by Q(x) to write the expression as T(x) + R(x)/Q(x), where T(x) is a polynomial and R(x)/Q(x) is a proper rational function. T(x) is integrated using the power rule, while R(x)/Q(x) is integrated via partial fractions. For example, if both are quadratic, the result of division will be a constant plus a proper fraction. Failure to divide results in incorrect partial fraction equations that cannot be solved for constants. This step is mandatory before checking for factors in the denominator.",
+   "formula": "\\frac{P(x)}{Q(x)} = T(x) + \\frac{R(x)}{Q(x)}",
+   "example": "Integrate (x²+1)/(x²-5x+6). Degree is same (2), so divide. (x²+1) = 1(x²-5x+6) + (5x-5). Result: 1 + (5x-5)/[(x-2)(x-3)]. Partial fractions: (5x-5)/[(x-2)(x-3)] = -5/(x-2) + 10/(x-3). Integral = x - 5 ln|x-2| + 10 ln|x-3| + C. Check: x=0 gives 1/6 in original; in answer, -5 ln|-2| + 10 ln|-3| matches constant behavior.",
+   "shortcut": "If degrees are equal, the polynomial part T(x) is simply the ratio of the leading coefficients.",
+   "insight": "Long division is like converting an improper fraction (like 7/3) into a mixed number (2 + 1/3) to make it easier to handle.",
+   "trap": "Applying partial fractions directly to (x²+1)/(x²-5x+6) without dividing; you will get A+B=1 and -3A-2B=0 which ignores the constant term.",
+   "ncert": "NCERT Mathematics XII, 7.5 Integration by Partial Fractions",
+   "figure": {
+    "key": "kit/1e70102ff04f35dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Decomposition of Improper Rational Functions",
+      "P(x)/Q(x) = T(x) + R(x)/Q(x)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-i-v3-198",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s03",
+   "title": "Integral of 1/√(a² - x²) dx = sin⁻¹(x/a) + C",
+   "gist": "The integral of the reciprocal of √(a² - x²) is the inverse sine function of (x/a), resulting from a trigonometric substitution that simplifies the square root.",
+   "core": "This standard integral is derived by substituting x = a sinθ. Differentiating gives dx = a cosθ dθ. Substituting these into the integrand yields (a cosθ dθ) / √(a² - a² sin²θ). Using the identity cos²θ = 1 - sin²θ, the denominator simplifies to a cosθ. The terms cancel, leaving the integral of 1 dθ, which is θ + C. Since x/a = sinθ, θ equals sin⁻¹(x/a). This formula applies specifically when the constant a² is positive and the variable x² is subtracted from it. If the signs are flipped, the result becomes a logarithmic function. The domain of the integrand is restricted to |x| < a to ensure a real square root denominator.",
+   "formula": "\\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\sin^{-1}(\\frac{x}{a}) + C",
+   "example": "Evaluate ∫ 1/√(9 - x²) dx. Here a² = 9, so a = 3. Applying the formula directly: ∫ 1/√(3² - x²) dx = sin⁻¹(x/3) + C. If x = 1.5, the value is sin⁻¹(0.5) + C = π/6 + C. Check: d/dx[sin⁻¹(x/3)] = [1/√(1 - (x/3)²)] * (1/3) = 1/√(9 - x²).",
+   "shortcut": "Always check that the coefficient of x² is 1 before identifying 'a'. If it is kx², factor out k first.",
+   "insight": "The square root of a difference of squares is geometrically the side of a right triangle; the substitution x = a sinθ maps the algebraic problem to a circular geometry.",
+   "trap": "Confusing this with the 1/(a² + x²) form and adding a '1/a' prefix. There is no 1/a outside the sin⁻¹ for this square root form.",
+   "ncert": "NCERT Mathematics XII, 7.4 Integrals of Some Particular Functions",
+   "figure": {
+    "key": "kit/77eeb37404ec2da8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Integral of 1/√(a² - x²) dx = sin⁻¹(x/a) + C",
+      "∫ dx/(√(a²-x²)) = sin⁻¹(x/a) + C"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-i-v3-195": {
+   "family": "flow",
+   "steps": [
+    "Definite Integral of an Odd Function: ∫₋ₐᵃ f(x) dx = 0",
+    "A function is odd if f(-x) = -f(x) for all x in its domain"
+   ]
+  },
+  "wc-math12-i-v3-196": {
+   "family": "flow",
+   "steps": [
+    "Integration of 1/[x(xⁿ - 1)] by Substitution",
+    "∫ dx/x(xⁿ-1) = 1/n ln|(xⁿ-1)/xⁿ| + C"
+   ]
+  },
+  "wc-math12-i-v3-197": {
+   "family": "flow",
+   "steps": [
+    "Decomposition of Improper Rational Functions",
+    "P(x)/Q(x) = T(x) + R(x)/Q(x)"
+   ]
+  },
+  "wc-math12-i-v3-198": {
+   "family": "flow",
+   "steps": [
+    "Integral of 1/√(a² - x²) dx = sin⁻¹(x/a) + C",
+    "∫ dx/(√(a²-x²)) = sin⁻¹(x/a) + C"
+   ]
+  }
+ }
+}

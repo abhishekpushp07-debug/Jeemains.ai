@@ -1,0 +1,146 @@
+{
+"specs": {
+"Reaction: SiO2 + 2NaOH → Na2SiO3 + H2O, showing silica's reactivity with alkalies.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[OH-].[Na+]"
+],
+"products": [
+"O=[Si]([O-])[O-].[Na+].[Na+]",
+"O"
+],
+"conditions": "alkali",
+"arrows": [],
+"caption": "Reaction of silica with aqueous sodium hydroxide"
+},
+"The structure of graphite consists of planar hexagonal rings arranged in layers.": {
+"family": "skeletal",
+"smiles": "c1cc2ccc3ccc4ccc1c2c43",
+"name": "graphite fragment"
+},
+"Heating orthoboric acid above 370 K leads to the formation of metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"O=BO",
+"O"
+],
+"conditions": "> 370 K",
+"arrows": [],
+"caption": "Thermal dehydration of orthoboric acid"
+},
+"Borazine (B3N3H6) is known as 'inorganic benzene' due to its structural similarity to benzene.": {
+"family": "skeletal",
+"smiles": "B1NBNBN1",
+"name": "borazine"
+},
+"Amorphous boron reacts with oxygen on heating to form boric anhydride (B2O3).": {
+"family": "scheme",
+"reactants": [
+"[B]",
+"O=O"
+],
+"products": [
+"O=BOB=O"
+],
+"conditions": "heat",
+"arrows": [],
+"caption": "Oxidation of boron to form boric anhydride"
+},
+"Group 13 trichlorides hydrolyse in water to form tetrahedral [M(OH)4]- species.": {
+"family": "vsepr",
+"bp": 4,
+"lp": 0,
+"A": "Al",
+"X": "OH",
+"formula": "[Al(OH)4]-"
+},
+"In acidified water, aluminium chloride forms the octahedral complex ion [Al(H2O)6]3+.": {
+"family": "vsepr",
+"bp": 6,
+"lp": 0,
+"A": "Al",
+"X": "H2O",
+"formula": "[Al(H2O)6]3+"
+}
+},
+"report": {
+"template_planned": 27,
+"spec_written": 21,
+"code_ok": 13,
+"judged_ok": 7,
+"ideas": 47,
+"template_coverage_after": 0.149
+},
+"why": {
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O, demonstrating silica's solubility in hydrofluoric acid.": "Incorrect stoichiometry and products for HF reaction with silica",
+"Silica reacts with hydrogen fluoride to produce the gaseous compound silicon tetrafluoride.": "Incorrect stoichiometry for silicon tetrafluoride formation",
+"Hydrolysis of borax in water produces an alkaline solution containing orthoboric acid.": "Incorrect hydrolysis products of borax stoichiometry",
+"Group 13 elements react with halogens to form trihalides: 2E(s) + 3X2(g) → 2EX3(s).": "Equation is unbalanced, stoichiometry 2:3 not shown."
+},
+"figplan": {
+"Silicon dioxide reacts with aqueous sodium hydroxide to form sodium silicate and water.": "scheme",
+"Silicon dioxide reacts with hydrofluoric acid to produce silicon tetrafluoride and water.": "scheme",
+"Complete combustion of methane in excess oxygen yields carbon dioxide and water vapor.": "scheme",
+"Laboratory preparation of carbon dioxide involves reacting calcium carbonate with dilute hydrochloric acid.": "apparatus",
+"Reaction: SiO2 + 2NaOH → Na2SiO3 + H2O, showing silica's reactivity with alkalies.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O, demonstrating silica's solubility in hydrofluoric acid.": "concept",
+"Silica reacts with hydrogen fluoride to produce the gaseous compound silicon tetrafluoride.": "concept",
+"Reaction of methyl chloride with silicon produces a mixture of methylchlorosilanes like Me2SiCl2.": "scheme",
+"The structure of graphite consists of planar hexagonal rings arranged in layers.": "skeletal",
+"Delocalised electrons in C60 molecular orbitals provide the Buckminsterfullerene molecule with aromatic character.": "concept",
+"Diamond weight is measured in carats, where one carat is equal to 200 mg.": "photo:diamond",
+"Hydrolysis of borax in water produces an alkaline solution containing orthoboric acid.": "concept",
+"Boric acid acts as a Lewis acid by accepting a hydroxyl ion from water.": "scheme",
+"Heating orthoboric acid above 370 K leads to the formation of metaboric acid (HBO2).": "scheme",
+"Diborane is prepared by the reaction of boron trifluoride with LiAlH4 in diethyl ether.": "concept",
+"Laboratory preparation of diborane involves the oxidation of sodium borohydride with iodine.": "concept",
+"Industrial production of diborane involves reacting boron trifluoride with sodium hydride at 450 K.": "concept",
+"Diborane reacts with trimethylamine (NMe3) to form the cleavage adduct BH3·NMe3.": "concept",
+"Heating the ammonia-diborane adduct results in the formation of cyclic borazine (B3N3H6).": "concept",
+"Borazine (B3N3H6) is known as 'inorganic benzene' due to its structural similarity to benzene.": "skeletal",
+"Metal borohydrides like LiBH4 are prepared by reacting metal hydrides with diborane.": "concept",
+"Orthoboric acid is commonly used in medical applications as a mild antiseptic.": "photo:antiseptic bottle",
+"Aluminium is a silvery-white metal noted for high tensile strength and electrical conductivity.": "photo:aluminium metal",
+"Aluminium forms useful alloys with elements including copper, manganese, magnesium, silicon, and zinc.": "concept",
+"Aluminium chloride dimerises through halogen bridging to form the Al2Cl6 molecule.": "concept",
+"Gallium has an unusually low melting point of 303 K.": "ptrend",
+"Gallium’s high boiling point (2676 K) makes it suitable for measuring high temperatures.": "photo:high temperature thermometer",
+"The density of Group 13 elements increases steadily down the group to thallium.": "concept",
+"The inert pair effect restricts ns electrons in heavy elements from participating in bonding.": "concept",
+"Stability of the +1 oxidation state in Group 13 increases: Al < Ga < In < Tl.": "grouptrend",
+"In thallium, the +1 oxidation state is more stable and predominant than +3.": "concept",
+"Thallium in the +3 oxidation state acts as a highly oxidising agent.": "concept",
+"The Tl+ ion is more stable in aqueous solution than the Tl3+ ion.": "concept",
+"Electronegativity values: B(2.0), Al(1.5), Ga(1.6), In(1.7), and Tl(1.8).": "concept",
+"Density (g/cm³): B(2.35), Al(2.70), Ga(5.90), In(7.31), and Tl(11.85).": "concept",
+"Boiling points (K): B(3923), Al(2740), Ga(2676), In(2353), and Tl(1730).": "concept",
+"Ionic radii of M3+ ions (pm): Al(53.5), Ga(62.0), In(80.0), and Tl(88.5).": "concept",
+"The standard electrode potential (E°) for the Al3+/Al couple is -1.66 V.": "concept",
+"The standard electrode potential (E°) for the Tl3+/Tl couple is +1.26 V.": "ptrend",
+"Indium is more electropositive than thallium.": "concept",
+"Boron is chemically unreactive when in its crystalline allotropic form.": "photo:boron crystal",
+"Amorphous boron reacts with oxygen on heating to form boric anhydride (B2O3).": "scheme",
+"Group 13 elements react with oxygen to form trioxides: 2E(s) + 3O2(g) → 2E2O3(s).": "concept",
+"Group 13 elements react with dinitrogen at high temperatures to form nitrides (EN).": "scheme",
+"Boron shows resistance to reaction with acids and alkalies at moderate temperatures.": "concept",
+"Aluminium reacts with hydrochloric acid to liberate dihydrogen gas and Al3+ ions.": "concept",
+"Concentrated nitric acid renders aluminium passive by forming a protective surface oxide layer.": "concept",
+"Aluminium reacts with aqueous alkali to produce dihydrogen gas.": "concept",
+"Aluminium reacts with aqueous sodium hydroxide to form sodium tetrahydroxoaluminate(III).": "concept",
+"The formula for the sodium tetrahydroxoaluminate(III) complex is Na+[Al(OH)4]-.": "skeletal",
+"Group 13 trichlorides hydrolyse in water to form tetrahedral [M(OH)4]- species.": "vsepr",
+"In acidified water, aluminium chloride forms the octahedral complex ion [Al(H2O)6]3+.": "vsepr",
+"The hybridization of the aluminium atom in the [Al(H2O)6]3+ ion is sp3d2.": "concept",
+"Standard electrode potential E° for Al3+/Al is –1.66 V.": "ptrend",
+"Standard electrode potential E° for Tl3+/Tl is +1.26 V.": "ptrend",
+"Thallium does not form the triiodide TlI3 due to its low stability.": "concept",
+"Group 13 elements react with halogens to form trihalides: 2E(s) + 3X2(g) → 2EX3(s).": "concept",
+"Anhydrous AlCl3 partially hydrolyses in moist air, releasing white fumes of HCl.": "photo:fuming AlCl3",
+"Chlorine is a greenish-yellow gas possessing a pungent and suffocating odour.": "photo:chlorine gas",
+"Chlorine gas is significantly heavier than air, by a factor of 2 to 5.": "concept"
+}
+}

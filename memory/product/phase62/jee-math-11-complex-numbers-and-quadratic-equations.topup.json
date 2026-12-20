@@ -1,0 +1,260 @@
+{
+ "plan": {
+  "s05": [
+   "Fig 4.1 represents complex numbers like 2+4i and -2+3i as unique points A and B."
+  ],
+  "s04": [
+   "The modulus of 3 + i is calculated as |z| = √(3² + 1²) = √10.",
+   "Simplifying (5 + √2i) / (1 - √2i) by multiplying by the conjugate yields 1 + 2√2i.",
+   "Complex numbers correspond to ordered pairs (x, y) represented geometrically in the XY-plane (Fig 4.1)."
+  ],
+  "s03": [
+   "The negative power i⁻⁴ evaluates to 1, and (z₁ + z₂)² equals z₁² + 2z₁z₂ + z₂².",
+   "The identity for the square of a difference is (z₁ - z₂)² = z₁² - 2z₁z₂ + z₂².",
+   "The binomial expansion for cubes is (z₁ + z₂)³ = z₁³ + 3z₁²z₂ + 3z₁z₂² + z₂³."
+  ],
+  "s02": [
+   "Equating real parts in 4x + i(3x - y) = 3 - 6i gives 4x = 3, so x = 3/4."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Complex Algebra: i⁻⁴ = 1 and (z₁ + z₂)² = z₁² + 2z₁z₂ + z₂²",
+   "why": [
+    "gist 161 chars"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "gist 161 chars"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 6,
+  "agreed": 6,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [
+  "The Argand Plane: Visualizing Complex Numbers",
+  "Modulus and Conjugate of a Complex Number",
+  "Equality of Complex Numbers: z₁ = z₂"
+ ],
+ "retagged": [
+  [
+   "Geometric Representation in the Argand Plane",
+   "4.4",
+   "4.5"
+  ]
+ ],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Division of Complex Numbers by Conjugation",
+   "key": "kit/7391f82e9e7261b7.webp",
+   "pass": false,
+   "why": "Incomplete text box flow, cuts off mid-sentence.",
+   "round": 1
+  },
+  {
+   "title": "Geometric Representation in the Argand Plane",
+   "key": "kit/adec5bd5f61f3b20.webp",
+   "pass": false,
+   "why": "The text-box flow is too generic and cuts off card details and worked example.",
+   "round": 1
+  },
+  {
+   "title": "The identity for the square of a difference: (z₁ - z₂)²",
+   "key": "kit/b09474a34f533132.webp",
+   "pass": false,
+   "why": "Diagram shows modulus and argument, missing the square of difference identity formula and vectors z1, z2.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 3,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 3
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 3,
+ "import": {
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-cnaqe-v3-085",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "Division of Complex Numbers by Conjugation",
+   "gist": "To simplify a complex fraction, multiply the numerator and denominator by the conjugate of the denominator to make it real.",
+   "core": "Division in complex numbers is performed by rationalizing the denominator. Given a fraction z₁/z₂, we multiply both the top and bottom by the conjugate z̄₂. Because z₂ · z̄₂ = |z₂|², the denominator becomes a purely real number, allowing the expression to be split into distinct real and imaginary parts in the form a + ib. This process is necessary because we cannot directly divide by an imaginary unit. It effectively uses the identity (x+y)(x-y) = x² - y² to remove 'i' from the divisor. This method is valid for any non-zero denominator z₂.",
+   "example": "Simplify (5 + √2i) / (1 - √2i). Conjugate of denominator is 1 + √2i. Num: (5+√2i)(1+√2i) = 5 + 5√2i + √2i - 2 = 3 + 6√2i. Denom: (1)² + (√2)² = 1 + 2 = 3. Result: (3 + 6√2i)/3 = 1 + 2√2i. Check: (1 + 2√2i)(1 - √2i) = 1 - √2i + 2√2i + 4 = 5 + √2i.",
+   "shortcut": "The denominator after multiplication is always (real part)² + (imaginary coefficient)². No need to expand the denominator fully.",
+   "insight": "Multiplying by the conjugate is like finding a 'common language' (a real number) so the two complex numbers can be compared or divided.",
+   "trap": "Forgetting to change the sign of the imaginary part when finding the conjugate, or only multiplying the numerator by it.",
+   "ncert": "NCERT Mathematics XI, 4.4 The Modulus and the Conjugate of a Complex Number",
+   "figure": {
+    "key": "kit/7391f82e9e7261b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Division of Complex Numbers by Conjugation",
+      "To simplify a complex fraction"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-086",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s04",
+   "title": "Geometric Representation in the Argand Plane",
+   "gist": "Complex numbers a + ib map to unique points (a, b) on a 2D plane where the x-axis is real and the y-axis is imaginary.",
+   "core": "The Argand plane provides a geometric framework for complex numbers, mapping every z = x + iy to a unique ordered pair (x, y). The horizontal axis is designated as the Real Axis, while the vertical axis is the Imaginary Axis. This visualization bridges algebra and geometry, where the addition of complex numbers behaves like vector addition (parallelogram law). The distance from the origin represents the modulus, and the angle with the positive real axis represents the argument. Every point in this 2D space corresponds to exactly one complex number. This representation is fundamental for understanding rotations and scaling in the complex plane, although it fails for higher-dimensional number systems without specific definitions.",
+   "example": "Represent z₁ = 2 + 3i and z₂ = -1 + 2i. In the Argand plane, z₁ is the point (2, 3) in the first quadrant, and z₂ is (-1, 2) in the second quadrant. The sum z₁+z₂ = 1 + 5i corresponds to the point (1, 5). Check: Real parts 2-1=1, Imaginary parts 3+2=5.",
+   "shortcut": "Think of 'i' as a 90° counter-clockwise rotation instruction. Multiplying by i moves a point from the real axis to the imaginary axis.",
+   "insight": "Just as real numbers live on a 1D line, complex numbers require a 2D plane. This 'extra dimension' is what allows equations like x² + 1 = 0 to have solutions.",
+   "trap": "Treating the imaginary part 'bi' as the y-coordinate. The coordinate is just the real coefficient 'b', not including the 'i'.",
+   "ncert": "NCERT Mathematics XI, 4.5 Argand Plane and Polar Representation",
+   "figure": {
+    "key": "kit/adec5bd5f61f3b20.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Geometric Representation in the Argand Plane",
+      "The horizontal axis is designated as the Real Axis"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cnaqe-v3-087",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subtopic_id": "jee-math-11-complex-numbers-and-quadratic-equations-s03",
+   "title": "The identity for the square of a difference: (z₁ - z₂)²",
+   "gist": "The square of the difference of two complex numbers z₁ and z₂ follows the same algebraic expansion as real numbers: z₁² - 2z₁z₂ + z₂².",
+   "core": "Complex numbers obey the same distributive and commutative laws as real numbers. To derive the identity for (z₁ - z₂)², we write it as (z₁ - z₂)(z₁ - z₂). Using the distributive law, this expands to z₁(z₁ - z₂) - z₂(z₁ - z₂), which equals z₁² - z₁z₂ - z₂z₁ + z₂². Since complex multiplication is commutative (z₁z₂ = z₂z₁), the middle terms combine to give -2z₁z₂. This result is universally valid for any two complex numbers z₁ and z₂ in the form a + ib. It allows for the rapid expansion of complex expressions without repeated manual distribution. Note that this identity specifically applies when the power is exactly two.",
+   "formula": "(z_1 - z_2)^2 = z_1^2 - 2z_1z_2 + z_2^2",
+   "example": "Let z₁ = 3 + 2i and z₂ = 1 + i. Then z₁ - z₂ = 2 + i. Calculating (z₁ - z₂)² = (2 + i)² = 4 + 4i + i² = 4 + 4i - 1 = 3 + 4i. Using the formula: z₁² = 5 + 12i, z₂² = 2i, 2z₁z₂ = 2(1 + 5i) = 2 + 10i. Result: (5 + 12i) - (2 + 10i) + 2i = 3 + 4i. Check: Both methods yield 3 + 4i.",
+   "shortcut": "Treat 'i' as a variable while expanding, then simplify by replacing i² with -1 and combining real and imaginary parts.",
+   "insight": "Because complex numbers form a field, algebraic identities like (a-b)² which depend only on ring properties (distributivity, commutativity) remain perfectly intact.",
+   "trap": "Forgetting to square the 'i' in the z₂² term, which leads to a sign error in the real part (writing +b² instead of -b²).",
+   "ncert": "NCERT Mathematics XI, 4.3 Algebra of Complex Numbers",
+   "figure": {
+    "key": "kit/445698c3b67db8bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The identity for the square of a difference: (z₁ - z₂)²",
+      "(z₁ - z₂)² = z₁² - 2z1z₂ + z₂²"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-cnaqe-v3-085": {
+   "family": "flow",
+   "steps": [
+    "Division of Complex Numbers by Conjugation",
+    "To simplify a complex fraction"
+   ]
+  },
+  "wc-math11-cnaqe-v3-086": {
+   "family": "flow",
+   "steps": [
+    "Geometric Representation in the Argand Plane",
+    "The horizontal axis is designated as the Real Axis"
+   ]
+  },
+  "wc-math11-cnaqe-v3-087": {
+   "family": "flow",
+   "steps": [
+    "The identity for the square of a difference: (z₁ - z₂)²",
+    "(z₁ - z₂)² = z₁² - 2z1z₂ + z₂²"
+   ]
+  }
+ }
+}

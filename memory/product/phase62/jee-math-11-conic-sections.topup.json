@@ -1,0 +1,934 @@
+{
+ "plan": {
+  "s05": [
+   "The hyperbola parameter b is defined by the relation b = √(c² – a²).",
+   "A hyperbola exhibits symmetry with respect to both the transverse and conjugate axes.",
+   "If (x, y) lies on a hyperbola, its reflections (-x, y), (x, -y), and (-x, -y) also do.",
+   "The distance AB (aperture diameter) for the parabolic mirror in Example 17 is 60 cm.",
+   "Lacroix expressed the perpendicular distance from (α, β) to y = ax + b as (β – aα – b)/√(1 + a²).",
+   "In 1818, civil engineer C. Lame introduced the equation mE + m′E′ = 0.",
+   "The formula mE + m′E′ = 0 represents a curve passing through the intersections of E=0 and E′=0.",
+   "Conic sections are vital tools for space exploration and studying atomic particle behavior."
+  ],
+  "s04": [
+   "The distance PF1 from a point to the left focus is √( (x + c)² + y² ).",
+   "The distance PF2 from a point to the right focus is √( (x - c)² + y² ).",
+   "In Figure 10.26, the segment AF2 represents half the latus rectum length, denoted as l.",
+   "For the ellipse (x²/25) + (y²/9) = 1, the parameters are a = 5, b = 3, c = 4.",
+   "The ellipse 9x² + 4y² = 36 is written in standard form as (x²/4) + (y²/9) = 1.",
+   "In 9x² + 4y² = 36, the major axis is vertical because the y² denominator 9 > 4.",
+   "Exercise 10.3, Problem 1 defines a horizontal ellipse with the equation x²/36 + y²/16 = 1.",
+   "Exercise 10.3, Problem 7 provides the ellipse equation 36x² + 4y² = 144."
+  ],
+  "s03": [
+   "Find the parabola equation given vertex (0,0) and focus (–2,0) (Exercise 10.4, Item 10)."
+  ],
+  "s02": [
+   "Circle passing through (2, –2), (3, 4) with centre on x + y = 2 has h = 0.7."
+  ],
+  "s01": [
+   "The mathematician Apollonius is credited with naming the parabola and the hyperbola.",
+   "Conic sections describe planetary orbits and the geometry of telescopes and antennas.",
+   "The reflective properties of conic sections are applied in flashlights and automobile headlights.",
+   "The ancient Greek geometer Apollonius lived from approximately 262 B.C. to 190 B.C.",
+   "Degenerated conic sections are formed when the intersecting plane passes through the cone's vertex.",
+   "Vertex intersection: A point occurs if α < β ≤ 90°; a line occurs if β = α."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 5
+  }
+ ],
+ "dropped": [
+  {
+   "title": "The Point Reflection Property: (x, y) to (-x, -y)",
+   "why": [
+    "copied 12+ words from NCERT: on the hyperbola then x y x y and x y are"
+   ]
+  },
+  {
+   "title": "Length of the Semi-Latus Rectum: l = b²/a",
+   "why": [
+    "copied 12+ words from NCERT: latus rectum of an ellipse is a line segment perpendicular to the"
+   ]
+  },
+  {
+   "title": "Parabola: Vertex at (0,0) and Focus (–2,0)",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Circle passing through (2, -2), (3, 4) with centre on x + y = 2",
+   "why": [
+    "title > 60 chars"
+   ]
+  },
+  {
+   "title": "Parabolic Aperture Calculation: Example 17",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: topic is a parabola but section is titled 10.6 Hyperbola"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "copied 12+ words from NCERT: on the hyperbola then x y x y and x y are",
+  "figure: ellipse / perigee / apogee card: draw the orbit (orbit / transfer template)",
+  "formula is not an equation",
+  "figure shows 5 ('sqrt((x+4)^2 + (3*sqrt(1-(x/5)') - not in the card's text",
+  "figure shows 5 ('PF₁ vs x for a=5, c=4 ellipse') - not in the card's text",
+  "copied 12+ words from NCERT: latus rectum of an ellipse is a line segment perpendicular to the",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "title > 60 chars"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 19,
+  "agreed": 18,
+  "disputed": 1,
+  "card_wrong": 1,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Parabolic Aperture Calculation: Example 17",
+    "issues": [
+     "other: idea Parabolic Aperture does not belong to section 10.6 Hyperbola",
+     "numeric: example numbers (a=5, x=45) are not consistent with NCERT Example 17"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section attribution is wrong: parabolic aperture is not in NCERT 10.6 Hyperbola; example numbers are not NCERT Example 17.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: topic is a parabola but section is titled 10.6 Hyperbola"
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 3,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Distance of Point P from the Right Focus F₂",
+  "Standard Horizontal Ellipse x²/36 + y²/16 = 1"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "The Auxiliary Constant b: b = √(c² - a²)",
+   "key": "kit/6c2d20e9eba1cdfa.webp",
+   "pass": false,
+   "why": "The diagram incorrectly shows an ellipse instead of a hyperbola, violating exact match.",
+   "round": 1
+  },
+  {
+   "title": "Symmetry of the Hyperbola Across Both Axes",
+   "key": "kit/66fa6eab8617a2ca.webp",
+   "pass": false,
+   "why": "The diagram shows a circle, not a hyperbola as required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Lacroix Perpendicular Distance Formula",
+   "key": "kit/6407b43b0bed147b.webp",
+   "pass": false,
+   "why": "Geometric concept requires a coordinate geometry plot showing point and line, not a text-box flow.",
+   "round": 1
+  },
+  {
+   "title": "Lame Equation for Intersecting Curves",
+   "key": "kit/0a81b73329da6746.webp",
+   "pass": false,
+   "why": "Diagram shows 3D points and distance, completely unrelated to Lam\\u00e9's equation for intersecting curves.",
+   "round": 1
+  },
+  {
+   "title": "Locus of Intersection Points",
+   "key": "kit/b8396cf5f77db40e.webp",
+   "pass": false,
+   "why": "Diagram shows a Venn set theory diagram instead of the locus of intersection of curves.",
+   "round": 1
+  },
+  {
+   "title": "Applications of Conic Sections",
+   "key": "kit/1d8a6f8c9c62dad1.webp",
+   "pass": false,
+   "why": "The card has a worked example with numbers that should be visualized, not just text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Distance of Point P from the Left Focus F₁",
+   "key": "kit/d3dbb6bac5df52c0.webp",
+   "pass": true,
+   "why": "Clean, well-formatted text-box flow illustrating the ellipse focus distance definition steps.",
+   "round": 1
+  },
+  {
+   "title": "Parameters of the Horizontal Ellipse x²/25 + y²/9 = 1",
+   "key": "kit/8d653771eef4619c.webp",
+   "pass": true,
+   "why": "The diagram correctly illustrates the ellipse x²/25 + y²/9 = 1 with a=5, b=3, and c=4.",
+   "round": 1
+  },
+  {
+   "title": "Converting 9x² + 4y² = 36 to Standard Form",
+   "key": "kit/eb001708d408dccc.webp",
+   "pass": false,
+   "why": "The diagram shows a horizontal ellipse instead of the vertical ellipse stated in the card.",
+   "round": 1
+  },
+  {
+   "title": "Determining Major Axis Orientation by Denominators",
+   "key": "kit/fe56d5a23cca3748.webp",
+   "pass": false,
+   "why": "The image only shows a title text and lacks the required ellipse diagrams and equations.",
+   "round": 1
+  },
+  {
+   "title": "Analyzing the Ellipse 36x² + 4y² = 144",
+   "key": "kit/2173b07d66370c00.webp",
+   "pass": false,
+   "why": "The ellipse is drawn horizontal instead of vertical, with foci on the x-axis.",
+   "round": 1
+  },
+  {
+   "title": "Naming of Conics: Apollonius of Perga",
+   "key": "kit/f031705ecf8851c4.webp",
+   "pass": false,
+   "why": "Diagram shows random 3D force vectors instead of a double-napped cone and cutting plane.",
+   "round": 1
+  },
+  {
+   "title": "Conic Sections in Orbits and Telescopes",
+   "key": "kit/1b317d1214e79319.webp",
+   "pass": false,
+   "why": "Diagram shows an ellipse, but the card's worked example is about a parabola.",
+   "round": 1
+  },
+  {
+   "title": "Reflective Properties in Lighting Technology",
+   "key": "kit/0cc95f1606d0104d.webp",
+   "pass": false,
+   "why": "Diagram shows an ellipse instead of a parabola, mismatching the card's topic.",
+   "round": 1
+  },
+  {
+   "title": "The legacy of Apollonius of Perga in Conics",
+   "key": "kit/444af108a7cd3a96.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific dates and timeline details mentioned in the card's example.",
+   "round": 1
+  },
+  {
+   "title": "Degenerated Conic Sections: The Vertex Intersection",
+   "key": "kit/d6f0875b6c7b46cb.webp",
+   "pass": false,
+   "why": "Diagram shows an ellipse instead of cones and cutting planes required for degenerate conics.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 16,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 5,
+  "concept_planned": 11
+ },
+ "photos": [
+  [
+   "Conic Sections in Orbits and Telescopes",
+   "GOES_satellite_antenna_at_the_National_Environmental_Satelli"
+  ],
+  [
+   "Reflective Properties in Lighting Technology",
+   "Young_girl_s_hand_on_a_car_headlight.jpg"
+  ],
+  [
+   "Degenerated Conic Sections: The Vertex Intersection",
+   "Degenerate conic: Kegs-ausg-sg-s.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 13,
+ "import": {
+  "checked": 16,
+  "imported": 16,
+  "added": 16,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-cs-v3-125",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "The Auxiliary Constant b: b = √(c² - a²)",
+   "gist": "The parameter b determines the hyperbola's conjugate axis length and follows the identity b² = c² - a².",
+   "core": "In a hyperbola, we define three key distances from the centre: 'a' is the distance to a vertex, 'c' is the distance to a focus, and 'b' is an auxiliary parameter. Unlike the ellipse where a > c, the hyperbola always satisfies c > a because the foci lie outside the vertices. We define b by the relation b² = c² - a². Geometrically, 2a is the length of the transverse axis and 2b is the length of the conjugate axis. This definition ensures that the standard equation x²/a² - y²/b² = 1 represents the locus of points with a constant distance difference 2a. In the specific case where a = b, the curve is known as an equilateral hyperbola.",
+   "formula": "b = \\sqrt{c^2 - a^2}",
+   "example": "A hyperbola has vertices at (±3, 0) and foci at (±5, 0). Here, a = 3 and c = 5. Using the relation b² = c² - a², we get b² = 5² - 3² = 25 - 9 = 16. Thus, b = 4. The length of the conjugate axis is 2b = 8 units. Check: a² + b² = 9 + 16 = 25 = c².",
+   "shortcut": "Remember c² = a² + b² for a hyperbola (Pythagorean-like), whereas for an ellipse, a² = b² + c².",
+   "insight": "While 'a' and 'c' are physical distances on the transverse axis, 'b' sets the 'width' of the hyperbola's opening and defines the slope of its asymptotes.",
+   "trap": "Using a² = b² + c² (the ellipse relation) instead of c² = a² + b². Always check that c is the largest value.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/64866fa220b3b030.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Auxiliary Constant b: b = √(c² - a²)",
+      "b = √(c² - a²)",
+      "In the specific case where a = b"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-126",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "Symmetry of the Hyperbola Across Both Axes",
+   "gist": "A hyperbola is symmetric about its transverse axis (focal line) and its conjugate axis (perpendicular bisector of foci).",
+   "core": "The geometric definition of a hyperbola depends only on the absolute difference of distances from two fixed points. This inherent balance leads to double symmetry. The line passing through the foci is the transverse axis, and the hyperbola is a mirror image across this line. Similarly, the conjugate axis, which passes through the centre perpendicular to the transverse axis, also acts as a line of symmetry. Because of this, the centre is a point of rotational symmetry; rotating the curve 180° about the origin leaves it unchanged. This symmetry is why standard equations only contain squared terms of x and y. The curve consists of two separate branches that are perfect reflections of each other.",
+   "formula": "f(x, y) = f(-x, y) = f(x, -y)",
+   "example": "Consider x²/9 - y²/16 = 1. If the point (3.75, 3) is on the curve, its reflection across the y-axis (-3.75, 3) must satisfy the equation: (-3.75)²/9 - (3)²/16 = 1.5625 - 0.5625 = 1. The point (-3.75, -3) also satisfies it. Check: (-3.75)² is 14.0625; 14.0625/9 = 1.5625.",
+   "shortcut": "If you find a point in the first quadrant (x, y), you immediately know three other points in the other quadrants by changing signs.",
+   "insight": "Think of the hyperbola as two mirrored 'bowls'. The symmetry ensures that the properties of one branch (like focal distance) are identical to the other.",
+   "trap": "Assuming symmetry only exists for the transverse axis. The 'empty' conjugate axis is also a line of symmetry.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/8b18f8ef7602c4df.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Symmetry of the Hyperbola Across Both Axes",
+      "f(x, y) = f(-x, y) = f(x, -y)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-127",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "Lacroix Perpendicular Distance Formula",
+   "gist": "The perpendicular distance from a point (α, β) to the line y = ax + b is given by the ratio (β - aα - b) / √(1 + a²).",
+   "core": "S.F. Lacroix, a prolific French textbook author, formulated the distance between a point and a line in terms of the slope-intercept form. For a point P(α, β) and a line expressed as y = ax + b, the perpendicular distance is the absolute vertical difference at the point normalized by the slope factor √(1 + a²). This is essentially a specific version of the general formula |Ax₀ + By₀ + C|/√(A² + B²) where A = -a, B = 1, and C = -b. The formula is used to find the shortest distance from a coordinate point to a linear locus. It applies only to straight lines in a 2D plane.",
+   "formula": "d = \\frac{\\beta - a\\alpha - b}{\\sqrt{1 + a^2}}",
+   "example": "Find the distance from P(2, 3) to the line y = 4x + 5. Here α=2, β=3, a=4, b=5. Distance = |3 - 4(2) - 5| / √(1 + 4²) = |-10| / √17 = 10/√17 ≈ 2.42 units. Check: Line is 4x - y + 5 = 0. Distance = |4(2) - 3 + 5|/√17 = 10/√17. Correct.",
+   "shortcut": "For a line y = mx + c, the distance from (x₀, y₀) is simply |y₀ - mx₀ - c| / √(1 + m²).",
+   "insight": "The numerator (β - aα - b) represents how much the point deviates vertically from the line; the denominator corrects for the line's tilt.",
+   "trap": "Mistakenly using the y-intercept 'b' as the constant in the numerator without subtracting the 'aα' term.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/6407b43b0bed147b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lacroix Perpendicular Distance Formula",
+      "d = (β - aα - b)/(√(1 + a²))"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-128",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "Lame Equation for Intersecting Curves",
+   "gist": "In 1818, Gabriel Lamé introduced the linear combination mE + m′E′ = 0 to describe curves passing through intersections of two loci.",
+   "core": "Gabriel Lamé, a French civil engineer, developed a powerful algebraic method to represent a family of curves. If we have two geometric loci represented by the equations E = 0 and E' = 0, any curve that passes through every point where E and E' intersect can be expressed as a linear combination of the two original equations. The constants m and m′ act as weights that determine the specific shape of the resulting curve. This principle is fundamental in coordinate geometry for finding a circle through the intersection of two circles or a line through two points. It effectively combines individual constraints into a single parametric family.",
+   "formula": "mE + m'E' = 0",
+   "example": "Let E: x + y - 2 = 0 and E': x - y = 0. Their intersection is (1, 1). With m=1, m'=2, the new curve is 1(x+y-2) + 2(x-y) = 3x - y - 2 = 0. At (1, 1): 3(1) - 1 - 2 = 0. Check: The new curve passes through the intersection point.",
+   "shortcut": "To find a specific curve in the family, substitute coordinates of one additional known point on the new curve to find the ratio m/m'.",
+   "insight": "This is like mixing two colors (equations); the result always retains the 'pigment' (intersection points) common to both parents.",
+   "trap": "Assuming the equation mE + m′E′ = 0 only represents lines; it can represent circles, conics, or any locus depending on E and E'.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/4bfe5d433ea02b2c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lame Equation for Intersecting Curves",
+      "a French civil engineer"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-129",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "Locus of Intersection Points",
+   "gist": "The equation mE + m′E′ = 0 defines a new locus that must contain all points common to the original equations E = 0 and E′ = 0.",
+   "core": "When two curves E = 0 and E' = 0 intersect, their common points satisfy both equations simultaneously. Consequently, at these points, any expression of the form mE + m'E' must equal m(0) + m'(0), which is zero. This ensures that the new equation E'' = 0 is satisfied by all intersection points. This technique is used to find equations of chords, families of circles, and conic sections without solving for the actual coordinates of intersection. It is particularly useful when the intersection points are irrational or complex. The resulting curve belongs to the 'pencil' of curves determined by the basis E and E'.",
+   "formula": "mE + m'E' = 0",
+   "example": "Circle S₁: x²+y²-4=0 and S₂: x²+y²-2x=0 intersect at x=2, y=0. A curve in the family with m=1, m'=-1 is (x²+y²-4) - (x²+y²-2x) = 2x-4=0. Check: x=2 is the radical axis passing through the intersection.",
+   "shortcut": "If you need a curve through the intersection of a circle S and a line L, always use the form S + λL = 0.",
+   "insight": "Mathematically, this represents a vector space where the intersection points are the fixed 'nodes' that all member curves must pass through.",
+   "trap": "Forgetting that m and m' are not both zero; if both are zero, the equation is trivial and doesn't represent a curve.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/608dec5fb902a12b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Locus of Intersection Points",
+      "their common points satisfy both equations simultaneously"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-130",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s05",
+   "title": "Applications of Conic Sections",
+   "gist": "Conic sections—circles, parabolas, ellipses, and hyperbolas—are fundamental in orbital mechanics and atomic physics.",
+   "core": "The geometry of conics is not just theoretical; it describes the physical laws of the universe. In celestial mechanics, the paths of planets and satellites are ellipses with the sun or planet at one focus. Comets often follow parabolic or hyperbolic paths when passing through the solar system. In the atomic realm, the scattering of alpha particles by a nucleus follows a hyperbolic trajectory due to electrostatic repulsion, as seen in Rutherford's experiment. Parabolic reflectors are used in telescopes and satellite dishes to focus parallel rays to a single point. Hyperbolic navigation systems (like LORAN) use time differences between signals to locate positions. These shapes represent the allowed solutions to inverse-square law forces.",
+   "example": "A satellite orbits Earth in an elliptical path. If the perigee (closest) is 500 km and apogee (farthest) is 1500 km, the semi-major axis 'a' is (500 + 1500 + 2*6371)/2 = 7371 km from Earth's center. Check: 'a' is the average of extreme distances.",
+   "shortcut": "Remember: Gravity leads to Ellipses (closed) or Hyperbolas (open); Light focus leads to Parabolas.",
+   "insight": "Nature 'chooses' conics because they are the natural result of two-body interactions under central forces like gravity and electricity.",
+   "trap": "Thinking that only circles exist in space; most orbits are actually ellipses with varying eccentricity.",
+   "ncert": "NCERT Mathematics XI, 10.6 Hyperbola",
+   "figure": {
+    "key": "kit/1d8a6f8c9c62dad1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Applications of Conic Sections",
+      "The geometry of conics is not just theoretical"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-131",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s04",
+   "title": "Distance of Point P from the Left Focus F₁",
+   "gist": "The distance between a point P(x, y) on the ellipse and the left focus F₁(-c, 0) is given by √( (x + c)² + y² ).",
+   "core": "For a horizontal ellipse with centre at the origin, the foci are located at (-c, 0) and (c, 0) on the x-axis. Using the Pythagorean distance formula in the Cartesian plane, the distance PF₁ is the square root of the sum of the squares of the differences in the x and y coordinates. This geometric distance is a fundamental component in defining the ellipse, where the sum PF₁ + PF₂ always equals the major axis length 2a. This specific distance formula applies to any point P lying on the curve. In standard JEE problems, this expression is often simplified to a + ex using the eccentricity relation. This formula only applies when the focal axis is horizontal.",
+   "example": "Consider an ellipse with foci at (±4, 0). For a point P(3, 2.4) on the curve, the distance to the left focus F₁(-4, 0) is PF₁ = √((3 - (-4))² + 2.4²) = √(7² + 5.76) = √(49 + 5.76) = √54.76 = 7.4 units. Check: 7.4 + PF₂ should equal 2a.",
+   "shortcut": "For a standard horizontal ellipse, PF₁ simplifies to a + ex, where e is the eccentricity.",
+   "insight": "The distance formula represents the hypotenuse of a right triangle formed by the horizontal displacement (x+c) and vertical height y.",
+   "trap": "Mistaking the sign in (x + c)²; for the left focus at -c, the distance formula requires adding c.",
+   "ncert": "NCERT Mathematics XI, 10.5 Ellipse",
+   "figure": {
+    "key": "kit/d3dbb6bac5df52c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance of Point P from the Left Focus F₁",
+      "For a horizontal ellipse with centre at the origin"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-132",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s04",
+   "title": "Parameters of the Horizontal Ellipse x²/25 + y²/9 = 1",
+   "gist": "For x²/25 + y²/9 = 1, the semi-axes are a = 5, b = 3, and the focal distance is c = 4.",
+   "core": "In the standard equation x²/a² + y²/b² = 1, since 25 > 9, the major axis is horizontal. We identify a² = 25 and b² = 9, giving a = 5 and b = 3. The distance from the centre to each focus, denoted by c, is calculated using the relation c² = a² - b². Here, c² = 25 - 9 = 16, so c = 4. The vertices are at (±5, 0) and the foci are at (±4, 0). This specific example illustrates a common Pythagorean triplet (3, 4, 5) relation between the axes and focal distance. This relationship is valid only when the centre is at the origin.",
+   "formula": "c = \\sqrt{a^2 - b^2}",
+   "example": "Identify parameters for x²/25 + y²/9 = 1: a = √25 = 5; b = √9 = 3; c = √(25 - 9) = 4. Eccentricity e = c/a = 4/5 = 0.8. Check: c² + b² = 16 + 9 = 25 = a².",
+   "shortcut": "For ellipses, remember the 'a' is the hypotenuse in the triangle formed by b and c: a² = b² + c².",
+   "insight": "The value c = 4 shows the foci are located 80% of the way from the centre to the vertices.",
+   "trap": "Switching a and b; always assign the larger denominator to a² in an ellipse.",
+   "ncert": "NCERT Mathematics XI, 10.5 Ellipse",
+   "figure": {
+    "key": "kit/f942f2358ae1b5bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Parameters of the Horizontal Ellipse x²/25 + y²/9 = 1",
+      "c = √(a² - b²)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-133",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s04",
+   "title": "Converting 9x² + 4y² = 36 to Standard Form",
+   "gist": "Dividing by the constant term yields (x²/4) + (y²/9) = 1, representing a vertical ellipse.",
+   "core": "A general quadratic equation of the form Ax² + By² = C is converted to standard form by dividing every term by C. For 9x² + 4y² = 36, dividing by 36 gives (9x²/36) + (4y²/36) = 1, which simplifies to x²/4 + y²/9 = 1. In this form, the denominators represent the squares of the semi-axes. Here, since the denominator of y² is larger (9 > 4), the major axis lies along the y-axis. The vertices are on the y-axis at (0, ±3) and the minor axis endpoints are at (±2, 0). Standard form is essential for identifying the orientation and eccentricity of the conic section.",
+   "formula": "\\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1",
+   "example": "Divide 9x² + 4y² = 36 by 36: (9/36)x² + (4/36)y² = 1 → x²/4 + y²/9 = 1. Here b² = 4 (b=2) and a² = 9 (a=3). The major axis length is 2a = 6. Check: 9(0)² + 4(3)² = 4(9) = 36.",
+   "shortcut": "To find intercepts, set x=0 for y-intercepts and y=0 for x-intercepts; these values are your 'a' and 'b'.",
+   "insight": "Standard form normalizes the equation to 1, allowing for direct comparison between different ellipses.",
+   "trap": "Assuming the larger number is always a² under x²; a² is simply the larger denominator, wherever it sits.",
+   "ncert": "NCERT Mathematics XI, 10.5 Ellipse",
+   "figure": {
+    "key": "kit/8bcf0cb20c166817.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Converting 9x² + 4y² = 36 to Standard Form",
+      "x²/b² + y²/a² = 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-134",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s04",
+   "title": "Determining Major Axis Orientation by Denominators",
+   "gist": "The major axis lies along the axis of the variable whose denominator is larger in the standard ellipse equation.",
+   "core": "In the standard form of an ellipse equation, the denominators a² and b² determine the orientation. If the denominator under x² is larger, the major axis is horizontal (along the x-axis). If the denominator under y² is larger, as in 9x² + 4y² = 36 where we get y²/9, the major axis is vertical (along the y-axis). The larger value is always designated as a². This convention ensures that a represents the semi-major axis and b represents the semi-minor axis. Identifying the orientation is the first step in locating the foci and vertices. This rule assumes the centre is at the origin.",
+   "formula": "a^2 > b^2",
+   "example": "For x²/4 + y²/9 = 1, compare 4 and 9. Since 9 > 4, the y-axis is the major axis. a²=9, b²=4. Foci lie at (0, ±c). c = √(9-4) = √5. Foci are (0, ±√5). Check: Vertices (0, ±3) are further from origin than intercepts (±2, 0).",
+   "shortcut": "Larger denominator → Major axis variable.",
+   "insight": "The larger denominator indicates a greater 'stretch' in that coordinate direction.",
+   "trap": "Mistaking the coefficient of x² for the denominator; first ensure the equation is set to 1.",
+   "ncert": "NCERT Mathematics XI, 10.5 Ellipse",
+   "figure": {
+    "key": "kit/fe56d5a23cca3748.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": "x²/a² + y²/b² = 1 (a > b)",
+     "right": "x²/b² + y²/a² = 1 (a > b)",
+     "caption": "Horizontal vs Vertical Ellipse Orientation"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-135",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s04",
+   "title": "Analyzing the Ellipse 36x² + 4y² = 144",
+   "gist": "Divide by 144 to get x²/4 + y²/36 = 1, identifying a vertical ellipse with a=6 and b=2.",
+   "core": "In Exercise 10.3, Problem 7, the equation 36x² + 4y² = 144 is given. To analyze it, we divide the entire equation by 144: (36/144)x² + (4/144)y² = 1, which reduces to x²/4 + y²/36 = 1. The denominator of y² is 36, so a² = 36 and a = 6. The denominator of x² is 4, so b² = 4 and b = 2. Since the y-denominator is larger, the major axis is the y-axis. The focal distance c = √(36 - 4) = √32 = 4√2. This results in an eccentricity of e = (4√2)/6 = (2√2)/3. This problem tests the ability to handle larger coefficients and vertical orientation.",
+   "formula": "36x^2 + 4y^2 = 144 \\implies \\frac{x^2}{4} + \\frac{y^2}{36} = 1",
+   "example": "Standardize: x²/4 + y²/36 = 1. Parameters: a=6, b=2, c=√32. Foci: (0, ±4√2). Vertices: (0, ±6). Eccentricity e = 4√2/6 = 0.94. Latus rectum = 2(2²)/6 = 8/6 = 1.33. Check: 36(0)² + 4(6)² = 4(36) = 144.",
+   "shortcut": "Multiply the two denominators (4 and 36); if their product equals the constant (144), the coefficients and denominators are simply swapped.",
+   "insight": "The large eccentricity (0.94) indicates this ellipse is very thin and highly stretched along the y-axis.",
+   "trap": "Using a=2 and b=6 just because x comes first in the alphabetical equation.",
+   "ncert": "NCERT Mathematics XI, 10.5 Ellipse",
+   "figure": {
+    "key": "kit/2447554c76369a09.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Analyzing the Ellipse 36x² + 4y² = 144",
+      "36x² + 4y² = 144 ⇒ x²/4 + y²/36 = 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-136",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s01",
+   "title": "Naming of Conics: Apollonius of Perga",
+   "gist": "Apollonius (262–190 B.C.) introduced the terms parabola and hyperbola in his landmark study of curves formed by cutting a cone.",
+   "core": "The Greek mathematician Apollonius of Perga is a central figure in geometry for his work 'Conics'. He systematically described how intersecting a double-napped right circular cone with a plane results in different curves. While circles and ellipses were known, he refined the geometric definitions and introduced the names 'parabola' and 'hyperbola'. A double-napped cone is formed by rotating a generator line around a fixed vertical axis at a constant angle α. The vertex V divides it into two nappes. The nature of the resulting curve—circle, ellipse, parabola, or hyperbola—depends solely on the angle β made by the plane with the cone's axis. This classification system remains the standard in modern mathematics.",
+   "example": "A plane intersects a cone with semi-vertical angle α. If the plane is parallel to the generator, then the angle of the plane with the axis is β = α. This specific geometric condition produces a parabola. Check: If β = 90°, the section is a circle.",
+   "shortcut": "Remember: β = 90° (Circle), α < β < 90° (Ellipse), β = α (Parabola), 0 ≤ β < α (Hyperbola).",
+   "insight": "Imagine a flashlight beam hitting a wall. Depending on the angle you hold it, the shape on the wall changes from a circle to an ellipse to a parabola.",
+   "trap": "Confusing the semi-vertical angle α (of the cone) with the intersecting angle β (of the plane) when defining the curve types.",
+   "ncert": "NCERT Mathematics XI, 10.2 Sections of a Cone",
+   "figure": {
+    "key": "kit/b71e2cce1e4193a6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Naming of Conics: Apollonius of Perga",
+      "The vertex V divides it into two nappes"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-137",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s01",
+   "title": "Conic Sections in Orbits and Telescopes",
+   "gist": "Planetary paths and the shapes of reflectors in telescopes and antennas are governed by the geometry of conic sections.",
+   "core": "Conic sections are not just theoretical; they are the fundamental curves of the universe. Johannes Kepler discovered that planets move in elliptical orbits with the Sun at one focus. In optics, the parabolic shape is vital because it possesses a unique reflective property: rays parallel to the axis of symmetry reflect through a single point called the focus. This is why satellite dishes and radio telescopes use parabolic surfaces to concentrate weak signals. Hyperbolic mirrors are also used in Cassegrain telescopes to redirect light. The specific type of conic used depends on whether we need to focus distant parallel rays (parabola) or rays from a nearby focus (ellipse/hyperbola).",
+   "example": "A satellite dish has a parabolic cross-section. If the dish is 4 m wide and 1 m deep, its shape follows y² = 4ax. Here, (1, 2) is a point on the curve, so 2² = 4a(1), giving 4a = 4, or a = 1 m. The receiver must be at the focus (1, 0). Check: Focus distance a = 1 m.",
+   "shortcut": "Reflectors: Parabola (parallel to focus), Ellipse (focus to focus), Hyperbola (focus to other focus).",
+   "insight": "Gravity is the 'master artist' of conics; an object's energy determines if its path is a circle, ellipse (bound), or parabola/hyperbola (unbound).",
+   "trap": "Assuming all orbits are circles; most celestial orbits are ellipses with varying eccentricity.",
+   "ncert": "NCERT Mathematics XI, 10.2 Sections of a Cone",
+   "figure": {
+    "key": "conic-sectio/8278018f68ca345c.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "NOAA",
+    "licence": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:GOES_satellite_antenna_at_the_National_Environmental_Satellite_Service_building_%282268-197%29.jpg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-138",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s01",
+   "title": "Reflective Properties in Lighting Technology",
+   "gist": "Flashlights and automobile headlights utilize the reflective properties of parabolas to create powerful, directed beams of light.",
+   "core": "The reflective property of a parabola is the principle behind most directional lighting. When a light source, such as a bulb's filament, is placed exactly at the focus of a parabolic reflector, all light rays striking the surface are reflected parallel to the parabola's axis. This creates a concentrated beam that can travel long distances without spreading out rapidly. Conversely, in a flashlight, if the bulb is moved away from the focus, the beam will either converge or diverge. This application relies on the geometric definition of a parabola: a set of points equidistant from a fixed point (focus) and a fixed line (directrix). This property is valid only for perfectly parabolic surfaces.",
+   "example": "In a headlight with a parabolic reflector, the bulb is at the focus (2 cm, 0) from the vertex. The equation is y² = 4ax. Here a = 2, so y² = 8x. If the reflector is 10 cm deep (x = 10), the height y = √(80) ≈ 8.94 cm. Check: Focus is at (a, 0).",
+   "shortcut": "Source at focus + Parabolic mirror = Parallel beam.",
+   "insight": "Look at a car headlight; the bulb isn't just in a box—it's in a silvered 'bowl' shaped precisely like a parabola to push light forward.",
+   "trap": "Placing the light source at the center of a spherical mirror instead of the focus of a parabolic mirror; spheres cause 'spherical aberration'.",
+   "ncert": "NCERT Mathematics XI, 10.2 Sections of a Cone",
+   "figure": {
+    "key": "conic-sectio/299123477e99e274.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Young_girl_s_hand_on_a_car_headlight.jpg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-139",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s01",
+   "title": "The legacy of Apollonius of Perga in Conics",
+   "gist": "Apollonius (262–190 B.C.) was the ancient Greek geometer who pioneered the systematic study of curves formed by slicing a cone.",
+   "core": "Apollonius of Perga lived during the Hellenistic period, approximately between 262 B.C. and 190 B.C. He is best known for his monumental work 'Conics', which defined the circle, ellipse, parabola, and hyperbola through the intersection of a plane with a double-napped right circular cone. Before him, these curves were often viewed as sections of different types of cones (acute, right, or obtuse). Apollonius demonstrated that all conic sections could be generated from a single cone by varying the inclination of the cutting plane. His geometric definitions formed the basis for the modern coordinate geometry approach used in JEE and NEET today. His work remains the historical foundation of all current textbook definitions in section 10.2.",
+   "example": "Consider a timeline where Apollonius begins his work in 240 B.C. and completes it by 210 B.C. His lifespan of approximately 262 to 190 B.C. spans 72 years. In this era, he defined the parabola (meaning 'comparison') and the hyperbola (meaning 'excess'). Check: 262 - 190 = 72 years.",
+   "shortcut": "Remember Apollonius as the 'Great Geometer' who unified the study of all conic sections into one single framework.",
+   "insight": "Just as modern physics unifies forces, Apollonius unified curves by showing they all come from the same geometric 'parent': the cone.",
+   "trap": "Confusing the time period; he lived in the 3rd century B.C., long before coordinate axes were invented by Descartes.",
+   "ncert": "NCERT Mathematics XI, 10.2 Sections of a Cone",
+   "figure": {
+    "key": "kit/444af108a7cd3a96.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "timeline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "timeline",
+     "events": [
+      {
+       "time": "262 B.C.",
+       "label": "Birth of Apollonius"
+      },
+      {
+       "time": "190 B.C.",
+       "label": "Death of Apollonius"
+      }
+     ],
+     "caption": "Historical timeline of Apollonius of Perga"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-cs-v3-140",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-conic-sections",
+   "subtopic_id": "jee-math-11-conic-sections-s01",
+   "title": "Degenerated Conic Sections: The Vertex Intersection",
+   "gist": "When the cutting plane passes exactly through the cone's vertex (V), the resulting section is a point, a line, or two intersecting lines.",
+   "core": "In standard conic sections, the plane avoids the vertex. If the plane passes through the vertex (V), we obtain 'degenerate' cases. If the plane's angle β with the axis satisfies α < β ≤ 90°, the intersection is a single point (the vertex itself). If β = α, the plane is tangent to a generator line, resulting in a single straight line. If 0 ≤ β < α, the plane cuts through both nappes at the vertex, forming a pair of intersecting straight lines. These represent the limiting cases of the circle/ellipse, parabola, and hyperbola respectively. These results are used in coordinate geometry to identify singular points or lines from second-degree equations.",
+   "formula": "0 \\le \\beta < \\alpha \\implies \\text{Two Lines}",
+   "example": "Let the cone's semi-vertical angle be α = 30°. 1. If the plane is horizontal (β = 90°) and passes through V, the section is a point. 2. If β = 30° and passes through V, it is one line. 3. If β = 15° and passes through V, it is two lines intersecting at V. Check: 15 < 30 fits the 'two lines' condition.",
+   "shortcut": "Vertex + Plane = Degenerate. If β < α (Hyperbola condition), it becomes two intersecting lines.",
+   "insight": "Think of a degenerate conic as a 'collapsed' version of a curve. A hyperbola's branches collapse into its asymptotes as it reaches the vertex.",
+   "trap": "Assuming a plane through the vertex can still form an ellipse; it only ever forms a point if the 'ellipse condition' is met at the vertex.",
+   "ncert": "NCERT Mathematics XI, 10.2 Sections of a Cone",
+   "figure": {
+    "key": "conic-sectio/fbd6a64fff911f71.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Ag2gaeh · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Ag2gaeh",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kegs-ausg-sg-s.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-cs-v3-125": {
+   "family": "flow",
+   "steps": [
+    "The Auxiliary Constant b: b = √(c² - a²)",
+    "b = √(c² - a²)",
+    "In the specific case where a = b"
+   ]
+  },
+  "wc-math11-cs-v3-126": {
+   "family": "flow",
+   "steps": [
+    "Symmetry of the Hyperbola Across Both Axes",
+    "f(x, y) = f(-x, y) = f(x, -y)"
+   ]
+  },
+  "wc-math11-cs-v3-127": {
+   "family": "flow",
+   "steps": [
+    "Lacroix Perpendicular Distance Formula",
+    "d = (β - aα - b)/(√(1 + a²))"
+   ]
+  },
+  "wc-math11-cs-v3-128": {
+   "family": "flow",
+   "steps": [
+    "Lame Equation for Intersecting Curves",
+    "a French civil engineer"
+   ]
+  },
+  "wc-math11-cs-v3-129": {
+   "family": "flow",
+   "steps": [
+    "Locus of Intersection Points",
+    "their common points satisfy both equations simultaneously"
+   ]
+  },
+  "wc-math11-cs-v3-130": {
+   "family": "flow",
+   "steps": [
+    "Applications of Conic Sections",
+    "The geometry of conics is not just theoretical"
+   ]
+  },
+  "wc-math11-cs-v3-131": {
+   "family": "flow",
+   "steps": [
+    "Distance of Point P from the Left Focus F₁",
+    "For a horizontal ellipse with centre at the origin"
+   ]
+  },
+  "wc-math11-cs-v3-132": {
+   "family": "flow",
+   "steps": [
+    "Parameters of the Horizontal Ellipse x²/25 + y²/9 = 1",
+    "c = √(a² - b²)"
+   ]
+  },
+  "wc-math11-cs-v3-133": {
+   "family": "flow",
+   "steps": [
+    "Converting 9x² + 4y² = 36 to Standard Form",
+    "x²/b² + y²/a² = 1"
+   ]
+  },
+  "wc-math11-cs-v3-134": {
+   "family": "compare",
+   "left": "x²/a² + y²/b² = 1 (a > b)",
+   "right": "x²/b² + y²/a² = 1 (a > b)",
+   "caption": "Horizontal vs Vertical Ellipse Orientation"
+  },
+  "wc-math11-cs-v3-135": {
+   "family": "flow",
+   "steps": [
+    "Analyzing the Ellipse 36x² + 4y² = 144",
+    "36x² + 4y² = 144 ⇒ x²/4 + y²/36 = 1"
+   ]
+  },
+  "wc-math11-cs-v3-136": {
+   "family": "flow",
+   "steps": [
+    "Naming of Conics: Apollonius of Perga",
+    "The vertex V divides it into two nappes"
+   ]
+  },
+  "wc-math11-cs-v3-137": {
+   "family": "photo"
+  },
+  "wc-math11-cs-v3-138": {
+   "family": "photo"
+  },
+  "wc-math11-cs-v3-139": {
+   "family": "timeline",
+   "events": [
+    {
+     "time": "262 B.C.",
+     "label": "Birth of Apollonius"
+    },
+    {
+     "time": "190 B.C.",
+     "label": "Death of Apollonius"
+    }
+   ],
+   "caption": "Historical timeline of Apollonius of Perga"
+  },
+  "wc-math11-cs-v3-140": {
+   "family": "photo"
+  }
+ }
+}

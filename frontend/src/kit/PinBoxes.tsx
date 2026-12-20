@@ -10,6 +10,7 @@ import { SPRING } from "@/src/kit/feedback";
 import { SweepLine, useMoves } from "@/src/kit/motion2";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { useTheme } from "@/src/theme";
+import { GlossOverlay } from "@/src/glass/liquid";
 import { useWaterHue } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 
@@ -44,6 +45,7 @@ function Box({ digit, active, testID }: { digit?: string; active: boolean; testI
   const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <Animated.View testID={testID} style={[styles.box, { backgroundColor: colors.glassTop, borderColor: active ? hue.stroke : colors.hairline }, st]}>
+      <GlossOverlay radius={16} />
       {active ? <BoxGlow /> : null}
       {digit ? <Animated.View entering={animate ? FadeInUp.springify().damping(14) : undefined} style={[styles.dot, { backgroundColor: colors.inputText }]} /> : null}
     </Animated.View>

@@ -11,6 +11,7 @@ import { FlatList, Platform, Pressable, ScrollView, StyleSheet, TextInput, View 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton, tapFeedback } from "@/src/glass/Glass";
+import { LiquidMaterial } from "@/src/glass/liquid";
 import { Icon } from "@/src/icons/Icon";
 import { useMoves } from "@/src/kit/motion2";
 import { Screen } from "@/src/layout/Screen";
@@ -96,7 +97,8 @@ export function CollegesHome() {
           <T variant="display" testID="colleges-title" style={styles.title}>Colleges</T>
         </View>
       </View>
-      <View style={[styles.search, { backgroundColor: colors.glassTop, borderColor: colors.border }]}>
+      <View style={[styles.search, { borderColor: colors.border }]}>
+        <LiquidMaterial radius={radius.lg} shadow={false} fill={colors.glassTop} />
         <TextInput testID="colleges-search" value={q} onChangeText={setQ} placeholder="College, short name ya shehar" placeholderTextColor={colors.textTertiary}
           style={[styles.input, { color: colors.inputText ?? colors.text }]} autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing" accessibilityLabel="College dhoondo" />
       </View>

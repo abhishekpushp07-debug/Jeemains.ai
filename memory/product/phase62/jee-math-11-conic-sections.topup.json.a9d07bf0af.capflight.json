@@ -1,0 +1,137 @@
+{
+"specs": {
+"The 'difference' in hyperbola definition is the distance to the farther point minus the distance to the closer.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Hyperbola: |PF₂ - PF₁| is the constant difference"
+},
+"In the hyperbola structure, the constant difference of focal distances |PF₂ – PF₁| equals 2a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 4,
+"b": 3,
+"caption": "Hyperbola focal distance difference |PF₂ - PF₁| = 2a"
+},
+"No portion of a hyperbola with transverse axis 2a exists between the lines x = +a and x = -a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2.5,
+"b": 2,
+"caption": "Hyperbola: no curve exists between x = -a and x = a"
+},
+"Standard hyperbolas can have foci located on either the x-axis or the y-axis.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Standard hyperbola with foci on the x-axis"
+},
+"If (x, y) lies on the hyperbola, then (-x, y), (x, -y), and (-x, -y) are also on it.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 4,
+"b": 2.5,
+"caption": "Hyperbola symmetry across both axes and the origin"
+},
+"A hyperbola is defined by a constant difference between distances from any point to two fixed foci.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 2,
+"caption": "Hyperbola defined by constant focal distance difference"
+},
+"For a horizontal ellipse (Fig 10.25), the foci coordinates are F₁(-c, 0) and F₂(c, 0).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Horizontal ellipse with foci F₁(-4, 0) and F₂(4, 0)"
+},
+"The ellipse 9x² + 4y² = 36 is written in standard form as (x²/4) + (y²/9) = 1.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 2,
+"b": 3,
+"caption": "Vertical ellipse x²/4 + y²/9 = 1"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 13,
+"code_ok": 13,
+"judged_ok": 8,
+"ideas": 48,
+"template_coverage_after": 0.167
+},
+"why": {
+"An ellipse is bounded by and touches the vertical lines x = -a and x = a.": "Vertical lines x = -4 and x = 4 incorrect.",
+"In Figure 10.26, the segment AF₂ represents half the length of the latus rectum, denoted l.": "Segment AF2 representing semi-latus rectum is missing.",
+"The coordinates of the latus rectum endpoint A for a horizontal ellipse are (c, b²/a).": "Coordinates and latus rectum value are incorrect.",
+"For the ellipse (x²/25) + (y²/9) = 1, the semi-axes are a=5, b=3, and focal distance c=4.": "Focal distance c=4 does not match text formula.",
+"In Example 9, foci are (±4, 0), vertices are (±5, 0), and major axis length is 10.": "Foci coordinates in caption do not match diagram."
+},
+"figplan": {
+"A hyperbola is the set of points where the difference of distances from two fixed points is constant.": "conic",
+"The 'difference' in hyperbola definition is the distance to the farther point minus the distance to the closer.": "conic",
+"For a hyperbola, the quantity b is defined by the equation b = √(c² – a²).": "concept",
+"In the hyperbola structure, the constant difference of focal distances |PF₂ – PF₁| equals 2a.": "conic",
+"No portion of a hyperbola with transverse axis 2a exists between the lines x = +a and x = -a.": "conic",
+"A hyperbola is symmetric with respect to both the transverse and conjugate axes.": "conic",
+"The hyperbola includes two foci, two vertices, a centre, a transverse axis, and a conjugate axis.": "conic",
+"Standard hyperbolas can have foci located on either the x-axis or the y-axis.": "conic",
+"If (x, y) lies on the hyperbola, then (-x, y), (x, -y), and (-x, -y) are also on it.": "conic",
+"In Example 17, the distance from the parabolic mirror's focus to its vertex is 5 cm.": "photo:parabolic mirror",
+"The depth of the parabolic mirror described in Example 17 is calculated to be 45 cm.": "photo:parabolic mirror",
+"The distance AB across the opening of the parabolic mirror in Example 17 is 60 cm.": "photo:parabolic mirror",
+"A beam 12 metres long supported at ends has a 3 cm central deflection in a parabolic shape.": "photo:deflected beam",
+"A 15 cm rod AB with endpoints on coordinate axes has a point P at AP = 6 cm.": "concept",
+"The locus of a point P on a 15 cm sliding rod where AP = 6 cm is an ellipse.": "conic",
+"A hyperbola is defined by a constant difference between distances from any point to two fixed foci.": "conic",
+"Euclid composed his famous treatise on geometry around the year 300 B.C.": "photo:Euclid",
+"The synthetic approach to geometry by Euclid and Sulbasutras persisted for roughly 1300 years.": "photo:ancient manuscript",
+"In 200 B.C., Apollonius authored 'The Conic', a definitive work on conic sections.": "photo:Apollonius",
+"Ancient Indians and Greeks studied geometry primarily through synthetic methods, essentially without using algebra.": "concept",
+"Modern analytic geometry is known as ‘Cartesian’ geometry, named after Rene Descartes.": "photo:Rene Descartes",
+"The philosopher and mathematician Rene Descartes lived from 1596 to 1650.": "photo:Rene Descartes",
+"Rene Descartes published his influential work ‘La Geometrie’ in 1637.": "photo:La Geometrie",
+"Pierre de Fermat (1601-1665) independently discovered the fundamental principles of analytical geometry.": "photo:Pierre de Fermat",
+"Fermat's treatise on geometry is titled 'Ad Locus Planos et Solidos Isagoge'.": "photo:Fermat treatise",
+"Pierre de Fermat’s work on analytical geometry was published posthumously in 1679.": "photo:Pierre de Fermat",
+"Isaac Barrow was a mathematician who deliberately avoided using the Cartesian method in his work.": "photo:Isaac Barrow",
+"Newton employed the method of undetermined coefficients to determine the equations of various curves.": "photo:Isaac Newton",
+"Newton utilized multiple coordinate systems, including polar and bipolar coordinates, for his geometric studies.": "photo:Isaac Newton",
+"Gottfried Wilhelm Leibniz introduced the mathematical terms ‘abscissa’, ‘ordinate’, and ‘coordinate’.": "photo:Leibniz",
+"L’ Hospital authored an important and influential textbook on analytical geometry around 1700.": "photo:L Hospital",
+"Clairaut (1729) was the first to present the distance formula, though in a clumsy mathematical form.": "photo:Clairaut",
+"Clairaut introduced the intercept form of the linear equation in his geometric works.": "photo:Clairaut",
+"Gabriel Cramer (1750) made the first formal and consistent use of two coordinate axes.": "photo:Cramer",
+"Cramer expressed the equation of a circle in the form (y – a)² + (b – x)² = r².": "photo:Cramer",
+"Gaspard Monge (1781) formulated the modern ‘point-slope’ equation of a line: y – y′ = a(x – x′).": "photo:Gaspard Monge",
+"Monge established the condition for two lines to be perpendicular as aa′ + 1 = 0.": "photo:Gaspard Monge",
+"S.F. Lacroix (1765–1843) was a prolific writer of mathematics textbooks in the 18th and 19th centuries.": "photo:Lacroix",
+"Lacroix developed the ‘two-point’ form for the equation of a straight line.": "photo:Lacroix",
+"Lacroix derived the perpendicular distance from (α, β) to y = ax + b as (β – aα – b)/√(1 + a²).": "photo:Lacroix",
+"Lacroix provided the formula for the angle between two lines: tan θ = (a - a') / (1 + aa').": "photo:Lacroix",
+"C. Lame, a civil engineer, introduced the equation mE + m′E′ = 0 in 1818.": "photo:C Lame",
+"The equation mE + m′E′ = 0 describes a curve passing through the intersection of E=0 and E′=0.": "concept",
+"Archimedes (287–212 B.C.) and Apollonius (200 B.C.) were early pioneers in studying conic sections.": "photo:Archimedes",
+"Conic sections are vital tools for outer space exploration and studying atomic particle behavior.": "photo:space orbit",
+"In an ellipse, the focal distance c is calculated using the formula c = √(a² - b²).": "concept",
+"In Figure 10.23, point P resides at the major axis end and Q at the minor axis end.": "conic",
+"For a horizontal ellipse (Fig 10.25), the foci coordinates are F₁(-c, 0) and F₂(c, 0).": "conic",
+"The distance PF₁ from a point P(x, y) to focus F₁(-c, 0) is √((x + c)² + y²).": "graph",
+"The distance PF₂ from a point P(x, y) to focus F₂(c, 0) is √((x - c)² + y²).": "graph",
+"The focal distance PF₁ simplifies to the linear expression a + (c/a)x.": "concept",
+"The focal distance PF₂ simplifies to the linear expression a - (c/a)x.": "graph",
+"An ellipse is bounded by and touches the vertical lines x = -a and x = a.": "concept",
+"An ellipse is bounded by and touches the horizontal lines y = -b and y = b.": "conic",
+"In Figure 10.26, the segment AF₂ represents half the length of the latus rectum, denoted l.": "concept",
+"The coordinates of the latus rectum endpoint A for a horizontal ellipse are (c, b²/a).": "concept",
+"For the ellipse (x²/25) + (y²/9) = 1, the semi-axes are a=5, b=3, and focal distance c=4.": "concept",
+"In Example 9, foci are (±4, 0), vertices are (±5, 0), and major axis length is 10.": "concept",
+"In Example 9, the eccentricity is 4/5 and the total latus rectum length is 18/5.": "conic",
+"The ellipse 9x² + 4y² = 36 is written in standard form as (x²/4) + (y²/9) = 1.": "conic"
+}
+}

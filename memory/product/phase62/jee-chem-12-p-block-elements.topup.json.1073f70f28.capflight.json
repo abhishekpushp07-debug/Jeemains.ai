@@ -1,0 +1,174 @@
+{
+"specs": {
+"Methane combustion: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) with the liberation of heat.": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "Heat",
+"caption": "Combustion of methane"
+},
+"Orthoboric acid is sparingly soluble in cold water but exhibits high solubility in hot water.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Solubility (g/100mL)",
+"min": 0,
+"max": 40
+},
+"curves": [
+{
+"fn": "2.6*exp(0.0265*x)",
+"label": "H3BO3"
+}
+],
+"caption": "Solubility of orthoboric acid vs temperature"
+},
+"Boric acid features a layered structure where planar BO3 units are connected via hydrogen bonds.": {
+"family": "skeletal",
+"smiles": "OB(O)O",
+"name": "Boric acid",
+"caption": "Planar structure of boric acid"
+},
+"Acidity of boric acid in water: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": {
+"family": "scheme",
+"reactants": [
+"OB(O)O",
+"O"
+],
+"products": [
+"[B-](O)(O)(O)O",
+"[OH3+]"
+],
+"caption": "Lewis acidity of boric acid in water"
+},
+"Heating orthoboric acid (H3BO3) above 370 K yields metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"O=BO"
+],
+"conditions": "370 K",
+"caption": "Thermal decomposition of H3BO3 to HBO2"
+},
+"Further heating of metaboric acid (HBO2) results in the formation of boric oxide (B2O3).": {
+"family": "scheme",
+"reactants": [
+"O=BO"
+],
+"products": [
+"O=BOB=O"
+],
+"conditions": "Heat",
+"caption": "Thermal decomposition of HBO2 to B2O3"
+},
+"On a weight-to-weight basis, aluminium's electrical conductivity is twice that of copper.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Cond./Mass (rel.)",
+"min": 0,
+"max": 15
+},
+"bars": [
+{
+"x": 1,
+"y": 6.5,
+"label": "Cu"
+},
+{
+"x": 2,
+"y": 13.0,
+"label": "Al"
+}
+],
+"caption": "Electrical conductivity per unit mass: Al vs Cu"
+}
+},
+"report": {
+"template_planned": 35,
+"spec_written": 18,
+"code_ok": 10,
+"judged_ok": 7,
+"ideas": 53,
+"template_coverage_after": 0.132
+},
+"why": {},
+"figplan": {
+"Reaction: SiO2 + 2NaOH → Na2SiO3 + H2O. Silica reacts with sodium hydroxide to form sodium silicate.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O. Silica reacts with hydrogen fluoride producing silicon tetrafluoride.": "scheme",
+"Methane combustion: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) with the liberation of heat.": "scheme",
+"Lab prep of CO2: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "concept",
+"Reaction: SiO2 + 2NaOH → Na2SiO3 + H2O. Silica is dissolved by hot aqueous sodium hydroxide.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O. Silica is susceptible to attack by hydrogen fluoride gas.": "concept",
+"Silica reacts with hydrogen fluoride to produce volatile silicon tetrafluoride: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Heating methyl chloride with silicon produces MeSiCl3, Me2SiCl2, Me3SiCl, and small amounts of Me4Si.": "concept",
+"Fig 11.4 illustrates the layered structure of graphite, held together by weak van der Waals forces.": "skeletal",
+"Delocalised electrons in C60 molecular orbitals grant the Buckminsterfullerene molecule its characteristic aromatic character.": "photo:fullerene model",
+"Carbon black is utilized as a black pigment in inks and as a filler in tyres.": "photo:car tire",
+"The weight of diamond is measured in carats, where 1 carat is equal to 200 mg.": "photo:diamond stone",
+"Borax is a white crystalline solid represented by the chemical formula Na2B4O7·10H2O.": "concept",
+"The structure of borax contains distinct tetranuclear units with the formula [B4O5(OH)4]2-.": "concept",
+"The structural formula of borax is correctly represented as Na2[B4O5(OH)4]·8H2O.": "concept",
+"Borax dissolves in water to yield an alkaline solution due to the formation of NaOH.": "concept",
+"Hydrolysis of borax: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3 (orthoboric acid).": "concept",
+"Orthoboric acid (H3BO3) is a white crystalline solid noted for its soapy touch.": "photo:boric acid powder",
+"Orthoboric acid is sparingly soluble in cold water but exhibits high solubility in hot water.": "graph",
+"Boric acid is typically prepared by acidifying an aqueous solution of borax.": "concept",
+"Boric acid features a layered structure where planar BO3 units are connected via hydrogen bonds.": "skeletal",
+"In Fig. 11.1 (Boric acid structure), the dotted lines specifically represent hydrogen bonds.": "concept",
+"Acidity of boric acid in water: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": "scheme",
+"Heating orthoboric acid (H3BO3) above 370 K yields metaboric acid (HBO2).": "scheme",
+"Further heating of metaboric acid (HBO2) results in the formation of boric oxide (B2O3).": "scheme",
+"Diborane (B2H6) is the simplest known hydride of the element boron.": "concept",
+"Diborane is prepared by treating boron trifluoride (BF3) with LiAlH4 in diethyl ether.": "concept",
+"The laboratory preparation of diborane involves the oxidation of NaBH4 using iodine.": "concept",
+"Industrial production of diborane involves reacting BF3 with sodium hydride at 450 K.": "concept",
+"Diborane reacts with Lewis bases like NMe3 to produce adducts such as BH3·NMe3.": "concept",
+"Heating the ammonia-diborane adduct leads to the synthesis of borazine (B3N3H6).": "concept",
+"Borazine (B3N3H6) is commonly known as 'inorganic benzene' due to its cyclic structure.": "concept",
+"LiBH4 and NaBH4 are prepared by reacting metal hydrides with B2H6 in diethyl ether.": "concept",
+"Orthoboric acid is widely used as a mild antiseptic in medical applications.": "photo:antiseptic liquid",
+"Aluminium is a bright silvery-white metal featuring high tensile strength and electrical conductivity.": "photo:aluminium metal",
+"On a weight-to-weight basis, aluminium's electrical conductivity is twice that of copper.": "graph",
+"Aluminium forms important alloys with elements including Cu, Mn, Mg, Si, and Zn.": "concept",
+"AlCl3 achieves stability by dimerising into Al2Cl6 through bridging halogen bonds.": "concept",
+"Carbon is the seventeenth most abundant element by mass in the Earth's crust.": "concept",
+"Naturally occurring carbon contains two stable isotopes: 12C and 13C.": "concept",
+"Carbon has a third isotope, 14C, which exists alongside the stable 12C and 13C.": "concept",
+"The carbon isotope 14C is radioactive in nature.": "concept",
+"The radioactive isotope 14C has a measured half-life of 5770 years.": "graph",
+"The 14C isotope is utilized in radiocarbon dating to estimate the age of objects.": "photo:ancient fossil",
+"Silicon is the second most abundant element, constituting 27.7 % of the Earth's crust mass.": "ptrend",
+"Germanium is a rare element that exists only in trace amounts in the crust.": "concept",
+"Both LiBH4 and NaBH4 are frequently used as reducing agents in organic synthesis.": "concept",
+"LiBH4 and NaBH4 are useful starting materials for synthesizing other metal borohydrides.": "concept",
+"Aluminium is a metal that exhibits many chemical similarities to the non-metal boron.": "concept",
+"Boron occurs as orthoboric acid (H3BO3), borax (Na2B4O7·10H2O), and kernite (Na2B4O7·4H2O).": "photo:borax mineral",
+"In India, borax is naturally found in Puga Valley (Ladakh) and Sambhar Lake (Rajasthan).": "photo:Sambhar Lake",
+"The abundance of boron in the Earth's crust is extremely low, less than 0.0001% mass.": "concept",
+"Boron has two isotopic forms: 10B (19% abundance) and 11B (81% abundance).": "concept",
+"Aluminium holds the title of the most abundant metal in the Earth's crust.": "concept",
+"Aluminium is the third most abundant element (8.3% mass) after oxygen and silicon.": "concept",
+"The primary minerals of aluminium are Bauxite (Al2O3·2H2O) and Cryolite (Na3AlF6).": "photo:bauxite ore",
+"In India, aluminium is located as mica in MP, Karnataka, Orissa, and Jammu.": "photo:mica sheets",
+"Nihonium is a synthetic element represented by the symbol Nh and atomic number 113.": "concept",
+"The atomic mass of the radioactive element Nihonium is 286 g mol-1.": "concept",
+"Nihonium has the electronic configuration [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹.": "concept"
+}
+}

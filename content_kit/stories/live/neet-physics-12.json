@@ -1,0 +1,408 @@
+{
+ "class": 12,
+ "exam": "NEET",
+ "format": "story.v1",
+ "slides": [
+  {
+   "card_chapter": "neet-phy-12-electric-charges-and-fields",
+   "card_id": "wc-phy12-ecaf-v3-010",
+   "chapter": "Electric Charges and Fields",
+   "id": "wc-phy12-ecaf-v3-010",
+   "kind": "formula",
+   "latex": "Q_{total} = \\sum_{i=1}^{n} q_i",
+   "text": "The total charge of a system is the algebraic sum of its individual point charges, accounting for their positive or negative signs.",
+   "title": "Additivity of charges: Scalar algebraic summation"
+  },
+  {
+   "card_chapter": "neet-phy-12-electric-charges-and-fields",
+   "card_id": "wc-phy12-ecaf-v3-011",
+   "chapter": "Electric Charges and Fields",
+   "id": "wc-phy12-ecaf-v3-011",
+   "kind": "formula",
+   "latex": "\\Delta Q_{isolated} = 0",
+   "text": "The total electric charge of an isolated system remains unchanged over time, though charge carriers may be created or destroyed in pairs.",
+   "title": "Conservation of charge: Net charge is constant"
+  },
+  {
+   "card_chapter": "neet-phy-12-electric-charges-and-fields",
+   "card_id": "wc-phy12-ecaf-v3-013",
+   "chapter": "Electric Charges and Fields",
+   "id": "wc-phy12-ecaf-v3-013",
+   "kind": "formula",
+   "latex": "n = \\frac{q_{macro}}{e} \\gg 1",
+   "text": "At the macroscopic level, the discrete nature of charge (e) is so small that it appears continuous and quantisation can be ignored.",
+   "title": "Macroscopic vs. Microscopic Charge Scale"
+  },
+  {
+   "card_chapter": "neet-phy-12-electrostatic-potential-and-capacitance",
+   "card_id": "wc-phy12-epac-v3-001",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "id": "wc-phy12-epac-v3-001",
+   "kind": "formula",
+   "latex": "V = \\frac{W_{ext}}{q}",
+   "text": "The electrostatic potential at a point is the external work required to bring a unit positive charge from infinity to that point at a constant speed.",
+   "title": "Electrostatic Potential: Work per Unit Positive Charge"
+  },
+  {
+   "card_chapter": "neet-phy-12-electrostatic-potential-and-capacitance",
+   "card_id": "wc-phy12-epac-v3-002",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "id": "wc-phy12-epac-v3-002",
+   "kind": "formula",
+   "latex": "V_P - V_R = \\frac{U_P - U_R}{q}",
+   "text": "Only the difference in potential between two points is physically meaningful; the absolute value at a point depends on the chosen zero reference.",
+   "title": "Significance of Potential Difference: VP − VR"
+  },
+  {
+   "card_chapter": "neet-phy-12-electrostatic-potential-and-capacitance",
+   "card_id": "wc-phy12-epac-v3-004",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "id": "wc-phy12-epac-v3-004",
+   "kind": "formula",
+   "latex": "V(r) = \\frac{Q}{4\\pi\\epsilon_0 r}",
+   "text": "The electrostatic potential at distance r from a point charge Q is inversely proportional to r and possesses radial symmetry.",
+   "title": "Potential Due to a Point Charge: V = Q / (4πε₀r)"
+  },
+  {
+   "card_chapter": "neet-phy-12-current-electricity",
+   "card_id": "wc-phy12-ce-v3-001",
+   "chapter": "Current Electricity",
+   "id": "wc-phy12-ce-v3-001",
+   "kind": "formula",
+   "latex": "I = \\frac{q_+ - q_-}{t}",
+   "text": "Electric current is the net amount of charge crossing a specific area held perpendicular to the flow direction per unit of time.",
+   "title": "Electric Current: Net Charge Flow per Unit Time"
+  },
+  {
+   "card_chapter": "neet-phy-12-current-electricity",
+   "card_id": "wc-phy12-ce-v3-002",
+   "chapter": "Current Electricity",
+   "id": "wc-phy12-ce-v3-002",
+   "kind": "formula",
+   "latex": "I = q/t",
+   "text": "A steady current occurs when the rate of charge flow remains constant over time, analogous to the smooth flow of water in a river.",
+   "title": "Steady Current: Smooth and Constant Flow"
+  },
+  {
+   "card_chapter": "neet-phy-12-current-electricity",
+   "card_id": "wc-phy12-ce-v3-003",
+   "chapter": "Current Electricity",
+   "id": "wc-phy12-ce-v3-003",
+   "kind": "formula",
+   "latex": "I(t) = \\lim_{\\Delta t \\to 0} \\frac{\\Delta Q}{\\Delta t} = \\frac{dQ}{dt}",
+   "text": "For non-steady flows, current at any instant is the derivative of charge with respect to time, defined as the limit of Δ Q/Δ t as Δ t → 0.",
+   "title": "Instantaneous Current: I(t) = dQ/dt"
+  },
+  {
+   "card_chapter": "neet-phy-12-moving-charges-and-magnetism",
+   "card_id": "wc-phy12-mcam-v3-004",
+   "chapter": "Moving Charges and Magnetism",
+   "id": "wc-phy12-mcam-v3-004",
+   "kind": "formula",
+   "latex": "\\vec{B}_{net} = \\sum \\vec{B}_i",
+   "text": "The magnetic field B is a vector field that obeys the principle of superposition, where total B is the vector sum of individual fields.",
+   "title": "Magnetic Field (B): Vector and Superposition"
+  },
+  {
+   "card_chapter": "neet-phy-12-moving-charges-and-magnetism",
+   "card_id": "wc-phy12-mcam-v3-005",
+   "chapter": "Moving Charges and Magnetism",
+   "id": "wc-phy12-mcam-v3-005",
+   "kind": "formula",
+   "latex": "\\vec{F} = q [ \\vec{E} + (\\vec{v} \\times \\vec{B}) ]",
+   "text": "The total force on a charge q moving with velocity v in both E and B fields is given by the Lorentz force formula.",
+   "title": "Lorentz Force: Combined E and B Effects"
+  },
+  {
+   "card_chapter": "neet-phy-12-moving-charges-and-magnetism",
+   "card_id": "wc-phy12-mcam-v3-006",
+   "chapter": "Moving Charges and Magnetism",
+   "id": "wc-phy12-mcam-v3-006",
+   "kind": "formula",
+   "latex": "F = |q| v B \\sin\\theta",
+   "text": "The magnetic force magnitude is F = qvB sinθ. One Tesla is the field where 1C moving at 1m/s perpendicular to B feels 1N.",
+   "title": "Magnetic Force Magnitude and Tesla Unit"
+  },
+  {
+   "card_chapter": "neet-phy-12-magnetism-and-matter",
+   "card_id": "wc-phy12-mam-v3-003",
+   "chapter": "Magnetism and Matter",
+   "id": "wc-phy12-mam-v3-003",
+   "kind": "formula",
+   "latex": "\\vec{\\tau} = \\vec{m} \\times \\vec{B}",
+   "text": "A freely suspended bar magnet always aligns itself along the geographic North-South direction due to Earth's magnetic field.",
+   "title": "Free Suspension and Alignment"
+  },
+  {
+   "card_chapter": "neet-phy-12-magnetism-and-matter",
+   "card_id": "wc-phy12-mam-v3-005",
+   "chapter": "Magnetism and Matter",
+   "id": "wc-phy12-mam-v3-005",
+   "kind": "formula",
+   "latex": "F \\propto \\frac{q_m1 q_m2}{r^2}",
+   "text": "Similar magnetic poles repel each other, while opposite magnetic poles exert an attractive force.",
+   "title": "Magnetic Forces: Attraction and Repulsion"
+  },
+  {
+   "card_chapter": "neet-phy-12-magnetism-and-matter",
+   "card_id": "wc-phy12-mam-v3-006",
+   "chapter": "Magnetism and Matter",
+   "id": "wc-phy12-mam-v3-006",
+   "kind": "formula",
+   "latex": "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+   "text": "Isolated North or South poles do not exist; magnetic poles always occur in pairs, forming a dipole.",
+   "title": "Non-existence of Magnetic Monopoles"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-induction",
+   "card_id": "wc-phy12-ei-v3-011",
+   "chapter": "Electromagnetic Induction",
+   "id": "wc-phy12-ei-v3-011",
+   "kind": "formula",
+   "latex": "\\text{Direction} \\propto -\\Delta\\Phi",
+   "text": "The polarity of induced emf produces a current that always opposes the magnetic flux change which caused it.",
+   "title": "Lenz’s Law: The Direction of Induced EMF"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-induction",
+   "card_id": "wc-phy12-ei-v3-012",
+   "chapter": "Electromagnetic Induction",
+   "id": "wc-phy12-ei-v3-012",
+   "kind": "formula",
+   "latex": "\\varepsilon = -\\frac{d\\Phi_B}{dt}",
+   "text": "The negative sign in the Faraday-Lenz equation ε = −dΦ/dt mathematically represents the physical opposition to flux change.",
+   "title": "The Significance of the Negative Sign"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-induction",
+   "card_id": "wc-phy12-ei-v3-013",
+   "chapter": "Electromagnetic Induction",
+   "id": "wc-phy12-ei-v3-013",
+   "kind": "formula",
+   "latex": "F_{repulsive} \\propto -v",
+   "text": "Pushing a North pole toward a coil induces a counter-clockwise current that creates a North face, resisting the magnet's entry.",
+   "title": "Approaching North Pole: Magnetic Repulsion"
+  },
+  {
+   "card_chapter": "neet-phy-12-alternating-current",
+   "card_id": "wc-phy12-ac-v3-001",
+   "chapter": "Alternating Current",
+   "id": "wc-phy12-ac-v3-001",
+   "kind": "formula",
+   "latex": "v = v_m \\sin(\\omega t)",
+   "text": "Alternating voltage (AC) varies as a sine function of time, reversing direction periodically with peak value vₘ and angular frequency ω.",
+   "title": "Sinusoidal Alternating Voltage: v = vₘ sin(ωt)"
+  },
+  {
+   "card_chapter": "neet-phy-12-alternating-current",
+   "card_id": "wc-phy12-ac-v3-002",
+   "chapter": "Alternating Current",
+   "id": "wc-phy12-ac-v3-002",
+   "kind": "formula",
+   "latex": "v_m \\sin(\\omega t) = i R",
+   "text": "For a purely resistive AC circuit, the instantaneous source voltage is always equal to the potential drop across the resistor (iR).",
+   "title": "Kirchhoff's Loop Rule in AC Resistor Circuits"
+  },
+  {
+   "card_chapter": "neet-phy-12-alternating-current",
+   "card_id": "wc-phy12-ac-v3-003",
+   "chapter": "Alternating Current",
+   "id": "wc-phy12-ac-v3-003",
+   "kind": "formula",
+   "latex": "i = i_m \\sin(\\omega t)",
+   "text": "The current through a resistor follows the same sinusoidal pattern as the applied voltage, with a peak current given by iₘ = vₘ/R.",
+   "title": "Instantaneous Current in a Resistor: i = iₘ sin(ωt)"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-waves",
+   "card_id": "wc-phy12-ew-v3-001",
+   "chapter": "Electromagnetic Waves",
+   "id": "wc-phy12-ew-v3-001",
+   "kind": "formula",
+   "latex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i(t)",
+   "text": "Standard Ampere's Law fails for a charging capacitor because it gives different magnetic field values depending on the surface chosen.",
+   "title": "Inconsistency in Ampere's Circuital Law"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-waves",
+   "card_id": "wc-phy12-ew-v3-002",
+   "chapter": "Electromagnetic Waves",
+   "id": "wc-phy12-ew-v3-002",
+   "kind": "formula",
+   "latex": "B(2\\pi r) = \\mu_0 i(t)",
+   "text": "Outside a capacitor, a flat Amperian loop correctly captures the conduction current i, predicting a non-zero magnetic field B.",
+   "title": "Applying Law to Surface S1: The Flat Disk"
+  },
+  {
+   "card_chapter": "neet-phy-12-electromagnetic-waves",
+   "card_id": "wc-phy12-ew-v3-003",
+   "chapter": "Electromagnetic Waves",
+   "id": "wc-phy12-ew-v3-003",
+   "kind": "formula",
+   "latex": "\\oint \\vec{B} \\cdot d\\vec{l} = 0",
+   "text": "A surface passing between capacitor plates encloses no conduction current, leading to a zero magnetic field prediction in the old law.",
+   "title": "Applying Law to Surface S2: The Gap Surface"
+  },
+  {
+   "card_chapter": "neet-phy-12-ray-optics-and-optical-instruments",
+   "card_id": "wc-phy12-roaoi-v3-001",
+   "chapter": "Ray Optics and Optical Instruments",
+   "id": "wc-phy12-roaoi-v3-001",
+   "kind": "formula",
+   "latex": "\\theta_i = \\theta_r",
+   "text": "The angle of incidence equals the angle of reflection, and the incident ray, reflected ray, and normal all lie in a single plane.",
+   "title": "The Laws of Reflection: θᵢ = θᵣ"
+  },
+  {
+   "card_chapter": "neet-phy-12-ray-optics-and-optical-instruments",
+   "card_id": "wc-phy12-roaoi-v3-003",
+   "chapter": "Ray Optics and Optical Instruments",
+   "id": "wc-phy12-roaoi-v3-003",
+   "kind": "formula",
+   "latex": "x > 0 \\text{ (along incident light)}",
+   "text": "In spherical optics, the pole (mirror) or optical centre (lens) is the origin. Direction of incident light is always positive.",
+   "title": "Cartesian Sign Convention: The Origin and Positive X"
+  },
+  {
+   "card_chapter": "neet-phy-12-ray-optics-and-optical-instruments",
+   "card_id": "wc-phy12-roaoi-v3-004",
+   "chapter": "Ray Optics and Optical Instruments",
+   "id": "wc-phy12-roaoi-v3-004",
+   "kind": "formula",
+   "latex": "u < 0 \\text{ (for real objects)}",
+   "text": "Distances measured in the direction opposite to incident light are taken as negative. This usually includes real objects.",
+   "title": "Negative Distances in Cartesian Convention"
+  },
+  {
+   "card_chapter": "neet-phy-12-wave-optics",
+   "card_id": "wc-phy12-wo-v3-003",
+   "chapter": "Wave Optics",
+   "id": "wc-phy12-wo-v3-003",
+   "kind": "formula",
+   "latex": "\\phi = \\text{constant}",
+   "text": "A wavefront is the locus of all points in a medium that are vibrating in the same phase at a given instant.",
+   "title": "The Wavefront: Surface of Constant Phase"
+  },
+  {
+   "card_chapter": "neet-phy-12-wave-optics",
+   "card_id": "wc-phy12-wo-v3-005",
+   "chapter": "Wave Optics",
+   "id": "wc-phy12-wo-v3-005",
+   "kind": "formula",
+   "latex": "A \\propto \\frac{1}{r}, I \\propto \\frac{1}{r^2}",
+   "text": "A point source in an isotropic medium emits waves that form expanding concentric spheres as wavefronts.",
+   "title": "Spherical Wavefronts from Point Sources"
+  },
+  {
+   "card_chapter": "neet-phy-12-wave-optics",
+   "card_id": "wc-phy12-wo-v3-008",
+   "chapter": "Wave Optics",
+   "id": "wc-phy12-wo-v3-008",
+   "kind": "formula",
+   "latex": "v = \\frac{\\Delta x}{\\Delta t}",
+   "text": "Wavefronts are surfaces of constant phase. The wave speed is the rate at which these surfaces move outward from the source.",
+   "title": "Wavefront Speed and Geometry"
+  },
+  {
+   "card_chapter": "neet-phy-12-dual-nature-of-radiation-and-matter",
+   "card_id": "wc-phy12-dnoram-v3-001",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "id": "wc-phy12-dnoram-v3-001",
+   "kind": "formula",
+   "latex": "e/m = 1.76 \\times 10^{11} \\text{ C/kg}",
+   "text": "J.J. Thomson proved cathode rays are streams of fast-moving negatively charged particles, later named electrons, with a fixed charge-to-mass ratio.",
+   "title": "Thomson's e/m Experiment for Cathode Rays"
+  },
+  {
+   "card_chapter": "neet-phy-12-dual-nature-of-radiation-and-matter",
+   "card_id": "wc-phy12-dnoram-v3-003",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "id": "wc-phy12-dnoram-v3-003",
+   "kind": "formula",
+   "latex": "q = ne, \\text{ where } n = 1, 2, 3...",
+   "text": "R.A. Millikan proved that electric charge is quantised, meaning it always exists as an integral multiple of a basic unit, e = 1.602 × 10⁻¹⁹ C.",
+   "title": "Millikan’s Oil-Drop Experiment and Quantisation"
+  },
+  {
+   "card_chapter": "neet-phy-12-atoms",
+   "card_id": "wc-phy12-a-v3-002",
+   "chapter": "Atoms",
+   "id": "wc-phy12-a-v3-002",
+   "kind": "formula",
+   "latex": "Σ q = q_{pos} + q_{neg} = 0",
+   "text": "Atoms are electrically neutral, meaning the total negative charge of electrons must be balanced by an equal amount of positive charge.",
+   "title": "Atomic Neutrality and Positive Charge"
+  },
+  {
+   "card_chapter": "neet-phy-12-atoms",
+   "card_id": "wc-phy12-a-v3-007",
+   "chapter": "Atoms",
+   "id": "wc-phy12-a-v3-007",
+   "kind": "formula",
+   "latex": "\\frac{1}{\\lambda} = R \\left( \\frac{1}{2^2} - \\frac{1}{n^2} \\right)",
+   "text": "Johann Balmer discovered a simple mathematical formula to predict the wavelengths of visible lines in the hydrogen spectrum.",
+   "title": "The Balmer Formula for Hydrogen (1885)"
+  },
+  {
+   "card_chapter": "neet-phy-12-nuclei",
+   "card_id": "wc-phy12-n-v3-002",
+   "chapter": "Nuclei",
+   "id": "wc-phy12-n-v3-002",
+   "kind": "formula",
+   "latex": "1\\,u = \\frac{1}{12} \\text{ mass of } {}^{12}\\text{C atom}",
+   "text": "The unified atomic mass unit (u) is exactly 1/12th the mass of a neutral carbon-12 atom in its ground state.",
+   "title": "Defining Atomic Mass Unit (u) via Carbon-12"
+  },
+  {
+   "card_chapter": "neet-phy-12-nuclei",
+   "card_id": "wc-phy12-n-v3-003",
+   "chapter": "Nuclei",
+   "id": "wc-phy12-n-v3-003",
+   "kind": "formula",
+   "latex": "1\\,u = 1.660539 \\times 10^{-27}\\,\\text{kg}",
+   "text": "1u = 1.660539 × 10⁻²⁷ kg. It is the fundamental conversion factor between macroscopic and microscopic mass scales.",
+   "title": "The Kilogram Equivalent of 1 Atomic Mass Unit"
+  },
+  {
+   "card_chapter": "neet-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "card_id": "wc-phy12-semdasc-v3-001",
+   "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "id": "wc-phy12-semdasc-v3-001",
+   "kind": "formula",
+   "latex": "\\sigma = \\frac{1}{\\rho}",
+   "text": "Solids are grouped into metals, semiconductors, and insulators based on their electrical resistivity (ρ) and conductivity (σ).",
+   "title": "Classification by Conductivity and Resistivity"
+  },
+  {
+   "card_chapter": "neet-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "card_id": "wc-phy12-semdasc-v3-004",
+   "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "id": "wc-phy12-semdasc-v3-004",
+   "kind": "formula",
+   "latex": "N_{states} = 8N",
+   "text": "In solids, overlapping electron orbits from many atoms create continuous bands of allowed energy levels instead of discrete states.",
+   "title": "Energy Band Formation in Solids"
+  },
+  {
+   "card_chapter": "neet-phy-12-experimental-skills",
+   "card_id": "wc-phy12-es-v3-002",
+   "chapter": "Experimental Skills",
+   "id": "wc-phy12-es-v3-002",
+   "kind": "formula",
+   "latex": "LC = \\frac{1}{n} \\text{MSD}",
+   "text": "Standard Vernier design uses n VSDs to match n-1 MSDs, resulting in a least count that is 1/n of the main scale division.",
+   "title": "Vernier Scale Condition: n VSD = (n - 1) MSD"
+  },
+  {
+   "card_chapter": "neet-phy-12-experimental-skills",
+   "card_id": "wc-phy12-es-v3-003",
+   "chapter": "Experimental Skills",
+   "id": "wc-phy12-es-v3-003",
+   "kind": "formula",
+   "latex": "Τ = MSR + (N \\times LC)",
+   "text": "Total Reading = Main Scale Reading (MSR) + (Vernier Coinciding Division × LC). Ensure both parts use the same units.",
+   "title": "Calculating Total Reading with Vernier Calipers"
+  }
+ ],
+ "subject": "Physics"
+}

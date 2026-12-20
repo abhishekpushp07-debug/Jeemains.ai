@@ -1,0 +1,118 @@
+{
+"specs": {
+"Property P2: The integral ∫ₐᵇ f(x) dx can be split into ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx.": {
+"family": "area",
+"f": "0.1*x**2 + 1",
+"a": 1,
+"b": 5,
+"caption": "Property P2: ∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx"
+},
+"Example 41 result: The definite integral ∫₋₁³/² |x sin πx| dx equals 3/π + 1/π².": {
+"family": "area",
+"f": "abs(x * sin(pi * x))",
+"a": -1,
+"b": 1.5,
+"caption": "Integral of |x sin(πx)| from -1 to 1.5"
+},
+"Miscellaneous Exercise 33: The definite integral ∫₀¹ x eˣ dx is verified to be 1.": {
+"family": "area",
+"f": "x * exp(x)",
+"a": 0,
+"b": 1,
+"caption": "Definite integral of x eˣ from 0 to 1"
+},
+"Alternative standard form: ∫ [1 / √(1 - x²)] dx = -cos⁻¹ x + C.": {
+"family": "invtrig",
+"fn": "acos",
+"x": 0.5,
+"caption": "The inverse cosine function y = arccos(x)"
+},
+"General exponential integral: ∫ aˣ dx = (aˣ / log a) + C.": {
+"family": "fplot",
+"f": "2**x",
+"x": [
+-2,
+3
+],
+"caption": "Exponential function y = aˣ for a = 2"
+},
+"Example 26 Result: The definite integral ∫₋₁¹ 5x⁴ √(x⁵ + 1) dx equals 4√2 / 3.": {
+"family": "area",
+"f": "5 * x**4 * sqrt(x**5 + 1)",
+"a": -1,
+"b": 1,
+"caption": "Integral of 5x⁴√(x⁵ + 1) from -1 to 1"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 6,
+"judged_ok": 6,
+"ideas": 25,
+"template_coverage_after": 0.24
+},
+"why": {},
+"figplan": {
+"Property P1 implies that the definite integral over a single point is zero: ∫ₐᵃ f(x) dx = 0.": "area",
+"Property P2: The integral ∫ₐᵇ f(x) dx can be split into ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx.": "area",
+"Property P5: ∫₀²ᵃ f(x) dx equals the sum of ∫₀ᵃ f(x) dx and ∫₀ᵃ f(2a - x) dx.": "area",
+"Property P6: ∫₀²ᵃ f(x) dx = 2 ∫₀ᵃ f(x) dx if the integrand satisfies f(2a - x) = f(x).": "concept",
+"Property P6: ∫₀²ᵃ f(x) dx = 0 if the integrand satisfies f(2a - x) = -f(x).": "area",
+"The proof of property P0 follows directly by applying the change of variable substitution x = t.": "concept",
+"Example 30: The integral ∫₀π [x sin x / (1 + cos² x)] dx evaluates to π² / 4.": "graph",
+"Indefinite integral Property 1: The integral of a sum ∫ [f(x) + g(x)] dx = ∫ f(x) dx + ∫ g(x) dx.": "concept",
+"Indefinite integral Property 2: For any real constant k, ∫ k f(x) dx = k ∫ f(x) dx.": "concept",
+"If f(x) = f(a - x) and g(x) + g(a - x) = 4, then ∫₀ᵃ f(x) g(x) dx = 2 ∫₀ᵃ f(x) dx.": "concept",
+"Example 35: The integral of (cos 6x) / √(1 + sin 6x) dx is (1/3)√(1 + sin 6x) + C.": "concept",
+"Example 36: Evaluate ∫ (x⁴ - x)^(1/4) / x⁵ dx by substituting 1 - x⁻³ = t.": "concept",
+"Example 36: The value of ∫ (x⁴ - x)^(1/4) / x⁵ dx is (4/15)(1 - x⁻³)^(5/4) + C.": "concept",
+"Example 38: The integral ∫ [log(log x) + (log x)⁻²] dx is x log(log x) - x / (log x) + C.": "concept",
+"Example 39: ∫ (√cot x + √tan x) dx = √2 tan⁻¹[(tan x - 1) / (√2 tan x)] + C.": "concept",
+"Example 40: To integrate (sin 2x cos 2x) / √(9 - cos⁴ 2x), use the substitution cos²(2x) = t.": "concept",
+"Example 41: The modulus function f(x) = |x sin πx| simplifies to x sin πx for -1 ≤ x ≤ 1.": "concept",
+"Example 41: The modulus function f(x) = |x sin πx| simplifies to -x sin πx for 1 ≤ x ≤ 3/2.": "graph",
+"Example 41 result: The definite integral ∫₋₁³/² |x sin πx| dx equals 3/π + 1/π².": "area",
+"Example 42: The value of the definite integral ∫₀π [x / (a² cos² x + b² sin² x)] dx is π² / (2ab).": "graph",
+"Misc. Exercise 3: Use the substitution x = a/t to evaluate the integral ∫ 1 / [x √(ax - x²)] dx.": "concept",
+"Misc. Exercise 5: Use the substitution x = t⁶ to evaluate the integral ∫ 1 / [x^(1/2) + x^(1/3)] dx.": "concept",
+"Miscellaneous Exercise 33: The definite integral ∫₀¹ x eˣ dx is verified to be 1.": "area",
+"Miscellaneous Exercise 34: The integral ∫₋₁¹ x¹⁷ cos⁴ x dx is 0 as the integrand is odd.": "graph",
+"Miscellaneous Exercise 35: The definite integral ∫₀π/² sin³ x dx is evaluated as 2/3.": "area",
+"Miscellaneous Exercise 37: The definite integral ∫₀¹ sin⁻¹ x dx evaluates to π/2 - 1.": "area",
+"Exercise 40: If f(a + b - x) = f(x), then ∫ₐᵇ x f(x) dx = [(a + b)/2] ∫ₐᵇ f(x) dx.": "concept",
+"Power Rule: ∫ xⁿ dx = [xⁿ⁺¹ / (n + 1)] + C, provided that n ≠ -1.": "concept",
+"The integral of the constant differential dx is x + C.": "concept",
+"Standard form: ∫ [1 / √(1 - x²)] dx = sin⁻¹ x + C.": "invtrig",
+"Alternative standard form: ∫ [1 / √(1 - x²)] dx = -cos⁻¹ x + C.": "invtrig",
+"Alternative standard form: ∫ [1 / (1 + x²)] dx = -cot⁻¹ x + C.": "invtrig",
+"Integral of the exponential function: ∫ eˣ dx = eˣ + C.": "fplot",
+"General exponential integral: ∫ aˣ dx = (aˣ / log a) + C.": "fplot",
+"Logarithmic integral: ∫ (1/x) dx = log |x| + C.": "fplot",
+"Partial Fractions: (px + q) / [(x - a)(x - b)] = A/(x - a) + B/(x - b) for a ≠ b.": "concept",
+"Partial Fractions: (px + q) / (x - a)² = A/(x - a) + B/(x - a)².": "concept",
+"Partial Fractions: (px² + qx + r) / [(x - a)(x - b)(x - c)] = A/(x-a) + B/(x-b) + C/(x-c).": "concept",
+"Partial Fractions: (px² + qx + r) / [(x - a)²(x - b)] = A/(x-a) + B/(x-a)² + C/(x-b).": "concept",
+"Partial Fractions: (px² + qx + r) / [(x - a)(x² + bx + c)] = A/(x-a) + (Bx + C)/(x² + bx + c).": "concept",
+"Standard form: ∫ [1 / (x² - a²)] dx = (1/2a) log |(x - a) / (x + a)| + C.": "graph",
+"Standard form: ∫ [1 / (a² - x²)] dx = (1/2a) log |(a + x) / (a - x)| + C.": "graph",
+"Standard form: ∫ [1 / √(x² - a²)] dx = log |x + √(x² - a²)| + C.": "graph",
+"Standard form: ∫ [1 / √(a² - x²)] dx = sin⁻¹(x/a) + C.": "invtrig",
+"Special form: ∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C.": "concept",
+"∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) log |x + √(x² - a²)| + C.": "concept",
+"∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) log |x + √(x² + a²)| + C.": "concept",
+"∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a) + C.": "area",
+"Completing the square: ax² + bx + c = a[(x + b/2a)² + (c/a - b²/4a²)].": "concept",
+"To integrate (px + q) / (ax² + bx + c), express px + q as A[d/dx(ax² + bx + c)] + B.": "concept",
+"Definite Integral Step 1: Find the indefinite integral by substituting y = f(x) or x = g(y).": "concept",
+"Example 26: Substitute t = x⁵ + 1 to evaluate the integral ∫ 5x⁴ √(x⁵ + 1) dx.": "concept",
+"Example 26 Limit Change: Under t = x⁵ + 1, x = -1 becomes t = 0 and x = 1 becomes t = 2.": "concept",
+"Example 26 Result: The definite integral ∫₋₁¹ 5x⁴ √(x⁵ + 1) dx equals 4√2 / 3.": "area",
+"Example 27: Use the substitution t = tan⁻¹ x to evaluate ∫ [tan⁻¹ x / (1 + x²)] dx.": "concept",
+"Example 27 Limit Change: Under t = tan⁻¹ x, x = 0 becomes t = 0 and x = 1 becomes t = π/4.": "numline",
+"Example 27 Result: The definite integral ∫₀¹ [tan⁻¹ x / (1 + x²)] dx equals π² / 32.": "area",
+"Exercise 7.9 Q1: Evaluate ∫₀¹ [x / (x² + 1)] dx using the substitution t = x² + 1.": "concept",
+"Exercise 7.9 Q2: Evaluate ∫₀π/² [√(sin φ) cos⁵ φ] dφ using trigonometric substitution.": "concept",
+"Exercise 7.9 Q3: Evaluate ∫₀¹ sin⁻¹[2x / (1 + x²)] dx by substituting x = tan θ.": "concept"
+}
+}

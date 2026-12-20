@@ -78,6 +78,7 @@ export default function Entry() {
       <View style={styles.footer}>
         <T testID="entry-pin-notice" variant="caption" tone="secondary" style={styles.center}>Your PIN protects sign-in. No OTP is sent.</T>
         <LinkButton testID="entry-privacy-link" label="Privacy policy & account deletion" onPress={() => { setPin(""); setPin2(""); router.push("/privacy"); }} />
+        <LinkButton testID="entry-terms-link" label="Terms of use" onPress={() => { setPin(""); setPin2(""); router.push("/terms"); }} />
       </View>
     </AuthShell>
   );

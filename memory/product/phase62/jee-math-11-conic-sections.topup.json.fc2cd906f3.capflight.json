@@ -1,0 +1,188 @@
+{
+"specs": {
+"The quantity b for a hyperbola is defined by the equation b = √(c² – a²).": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 3,
+"b": 4,
+"caption": "Hyperbola b = √(c² – a²) calculation with a=3, b=4"
+},
+"In Figure 10.28, the constant difference PF2 – PF1 for a hyperbola is equal to 2a.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 1.5,
+"caption": "Constant difference PF2 – PF1 = 2a for a hyperbola"
+},
+"If point (x, y) is on a hyperbola, (-x, y), (x, -y), and (-x, -y) are also present.": {
+"family": "conic",
+"kind": "hyperbola",
+"a": 2,
+"b": 2,
+"caption": "Hyperbola symmetry for points (±x, ±y)"
+},
+"The focal distance c of an ellipse is calculated as c = √(a² - b²).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse with a=5, b=3 showing focal distance c=4"
+},
+"The simplified distance from the first focus to point P is PF1 = a + (c/a)x.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 4,
+"caption": "Focal distance PF1 = a + (c/a)x on an ellipse"
+},
+"An ellipse lies between and touches the vertical lines x = -a and x = a.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 2,
+"caption": "Ellipse bounded by vertical lines x = ±4"
+},
+"In Figure 10.26, the segment AF2 represents the semi-latus rectum length, denoted as l.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 4,
+"caption": "Semi-latus rectum segment AF2 of an ellipse"
+},
+"Example 9: For (x²/25) + (y²/9) = 1, the parameters are a = 5, b = 3, c = 4.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Ellipse (x²/25) + (y²/9) = 1 with a=5, b=3, c=4"
+},
+"Example 9: Foci are (±4, 0), vertices (±5, 0), and major axis length is 10.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5,
+"b": 3,
+"caption": "Foci (±4, 0) and vertices (±5, 0) of an ellipse"
+},
+"Example 10: Standard form of 9x² + 4y² = 36 is (x²/4) + (y²/9) = 1.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 2,
+"b": 3,
+"caption": "Standard form (x²/4) + (y²/9) = 1"
+},
+"Example 10: The major axis is along the y-axis because 9 is greater than 4.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 2,
+"b": 3,
+"caption": "Ellipse with major axis on y-axis (9 > 4)"
+},
+"Example 11: Equation is (x²/169) + (y²/144) = 1 since b² = 13² - 5².": {
+"family": "conic",
+"kind": "ellipse",
+"a": 13,
+"b": 12,
+"caption": "Ellipse (x²/169) + (y²/144) = 1"
+},
+"For an ellipse with a = 10 and c = 5, the value of b² equals 75.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 10,
+"b": 8.66,
+"caption": "Ellipse with a=10, c=5, b=√75"
+},
+"Equation 7x² + 15y² = 247 represents an ellipse passing through (4, 3) and (-1, 4).": {
+"family": "conic",
+"kind": "ellipse",
+"a": 5.94,
+"b": 4.06,
+"caption": "Ellipse 7x² + 15y² = 247 passing through (4, 3)"
+},
+"Exercise 10.3 problem 1 provides the ellipse equation x²/36 + y²/16 = 1.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 6,
+"b": 4,
+"caption": "Ellipse equation x²/36 + y²/16 = 1"
+},
+"Exercise 10.4, Item 7: Find the parabola equation with focus (6,0) and directrix x = -6.": {
+"family": "conic",
+"kind": "parabola",
+"a": 6,
+"caption": "Parabola y² = 24x with focus (6, 0) and directrix x = -6"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 22,
+"code_ok": 19,
+"judged_ok": 16,
+"ideas": 36,
+"template_coverage_after": 0.444
+},
+"why": {
+"Figure 10.12 shows deriving the circle equation with center C(h, k) and point P(x, y).": "Center is at origin (0,0), not C(h, k) with P(x,y)."
+},
+"figplan": {
+"The quantity b for a hyperbola is defined by the equation b = √(c² – a²).": "conic",
+"In Figure 10.28, the constant difference PF2 – PF1 for a hyperbola is equal to 2a.": "conic",
+"A hyperbola is symmetric with respect to both the transverse and conjugate axes.": "conic",
+"If point (x, y) is on a hyperbola, (-x, y), (x, -y), and (-x, -y) are also present.": "conic",
+"Example 17: The distance from the focus to the vertex of the parabolic mirror is 5 cm.": "photo:parabolic mirror",
+"Example 17: The depth of the parabolic mirror measured along the axis is 45 cm.": "photo:parabolic mirror",
+"Example 17: The total width distance AB for the parabolic mirror is 60 cm.": "photo:parabolic mirror",
+"A beam 12 metres apart has a central parabolic deflection of 3 cm.": "photo:deflected beam",
+"A 15 cm rod AB with endpoints on coordinate axes has point P at AP = 6 cm.": "concept",
+"The locus of point P on a 15 cm rod where AP = 6 cm is an ellipse.": "conic",
+"Euclid wrote his definitive treatise on geometry around 300 B.C.": "photo:Euclid statue",
+"The synthetic approach to geometry by Euclid and Sulbasutras continued for approximately 1300 years.": "concept",
+"Pierre de Fermat's treatise is titled Ad Locus Planos et Solidos Isagoge (Introduction to Loci).": "photo:Fermat manuscript",
+"Monge gave the condition of perpendicularity for two lines as the equation aa′ + 1 = 0.": "concept",
+"Lacroix's formula for perpendicular distance from (α, β) to y=ax+b is (β–aα–b)/√(1+a²).": "concept",
+"Lacroix gave the angle between two lines as tan θ = (a - a') / (1 + aa').": "concept",
+"Civil engineer C. Lame introduced the equation mE + m′E′ = 0 in 1818.": "concept",
+"mE + m′E′ = 0 represents a curve through the intersection points of loci E=0 and E′=0.": "concept",
+"Conic sections are vital for outer space exploration and research into atomic particle behavior.": "photo:atomic collision",
+"The focal distance c of an ellipse is calculated as c = √(a² - b²).": "conic",
+"PF1 in terms of coordinates is expressed as the distance √( (x + c)² + y² ).": "concept",
+"PF2 in terms of coordinates is expressed as the distance √( (x - c)² + y² ).": "conic",
+"The simplified distance from the first focus to point P is PF1 = a + (c/a)x.": "conic",
+"The simplified distance from the second focus to point P is PF2 = a - (c/a)x.": "conic",
+"An ellipse lies between and touches the vertical lines x = -a and x = a.": "conic",
+"An ellipse lies between and touches the horizontal lines y = -b and y = b.": "conic",
+"In Figure 10.26, the segment AF2 represents the semi-latus rectum length, denoted as l.": "conic",
+"The coordinates of the latus rectum's end point A are given by (c, b² / a).": "concept",
+"Example 9: For (x²/25) + (y²/9) = 1, the parameters are a = 5, b = 3, c = 4.": "conic",
+"Example 9: Foci are (±4, 0), vertices (±5, 0), and major axis length is 10.": "conic",
+"Example 9: The eccentricity is 4/5 and the length of the latus rectum is 18/5.": "conic",
+"Example 10: Standard form of 9x² + 4y² = 36 is (x²/4) + (y²/9) = 1.": "conic",
+"Example 10: The major axis is along the y-axis because 9 is greater than 4.": "conic",
+"Example 10: The values are a = 3, b = 2, c = √5, and eccentricity e = √5/3.": "concept",
+"Example 10: Foci are (0, ±√5), vertices are (0, ±3), and major axis length is 6.": "conic",
+"Example 11: Equation is (x²/169) + (y²/144) = 1 since b² = 13² - 5².": "conic",
+"For an ellipse with a = 10 and c = 5, the value of b² equals 75.": "conic",
+"Solving 16/a² + 9/b² = 1 and 1/a² + 16/b² = 1 yields a² = 247/7, b² = 247/15.": "concept",
+"Equation 7x² + 15y² = 247 represents an ellipse passing through (4, 3) and (-1, 4).": "conic",
+"Exercise 10.3 problem 1 provides the ellipse equation x²/36 + y²/16 = 1.": "conic",
+"Exercise 10.3 problem 2 provides the ellipse equation x²/4 + y²/25 = 1.": "conic",
+"Exercise 10.3 problem 6 provides the ellipse equation x²/100 + y²/400 = 1.": "conic",
+"Exercise 10.3 problem 7 provides the ellipse equation 36x² + 4y² = 144.": "conic",
+"Exercise 10.3 problem 8 provides the ellipse equation 16x² + y² = 16.": "conic",
+"Exercise 10.3 problem 9 provides the ellipse equation 4x² + 9y² = 36.": "conic",
+"The term 'Para' means 'for' and the term 'bola' means 'throwing' in Greek.": "concept",
+"A parabola describes the physical shape of a ball thrown into the air.": "photo:ball throw",
+"Exercise 10.4, Item 7: Find the parabola equation with focus (6,0) and directrix x = -6.": "conic",
+"Exercise 10.4, Item 8: Find the parabola equation with focus (0,-3) and directrix y = 3.": "conic",
+"Exercise 10.4, Item 9: Find the parabola equation with vertex (0,0) and focus (3,0).": "conic",
+"Exercise 10.4, Item 10: Find the parabola equation with vertex (0,0) and focus (-2,0).": "conic",
+"Example 4: A circle through (2, -2) and (3, 4) on x+y=2 has h = 0.7.": "concept",
+"Example 4: A circle through (2, -2) and (3, 4) on x+y=2 has k = 1.3.": "line2d",
+"Example 4: A circle through (2, -2) and (3, 4) on x+y=2 has r² = 12.58.": "line2d",
+"Figure 10.12 shows deriving the circle equation with center C(h, k) and point P(x, y).": "concept",
+"Exercise 1: Find the equation for a circle with centre (0, 2) and radius 2.": "conic",
+"Exercise 2: Find the equation for a circle with centre (-2, 3) and radius 4.": "conic",
+"Exercise 3: Find the equation for a circle with centre (1/2, 1/4) and radius 1/12.": "conic",
+"Exercise 4: Find the equation for a circle with centre (1, 1) and radius √2.": "conic",
+"Exercise 5: Equation for circle with centre (-a, -b) and radius √(a² - b²).": "conic"
+}
+}

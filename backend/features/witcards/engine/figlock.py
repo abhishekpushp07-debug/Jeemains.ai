@@ -13,7 +13,7 @@ def lock(card_id: str, why: str) -> None:
 
 
 def locked(d: dict) -> bool:
-    return bool(d.get("figure_locked"))
+    return isinstance(d.get("figure_locked"), dict)
 
 
 def same_family(d: dict, new: dict) -> bool:
@@ -22,7 +22,7 @@ def same_family(d: dict, new: dict) -> bool:
 
 def enforce() -> int:
     W, n = db()["witcards"], 0
-    for d in W.find({"figure_locked": {"$exists": True}}, {"id": 1, "figure": 1, "figure_locked": 1}):
+    for d in W.find({"figure_locked": {"$type": "object"}}, {"id": 1, "figure": 1, "figure_locked": 1}):  # False = unlocked (AI reverts)
         if not same_family(d, d.get("figure") or {}):
             W.update_one({"id": d["id"]}, {"$set": {"figure": d["figure_locked"]["figure"]}, "$push": {"figure_history": {
                 "at": datetime.now(timezone.utc).isoformat(), "event": "iteration-100: locked figure restored (an automated pass replaced it)",

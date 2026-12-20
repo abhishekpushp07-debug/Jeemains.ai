@@ -14,9 +14,11 @@ SAMPLE = 22000
 OUT = "/app/memory/product/phase62/jeecov6.json"
 
 
-def main():
+def main(chs=CHS, bucket="maths-fill", name="jeecov-sample", prefix="jeecov", sample=None, out_path=None):
+    global SAMPLE, OUT
+    SAMPLE, OUT = sample or SAMPLE, out_path or OUT
     out = {}
-    for ch in CHS:
+    for ch in chs:
         p = R.run_chapter(ch, 1, L.PER_CARD, only_prep=True)
         secs = p["secs"]
         size = {k: len(v if isinstance(v, str) else json.dumps(v)) for k, v in secs.items()}
@@ -29,9 +31,9 @@ def main():
                 break
             pick.append(k); got += size[k]
         sub = {k: secs[k] for k in pick}
-        facts = FP.extract(ch, sub, dict(G.SEC), bucket="maths-fill", run_name=f"jeecov-sample-{ch}", cap=0.12, cache_key=f"{ch}#jeecov6", summary=False)
+        facts = FP.extract(ch, sub, dict(G.SEC), bucket=bucket, run_name=f"{name}-{ch}", cap=0.12 if bucket == "maths-fill" else 0.10, cache_key=f"{ch}#jeecov6", summary=False)
         n = L.live_n(ch)
-        FP.coverage(ch, facts, f"n{n}", bucket="maths-fill", prefix="jeecov")
+        FP.coverage(ch, facts, f"n{n}", bucket=bucket, prefix=prefix)
         cov = FP.share(facts)
         est = len(facts) * total / max(1, got)  # chapter facts, scaled from the sample by text length
         k = -math.log(1 - min(cov, 0.99)) / (n / est)
@@ -45,4 +47,9 @@ def main():
 if __name__ == "__main__":
     from .supervised import require_preview
     require_preview("jee coverage measure")
-    main()
+    import sys
+    if sys.argv[1:2] == ["maths2"]:  # owner (iteration 104): 2 Maths chapters NOT picked for being weak, whole text, from math-fill2
+        main(["jee-math-11-limits-and-derivatives", "jee-math-12-matrices"], "math-fill2", "math-fill2-sample", "math-fill2-cover", 10 ** 9,
+             "/app/memory/product/phase62/jeecov_maths2.json")
+    else:
+        main()

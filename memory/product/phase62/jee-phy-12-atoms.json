@@ -4337,12 +4337,10 @@
    "caption": "Energy conservation: K(r) = E_total - U(r)"
   },
   "wc-phy12-a-v3-037": {
-   "family": "flow",
-   "steps": [
-    "Upper Limit of Nuclear Size",
-    "Rnucleus < r₀",
-    "Check: R < r₀"
-   ]
+   "family": "rutherford",
+   "b": 0.1,
+   "Z": 79,
+   "caption": "Head-on collision (b=0) defines r₀ = 3.84e-14 m"
   },
   "wc-phy12-a-v3-038": {
    "family": "circle",
@@ -4771,11 +4769,12 @@
    "caption": "Force balance: mv²/r = (1/4πε₀)(e²/r²)"
   },
   "wc-phy12-a-v3-066": {
-   "family": "flow",
-   "steps": [
-    "Bohr Radius : The Ground State Orbit",
-    "a₀ = (ε₀ h²)/(π m e²)"
-   ]
+   "family": "bohr",
+   "ni": 1,
+   "Z": 1,
+   "notes": "a₀ = 5.29 x 10⁻¹¹ m",
+   "note": "Bohr Radius (a₀): The Ground State Orbit",
+   "seed": 56
   },
   "wc-phy12-a-v3-067": {
    "family": "circle",
@@ -4904,11 +4903,14 @@
    "caption": "Negative energy implies the electron cannot escape"
   },
   "wc-phy12-a-v3-075": {
-   "family": "flow",
-   "steps": [
-    "Ionization Energy of Hydrogen",
-    "I.E. = E_∞ - E₁ = 13.6 eV"
-   ]
+   "family": "hlevels",
+   "transitions": [
+    [
+     3,
+     100
+    ]
+   ],
+   "caption": "Ionization from n=3: ΔE = 1.51 eV"
   },
   "wc-phy12-a-v3-076": {
    "family": "hlevels",
@@ -4947,11 +4949,12 @@
    "caption": "Photon absorption: electron excitation from n=1 to n=2"
   },
   "wc-phy12-a-v3-080": {
-   "family": "flow",
-   "steps": [
-    "Rydberg Constant and Wave Number",
-    "Check: Unit is meters (m)"
-   ]
+   "family": "hseries",
+   "series": "lyman",
+   "from": [
+    2
+   ],
+   "caption": "Lyman alpha: 1/λ = R(1/1² - 1/2²)"
   },
   "wc-phy12-a-v3-081": {
    "family": "flow",
@@ -4967,90 +4970,130 @@
     "Wave Nature Explains Discrete",
     "2π rₙ = nλ"
    ]
+  },
+  "wc-phy12-a-v3-084": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "e",
+     "at_deg": 90,
+     "label": "e⁻"
+    }
+   ],
+   "forces": [
+    {
+     "on": "e",
+     "dir": "tangent",
+     "label": "λ = h/p",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "2πr = nλ"
+  },
+  "wc-phy12-a-v3-088": {
+   "family": "hseries",
+   "series": "balmer",
+   "from": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "Intensity Variations in Hydrogen Spectra",
+   "seed": 40
+  },
+  "wc-phy12-a-v3-089": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "|ψ|²",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "4*x**2*exp(-2*x)",
+     "label": "1s orbital"
+    },
+    {
+     "fn": "x**2*(2-x)**2*exp(-x)/4",
+     "label": "2s orbital"
+    }
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-phy12-a-v3-013",
-   "wc-phy12-a-v3-026",
-   "wc-phy12-a-v3-047"
+   "wc-phy12-a-v3-037",
+   "wc-phy12-a-v3-075",
+   "wc-phy12-a-v3-080",
+   "wc-phy12-a-v3-084",
+   "wc-phy12-a-v3-088",
+   "wc-phy12-a-v3-089",
+   "wc-phy12-a-v3-066"
   ],
   "unresolved": {
-   "wc-phy12-a-v3-008": [
-    "label (115, 11, 365, 25) touches a line"
-   ],
    "wc-phy12-a-v3-012": [
     "text family again"
    ],
-   "wc-phy12-a-v3-014": [
-    "judge: Diagram shows photons and incorrect formulas instead of alpha particles hitting a phosphor screen."
-   ],
    "wc-phy12-a-v3-015": [
-    "curve '1/(sin(x*pi/360)**4)' uses 360 - not in the card's text (plot the card's own equation)"
+    "figure shows 6.25 ('6.25×10⁴') - not in the card's text",
+    "curve '1000000 * (sin(5*pi/180)/sin(x*pi/360))**4' uses 1000000 - not in the card's text (plot the card's own equation)"
    ],
    "wc-phy12-a-v3-016": [
-    "judge: The nucleus is drawn on the atomic boundary instead of at the center."
-   ],
-   "wc-phy12-a-v3-019": [
-    "label (123, 11, 357, 25) touches a line"
-   ],
-   "wc-phy12-a-v3-020": [
-    "judge: The nucleus is at the center, but the diagram misplaces it on the edge."
-   ],
-   "wc-phy12-a-v3-021": [
-    "text family again"
+    "bad curve '(x < 1e-15 or (x > 1e-10 and x < 1.00001e-10)) ? 1 : 0': bad function: (x < 1e-15 or (x > 1e-10 and x < 1.00001e-10)) ? 1 : 0",
+    "curve '(x < 1e-15 or (x > 1e-10 and x < 1.00001e-10)) ? 1 : 0' cannot be evaluated"
    ],
    "wc-phy12-a-v3-023": [
-    "judge: Diagram shows Bohr model orbits instead of the nuclear vs atomic size scale."
-   ],
-   "wc-phy12-a-v3-024": [
-    "label (111, 11, 369, 25) touches a line"
+    "text family again"
    ],
    "wc-phy12-a-v3-025": [
-    "judge: Missing gold nucleus, distance r, and incorrect representation of alpha scattering setup."
+    "judge: Incorrect representation of gold nucleus and alpha particle interaction; confusing labels and physics."
    ],
    "wc-phy12-a-v3-028": [
     "label (138, 11, 342, 25) touches a line"
    ],
    "wc-phy12-a-v3-029": [
-    "label (130, 11, 350, 25) touches a line"
+    "figure shows 30 ('d = 30 fm') - not in the card's text"
    ],
    "wc-phy12-a-v3-031": [
     "label (125, 11, 355, 25) touches a line"
    ],
    "wc-phy12-a-v3-032": [
-    "label (115, 11, 365, 25) touches a line"
+    "figure shows 250 ('250') - not in the card's text",
+    "curve '1000 * (sin(30*pi/180)/sin(x*pi/360))**4' uses 30 - not in the card's text (plot the card's own equation)"
    ],
    "wc-phy12-a-v3-033": [
-    "point (60, 1000) is not on its curve",
-    "point (90, 250) is not on its curve"
-   ],
-   "wc-phy12-a-v3-035": [
-    "judge: Incorrect representation; alpha particle and nucleus are shown as sliding blocks on a surface."
-   ],
-   "wc-phy12-a-v3-037": [
-    "label (165, 11, 315, 25) touches a line"
+    "no spec"
    ],
    "wc-phy12-a-v3-041": [
-    "label (171, 11, 309, 25) touches a line"
+    "curve '0.1*sin(5*x)+0.05*sin(12*x)-0.08*sin(3*x)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '0.1*sin(5*x)+0.05*sin(12*x)-0.08*sin(3*x)' uses 0.05 - not in the card's text (plot the card's own equation)"
    ],
    "wc-phy12-a-v3-043": [
-    "curve 'exp(-(x-0.00055)**2/0.0001)' uses 0.00055 - not in the card's text (plot the card's own equation)",
-    "curve 'exp(-(x-0.00055)**2/0.0001)' uses 0.0001 - not in the card's text (plot the card's own equation)"
+    "judge: Labels overlap significantly and momentum direction is physically incorrect for plum pudding model collision."
    ],
-   "wc-phy12-a-v3-052": [
-    "judge: Diagram shows Bohr atomic transitions instead of the Rutherford spiraling electron continuous spectrum paradox."
+   "wc-phy12-a-v3-061": [
+    "judge: Diagram shows energy levels and transitions, but card focuses on emission and absorption wavelength identity."
    ],
-   "wc-phy12-a-v3-054": [
-    "point (30, 7.7) is not on its curve",
-    "figure shows 30 ('d = 30 fm') - not in the card's text"
+   "wc-phy12-a-v3-063": [
+    "judge: Diagram shows radii and energy levels instead of angular momentum quantization."
    ],
-   "wc-phy12-a-v3-056": [
-    "figure shows 724 ('724 layers') - not in the card's text",
-    "curve 'x/0.29' uses 0.29 - not in the card's text (plot the card's own equation)"
+   "wc-phy12-a-v3-081": [
+    "judge: Lacks the de Broglie standing wave pattern along the circular orbit circumference."
    ],
-   "wc-phy12-a-v3-057": [
-    "no spec"
+   "wc-phy12-a-v3-082": [
+    "curve '0.5*sin(2*pi*x/2.5)' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-a-v3-085": [
+    "figure shows 50 ('54V Peak at 50°') - not in the card's text",
+    "curve '8*exp(-(x-50)**2/50)' uses 8 - not in the card's text (plot the card's own equation)"
    ]
   },
   "stopped": null

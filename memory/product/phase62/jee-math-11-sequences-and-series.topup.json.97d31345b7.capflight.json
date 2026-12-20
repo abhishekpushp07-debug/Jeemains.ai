@@ -1,0 +1,187 @@
+{
+"specs": {
+"A G.P. with a = 729 and 7th term 64 has a sum S7 which can be determined by GP sum formulas.": {
+"family": "seq",
+"kind": "GP",
+"a": 729,
+"d": 0.6666666666666666,
+"n": 7,
+"caption": "GP with a=729, r=2/3, n=7"
+},
+"A sequence is a function whose domain is the set of natural numbers.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a1",
+"a2",
+"a3"
+],
+"pairs": [
+[
+1,
+"a1"
+],
+[
+2,
+"a2"
+],
+[
+3,
+"a3"
+]
+],
+"caption": "Sequence: Mapping from N to terms"
+},
+"A sequence domain can be subsets of the type {1, 2, 3, ....k}.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+"a1",
+"a2",
+"a3",
+"a4"
+],
+"pairs": [
+[
+1,
+"a1"
+],
+[
+2,
+"a2"
+],
+[
+3,
+"a3"
+],
+[
+4,
+"a4"
+]
+],
+"caption": "Finite sequence domain: {1, 2, ..., k}"
+},
+"The nth term of a G.P. is an = arn – 1.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"d": 3,
+"n": 5,
+"caption": "GP nth term: an = a * r^(n-1)"
+},
+"If the common ratio r ≠ 1, the sum Sn = a(1 - r^n) / (1 - r) or a(r^n - 1) / (r - 1).": {
+"family": "seq",
+"kind": "GP",
+"a": 1,
+"d": 2,
+"n": 5,
+"caption": "GP sum Sn = a(r^n - 1)/(r - 1)"
+},
+"In the G.P. 2, 8, 32, ..., the term 131072 is the 9th term.": {
+"family": "seq",
+"kind": "GP",
+"a": 2,
+"d": 4,
+"n": 9,
+"caption": "GP 2, 8, 32, ... (a=2, r=4)"
+},
+"In Example 1(i), for sequence an = 2n + 5, the first three terms are 7, 9, and 11.": {
+"family": "seq",
+"kind": "AP",
+"a": 7,
+"d": 2,
+"n": 3,
+"caption": "AP with an = 2n + 5 (a=7, d=2)"
+},
+"The corresponding series for Example 3 is 1 + 3 + 5 + 7 + 9 + ...": {
+"family": "seq",
+"kind": "AP",
+"a": 1,
+"d": 2,
+"n": 5,
+"caption": "AP series: 1, 3, 5, 7, 9 (a=1, d=2)"
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 12,
+"code_ok": 10,
+"judged_ok": 8,
+"ideas": 43,
+"template_coverage_after": 0.186
+},
+"why": {
+"The sum of the first 5 terms of the series 1 + 2/3 + 4/9 + ... is 211/81.": "Sum shown is 2.6 instead of 211/81"
+},
+"figplan": {
+"If A.M. = 10 and G.M. = 8 for two positive numbers, the numbers are 4 and 16.": "concept",
+"Bacteria in a culture that doubles every hour with an initial count of 30 represents a geometric progression.": "concept",
+"The number of bacteria at the end of the nth hour in a doubling culture starting with 30 is 30 * 2^n.": "concept",
+"A G.P. with a = 729 and 7th term 64 has a sum S7 which can be determined by GP sum formulas.": "seq",
+"The ratio of A.M. to G.M. as m:n implies numbers are in ratio (m + sqrt(m^2-n^2)) : (m - sqrt(m^2-n^2)).": "concept",
+"A letter chain where each person sends to 4 friends is an example of a geometric progression.": "concept",
+"Postage for one letter costs 50 paise.": "photo:postage stamp",
+"A man deposited Rs 10000 in a bank.": "photo:bank passbook",
+"The simple interest rate is 5% annually.": "concept",
+"A machine costs a manufacturer Rs 15625.": "photo:factory machine",
+"The machine value depreciates each year by 20%.": "concept",
+"Initially, 150 workers were engaged to finish a job.": "photo:construction workers",
+"4 workers dropped out on the second day and 4 more each subsequent day.": "concept",
+"Work completion took 8 more days due to workers dropping out.": "photo:calendar",
+"A sequence is a function whose domain is the set of natural numbers.": "mapping",
+"A sequence domain can be subsets of the type {1, 2, 3, ....k}.": "mapping",
+"The nth term of a G.P. is an = arn – 1.": "seq",
+"Sum Sn of first n terms of G.P. is a(rn-1)/(r-1) or a(1-rn)/(1-r), if r ≠ 1.": "seq",
+"The sequence a, G, b is a G.P. if G is the G.M.": "concept",
+"Babylonians knew of arithmetic and geometric sequences some 4000 years ago.": "photo:Babylonian tablet",
+"Boethius (510) noted early Greek writers knew arithmetic and geometric sequences.": "photo:Boethius portrait",
+"Aryabhatta (476) gave formulas for sum of squares and cubes of natural numbers.": "photo:Aryabhatta statue",
+"Aryabhatiyam was written by Aryabhatta around 499.": "photo:ancient manuscript",
+"Aryabhatta gave the formula for sum to n terms of an arithmetic sequence starting with pth term.": "concept",
+"Brahmgupta (598), Mahavira (850), and Bhaskara (1114-1185) considered sums of squares and cubes.": "concept",
+"James Gregory (1671) used the term infinite series for infinite sequences.": "photo:James Gregory",
+"The sequence 2, 4, 8, 16, ... has a common ratio of 2.": "seq",
+"The sequence 1, -1/3, 1/9, -1/27, ... has a common ratio of -1/3.": "seq",
+"The sequence 0.01, 0.0001, 0.000001, ... has a common ratio of 0.01.": "concept",
+"The nth term (general term) of a G.P. is given by the formula an = ar^(n-1).": "seq",
+"If the common ratio r = 1, the sum of n terms Sn = na.": "seq",
+"If the common ratio r ≠ 1, the sum Sn = a(1 - r^n) / (1 - r) or a(r^n - 1) / (r - 1).": "seq",
+"In the G.P. 5, 25, 125, ..., the 10th term is 5^10 and the nth term is 5^n.": "concept",
+"In the G.P. 2, 8, 32, ..., the term 131072 is the 9th term.": "seq",
+"The sum of the first 5 terms of the series 1 + 2/3 + 4/9 + ... is 211/81.": "concept",
+"In the G.P. 3, 3/2, 3/4, ..., 10 terms are needed to give a sum of 3069/512.": "concept",
+"A person has 2 parents, 4 grandparents, and 8 great-grandparents; the total ancestors in 10 generations is 2046.": "concept",
+"The geometric mean of 2 and 8 is 4, making 2, 4, 8 a G.P.": "concept",
+"The series a1 + a2 + a3 + ... + an is abbreviated as ∑_{k=1}^{n} ak.": "concept",
+"1 + 3 + 5 + 7 is an example of a finite series with four terms.": "numline",
+"For the series 1 + 3 + 5 + 7, the sum of the series is 16.": "concept",
+"In Example 1(i), for sequence an = 2n + 5, the first three terms are 7, 9, and 11.": "seq",
+"In Example 1(ii), for sequence an = (n - 3) / 4, the first three terms are -1/2, -1/4, and 0.": "seq",
+"In Example 2, for sequence an = (n - 1)(2 - n)(3 + n), the 20th term a20 is -7866.": "concept",
+"In Example 3, for a1 = 1 and an = an-1 + 2 (n ≥ 2), the first five terms are 1, 3, 5, 7, 9.": "seq",
+"The corresponding series for Example 3 is 1 + 3 + 5 + 7 + 9 + ...": "seq",
+"Exercise 1 defines the nth term as an = n(n + 2).": "concept",
+"Exercise 2 defines the nth term as an = n / (n + 1).": "seq",
+"Exercise 3 defines the nth term as an = 2^n.": "seq",
+"Exercise 4 defines the nth term as an = (2n - 3) / 6.": "seq",
+"Exercise 5 defines the nth term as an = (-1)^(n-1) * 5^(n+1).": "seq",
+"Exercise 6 defines the nth term as an = n * (n^2 + 5) / 4.": "seq",
+"Exercise 7 asks for terms a17 and a24 where an = 4n - 3.": "concept",
+"Exercise 8 asks for term a7 where an = n^2 / 2^n.": "seq",
+"Exercise 9 asks for term a9 where an = (-1)^(n-1) * n^3.": "seq",
+"Exercise 10 asks for term a20 where an = n(n - 2) / (n + 3).": "concept",
+"Exercise 11 sequence: a1 = 3, an = 3an-1 + 2 for all n > 1.": "concept",
+"Exercise 12 sequence: a1 = -1, an = an-1 / n for n ≥ 2.": "seq",
+"Exercise 13 sequence: a1 = a2 = 2, an = an-1 - 1 for n > 2.": "seq",
+"Exercise 14 asks to find the ratio an+1 / an for n = 1, 2, 3, 4, 5 in the Fibonacci sequence.": "concept"
+}
+}

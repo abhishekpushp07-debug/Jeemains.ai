@@ -3501,16 +3501,9 @@
    "caption": "Cell swelling and lysis causing insect death"
   },
   "wc-bio12-baia-v3-024": {
-   "family": "compare",
-   "labels": [
-    "cryIAc / cryIIAb",
-    "cryIAb"
-   ],
-   "values": [
-    "Cotton Bollworm",
-    "Corn Borer"
-   ],
-   "caption": "Specific cry genes and their target pests"
+   "family": "bttoxin",
+   "note": "Cry Genes: Genetic Coding for Bt Toxins",
+   "seed": 11
   },
   "wc-bio12-baia-v3-025": {
    "family": "photo"
@@ -3617,11 +3610,9 @@
    "caption": "Retroviral vector delivering ADA cDNA"
   },
   "wc-bio12-baia-v3-044": {
-   "family": "flow",
-   "steps": [
-    "The Limitation of Non-Immortal Lymphocytes",
-    "Engineered lymphocytes die naturally"
-   ]
+   "family": "genetherapy",
+   "note": "The Limitation of Non-Immortal Lymphocytes",
+   "seed": 69
   },
   "wc-bio12-baia-v3-045": {
    "family": "flow",
@@ -3633,14 +3624,38 @@
   "wc-bio12-baia-v3-046": {
    "family": "pcr",
    "cycles": 30,
-   "start": 1,
-   "caption": "PCR: Amplifying DNA for early diagnosis"
+   "start": 1
   },
   "wc-bio12-baia-v3-047": {
-   "family": "pcr",
-   "cycles": 20,
-   "start": 5,
-   "caption": "Amplification of low-concentration pathogen DNA"
+   "family": "graph",
+   "x": {
+    "label": "Cycles (n)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Copies (2^n)",
+    "min": 0,
+    "max": 32
+   },
+   "curves": [
+    {
+     "fn": "2**x",
+     "label": "Exponential Amplification"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "N_0"
+    },
+    {
+     "x": 5,
+     "y": 32,
+     "label": "Detectable"
+    }
+   ]
   },
   "wc-bio12-baia-v3-048": {
    "family": "pcr",
@@ -3829,6 +3844,193 @@
     "Legislative Protection: Indian Patents Bill",
     "By formalizing the rules of engagement"
    ]
+  },
+  "wc-bio12-baia-v3-091": {
+   "family": "graph",
+   "x": {
+    "label": "Therapeutics",
+    "min": 0,
+    "max": 40
+   },
+   "y": {
+    "label": "Count",
+    "min": 0,
+    "max": 40
+   },
+   "bars": [
+    {
+     "x": 15,
+     "y": 30,
+     "label": "Global"
+    },
+    {
+     "x": 25,
+     "y": 12,
+     "label": "India"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-baia-v3-024",
+   "wc-bio12-baia-v3-044",
+   "wc-bio12-baia-v3-046",
+   "wc-bio12-baia-v3-091",
+   "wc-bio12-baia-v3-047"
+  ],
+  "unresolved": {
+   "wc-bio12-baia-v3-001": [
+    "curve 'exp(1.1*x)' uses 1.1 - not in the card's text (plot the card's own equation)",
+    "curve '3*exp(1.1*x)' uses 1.1 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-baia-v3-002": [
+    "figure label has raw LaTeX: 'Investment ($)'",
+    "curve '10*(1-exp(-0.3*x))' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-baia-v3-003": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-005": [
+    "curve '0.2*x' uses 0.2 - not in the card's text (plot the card's own equation)",
+    "curve '5*x' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-baia-v3-006": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-007": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-012": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-013": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-015": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-016": [
+    "no spec"
+   ],
+   "wc-bio12-baia-v3-019": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-028": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-030": [
+    "duplicate figure"
+   ],
+   "wc-bio12-baia-v3-031": [
+    "duplicate figure"
+   ],
+   "wc-bio12-baia-v3-032": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-041": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-045": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-048": [
+    "judge: Diagram illustrates PCR thermal cycle and amplification, but the card is about clinical HIV and cancer detection."
+   ],
+   "wc-bio12-baia-v3-050": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-052": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-053": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-054": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-055": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-057": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-058": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-060": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-061": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-063": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-066": [
+    "no spec"
+   ],
+   "wc-bio12-baia-v3-067": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-068": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-069": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-071": [
+    "judge: Non-visual card content; bar chart lacks specific numerical values and proper axis scale."
+   ],
+   "wc-bio12-baia-v3-073": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-074": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-075": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-076": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-077": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-078": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-079": [
+    "judge: Diagram shows recombinant DNA technology steps instead of molecular probes hybridization."
+   ],
+   "wc-bio12-baia-v3-080": [
+    "judge: Labels at top are cut off and incomplete."
+   ],
+   "wc-bio12-baia-v3-081": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-082": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-083": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-086": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-087": [
+    "text family again"
+   ],
+   "wc-bio12-baia-v3-090": [
+    "label (178.888671875, 15.8, 301.111328125, 28.2) overlaps label (159.486328125, 11.18, 320.513671875, 24.82)"
+   ],
+   "wc-bio12-baia-v3-092": [
+    "judge: Label 'chain A: 21 amino acids' overlaps with disulfide bond curve."
+   ],
+   "wc-bio12-baia-v3-093": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

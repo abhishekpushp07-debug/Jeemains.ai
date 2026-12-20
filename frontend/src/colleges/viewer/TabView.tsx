@@ -232,13 +232,16 @@ function EndTab({ c, box, onClose }: { c: College; box: Box; onClose: () => void
   </View>;
 }
 
+// Phase 63c: the liquid-glass edge on the story-style viewer panels (inner top light, lower glow, soft drop shadow)
+const GLASS_EDGE = "inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -10px 18px -12px rgba(255,255,255,0.14), 0 8px 24px -14px rgba(0,0,0,0.45)";
+
 const styles = StyleSheet.create({
   repBadge: { position: "absolute", left: 16, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1 },
   scrim: { position: "absolute", left: 0, right: 0, bottom: 0 },
   credit: { alignSelf: "flex-start", maxWidth: "100%" }, // only the credit itself is a button; the rest of the row steps
   caption: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 18, gap: 4 },
   infoWrap: { flex: 1, paddingHorizontal: 16, justifyContent: "center" },
-  panel: { borderRadius: 24, borderWidth: 1, padding: 18, gap: 14, alignSelf: "center", maxWidth: 560, width: "100%" },
+  panel: { borderRadius: 24, borderWidth: 1, padding: 18, gap: 14, alignSelf: "center", maxWidth: 560, width: "100%", boxShadow: GLASS_EDGE },
   text: { fontSize: 15, lineHeight: 22, color: S.palette.text },
   points: { gap: 10 },
   point: { flexDirection: "row", gap: 10 },
@@ -246,15 +249,15 @@ const styles = StyleSheet.create({
   flexText: { flex: 1, flexShrink: 1 },
   facts: { borderWidth: 1, borderRadius: 16, overflow: "hidden" },
   fact: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 11, minHeight: 44 },
-  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 16, borderWidth: 1 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 16, borderWidth: 1, boxShadow: GLASS_EDGE },
   sources: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   chip: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 26, paddingHorizontal: 10, borderRadius: 13, borderWidth: 1, alignSelf: "flex-start" },
   rowChips: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 4 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  band: { borderRadius: 22, borderWidth: 1, padding: 16, gap: 10, marginBottom: 6 },
+  band: { borderRadius: 22, borderWidth: 1, padding: 16, gap: 10, marginBottom: 6, boxShadow: GLASS_EDGE },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  tile: { width: "47%", flexGrow: 1, borderRadius: 16, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, gap: 2 },
-  rank: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64, borderRadius: 16, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10 },
+  tile: { width: "47%", flexGrow: 1, borderRadius: 16, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, gap: 2, boxShadow: GLASS_EDGE },
+  rank: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64, borderRadius: 16, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, boxShadow: GLASS_EDGE },
   numeral: { color: S.palette.text, fontVariant: ["tabular-nums"] },
   head: { gap: 2 },
   right: { alignItems: "flex-end", maxWidth: "48%", flexShrink: 1 },
@@ -266,7 +269,7 @@ const styles = StyleSheet.create({
   bar: { height: 12, borderRadius: 6, borderWidth: 1, overflow: "hidden", flexDirection: "row" },
   legend: { flexDirection: "row", justifyContent: "space-between" },
   end: { flex: 1, justifyContent: "center", paddingHorizontal: 20, gap: 12 },
-  endCard: { borderRadius: 26, borderWidth: 1, paddingVertical: 28, paddingHorizontal: 20, alignItems: "center", gap: 8, marginBottom: 12 },
+  endCard: { borderRadius: 26, borderWidth: 1, paddingVertical: 28, paddingHorizontal: 20, alignItems: "center", gap: 8, marginBottom: 12, boxShadow: GLASS_EDGE },
   center: { textAlign: "center" },
-  cta2: { minHeight: 48, borderRadius: 24, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 24 },
+  cta2: { minHeight: 48, borderRadius: 24, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 24, boxShadow: GLASS_EDGE },
 });

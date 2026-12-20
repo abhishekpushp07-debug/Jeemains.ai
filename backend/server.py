@@ -60,6 +60,18 @@ app = FastAPI(
 )
 
 app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+
+MAX_BODY = 1024 * 1024  # Phase 71 (REQ-7105): no API input is larger than 1 MB
+
+
+@app.middleware("http")
+async def body_limit(request, call_next):
+    n = request.headers.get("content-length")
+    if n and n.isdigit() and int(n) > MAX_BODY:
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail": "Request too large"}, status_code=413)
+    return await call_next(request)
 college_errorlog.install(app)  # Phase 43c (REQ-1090): college-route errors to a rotated file, no personal data
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "PUT"], allow_headers=["*"], expose_headers=["ETag", "Retry-After"])
 
@@ -99,3 +111,5 @@ from features.rank.neet import router as neet_router  # noqa: E402  Phase 50: NE
 app.include_router(neet_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(stories_router, prefix="/api")
+from features.legal.router import router as legal_router  # noqa: E402  Phase 71 (REQ-7106)
+app.include_router(legal_router, prefix="/api")

@@ -1,0 +1,199 @@
+{
+"specs": {
+"Limited oxygen supply during carbon oxidation yields carbon monoxide gas.": {
+"family": "scheme",
+"reactants": [
+"[C]",
+"O=O"
+],
+"products": [
+"[C-]#[O+]"
+],
+"conditions": "limited O2 supply",
+"arrows": [],
+"caption": "Limited oxygen supply carbon oxidation"
+},
+"Lab prep of pure CO: Dehydration of formic acid with concentrated H2SO4 at 373 K.": {
+"family": "scheme",
+"reactants": [
+"OC=O"
+],
+"products": [
+"[C-]#[O+]",
+"O"
+],
+"conditions": "conc. H2SO4, 373 K",
+"arrows": [],
+"caption": "Lab prep of CO from formic acid dehydration"
+},
+"Laboratory preparation of CO2: Reaction between dilute HCl and calcium carbonate (CaCO3).": {
+"family": "scheme",
+"reactants": [
+"[Ca+2].[O-]C(=O)[O-]",
+"Cl"
+],
+"products": [
+"[Ca+2].[Cl-].[Cl-]",
+"O=C=O",
+"O"
+],
+"conditions": "dilute HCl",
+"arrows": [],
+"caption": "Lab prep of CO2 from CaCO3 and HCl"
+},
+"Commercial production of carbon dioxide involves the industrial heating of limestone.": {
+"family": "scheme",
+"reactants": [
+"[Ca+2].[O-]C(=O)[O-]"
+],
+"products": [
+"[Ca+2].[O-2]",
+"O=C=O"
+],
+"conditions": "heat",
+"arrows": [],
+"caption": "Commercial production of CO2 from limestone"
+},
+"CO2 dissolves in water to form carbonic acid (H2CO3), a weak dibasic acid.": {
+"family": "scheme",
+"reactants": [
+"O=C=O",
+"O"
+],
+"products": [
+"OC(=O)O"
+],
+"conditions": "",
+"arrows": [],
+"caption": "CO2 dissolution to form carbonic acid"
+},
+"CO2 is linear and sp-hybridised, with equal C–O bond lengths of 115 pm.": {
+"family": "skeletal",
+"smiles": "O=C=O",
+"name": "carbon dioxide",
+"caption": "Linear CO2 structure (115 pm bonds)"
+},
+"The SiO2 crystal structure contains eight-membered rings of alternating silicon and oxygen atoms.": {
+"family": "skeletal",
+"smiles": "O1[Si]O[Si]O[Si]O[Si]1",
+"name": "8-membered ring",
+"caption": "Eight-membered rings in SiO2 crystal"
+},
+"Reaction of silicon with methyl chloride produces chlorosilanes like MeSiCl3 and Me2SiCl2.": {
+"family": "scheme",
+"reactants": [
+"[Si]",
+"CCl"
+],
+"products": [
+"C[Si](Cl)(Cl)Cl",
+"C[Si](C)(Cl)Cl"
+],
+"conditions": "Cu catalyst, 573 K",
+"arrows": [],
+"caption": "Reaction of silicon with methyl chloride"
+},
+"Adding (CH3)3SiCl blocks polymer ends, thereby controlling the chain length of silicones.": {
+"family": "scheme",
+"reactants": [
+"O[Si](C)(C)O[Si](C)(C)O",
+"C[Si](C)(C)Cl"
+],
+"products": [
+"O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)C"
+],
+"conditions": "chain termination",
+"arrows": [],
+"caption": "Controlling silicone chain length with Me3SiCl"
+},
+"Methyl chloride reacts with silicon using a copper catalyst at 573 K.": {
+"family": "scheme",
+"reactants": [
+"[Si]",
+"CCl"
+],
+"products": [
+"C[Si](C)(Cl)Cl"
+],
+"conditions": "Cu, 573 K",
+"arrows": [],
+"caption": "Synthesis of dimethyldichlorosilane"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 19,
+"code_ok": 19,
+"judged_ok": 10,
+"ideas": 58,
+"template_coverage_after": 0.172
+},
+"why": {
+"Straight-chain silicones are formed by hydrolysis of Me2SiCl2 followed by condensation polymerisation.": "Shows MeCl3 hydrolysis instead of Me2SiCl2.",
+"Silicones are organosilicon polymers characterized by the repeating (R2SiO) unit.": "Incorrect formula and representation for R2SiO repeating unit.",
+"Starting materials for silicones are alkyl or aryl substituted silicon chlorides, RnSiCl(4–n).": "Formula under structure is incorrect for methyltrichlorosilane.",
+"The fundamental structural unit of all silicates is the SiO4 4- tetrahedron.": "Incorrect formula format written as O4Si-4 instead of SiO44-."
+},
+"figplan": {
+"Limited oxygen supply during carbon oxidation yields carbon monoxide gas.": "scheme",
+"Lab prep of pure CO: Dehydration of formic acid with concentrated H2SO4 at 373 K.": "scheme",
+"Carbon monoxide structure features one sigma bond and two π bonds (:C ≡ O:).": "concept",
+"Carbon monoxide forms metal carbonyls by acting as a donor via its carbon lone pair.": "concept",
+"The CO-haemoglobin complex is approximately 300 times more stable than the oxygen-haemoglobin complex.": "concept",
+"CO toxicity: Prevents red blood corpuscles from carrying oxygen, leading to asphyxiation and death.": "concept",
+"Graphite is the most thermodynamically stable allotrope among all carbon forms.": "concept",
+"Standard enthalpy of formation (ΔfH°) for graphite is defined as zero.": "concept",
+"Standard enthalpy of formation: Diamond is 1.90 kJ/mol; Fullerene (C60) is 38.1 kJ/mol.": "concept",
+"Carbon black, coke, and charcoal are categorized as impure forms of graphite or fullerenes.": "photo:coke and charcoal",
+"Carbon black is produced by burning hydrocarbons in a limited supply of air.": "photo:carbon black",
+"Charcoal and coke are produced by heating wood or coal in the absence of air.": "photo:charcoal production",
+"Graphite fibres in plastic create high-strength, lightweight composites used in aircraft and tennis rackets.": "photo:graphite tennis racket",
+"Graphite is used for electrodes in batteries and electrolysis due to its high conductivity.": "photo:graphite electrodes",
+"Graphite crucibles exhibit high chemical inertness toward dilute acids and alkalies.": "photo:graphite crucible",
+"Activated charcoal's high porosity allows it to adsorb poisonous gases and treat water.": "photo:activated charcoal",
+"Laboratory preparation of CO2: Reaction between dilute HCl and calcium carbonate (CaCO3).": "scheme",
+"Commercial production of carbon dioxide involves the industrial heating of limestone.": "scheme",
+"Carbon dioxide is a colourless, odourless gas characterized by its low solubility in water.": "concept",
+"CO2 dissolves in water to form carbonic acid (H2CO3), a weak dibasic acid.": "scheme",
+"Blood pH is maintained between 7.26 and 7.42 by the H2CO3/HCO3– buffer system.": "concept",
+"Carbon dioxide makes up approximately 0.03% of the atmosphere by volume.": "concept",
+"Photosynthesis: Green plants convert atmospheric carbon dioxide into glucose and other carbohydrates.": "concept",
+"Photosynthesis equation: 6CO2 + 12H2O → C6H12O6 + 6O2 + 6H2O (requires light and chlorophyll).": "concept",
+"Rising CO2 levels from fossil fuels and cement production enhance the greenhouse effect.": "concept",
+"Dry ice is solid carbon dioxide, produced by the rapid expansion of liquefied CO2.": "photo:dry ice",
+"CO2 applications: Carbonating soft drinks, fire extinguishers, and industrial manufacture of urea.": "photo:fire extinguisher",
+"CO2 is linear and sp-hybridised, with equal C–O bond lengths of 115 pm.": "skeletal",
+"Approximately 95% of the Earth's crust consists of silica and various silicate minerals.": "concept",
+"Crystalline forms of silica: Quartz, cristobalite, and tridymite are interconvertible at specific temperatures.": "concept",
+"Silicon dioxide (SiO2) exists as a covalent, three-dimensional network solid structure.": "concept",
+"In SiO2, every silicon atom is tetrahedrally bonded to four distinct oxygen atoms.": "concept",
+"In the SiO2 network, each oxygen atom is covalently bonded to two silicon atoms.": "skeletal",
+"The SiO2 crystal structure contains eight-membered rings of alternating silicon and oxygen atoms.": "skeletal",
+"Silica's relative chemical inertness is due to its exceptionally high Si—O bond enthalpy.": "concept",
+"Silica resists most acids and halogens but is attacked by HF and NaOH.": "concept",
+"Reaction of silicon with methyl chloride produces chlorosilanes like MeSiCl3 and Me2SiCl2.": "scheme",
+"Straight-chain silicones are formed by hydrolysis of Me2SiCl2 followed by condensation polymerisation.": "concept",
+"Adding (CH3)3SiCl blocks polymer ends, thereby controlling the chain length of silicones.": "scheme",
+"Quartz is widely used as a piezoelectric material in electronic applications.": "photo:quartz crystal",
+"Quartz enables high precision in clocks, radio/TV broadcasting, and mobile communications.": "photo:quartz clock",
+"Silica gel serves as a drying agent and support for catalysts and chromatography.": "photo:silica gel",
+"Kieselghur is an amorphous form of silica utilized in industrial filtration plants.": "photo:kieselghur",
+"Silicones are organosilicon polymers characterized by the repeating (R2SiO) unit.": "concept",
+"Starting materials for silicones are alkyl or aryl substituted silicon chlorides, RnSiCl(4–n).": "concept",
+"Methyl chloride reacts with silicon using a copper catalyst at 573 K.": "scheme",
+"Silicones are water-repellent because they are surrounded by non-polar alkyl groups.": "concept",
+"Silicones exhibit high thermal stability, dielectric strength, and resistance to oxidation/chemicals.": "concept",
+"Silicones are used in sealants, greases, electrical insulators, and for waterproofing fabrics.": "photo:silicone sealant",
+"Biocompatibility makes silicones suitable for use in surgical and cosmetic implants.": "photo:silicone implant",
+"Common silicate minerals include feldspar, zeolites, mica, and asbestos.": "photo:mica mineral",
+"The fundamental structural unit of all silicates is the SiO4 4- tetrahedron.": "concept",
+"Silicate units share 1, 2, 3, or 4 oxygen atoms at their corners.": "concept",
+"Silicates form diverse structures including chains, rings, sheets, and three-dimensional networks.": "concept",
+"Negative charges on silicate structures are neutralized by positively charged metal ions.": "concept",
+"A three-dimensional silicate network results when all four oxygen corners are shared.": "concept",
+"Glass and cement are the two most significant man-made silicate materials.": "photo:cement bags",
+"Aluminosilicates are formed when Al atoms replace some Si atoms in a 3D SiO2 network.": "concept",
+"Cations like Na+, K+, or Ca2+ balance the negative charge in aluminosilicate frameworks.": "concept",
+"Zeolites serve as catalysts in petrochemical industries for hydrocarbon cracking and isomerisation.": "photo:zeolite catalyst"
+}
+}

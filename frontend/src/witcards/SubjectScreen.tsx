@@ -142,6 +142,11 @@ function ImportantTab({ onPress }: { onPress: () => void }) {
         {box.w ? <Animated.View testID="important-tab-ray" pointerEvents="none" style={[styles.ray, { width: len, left: (box.w - len) / 2, top: (box.h - RAY_H) / 2 }, ray]}>
           <LinearGradient colors={RAY_FADE} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View> : null}
+        {/* Phase 63b: red liquid glass: a bright specular arc along the top and a soft lower caustic */}
+        {/* Phase 63e: a deep red gel: a bright white specular top highlight */}
+        <LinearGradient pointerEvents="none" colors={["rgba(255,255,255,0.42)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0)"]} locations={[0, 0.7, 1]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.importantGel} />
+        <View pointerEvents="none" style={styles.importantArc} />
+        <View pointerEvents="none" style={styles.importantCaustic} />
         <View><Icon name="star" size={18} color="#FFFFFF" /></View>
         <View style={{ flex: 1 }}>
           <T variant="headline" style={{ color: "#FFFFFF" }}>Important</T>
@@ -226,9 +231,12 @@ export function useSeenByChapter(counts: Record<string, number>) {
 }
 
 const styles = StyleSheet.create({
-  important: { borderRadius: 16, backgroundColor: BLOOD.base, shadowColor: BLOOD.deep, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  important: { borderRadius: 16, backgroundColor: BLOOD.base, shadowColor: BLOOD.light, shadowOpacity: 0.55, shadowRadius: 16, shadowOffset: { width: 0, height: 4 }, elevation: 6 }, // a soft red glow
+  importantGel: { position: "absolute", left: 8, right: 8, top: 2, height: "44%", borderTopLeftRadius: 14, borderTopRightRadius: 14, borderBottomLeftRadius: 20, borderBottomRightRadius: 20 },
   importantClip: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: BLOOD.deep, overflow: "hidden" },
   ray: { position: "absolute", height: RAY_H },
+  importantArc: { position: "absolute", left: 6, right: 6, top: 1, height: "70%", borderTopLeftRadius: 16, borderTopRightRadius: 16, borderTopWidth: 2, borderColor: "transparent", borderTopColor: "rgba(255,255,255,0.7)" },
+  importantCaustic: { position: "absolute", left: 18, right: 18, bottom: 1, height: 2, borderRadius: 1, backgroundColor: "rgba(255,170,175,0.45)" },
   sheet: { marginHorizontal: 12, marginBottom: 16 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 14 },

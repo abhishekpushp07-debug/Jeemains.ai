@@ -5,7 +5,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DeckRise } from "@/src/kit/motion2";
@@ -19,6 +19,7 @@ import { fonts, useTheme } from "@/src/theme";
 import { CardFace } from "@/src/witcards/CardFace";
 import { loadCounts, loadImportant, loadSyllabus, subjectChapters, useMarks, WitCard } from "@/src/witcards/data";
 import { Balloon, BLOOD, BloodGloss, bloodInk } from "@/src/witcards/Balloon";
+import { DropletLens, LiquidMaterial } from "@/src/glass/liquid";
 import { Deck } from "@/src/witcards/Deck";
 import { fitCard } from "@/src/witcards/fit";
 import { PowerSheet } from "@/src/witcards/PowerSheet";
@@ -142,25 +143,31 @@ function SegTabs({ segs, sid, saved, onPick, small }: { segs: Seg[]; sid: Sid; s
   const ink = bloodInk(scheme);
   const still = useReducedMotion();
   const segX = useRef<Partial<Record<Sid, number>>>({});
+  const segW = useRef<Partial<Record<Sid, number>>>({});
+  const bx = useSharedValue(0), bw = useSharedValue(0); // Phase 63b: the droplet lens behind the active tab
   const lab = useRef<Partial<Record<Sid, { x: number; w: number }>>>({});
   const [laid, setLaid] = useState(0); // bumps when a tab or label is measured
   const x = useSharedValue(0), w = useSharedValue(0);
   useEffect(() => {
     const s = segX.current[sid], l = lab.current[sid];
     if (s === undefined || !l) return;
-    const tx = s + l.x;
-    if (still || !w.get()) { x.set(tx); w.set(l.w); return; }
+    const tx = s + l.x, cw = segW.current[sid] ?? 0;
+    if (still || !w.get()) { x.set(tx); w.set(l.w); bx.set(s + 3); bw.set(Math.max(0, cw - 6)); return; }
     const e = { duration: 280, easing: Easing.out(Easing.cubic) };
     x.set(withTiming(tx, e)); w.set(withTiming(l.w, e));
-  }, [sid, laid, still, x, w]);
+    bx.set(withSpring(s + 3, { damping: 20, stiffness: 300, mass: 0.8 })); bw.set(withTiming(Math.max(0, cw - 6), e));
+  }, [sid, laid, still, x, w, bx, bw]);
+  const lens = useAnimatedStyle(() => ({ width: bw.get(), opacity: bw.get() ? 1 : 0, transform: [{ translateX: bx.get() }] }));
   const line = useAnimatedStyle(() => ({ width: w.get(), opacity: w.get() ? 1 : 0, transform: [{ translateX: x.get() }] }));
   return (
-    <View testID="important-segs" accessibilityRole="tablist" style={[styles.segs, { backgroundColor: colors.surfaceSecondary, borderColor: colors.border }]}>
+    <View testID="important-segs" accessibilityRole="tablist" style={[styles.segs, { borderColor: colors.border }]}>
+      <LiquidMaterial radius={16} />
+      <Animated.View testID="important-seg-lens" pointerEvents="none" style={[styles.segLens, lens]}><DropletLens deep radius={13} style={StyleSheet.absoluteFill} /></Animated.View>
       {segs.map(({ id, label }) => {
         const on = id === sid;
         return (
           <Pressable key={id} testID={`important-seg-${id}`} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${SUBJECTS[id].name}, ${saved[id]} saved`}
-            onPress={() => onPick(id)} onLayout={(e) => { segX.current[id] = e.nativeEvent.layout.x; setLaid((n) => n + 1); }} style={styles.seg}>
+            onPress={() => onPick(id)} onLayout={(e) => { segX.current[id] = e.nativeEvent.layout.x; segW.current[id] = e.nativeEvent.layout.width; setLaid((n) => n + 1); }} style={styles.seg}>
             <T numberOfLines={1} onLayout={(e) => { const { x: lx, width: lw } = e.nativeEvent.layout; lab.current[id] = { x: lx, w: lw }; setLaid((n) => n + 1); }}
               style={[styles.segLabel, { fontSize: small ? 13 : 14, fontFamily: on ? fonts.semibold : fonts.medium, color: on ? ink : colors.textSecondary }]}>{label}</T>
             <T testID={`important-seg-${id}-count`} variant="caption" numberOfLines={1} style={{ fontSize: 11, lineHeight: 14, color: on ? ink : colors.textTertiary }}>{`${saved[id]} saved`}</T>
@@ -183,5 +190,6 @@ const styles = StyleSheet.create({
   segs: { height: SEG_H - 8, marginHorizontal: 16, marginTop: 4, flexDirection: "row", borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   seg: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", gap: 1, paddingBottom: 4 },
   segLabel: { lineHeight: 18, letterSpacing: -0.1 },
+  segLens: { position: "absolute", left: 0, top: 3, bottom: 3 },
   segLine: { position: "absolute", left: 0, bottom: 3, height: 3, borderRadius: 2, overflow: "hidden" },
 });

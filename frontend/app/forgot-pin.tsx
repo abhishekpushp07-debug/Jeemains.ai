@@ -20,6 +20,7 @@ export default function ForgotPin() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [doneText, setDoneText] = useState("Your new PIN is set.");
 
   const go = async () => {
     if (busy) return;
@@ -30,6 +31,7 @@ export default function ForgotPin() {
     const r = await forgotPin({ phone, pin, pin2 });
     setBusy(false);
     if (!r.ok) { setError(r.detail); return; }
+    if (r.ok && r.message) setDoneText(r.message); // Phase 71: includes the 24 h hold on leaderboard and battle rewards
     setPin(""); setPin2(""); setDone(true);
   };
 
@@ -39,7 +41,7 @@ export default function ForgotPin() {
     <AuthShell testID="forgot-screen" title="Forgot PIN?" subtitle="Enter your mobile number and create a new 4-digit PIN.">
       {done ? (
         <View style={{ gap: 14 }}>
-          <Card testID="forgot-done"><T testID="forgot-done-text" variant="headline">Your new PIN is set.</T></Card>
+          <Card testID="forgot-done"><T testID="forgot-done-text" variant="headline">{doneText}</T></Card>
           <PrimaryButton accent={soft(ex)} testID="forgot-goto-signin" label="Go to sign in" onPress={toSignIn} />
         </View>
       ) : (

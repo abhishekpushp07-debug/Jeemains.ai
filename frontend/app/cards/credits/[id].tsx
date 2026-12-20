@@ -39,7 +39,7 @@ export default function FigureCredits() {
         </GlassCard>
       ))}
       {ai.length ? <View testID="credits-ai" style={styles.note}>
-        <T variant="callout" style={{ color: colors.textSecondary }}>{`${ai.length} figures are AI-made pictures with no text in them; their labels are drawn by the app.`}</T>
+        <T variant="callout" style={{ color: colors.textSecondary }}>{`${ai.length} figures are AI illustrations made for Wit Cards; labels added by Wit Cards.`}</T>
       </View> : null}
     </Page>
   );

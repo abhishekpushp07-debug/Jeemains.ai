@@ -86,6 +86,8 @@ def check(c: dict) -> dict:
     out = {}
     for f in FIELDS:
         t = str(c.get(f) or "")
+        if str(c.get("chapter_id") or "").startswith("neet-bio") and re.search(r"\bJEE\b", t):  # root (iteration 105): Biology is NEET
+            out.setdefault("bio_mentions_jee", []).append(f)
         if SPLIT_DEC.search(t) or ORPHAN.search(t):
             out.setdefault("split_decimal", []).append(f)
         if not _bal(t):  # a digit-')' fragment ('3°), and') always leaves the brackets unbalanced; a balanced 'O.N. -1),' is fine
@@ -125,7 +127,7 @@ def check(c: dict) -> dict:
 
 def scan() -> dict:
     res = {}
-    for c in db()["witcards"].find({"hidden": {"$ne": True}}, {"_id": 0, **{f: 1 for f in FIELDS}, "id": 1, "figure.spec": 1}):
+    for c in db()["witcards"].find({"hidden": {"$ne": True}}, {"_id": 0, **{f: 1 for f in FIELDS}, "id": 1, "chapter_id": 1, "figure.spec": 1}):
         r = check(c)
         if r:
             res[c["id"]] = r

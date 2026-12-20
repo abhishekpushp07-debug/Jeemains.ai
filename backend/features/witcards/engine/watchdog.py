@@ -9,6 +9,15 @@ import time
 from datetime import datetime, timezone
 
 LOG = "/app/backend/data/witcards_watchdog.log"
+SCRATCH = "/tmp/witcards"  # rebuildable lane scratch (root overlay), never /app
+DISK_LOW_MB, DISK_OK_MB = 400, 800  # root (iteration 106): pause paid lanes below 400 MB free on /app, resume above 800 MB
+
+
+def disk_free_mb(path: str = "/app") -> int:
+    import shutil
+    return shutil.disk_usage(path).free // (1024 * 1024)
+
+
 BEAT = "/app/backend/data/lane_heartbeat"  # root (iteration 103): one heartbeat file per lane, read by postgate's idle alert
 
 
@@ -27,7 +36,8 @@ def beat(name: str, state: str, pid: int | None = None, reason: str = "", cmd=No
            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "last_output_at": datetime.fromtimestamp(o, timezone.utc).isoformat(timespec="seconds") if o else None}
     tmp = f"{BEAT}/{name}.json.tmp"
-    json.dump(rec, open(tmp, "w"))
+    with open(tmp, "w") as f:  # closed (flushed) before the swap - a reader never sees an empty heartbeat
+        json.dump(rec, f)
     os.replace(tmp, f"{BEAT}/{name}.json")
 
 
@@ -44,9 +54,21 @@ def main(argv):
         t0 = time.time()
         errf = f"/tmp/watchdog-{name}.err"
         with open(errf, "w") as ef:  # stdout streams straight to our log (live); stderr kept for the crash reason
-            p = subprocess.Popen(cmd, cwd="/app/backend", stdout=sys.stdout, stderr=ef, text=True)
+            os.makedirs(SCRATCH, exist_ok=True)  # root (iteration 106): /app is nearly full - every lane's scratch goes to /tmp/witcards
+            env = dict(os.environ, TMPDIR=SCRATCH, TEMP=SCRATCH, TMP=SCRATCH, WC_SCRATCH=SCRATCH)
+            p = subprocess.Popen(cmd, cwd="/app/backend", stdout=sys.stdout, stderr=ef, text=True, env=env)
+            low = False
             while p.poll() is None:  # heartbeat every 30 s while the lane runs
-                beat(name, "running", p.pid, cmd=cmd)
+                free = disk_free_mb()
+                if free < DISK_LOW_MB and not low:
+                    low = True
+                    with open(LOG, "a") as f:
+                        f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} DISK-LOW /app {free} MB free - paid calls pause\n")
+                elif low and free > DISK_OK_MB:
+                    low = False
+                    with open(LOG, "a") as f:
+                        f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} DISK-OK /app {free} MB free - resumed\n")
+                beat(name, "paused-disk" if low else "running", p.pid, reason=f"DISK-LOW /app {free} MB free" if low else "", cmd=cmd)
                 time.sleep(30)
         beat(name, {0: "done", 75: "restarting", 3: "refused", 42: "stopped"}.get(p.returncode, "crashed"), reason=f"exit {p.returncode}", cmd=cmd)
         if p.returncode == 0:

@@ -3539,8 +3539,35 @@
    "family": "photo"
   },
   "wc-bio11-ctuol-v3-006": {
-   "family": "tree",
-   "caption": "Evolutionary lineage: All life linked by cell division"
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Cell Count (N)",
+    "min": 0,
+    "max": 32
+   },
+   "curves": [
+    {
+     "fn": "2**x",
+     "label": "N = N₀·2ⁿ"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "Pre-existing Cell"
+    },
+    {
+     "x": 4,
+     "y": 16,
+     "label": "New Cells"
+    }
+   ]
   },
   "wc-bio11-ctuol-v3-007": {
    "family": "compare",
@@ -3716,11 +3743,9 @@
    ]
   },
   "wc-bio11-ctuol-v3-035": {
-   "family": "flow",
-   "steps": [
-    "The Cell Wall",
-    "is absent in animal cells"
-   ]
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "cell wall"
   },
   "wc-bio11-ctuol-v3-036": {
    "family": "photo"
@@ -3878,11 +3903,7 @@
    "caption": "Nucleolus within the nucleoplasm (non-membranous)"
   },
   "wc-bio11-ctuol-v3-072": {
-   "family": "flow",
-   "steps": [
-    "Composition of Interphase Chromatin",
-    "The ratio of these components varies"
-   ]
+   "family": "nucleus"
   },
   "wc-bio11-ctuol-v3-073": {
    "family": "photo"
@@ -3924,6 +3945,244 @@
   "wc-bio11-ctuol-v3-079": {
    "family": "nucleus",
    "caption": "Nuclear envelope showing pores and membrane fusion"
+  },
+  "wc-bio11-ctuol-v3-086": {
+   "family": "mito"
+  },
+  "wc-bio11-ctuol-v3-088": {
+   "family": "chloroplast",
+   "highlight": "stroma"
+  },
+  "wc-bio11-ctuol-v3-089": {
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "chloroplast",
+   "note": "Chloroplast Density in Mesophyll Cells",
+   "seed": 12
+  },
+  "wc-bio11-ctuol-v3-092": {
+   "family": "axoneme",
+   "note": "The 9+2 Axoneme: Central Bridges and Sheaths",
+   "seed": 67
+  },
+  "wc-bio11-ctuol-v3-099": {
+   "family": "axoneme",
+   "note": "Centrioles as Basal Bodies",
+   "seed": 12
+  },
+  "wc-bio11-ctuol-v3-101": {
+   "family": "nucleus",
+   "note": "Interphase Nucleus: Chromatin and Nucleoli",
+   "seed": 54
+  },
+  "wc-bio11-ctuol-v3-107": {
+   "family": "plasmid",
+   "site": "BamHI"
+  },
+  "wc-bio11-ctuol-v3-114": {
+   "family": "neuron",
+   "myelinated": true,
+   "highlight": "axon"
+  },
+  "wc-bio11-ctuol-v3-115": {
+   "family": "graph",
+   "x": {
+    "label": "Length (mm)",
+    "min": 0.1,
+    "max": 2.5
+   },
+   "y": {
+    "label": "Junctions/10cm",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "100/x",
+     "label": "n = 100/L"
+    }
+   ]
+  },
+  "wc-bio11-ctuol-pyq-005": {
+   "family": "mito",
+   "note": "Mitochondrial Cristae and Oxidation-Reduction",
+   "seed": 37
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-ctuol-v3-035",
+   "wc-bio11-ctuol-v3-072",
+   "wc-bio11-ctuol-v3-086",
+   "wc-bio11-ctuol-v3-088",
+   "wc-bio11-ctuol-v3-089",
+   "wc-bio11-ctuol-v3-092",
+   "wc-bio11-ctuol-v3-099",
+   "wc-bio11-ctuol-v3-101",
+   "wc-bio11-ctuol-v3-107",
+   "wc-bio11-ctuol-v3-114",
+   "wc-bio11-ctuol-v3-115",
+   "wc-bio11-ctuol-pyq-005",
+   "wc-bio11-ctuol-v3-006"
+  ],
+  "unresolved": {
+   "wc-bio11-ctuol-v3-002": [
+    "judge: Card is about Leeuwenhoek discovering live cells, not a generic labeled animal cell diagram."
+   ],
+   "wc-bio11-ctuol-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-007": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-009": [
+    "judge: Diagram shows endomembrane system instead of universal ribosomes and their cytoplasmic/organellar locations."
+   ],
+   "wc-bio11-ctuol-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-014": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-017": [
+    "judge: Diagram shows an animal cell instead of bacterial cell wall and its shapes."
+   ],
+   "wc-bio11-ctuol-v3-019": [
+    "judge: Diagram compares prokaryotic and eukaryotic cells, missing detailed mesosome infoldings specified in card."
+   ],
+   "wc-bio11-ctuol-v3-020": [
+    "curve '80*exp(-(x-450)**2/2000)' uses 80 - not in the card's text (plot the card's own equation)",
+    "curve '80*exp(-(x-450)**2/2000)' uses 450 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-ctuol-v3-022": [
+    "judge: Diagram incorrectly shows a generic prokaryotic vs eukaryotic cell comparison instead of pili and fimbriae."
+   ],
+   "wc-bio11-ctuol-v3-023": [
+    "judge: Card is about prokaryotic 70S ribosomes and polysomes; diagram incorrectly compares with 80S eukaryotic ribosomes."
+   ],
+   "wc-bio11-ctuol-v3-024": [
+    "judge: Diagram compares prokaryotic and eukaryotic cells generally rather than focusing specifically on inclusion bodies."
+   ],
+   "wc-bio11-ctuol-v3-033": [
+    "judge: Diagram shows endomembrane system flow instead of facilitated transport of polar molecules."
+   ],
+   "wc-bio11-ctuol-v3-041": [
+    "judge: Diagram shows enzyme pH curves instead of Endoplasmic Reticulum luminal and extra-luminal compartments."
+   ],
+   "wc-bio11-ctuol-v3-049": [
+    "figure shows 50 ('Tonoplast: Vacuole K+ (50mM) v') - not in the card's text",
+    "figure shows 5 ('Tonoplast: Vacuole K+ (50mM) v') - not in the card's text"
+   ],
+   "wc-bio11-ctuol-v3-051": [
+    "judge: Diagram shows axoneme structure instead of tonoplast active transport."
+   ],
+   "wc-bio11-ctuol-v3-067": [
+    "judge: Diagram shows chromosome types instead of interdoublet linkers in cilia and flagella."
+   ],
+   "wc-bio11-ctuol-v3-074": [
+    "judge: Shows all chromosome types instead of focusing specifically on metacentric as required by the card."
+   ],
+   "wc-bio11-ctuol-v3-075": [
+    "no spec"
+   ],
+   "wc-bio11-ctuol-v3-077": [
+    "judge: Diagram shows centromere positions (chromosome types), not secondary constrictions and satellites."
+   ],
+   "wc-bio11-ctuol-v3-078": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ctuol-v3-080": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-081": [
+    "label (429.05859375, 277.94, 470.94140625, 294.06) overlaps label (371.01953125, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-ctuol-v3-083": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-084": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ctuol-v3-085": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-087": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-090": [
+    "judge: Diagram labels general chloroplast structure instead of highlighting differential membrane permeability and transport."
+   ],
+   "wc-bio11-ctuol-v3-091": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-093": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ctuol-v3-094": [
+    "judge: Fails to show perpendicular centrioles; badly overlapping labels and stray Greek letters."
+   ],
+   "wc-bio11-ctuol-v3-095": [
+    "judge: Centrioles have 9 microtubule triplets (9+0), not doublets or central singlets which describe cilia/flagella."
+   ],
+   "wc-bio11-ctuol-v3-096": [
+    "judge: Diagram shows protein structure levels instead of centriole peripheral fibrils and tubulin protein."
+   ],
+   "wc-bio11-ctuol-v3-097": [
+    "judge: Diagram incorrectly shows 9+2 axoneme doublets instead of 9 peripheral microtubule triplets for centrioles."
+   ],
+   "wc-bio11-ctuol-v3-098": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-102": [
+    "judge: Diagram shows mitosis cell cycle stages instead of the 2-metre DNA thread calculation."
+   ],
+   "wc-bio11-ctuol-v3-103": [
+    "judge: Diagram shows endomembrane system flow instead of DNA distribution across 46 chromosomes."
+   ],
+   "wc-bio11-ctuol-v3-104": [
+    "figure shows 0.1 ('Mycoplasma (0.1 μm) vs Bacteri') - not in the card's text"
+   ],
+   "wc-bio11-ctuol-v3-106": [
+    "no spec"
+   ],
+   "wc-bio11-ctuol-v3-108": [
+    "judge: Diagram shows cloning steps instead of the card's specific phenotypic effects and E. coli antibiotic resistance example."
+   ],
+   "wc-bio11-ctuol-v3-109": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-110": [
+    "bad curve '(x<3)?8:2': bad function: (x<3)?8:2",
+    "curve '(x<3)?8:2' cannot be evaluated"
+   ],
+   "wc-bio11-ctuol-v3-111": [
+    "label (435.859375, 277.94, 464.140625, 294.06) overlaps label (414.38671875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-ctuol-v3-113": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-116": [
+    "judge: Diagram shows endomembrane system flow instead of mesophyll cells and air spaces."
+   ],
+   "wc-bio11-ctuol-v3-117": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-120": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-pyq-001": [
+    "judge: Diagram shows a general plant cell, not the plastid interconversion and proplastid origin specified."
+   ],
+   "wc-bio11-ctuol-pyq-002": [
+    "no spec"
+   ],
+   "wc-bio11-ctuol-pyq-003": [
+    "unknown family None"
+   ],
+   "wc-bio11-ctuol-pyq-004": [
+    "unknown family None"
+   ]
+  },
+  "stopped": null
  }
 }

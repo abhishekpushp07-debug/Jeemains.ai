@@ -1,5 +1,7 @@
 // Accounts state (pockets b, k, l, x): the guest identity, the session token in secure storage (web: local storage),
 // the signed-in account, and the exam kept in step with the account. A dead session falls back quietly to guest.
+import { PinNotice } from "@/src/account/PinNotice";
+import { turnOff as turnOffReminder } from "@/src/reminder/night";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { AccountInfo, call } from "@/src/account/api";
@@ -13,7 +15,7 @@ const GUEST_KEY = "witcards.guest_id";
 const NAME_KEY = "witcards.account_name";
 const PHONE_KEY = "witcards.account_phone";
 
-type Result = { ok: true } | { ok: false; detail: string; status: number; retryAfter: number };
+type Result = { ok: true; message?: string } | { ok: false; detail: string; status: number; retryAfter: number };
 type Session = { token: string; account: AccountInfo; recovery_code?: string };
 
 type Ctx = {
@@ -30,6 +32,8 @@ type Ctx = {
   newCode: (pin: string) => Promise<Result>;
   signOut: () => Promise<void>;
   deleteAccount: (f: { pin: string; confirm: string }) => Promise<Result>;
+  notice: string | null; // root (Phase 71): why this phone was signed out (a PIN reset elsewhere)
+  clearNotice: () => void;
 };
 
 const AccountContext = createContext<Ctx | null>(null);
@@ -47,6 +51,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [account, setAccount] = useState<AccountInfo | null>(null);
   const [guestId, setGuestId] = useState<string | null>(null);
   const [pendingCode, setPendingCode] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const token = useRef<string | null>(null);
   const [tokenState, setTokenState] = useState<string | null>(null);
   const savedExam = useRef<string | null>(null);
@@ -82,7 +87,15 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       }
       if (!alive) return;
       setGuestId(gid);
-      void call("POST", "/guest", { guest_id: gid, ...(exam ? { exam } : {}) });
+      // Phase 71 (REQ-7102): past 5 new guests per IP a day the server refuses (429) and this phone keeps its own id; a guest_id
+      // in an ok reply (none today) would be adopted
+      void call<{ guest_id?: string; reused?: boolean }>("POST", "/guest", { guest_id: gid, ...(exam ? { exam } : {}) }).then(async (r) => {
+        const back = r.ok ? r.data?.guest_id : undefined;
+        if (alive && back && back !== gid) {
+          await storage.setItem(GUEST_KEY, back);
+          setGuestId(back);
+        }
+      });
       const saved = await storage.secureGet(TOKEN_KEY, "");
       if (typeof saved === "string" && saved) {
         token.current = saved;
@@ -94,7 +107,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           setAccount(me.data);
           if (me.data.exam) setExam(me.data.exam);
         } else if (me.status === 401) {
-          await dropSession(); // REQ-175: quietly a guest again
+          if (me.detail.startsWith("Your PIN was changed")) setNotice(me.detail); // Phase 71: said once, then a guest again
+          await dropSession(); // REQ-175: a guest again
         } else {
           const [name, phone] = await Promise.all([storage.getItem(NAME_KEY, ""), storage.getItem(PHONE_KEY, "")]);
           if (typeof name === "string" && name && typeof phone === "string" && phone) setAccount({ name, phone_masked: phone, exam: null, created_at: "" });
@@ -133,8 +147,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, [exam, guestId, keep, fail]);
 
   const forgotPin = useCallback<Ctx["forgotPin"]>(async (f) => {
-    const r = await call("POST", "/account/forgot-pin", f); // Revision 2: no code, no sign-in; "Go to sign in"
-    return r.ok ? { ok: true } : fail(r, false);
+    const r = await call<{ message?: string }>("POST", "/account/forgot-pin", f); // Revision 2: no code, no sign-in; "Go to sign in"
+    return r.ok ? { ok: true, message: r.data?.message } : fail(r, false); // Phase 71: the message says rewards are held 24 h
   }, [fail]);
 
   const changePin = useCallback<Ctx["changePin"]>(async (f) => {
@@ -152,6 +166,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async () => {
     const t = token.current;
     await dropSession();
+    void turnOffReminder().catch(() => undefined); // Phase 71: the night reminder belongs to the signed-in student
     if (t) void call("POST", "/account/signout", undefined, t);
   }, [dropSession]);
 
@@ -159,12 +174,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     const r = await call("POST", "/account/delete", f, token.current);
     if (!r.ok) return fail(r, true);
     await dropSession();
+    void turnOffReminder().catch(() => undefined);
     return { ok: true };
   }, [dropSession, fail]);
 
   const clearPendingCode = useCallback(() => setPendingCode(null), []);
+  const clearNotice = useCallback(() => setNotice(null), []);
 
-  const value = useMemo(() => ({ ready, account, token: tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount }),
-    [ready, account, tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount]);
-  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
+  const value = useMemo(() => ({ ready, account, token: tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount, notice, clearNotice }),
+    [ready, account, tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount, notice, clearNotice]);
+  return <AccountContext.Provider value={value}>{children}<PinNotice /></AccountContext.Provider>;
 }

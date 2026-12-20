@@ -14,7 +14,8 @@ import { storage } from "@/src/utils/storage";
 const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
 export type Look = "light" | "navy";
 export type Formula = { url: string; width: number; height: number };
-export type Slide = { id: string; kind: "formula" | "fact" | "concept"; title: string; text: string; note?: string; chapter: string; chapter_id?: string; latex?: string; svg?: Record<Look, Formula> };
+export type Slide = { id: string; kind: "formula" | "fact" | "concept"; title: string; text: string; note?: string; chapter: string; chapter_id?: string; latex?: string;
+  card_id?: string; card_chapter?: string; asked_in?: string; beyond_ncert?: boolean; svg?: Record<Look, Formula> };
 export type Ring = { id: string; exam: string; subject: string; class: number; version: number; slides: Slide[] };
 type Row = { id: string; count: number; version: number };
 

@@ -164,6 +164,10 @@ def import_cards(db_sync, cards: list[dict], replacing: set | None = None) -> di
         seen_ids.add(cid)
         seen_titles.add(key)
         (failures.append({"id": cid, "reasons": errs}) if errs else good.append(c))
+    owner = {d["id"]: d["chapter_id"] for d in db_sync["witcards"].find({"id": {"$in": [c["id"] for c in good]}}, {"id": 1, "chapter_id": 1})}
+    for c in [c for c in good if owner.get(c["id"], c["chapter_id"]) != c["chapter_id"]]:  # Phase 71: an id never changes chapter
+        failures.append({"id": c["id"], "reasons": [f"id already belongs to {owner[c['id']]} - a new chapter needs its own id prefix"]})
+        good.remove(c)
     svgs = tex_to_svg({c["id"]: c["formula"] for c in good if c.get("formula")})
     added = updated = 0
     ok = []

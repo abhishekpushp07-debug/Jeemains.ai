@@ -1,0 +1,172 @@
+{
+"specs": {
+"The electronic configuration of a helium atom is 1s2.": {
+"family": "boxes",
+"Z": 2,
+"caption": "Orbital box diagram of Helium (1s²)"
+},
+"C2 is diamagnetic and has been detected in the vapour phase.": {
+"family": "mo",
+"Z": 6,
+"caption": "MO diagram of diamagnetic C₂ molecule"
+},
+"The number of molecular orbitals formed equals the number of combining atomic orbitals.": {
+"family": "mooverlap",
+"caption": "Formation of MOs from combining atomic orbitals"
+},
+"Sigma (σ) molecular orbitals are symmetrical around the bond-axis.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Symmetry of σ molecular orbital around bond axis"
+},
+"Linear combination of 1s orbitals produces σ1s and σ*1s molecular orbitals.": {
+"family": "mooverlap",
+"caption": "LCAO of 1s orbitals to produce σ1s and σ*1s"
+},
+"Pi molecular orbitals have positive lobes above and negative lobes below the molecular plane.": {
+"family": "overlap",
+"kind": "pi",
+"caption": "Pi molecular orbital lobes above and below plane"
+},
+"Eight atomic orbitals (2s and 2p) on two atoms yield eight molecular orbitals.": {
+"family": "mo",
+"Z": 8,
+"caption": "Eight MOs formed from 2s and 2p atomic orbitals"
+},
+"The O2 molecule serves as an example of a paramagnetic substance.": {
+"family": "mo",
+"Z": 8,
+"caption": "O₂ molecule as a paramagnetic substance"
+},
+"sp hybrids point in opposite directions along the z-axis with projecting positive lobes.": {
+"family": "hybrid",
+"kind": "sp",
+"caption": "Orientation of sp hybrid orbitals along z-axis"
+},
+"The ground state electronic configuration of Be is 1s2 2s2.": {
+"family": "boxes",
+"Z": 4,
+"caption": "Ground state electronic configuration of Be"
+},
+"BeCl2 forms two Be-Cl sigma bonds by axial overlap of sp hybrids with Cl 2p.": {
+"family": "overlap",
+"kind": "s-p",
+"caption": "Axial overlap of sp hybrid with Cl 2p in BeCl₂"
+},
+"In C2H6 (ethane), both carbon atoms are sp3 hybridised.": {
+"family": "sigmapi",
+"molecule": "C2H6",
+"caption": "sp³ hybridisation of carbon in Ethane"
+},
+"In C2H4 (ethene), one sp2 hybrid orbital of carbon overlaps axially with another.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Axial overlap of sp² hybrid orbitals in Ethene"
+},
+"In ethene, carbon uses sp2 hybrid orbitals to form sigma bonds with two hydrogens.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sigma bond framework in Ethene molecule"
+},
+"In ethene, unhybridised 2p orbitals overlap sidewise to form a weak pi bond.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sidewise overlap of 2p orbitals in Ethene"
+},
+"The ethene pi bond electron clouds are distributed above and below the molecular plane.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Pi bond electron clouds in Ethene"
+},
+"Ethene pi bonds form between unhybridised p orbitals perpendicular to the molecule's plane.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Unhybridised p orbitals perpendicular to plane"
+}
+},
+"report": {
+"template_planned": 32,
+"spec_written": 31,
+"code_ok": 31,
+"judged_ok": 17,
+"ideas": 43,
+"template_coverage_after": 0.395
+},
+"why": {
+"The hydrogen molecule (H2) contains a total of two electrons.": "MO diagram template reused incorrectly across multiple different ideas.",
+"Two electrons in H2 are located in the σ1s molecular orbital.": "MO diagram template reused incorrectly across multiple different ideas.",
+"The electronic configuration of the hydrogen molecule is H2: (σ1s)2.": "MO diagram template reused incorrectly across multiple different ideas.",
+"The hypothetical He2 molecule would contain a total of 4 electrons.": "MO diagram template reused incorrectly across multiple different ideas.",
+"The Be2 molecule does not exist.": "MO diagram template reused incorrectly across multiple different ideas.",
+"The Li2 configuration is written as KK(σ2s)2, where KK is (σ1s)2 (σ*1s)2.": "Template reused from Li2 config but text/labels mismatch idea.",
+"The bond order of the Li2 molecule is calculated as 1/2(4 - 2) = 1.": "Bond order formula not shown, reused generic Li2 MO diagram.",
+"In O2, ten electrons occupy bonding orbitals and six occupy antibonding orbitals.": "Shows generic O2 diagram instead of specific bonding/antibonding counts.",
+"O2 is paramagnetic, matching experimental observations.": "Shows generic O2 diagram instead of highlighting paramagnetic unpaired electrons.",
+"In H2O, two sp3 hybrid orbitals have one electron each; two contain electron pairs.": "Duplicate image content used for distinct H2O concepts.",
+"In H2O, the bond angle is reduced to 104.5°.": "Duplicate image content used for distinct H2O concepts.",
+"The H2O molecule possesses a V-shape or angular geometry.": "Duplicate image content used for distinct H2O concepts.",
+"The C–H bond in ethene is an sp2–s sigma bond with 108 pm length.": "Missing bond length 108 pm specified in the idea."
+},
+"figplan": {
+"Hydrogen bonds are generally weaker than covalent bonds.": "concept",
+"A hydrogen bond is represented by a dotted line ( . . . ).": "photo:HF hydrogen bonding",
+"The hydrogen molecule (H2) contains a total of two electrons.": "concept",
+"Two electrons in H2 are located in the σ1s molecular orbital.": "concept",
+"The electronic configuration of the hydrogen molecule is H2: (σ1s)2.": "concept",
+"The bond length of the hydrogen molecule is 74 pm.": "photo:H2 molecule",
+"The electronic configuration of a helium atom is 1s2.": "boxes",
+"The hypothetical He2 molecule would contain a total of 4 electrons.": "concept",
+"The electronic configuration of He2 is (σ1s)2 (σ*1s)2.": "mo",
+"The Be2 molecule electronic configuration is σ1s2 σ*1s2 σ2s2 σ*2s2.": "mo",
+"The Be2 molecule does not exist.": "concept",
+"The Li2 molecule contains a total of six electrons.": "mo",
+"The electronic configuration of Li2 is (σ1s)2 (σ*1s)2 (σ2s)2.": "mo",
+"The Li2 configuration is written as KK(σ2s)2, where KK is (σ1s)2 (σ*1s)2.": "concept",
+"The bond order of the Li2 molecule is calculated as 1/2(4 - 2) = 1.": "concept",
+"The electronic configuration of a carbon atom is 1s2 2s2 2p2.": "boxes",
+"The C2 molecule contains a total of twelve electrons.": "mo",
+"The bond order of C2 is calculated as 1/2(8 - 4) = 2.": "mo",
+"C2 is diamagnetic and has been detected in the vapour phase.": "mo",
+"The electronic configuration of an oxygen atom is 1s2 2s2 2p4.": "boxes",
+"The O2 molecule contains a total of 16 electrons.": "mo",
+"In O2, ten electrons occupy bonding orbitals and six occupy antibonding orbitals.": "concept",
+"The bond order of O2 is calculated as 1/2(10 - 6) = 2.": "mo",
+"O2 contains two unpaired electrons in the π*2px and π*2py molecular orbitals.": "mo",
+"O2 is paramagnetic, matching experimental observations.": "concept",
+"Molecular orbital (MO) theory was developed by F. Hund and R.S. Mulliken in 1932.": "concept",
+"Electrons in molecules reside in molecular orbitals, similar to atomic orbitals in atoms.": "concept",
+"An atomic orbital is monocentric (influenced by one nucleus).": "concept",
+"The number of molecular orbitals formed equals the number of combining atomic orbitals.": "mooverlap",
+"A 2pz orbital can combine with another 2pz but not with 2px or 2py.": "overlap",
+"Molecular orbitals of diatomic molecules are designated as σ, π, and δ.": "concept",
+"Sigma (σ) molecular orbitals are symmetrical around the bond-axis.": "overlap",
+"Linear combination of 1s orbitals produces σ1s and σ*1s molecular orbitals.": "mooverlap",
+"Pi molecular orbitals have positive lobes above and negative lobes below the molecular plane.": "overlap",
+"Two 1s atomic orbitals on two atoms form σ1s and σ*1s molecular orbitals.": "mooverlap",
+"Eight atomic orbitals (2s and 2p) on two atoms yield eight molecular orbitals.": "mo",
+"Energy levels of MOs are determined experimentally from spectroscopic data for homonuclear diatomics.": "concept",
+"Electronic configuration is the distribution of electrons among various molecular orbitals.": "concept",
+"The bond order formula is: b.o. = 1/2(Nb - Na).": "concept",
+"The O2 molecule serves as an example of a paramagnetic substance.": "mo",
+"MO contours and energies for 1s, 2pz, and 2px are shown in Fig 4.20.": "concept",
+"sp hybrids point in opposite directions along the z-axis with projecting positive lobes.": "hybrid",
+"The ground state electronic configuration of Be is 1s2 2s2.": "boxes",
+"In BeCl2 excited state, one 2s electron is promoted to a vacant 2p orbital.": "concept",
+"BeCl2 forms two Be-Cl sigma bonds by axial overlap of sp hybrids with Cl 2p.": "overlap",
+"BCl3 boron configuration: ground state 1s2 2s2 2p1; excited state provides three unpaired electrons.": "boxes",
+"In H2O, two sp3 hybrid orbitals have one electron each; two contain electron pairs.": "concept",
+"In H2O, the bond angle is reduced to 104.5°.": "concept",
+"The H2O molecule possesses a V-shape or angular geometry.": "concept",
+"In C2H6 (ethane), both carbon atoms are sp3 hybridised.": "sigmapi",
+"C2H6 C-C bond forms by sp3-sp3 axial overlap; C-H bonds are sp3-s sigma bonds.": "sigmapi",
+"In ethane, C-C bond length is 154 pm and C-H is 109 pm.": "photo:ethane model",
+"In C2H4 (ethene), one sp2 hybrid orbital of carbon overlaps axially with another.": "sigmapi",
+"In ethene, carbon uses sp2 hybrid orbitals to form sigma bonds with two hydrogens.": "sigmapi",
+"In ethene, unhybridised 2p orbitals overlap sidewise to form a weak pi bond.": "sigmapi",
+"The ethene pi bond electron clouds are distributed above and below the molecular plane.": "sigmapi",
+"The ethene carbon-carbon bond consists of one sp2–sp2 sigma bond and one pi bond.": "sigmapi",
+"Ethene pi bonds form between unhybridised p orbitals perpendicular to the molecule's plane.": "sigmapi",
+"The carbon-carbon bond length in ethene is 134 pm.": "photo:ethene model",
+"The C–H bond in ethene is an sp2–s sigma bond with 108 pm length.": "concept"
+}
+}

@@ -5,6 +5,7 @@ import { Platform, Pressable, type StyleProp, StyleSheet, View, type ViewStyle }
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 
 import { tapFeedback } from "@/src/glass/Glass";
+import { PressGlow, useLiquidPress } from "@/src/glass/liquid";
 import { Icon, type IconName } from "@/src/icons/Icon";
 import { type Hue, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
@@ -14,20 +15,22 @@ export function Balloon({ testID, icon, label, on, hue, onPress, pop, round, dot
   const s = useSharedValue(1);
   const still = useReducedMotion();
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }] }));
+  const fx = useLiquidPress(); // Phase 63b: the droplet press (squish + glow) on top of the save pop
   const press = () => {
     tapFeedback();
     if (pop && !on && !still) s.set(withSequence(withTiming(1.12, { duration: 110 }), withSpring(1, { damping: 9, stiffness: 260 })));
     onPress();
   };
   return <Animated.View style={[a, styles.wrap, on ? { shadowColor: hue.stroke, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 0 }, elevation: 6 } : null]}>
-    <Pressable testID={testID} onPress={press} accessibilityRole={on !== undefined ? "switch" : "button"} accessibilityLabel={label} accessibilityState={on !== undefined ? { checked: !!on } : undefined} aria-checked={on}
-      hitSlop={6} style={[styles.pill, round && styles.round, { borderColor: on ? hue.stroke : colors.borderStrong }]}>
+    <Animated.View style={fx.squish}><Pressable testID={testID} onPress={press} accessibilityRole={on !== undefined ? "switch" : "button"} accessibilityLabel={label} accessibilityState={on !== undefined ? { checked: !!on } : undefined} aria-checked={on}
+      onPressIn={fx.onIn} onPressOut={fx.onOut} hitSlop={6} style={[styles.pill, round && styles.round, { borderColor: on ? hue.stroke : colors.borderStrong }]}>
       <LinearGradient colors={on ? [hue.wash, hue.stroke] : [colors.surfaceTertiary, colors.surfaceSecondary]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       <LinearGradient pointerEvents="none" colors={scheme === "dark" ? ["rgba(255,255,255,0.12)", "rgba(255,255,255,0)"] : ["rgba(255,255,255,0.55)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.shine} />
       <Icon name={icon} size={round ? 20 : 16} color={on ? colors.text : hue.ink} />
       {round ? null : <T variant="label" numberOfLines={1} style={{ color: colors.text }}>{label}</T>}
+      <PressGlow style={fx.glow} radius={24} />
       {dot ? <View testID={testID ? `${testID}-more` : undefined} style={[styles.dot, { backgroundColor: hue.stroke, borderColor: colors.surface }]} /> : null}
-    </Pressable>
+    </Pressable></Animated.View>
   </Animated.View>;
 }
 

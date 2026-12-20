@@ -2,6 +2,7 @@
 // height like the reference app's row. Labels: subject on line 1, class on line 2. Phase 34b: a ring with a story opens
 // it full screen (src/stories): turning boundary = slides still unread, grey and still = all read. A ring with no story
 // yet keeps "Soon" and its note.
+import { LinearGradient } from "expo-linear-gradient";
 import { router, useIsFocused } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -53,6 +54,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
             <StoryRing size={ring} running={running} seen={done} pearl={storyRing.tint[s.subject]} slot={{ i: k + lead, n }}>
               <RingFace item={s} />
             </StoryRing>
+            <RingGloss size={ring} />
             {live ? null : <SoonTag />}
           </View>
           <T testID={`story-label-${s.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${s.subject}\nClass ${s.cls}`}</T>
@@ -86,6 +88,17 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
   );
 }
 
+/** Phase 63a-WOW: the ring as a glass droplet: a specular cap over the top of the disc and a bright highlight dot. */
+function RingGloss({ size }: { size: number }) {
+  const d = size * 0.78, o = (size - d) / 2;
+  return (
+    <View pointerEvents="none" style={[styles.gloss, { left: o, top: o, width: d, height: d * 0.5, borderTopLeftRadius: d / 2, borderTopRightRadius: d / 2 }]}>
+      <LinearGradient colors={["rgba(255,255,255,0.38)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+      <View style={[styles.glint, { left: d * 0.2, top: d * 0.1 }]} />
+    </View>
+  );
+}
+
 function RingFace({ item }: { item: StoryItem }) {
   const { scheme } = useTheme(); // 36a2: deeper subject-tone icons on the light pearl; bright ones on navy's lucent glass
   return (
@@ -111,6 +124,8 @@ const styles = StyleSheet.create({
   row: { flexGrow: 0 },
   item: { alignItems: "center", gap: 10 },
   face: { alignItems: "center", gap: 1 },
+  gloss: { position: "absolute", overflow: "hidden" },
+  glint: { position: "absolute", width: 9, height: 5, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.9)", transform: [{ rotate: "-32deg" }] },
   cls: { fontSize: 13, lineHeight: 16 },
   label: { textAlign: "center", height: 32, lineHeight: 16 },
   tagWrap: { position: "absolute", left: 0, right: 0, bottom: -7, alignItems: "center" },

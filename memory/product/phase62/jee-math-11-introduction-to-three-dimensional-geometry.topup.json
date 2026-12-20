@@ -1,36 +1,24 @@
 {
  "plan": {
   "s03": [
-   "Distance PQ = √[(x₂-x₁)² + (y₂-y₁)² + (z₂-z₁)²] for points P(x₁, y₁, z₁) and Q(x₂, y₂, z₂).",
-   "Distance between P(1, -3, 4) and Q(-4, 1, 2) is calculated as 3√5 units.",
-   "For vertices A(3, 6, 9) and B(10, 20, 30), the squared distance AB² is 686.",
-   "Points (-1, 2, 1), (1, -2, 5), (4, -7, 8), and (2, -3, 4) form a parallelogram.",
-   "A quadrilateral is classified as a parallelogram if its opposite sides are of equal length.",
-   "Rene Descartes (1596–1650) is historically recognized as the father of analytical geometry.",
-   "In 1637, Rene Descartes' work dealt essentially with plane geometry rather than three-dimensional space.",
-   "Pierre Fermat (1601–1665) and La Hire (1640–1718) were co-inventors of analytical geometry.",
-   "J. Bernoulli (1667–1748) first suggested three-dimensional coordinate geometry in a private letter.",
-   "Leibnitz introduced the three coordinate planes used in modern geometry in the year 1715.",
-   "Antoinne Parent (1666-1716) provided the first systematic development of analytical solid geometry.",
-   "Antoinne Parent presented his analytical solid geometry paper to the French Academy in 1700.",
-   "L. Euler (1707-1783) systematically developed three-dimensional coordinate geometry starting in 1748.",
-   "Euler's 3D geometry work appeared in 'Introduction to Geometry', volume two, appendix Chapter 5.",
-   "Geometric study was extended beyond three dimensions during the middle of the nineteenth century.",
-   "Einstein’s Theory of Relativity utilizes multi-dimensional geometry within the Space-Time Continuum model."
+   "The distance between P(1, -3, 4) and Q(-4, 1, 2) is 3√5 units.",
+   "The distance PQ for points P(-2, 3, 5) and Q(1, 2, 3) is √14.",
+   "For B(10, 20, 30) and C(25, -41, 5), BC^2 equals 4571.",
+   "For C(25, -41, 5) and A(3, 6, 9), CA^2 equals 2709.",
+   "Points (-1, 2, 1), (1, -2, 5), (4, -7, 8), and (2, -3, 4) are parallelogram vertices.",
+   "A quadrilateral is a parallelogram if its opposite sides are equal.",
+   "For A(1, 2, 3), B(-1, -2, -1), C(2, 3, 2), and D(4, 7, 6), AB=CD=6, BC=AD=√43.",
+   "Euler's 3D geometry work appeared in Appendix Vol 2, Chapter 5 of 'Introduction to Geometry'.",
+   "Geometry was extended to more than three dimensions during the middle of the nineteenth century.",
+   "Einstein’s Theory of Relativity uses geometry of more than three dimensions in the Space-Time Continuum."
   ],
   "s02": [
-   "In coordinate mapping, the distance OL represents the x-coordinate of a point P.",
-   "Point P(x, y, z) is the intersection of three planes: ADPF, BDPE, and CEPF.",
-   "The point (-3, 1, -2) is located in octant VI based on coordinate signs.",
-   "The intersection and span of the x-axis and y-axis determine the XY-plane."
+   "In the 3D projection construction, OL represents the x-coordinate of point P.",
+   "Planes ADPF, BDPE, and CEPF are three planes whose intersection point is P(x, y, z).",
+   "Example 1: In Fig 11.3, if P is (2,4,5), then point F is (2,0,5)."
   ],
   "s01": [
-   "Coordinate axes are defined as the mutually perpendicular intersecting lines within a coordinate system.",
-   "The two numbers specifying a point's position in a plane are called its coordinates.",
-   "NCERT published 'A Hand Book for designing Mathematics Laboratory in Schools' in 2005.",
-   "Leonhard Euler, a key figure in 3D geometry, lived from 1707 to 1783.",
-   "The lines X′OX, Y′OY, and Z′OZ represent the x, y, and z-axes respectively.",
-   "The line Z′OZ is oriented to be perpendicular to the XOY coordinate plane."
+   "The book 'A Hand Book for designing Mathematics Laboratory in Schools' was published by NCERT in 2005."
   ]
  },
  "batches": [
@@ -41,53 +29,37 @@
   },
   {
    "sub": "s03",
-   "ideas": 8,
-   "cards": 7
+   "ideas": 2,
+   "cards": 2
   },
   {
    "sub": "s02",
-   "ideas": 4,
-   "cards": 4
+   "ideas": 3,
+   "cards": 1
   },
   {
    "sub": "s01",
-   "ideas": 6,
-   "cards": 5
+   "ideas": 1,
+   "cards": 0
   }
  ],
  "dropped": [
   {
-   "title": "Distance-Based Parallelogram Test: AB = CD, BC = AD",
+   "title": "Distance for P(-2, 3, 5) and Q(1, 2, 3)",
+   "why": [
+    "core 80 words (90-120)"
+   ]
+  },
+  {
+   "title": "Squared distance BC² for B(10, 20, 30) and C(25, -41, 5)",
+   "why": [
+    "core 80 words (90-120)"
+   ]
+  },
+  {
+   "title": "Distance check for A(1, 2, 3) to D(4, 7, 6)",
    "why": [
     "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2"
-   ]
-  },
-  {
-   "title": "Euler's 'Introduction to Geometry' (1748)",
-   "why": [
-    "copied 12+ words from NCERT: in chapter 5 of the appendix to the second volume of his"
-   ]
-  },
-  {
-   "title": "Math Lab Design Handbook (2005)",
-   "why": [
-    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
-    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
-   ]
-  },
-  {
-   "title": "Expansion Beyond Three Dimensions",
-   "why": [
-    "verify: still disagrees after arbitration",
-    "other: idea (4D geometry) does not belong to NCERT section 11.4 (Three Dimensional Geometry)",
-    "other: figure 'tree' is irrelevant to 4D geometry"
-   ]
-  },
-  {
-   "title": "Relativity and the Space-Time Continuum",
-   "why": [
-    "verify: still disagrees after arbitration",
-    "other: idea (Relativity) does not belong to NCERT section 11.4 (Three Dimensional Geometry)"
    ]
   }
  ],
@@ -97,275 +69,141 @@
  "field_fixes": 0,
  "lean": true,
  "failed_rules": [
-  "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2",
-  "formula is not an equation",
-  "formula is not an equation",
-  "figure shows 1596 ('1596-1650') - not in the card's text",
-  "figure shows 1650 ('1596-1650') - not in the card's text",
-  "formula is not an equation",
-  "figure shows 1748 ('Euler (1748)') - not in the card's text",
-  "copied 12+ words from NCERT: in chapter 5 of the appendix to the second volume of his",
-  "formula is not an equation",
-  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
-  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+  "core 80 words (90-120)",
+  "core 80 words (90-120)",
+  "copied 12+ words from NCERT: a 1 2 3 b 1 2 1 c 2 3 2"
  ],
  "aligned_examples": {
   "fixed": 0,
   "checked": 0
  },
  "verify": {
-  "checked": 21,
-  "agreed": 18,
-  "disputed": 3,
-  "card_wrong": 1,
-  "verifier_wrong": 2,
-  "changed": 1,
-  "dropped": 2,
+  "checked": 8,
+  "agreed": 8,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
   "unverified": 0,
-  "items": [
-   {
-    "title": "Expansion Beyond Three Dimensions",
-    "issues": [
-     {
-      "field": "other",
-      "reason": "other: fact: 4D geometry is not part of NCERT Mathematics XI Section 11.4 or its syllabus."
-     }
-    ],
-    "mine": null,
-    "card_wrong": false,
-    "why": "Content accurate; the examiner objection is about syllabus scope, not a factual error.",
-    "reverify": {
-     "agree": false,
-     "issues": [
-      "other: idea (4D geometry) does not belong to NCERT section 11.4 (Three Dimensional Geometry)",
-      "other: figure 'tree' is irrelevant to 4D geometry"
-     ]
-    },
-    "dropped": true
-   },
-   {
-    "title": "Relativity and the Space-Time Continuum",
-    "issues": [
-     {
-      "field": "other",
-      "reason": "other: fact: Relativity and the 4D Minkowski metric are not part of NCERT Mathematics XI Section 11.4."
-     }
-    ],
-    "mine": null,
-    "card_wrong": false,
-    "why": "Physics and numbers are correct; objection concerns NCERT scope only, not a factual error.",
-    "reverify": {
-     "agree": false,
-     "issues": [
-      "other: idea (Relativity) does not belong to NCERT section 11.4 (Three Dimensional Geometry)"
-     ]
-    },
-    "dropped": true
-   },
-   {
-    "title": "Point P as Intersection of Three Planes",
-    "issues": [
-     "fact: 'Y-axis plane' incorrectly describes the XZ-plane (y=0), which is actually perpendicular to the y-axis."
-    ],
-    "mine": null,
-    "card_wrong": true,
-    "why": "'Y-axis plane' misnames the XZ-plane (y=0), which is perpendicular to the y-axis.",
-    "changed": [
-     "core",
-     "example"
-    ],
-    "reverify": {
-     "agree": true,
-     "issues": []
-    }
-   }
-  ]
+  "items": []
  },
  "quality": {
-  "sample": 3,
-  "sample_flagged_cards": 2,
-  "full_check": true,
-  "flags": 13
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
  },
- "dupes": [
-  "Distance between two points: PQ = √[Σ(Δx)²]",
-  "The x-coordinate as Directed Distance OL",
-  "Point P as Intersection of Three Planes",
-  "Defining the X, Y, and Z Axes"
- ],
- "retagged": [
-  [
-   "Leonhard Euler's Contribution (1707-1783)",
-   "11.2",
-   "11.4"
-  ]
- ],
+ "dupes": [],
+ "retagged": [],
  "dropped_publish": [],
  "vision": [
   {
-   "title": "Distance Formula in Three Dimensional Space",
-   "key": "kit/dbc12210dcdcc9c6.webp",
+   "title": "Distance between P(1, -3, 4) and Q(-4, 1, 2)",
+   "key": "kit/13b915b581853c86.webp",
    "pass": false,
-   "why": "Diagram uses different points P(1,0,1) and Q(3,4,3) instead of card's example A(3,6,9) and B(10,20,30).",
+   "why": "Coordinates in the diagram P(1,0,1), Q(3,4,3) do not match the card P(1,-3,4), Q(-4,1,2).",
    "round": 1
   },
   {
-   "title": "Rene Descartes: The Father of Analytical Geometry",
-   "key": "kit/10a136127cda58f3.webp",
+   "title": "Squared distance CA² for C(25, -41, 5) and A(3, 6, 9)",
+   "key": "kit/afe465ed72604c06.webp",
    "pass": false,
-   "why": "Diagram shows force components instead of point coordinates (x, y, z) as specified in card.",
+   "why": "Diagram shows points P and Q instead of the card's points C and A.",
    "round": 1
   },
   {
-   "title": "Plane Geometry Focus in Early Analytical Works",
-   "key": "kit/667e864515d4519b.webp",
-   "pass": true,
-   "why": "Accurately depicts 2D Cartesian plane geometry with x and y axes for early analytical geometry.",
+   "title": "Verifying parallelogram vertices in 3D",
+   "key": "kit/869b540cd9e6ec8c.webp",
+   "pass": false,
+   "why": "Diagram shows random coordinates P and Q, not the card's points A, B, C, D.",
    "round": 1
   },
   {
-   "title": "Co-inventors of Analytical Geometry: Fermat and La Hire",
-   "key": "kit/548a7f41eb0280b5.webp",
+   "title": "Parallelogram property: Opposite sides equality",
+   "key": "kit/d8cc0079a599315f.webp",
    "pass": false,
-   "why": "The card focuses on plane geometry, making the 'transition to 3D space' box incorrect.",
+   "why": "Diagram shows a single line PQ, not a parallelogram with vertices A, B, C, D.",
    "round": 1
   },
   {
-   "title": "Bernoulli's Early Vision of 3D Geometry",
-   "key": "kit/9c2ab459298de32c.webp",
+   "title": "Euler's contribution to 3D Coordinate Geometry",
+   "key": "kit/50c823d2fd845313.webp",
    "pass": false,
-   "why": "The diagram only shows a timeline title line without any 3D coordinate system illustration.",
+   "why": "The diagram only shows a title line with no timeline data or 3D coordinate system.",
    "round": 1
   },
   {
-   "title": "Introduction of the Triple Coordinate Planes",
-   "key": "kit/2aa05522253acd49.webp",
+   "title": "The Extension of Geometry Beyond Three Dimensions",
+   "key": "kit/448459bf5610102b.webp",
    "pass": false,
-   "why": "Diagram shows vector components instead of triple coordinate planes (XY, YZ, ZX) and octants.",
+   "why": "The diagram only shows a blank horizontal line, completely failing to illustrate 4D coordinates.",
    "round": 1
   },
   {
-   "title": "Antoinne Parent and Analytical Solid Geometry",
-   "key": "kit/f8e7d858b3c51682.webp",
+   "title": "Space-Time Continuum in Einstein's Relativity",
+   "key": "kit/8f5a076bd9f9b7bb.webp",
    "pass": false,
-   "why": "The diagram only shows the card title instead of a 3D coordinate system or sphere.",
+   "why": "Diagram shows generic 3D force components instead of space-time continuum coordinates (x,y,z,t).",
    "round": 1
   },
   {
-   "title": "The 1700 Presentation to the French Academy",
-   "key": "kit/ea3b95d505b1b577.webp",
+   "title": "Coordinates of a Point in 3D Space: P(x, y, z)",
+   "key": "kit/a2c122127893f46b.webp",
    "pass": false,
-   "why": "The diagram lacks specific historical timeline details, showing only a generic line and title.",
-   "round": 1
-  },
-  {
-   "title": "Euler's Systematic Development of 3D Geometry",
-   "key": "kit/75721b52e902dbc8.webp",
-   "pass": false,
-   "why": "Diagram shows force components instead of quadric surfaces like ellipsoid from card.",
-   "round": 1
-  },
-  {
-   "title": "Octant Location by Coordinate Signs",
-   "key": "kit/59d543c01c01965c.webp",
-   "pass": false,
-   "why": "Diagram introduces extra formulas and direction cosines not mentioned in the card's idea.",
-   "round": 1
-  },
-  {
-   "title": "The XY-Plane: Intersection of X and Y Axes",
-   "key": "kit/58786af9373c6c6f.webp",
-   "pass": false,
-   "why": "Diagram shows unrelated line equation and L1 label instead of the card's 3D point example (5,3,0).",
-   "round": 1
-  },
-  {
-   "title": "Coordinate Axes in 3D Space",
-   "key": "kit/2cd944c84d373cb3.webp",
-   "pass": false,
-   "why": "Diagram shows vector components and force equations, not basic coordinate axes setup from the card.",
-   "round": 1
-  },
-  {
-   "title": "Coordinates of a Point in a Plane",
-   "key": "kit/2f46c107041b530e.webp",
-   "pass": false,
-   "why": "Diagram introduces vector components and magnitude instead of the card's coordinate point (3,4).",
-   "round": 1
-  },
-  {
-   "title": "Leonhard Euler's Contribution (1707-1783)",
-   "key": "kit/12c2733567a0674f.webp",
-   "pass": false,
-   "why": "Diagram shows lifespan timeline instead of Euler's formula V - E + F = 2.",
-   "round": 1
-  },
-  {
-   "title": "Orientation of the Z-Axis and Planes",
-   "key": "kit/0f1423181b0671f3.webp",
-   "pass": false,
-   "why": "The diagram equation r=(0,0,1)+lambda(1,0,0) does not match the card's worked example dot product.",
+   "why": "Diagram shows force components instead of 3D spatial coordinates (x, y, z) for point P.",
    "round": 1
   }
  ],
  "first_pass": {
-  "cards": 15,
-  "template_planned": 2,
+  "cards": 8,
+  "template_planned": 0,
   "first_pass_ok": 0,
   "rate": 0.0,
-  "photo_planned": 1,
-  "concept_planned": 12
+  "photo_planned": 0,
+  "concept_planned": 8
  },
  "photos": [
   [
-   "Rene Descartes: The Father of Analytical Geometry",
-   "Frans_Hals_-_Portret_van_René_Descartes.jpg",
+   "Parallelogram property: Opposite sides equality",
+   "Simple_parallelogram_white.svg",
    "Wikimedia Commons"
   ],
   [
-   "Antoinne Parent and Analytical Solid Geometry",
-   "Quadric Surfaces. (a) The traces provide a framework for the",
-   "OpenStax"
-  ],
-  [
-   "Leonhard Euler's Contribution (1707-1783)",
-   "Leonhard_Euler_-_Jakob_Emanuel_Handmann_(Kunstmuseum_Basel)."
-  ],
-  [
-   "Orientation of the Z-Axis and Planes",
-   "Left-handed_coordinate_system_(z_to_back).png",
-   "Wikimedia Commons"
+   "The Extension of Geometry Beyond Three Dimensions",
+   "Absolute geometry: Stereographic_projection_in_3D.svg",
+   "Wikipedia (en) · Commons"
   ]
  ],
  "figure_unresolved": [],
- "concept_figures": 11,
+ "concept_figures": 6,
  "import": {
-  "checked": 15,
-  "imported": 15,
-  "added": 15,
+  "checked": 8,
+  "imported": 8,
+  "added": 8,
   "updated": 0,
   "failures": []
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-math11-ittdg-v3-055",
+   "id": "wc-math11-ittdg-v3-070",
    "exams": [
     "JEE"
    ],
    "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
    "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Distance Formula in Three Dimensional Space",
-   "gist": "The distance between P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) is √(Δx² + Δy² + Δz²), derived from the Pythagorean theorem twice.",
-   "core": "In a 3D rectangular coordinate system, we calculate the distance PQ by constructing a rectangular parallelepiped with P and Q as opposite vertices. Its edges are parallel to the axes, with lengths |x₂-x₁|, |y₂-y₁|, and |z₂-z₁|. Applying Pythagoras to the base gives the diagonal of a face, and applying it again using the vertical edge gives the space diagonal PQ. This results in the square root of the sum of the squares of the differences of the coordinates. If one point is the origin O(0,0,0), the distance simplifies to √(x²+y²+z²). This formula is valid for any two points in the eight octants.",
-   "formula": "PQ=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}",
-   "example": "For A(3, 6, 9) and B(10, 20, 30): AB² = (10-3)² + (20-6)² + (30-9)² = 7² + 14² + 21² = 49 + 196 + 441 = 686. Thus, AB = √686 = 7√14 units.\nCheck: 49(1+4+9) = 49 × 14 = 686 units².",
-   "shortcut": "Distance is the magnitude of the displacement vector. Sum the squares of the differences of x, y, and z, then take the root.",
-   "insight": "Just as the 2D distance is the hypotenuse of a right triangle, the 3D distance is the longest diagonal of a box.",
-   "trap": "Writing (-x)² as -x² or mishandling signs of coordinate differences when using section or midpoint formulas.",
+   "title": "Distance between P(1, -3, 4) and Q(-4, 1, 2)",
+   "gist": "The 3D distance formula utilizes the square root of the sum of squared differences of coordinates, resulting in 3√5 units here.",
+   "core": "To find the spatial separation between two points in a rectangular Cartesian system, we apply the Pythagorean theorem in three dimensions. For any points P(x₁, y₁, z₁) and Q(x₂, y₂, z₂), the distance is the square root of (x₂-x₁)² + (y₂-y₁)² + (z₂-z₁)². This distance represents the length of the diagonal of a rectangular parallelopiped formed by planes passing through the points parallel to the coordinate planes. It is a scalar quantity and is always non-negative. This formula remains valid regardless of the octant in which the points are located.",
+   "formula": "PQ = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}",
+   "example": "P(1, -3, 4), Q(-4, 1, 2). PQ = √[(-4-1)² + (1 - (-3))² + (2-4)²] = √[(-5)² + 4² + (-2)²] = √[25 + 16 + 4] = √45 = 3√5 units. Check: √45 is approximately 6.7 units.",
+   "shortcut": "Treat it as a 2D distance calculation with an extra z-term. Always square the differences first to avoid sign errors.",
+   "insight": "The z-term is independent of x and y, so the 3D distance is the 2D distance in the xy-plane combined with the vertical gap z₂-z₁ as a right-angled step.",
+   "trap": "Incorrectly handling negative coordinates, e.g., writing (1 - (-3)) as (1 - 3).",
    "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
    "figure": {
-    "key": "kit/c13fbb772b70ddb1.webp",
+    "key": "kit/4aed3955e44536d9.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -374,122 +212,125 @@
     "spec": {
      "family": "flow",
      "steps": [
-      "Distance Formula in Three Dimensional Space",
-      "derived from the Pythagorean theorem twice"
+      "Distance between P(1, -3, 4) and Q(-4, 1, 2)",
+      "we apply the Pythagorean theorem in three dimensions"
      ]
     }
    },
    "aliases": []
   },
   {
-   "id": "wc-math11-ittdg-v3-056",
+   "id": "wc-math11-ittdg-v3-071",
    "exams": [
     "JEE"
    ],
    "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
    "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Rene Descartes: The Father of Analytical Geometry",
-   "gist": "Rene Descartes (1596–1650) laid the foundation for linking algebra and geometry, earning him the title 'Father of Analytical Geometry'.",
-   "core": "Rene Descartes revolutionized mathematics by introducing a system where geometric shapes are described by algebraic equations. By defining the position of a point through its distances from fixed lines, he bridged the gap between pure geometry and algebra. Although his 1637 work 'La Géométrie' primarily focused on two dimensions, his conceptual framework allowed for the later expansion into three-dimensional space. His approach, known as the Cartesian system, treats space as a manifold of coordinates. This fusion is the basis for all modern physics and engineering calculations involving motion in space. His work initially lacked the formalization of the three coordinate planes used today.",
-   "example": "In a Cartesian plane, a point is (x, y). In 3D, we add a third axis (z). A point P(3, 4, 5) represents 3 units from the YZ-plane, 4 from ZX, and 5 from XY. Check: 3 coordinates for 3 dimensions.",
-   "shortcut": "Remember 'Cartesian' comes from 'Descartes'; it always refers to the rectangular coordinate system of mutually perpendicular axes.",
-   "insight": "Before Descartes, algebra and geometry were separate kingdoms. He built the road between them, allowing us to 'calculate' shapes.",
-   "trap": "Thinking Descartes developed the 3D octant system. He had the core idea, but the full 3D plane system was formalized later by others like Bernoulli.",
+   "title": "Squared distance CA² for C(25, -41, 5) and A(3, 6, 9)",
+   "gist": "For the vertices C and A, the squared distance CA² is 2709, calculated by summing the squares of the coordinate differences.",
+   "core": "To find CA², we analyze the displacement between C(25, -41, 5) and A(3, 6, 9). The differences are Δx = -22, Δy = 47, and Δz = 4. Squaring these gives 484, 2209, and 16 respectively. Their sum, 2709, represents the square of the space interval. This calculation is essential when testing for a right-angled triangle ABC; one must compare AB² + CA² against BC². If the sum of the two smaller squares equals the largest, the triangle is right-angled. Otherwise, as in this specific NCERT example, it is not.",
+   "formula": "CA^2 = \\Delta x^2 + \\Delta y^2 + \\Delta z^2",
+   "example": "C(25, -41, 5), A(3, 6, 9). CA² = (3-25)² + (6 - (-41))² + (9-5)² = (-22)² + (47)² + (4)² = 484 + 2209 + 16 = 2709. Check: CA = √2709 ≈ 52.0 units.",
+   "shortcut": "Check the units digit: 2²=4, 7²=49 (ends in 9), 4²=16 (ends in 6). 4+9+6 = 19 (ends in 9). Matches 2709.",
+   "insight": "The squared distance is essentially the dot product of the vector CA with itself.",
+   "trap": "Subtracting coordinates of different axes, such as (x₂ - y₁). Always pair x with x, y with y, and z with z.",
    "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
    "figure": {
-    "key": "introduction/ed38a8ef7d9e5085.webp",
+    "key": "kit/3a667fdf05b00adb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Squared distance CA² for C(25, -41, 5) and A(3, 6, 9)",
+      "CA² = Δ x² + Δ y² + Δ z²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-072",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Verifying parallelogram vertices in 3D",
+   "gist": "Points A(-1, 2, 1), B(1, -2, 5), C(4, -7, 8), and D(2, -3, 4) form a parallelogram as opposite sides have equal lengths.",
+   "core": "To prove four points form a parallelogram in 3D, we must show that opposite sides are equal in length (AB = CD and BC = AD). For the given points, calculate AB = √[2² + (-4)² + 4²] = 6, BC = √[3² + (-5)² + 3²] = √43, CD = √[(-2)² + 4² + (-4)²] = 6, and DA = √[(-3)² + 5² + (-3)²] = √43. Since AB=CD and BC=DA, the figure is a parallelogram. Alternatively, one can check if the diagonals AC and BD bisect each other by verifying their midpoints are identical. This property is a standard test in geometry.",
+   "formula": "AB=CD \\text{ and } BC=AD",
+   "example": "A(-1, 2, 1), B(1, -2, 5), C(4, -7, 8), D(2, -3, 4). AB = √[2²+(-4)²+4²] = 6. CD = √[(4-2)²+(-7-(-3))²+(8-4)²] = √[2²+(-4)²+4²] = 6. Since AB=CD, it satisfies the first condition. Check: Sides are 6 and √43.",
+   "shortcut": "Midpoint of AC = Midpoint of BD is often faster than calculating four distances.",
+   "insight": "In a 3D parallelogram, the sides are parallel in space, meaning their direction ratios are proportional.",
+   "trap": "Assuming equal opposite sides proves it's a rectangle. You must also check diagonals are equal for a rectangle.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/c1fabc7450ffa7f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Verifying parallelogram vertices in 3D",
+      "AB=CD and BC=AD"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-073",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Parallelogram property: Opposite sides equality",
+   "gist": "A quadrilateral is a parallelogram if and only if its opposite sides are of equal length, a rule applicable in 2D and 3D.",
+   "core": "In three-dimensional space, the definition of a parallelogram remains a quadrilateral where opposite sides are parallel. A direct consequence of this is that the lengths of opposite sides must be equal. When given four vertices A, B, C, and D, we verify AB = CD and BC = DA using the 3D distance formula. This condition is sufficient to establish the figure is a parallelogram. However, it does not distinguish between a general parallelogram and a rectangle; for a rectangle, the diagonals must also be equal (AC = BD).",
+   "formula": "L_{opp1} = L_{opp2}",
+   "example": "Given A(1, 1, 1), B(2, 3, 3), C(4, 4, 5), D(3, 2, 3). AB = √[1²+2²+2²] = 3. CD = √[1²+2²+2²] = 3. BC = √[2²+1²+2²] = 3. AD = √[2²+1²+2²] = 3. All sides equal 3, so it is a rhombus (a type of parallelogram). Check: AB=CD=3.",
+   "shortcut": "If opposite vectors (e.g., AB and DC) are equal, it's a parallelogram.",
+   "insight": "Think of it as two identical triangles joined at a common base (the diagonal).",
+   "trap": "Calculating distances AB, BC, CD, and DA but not comparing the correct pairs (e.g., comparing AB to BC).",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "introduction/ebd1b27f03bfea5e.webp",
     "kind": "free",
     "source": "Wikimedia Commons",
-    "credit": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor · Public domain",
+    "credit": "JJPMaster · Public domain",
     "licence": "Public domain",
-    "author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+    "author": "JJPMaster",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Simple_parallelogram_white.svg",
     "family": "photo",
     "lane": "webimg"
    },
    "aliases": []
   },
   {
-   "id": "wc-math11-ittdg-v3-057",
+   "id": "wc-math11-ittdg-v3-074",
    "exams": [
     "JEE"
    ],
    "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
    "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Plane Geometry Focus in Early Analytical Works",
-   "gist": "Early analytical geometry, including Descartes' 1637 publications, was essentially restricted to 2D plane geometry.",
-   "core": "When analytical geometry was first conceived in 1637, it was not the multi-dimensional tool we use in modern physics. Rene Descartes primarily dealt with points and curves on a flat surface (2D). While his methods hinted at higher dimensions, he did not systematically apply them to solid geometry or 3D space. The shift from plane to space required defining three mutually perpendicular axes (X, Y, and Z) and eight octants, which was a later evolution. This 2D focus meant that early problems in mechanics were restricted to trajectories on a sheet. Only in the 18th century did 3D coordinates become the standard for describing the physical world.",
-   "example": "Early analytical geometry would describe a circle as x² + y² = r² on a flat plane, but would not provide the equation for a sphere (x² + y² + z² = r²) in space. Check: 2 variables vs 3 variables.",
-   "shortcut": "Early geometry = 2D (x, y). Modern 3D geometry = (x, y, z). The 'z' axis was the missing link in the 1637 era.",
-   "insight": "Imagine a shadow on the floor (2D) versus the object casting it in the room (3D); early mathematicians mastered the shadow first.",
-   "trap": "Assuming 3D geometry was fully developed alongside 2D. It took nearly another century to formalize the three-plane system we use now.",
+   "title": "Euler's contribution to 3D Coordinate Geometry",
+   "gist": "Leonhard Euler systematized 3D geometry in 1748 in his work 'Introduction to Geometry' (Appendix Vol 2, Chapter 5).",
+   "core": "While Rene Descartes and Pierre Fermat laid the foundations of analytical geometry in the 17th century, they focused primarily on 2D planes. The systematic development of three-dimensional coordinate geometry arrived later. J. Bernoulli introduced the three coordinate planes in 1715, and Antoine Parent presented a paper in 1700 on solid analytical geometry. However, it was Leonhard Euler who provided the definitive systematic treatment in his 1748 publication 'Introduction to Geometry'. Euler's work in Volume 2, Appendix Chapter 5, organized the concepts of axes and planes that we use today. This evolution eventually led to higher-dimensional geometries used in modern physics.",
+   "example": "Leonhard Euler (1707–1783) published 'Introduction to Geometry' in 1748. His systematic approach allowed for the calculation of distances and volumes in 3D space using coordinates. Check: 1748 is the mid-18th century.",
+   "shortcut": "Remember: Descartes (Foundations), Bernoulli (Planes), Euler (Systematic 3D).",
+   "insight": "The shift from 2D to 3D allowed mathematics to model the physical world accurately, eventually enabling Einstein's 4D space-time.",
+   "trap": "Thinking Descartes fully developed 3D geometry; he had the idea but didn't build the system.",
    "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
    "figure": {
-    "key": "kit/7daa974f67d40652.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Plane Geometry Focus in Early Analytical Works",
-      "Early analytical geometry"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-058",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Co-inventors of Analytical Geometry: Fermat and La Hire",
-   "gist": "Pierre Fermat and La Hire are recognized alongside Descartes as the primary co-inventors who shaped the foundations of analytical geometry.",
-   "core": "History recognizes Rene Descartes as the primary figure, but Pierre Fermat (1601–1665) independently discovered the principles of analytical geometry. Fermat's approach was often more systematic in relating equations to curves than Descartes'. Additionally, Philippe de La Hire (1640–1718) contributed significantly to the early development of this field. Like Descartes, their initial focus was almost entirely on plane geometry rather than three-dimensional space. These mathematicians collectively moved geometry away from purely synthetic proofs to algebraic manipulations. The transition to 3D space, involving three coordinate planes, was only hinted at in their collective works and was not fully realized until the time of Parent and Euler.",
-   "example": "If Descartes emphasized the coordinate system, Fermat emphasized the equation of the curve itself. Both lead to the point (x, y) satisfying f(x,y)=0. Check: distinct authors, same result.",
-   "shortcut": "Fermat + Descartes = Analytical Geometry. Both independently linked algebra with geometric loci.",
-   "insight": "Scientific breakthroughs often happen simultaneously; two different minds in the 17th century saw the same hidden link between numbers and shapes.",
-   "trap": "Attributing analytical geometry solely to Descartes. Fermat had developed similar ideas, sometimes even more clearly, around the same period.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "kit/548a7f41eb0280b5.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Co-inventors of Analytical Geometry: Fermat and La Hire",
-      "The transition to 3D space"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-059",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Bernoulli's Early Vision of 3D Geometry",
-   "gist": "J. Bernoulli first proposed the concept of three-dimensional coordinate systems in a private letter to Leibnitz.",
-   "core": "While Rene Descartes and Pierre Fermat laid the groundwork for analytical geometry in the 17th century, their focus was almost exclusively on two-dimensional planes. The jump to a three-dimensional framework was not immediate. Johann Bernoulli (1667–1748) was one of the first to suggest that coordinates could represent points in space. He articulated these thoughts in a private correspondence to Leibnitz, marking the transition from surface-based geometry to volumetric thinking. This conceptual leap allowed for the mathematical description of shapes like spheres and cones using three variables. This period marks the embryonic stage of solid geometry before formalization.",
-   "example": "Consider a point in a room. Bernoulli suggested that its position could be uniquely identified by three distances from intersecting reference boundaries, moving beyond the simple (x, y) mapping of the floor to include height. Check: 3 coordinates represent 3 dimensions.",
-   "shortcut": "Bernoulli provided the 'spark' for 3D coordinates in 1715 via private letters, rather than a published textbook.",
-   "insight": "Everyday location services use Bernoulli's conceptual legacy, mapping longitude, latitude, and altitude to fix a point in space.",
-   "trap": "Assuming Descartes fully developed 3D coordinates; he had the intuition but did not formalize the triple-axis system.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "kit/9c2ab459298de32c.webp",
+    "key": "kit/50c823d2fd845313.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -497,442 +338,152 @@
     "credit": "Drawn by Wit Cards from the card's figure spec",
     "spec": {
      "family": "timeline",
-     "nodes": [
-      {
-       "label": "Descartes (2D)",
-       "t": 1637
-      },
-      {
-       "label": "Bernoulli (3D Idea)",
-       "t": 1715
-      }
-     ],
-     "caption": "Timeline of coordinate geometry evolution"
+     "caption": "Timeline of 3D Geometry Development"
     }
    },
    "aliases": []
   },
   {
-   "id": "wc-math11-ittdg-v3-060",
+   "id": "wc-math11-ittdg-v3-075",
    "exams": [
     "JEE"
    ],
    "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
    "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Introduction of the Triple Coordinate Planes",
-   "gist": "Leibnitz introduced the modern standard of using three mutually perpendicular planes to define space in 1715.",
-   "core": "The formalization of the three-dimensional rectangular Cartesian system is credited to the year 1715. Leibnitz introduced the concept of three coordinate planes—what we now call the XY, YZ, and ZX planes. These planes are formed by pairs of mutually perpendicular axes (X, Y, and Z) meeting at a common origin. This system divides the entire space into eight distinct regions called octants. By establishing these planes, any point in space could be defined by its perpendicular distance from each plane. This structure provides the rigid reference frame required for all modern solid geometry calculations and vector analysis.",
-   "example": "If we have planes intersecting at a corner (origin), the floor is the XY-plane, one wall is the YZ-plane, and the other wall is the ZX-plane. A point (2, 3, 5) is 5 units above the floor. Check: z-coordinate represents distance from XY-plane.",
-   "shortcut": "1715: The birth year of the modern 3-plane system (XY, YZ, ZX).",
-   "insight": "Think of the coordinate planes as the three inner faces of a box meeting at one corner; they define all directions in the room.",
-   "trap": "Confusing the name of the plane with the coordinate it measures; the XY-plane is where z = 0, not where x or y is zero.",
+   "title": "The Extension of Geometry Beyond Three Dimensions",
+   "gist": "Coordinate geometry evolved from 2D and 3D into higher-dimensional systems during the mid-19th century, foundational to modern physics.",
+   "core": "The journey of analytical geometry began with Descartes and Fermat focusing on the plane in 1637. While Bernoulli and Parent established the three-dimensional system of mutually perpendicular axes we use today by the early 18th century, the mathematical leap beyond three dimensions occurred only in the middle of the 19th century. This extension allows for n-dimensional spaces where a point is defined by an n-tuple of coordinates (x₁, x₂, ..., xₑ). These abstract higher dimensions are not merely theoretical; they are essential for describing complex systems where more than three independent variables are required. This progression culminated in the integration of time as a fourth dimension in physics.",
+   "example": "In a 4D coordinate system, a point P is represented as (x, y, z, w). If P = (1, 2, 3, 4), its distance from the origin (0, 0, 0, 0) is √(1² + 2² + 3² + 4²) = √(1 + 4 + 9 + 16) = √30 ≈ 5.47 units. Check: √30 is the correct Euclidean distance in 4-space.",
+   "shortcut": "Remember the timeline: 17th century (2D), 18th century (3D systematic development), 19th century (n-D extension).",
+   "insight": "Just as a 2D shadow is a projection of a 3D object, our 3D world can be viewed as a slice or projection of a higher-dimensional reality.",
+   "trap": "Assuming that geometry is limited to physical space; dimensions in math can represent any independent variable like temperature or pressure.",
    "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
    "figure": {
-    "key": "kit/6da9da1260851d92.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Introduction of the Triple Coordinate Planes",
-      "Leibnitz introduced the concept of three coordinate planes"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-061",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Antoinne Parent and Analytical Solid Geometry",
-   "gist": "Antoinne Parent was the first to provide a systematic development of analytical geometry for three-dimensional solids.",
-   "core": "Before the 18th century, three-dimensional geometry was largely synthetic or lacked a unified algebraic approach. Antoinne Parent (1666–1716) changed this by offering the first systematic development of analytical solid geometry. He moved beyond just identifying points to describing surfaces and solids using algebraic equations in three variables (x, y, z). His work allowed mathematicians to treat solid shapes with the same algebraic rigor that Descartes had applied to curves on a flat plane. Parent’s contribution bridged the gap between basic coordinate mapping and the full mathematical treatment of three-dimensional space.",
-   "example": "Parent's methods allowed for the description of a sphere not just as a shape, but as the set of points satisfying x² + y² + z² = r². For r = 5, the boundary is x² + y² + z² = 25. Check: units of r² are L².",
-   "shortcut": "Parent = First systematic 'textbook' style development of 3D analytical geometry.",
-   "insight": "Parent turned geometry into algebra for 3D objects, allowing us to 'calculate' shapes rather than just draw them.",
-   "trap": "Attributing the first systematic 3D work to Euler; while Euler expanded it, Parent was the pioneer in 1700.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "introduction/3426c740e194e399.webp",
+    "key": "introduction/acb0668bf8b3412f.webp",
     "kind": "free",
-    "source": "OpenStax",
-    "credit": "OpenStax, Calculus Volume 3 · CC BY 4.0",
-    "licence": "CC BY 4.0",
-    "author": "OpenStax, Calculus Volume 3",
-    "source_url": "https://github.com/openstax/osbooks-calculus-bundle/blob/main/modules/m53874/index.cnxml",
-    "family": "photo",
-    "lane": "webimg"
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-062",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "The 1700 Presentation to the French Academy",
-   "gist": "Antoinne Parent formally introduced his analytical solid geometry paper to the French Academy in the year 1700.",
-   "core": "The formal public introduction of 3D analytical geometry occurred at the start of the 18th century. In 1700, Antoinne Parent presented his seminal paper to the French Academy of Sciences. This presentation was pivotal because it subjected the new 3D coordinate methods to peer review and established a formal record of the technique. By documenting how x, y, and z coordinates could represent the properties of solids, he institutionalized the study of solid geometry. This academic milestone ensured that the methods of analytical geometry would be expanded by subsequent mathematicians like Euler, leading to the modern syllabus.",
-   "example": "In his 1700 paper, Parent demonstrated how a single equation could represent a complex 3D surface, such as a plane defined by ax + by + cz = d. Check: The paper formalised 3D algebraic geometry.",
-   "shortcut": "1700: The French Academy debut of analytical solid geometry by Antoinne Parent.",
-   "insight": "Scientific progress often relies on formal institutional presentations to transform a private idea into a public standard.",
-   "trap": "Assuming 3D geometry was developed alongside 2D coordinate geometry; Descartes' 2D work (1637) came well before the 1700 formal 3D presentation.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "kit/ea3b95d505b1b577.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "timeline",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "timeline",
-     "nodes": [
-      {
-       "label": "Parent's Paper",
-       "t": 1700
-      },
-      {
-       "label": "Euler's Work",
-       "t": 1748
-      }
-     ],
-     "caption": "Institutional timeline of 3D geometry"
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-063",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
-   "title": "Euler's Systematic Development of 3D Geometry",
-   "gist": "Leonhard Euler provided the most comprehensive and systematic expansion of three-dimensional coordinate geometry in 1748.",
-   "core": "Leonhard Euler (1707–1783) was a prolific mathematician who took the scattered ideas of 3D geometry and refined them into a rigorous system. Starting in 1748, he published works that standardized the treatment of surfaces, curves, and transformations in space. Euler’s approach was deeply algebraic, focusing on how equations of the second degree represent different types of quadric surfaces like ellipsoids and hyperboloids. His work made 3D coordinate geometry a standard tool for physicists and engineers, providing the mathematical language needed to describe mechanics in space. This system remains the foundation of college-level solid geometry today.",
-   "example": "Euler explored quadric surfaces. For example, the equation x²/a² + y²/b² + z²/c² = 1 represents an ellipsoid. If a=b=c=2, the equation is x² + y² + z² = 4. Check: A sphere is a special case of an ellipsoid.",
-   "shortcut": "Euler (1748): The formalizer who brought 3D geometry into its modern, usable form.",
-   "insight": "Euler's work acted like a modern software update, taking Parent's 'beta' version of 3D geometry and making it a powerful, universal tool.",
-   "trap": "Treating Euler as the discoverer of coordinates; he was the systematic developer who refined existing concepts.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "kit/228e9b0aea05a3f7.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Euler's Systematic Development of 3D Geometry",
-      "Starting in 1748"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-064",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
-   "title": "Octant Location by Coordinate Signs",
-   "gist": "The signs of (x, y, z) determine which of the eight octants a point occupies. Point (-3, 1, -2) lies in Octant VI.",
-   "core": "The three coordinate planes divide 3D space into eight volumes called octants. The octant is identified by the signs of the x, y, and z coordinates. Octant I is the region where all coordinates are positive (XOYZ). For example, if x is negative, y is positive, and z is positive, the point is in Octant II. If both x and z are negative while y is positive, the point belongs to Octant VI. The standard numbering I-IV follows the XY-quadrants for positive z, while V-VIII follows the same pattern for negative z. Mastery of this sign table is essential for visualizing 3D vectors and geometry.",
-   "example": "Identify the octant for (-3, 1, -2). Here x < 0, y > 0, and z < 0. According to Table 11.1, the sequence (-, +, -) corresponds to Octant VI. Similarly, (-3, 1, 2) with (-, +, +) is in Octant II. Check: z < 0 implies it must be in one of the octants from V to VIII.",
-   "shortcut": "Check z first: if z > 0, it is in I-IV (standard quadrants). If z < 0, add 4 to the corresponding 2D quadrant number.",
-   "insight": "Octants are to 3D space what quadrants are to 2D planes, but the addition of the z-dimension doubles the possible regions.",
-   "trap": "Confusing the numbering of Octants III and VII; verify the x and y signs carefully against the 2D quadrant rules.",
-   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
-   "figure": {
-    "key": "kit/113d8121b7d36c8a.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Octant Location by Coordinate Signs",
-      "The octant is identified by the signs of the x"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-065",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
-   "title": "The XY-Plane: Intersection of X and Y Axes",
-   "gist": "The x-axis and y-axis intersect at the origin and together define the XY-plane, where the z-coordinate is always zero.",
-   "core": "The 3D coordinate system is built from three mutually perpendicular lines: the x, y, and z axes. Any two axes taken together span a flat surface called a coordinate plane. The x-axis and y-axis together determine the XY-plane. For any point residing strictly on this plane, the vertical displacement (z-coordinate) is zero. Thus, the general form of a point in the XY-plane is (x, y, 0). Similarly, a point on the x-axis has both y and z as zero (x, 0, 0). These planes act as boundaries for the eight octants and are the foundation for projections and technical drawings.",
-   "formula": "z=0 \\text{ (for XY-plane)}",
-   "example": "A point starts at (0,0,0) and moves 5 units along the x-axis to (5,0,0), then 3 units parallel to the y-axis. The final position is (5,3,0). This point lies in the XY-plane because its z-coordinate is 0. Check: Any point (x, y, 0) has zero distance from the XY-plane.",
-   "shortcut": "Point on axis: two coordinates are zero. Point on plane: one coordinate is zero.",
-   "insight": "Think of the XY-plane as the 'floor' of the coordinate system; the x and y axes are the joints where the floor meets the walls.",
-   "trap": "Assuming a point with two zero coordinates lies in only one coordinate plane, when it actually lies on an axis, the intersection of two planes.",
-   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
-   "figure": {
-    "key": "kit/2f75a73f953c51e2.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "The XY-Plane: Intersection of X and Y Axes",
-      "z=0 (for XY-plane)"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-066",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
-   "title": "Coordinate Axes in 3D Space",
-   "gist": "A 3D coordinate system is formed by three mutually perpendicular lines intersecting at a common origin O.",
-   "core": "In three-dimensional space, we consider three planes that intersect at a single point called the origin. These planes are arranged such that each is perpendicular to the other two. The lines of intersection formed by these planes are known as the coordinate axes, labeled the x, y, and z-axes. Together, they define a rectangular coordinate system. Distances are measured along these axes to locate any point in space. This framework is essential for describing physical positions and vector components in 3D. The system is standard in JEE for problems involving vectors, lines, and planes.",
-   "example": "At the origin O(0,0,0), the x-axis lies along the intersection of the XY and ZX planes. If a point moves 5 units along the x-axis, its position is (5,0,0). Check: All axes intersect at (0,0,0).",
-   "shortcut": "Think of the corner of a room where two walls and the floor meet; the edges are the axes.",
-   "insight": "Just as a 2D plane requires two numbers to fix a point, adding a third perpendicular dimension allows us to map the entirety of physical space.",
-   "trap": "Assuming the axes can be at arbitrary angles; in a rectangular system, they must be mutually perpendicular.",
-   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
-   "figure": {
-    "key": "kit/7e3c28e505bc678b.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Coordinate Axes in 3D Space",
-      "The system is standard in JEE for problems involving vectors"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-067",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
-   "title": "Coordinates of a Point in a Plane",
-   "gist": "Two numerical values, representing perpendicular distances from the axes, define a point's unique position in a 2D plane.",
-   "core": "To locate a point in a 2D plane, we use an ordered pair of numbers (x, y). The x-coordinate (abscissa) represents the perpendicular distance of the point from the y-axis, while the y-coordinate (ordinate) represents its distance from the x-axis. This system, developed by Descartes, maps every point in the plane to a unique pair of real numbers and vice versa. In 3D geometry, this concept extends to each of the three coordinate planes (XY, YZ, ZX), where one coordinate is always zero. This is the foundation for all analytical geometry and vector representation in mathematics.",
-   "formula": "P = (x, y)",
-   "example": "In the XY-plane, a point P is 3 units from the y-axis and 4 units from the x-axis. Its coordinates are (3, 4). If this were in 3D space on the XY-plane, it would be (3, 4, 0). Check: Distance is in units.",
-   "shortcut": "The coordinate is the directed distance from the opposite axis.",
-   "insight": "Coordinates turn geometry into algebra, allowing us to solve spatial problems using equations.",
-   "trap": "Confusing the order of coordinates; (3, 4) is not the same as (4, 3) unless x = y.",
-   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
-   "figure": {
-    "key": "kit/1f801e49cfc3816e.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec",
-    "spec": {
-     "family": "flow",
-     "steps": [
-      "Coordinates of a Point in a Plane",
-      "P = (x, y)"
-     ]
-    }
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-068",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
-   "title": "Leonhard Euler's Contribution (1707-1783)",
-   "gist": "Leonhard Euler (1707-1783) was a prolific mathematician who significantly advanced the study of 3D geometry.",
-   "core": "Leonhard Euler, who lived from 1707 to 1783, was one of the most influential mathematicians in history. His work spanned across nearly all branches of mathematics, including the development of analytical 3D geometry. Euler introduced much of the modern mathematical terminology and notation, such as the concept of a function. In geometry, his contributions to the study of surfaces, polyhedra (Euler's formula), and the rotation of bodies in space are fundamental. His life (18th century) marks the era when 3D geometry was formalized into the rigorous algebraic system we study today for competitive exams like JEE.",
-   "formula": "V - E + F = 2",
-   "example": "Euler studied a cube. It has 8 vertices (V), 12 edges (E), and 6 faces (F). V - E + F = 8 - 12 + 6 = 2. This is the famous Euler characteristic. Check: 2 is a constant for convex polyhedra.",
-   "shortcut": "Euler (1707-1783): The master of notation and 3D formulas.",
-   "insight": "Euler remained productive even after going blind, calculating complex 3D rotations mentally.",
-   "trap": "Assuming the Euler characteristic V - E + F = 2 holds for every polyhedron; it holds only for convex polyhedra (genus 0), not for shapes with holes.",
-   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
-   "figure": {
-    "key": "introduction/0343e4fc1e10c6eb.webp",
-    "kind": "free",
-    "source": "Wikimedia Commons",
-    "credit": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
-    "licence": "Public domain",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg",
-    "family": "photo"
-   },
-   "aliases": []
-  },
-  {
-   "id": "wc-math11-ittdg-v3-069",
-   "exams": [
-    "JEE"
-   ],
-   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
-   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s01",
-   "title": "Orientation of the Z-Axis and Planes",
-   "gist": "The line Z'OZ is oriented perpendicularly to the horizontal XOY plane to complete the 3D coordinate system.",
-   "core": "In standard 3D representation, we often take the XOY plane as the horizontal plane (like the surface of a sheet of paper). The z-axis, represented by the line Z'OZ, is then positioned vertically, passing through the origin O and perpendicular to the XOY plane. This creates a right-handed coordinate system if the axes follow the right-hand rule. Distances measured above the XOY plane (towards OZ) are positive, while those below (towards OZ') are negative. This vertical orientation allows us to define 'height' or 'depth' relative to a flat surface. The z-coordinate of any point in the XOY plane is always zero.",
-   "formula": "z = 0 \\text{ on XY plane}",
-   "example": "A point P is located at (1, 0, 0) on the X-axis and a line is drawn through the origin O(0,0,0) in the Z direction. The vector along the Z-axis is (0,0,1). The dot product (1,0,0) ⋅ (0,0,1) = 0, proving perpendicularity. Check: Dot product 0 means 90° angle.",
-   "shortcut": "Horizontal plane = XY; Vertical height = Z-coordinate.",
-   "insight": "This setup is like a map (XY) with an added elevation (Z) component.",
-   "trap": "Assuming the z-axis lies in the horizontal plane, or that the XY plane is vertical, so that height is mistaken for a horizontal coordinate.",
-   "ncert": "NCERT Mathematics XI, 11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
-   "figure": {
-    "key": "introduction/a9590f0d7dfbc46f.webp",
-    "kind": "free",
-    "source": "Wikimedia Commons",
-    "credit": " · CC BY-SA 4.0",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Original: Mark.Howison at English Wikipedia This version: CheChe · CC BY-SA 4.0",
     "licence": "CC BY-SA 4.0",
-    "author": "",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Left-handed_coordinate_system_%28z_to_back%29.png",
+    "author": "Original: Mark.Howison at English Wikipedia This version: CheChe",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stereographic_projection_in_3D.svg",
     "family": "photo",
     "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-076",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s03",
+   "title": "Space-Time Continuum in Einstein's Relativity",
+   "gist": "Einstein's Theory of Relativity treats time as the fourth dimension, creating a four-dimensional space-time fabric for the universe.",
+   "core": "The most famous application of higher-dimensional geometry is Einstein's Theory of Relativity. Instead of treating space (3D) and time as separate entities, they are merged into a single four-dimensional manifold known as the Space-Time Continuum. In this framework, an 'event' is a point in 4D space defined by three spatial coordinates and one time coordinate (x, y, z, t). Gravity is not viewed as a traditional force but as the curvature of this 4D geometry caused by mass and energy. This geometric approach resolved discrepancies in Newtonian physics at high speeds and large scales. It is the standard model for modern cosmology and relativistic mechanics.",
+   "example": "Consider an event in space-time at coordinates (x, y, z, t). If a flash of light occurs at (3 km, 4 km, 0, 0), its spatial distance from the origin is √(3² + 4² + 0²) = 5 km. In relativity, the 'interval' would also include the time component t. Check: 5 km is the 3D spatial magnitude.",
+   "shortcut": "In 4D space-time, the fourth coordinate is often represented as 'ct' (light speed × time) to keep units consistent as meters.",
+   "insight": "Think of space-time like a trampoline mat; a heavy ball (mass) curves the fabric, and smaller balls (planets) roll along those curves.",
+   "trap": "Confusing the 4th dimension of time with a spatial dimension; while treated geometrically, time has unique causal properties.",
+   "ncert": "NCERT Mathematics XI, 11.4 Distance between Two Points",
+   "figure": {
+    "key": "kit/b3d3f8992dae5792.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Space-Time Continuum in Einstein's Relativity",
+      "Instead of treating space (3D) and time as separate entities"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-ittdg-v3-077",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subtopic_id": "jee-math-11-introduction-to-three-dimensional-geometry-s02",
+   "title": "Coordinates of a Point in 3D Space: P(x, y, z)",
+   "gist": "A point in space is uniquely defined by an ordered triplet (x, y, z) representing signed perpendicular distances from the coordinate planes.",
+   "core": "To locate point P(x, y, z), we start at origin O(0,0,0). The x-coordinate represents the distance OL along the x-axis. From L, we move parallel to the y-axis by distance LM to reach M(x, y, 0) in the XY-plane. Finally, we move perpendicular to the XY-plane by distance MP = z to reach P. Alternatively, through P, we can construct planes parallel to the YZ, ZX, and XY planes; their intersections with the axes give the coordinates. These coordinates represent the perpendicular distances of P from the YZ, ZX, and XY planes respectively. The space is divided into eight octants by these three planes, each determined by the signs of x, y, and z. The mapping between points and triplets is one-to-one.",
+   "formula": "P = (x, y, z)",
+   "example": "For point P(2, 4, 5), start at O, move 2 units along OX to L(2, 0, 0). Move 4 units parallel to OY to M(2, 4, 0) in the XY-plane. Move 5 units vertically to P(2, 4, 5). The point F on the YZ-plane directly below P in the x-direction would have x=0, thus F is (0, 4, 5). Check: P is in octant I as all signs are positive.",
+   "shortcut": "A point on an axis has two coordinates zero (e.g., x-axis is (x, 0, 0)). A point on a coordinate plane has one coordinate zero (e.g., XY-plane is (x, y, 0)).",
+   "insight": "Think of (x, y, z) as a set of instructions: go 'x' units East, 'y' units North, and 'z' units Up from the origin.",
+   "trap": "Confusing the coordinate value with the distance to the axis; x is the distance from the YZ-plane, not the distance from the x-axis.",
+   "ncert": "NCERT Mathematics XI, 11.3 Coordinates of a Point in Space",
+   "figure": {
+    "key": "kit/c4656c0c5a915a85.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Coordinates of a Point in 3D Space: P(x, y, z)",
+      "P = (x, y, z)",
+      "The mapping between points and triplets is one-to-one"
+     ]
+    }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-math11-ittdg-v3-055": {
+  "wc-math11-ittdg-v3-070": {
    "family": "flow",
    "steps": [
-    "Distance Formula in Three Dimensional Space",
-    "derived from the Pythagorean theorem twice"
+    "Distance between P(1, -3, 4) and Q(-4, 1, 2)",
+    "we apply the Pythagorean theorem in three dimensions"
    ]
   },
-  "wc-math11-ittdg-v3-056": {
+  "wc-math11-ittdg-v3-071": {
+   "family": "flow",
+   "steps": [
+    "Squared distance CA² for C(25, -41, 5) and A(3, 6, 9)",
+    "CA² = Δ x² + Δ y² + Δ z²"
+   ]
+  },
+  "wc-math11-ittdg-v3-072": {
+   "family": "flow",
+   "steps": [
+    "Verifying parallelogram vertices in 3D",
+    "AB=CD and BC=AD"
+   ]
+  },
+  "wc-math11-ittdg-v3-073": {
    "family": "photo"
   },
-  "wc-math11-ittdg-v3-057": {
-   "family": "flow",
-   "steps": [
-    "Plane Geometry Focus in Early Analytical Works",
-    "Early analytical geometry"
-   ]
-  },
-  "wc-math11-ittdg-v3-058": {
-   "family": "flow",
-   "steps": [
-    "Co-inventors of Analytical Geometry: Fermat and La Hire",
-    "The transition to 3D space"
-   ]
-  },
-  "wc-math11-ittdg-v3-059": {
+  "wc-math11-ittdg-v3-074": {
    "family": "timeline",
-   "nodes": [
-    {
-     "label": "Descartes (2D)",
-     "t": 1637
-    },
-    {
-     "label": "Bernoulli (3D Idea)",
-     "t": 1715
-    }
-   ],
-   "caption": "Timeline of coordinate geometry evolution"
+   "caption": "Timeline of 3D Geometry Development"
   },
-  "wc-math11-ittdg-v3-060": {
-   "family": "flow",
-   "steps": [
-    "Introduction of the Triple Coordinate Planes",
-    "Leibnitz introduced the concept of three coordinate planes"
-   ]
-  },
-  "wc-math11-ittdg-v3-061": {
+  "wc-math11-ittdg-v3-075": {
    "family": "photo"
   },
-  "wc-math11-ittdg-v3-062": {
-   "family": "timeline",
-   "nodes": [
-    {
-     "label": "Parent's Paper",
-     "t": 1700
-    },
-    {
-     "label": "Euler's Work",
-     "t": 1748
-    }
-   ],
-   "caption": "Institutional timeline of 3D geometry"
-  },
-  "wc-math11-ittdg-v3-063": {
+  "wc-math11-ittdg-v3-076": {
    "family": "flow",
    "steps": [
-    "Euler's Systematic Development of 3D Geometry",
-    "Starting in 1748"
+    "Space-Time Continuum in Einstein's Relativity",
+    "Instead of treating space (3D) and time as separate entities"
    ]
   },
-  "wc-math11-ittdg-v3-064": {
+  "wc-math11-ittdg-v3-077": {
    "family": "flow",
    "steps": [
-    "Octant Location by Coordinate Signs",
-    "The octant is identified by the signs of the x"
+    "Coordinates of a Point in 3D Space: P(x, y, z)",
+    "P = (x, y, z)",
+    "The mapping between points and triplets is one-to-one"
    ]
-  },
-  "wc-math11-ittdg-v3-065": {
-   "family": "flow",
-   "steps": [
-    "The XY-Plane: Intersection of X and Y Axes",
-    "z=0 (for XY-plane)"
-   ]
-  },
-  "wc-math11-ittdg-v3-066": {
-   "family": "flow",
-   "steps": [
-    "Coordinate Axes in 3D Space",
-    "The system is standard in JEE for problems involving vectors"
-   ]
-  },
-  "wc-math11-ittdg-v3-067": {
-   "family": "flow",
-   "steps": [
-    "Coordinates of a Point in a Plane",
-    "P = (x, y)"
-   ]
-  },
-  "wc-math11-ittdg-v3-068": {
-   "family": "photo"
-  },
-  "wc-math11-ittdg-v3-069": {
-   "family": "photo"
   }
  }
 }

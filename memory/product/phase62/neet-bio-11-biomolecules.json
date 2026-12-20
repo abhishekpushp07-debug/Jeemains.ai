@@ -3589,11 +3589,7 @@
  ],
  "specs": {
   "wc-bio11-b-v3-001": {
-   "family": "flow",
-   "steps": [
-    "Organic Chemical Analysis: The Trichloroacetic Acid Method",
-    "method specifically targets organic biomolecules"
-   ]
+   "family": "acidsol"
   },
   "wc-bio11-b-v3-002": {
    "family": "acidsol",
@@ -3638,41 +3634,39 @@
     {
      "x": 1,
      "y": 46.6,
-     "label": "Earth's Crust"
+     "label": "Crust"
     },
     {
      "x": 2,
-     "y": 65.0,
-     "label": "Human Body"
+     "y": 65,
+     "label": "Human"
     }
-   ],
-   "caption": "Oxygen abundance by weight in Crust vs Human"
+   ]
   },
   "wc-bio11-b-v3-008": {
    "family": "graph",
    "x": {
     "label": "Source",
     "min": 0,
-    "max": 2
+    "max": 3
    },
    "y": {
     "label": "% Silicon",
     "min": 0,
-    "max": 30
+    "max": 40
    },
    "bars": [
     {
-     "x": 0,
+     "x": 1,
      "y": 27.7,
      "label": "Crust"
     },
     {
-     "x": 1,
-     "y": 0.01,
+     "x": 2,
+     "y": 0.1,
      "label": "Human"
     }
-   ],
-   "caption": "Silicon abundance: Crust vs Human body"
+   ]
   },
   "wc-bio11-b-v3-009": {
    "family": "flow",
@@ -3897,11 +3891,10 @@
    "family": "photo"
   },
   "wc-bio11-b-v3-042": {
-   "family": "flow",
-   "steps": [
-    "Thermal Stability: Enzymes vs Inorganic Catalysts",
-    "Most human enzymes peak at 37°C"
-   ]
+   "family": "enzyme",
+   "kind": "temp",
+   "km": 37,
+   "vmax": 1
   },
   "wc-bio11-b-v3-043": {
    "family": "flow",
@@ -3941,21 +3934,32 @@
    "family": "graph",
    "x": {
     "label": "T (°C)",
-    "min": 0,
+    "min": 10,
     "max": 40
    },
    "y": {
-    "label": "Rate",
+    "label": "Rate (relative)",
     "min": 0,
-    "max": 16
+    "max": 8
    },
    "curves": [
     {
-     "fn": "2**(x/10)",
-     "label": "Q10 = 2"
+     "fn": "2**((x-10)/10)",
+     "label": "Q10=2"
     }
    ],
-   "caption": "Q10 Rule: Rate doubling per 10°C increase"
+   "points": [
+    {
+     "x": 20,
+     "y": 2,
+     "label": "Rate R"
+    },
+    {
+     "x": 30,
+     "y": 4,
+     "label": "Rate 2R"
+    }
+   ]
   },
   "wc-bio11-b-v3-047": {
    "family": "flow",
@@ -3977,10 +3981,38 @@
    "caption": "Anaerobic pathways: Lactic acid and Ethanol fermentation"
   },
   "wc-bio11-b-v3-051": {
-   "family": "flow",
-   "steps": [
-    "The Substrate-to-Product Conversion",
-    "Once the reaction is complete"
+   "family": "scheme",
+   "reactants": [
+    "O=C=O",
+    "O"
+   ],
+   "products": [
+    "OC(=O)O"
+   ],
+   "conditions": "carbonic anhydrase",
+   "arrows": [
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
    ]
   },
   "wc-bio11-b-v3-052": {
@@ -4116,11 +4148,9 @@
    "caption": "Enzyme activity curve peaking at optimum pH"
   },
   "wc-bio11-b-v3-064": {
-   "family": "flow",
-   "steps": [
-    "High temperature leads to enzyme denaturation",
-    "Thermal stability is a specialized trait of such organisms"
-   ]
+   "family": "enzyme",
+   "kind": "temp",
+   "caption": "Enzyme Denaturation at High Temperature"
   },
   "wc-bio11-b-v3-065": {
    "family": "enzyme",
@@ -4131,11 +4161,11 @@
    "family": "photo"
   },
   "wc-bio11-b-v3-067": {
-   "family": "flow",
-   "steps": [
-    "Enzyme Inhibition by Specific Chemicals",
-    "Enzymes are highly sensitive to their chemical environment"
-   ]
+   "family": "enzyme",
+   "kind": "mm",
+   "km": 2,
+   "vmax": 1,
+   "caption": "Inhibitor binding shuts off catalytic activity"
   },
   "wc-bio11-b-v3-068": {
    "family": "flow",
@@ -4173,11 +4203,15 @@
    ]
   },
   "wc-bio11-b-v3-073": {
-   "family": "flow",
-   "steps": [
-    "Ligases: Class 6 Enzymes",
-    "usually coupled with ATP hydrolysis"
-   ]
+   "family": "scheme",
+   "reactants": [
+    "C1C(O)C(O)C(O)C1O",
+    "C1C(O)C(O)C(O)C1O"
+   ],
+   "products": [
+    "C1C(O)C(O)C(O)C1OC1C(O)C(O)C(O)C1O"
+   ],
+   "conditions": "Ligase + ATP → ADP + Pi"
   },
   "wc-bio11-b-v3-074": {
    "family": "flow",
@@ -4195,6 +4229,338 @@
     "Example"
    ],
    "caption": "Comparison of three cofactor types"
+  },
+  "wc-bio11-b-v3-079": {
+   "family": "skeletal",
+   "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+   "name": "palmitic acid"
+  },
+  "wc-bio11-b-v3-080": {
+   "family": "skeletal",
+   "smiles": "OCC(O)CO",
+   "name": "glycerol"
+  },
+  "wc-bio11-b-v3-086": {
+   "family": "nucleotide",
+   "highlight": "nucleoside"
+  },
+  "wc-bio11-b-v3-090": {
+   "family": "antibody",
+   "note": "Humoral Defense: Proteins as Protective",
+   "seed": 42
+  },
+  "wc-bio11-b-v3-094": {
+   "family": "insulin"
+  },
+  "wc-bio11-b-v3-099": {
+   "family": "polysacch",
+   "highlight": "cellulose",
+   "note": "Cellulosic Nature of Plant Pulp and Paper",
+   "seed": 23
+  },
+  "wc-bio11-b-v3-102": {
+   "family": "skeletal",
+   "smiles": "CC(=O)N[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]1O",
+   "name": "N-acetyl galactosamine"
+  },
+  "wc-bio11-b-v3-112": {
+   "family": "protein4",
+   "highlight": "Tertiary",
+   "note": "Intramolecular Bonds in Protein Architecture",
+   "seed": 39
+  },
+  "wc-bio11-b-v3-119": {
+   "family": "enzyme",
+   "kind": "mm",
+   "km": 2,
+   "vmax": 1,
+   "note": "Bacterial Pathogen Control via Competitive",
+   "seed": 96
+  },
+  "wc-bio11-b-v3-076": {
+   "family": "skeletal",
+   "smiles": "N[C@@H](CCCCN)C(=O)O",
+   "name": "Lysine (Basic)"
+  },
+  "wc-bio11-b-v3-083": {
+   "family": "skeletal",
+   "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCCCCCCCCC",
+   "name": "dipalmitoyl lecithin"
+  },
+  "wc-bio11-b-v3-084": {
+   "family": "skeletal",
+   "smiles": "C[N+](C)(C)CCOP(=O)([O-])OCC(CO)O",
+   "name": "choline phosphate + glycerol"
+  },
+  "wc-bio11-b-v3-111": {
+   "family": "protein4",
+   "highlight": "Primary",
+   "note": "Active Site: 45 to 112"
+  },
+  "wc-bio11-b-v3-115": {
+   "family": "graph",
+   "x": {
+    "label": "Time (s)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "H2CO3 Molecules",
+    "min": 0,
+    "max": 1500000
+   },
+   "curves": [
+    {
+     "fn": "600000*x",
+     "label": "Rate = 6e5/s"
+    }
+   ]
+  },
+  "wc-bio11-b-v3-121": {
+   "family": "graph",
+   "x": {
+    "label": "Environment",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Hydrogen %",
+    "min": 0,
+    "max": 0.6
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 0.14,
+     "label": "Crust"
+    },
+    {
+     "x": 2,
+     "y": 0.5,
+     "label": "Human"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-b-v3-001",
+   "wc-bio11-b-v3-007",
+   "wc-bio11-b-v3-008",
+   "wc-bio11-b-v3-042",
+   "wc-bio11-b-v3-046",
+   "wc-bio11-b-v3-064",
+   "wc-bio11-b-v3-073",
+   "wc-bio11-b-v3-079",
+   "wc-bio11-b-v3-080",
+   "wc-bio11-b-v3-086",
+   "wc-bio11-b-v3-090",
+   "wc-bio11-b-v3-094",
+   "wc-bio11-b-v3-099",
+   "wc-bio11-b-v3-102",
+   "wc-bio11-b-v3-112",
+   "wc-bio11-b-v3-119",
+   "wc-bio11-b-v3-051",
+   "wc-bio11-b-v3-067",
+   "wc-bio11-b-v3-076",
+   "wc-bio11-b-v3-083",
+   "wc-bio11-b-v3-084",
+   "wc-bio11-b-v3-111",
+   "wc-bio11-b-v3-115",
+   "wc-bio11-b-v3-121"
+  ],
+  "unresolved": {
+   "wc-bio11-b-v3-003": [
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (138.0546875, 11.18, 341.9453125, 24.82)"
+   ],
+   "wc-bio11-b-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-005": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-009": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-010": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-016": [
+    "judge: Diagram shows zwitterion resonance instead of acidic, basic, and neutral classification examples like glutamic acid."
+   ],
+   "wc-bio11-b-v3-020": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-022": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-023": [
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (134.345703125, 11.18, 345.654296875, 24.82)"
+   ],
+   "wc-bio11-b-v3-024": [
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (116.15234375, 11.18, 363.84765625, 24.82)"
+   ],
+   "wc-bio11-b-v3-025": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-026": [
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (133.9609375, 11.18, 346.0390625, 24.82)"
+   ],
+   "wc-bio11-b-v3-028": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-030": [
+    "judge: Diagram focuses on protein structures instead of the 20 amino acid heteropolymer concept."
+   ],
+   "wc-bio11-b-v3-031": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-040": [
+    "judge: Diagram shows general protein structure instead of specific ribozyme concepts."
+   ],
+   "wc-bio11-b-v3-043": [
+    "duplicate figure"
+   ],
+   "wc-bio11-b-v3-044": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-047": [
+    "curve '200/3600*x' uses 3600 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-b-v3-052": [
+    "judge: Diagram shows enzyme kinetics with inhibitors, which does not match the card's ES complex topic."
+   ],
+   "wc-bio11-b-v3-053": [
+    "curve '5+7*exp(-(x-5)**2/2)-0.3*x' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5+7*exp(-(x-5)**2/2)-0.3*x' uses 7 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-b-v3-054": [
+    "point (1, 10) is not on its curve",
+    "point (9, 4) is not on its curve"
+   ],
+   "wc-bio11-b-v3-056": [
+    "curve '5+7*exp(-(x-5)**2/2)' uses 7 - not in the card's text (plot the card's own equation)",
+    "curve '5+3*exp(-(x-5)**2/2)' uses 3 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-b-v3-059": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-060": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-061": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-062": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-068": [
+    "point (20, 1.0) is not on its curve"
+   ],
+   "wc-bio11-b-v3-069": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-070": [
+    "judge: The chemical structures and text overlap messily and do not accurately depict hexokinase reaction."
+   ],
+   "wc-bio11-b-v3-071": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-072": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-074": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-075": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-081": [
+    "duplicate figure"
+   ],
+   "wc-bio11-b-v3-082": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-085": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-088": [
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (118.3203125, 11.18, 361.6796875, 24.82)"
+   ],
+   "wc-bio11-b-v3-091": [
+    "judge: Diagram shows protein structure levels (primary to quaternary), not insulin and trypsin hormones/enzymes."
+   ],
+   "wc-bio11-b-v3-092": [
+    "duplicate figure"
+   ],
+   "wc-bio11-b-v3-093": [
+    "judge: Diagram shows polysaccharides (cellulose, starch, glycogen), completely mismatching the card about Trypsin enzyme."
+   ],
+   "wc-bio11-b-v3-098": [
+    "judge: Diagram shows N-acetyl glucosamine instead of starch helical structure."
+   ],
+   "wc-bio11-b-v3-101": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-103": [
+    "no spec"
+   ],
+   "wc-bio11-b-v3-105": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-106": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-110": [
+    "label (320.57421875, 277.94, 427.42578125, 294.06) overlaps label (350.9609375, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-b-v3-116": [
+    "label (302.5546875, 277.94, 445.4453125, 294.06) overlaps label (321.12890625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-b-v3-117": [
+    "bad curve '(x<2)?(20):(x<5)?(20+80*sin((x-2)*pi/6)):(x<8)?(10+90*cos((x-5)*pi/6)):(10)': bad function: (x<2)?(20):(x<5)?(20+80*sin((x-2)*pi/6)):(x<8)?(10+90*cos((x-5)*pi/6)):(10)",
+    "bad curve '(x<2)?(20):(x<5)?(20+30*sin((x-2)*pi/6)):(x<8)?(10+40*cos((x-5)*pi/6)):(10)': bad function: (x<2)?(20):(x<5)?(20+30*sin((x-2)*pi/6)):(x<8)?(10+40*cos((x-5)*pi/6)):(10)"
+   ],
+   "wc-bio11-b-v3-120": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-122": [
+    "judge: The crust bar is missing or completely zero, making comparison hard to read."
+   ],
+   "wc-bio11-b-v3-123": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-125": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-126": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-128": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-130": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-132": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-133": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-134": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-135": [
+    "text family again"
+   ],
+   "wc-bio11-b-v3-137": [
+    "judge: Diagram shows enzyme inhibitors instead of Zinc co-factors in carboxypeptidase."
+   ]
+  },
+  "stopped": null
  }
 }

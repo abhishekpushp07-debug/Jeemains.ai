@@ -3307,10 +3307,22 @@
    "family": "photo"
   },
   "wc-bio12-mihw-v3-025": {
-   "family": "flow",
-   "steps": [
-    "BOD as a Measure of Water Pollution",
-    "BOD measures the rate of oxygen uptake by microbes"
+   "family": "graph",
+   "x": {
+    "label": "Organic Matter",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "BOD (O₂ Uptake)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "BOD ∝ Pollution"
+    }
    ]
   },
   "wc-bio12-mihw-v3-026": {
@@ -3539,18 +3551,13 @@
    "caption": "Biocontrol of mosquitoes by Dragonflies"
   },
   "wc-bio12-mihw-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Mechanism of Bt Toxin: Larval Gut Activation",
-    "These crystals are actually inactive protoxins"
-   ]
+   "family": "bttoxin",
+   "caption": "Alkaline gut activation and pore formation"
   },
   "wc-bio12-mihw-v3-048": {
-   "family": "flow",
-   "steps": [
-    "Genetic Engineering: Development of Bt-Cotton",
-    "insect-resistant crops like Bt-cotton"
-   ]
+   "family": "rdna",
+   "highlight": "Transform",
+   "caption": "Bt gene integration into cotton cells"
   },
   "wc-bio12-mihw-v3-049": {
    "family": "photo"
@@ -3574,18 +3581,12 @@
    ]
   },
   "wc-bio12-mihw-v3-053": {
-   "family": "flow",
-   "steps": [
-    "Bacillus thuringiensis as a Biocontrol Agent",
-    "Available as dried spores in sachets"
-   ]
+   "family": "bttoxin"
   },
   "wc-bio12-mihw-v3-054": {
-   "family": "flow",
-   "steps": [
-    "Biofertilisers: Enhancing Soil Nutrients",
-    "providing an eco-friendly alternative to chemical inputs"
-   ]
+   "family": "ncycle",
+   "highlight": "Nitrogen Fixation",
+   "caption": "Bacteria fixing N and Fungi absorbing P"
   },
   "wc-bio12-mihw-v3-055": {
    "family": "tree",
@@ -3692,6 +3693,233 @@
   },
   "wc-bio12-mihw-v3-058": {
    "family": "photo"
+  },
+  "wc-bio12-mihw-v3-083": {
+   "family": "graph",
+   "x": {
+    "label": "Population",
+    "min": 0,
+    "max": 50000
+   },
+   "y": {
+    "label": "Deaths",
+    "min": 0,
+    "max": 2500
+   },
+   "bars": [
+    {
+     "x": 10000,
+     "y": 2500,
+     "label": "No Antibiotics (5%)"
+    },
+    {
+     "x": 30000,
+     "y": 50,
+     "label": "With Antibiotics (0.1%)"
+    }
+   ],
+   "shade": {
+    "fn": "2500",
+    "from": 0,
+    "to": 50000,
+    "label": "Lives Saved: 2450"
+   }
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-mihw-v3-025",
+   "wc-bio12-mihw-v3-047",
+   "wc-bio12-mihw-v3-048",
+   "wc-bio12-mihw-v3-053",
+   "wc-bio12-mihw-v3-054",
+   "wc-bio12-mihw-v3-083"
+  ],
+  "unresolved": {
+   "wc-bio12-mihw-v3-001": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-002": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-003": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-005": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-010": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-012": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-013": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-014": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-015": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-018": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-020": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-021": [
+    "figure shows 3 ('Density (kg/m³)') - not in the card's text"
+   ],
+   "wc-bio12-mihw-v3-023": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-026": [
+    "curve '0.2*x' uses 0.2 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-mihw-v3-027": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-029": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-031": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-032": [
+    "judge: Diagram shows human digestive system instead of cattle rumen and cellulose digestion by methanogens."
+   ],
+   "wc-bio12-mihw-v3-033": [
+    "label (178.888671875, 15.8, 301.111328125, 28.2) overlaps label (144.6328125, 11.18, 335.3671875, 24.82)"
+   ],
+   "wc-bio12-mihw-v3-034": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-035": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-036": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-037": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-038": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-039": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-040": [
+    "judge: Diagram misrepresents pesticide pollution as an ecological energy pyramid with 10% law numbers."
+   ],
+   "wc-bio12-mihw-v3-041": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-042": [
+    "judge: Diagram illustrates trophic energy flow instead of pest-predator checks and balances in agriculture."
+   ],
+   "wc-bio12-mihw-v3-043": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-044": [
+    "no spec"
+   ],
+   "wc-bio12-mihw-v3-046": [
+    "judge: Diagram shows grass and grasshopper pyramid instead of dragonflies and mosquitoes."
+   ],
+   "wc-bio12-mihw-v3-050": [
+    "curve '100-10*x' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100-10*x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-mihw-v3-051": [
+    "judge: Diagram introduces an ecological pyramid unrelated to baculovirus safety and toxic residues."
+   ],
+   "wc-bio12-mihw-v3-052": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-055": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-056": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-057": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-059": [
+    "label (127, 11, 353, 25) is wider than its box (188, 5, 292, 45)",
+    "label (215.73828125, 13.18, 264.26171875, 26.82) overlaps label (126.564453125, 11.18, 353.435546875, 24.82)"
+   ],
+   "wc-bio12-mihw-v3-060": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-061": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-062": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-063": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-065": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-067": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-068": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-069": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-070": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-071": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-072": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-073": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-074": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-075": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-076": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-077": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-078": [
+    "judge: Diagram shows recombinant DNA technology steps instead of Trichoderma polysporum and Cyclosporin A."
+   ],
+   "wc-bio12-mihw-v3-079": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-082": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-085": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-086": [
+    "label (382.0703125, 70.37348837209304, 436.0, 81.53348837209303) overlaps label (340.2578125, 77.75333333333334, 436.0, 88.91333333333334)",
+    "label (340, 78, 436, 89) touches a line"
+   ],
+   "wc-bio12-mihw-v3-087": [
+    "judge: The diagram is completely blank and fails to show any content from the card."
+   ]
+  },
+  "stopped": null
  }
 }

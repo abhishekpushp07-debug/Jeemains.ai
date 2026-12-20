@@ -1,0 +1,333 @@
+{
+"specs": {
+"Silica reacts with sodium hydroxide: SiO2 + 2NaOH → Na2SiO3 + H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[OH-]"
+],
+"products": [
+"[O-][Si](=O)[O-]",
+"O"
+],
+"conditions": "NaOH",
+"caption": "Silica reacts with sodium hydroxide"
+},
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"conditions": "HF",
+"caption": "Reaction of silica with hydrofluoric acid"
+},
+"MeCl + Si reaction produces MeSiCl3, Me2SiCl2, Me3SiCl, and trace Me4Si.": {
+"family": "scheme",
+"reactants": [
+"C[Cl]",
+"[Si]"
+],
+"products": [
+"C[Si](Cl)(Cl)Cl",
+"C[Si](C)(Cl)Cl",
+"C[Si](C)(C)Cl"
+],
+"conditions": "Cu, 570K",
+"caption": "Synthesis of methylchlorosilanes"
+},
+"Heating H3BO3 above 370 K forms metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"O=BO",
+"O"
+],
+"conditions": ">370 K",
+"caption": "Dehydration of boric acid to metaboric acid"
+},
+"Borazine (B3N3H6), featuring an alternating B-N ring, is 'inorganic benzene'.": {
+"family": "skeletal",
+"smiles": "B1NBNBN1",
+"name": "borazine",
+"caption": "Borazine (B3N3H6), 'inorganic benzene'"
+},
+"Density of Group 13 elements increases down the group from B to Tl.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number Z",
+"min": 0,
+"max": 90
+},
+"y": {
+"label": "ρ (g/cm³)",
+"min": 0,
+"max": 13
+},
+"curves": [
+{
+"fn": "0.0015*x**2 + 2",
+"label": "Density Trend"
+}
+],
+"points": [
+{
+"x": 5,
+"y": 2.35
+},
+{
+"x": 13,
+"y": 2.7
+},
+{
+"x": 31,
+"y": 5.9
+},
+{
+"x": 49,
+"y": 7.31
+},
+{
+"x": 81,
+"y": 11.85
+}
+],
+"caption": "Density of Group 13 elements vs Atomic Number"
+},
+"Density (g/cm3): B(2.35), Al(2.70), Ga(5.90), In(7.31), Tl(11.85).": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 6
+},
+"y": {
+"label": "Density (g/cm³)",
+"min": 0,
+"max": 13
+},
+"bars": [
+{
+"x": 1,
+"y": 2.35,
+"label": "B"
+},
+{
+"x": 2,
+"y": 2.7,
+"label": "Al"
+},
+{
+"x": 3,
+"y": 5.9,
+"label": "Ga"
+},
+{
+"x": 4,
+"y": 7.31,
+"label": "In"
+},
+{
+"x": 5,
+"y": 11.85,
+"label": "Tl"
+}
+],
+"caption": "Density values of Group 13 elements"
+},
+"Chlorine reacts with sodium: 2Na + Cl2 → 2NaCl.": {
+"family": "scheme",
+"reactants": [
+"[Na]",
+"ClCl"
+],
+"products": [
+"[Na+].[Cl-]"
+],
+"caption": "Reaction of sodium with chlorine gas"
+},
+"Chlorine reacts with iron: 2Fe + 3Cl2 → 2FeCl3.": {
+"family": "scheme",
+"reactants": [
+"[Fe]",
+"ClCl"
+],
+"products": [
+"Cl[Fe](Cl)Cl"
+],
+"caption": "Reaction of iron with chlorine to form FeCl3"
+},
+"Cl2 + saturated hydrocarbons (UV): substitution; + unsaturated (RT): addition.": {
+"family": "scheme",
+"reactants": [
+"CC",
+"C=C",
+"ClCl"
+],
+"products": [
+"CCCl",
+"ClCCCl"
+],
+"conditions": "UV / RT",
+"caption": "Chlorination of saturated and unsaturated hydrocarbons"
+},
+"Chlorine water turns colourless on standing due to HCl and HOCl formation.": {
+"family": "scheme",
+"reactants": [
+"O",
+"ClCl"
+],
+"products": [
+"[H]Cl",
+"OCl"
+],
+"caption": "Chlorine water: Formation of HCl and HOCl"
+},
+"Hypochlorous acid (HOCl) releases nascent oxygen, enabling chlorine's bleaching action.": {
+"family": "scheme",
+"reactants": [
+"OCl"
+],
+"products": [
+"[H]Cl",
+"[O]"
+],
+"caption": "HOCl releases nascent oxygen for bleaching"
+},
+"Chlorine oxidises ferrous salts to ferric salts in acidic medium.": {
+"family": "scheme",
+"reactants": [
+"[Fe+2]",
+"ClCl"
+],
+"products": [
+"[Fe+3]",
+"[Cl-]"
+],
+"caption": "Oxidation of Fe2+ to Fe3+ by chlorine"
+},
+"Chlorine oxidises sulphite to sulphate in the presence of water.": {
+"family": "scheme",
+"reactants": [
+"[O-]S(=O)[O-]",
+"ClCl",
+"O"
+],
+"products": [
+"[O-]S(=O)(=O)[O-]",
+"[Cl-]"
+],
+"caption": "Oxidation of sulphite to sulphate by chlorine"
+},
+"Chlorine oxidises sulphur dioxide to sulphuric acid in water.": {
+"family": "scheme",
+"reactants": [
+"O=S=O",
+"ClCl",
+"O"
+],
+"products": [
+"OS(=O)(=O)O",
+"[H]Cl"
+],
+"caption": "Oxidation of sulfur dioxide to sulphuric acid"
+},
+"Phosgene, a poisonous gas, has the formula COCl2.": {
+"family": "skeletal",
+"smiles": "ClC(=O)Cl",
+"name": "phosgene",
+"caption": "Phosgene (COCl2)"
+},
+"Mustard gas formula is ClCH2CH2SCH2CH2Cl.": {
+"family": "skeletal",
+"smiles": "ClCCSCCCl",
+"name": "mustard gas",
+"caption": "Mustard gas (ClCH2CH2SCH2CH2Cl)"
+}
+},
+"report": {
+"template_planned": 34,
+"spec_written": 31,
+"code_ok": 26,
+"judged_ok": 17,
+"ideas": 51,
+"template_coverage_after": 0.333
+},
+"why": {
+"Ionic radius M3+ (pm): Al(53.5), Ga(62.0), In(80.0), Tl(88.5).": "Missing Boron (B3+) data point in ionic radius bar chart.",
+"Aluminium reacts with HCl: 2Al + 6HCl → 2Al3+ + 6Cl- + 3H2.": "Reaction equation and stoichiometry are incomplete and chemically unbalanced.",
+"General halogen reaction: 2E(s) + 3X2(g) → 2EX3(s) (X = F, Cl, Br, I).": "General reaction uses specific elements instead of general symbols E and X.",
+"Chlorine reacts with sulfur: S8 + 4Cl2 → 4S2Cl2.": "Stoichiometry incorrect, S8 needs 4Cl2 to form 4S2Cl2.",
+"Reaction with hydrogen sulfide: H2S + Cl2 → 2HCl + S.": "Equation unbalanced, H2S + Cl2 gives 2HCl + S.",
+"Reaction with turpentine: C10H16 + 8Cl2 → 16HCl + 10C.": "Stoichiometry incorrect, C10H16 + 8Cl2 yields 16HCl + 10C.",
+"Chlorine reacts with dry slaked lime to produce bleaching powder.": "Reactant formula for slaked lime incorrect (shows H- and HO-)."
+},
+"figplan": {
+"Reaction: SiO2 + 2NaOH → Na2SiO3 (sodium silicate) + H2O.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 (silicon tetrafluoride) + 2H2O.": "scheme",
+"Reaction: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) with heat.": "photo:methane flame",
+"Laboratory CO2 preparation: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "concept",
+"Silica reacts with sodium hydroxide: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"Reaction: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Reaction of silica with HF: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"MeCl + Si reaction produces MeSiCl3, Me2SiCl2, Me3SiCl, and trace Me4Si.": "scheme",
+"Graphite structure: Layered hexagonal rings with sp2 hybridized carbon atoms.": "concept",
+"Borax hydrolysis: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": "concept",
+"Boric acid as a Lewis acid: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": "concept",
+"Heating H3BO3 above 370 K forms metaboric acid (HBO2).": "scheme",
+"Diborane preparation: Treating BF3 with LiAlH4 in diethyl ether.": "concept",
+"Laboratory preparation of diborane: Oxidation of NaBH4 with iodine.": "concept",
+"Industrial preparation of diborane: BF3 + 6NaH → B2H6 + 6NaF at 450K.": "concept",
+"Diborane reacts with trimethylamine (NMe3) to give the adduct BH3·NMe3.": "skeletal",
+"Borazine (B3N3H6), featuring an alternating B-N ring, is 'inorganic benzene'.": "skeletal",
+"AlCl3 dimerises through halogen bridging to form the Al2Cl6 structure.": "concept",
+"Density of Group 13 elements increases down the group from B to Tl.": "graph",
+"Stability of +1 oxidation state in Group 13: Al < Ga < In < Tl.": "ptrend",
+"Thallium in its +3 oxidation state acts as a highly oxidising agent.": "concept",
+"Tl+ is more stable in aqueous solution than Tl3+.": "concept",
+"Electronegativity: B(2.0), Al(1.5), Ga(1.6), In(1.7), Tl(1.8).": "ptrend",
+"Density (g/cm3): B(2.35), Al(2.70), Ga(5.90), In(7.31), Tl(11.85).": "graph",
+"Ionic radius M3+ (pm): Al(53.5), Ga(62.0), In(80.0), Tl(88.5).": "concept",
+"Standard electrode potential E° for Al3+/Al is -1.66 V.": "concept",
+"Standard electrode potential E° for Tl3+/Tl is +1.26 V.": "concept",
+"Aluminium reacts with HCl: 2Al + 6HCl → 2Al3+ + 6Cl- + 3H2.": "concept",
+"Standard electrode potential (E°) for Al3+/Al is –1.66 V.": "concept",
+"Standard electrode potential (E°) for Tl3+/Tl is +1.26 V.": "concept",
+"Thallium does not form the triiodide compound TlI3.": "concept",
+"General halogen reaction: 2E(s) + 3X2(g) → 2EX3(s) (X = F, Cl, Br, I).": "concept",
+"Anhydrous AlCl3 partially hydrolyses with atmospheric moisture, releasing HCl gas.": "photo:fuming AlCl3",
+"Chlorine is a greenish yellow gas with pungent, suffocating odour.": "photo:chlorine gas",
+"Chlorine gas is approximately 2.5 times heavier than air.": "concept",
+"Chlorine liquefies easily to a greenish yellow liquid (boiling point 239 K).": "photo:liquid chlorine",
+"Chlorine reacts with sodium: 2Na + Cl2 → 2NaCl.": "scheme",
+"Chlorine reacts with sulfur: S8 + 4Cl2 → 4S2Cl2.": "concept",
+"Chlorine reacts with iron: 2Fe + 3Cl2 → 2FeCl3.": "scheme",
+"Chlorine gas exhibits a very great affinity for hydrogen.": "concept",
+"Reaction with hydrogen sulfide: H2S + Cl2 → 2HCl + S.": "concept",
+"Reaction with turpentine: C10H16 + 8Cl2 → 16HCl + 10C.": "concept",
+"Chlorine reacts with dry slaked lime to produce bleaching powder.": "concept",
+"Bleaching powder composition: Ca(OCl)2.CaCl2.Ca(OH)2.2H2O.": "concept",
+"Cl2 + saturated hydrocarbons (UV): substitution; + unsaturated (RT): addition.": "scheme",
+"Chlorine water turns colourless on standing due to HCl and HOCl formation.": "scheme",
+"Hypochlorous acid (HOCl) releases nascent oxygen, enabling chlorine's bleaching action.": "scheme",
+"Chlorine oxidises ferrous salts to ferric salts in acidic medium.": "scheme",
+"Chlorine oxidises sulphite to sulphate in the presence of water.": "scheme",
+"Chlorine oxidises sulphur dioxide to sulphuric acid in water.": "scheme",
+"Chlorine oxidises iodine to iodic acid (HIO3) in water.": "concept",
+"The bleaching effect of chlorine is permanent.": "concept",
+"Chlorine requires moisture to bleach vegetable or organic matter.": "concept",
+"Chlorine is used for bleaching woodpulp, cotton, and various textiles.": "photo:bleached fabric",
+"Chlorine manufactures CCl4, CHCl3, DDT, and various refrigerants.": "concept",
+"Chlorine is used to sterilise drinking water.": "photo:water treatment",
+"Phosgene, a poisonous gas, has the formula COCl2.": "skeletal",
+"Tear gas (chloropicrin) has the formula CCl3NO2.": "concept",
+"Mustard gas formula is ClCH2CH2SCH2CH2Cl.": "skeletal",
+"Davy proved in 1810 that HCl contains only hydrogen and chlorine.": "photo:Humphry Davy"
+}
+}

@@ -8,6 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton } from "@/src/glass/Glass";
+import { GlossOverlay, LiquidMaterial } from "@/src/glass/liquid";
 import { Icon } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { ArrowChip, Confetti, PressGlow, useMoves } from "@/src/kit/motion2";
@@ -58,7 +59,8 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(func
     <View style={{ gap: 6 }}>
       <T variant="callout" tone="secondary" nativeID={`${testID}-label`}>{label}</T>
       {/* Phase 36c: a glass field; focused, a luminous rim of the exam's water hue */}
-      <View style={[styles.field, { backgroundColor: colors.glassTop, borderColor: focus ? hue.stroke : colors.hairline, boxShadow: focus ? `0 0 12px ${hue.wash.replace(/[\d.]+\)$/, "0.45)")}` : undefined }]}>
+      <View style={[styles.field, { borderColor: focus ? hue.stroke : colors.hairline, boxShadow: focus ? `0 0 14px ${hue.wash.replace(/[\d.]+\)$/, "0.55)")}, inset 0 0 8px ${hue.wash.replace(/[\d.]+\)$/, "0.35)")}` : undefined }]}>
+        <LiquidMaterial radius={16} shadow={false} fill={colors.glassTop} />
         {prefix ? <T variant="body" tone="secondary" style={styles.prefix}>{prefix}</T> : null}
         <TextInput ref={ref} testID={testID} accessibilityLabel={label} placeholderTextColor={colors.textTertiary}
           selectionColor={colors.text} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
@@ -94,6 +96,7 @@ export function PrimaryButton({ testID, label, onPress, busy, disabled, arrow, g
       <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!off, busy: !!busy }} disabled={off} onPress={onPress}
         style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
           : { backgroundColor: colors.ctaFill, borderColor: accent ?? (scheme === "dark" ? colors.ctaRim : colors.hairline), borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
+        {flat ? null : <GlossOverlay radius={26} strong />}
         {busy ? <ActivityIndicator color={colors.ctaLabel} /> : <T variant="headline" style={{ color: flat ? colors.textTertiary : colors.ctaLabel }}>{label}</T>}
       </PressScale>
     </View>
@@ -117,6 +120,7 @@ function MotionButton({ testID, label, onPress, busy, disabled, arrow, glow, bus
         onPressIn={() => to(1)} onPressOut={() => to(0)}
         style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
           : { backgroundColor: colors.ctaFill, borderColor: accent ?? (scheme === "dark" ? colors.ctaRim : colors.hairline), borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
+        {flat ? null : <GlossOverlay radius={26} strong />}
         <View style={styles.ctaRow}>
           {busy ? <ActivityIndicator color={colors.ctaLabel} /> : null}
           {busy && !busyLabel ? null : <T variant="headline" style={{ color: ink }}>{(busy || done) && busyLabel ? busyLabel : label}</T>}
@@ -175,7 +179,7 @@ export function useCountdown(seconds: number) {
 /** A block inside the account panel (Phase 36c: a frosted inset on the panel, not a second glass card). */
 export function Card({ children, testID }: { children: React.ReactNode; testID?: string }) {
   const { colors } = useTheme();
-  return <View testID={testID} style={[styles.card, { backgroundColor: colors.glassTop, borderColor: colors.hairline }]}>{children}</View>;
+  return <View testID={testID} style={[styles.card, { borderColor: colors.hairline }]}><LiquidMaterial radius={16} />{children}</View>;
 }
 
 const styles = StyleSheet.create({

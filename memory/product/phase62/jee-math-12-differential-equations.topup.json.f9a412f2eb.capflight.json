@@ -1,0 +1,34 @@
+{
+"specs": {},
+"report": {
+"template_planned": 6,
+"spec_written": 0,
+"code_ok": 0,
+"judged_ok": 0,
+"ideas": 6,
+"template_coverage_after": 0.0
+},
+"why": {},
+"figplan": {
+"A curve with slope 2x/y² passing through (-2, 3) has the equation y = (3x² + 15)^(1/3).": "fplot",
+"Solving the homogeneous equation (x – y) dy/dx = x + 2y requires replacing v by y/x after substitution.": "concept",
+"The particular solution for 2y e^(x/y) dx + (y - 2x e^(x/y)) dy = 0 at (0, 1) is 2e^(x/y) + log |y| = 2.": "cardface",
+"For linear differential equations dx/dy + P1x = Q1, the general solution is x(I.F.) = ∫(Q1 * I.F.) dy + C.": "concept",
+"In the linear differential equation dy/dx - y = cos x, the Integrating Factor (I.F.) is e^-x.": "cardface",
+"The general solution for the first-order linear equation x dy/dx + 2y = x^2 is y = x^2/4 + C x^-2.": "cardface",
+"The equation y dx - (x + 2y^2) dy = 0 is converted to linear form as dx/dy - x/y = 2y.": "concept",
+"The general solution for the linear-in-x differential equation dx/dy - x/y = 2y is x = 2y^2 + Cy.": "cardface",
+"In the linear form dy/dx + Py = Q, the equation dy/dx - xy = x has P = -x and Q = x.": "cardface",
+"The general solution for dy/dx - xy = x, using I.F. = e^(-x^2/2), is y = -1 + Ce^(x^2/2).": "concept",
+"The particular solution for the curve through (0, 1) with dy/dx = x + xy is y = 2e^(x^2/2) - 1.": "fplot",
+"The function y = e^(ax)(c1 cos bx + c2 sin bx) satisfies the differential equation y'' - 2ay' + (a^2 + b^2)y = 0.": "concept",
+"The function y = e^x (a cos x + b sin x) satisfies the differential equation (d2y/dx2) – 2(dy/dx) + 2y = 0.": "cardface",
+"The function y = x sin 3x satisfies the second-order differential equation (d2y/dx2) + 9y – 6 cos 3x = 0.": "cardface",
+"The general solution of dx/dy + P1x = Q1 is x(e^∫P1dy) = ∫(Q1 e^∫P1dy) dy + C.": "cardface",
+"The general solution of the differential equation e^x dy + (y e^x + 2x) dx = 0 is y e^x + x^2 = C.": "cardface",
+"y = x sin x satisfies xy′ = y + x√(x2 – y2) for x ≠ 0 and |x| > |y|.": "fplot",
+"The implicit relation xy = log y + C satisfies the differential equation y′ = y2 / (1 – xy).": "cardface",
+"First-order first-degree differential equations are solved using: variable separable, homogeneous, and linear methods.": "cardface",
+"The order of the differential equation (d3y/dx3)2 + x(d2y/dx2)3 = 0 is 3.": "concept"
+}
+}

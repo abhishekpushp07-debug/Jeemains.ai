@@ -202,7 +202,7 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
 /** Phase 61: a stored figure (Figure Kit / Commons / AI) at its own aspect, with its credit; AI figures get the code-drawn labels. */
 function StoryFigure({ fig, title, width }: { fig: NonNullable<WitCard["figure"]>; title: string; width: number }) {
   const ar = fig.w && fig.h ? fig.h / fig.w : 0.75;
-  const credit = fig.kind === "kit" ? "" : fig.kind === "ai" ? "AI figure" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  const credit = fig.kind === "kit" ? "" : fig.kind === "ai" ? "Illustration: AI-generated for Wit Cards" : fig.kind === "owned" ? String(fig.credit ?? "") : [fig.source, fig.licence].filter(Boolean).join(" · ");
   return <View style={{ width, gap: 6 }}>
     {/* keyed by the figure itself: a new card never shows the previous card's figure while its own loads (no recycled view) */}
     <Image key={fig.url} recyclingKey={fig.url} source={{ uri: fig.url }} placeholder={null} style={{ width, height: Math.round(width * ar), borderRadius: 12 }} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />

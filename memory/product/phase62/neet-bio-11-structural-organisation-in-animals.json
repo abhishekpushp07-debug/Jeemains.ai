@@ -3679,10 +3679,34 @@
    "caption": "Scientific nomenclature of the common Indian frog"
   },
   "wc-bio11-soia-v3-005": {
-   "family": "flow",
-   "steps": [
-    "Poikilotherms: Cold-Blooded Nature of Frogs",
-    "Frogs are poikilotherms"
+   "family": "graph",
+   "x": {
+    "label": "Environmental Temp (°C)",
+    "min": 0,
+    "max": 40
+   },
+   "y": {
+    "label": "Body Temp (°C)",
+    "min": 0,
+    "max": 40
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Poikilotherm (Frog)"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 10,
+     "label": "Winter"
+    },
+    {
+     "x": 30,
+     "y": 30,
+     "label": "Summer"
+    }
    ]
   },
   "wc-bio11-soia-v3-006": {
@@ -3861,11 +3885,8 @@
    "family": "photo"
   },
   "wc-bio11-soia-v3-035": {
-   "family": "flow",
-   "steps": [
-    "Duodenum: The Primary Site of Chemical Digestion",
-    "Digestion is completed further down in the ileum"
-   ]
+   "family": "digestive",
+   "highlight": "duodenum"
   },
   "wc-bio11-soia-v3-036": {
    "family": "flow",
@@ -4141,11 +4162,10 @@
    ]
   },
   "wc-bio11-soia-v3-068": {
-   "family": "flow",
-   "steps": [
-    "The Cranium: Protective Brain Box",
-    "Its rigidity is essential for defense"
-   ]
+   "family": "brain",
+   "highlight": "medulla",
+   "note": "The Cranium: Protective Brain Box",
+   "seed": 37
   },
   "wc-bio11-soia-v3-069": {
    "family": "brain",
@@ -4241,6 +4261,454 @@
     "Insect Control"
    ],
    "caption": "Tadpole metamorphosis and ecological benefit"
+  },
+  "wc-bio11-soia-v3-108": {
+   "family": "pair",
+   "kind": "tension",
+   "a": "Muscle",
+   "b": "Bone",
+   "label_a": "T",
+   "label_b": "T",
+   "note": "Tendon attaches muscle to bone"
+  },
+  "wc-bio11-soia-v3-110": {
+   "family": "graph",
+   "x": {
+    "label": "Compression",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Force",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Pliable recovery"
+    }
+   ]
+  },
+  "wc-bio11-soia-v3-114": {
+   "family": "joints",
+   "highlight": "Cartilaginous"
+  },
+  "wc-bio11-soia-v3-124": {
+   "family": "musclehier",
+   "highlight": "fascicle"
+  },
+  "wc-bio11-soia-v3-125": {
+   "family": "musclehier",
+   "highlight": "myofibril",
+   "note": "Myofibrils: The Contractile Fibrils",
+   "seed": 60
+  },
+  "wc-bio11-soia-v3-126": {
+   "family": "sarcomere",
+   "L": 2.5,
+   "A": 1.6,
+   "H": 0.5,
+   "Lc": 2.0
+  },
+  "wc-bio11-soia-v3-128": {
+   "family": "musclehier",
+   "highlight": "fibre"
+  },
+  "wc-bio11-soia-v3-136": {
+   "family": "neuron",
+   "myelinated": true,
+   "highlight": "axon",
+   "note": "Neurons: The Excitable Units of Neural Tissue",
+   "seed": 23
+  },
+  "wc-bio11-soia-v3-157": {
+   "family": "graph",
+   "x": {
+    "label": "[O₂] (ext)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Diffusion Rate",
+    "min": 0,
+    "max": 0.1
+   },
+   "curves": [
+    {
+     "fn": "0.05/0.5 * x",
+     "label": "Rate ∝ ΔC"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.5,
+     "y": 0.05,
+     "label": "Pond 20°C"
+    }
+   ],
+   "shade": {
+    "fn": "0.05/0.5 * x",
+    "from": 0,
+    "to": 0.5,
+    "label": "40 cm² skin"
+   }
+  },
+  "wc-bio11-soia-v3-115": {
+   "family": "joints",
+   "highlight": "Synovial",
+   "note": "Articular Cartilage at Surfaces"
+  },
+  "wc-bio11-soia-v3-139": {
+   "family": "neuron",
+   "myelinated": false,
+   "highlight": "cell body",
+   "note": "Neuronal Excitation and Impulse Conduction",
+   "seed": 26
+  },
+  "wc-bio11-soia-v3-151": {
+   "family": "graph",
+   "x": {
+    "label": "Process",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Count",
+    "min": 0,
+    "max": 3000
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 2800,
+     "label": "Eggs Laid"
+    },
+    {
+     "x": 2,
+     "y": 1960,
+     "label": "Zygotes (70%)"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-soia-v3-005",
+   "wc-bio11-soia-v3-035",
+   "wc-bio11-soia-v3-068",
+   "wc-bio11-soia-v3-108",
+   "wc-bio11-soia-v3-110",
+   "wc-bio11-soia-v3-114",
+   "wc-bio11-soia-v3-124",
+   "wc-bio11-soia-v3-125",
+   "wc-bio11-soia-v3-126",
+   "wc-bio11-soia-v3-128",
+   "wc-bio11-soia-v3-136",
+   "wc-bio11-soia-v3-157",
+   "wc-bio11-soia-v3-115",
+   "wc-bio11-soia-v3-139",
+   "wc-bio11-soia-v3-151"
+  ],
+  "unresolved": {
+   "wc-bio11-soia-v3-001": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-002": [
+    "judge: Diagram shows heart chambers and circulation instead of the four primary tissue types of histology."
+   ],
+   "wc-bio11-soia-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-007": [
+    "figure shows 3 ('Patch 3') - not in the card's text"
+   ],
+   "wc-bio11-soia-v3-009": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-013": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-014": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-015": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-016": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-017": [
+    "judge: The diagram shows a human eye anatomy instead of a frog's nictitating membrane mechanism."
+   ],
+   "wc-bio11-soia-v3-019": [
+    "curve '-20*(x-0.5)**2 + 5' uses 20 - not in the card's text (plot the card's own equation)",
+    "curve '-20*(x-0.5)**2 + 5' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-soia-v3-020": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-023": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-025": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-026": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-027": [
+    "judge: The diagram details human digestive enzymes and starch digestion, unrelated to the frog's carnivorous alimentary canal c"
+   ],
+   "wc-bio11-soia-v3-028": [
+    "judge: Diagram shows human digestive system details instead of the frog's oesophagus transport function."
+   ],
+   "wc-bio11-soia-v3-029": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-030": [
+    "judge: Diagram shows general digestive system instead of the specific bile and gall bladder card content."
+   ],
+   "wc-bio11-soia-v3-031": [
+    "judge: Diagram shows general digestive system enzyme flow, not specifically the pancreas card details."
+   ],
+   "wc-bio11-soia-v3-033": [
+    "judge: Diagram shows general digestive tract, not specifically frog stomach digestion as required by card."
+   ],
+   "wc-bio11-soia-v3-036": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-039": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-042": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-043": [
+    "figure shows 100 ('Aestivation/Hibernation: 100% ') - not in the card's text"
+   ],
+   "wc-bio11-soia-v3-044": [
+    "curve '0.07*x' uses 0.07 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-soia-v3-045": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-047": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-048": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-050": [
+    "no spec"
+   ],
+   "wc-bio11-soia-v3-051": [
+    "judge: Diagram shows a generic animal cell instead of a frog erythrocyte with hemoglobin."
+   ],
+   "wc-bio11-soia-v3-052": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-053": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-054": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-055": [
+    "duplicate figure"
+   ],
+   "wc-bio11-soia-v3-056": [
+    "judge: Diagram shows human kidney anatomy instead of frog kidney anatomy, with incorrect labels."
+   ],
+   "wc-bio11-soia-v3-058": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-059": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-060": [
+    "duplicate figure"
+   ],
+   "wc-bio11-soia-v3-063": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-064": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-065": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-067": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-073": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-074": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-075": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-076": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-079": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-081": [
+    "judge: Diagram shows an ecological energy pyramid, completely unrelated to frog fecundity and egg production."
+   ],
+   "wc-bio11-soia-v3-082": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-083": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-084": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-085": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-086": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-088": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-089": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (124.423828125, 11.18, 355.576171875, 24.82)"
+   ],
+   "wc-bio11-soia-v3-091": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (119.416015625, 11.18, 360.583984375, 24.82)"
+   ],
+   "wc-bio11-soia-v3-092": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-093": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-094": [
+    "no spec"
+   ],
+   "wc-bio11-soia-v3-095": [
+    "judge: Diagram includes mouth and duodenum which are outside the card's specific focus on stomach and intestine."
+   ],
+   "wc-bio11-soia-v3-096": [
+    "judge: Diagram shows a neuron instead of ciliated epithelium."
+   ],
+   "wc-bio11-soia-v3-098": [
+    "judge: Diagram shows general digestive tract enzymes instead of unicellular goblet cells and mucin secretion."
+   ],
+   "wc-bio11-soia-v3-099": [
+    "judge: Diagram shows digestive tract flowchart instead of multicellular gland structure and secretory units."
+   ],
+   "wc-bio11-soia-v3-100": [
+    "judge: Diagram shows a generic animal cell instead of compound epithelium tissue distribution."
+   ],
+   "wc-bio11-soia-v3-101": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-102": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-103": [
+    "judge: Diagram shows a chemical synapse instead of gap junctions."
+   ],
+   "wc-bio11-soia-v3-104": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-105": [
+    "judge: Diagram shows protein structure levels instead of collagen and elastin fibers."
+   ],
+   "wc-bio11-soia-v3-106": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-107": [
+    "judge: Diagram shows a generic animal cell instead of areolar tissue fibres and cells."
+   ],
+   "wc-bio11-soia-v3-111": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-112": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-113": [
+    "curve '10-exp(5-x)' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10-exp(5-x)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-soia-v3-116": [
+    "curve '1500*x' uses 1500 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-soia-v3-119": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-120": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-122": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-123": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-129": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-130": [
+    "judge: Diagram shows a generic animal cell instead of an adipocyte with a large fat globule."
+   ],
+   "wc-bio11-soia-v3-132": [
+    "judge: Diagram includes skeletal and visceral muscle types not focused on by this specific card."
+   ],
+   "wc-bio11-soia-v3-133": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-134": [
+    "judge: Diagram compares all muscle types instead of zooming into intercalated discs as specified by the card."
+   ],
+   "wc-bio11-soia-v3-137": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-138": [
+    "judge: Diagram shows an action potential instead of neuroglia tissue volume dominance."
+   ],
+   "wc-bio11-soia-v3-142": [
+    "no spec"
+   ],
+   "wc-bio11-soia-v3-143": [
+    "judge: Diagram shows joint types instead of the card's topic on ligaments and dense regular connective tissue."
+   ],
+   "wc-bio11-soia-v3-145": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-148": [
+    "point (0.2, 40) is not on its curve",
+    "point (1.8, 20) is not on its curve"
+   ],
+   "wc-bio11-soia-v3-149": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-150": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-152": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-154": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-155": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-159": [
+    "text family again"
+   ],
+   "wc-bio11-soia-v3-161": [
+    "judge: Diagram shows digestive physiology and enzymes instead of internal morphology/anatomy of organs."
+   ]
+  },
+  "stopped": null
  }
 }

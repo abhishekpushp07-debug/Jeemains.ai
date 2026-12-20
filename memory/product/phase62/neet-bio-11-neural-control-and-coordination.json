@@ -3911,11 +3911,11 @@
    "k": 2
   },
   "wc-bio11-ncac-v3-029": {
-   "family": "flow",
-   "steps": [
-    "Ion Channels and Selective",
-    "Neural membranes contain specific ion"
-   ]
+   "family": "restmem",
+   "na": 3,
+   "k": 2,
+   "note": "Ion Channels and Selective Permeability",
+   "seed": 42
   },
   "wc-bio11-ncac-v3-030": {
    "family": "flow",
@@ -3952,7 +3952,8 @@
    "family": "restmem",
    "na": 3,
    "k": 2,
-   "caption": "Ionic Gradients Maintained by Na-K Pump"
+   "note": "Maintenance of Gradients by the Na-K Pump",
+   "seed": 24
   },
   "wc-bio11-ncac-v3-036": {
    "family": "restmem",
@@ -3968,31 +3969,35 @@
    "caption": "Electrical potential difference across resting membrane"
   },
   "wc-bio11-ncac-v3-038": {
-   "family": "restmem",
-   "na": 3,
-   "k": 2,
-   "caption": "Potential Difference: Positive Out, Negative In"
-  },
-  "wc-bio11-ncac-v3-039": {
-   "family": "flow",
-   "steps": [
-    "The Reversal of Membrane Polarity",
-    "Δ V = Vpeak - Vrest"
-   ]
-  },
-  "wc-bio11-ncac-v3-040": {
-   "family": "flow",
-   "steps": [
-    "Action Potential: The Nerve Impulse",
-    "AP = Vpeak - Vrest"
-   ]
-  },
-  "wc-bio11-ncac-v3-041": {
    "family": "actionpot",
    "rest": -70,
    "threshold": -55,
    "peak": 30,
-   "caption": "Stimulus at Site A: Na+ permeability increase"
+   "highlight": "depolarization",
+   "note": "Generation of Nerve Impulse: Initial",
+   "seed": 84
+  },
+  "wc-bio11-ncac-v3-039": {
+   "family": "actionpot",
+   "rest": -70,
+   "peak": 30,
+   "highlight": "peak",
+   "note": "Depolarisation: The Reversal of Membrane",
+   "seed": 29
+  },
+  "wc-bio11-ncac-v3-040": {
+   "family": "actionpot",
+   "rest": -70,
+   "peak": 30,
+   "highlight": "action potential",
+   "note": "Action Potential: The Nerve Impulse",
+   "seed": 71
+  },
+  "wc-bio11-ncac-v3-041": {
+   "family": "restmem",
+   "na": 0,
+   "k": 0,
+   "caption": "Site B: Resting (-70mV)"
   },
   "wc-bio11-ncac-v3-042": {
    "family": "actionpot",
@@ -4033,18 +4038,20 @@
    ]
   },
   "wc-bio11-ncac-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Na⁺ Influx followed by K⁺ Efflux",
-    "Check: Peak gK is after peak gNa"
-   ]
+   "family": "actionpot",
+   "rest": -70,
+   "peak": 30,
+   "highlight": "repolarization",
+   "note": "Sequential Permeability: Na⁺ Influx followed",
+   "seed": 65
   },
   "wc-bio11-ncac-v3-047": {
    "family": "actionpot",
    "rest": -70,
    "threshold": -55,
    "peak": 30,
-   "caption": "Repolarization: K+ diffusion to restore potential"
+   "note": "Repolarization: K⁺ Diffusion Restores Resting",
+   "seed": 81
   },
   "wc-bio11-ncac-v3-048": {
    "family": "actionpot",
@@ -4127,19 +4134,8 @@
    "caption": "Cerebrum: Center for processing speech and memory"
   },
   "wc-bio11-ncac-v3-065": {
-   "family": "tree",
-   "root": "Human Brain",
-   "children": [
-    {
-     "label": "Forebrain"
-    },
-    {
-     "label": "Midbrain"
-    },
-    {
-     "label": "Hindbrain"
-    }
-   ]
+   "family": "brain",
+   "highlight": "forebrain"
   },
   "wc-bio11-ncac-v3-066": {
    "family": "tree",
@@ -4264,5 +4260,80 @@
    "highlight": "medulla",
    "caption": "Brain Stem: Midbrain, Pons, and Medulla"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-ncac-v3-029",
+   "wc-bio11-ncac-v3-035",
+   "wc-bio11-ncac-v3-038",
+   "wc-bio11-ncac-v3-039",
+   "wc-bio11-ncac-v3-040",
+   "wc-bio11-ncac-v3-041",
+   "wc-bio11-ncac-v3-046",
+   "wc-bio11-ncac-v3-065",
+   "wc-bio11-ncac-v3-047"
+  ],
+  "unresolved": {
+   "wc-bio11-ncac-v3-002": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-003": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-006": [
+    "judge: The diagram illustrates a reflex arc instead of focusing on the PNS neural network pathway."
+   ],
+   "wc-bio11-ncac-v3-011": [
+    "curve '60+(120/(1+exp(-5*(x-1.5))))' uses 60 - not in the card's text (plot the card's own equation)",
+    "curve '60+(120/(1+exp(-5*(x-1.5))))' uses 120 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-ncac-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-013": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-022": [
+    "judge: Diagram incorrectly shows dendrites on the cell body, contradicting the unipolar 1 axon, 0 dendrites card."
+   ],
+   "wc-bio11-ncac-v3-030": [
+    "judge: Diagram shows active Na+/K+ pump stoichiometry instead of passive K+ leak permeability as specified."
+   ],
+   "wc-bio11-ncac-v3-031": [
+    "judge: Diagram incorrectly focuses on Na/K pump instead of impermeable intracellular negative proteins."
+   ],
+   "wc-bio11-ncac-v3-042": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-044": [
+    "curve 'exp(-((x-3)/0.5)**2)' uses 3 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-ncac-v3-045": [
+    "curve 'exp(-((x-0.5)/0.2)**2)' uses 0.5 - not in the card's text (plot the card's own equation)",
+    "curve 'exp(-((x-0.5)/0.2)**2)' uses 0.2 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-ncac-v3-048": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ncac-v3-053": [
+    "text family again"
+   ],
+   "wc-bio11-ncac-v3-054": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ncac-v3-066": [
+    "duplicate figure"
+   ],
+   "wc-bio11-ncac-v3-071": [
+    "judge: Diagram shows general brain anatomy, failing to depict the specific association areas concept."
+   ],
+   "wc-bio11-ncac-v3-072": [
+    "judge: Diagram shows brain anatomy instead of association area functions, memory, and intersensory association."
+   ],
+   "wc-bio11-ncac-pyq-001": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

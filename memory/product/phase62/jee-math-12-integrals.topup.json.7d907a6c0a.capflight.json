@@ -1,0 +1,109 @@
+{
+"specs": {
+"Special form: ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C": {
+"family": "fplot",
+"f": [
+"exp(x)*sin(x)",
+"exp(x)*(sin(x)+cos(x))"
+],
+"x": [
+0,
+2
+],
+"caption": "Functions e^x sin(x) and its derivative e^x(sin x + cos x)"
+},
+"Ex 7.9 Q3: Evaluate ∫₀¹ sin⁻¹(2x / (1 + x²)) dx using substitution x = tan θ": {
+"family": "invtrig",
+"fn": "atan",
+"x": 1.0,
+"caption": "Substitution theta = tan^-1(x) evaluated at x = 1"
+},
+"Ex 7.8 Q21: The definite integral ∫₁^{√3} 1/(1+x²) dx equals π/12": {
+"family": "area",
+"f": "1/(1+x**2)",
+"g": "0",
+"a": 1.0,
+"b": 1.732,
+"caption": "Area under 1/(1+x^2) from 1 to sqrt(3)"
+},
+"Ex 7.8 Q22: The definite integral ∫₀^{2/3} 1/(4+9x²) dx equals π/24": {
+"family": "area",
+"f": "1/(4+9*x**2)",
+"g": "0",
+"a": 0,
+"b": 0.667,
+"caption": "Area under 1/(4+9x^2) from 0 to 2/3"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 25,
+"template_coverage_after": 0.16
+},
+"why": {},
+"figplan": {
+"Example 35: The integral of (cos 6x) / √(1+sin 6x) dx is (1/3)√(1+sin 6x) + C": "fplot",
+"Example 36: Evaluate ∫ (x⁴ - x)^(1/4) / x⁵ dx as (4/15)(1 - x⁻³)^(5/4) + C": "concept",
+"Example 38: Evaluate ∫ [log(log x) + (log x)⁻²] dx as x log(log x) - x/(log x) + C": "fplot",
+"Split f(x) = |x sin πx|: f(x) equals -x sin πx for 1 ≤ x ≤ 3/2": "concept",
+"Miscellaneous Exercise 34: Use odd function property to prove ∫_{-1}¹ x¹⁷ cos⁴ x dx = 0": "concept",
+"Miscellaneous Exercise 35: Use Reduction or Substitution to prove ∫₀^{π/2} sin³ x dx = 2/3": "area",
+"Miscellaneous Exercise 37: Use integration by parts to prove ∫₀¹ sin⁻¹ x dx = π/2 - 1": "area",
+"Exercise 40: If f(a+b-x) = f(x), then ∫ₐᵇ xf(x) dx = [(a+b)/2] ∫ₐᵇ f(x) dx": "concept",
+"The integral ∫ dx equals x + C": "concept",
+"The integral ∫ e^x dx equals e^x + C": "fplot",
+"The integral ∫ a^x dx equals (a^x)/(log a) + C": "fplot",
+"The integral ∫ 1/x dx equals log |x| + C": "fplot",
+"Rational decomposition 1: (px + q) / ((x - a)(x - b)) = A / (x - a) + B / (x - b)": "concept",
+"Rational decomposition 2 (Repeated): (px + q) / (x - a)² = A / (x - a) + B / (x - a)²": "concept",
+"Rational decomposition 3: (px² + qx + r) / ((x-a)(x-b)(x-c)) = sum of three simple fractions": "concept",
+"Rational decomposition 4: (px² + qx + r) / ((x-a)²(x-b)) = A/(x-a) + B/(x-a)² + C/(x-b)": "concept",
+"Standard form: ∫ dx / (x² - a²) = (1/2a) log |(x - a) / (x + a)| + C": "fplot",
+"Inverse trig form: ∫ dx / √(a² - x²) = sin⁻¹(x/a) + C": "invtrig",
+"Special form: ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C": "fplot",
+"Irrational form 1: ∫ √(x² - a²) dx = (x/2)√(x²-a²) - (a²/2) log |x+√(x²-a²)| + C": "concept",
+"Irrational form 2: ∫ √(x² + a²) dx = (x/2)√(x²+a²) + (a²/2) log |x+√(x²+a²)| + C": "fplot",
+"Irrational form 3: ∫ √(a² - x²) dx = (x/2)√(a²-x²) + (a²/2) sin⁻¹(x/a) + C": "area",
+"Complete the square: ax² + bx + c = a[(x + b/2a)² + (c/a - b²/4a²)]": "concept",
+"Ex 7.9 Q3: Evaluate ∫₀¹ sin⁻¹(2x / (1 + x²)) dx using substitution x = tan θ": "invtrig",
+"Ex 7.9 Q4: For ∫ x√(x + 2) dx, use substitution x + 2 = t²": "concept",
+"Ex 7.9 Q6: Evaluate ∫₀² 1 / (x + 4 - x²) dx by completing the square": "fplot",
+"Ex 7.9 Q7: Evaluate ∫_{-1}¹ 1 / (x² + 2x + 5) dx using the arctangent form": "concept",
+"Ex 7.8 Q21: The definite integral ∫₁^{√3} 1/(1+x²) dx equals π/12": "area",
+"Ex 7.8 Q22: The definite integral ∫₀^{2/3} 1/(4+9x²) dx equals π/24": "area",
+"Standard Result: ∫ e^x sin x dx = (e^x / 2) (sin x - cos x) + C": "fplot",
+"Ex 23: Evaluate ∫ x² e^(x³) dx by substitution t = x³": "concept",
+"Ex 24: Use property ∫ e^x[f(x)+f'(x)] for ∫ e^x sec x (1 + tan x) dx": "fplot",
+"Formula: ∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) log |x + √(x² - a²)| + C": "fplot",
+"Formula: ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) log |x + √(x² + a²)| + C": "fplot",
+"Technique: Integral of √(a²-x²) is derived using trigonometric substitution x = a sin θ": "concept",
+"Example 23 Step: Rewrite quadratic x² + 2x + 5 as (x + 1)² + 4": "concept",
+"Intermediate step: ∫ √(y² + 2²) dy = (y/2)√(y²+4) + 2 log|y + √(y²+4)| + C": "concept",
+"Ex 23 Final: ∫ √(x²+2x+5) dx = (1/2)(x+1)√(x²+2x+5) + 2 log|x+1 + √(x²+2x+5)| + C": "concept",
+"Example 24 Step: Rewrite 3 - 2x - x² as 4 - (x + 1)²": "concept",
+"Intermediate step: ∫ √(4 - y²) dy = (y/2)√(4 - y²) + 2 sin⁻¹(y/2) + C": "area",
+"Ex 24 Final: ∫ √(3-2x-x²) dx = (1/2)(x+1)√(3-2x-x²) + 2 sin⁻¹((x+1)/2) + C": "area",
+"Exercise 1: Integrate the function √(4 - x²)": "concept",
+"Exercise 2: Integrate the function √(1 - 4x²)": "area",
+"Exercise 3: Integrate the function √(x² + 4x + 6)": "fplot",
+"Exercise 4: Integrate the function √(x² + 4x + 1)": "fplot",
+"Exercise 5: Integrate the function √(1 - 4x - x²)": "area",
+"Exercise 6: Integrate the function √(x² + 4x - 5)": "fplot",
+"Exercise 7: Integrate the function √(1 + 3x - x²)": "area",
+"Exercise 8: Integrate the function √(x² + 3x)": "fplot",
+"Exercise 9: Integrate the function √(1 + x²/9)": "fplot",
+"Ex 10: ∫ √(1 + x²) dx = (x/2)√(1+x²) + (1/2)log|x + √(1+x²)| + C": "fplot",
+"Ex 11: ∫ √(x² - 8x + 7) dx = (1/2)(x-4)√(x²-8x+7) - (9/2)log|x-4 + √(x²-8x+7)| + C": "fplot",
+"Notation: Symbol '≡' denotes an identity true for all permissible x values": "concept",
+"Notation: Symbol '=' denotes an equation true only for specific x values": "concept",
+"Exercise 11: Decompose 5x / [(x + 1)(x² – 4)] into partial fractions": "concept",
+"Exercise 12: Perform long division first for (x³ + x + 1) / (x² – 1)": "concept",
+"Exercise 13: Decompose 2 / [(1 – x)(1 + x²)] into A/(1-x) + (Bx+C)/(1+x²)": "concept",
+"Exercise 14: Use repeated linear factor form for (3x – 1) / (x – 2)²": "concept",
+"Exercise 15: Factorize x⁴ - 1 into (x-1)(x+1)(x²+1) for partial fractions": "concept",
+"Exercise 20: Integrate 1 / [x(x⁴ – 1)] by substituting t = x⁴": "concept"
+}
+}

@@ -1,0 +1,113 @@
+{
+"specs": {
+"Property P6: If f(2a-x) = f(x), then ∫₀²ᵃ f(x)dx = 2 ∫₀ᵃ f(x)dx.": {
+"family": "fplot",
+"f": "sin(x)",
+"x": [
+0,
+3.14159
+],
+"caption": "Symmetry of sin(x) on [0, pi] for property P6"
+},
+"Example 28: The function f(x) = x³ - x is non-negative on intervals [-1, 0] and [1, 2].": {
+"family": "fplot",
+"f": "x**3 - x",
+"x": [
+-1.5,
+2.5
+],
+"caption": "Graph of f(x) = x³ - x on [-1.5, 2.5]"
+},
+"Example 42: The standard integral ∫₀ᶿ (x dx) / (a² cos² x + b² sin² x) equals π² / (2ab).": {
+"family": "area",
+"f": "x / (1*cos(x)**2 + 4*sin(x)**2)",
+"g": "0",
+"a": 0,
+"b": 3.14159,
+"caption": "Integral of x / (a² cos² x + b² sin² x) from 0 to pi"
+},
+"The integral ∫ dx / √(1 - x²) represents the arcsine function sin⁻¹ x + C.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.5,
+"caption": "The arcsine function y = sin⁻¹ x"
+},
+"Alternatively, ∫ dx / √(1 - x²) can be expressed as -cos⁻¹ x + C.": {
+"family": "invtrig",
+"fn": "acos",
+"x": 0.5,
+"caption": "The arccosine function y = cos⁻¹ x"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 5,
+"judged_ok": 5,
+"ideas": 29,
+"template_coverage_after": 0.172
+},
+"why": {},
+"figplan": {
+"Property P1: The integral of any function over a single point is zero, ∫ₐᵃ f(x) dx = 0.": "area",
+"Property P2: Definite integrals are additive over adjacent intervals: ∫ₐᵇ f(x)dx = ∫ₐᶜ f(x)dx + ∫꜀ᵇ f(x)dx.": "area",
+"Property P5: Split ∫₀²ᵃ f(x)dx into ∫₀ᵃ f(x)dx + ∫₀ᵃ f(2a-x)dx to analyze symmetry about x=a.": "concept",
+"Property P6: If f(2a-x) = f(x), then ∫₀²ᵃ f(x)dx = 2 ∫₀ᵃ f(x)dx.": "fplot",
+"Property P6: If f(2a-x) = -f(x), the integral ∫₀²ᵃ f(x)dx equals zero.": "fplot",
+"Property P7(ii): The integral of an odd function from -a to a is always zero.": "concept",
+"An odd function satisfies f(-x) = -f(x), resulting in anti-symmetric areas about the y-axis.": "concept",
+"Proof of P0: Substitution x = t shows the integration variable is just a dummy variable.": "concept",
+"Proof of P3: Substitution t = a + b - x (with dt = -dx) swaps the limits.": "concept",
+"In the P3 proof substitution t = a + b - x, x=a implies t=b; x=b implies t=a.": "concept",
+"Proof of P4: The King's Property uses substitution t = a - x to transform the integrand.": "concept",
+"Example 28: The function f(x) = x³ - x is non-negative on intervals [-1, 0] and [1, 2].": "fplot",
+"Example 28: The function f(x) = x³ - x is non-positive on the interval [0, 1].": "fplot",
+"Example 30: Using P4 and substitution, ∫₀ᶿ (x sin x)/(1 + cos²x) dx evaluates to π²/4.": "concept",
+"Example 31: f(x) = sin⁵ x cos⁴ x is an odd function; its integral over [-1, 1] is 0.": "concept",
+"Indefinite integrals represent a family of antiderivatives, expressed as ∫ f(x) dx = F(x) + C.": "concept",
+"Indefinite Integral Property 1: The integral of a sum equals the sum of the integrals.": "concept",
+"Indefinite Integral Property 2: A scalar constant k can be pulled outside the integral sign.": "concept",
+"If f(x) = f(a-x) and g(x)+g(a-x) = 4, then ∫₀ᵃ f(x)g(x) dx = 2 ∫₀ᵃ f(x) dx.": "concept",
+"The integral ∫_{-π/2}^{π/2} (x³ + x cos x + tan⁵ x + 1) dx simplifies to ∫_{-π/2}^{π/2} 1 dx = π.": "concept",
+"The integral ∫₀^{π/2} log[(4 + 3 sin x) / (4 + 3 cos x)] dx equals 0 by P4 symmetry.": "concept",
+"Example 35: ∫ (cos 6x) / √(1 + sin 6x) dx = (1/3)√(1 + sin 6x) + C.": "concept",
+"Example 36: To evaluate ∫ (x⁴ - x)¹/⁴ / x⁵ dx, use the substitution 1 - x⁻³ = t.": "concept",
+"Example 36: The resulting value of the integral is (4/15)(1 - x⁻³)⁵/⁴ + C.": "concept",
+"Example 38: The integral ∫ [log(log x) + (log x)⁻²] dx equals x log(log x) - x/(log x) + C.": "concept",
+"Example 39: ∫ (√cot x + √tan x) dx = √2 tan⁻¹[(tan x - 1) / (√2 tan x)] + C.": "concept",
+"Example 40: Substitution cos²(2x) = t is used to integrate (sin 2x cos 2x) / √(9 - cos⁴ 2x).": "concept",
+"Example 41: f(x) = |x sin πx| simplifies to x sin πx for x in [-1, 1].": "fplot",
+"Example 41: f(x) = |x sin πx| equals -x sin πx for x in [1, 3/2].": "fplot",
+"Example 41 value: The integral of |x sin πx| from -1 to 3/2 is 3/π + 1/π².": "area",
+"Example 42: The standard integral ∫₀ᶿ (x dx) / (a² cos² x + b² sin² x) equals π² / (2ab).": "area",
+"Misc Ex 3: Integrate 1 / [x √(ax - x²)] by using the substitution x = a/t.": "concept",
+"Misc Ex 5: For 1 / [x^(1/2) + x^(1/3)], substitution x = t⁶ removes fractional powers.": "concept",
+"Misc Exercise 33: Integrating x eˣ from 0 to 1 via Parts yields the value 1.": "concept",
+"Misc Exercise 34: The integral ∫_{-1}¹ x¹⁷ cos⁴ x dx is zero because the integrand is odd.": "concept",
+"Misc Exercise 35: The integral of sin³ x from 0 to π/2 evaluates to 2/3.": "trigplot",
+"Misc Exercise 37: Integrating sin⁻¹ x from 0 to 1 by parts results in π/2 - 1.": "invtrig",
+"Property: If f(a+b-x) = f(x), then ∫ₐᵇ x f(x) dx = [(a+b)/2] ∫ₐᵇ f(x) dx.": "concept",
+"The Power Rule: ∫ xⁿ dx = (xⁿ⁺¹)/(n+1) + C, for any n ≠ -1.": "graph",
+"The basic integral ∫ dx (integral of 1) equals x + C.": "concept",
+"Trigonometric integral: ∫ sec² x dx = tan x + C.": "trigplot",
+"The integral ∫ dx / √(1 - x²) represents the arcsine function sin⁻¹ x + C.": "invtrig",
+"Alternatively, ∫ dx / √(1 - x²) can be expressed as -cos⁻¹ x + C.": "invtrig",
+"The integral ∫ dx / (1 + x²) equals -cot⁻¹ x + C.": "concept",
+"Exponential Integral: The function eˣ is its own integral, ∫ eˣ dx = eˣ + C.": "graph",
+"For base a > 0, the integral ∫ aˣ dx = (aˣ)/(log a) + C.": "concept",
+"Logarithmic Integral: ∫ (1/x) dx = log |x| + C.": "graph",
+"Partial Fractions: (px + q) / ((x - a)(x - b)) = A / (x - a) + B / (x - b).": "concept",
+"Partial Fractions (Repeated): (px + q) / (x - a)² = A / (x - a) + B / (x - a)².": "concept",
+"Partial Fractions: (px² + qx + r) / ((x-a)(x-b)(x-c)) = A/(x-a) + B/(x-b) + C/(x-c).": "concept",
+"Partial Fractions: (px² + qx + r) / ((x-a)²(x-b)) = A/(x-a) + B/(x-a)² + C/(x-b).": "concept",
+"Partial Fractions (Quadratic): (px² + qx + r) / ((x-a)(x²+bx+c)) = A/(x-a) + (Bx+C)/(x²+bx+c).": "concept",
+"Formula: ∫ dx / (x² - a²) = (1/2a) log |(x - a) / (x + a)| + C.": "concept",
+"Formula: ∫ dx / (a² - x²) = (1/2a) log |(a + x) / (a - x)| + C.": "concept",
+"Formula: ∫ dx / √(x² - a²) = log |x + √(x² - a²)| + C.": "concept",
+"Formula: ∫ dx / √(a² - x²) = sin⁻¹(x/a) + C.": "concept",
+"Integration Trick: ∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C.": "concept",
+"Formula: ∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) log |x + √(x² - a²)| + C.": "concept",
+"Formula: ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) log |x + √(x² + a²)| + C.": "concept",
+"Formula: ∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a) + C.": "area"
+}
+}

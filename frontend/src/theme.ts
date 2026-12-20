@@ -201,10 +201,10 @@ const light: typeof dark = {
   rimLo: "rgba(255,255,255,0.30)",
   innerShade: "rgba(108,118,160,0.16)",
   dropShadow: "rgba(70,78,120,0.20)",
-  orbA: "#C6B6FF",
-  orbB: "#B3D2FF",
-  orbC: "#FFD2BE",
-  orbOpacity: 0.75,
+  orbA: "#C9A8FF",
+  orbB: "#8FE3F5",
+  orbC: "#FFB3D9",
+  orbOpacity: 0.9,
   storyRing: ["#7F95F0", "#B8A2F2", "#FFB0C8", "#FFC6A4"],
   blush: "#FFB3CA",
   blushFill: 0.16,
@@ -312,7 +312,7 @@ export const navy: Palette = {
   innerLight: "rgba(210,220,255,0.09)", shadow: "rgba(4,6,22,0.5)", lensTop: "rgba(40,46,84,0.96)", lensBottom: "rgba(34,39,69,0.92)", lensRim: "rgba(84,92,140,0.9)",
   track: "rgba(200,210,255,0.06)", hairline: "rgba(56,60,93,0.95)", barFill: "rgba(20,23,56,0.66)", barFillStill: "rgba(22,25,60,0.96)", keyFill: "#222745",
   glassGloss: "rgba(220,228,255,0.06)", rimHi: "rgba(200,210,255,0.42)", rimLo: "rgba(42,46,82,0.6)", innerShade: "rgba(4,6,24,0.32)", dropShadow: "rgba(3,5,20,0.55)",
-  orbA: "#4C50C8", orbB: "#1E6C8A", orbC: "#2D4E9E", orbOpacity: 0.2, storyRing: ["#A9BCFF", "#8C72E0", "#5CB8D0"],
+  orbA: "#8E5CFF", orbB: "#1FC8E8", orbC: "#E2449E", orbOpacity: 0.56, // Phase 63a-WOW: the aurora behind the glass storyRing: ["#A9BCFF", "#8C72E0", "#5CB8D0"],
   blush: "#7DB4E0", blushFill: 0.08, blushRim: 0.32, orbCore: "#C9D5FF", orbEdge: "#262B55", objectLine: "rgba(235,238,255,0.55)",
   ring: ["#5CB8D0", "#B4BE84"], peek: "#222745",
   // Jewels: no red in navy. Ruby (errors, losses, streaks, third place) becomes a warm amber; gold is the reference's dot.
@@ -384,7 +384,7 @@ type Tri = readonly [string, string, string];
 export type WaterInk = { on: string; soft: string; faint: string; track: string };
 export const water = {
   sheet: {
-    light: { JEE: ["rgba(14,104,118,0.96)", "rgba(22,88,134,0.96)", "rgba(28,70,136,0.96)"], NEET: ["rgba(255,221,234,0.97)", "rgba(245,236,244,0.97)", "rgba(203,240,234,0.97)"] },
+    light: { JEE: ["rgba(14,104,118,0.9)", "rgba(22,88,134,0.88)", "rgba(28,70,136,0.9)"], NEET: ["rgba(255,221,234,0.97)", "rgba(245,236,244,0.97)", "rgba(203,240,234,0.97)"] },
     dark: { JEE: ["rgba(58,160,184,0.30)", "rgba(48,118,176,0.26)", "rgba(40,84,160,0.24)"], NEET: ["rgba(240,150,190,0.28)", "rgba(150,140,200,0.20)", "rgba(66,186,176,0.28)"] },
   } as Record<"light" | "dark", Record<"JEE" | "NEET", Tri>>,
   rim: { light: { JEE: "rgba(200,245,250,0.85)", NEET: "rgba(255,255,255,0.95)" }, dark: { JEE: "rgba(150,225,240,0.42)", NEET: "rgba(245,190,220,0.42)" } },
@@ -449,3 +449,45 @@ export const lab = {
   tileShadow: { light: "0 6px 22px rgba(2,10,30,0.28)", dark: "0 6px 22px rgba(0,0,0,0.3)" },
   tileSheen: { light: "rgba(255,255,255,1)", dark: "rgba(235,242,255,0.3)" },
 } as const;
+
+// ---------- Phase 63a: Liquid Glass ("water droplet") tokens ----------
+// One material for every navigation surface and control (src/glass/liquid). Per palette: the fill over real blur
+// (`tint`), a denser fill over bright / busy content (`tintBusy`, REQ-6313), the no-blur fallback (`fallback`, still
+// translucent, REQ-6304) and the Reduce Transparency surface (`solid`, REQ-6305); the specular top-edge line, the top
+// sheen, the bottom caustic, the 1 px light inner rim and the darker outer hairline; the lens and the press glow.
+export type LiquidTokens = {
+  tint: string; tintBusy: string; fallback: string; solid: string; nativeTint: string; scheme: "light" | "dark";
+  spec: string; sheen: string; caustic: string; rimIn: string; rimOut: string; shadow: string; shadowBusy: string;
+  lensTop: string; lensBottom: string; lensRim: string; lensSpec: string; lensInk: string; lensGlow: string; lensShadow: string;
+  glow: string; track: string; trackRim: string; knob: string;
+};
+const liquidLight: LiquidTokens = {
+  tint: "rgba(255,255,255,0.26)", tintBusy: "rgba(255,255,255,0.4)", fallback: "rgba(250,251,255,0.82)", solid: "#F4F6FB", nativeTint: "rgba(255,255,255,0.18)", scheme: "light",
+  spec: "rgba(255,255,255,1)", sheen: "rgba(255,255,255,0.62)", caustic: "rgba(255,255,255,0.55)", rimIn: "rgba(255,255,255,0.9)", rimOut: "rgba(28,44,96,0.14)",
+  shadow: "0 10px 30px -8px rgba(26,40,90,0.24), 0 2px 6px rgba(26,40,90,0.08)", shadowBusy: "0 12px 34px -8px rgba(26,40,90,0.32), 0 2px 8px rgba(26,40,90,0.12)",
+  lensTop: "rgba(255,255,255,0.92)", lensBottom: "rgba(225,234,255,0.7)", lensRim: "rgba(255,255,255,1)", lensSpec: "rgba(255,255,255,1)", lensInk: "#1B2F8F", lensGlow: "transparent",
+  lensShadow: "0 4px 12px -2px rgba(26,40,90,0.26), 0 0 0 0.5px rgba(28,44,96,0.16)",
+  glow: "rgba(255,255,255,0.75)", track: "rgba(30,48,110,0.06)", trackRim: "rgba(28,44,96,0.12)", knob: "rgba(255,255,255,1)",
+};
+const liquidNavy: LiquidTokens = {
+  tint: "rgba(22,26,64,0.24)", tintBusy: "rgba(18,22,56,0.36)", fallback: "rgba(24,28,68,0.9)", solid: "#1A2052", nativeTint: "rgba(20,26,70,0.3)", scheme: "dark",
+  spec: "rgba(245,248,255,0.95)", sheen: "rgba(210,220,255,0.2)", caustic: "rgba(169,188,255,0.3)", rimIn: "rgba(215,225,255,0.36)", rimOut: "rgba(2,4,20,0.55)",
+  shadow: "0 12px 32px -6px rgba(3,5,20,0.6), 0 2px 6px rgba(3,5,20,0.35)", shadowBusy: "0 14px 36px -6px rgba(3,5,20,0.7), 0 2px 8px rgba(3,5,20,0.45)",
+  lensTop: "rgba(150,165,235,0.5)", lensBottom: "rgba(60,70,140,0.42)", lensRim: "rgba(190,204,255,0.42)", lensSpec: "rgba(240,244,255,0.9)", lensInk: "#FFFFFF", lensGlow: "rgba(200,214,255,0.55)",
+  lensShadow: "0 4px 14px -2px rgba(2,4,20,0.6), 0 0 0 0.5px rgba(2,4,20,0.5)",
+  glow: "rgba(200,214,255,0.32)", track: "rgba(200,210,255,0.07)", trackRim: "rgba(190,200,255,0.16)", knob: "rgba(238,242,255,1)",
+};
+const liquidDark: LiquidTokens = {
+  ...liquidNavy,
+  tint: "rgba(24,26,32,0.44)", tintBusy: "rgba(18,20,26,0.58)", fallback: "rgba(28,30,37,0.9)", solid: "#1C1E25", nativeTint: "rgba(20,22,28,0.3)",
+  sheen: "rgba(255,255,255,0.11)", caustic: "rgba(255,255,255,0.16)", rimIn: "rgba(255,255,255,0.16)", rimOut: "rgba(0,0,0,0.55)",
+  lensTop: "rgba(78,82,94,0.9)", lensBottom: "rgba(46,49,58,0.9)", lensRim: "rgba(255,255,255,0.3)", lensGlow: "rgba(255,255,255,0.45)",
+  glow: "rgba(255,255,255,0.26)", track: "rgba(255,255,255,0.07)", trackRim: "rgba(255,255,255,0.14)",
+};
+export const liquid: Record<string, LiquidTokens> = { light: liquidLight, navy: liquidNavy, dark: liquidDark };
+/** The Liquid Glass tokens of a palette (by its `name`). */
+export const liquidOf = (p: { name: string }) => liquid[p.name] ?? liquidNavy;
+/** One radius family: controls are capsules (pill), bars 32, sheets 28, cards radius.xl. */
+export const liquidRadius = { bar: 32, sheet: 28, control: 999, chip: 18 } as const;
+/** Blur per surface: native (expo-blur intensity, 1–100) and web (CSS px, with saturate). */
+export const liquidBlur = { bar: 42, sheet: 46, control: 28, web: { bar: 20, sheet: 24, control: 12 }, saturate: 1.8, androidReduction: 3.2 } as const;

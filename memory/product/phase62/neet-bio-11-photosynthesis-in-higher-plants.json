@@ -3256,10 +3256,22 @@
    ]
   },
   "wc-bio11-pihp-v3-007": {
-   "family": "flow",
-   "steps": [
-    "Ingenhousz : Green Part Oxygen",
-    "Check: Oxygen release is light-dependent"
+   "family": "graph",
+   "x": {
+    "label": "Light Intensity",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "O₂ Bubbles",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Green parts"
+    }
    ]
   },
   "wc-bio11-pihp-v3-008": {
@@ -3458,12 +3470,8 @@
    "caption": "Carboxylation: The first step of the Calvin Cycle"
   },
   "wc-bio11-pihp-v3-045": {
-   "family": "flow",
-   "steps": [
-    "RuBisCO: The Dual-Natured",
-    "a wasteful process in C3 plants",
-    "Check: 5C + 1C = 2 × 3C"
-   ]
+   "family": "photoresp",
+   "highlight": "rubisco"
   },
   "wc-bio11-pihp-v3-046": {
    "family": "calvin",
@@ -3547,11 +3555,10 @@
    "caption": "Yield comparison: C3 vs C4 efficiency"
   },
   "wc-bio11-pihp-v3-065": {
-   "family": "flow",
-   "steps": [
-    "Temperature Effects",
-    "explaining their dominance in warm"
-   ]
+   "family": "photoresp",
+   "highlight": "waste",
+   "note": "Temperature Effects on Photorespiration",
+   "seed": 29
   },
   "wc-bio11-pihp-v3-066": {
    "family": "flow",
@@ -3611,6 +3618,208 @@
     "CO2 Saturation Points",
     "Check: C4 saturates earlier than C3"
    ]
+  },
+  "wc-bio11-pihp-v3-079": {
+   "family": "stomata",
+   "highlight": "closed"
+  },
+  "wc-bio11-pihp-v3-083": {
+   "family": "calvin",
+   "co2": 1,
+   "note": "C3 Plants: Single Cell Carbon Fixation",
+   "seed": 89
+  },
+  "wc-bio11-pihp-v3-084": {
+   "family": "c4",
+   "highlight": "PEP Case"
+  },
+  "wc-bio11-pihp-v3-095": {
+   "family": "calvin",
+   "co2": 6,
+   "note": "ATP Requirement for Glucose Synthesis",
+   "seed": 53
+  },
+  "wc-bio11-pihp-v3-100": {
+   "family": "chemiosmosis",
+   "highlight": "lumen"
+  },
+  "wc-bio11-pihp-v3-102": {
+   "family": "chemiosmosis",
+   "highlight": "stroma",
+   "note": "Proton Pumping by the H-Carrier",
+   "seed": 62
+  },
+  "wc-bio11-pihp-v3-117": {
+   "family": "chloroplast",
+   "highlight": "stroma lamellae",
+   "note": "Stromal Lamellae: The Connecting Network",
+   "seed": 5
+  },
+  "wc-bio11-pihp-v3-118": {
+   "family": "chloroplast",
+   "highlight": "grana"
+  },
+  "wc-bio11-pihp-v3-131": {
+   "family": "zscheme",
+   "kind": "noncyclic",
+   "note": "Historical Nomenclature of Photosystems I and",
+   "seed": 86
+  },
+  "wc-bio11-pihp-v3-132": {
+   "family": "zscheme",
+   "kind": "noncyclic",
+   "note": "Functional Sequence in the Photochemical Phase",
+   "seed": 40
+  },
+  "wc-bio11-pihp-pyq-001": {
+   "family": "zscheme",
+   "kind": "noncyclic",
+   "note": "First Electron Acceptor in Photosystem II",
+   "seed": 5
+  },
+  "wc-bio11-pihp-pyq-003": {
+   "family": "zscheme",
+   "kind": "noncyclic",
+   "note": "Essential Role of Manganese in Photolysis of",
+   "seed": 59
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-pihp-v3-045",
+   "wc-bio11-pihp-v3-065",
+   "wc-bio11-pihp-v3-079",
+   "wc-bio11-pihp-v3-083",
+   "wc-bio11-pihp-v3-084",
+   "wc-bio11-pihp-v3-095",
+   "wc-bio11-pihp-v3-100",
+   "wc-bio11-pihp-v3-102",
+   "wc-bio11-pihp-v3-117",
+   "wc-bio11-pihp-v3-118",
+   "wc-bio11-pihp-v3-131",
+   "wc-bio11-pihp-v3-132",
+   "wc-bio11-pihp-pyq-001",
+   "wc-bio11-pihp-pyq-003",
+   "wc-bio11-pihp-v3-007"
+  ],
+  "unresolved": {
+   "wc-bio11-pihp-v3-001": [
+    "judge: Diagram includes extra experiments for light and chlorophyll not relevant to Moll's CO2 card."
+   ],
+   "wc-bio11-pihp-v3-006": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-021": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-039": [
+    "bad curve '(x<10)?8:(x<15)?8*exp(-(x-10)):0': bad function: (x<10)?8:(x<15)?8*exp(-(x-10)):0",
+    "figure shows 10 ('Light OFF at t=10') - not in the card's text"
+   ],
+   "wc-bio11-pihp-v3-040": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-066": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-067": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-069": [
+    "bad curve '(x < 30) ? 3.33*x : 100': bad function: (x < 30) ? 3.33*x : 100",
+    "bad curve '(x < 30) ? 1.5*x : 45': bad function: (x < 30) ? 1.5*x : 45"
+   ],
+   "wc-bio11-pihp-v3-070": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-071": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-072": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-073": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-074": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-075": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-076": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-077": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-080": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-082": [
+    "no spec"
+   ],
+   "wc-bio11-pihp-v3-086": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-v3-087": [
+    "curve '10*exp(-(x-35)**2/50)' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10*exp(-(x-35)**2/50)' uses 50 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-pihp-v3-089": [
+    "label (75.53515625, 22.560000000000002, 164.46484375, 37.44) overlaps label (127.25, 11.18, 352.75, 24.82)",
+    "label (304.115234375, 22.560000000000002, 415.884765625, 37.44) overlaps label (127.25, 11.18, 352.75, 24.82)"
+   ],
+   "wc-bio11-pihp-v3-096": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-101": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-v3-108": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-v3-115": [
+    "judge: Diagram shows general chloroplast structure instead of focusing specifically on the outer membrane."
+   ],
+   "wc-bio11-pihp-v3-116": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-v3-122": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-123": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-124": [
+    "judge: Diagram shows Calvin cycle steps, whereas card is about the complete photosynthesis equation and stoichiometry."
+   ],
+   "wc-bio11-pihp-v3-126": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-v3-127": [
+    "label (75.53515625, 22.560000000000002, 164.46484375, 37.44) overlaps label (103.369140625, 11.18, 376.630859375, 24.82)",
+    "label (304.115234375, 22.560000000000002, 415.884765625, 37.44) overlaps label (103.369140625, 11.18, 376.630859375, 24.82)"
+   ],
+   "wc-bio11-pihp-v3-134": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-136": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-v3-137": [
+    "duplicate figure"
+   ],
+   "wc-bio11-pihp-pyq-002": [
+    "text family again"
+   ],
+   "wc-bio11-pihp-pyq-004": [
+    "judge: Diagram shows chloroplast structure instead of the chlorophyll porphyrin ring with magnesium."
+   ]
+  },
+  "stopped": null
  }
 }

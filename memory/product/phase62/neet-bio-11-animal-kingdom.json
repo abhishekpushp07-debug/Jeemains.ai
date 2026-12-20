@@ -4730,23 +4730,11 @@
    "caption": "Relationship between Scales and Teeth"
   },
   "wc-bio11-ak-v3-054": {
-   "family": "tree",
-   "root": "Specialized Organs",
-   "children": [
-    {
-     "label": "Electric",
-     "children": [
-      "Torpedo"
-     ]
-    },
-    {
-     "label": "Poison",
-     "children": [
-      "Trygon"
-     ]
-    }
-   ],
-   "caption": "Physiological Specializations in Cartilaginous Fish"
+   "family": "fluid",
+   "kind": "buoyancy",
+   "buoyant": "F_B",
+   "weight": "mg",
+   "note": "Lack of air bladder: mg > F_B unless swimming"
   },
   "wc-bio11-ak-v3-055": {
    "family": "compare",
@@ -4822,11 +4810,11 @@
    "caption": "Cartilaginous vs. Bony Fish Comparison"
   },
   "wc-bio11-ak-v3-058": {
-   "family": "flow",
-   "steps": [
-    "Osteichthyes: Skin Coverings and Buoyancy Control",
-    "The air bladder may be lost in some bottom-dwelling species"
-   ]
+   "family": "fluid",
+   "kind": "buoyancy",
+   "buoyant": "F_B",
+   "weight": "mg",
+   "note": "Air bladder: F_B = mg (Neutral Buoyancy)"
   },
   "wc-bio11-ak-v3-059": {
    "family": "flow",
@@ -4857,11 +4845,36 @@
    ]
   },
   "wc-bio11-ak-v3-063": {
-   "family": "flow",
-   "steps": [
-    "Amphibian Heart and Thermal Regulation",
-    "requiring external heat to regulate body temperature"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Ambient Temp (°C)",
+    "min": 0,
+    "max": 40
+   },
+   "y": {
+    "label": "Body Temp (°C)",
+    "min": 0,
+    "max": 40
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Poikilotherm (Frog)"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 10,
+     "label": "Pond"
+    },
+    {
+     "x": 25,
+     "y": 25,
+     "label": "Rock"
+    }
+   ],
+   "caption": "Body temperature follows external environment in poikilotherms"
   },
   "wc-bio11-ak-v3-064": {
    "family": "tree",
@@ -4889,11 +4902,36 @@
    ]
   },
   "wc-bio11-ak-v3-068": {
-   "family": "flow",
-   "steps": [
-    "Aves: The Flight-Adapted Homeotherms",
-    "Their skin is dry and lacks glands"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Ambient Temp (°C)",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Body Temp (°C)",
+    "min": 0,
+    "max": 50
+   },
+   "curves": [
+    {
+     "fn": "40",
+     "label": "Homeotherm (Bird)"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 40,
+     "label": "Winter"
+    },
+    {
+     "x": 40,
+     "y": 40,
+     "label": "Summer"
+    }
+   ],
+   "caption": "Constant body temperature (Homeothermy) in Aves"
   },
   "wc-bio11-ak-v3-069": {
    "family": "photo"
@@ -4913,6 +4951,336 @@
   "wc-bio11-ak-v3-072": {
    "family": "mammary",
    "caption": "Structure of Mammary Glands in Mammalia"
+  },
+  "wc-bio11-ak-v3-079": {
+   "family": "gameto",
+   "diploid": 2,
+   "caption": "Hermaphroditic reproduction: Single sponge produces both sperm and ova"
+  },
+  "wc-bio11-ak-v3-120": {
+   "family": "heart",
+   "highlight": "4 Chambers"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-ak-v3-054",
+   "wc-bio11-ak-v3-058",
+   "wc-bio11-ak-v3-063",
+   "wc-bio11-ak-v3-068",
+   "wc-bio11-ak-v3-079",
+   "wc-bio11-ak-v3-120"
+  ],
+  "unresolved": {
+   "wc-bio11-ak-v3-001": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-002": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-003": [
+    "judge: Bar chart uses incorrect representation for symmetry types; fails biology concept representation."
+   ],
+   "wc-bio11-ak-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-005": [
+    "judge: Diagram shows a generic animal cell instead of Phylum Porifera."
+   ],
+   "wc-bio11-ak-v3-006": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-007": [
+    "judge: Diagram shows a generic animal cell instead of a choanocyte with collar and flagellum."
+   ],
+   "wc-bio11-ak-v3-008": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-009": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-010": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-011": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-013": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-014": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-015": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-017": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-018": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-019": [
+    "label (121, 195, 219, 213) is wider than its box (126, 158, 214, 222)",
+    "label (259, 195, 361, 213) is wider than its box (266, 158, 354, 222)"
+   ],
+   "wc-bio11-ak-v3-020": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-021": [
+    "no spec"
+   ],
+   "wc-bio11-ak-v3-022": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-023": [
+    "label (355.99609375, 277.94, 392.00390625, 294.06) overlaps label (366.22265625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-ak-v3-024": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-025": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-026": [
+    "curve '1+0.5*sin(pi*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-ak-v3-027": [
+    "judge: The diagram uses arbitrary vectors and angles instead of an anatomical diagram of annelid locomotion."
+   ],
+   "wc-bio11-ak-v3-028": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-029": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-030": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-031": [
+    "judge: Diagram shows XX-XY sex determination, but the card is about Arthropod reproduction (dioecious and oviparous)."
+   ],
+   "wc-bio11-ak-v3-032": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-033": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-034": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-035": [
+    "judge: Diagram shows human digestive system instead of molluscs' radula."
+   ],
+   "wc-bio11-ak-v3-036": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-037": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-038": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-039": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-040": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-041": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-043": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-044": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-045": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-046": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-047": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-048": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-049": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-050": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-051": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-052": [
+    "no spec"
+   ],
+   "wc-bio11-ak-v3-053": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-055": [
+    "judge: Diagram shows human male reproductive tract instead of Chondrichthyes reproduction (claspers, vivipary)."
+   ],
+   "wc-bio11-ak-v3-056": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-057": [
+    "judge: Diagram shows human respiratory system flowchart instead of Osteichthyes bony fishes."
+   ],
+   "wc-bio11-ak-v3-059": [
+    "judge: Diagram shows spermatogenesis and oogenesis, completely unrelated to Osteichthyes circulatory and reproductive traits."
+   ],
+   "wc-bio11-ak-v3-060": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-061": [
+    "judge: Diagram shows human respiratory membrane instead of amphibian integument / cutaneous respiration."
+   ],
+   "wc-bio11-ak-v3-062": [
+    "judge: Diagram shows human digestive system enzymes instead of amphibian anatomy (tympanum, eyelids, cloaca)."
+   ],
+   "wc-bio11-ak-v3-064": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-065": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-067": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-071": [
+    "judge: The diagram introduces ecological concepts like 'pyramid of numbers' not mentioned in the card."
+   ],
+   "wc-bio11-ak-v3-075": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-076": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-078": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-080": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-082": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-084": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-085": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-087": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-090": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-091": [
+    "judge: Diagram shows human digestive system instead of roundworm pharynx and alimentary canal."
+   ],
+   "wc-bio11-ak-v3-092": [
+    "judge: Diagram shows human kidney anatomy instead of Aschelminthes excretory pore and tube."
+   ],
+   "wc-bio11-ak-v3-093": [
+    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (111.861328125, 11.18, 368.138671875, 24.82)",
+    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (111.861328125, 11.18, 368.138671875, 24.82)"
+   ],
+   "wc-bio11-ak-v3-095": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (132.98828125, 11.18, 347.01171875, 24.82)"
+   ],
+   "wc-bio11-ak-v3-096": [
+    "judge: Diagram shows a generic neuron instead of annelid paired ganglia and double ventral nerve cord."
+   ],
+   "wc-bio11-ak-v3-097": [
+    "judge: Diagram shows a genetics Punnett square instead of annelid dioecious vs monoecious reproduction strategies."
+   ],
+   "wc-bio11-ak-v3-099": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-100": [
+    "judge: Diagram shows human heart double circulation, but card is about arthropod open circulatory system."
+   ],
+   "wc-bio11-ak-v3-101": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-103": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-105": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-107": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-109": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-111": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-113": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-114": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-117": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-118": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-119": [
+    "no spec"
+   ],
+   "wc-bio11-ak-v3-121": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-122": [
+    "judge: Diagram shows an ecological energy pyramid, completely unrelated to viviparous mammals."
+   ],
+   "wc-bio11-ak-v3-123": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-124": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-125": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-129": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-133": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-134": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-136": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-137": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-139": [
+    "text family again"
+   ],
+   "wc-bio11-ak-v3-140": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

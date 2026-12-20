@@ -1,6 +1,7 @@
 """Pockets a–k: accounts API. Phone + 4-digit PIN, recovery code (no SMS), opaque bearer sessions.
 Errors are {"detail": "..."} with the exact words of the spec; 429 carries Retry-After."""
-from datetime import datetime, timezone
+import ipaddress
+from datetime import datetime, timedelta, timezone
 from typing import Literal, Optional
 
 from bson import ObjectId
@@ -120,14 +121,35 @@ def public(acc: dict) -> dict:
                    created_at=created.isoformat() if hasattr(created, "isoformat") else str(created)).model_dump()
 
 
+_PROXIES = [ipaddress.ip_network(n) for n in (  # hops our own edge adds: Cloudflare (preview/prod edge), Google LB, private/loopback
+    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20",
+    "188.114.96.0/20", "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13", "104.24.0.0/14", "172.64.0.0/13",
+    "131.0.72.0/22", "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32", "2405:8100::/32", "2a06:98c0::/29",
+    "2c0f:f248::/32", "35.191.0.0/16", "130.211.0.0/22", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "::1/128", "fc00::/7")]
+
+
+def _proxy(h: str) -> bool:
+    try:
+        a = ipaddress.ip_address(h)
+    except ValueError:
+        return False
+    return any(a in n for n in _PROXIES if n.version == a.version)
+
+
 def client_ip(request: Request) -> str:
-    """REQ-203: trust only the hop our ingress adds. A client can put anything at the left of X-Forwarded-For,
-    but the ingress appends the address it saw as the right-most value (X-Real-IP, when set by the ingress, wins)."""
+    """REQ-203 / Phase 71: the real student address. A client can put anything at the LEFT of X-Forwarded-For, so read from the
+    right: the Google load balancer appends its own address last, then skip our edge (Cloudflare) and private hops; the first
+    other address is the one the edge actually saw. (A single hop - local calls and tests - is taken as is.)"""
     real = (request.headers.get("x-real-ip") or "").strip()
     if real:
         return real
     hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
-    return hops[-1] if hops else (request.client.host if request.client else "unknown")
+    if len(hops) <= 1:
+        return hops[0] if hops else (request.client.host if request.client else "unknown")
+    rest = hops[:-1]  # the last hop is the load balancer itself
+    while len(rest) > 1 and _proxy(rest[-1]):
+        rest.pop()
+    return rest[-1]
 
 
 def pin_problem(pin: str, pin2: Optional[str] = None) -> Optional[str]:
@@ -146,11 +168,11 @@ async def start_session(db, acc: dict, request: Request) -> str:
     return token
 
 
-async def end_sessions(db, account_id, keep_hash: Optional[str] = None) -> int:
+async def end_sessions(db, account_id, keep_hash: Optional[str] = None, reason: Optional[str] = None) -> int:
     q = {"account_id": account_id, "revoked_at": None}
     if keep_hash:
         q["token_hash"] = {"$ne": keep_hash}
-    res = await db["sessions"].update_many(q, {"$set": {"revoked_at": datetime.now(timezone.utc)}})
+    res = await db["sessions"].update_many(q, {"$set": {"revoked_at": datetime.now(timezone.utc), **({"revoked_reason": reason} if reason else {})}})
     return res.modified_count
 
 
@@ -167,6 +189,7 @@ async def current(db, authorization: Optional[str]):
 
 
 NO_SESSION = {"detail": "Session ended"}
+PIN_CHANGED = {"detail": "Your PIN was changed, so this phone was signed out. Sign in with the new PIN. If you didn't change it, reset it again now."}
 
 
 # ---------- routes ----------
@@ -228,14 +251,20 @@ async def forgot_pin(body: ForgotIn, request: Request):
     problem = pin_problem(body.pin, body.pin2)
     if problem:
         return fail(400, problem)
-    if not RECOVERY_CODE_ENABLED:  # REQ-205: number + new PIN, like the old app
+    if not RECOVERY_CODE_ENABLED:  # REQ-205: number + new PIN, like the old app - hardened (root, Phase 71)
+        for kind, subject in (("reset_ip", ip), ("reset", phone)):  # <= 10 resets a network and <= 3 a number per day
+            wait = await limits.reserve(db, kind, subject)
+            if wait:
+                return fail(429, "Too many PIN resets today. Please try again tomorrow.", wait)
         acc = await db["accounts"].find_one({"phone": phone, "deleted_at": None})
         if not acc:
             return fail(404, "No account with this number. Create one instead.")
-        await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"pin_hash": hash_secret(body.pin)}})
+        now = datetime.now(timezone.utc)
+        await db["accounts"].update_one({"_id": acc["_id"]}, {"$set": {"pin_hash": hash_secret(body.pin), "pin_changed_at": now,
+                                                                        "rewards_hold_until": now + timedelta(hours=24)}})
         await limits.clear(db, "pin", phone)
-        await end_sessions(db, acc["_id"])
-        return {"ok": True, "message": "Your new PIN is set."}
+        await end_sessions(db, acc["_id"], reason="pin_reset")  # every device is signed out; each shows "Your PIN was changed"
+        return {"ok": True, "message": "Your new PIN is set. Leaderboard and battle rewards are on hold for 24 h."}
     for kind, subject in (("ip", ip), ("code", phone)):
         wait = await limits.reserve(db, kind, subject)
         if wait:
@@ -258,6 +287,10 @@ async def me(authorization: Optional[str] = Header(None)):
     db = get_db()
     acc, th = await current(db, authorization)
     if not acc:
+        if authorization and authorization.startswith("Bearer "):  # a device signed out by a PIN reset is told why (root, Phase 71)
+            old = await db["sessions"].find_one({"token_hash": token_hash(authorization[7:].strip())}, {"revoked_reason": 1})
+            if (old or {}).get("revoked_reason") == "pin_reset":
+                return JSONResponse(status_code=401, content=PIN_CHANGED)
         return JSONResponse(status_code=401, content=NO_SESSION)
     await db["sessions"].update_one({"token_hash": th}, {"$set": {"last_seen": datetime.now(timezone.utc)}})
     return public(acc)
@@ -354,14 +387,24 @@ async def merge(body: MergeIn, authorization: Optional[str] = Header(None)):
     return await merge_guest(db, acc, body.guest_id, {"exam": body.exam})
 
 
-@router.post("/guest", response_model=Done)
-async def guest(body: GuestIn):
-    """Pocket k: the device's guest identity (made on the phone at first open, registered here)."""
+class GuestOut(Done):
+    guest_id: Optional[str] = None  # Phase 71 (REQ-7102): set when the device must reuse this guest instead of its new id
+    reused: bool = False
+
+
+@router.post("/guest", response_model=GuestOut)
+async def guest(body: GuestIn, request: Request):
+    """Pocket k: the device's guest identity (made on the phone at first open, registered here).
+    Phase 71 (REQ-7102): at most 5 NEW guest ids per IP per 24 h; past that the IP's latest guest is handed back (reused)."""
     gid = (body.guest_id or "").strip()
     if not (8 <= len(gid) <= 64):
         return fail(400, "Bad guest id")
-    now = datetime.now(timezone.utc)
-    await get_db()["guests"].update_one({"guest_id": gid}, {"$setOnInsert": {"created_at": now}, "$set": {"last_seen": now, **({"exam": body.exam} if body.exam else {})}}, upsert=True)
+    db, now, ip = get_db(), datetime.now(timezone.utc), client_ip(request)
+    if not await db["guests"].find_one({"guest_id": gid}, {"_id": 1}):
+        wait = await limits.reserve(db, "guest_ip", ip)
+        if wait:  # REQ-7102: >5 new guests from one network a day - refused (never another person's guest: shared mobile IPs)
+            return fail(429, "Too many new guests from this network today. Keep using the app; your progress stays on this phone.", wait)
+    await db["guests"].update_one({"guest_id": gid}, {"$setOnInsert": {"created_at": now, "ip": ip}, "$set": {"last_seen": now, **({"exam": body.exam} if body.exam else {})}}, upsert=True)
     return {"ok": True, "message": "Guest ready"}
 
 
@@ -372,3 +415,4 @@ async def ensure_indexes(db) -> None:
     await db["auth_limits"].create_index("key", unique=True, name="key_unique")
     await db["guest_merges"].create_index("guest_id", unique=True, name="guest_once")
     await db["guests"].create_index("guest_id", unique=True, name="guest_unique")
+    await db["guests"].create_index([("ip", 1), ("created_at", -1)], name="guest_ip_recent")

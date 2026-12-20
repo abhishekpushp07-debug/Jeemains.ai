@@ -2813,20 +2813,64 @@
    ]
   },
   "wc-phy11-mpos-v3-057": {
-   "family": "flow",
-   "steps": [
-    "The Impact of Span Length on Beam",
-    "δ ∝ l³",
-    "cubic relationship applies to uniform",
-    "Check: δ is proportional to l³, so 2³ ="
+   "family": "graph",
+   "x": {
+    "label": "Length l (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Sag δ (cm)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**3/8",
+     "label": "δ ∝ l³"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 1,
+     "label": "l=2, δ=1"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "label": "l=4, δ=8"
+    }
    ]
   },
   "wc-phy11-mpos-v3-058": {
-   "family": "flow",
-   "steps": [
-    "Geometric Efficiency",
-    "δ = Wl³/4bd³Y",
-    "Check: 1/8 is much smaller than 1/2"
+   "family": "graph",
+   "x": {
+    "label": "Dimension (cm)",
+    "min": 10,
+    "max": 40
+   },
+   "y": {
+    "label": "Relative Sag",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "10/x",
+     "label": "δ ∝ 1/b (Breadth)"
+    },
+    {
+     "fn": "(20/x)**3",
+     "label": "δ ∝ 1/d³ (Depth)"
+    }
+   ],
+   "points": [
+    {
+     "x": 20,
+     "y": 1,
+     "label": "Original"
+    }
    ]
   },
   "wc-phy11-mpos-v3-059": {
@@ -2980,46 +3024,29 @@
  },
  "refigure": {
   "replaced": [
-   "wc-phy11-mpos-v3-025",
-   "wc-phy11-mpos-v3-026",
-   "wc-phy11-mpos-v3-009"
+   "wc-phy11-mpos-v3-057",
+   "wc-phy11-mpos-v3-058"
   ],
   "unresolved": {
-   "wc-phy11-mpos-v3-008": [
-    "judge: The diagram incorrectly shows a hanging wire under tension instead of a pillar under compression."
-   ],
-   "wc-phy11-mpos-v3-029": [
-    "text family again"
-   ],
-   "wc-phy11-mpos-v3-030": [
-    "text family again"
-   ],
    "wc-phy11-mpos-v3-033": [
-    "text family again"
+    "curve '210000000000*x' uses 210000000000 - not in the card's text (plot the card's own equation)",
+    "curve '200000000000*x' uses 200000000000 - not in the card's text (plot the card's own equation)"
    ],
    "wc-phy11-mpos-v3-035": [
-    "judge: Diagram shows shear deformation instead of lateral sideways buckling/twisting of a deep beam."
+    "judge: Diagram shows shear deformation instead of lateral buckling / sideways bending of a thin deep beam."
    ],
    "wc-phy11-mpos-v3-036": [
-    "judge: Diagram shows unrelated vector angles instead of pillar cross-sectional area and load distribution."
-   ],
-   "wc-phy11-mpos-v3-037": [
-    "judge: Diagram shows strain vs area graph, unrelated to mountain height limit and shear strength."
-   ],
-   "wc-phy11-mpos-v3-040": [
-    "judge: Diagram shows two wires in series, mismatched with the area-strain relationship card."
-   ],
-   "wc-phy11-mpos-v3-050": [
-    "no spec"
-   ],
-   "wc-phy11-mpos-v3-051": [
     "text family again"
    ],
-   "wc-phy11-mpos-v3-054": [
-    "judge: Diagram shows bulk modulus instead of thighbone compression under Young's modulus."
+   "wc-phy11-mpos-v3-050": [
+    "figure shows 0.5 ('ΔL_c = 0.5 mm, ΔL_s = 0.2 mm') - not in the card's text"
    ],
    "wc-phy11-mpos-v3-055": [
     "text family again"
+   ],
+   "wc-phy11-mpos-v3-061": [
+    "curve '100000*x' uses 100000 - not in the card's text (plot the card's own equation)",
+    "curve '300+20000*(x-0.003)' uses 20000 - not in the card's text (plot the card's own equation)"
    ]
   },
   "stopped": null

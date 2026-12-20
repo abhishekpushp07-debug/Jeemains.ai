@@ -9,7 +9,7 @@ import re
 
 from . import gold as G
 from . import governor as GV
-from .core import Run
+from .core import Run, db
 from .text2 import ncert_sections
 
 BATCH1 = ["jee-phy-11-units-and-measurement", "jee-phy-11-motion-in-a-straight-line", "jee-phy-12-current-electricity"]
@@ -102,8 +102,17 @@ BUCKET = ["physics"]  # the subject bucket of the chapter being run (set by run_
 GOLD_PILOT = {"jee-chem-11-some-basic-concepts-of-chemistry": "wc-chem11-sbc-"}
 
 
+ABBR_OVERRIDE = {  # Phase 71 (idfix71): initials collided - ecosystem/evolution -> "e", sets/statistics -> "s"; the later chapter keeps it
+    "neet-bio-12-ecosystem": "eco", "jee-math-11-sets": "set"}
+
+
 def abbr(ch: str) -> str:
-    return "".join(w[0] for w in ch.split("-")[3:])  # jee-phy-11-laws-of-motion -> lom
+    return ABBR_OVERRIDE.get(ch) or "".join(w[0] for w in ch.split("-")[3:])  # jee-phy-11-laws-of-motion -> lom
+
+
+def prefix_clash(prefix: str, ch: str) -> list:
+    """Chapters other than ch that already own cards under this id prefix (must be empty before any import)."""
+    return sorted(set(db()["witcards"].distinct("chapter_id", {"id": {"$regex": f"^{re.escape(prefix)}-v3-"}})) - {ch})
 
 
 STOP = {"and", "the", "for", "its", "with", "from", "into", "their", "of"}
@@ -202,6 +211,10 @@ def run_chapter(ch: str, chapters_left: int, per_card: float, cap: float | None 
         G.ID_PREFIX, G.P = None, GOLD_PILOT[ch]
     else:
         G.ID_PREFIX = f"wc-{ {'chemistry': 'chem', 'maths': 'math', 'biology': 'bio'}.get(subj, 'phy')}{cls}-{abbr(ch)}"
+        clash = prefix_clash(G.ID_PREFIX, ch)
+        mine = db()["witcards"].count_documents({"chapter_id": ch, "id": {"$regex": f"^{re.escape(G.ID_PREFIX)}-v3-"}})
+        if clash and not mine:  # a chapter STARTING on another chapter's prefix (numbering from 001 would hit its ids)  # Phase 71: never draft into another chapter's ids (the Ecosystem/Evolution, Sets/Statistics overwrite)
+            raise AssertionError(f"id prefix {G.ID_PREFIX} already used by {clash}: add {ch} to rollout.ABBR_OVERRIDE")
     G.PLAN_HINT = HINT
     run = Run(ch + "-v3", cap=0, bucket=BUCKET[0])
     run.tag = f"{G.PRE}-grounding"
@@ -394,6 +407,9 @@ def topup(ch: str, extra: dict, per_card: float, bucket: str | None = None) -> d
             "dupes": out.get("dupes"), "text_cap": out.get("text_cap"), "failures": (out.get("import") or {}).get("failures")}
 
 
+REFIG_ALL = False  # owner (iteration 104): the visual repass re-specifies EVERY text figure / card face, not only those above the cap
+
+
 def refigure(ch: str, cap_usd: float, tag: str = "-refig", bucket: str | None = None) -> dict:
     """Root (e): the chapter's text-structured figures above its cap are re-specified with the chapter's own picture families
     (one re-spec call per 10 cards + the per-card vision judge); a figure is replaced only when it passes every gate and the judge."""
@@ -414,7 +430,7 @@ def refigure(ch: str, cap_usd: float, tag: str = "-refig", bucket: str | None = 
     if SUBJECT[0] == "maths":  # per-family matching: a card is re-specified only with the families whose cues it carries
         fit = {d["id"]: allowed(G.FIG_FAMILIES, " ".join(str(d.get(k) or "") for k in ("title", "gist", "core", "formula"))) for d in txt}
         txt = [d for d in txt if fit[d["id"]]]
-    over = len(txt) - int(G.TEXT_CAP * len(live))
+    over = len(txt) if REFIG_ALL else len(txt) - int(G.TEXT_CAP * len(live))  # iteration 104 visual repass: every text figure
     run = Run(ch + tag, cap=cap_usd, bucket=bucket or BUCKET[0])  # its own spend name: the cap is this round's, not the chapter's history
     used = {FIG_PREFIX + d["figure"]["key"] for d in W.find({"hidden": {"$ne": True}, "figure.key": {"$exists": True}}, {"figure.key": 1})}
     want = ", ".join(G.FIG_FAMILIES)

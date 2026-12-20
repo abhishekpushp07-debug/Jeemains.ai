@@ -3982,10 +3982,29 @@
    ]
   },
   "wc-bio12-bac-v3-003": {
-   "family": "flow",
-   "steps": [
-    "Genetic Strains of Rice in India",
-    "count represents only known genetic strains"
+   "family": "graph",
+   "x": {
+    "label": "Time (Years)",
+    "min": 0,
+    "max": 500
+   },
+   "y": {
+    "label": "Rice Strains",
+    "min": 0,
+    "max": 50000
+   },
+   "curves": [
+    {
+     "fn": "50000 - 100*x",
+     "label": "Loss Rate: 100/yr"
+    }
+   ],
+   "points": [
+    {
+     "x": 500,
+     "y": 0,
+     "label": "Extinction"
+    }
    ]
   },
   "wc-bio12-bac-v3-004": {
@@ -4016,10 +4035,22 @@
    "family": "photo"
   },
   "wc-bio12-bac-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Accelerated Species Loss: The Time Crisis",
-    "posing a threat to our own survival"
+   "family": "graph",
+   "x": {
+    "label": "Time (Centuries)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Extinction Rate",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "1000*x/2",
+     "label": "Human-driven Loss"
+    }
    ]
   },
   "wc-bio12-bac-v3-010": {
@@ -4032,7 +4063,7 @@
   "wc-bio12-bac-v3-011": {
    "family": "graph",
    "x": {
-    "label": "Latitude",
+    "label": "Region Type",
     "min": 0,
     "max": 3
    },
@@ -4044,12 +4075,12 @@
    "bars": [
     {
      "x": 1,
-     "y": 90,
+     "y": 95,
      "label": "Temperate"
     },
     {
      "x": 2,
-     "y": 40,
+     "y": 20,
      "label": "Tropical"
     }
    ]
@@ -4118,10 +4149,15 @@
    "caption": "Proportion of animals vs plants in global biodiversity"
   },
   "wc-bio12-bac-v3-016": {
-   "family": "flow",
-   "steps": [
-    "The 7-in-10 Rule of Animal Biodiversity",
-    "out of every 10 animals present on our planet"
+   "family": "foodchain",
+   "kind": "number",
+   "counts": [
+    7,
+    3
+   ],
+   "chain": [
+    "Insects",
+    "Other Animals"
    ]
   },
   "wc-bio12-bac-v3-017": {
@@ -4129,23 +4165,23 @@
    "x": {
     "label": "Group",
     "min": 0,
-    "max": 3
+    "max": 2
    },
    "y": {
-    "label": "Percentage (%)",
+    "label": "Richness (Relative)",
     "min": 0,
-    "max": 100
+    "max": 10
    },
    "bars": [
     {
-     "x": 1,
-     "y": 70,
-     "label": "Animals"
+     "x": 0.5,
+     "y": 8,
+     "label": "Fungi"
     },
     {
-     "x": 2,
-     "y": 30,
-     "label": "Others"
+     "x": 1.5,
+     "y": 7,
+     "label": "All Vertebrates"
     }
    ]
   },
@@ -4187,22 +4223,30 @@
    "caption": "Constraints in Microbial Species Discovery"
   },
   "wc-bio12-bac-v3-020": {
-   "family": "compare",
-   "left": {
-    "label": "Morphology",
-    "list": [
-     "Limited traits",
-     "Underestimates diversity"
-    ]
+   "family": "graph",
+   "x": {
+    "label": "Method",
+    "min": 0,
+    "max": 3
    },
-   "right": {
-    "label": "Molecular",
-    "list": [
-     "DNA/Biochemical",
-     "Reveals millions"
-    ]
+   "y": {
+    "label": "Species Count",
+    "min": 0,
+    "max": 10000000
    },
-   "caption": "Conventional vs Molecular Species Delineation"
+   "bars": [
+    {
+     "x": 1,
+     "y": 5000,
+     "label": "Morphology"
+    },
+    {
+     "x": 2,
+     "y": 7000000,
+     "label": "Molecular"
+    }
+   ],
+   "caption": "Diversity Underestimation"
   },
   "wc-bio12-bac-v3-021": {
    "family": "graph",
@@ -4232,18 +4276,56 @@
    ]
   },
   "wc-bio12-bac-v3-023": {
-   "family": "flow",
-   "steps": [
-    "Recorded Species in India: Plants and Animals",
-    "India has documented approximately 45"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Group",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Species (x1000)",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 45,
+     "label": "Plants"
+    },
+    {
+     "x": 2,
+     "y": 90,
+     "label": "Animals"
+    }
+   ],
+   "caption": "Recorded Species in India"
   },
   "wc-bio12-bac-v3-024": {
-   "family": "flow",
-   "steps": [
-    "The 22% Recording Limit: Robert May's Estimate",
-    "Prec = Ndescribed/Ntotal × 100"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Category",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Species (millions)",
+    "min": 0,
+    "max": 8
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 7,
+     "label": "Total (May)"
+    },
+    {
+     "x": 2,
+     "y": 1.5,
+     "label": "Recorded (22%)"
+    }
+   ],
+   "caption": "The 22% Recording Limit"
   },
   "wc-bio12-bac-v3-025": {
    "family": "graph",
@@ -4325,26 +4407,39 @@
    ]
   },
   "wc-bio12-bac-v3-030": {
-   "family": "compare",
-   "labels": [
-    "India (Tropical)",
-    "Greenland (71°N)"
-   ],
-   "values": [
-    1200,
-    56
-   ],
-   "caption": "Bird species richness in India vs Greenland."
+   "family": "graph",
+   "x": {
+    "label": "Latitude (°N)",
+    "min": 0,
+    "max": 80
+   },
+   "y": {
+    "label": "Bird Species",
+    "min": 0,
+    "max": 1500
+   },
+   "points": [
+    {
+     "x": 20,
+     "y": 1200,
+     "label": "India (Tropical)"
+    },
+    {
+     "x": 71,
+     "y": 56,
+     "label": "Greenland (71°)"
+    }
+   ]
   },
   "wc-bio12-bac-v3-031": {
    "family": "graph",
    "x": {
-    "label": "Location",
+    "label": "Region",
     "min": 0,
     "max": 3
    },
    "y": {
-    "label": "Vascular Plant Ratio",
+    "label": "Vascular Plants (Ratio)",
     "min": 0,
     "max": 12
    },
@@ -4352,15 +4447,14 @@
     {
      "x": 1,
      "y": 10,
-     "label": "Ecuador (Tropical)"
+     "label": "Ecuador (Trop)"
     },
     {
      "x": 2,
      "y": 1,
-     "label": "Midwest (Temperate)"
+     "label": "Midwest (Temp)"
     }
-   ],
-   "caption": "10x vascular plant species in tropics vs temperate."
+   ]
   },
   "wc-bio12-bac-v3-032": {
    "family": "photo"
@@ -4401,31 +4495,25 @@
    "x": {
     "label": "Taxon",
     "min": 0,
-    "max": 4
+    "max": 3
    },
    "y": {
     "label": "Species Count",
     "min": 0,
-    "max": 500
+    "max": 1500
    },
    "bars": [
     {
      "x": 1,
-     "y": 427,
-     "label": "Mammals"
+     "y": 1300,
+     "label": "Birds"
     },
     {
      "x": 2,
      "y": 427,
-     "label": "Amphibians"
-    },
-    {
-     "x": 3,
-     "y": 378,
-     "label": "Reptiles"
+     "label": "Mammals"
     }
-   ],
-   "caption": "Amazonian diversity: Mammals, Amphibians, Reptiles."
+   ]
   },
   "wc-bio12-bac-v3-035": {
    "family": "flow",
@@ -4470,10 +4558,26 @@
    ]
   },
   "wc-bio12-bac-v3-039": {
-   "family": "flow",
-   "steps": [
-    "Regression Coefficient Z in Species-Area Studies",
-    "variation shows that area scale is critical"
+   "family": "graph",
+   "x": {
+    "label": "log A",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "log S",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "0.1*x",
+     "label": "Z = 0.1 (Small Area)"
+    },
+    {
+     "fn": "1.2*x",
+     "label": "Z = 1.2 (Continent)"
+    }
    ]
   },
   "wc-bio12-bac-v3-040": {
@@ -4486,16 +4590,16 @@
    "y": {
     "label": "log S",
     "min": 0,
-    "max": 3
+    "max": 2
    },
    "curves": [
     {
-     "fn": "0.1*x + 0.5",
-     "label": "Z=0.1"
+     "fn": "0.1*x",
+     "label": "Z = 0.1"
     },
     {
-     "fn": "0.2*x + 0.5",
-     "label": "Z=0.2"
+     "fn": "0.2*x",
+     "label": "Z = 0.2"
     }
    ]
   },
@@ -4537,7 +4641,7 @@
    "curves": [
     {
      "fn": "1.15*x + 1",
-     "label": "Z=1.15"
+     "label": "Frugivores (Z=1.15)"
     }
    ]
   },
@@ -4619,25 +4723,35 @@
   "wc-bio12-bac-v3-052": {
    "family": "graph",
    "x": {
-    "label": "Timeline",
+    "label": "Time (Impact)",
     "min": 0,
-    "max": 3
+    "max": 10
    },
    "y": {
     "label": "Extinction Rate",
     "min": 0,
     "max": 1200
    },
-   "bars": [
+   "curves": [
     {
-     "x": 1,
-     "y": 1,
-     "label": "Pre-human"
+     "fn": "1",
+     "label": "Natural Rate (1x)"
     },
     {
-     "x": 2,
+     "fn": "1000",
+     "label": "Current Rate (1000x)"
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 1,
+     "label": "Background"
+    },
+    {
+     "x": 8,
      "y": 1000,
-     "label": "Current"
+     "label": "Human Impact"
     }
    ]
   },
@@ -4662,23 +4776,23 @@
   "wc-bio12-bac-v3-054": {
    "family": "graph",
    "x": {
-    "label": "Time Period",
+    "label": "Earth Land Area",
     "min": 0,
-    "max": 3
+    "max": 100
    },
    "y": {
-    "label": "Forest Cover (%)",
+    "label": "Forest %",
     "min": 0,
     "max": 20
    },
    "bars": [
     {
-     "x": 1,
+     "x": 20,
      "y": 14,
      "label": "Historical"
     },
     {
-     "x": 2,
+     "x": 60,
      "y": 6,
      "label": "Current"
     }
@@ -4737,26 +4851,20 @@
    "x": {
     "label": "Source",
     "min": 0,
-    "max": 3
+    "max": 2
    },
    "y": {
-    "label": "Percent of Drugs (%)",
+    "label": "% of Global Drugs",
     "min": 0,
-    "max": 100
+    "max": 30
    },
    "bars": [
     {
      "x": 1,
      "y": 25,
-     "label": "Plant Derived"
-    },
-    {
-     "x": 2,
-     "y": 75,
-     "label": "Other"
+     "label": "Plant-derived (>25%)"
     }
-   ],
-   "caption": "Over 25% of drugs are derived from plants."
+   ]
   },
   "wc-bio12-bac-v3-059": {
    "family": "photo"
@@ -4808,11 +4916,33 @@
    "caption": "Intangible reasons for conservation."
   },
   "wc-bio12-bac-v3-064": {
-   "family": "flow",
-   "steps": [
-    "Ethical Argument for Biodiversity",
-    "Conservation is a moral obligation"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Economic Utility",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Value of Species",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x+2",
+     "label": "Total Value"
+    },
+    {
+     "fn": "2",
+     "label": "Intrinsic Value > 0"
+    }
+   ],
+   "shade": {
+    "fn": "2",
+    "from": 0,
+    "to": 10,
+    "label": "Intrinsic Value"
+   }
   },
   "wc-bio12-bac-v3-065": {
    "family": "flow",
@@ -4829,11 +4959,25 @@
    ]
   },
   "wc-bio12-bac-v3-067": {
-   "family": "flow",
-   "steps": [
-    "Biodiversity Hotspots",
-    "as many species live outside these zones"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Land Area (%)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Species Endemism (%)",
+    "min": 0,
+    "max": 100
+   },
+   "points": [
+    {
+     "x": 2,
+     "y": 50,
+     "label": "Hotspots (High Endemism)"
+    }
+   ],
+   "caption": "High concentration of endemic species in <2% area"
   },
   "wc-bio12-bac-v3-068": {
    "family": "flow",
@@ -4848,28 +4992,23 @@
   "wc-bio12-bac-v3-070": {
    "family": "graph",
    "x": {
-    "label": "Criterion",
+    "label": "Land Area (%)",
     "min": 0,
-    "max": 3
+    "max": 25
    },
    "y": {
-    "label": "Percentage (%)",
+    "label": "Extinction Reduction (%)",
     "min": 0,
-    "max": 40
+    "max": 50
    },
    "bars": [
     {
-     "x": 1,
-     "y": 2,
-     "label": "Land Area"
-    },
-    {
      "x": 2,
      "y": 30,
-     "label": "Extinction Reduction"
+     "label": "Hotspot Protection"
     }
    ],
-   "caption": "Hotspots: High extinction protection in small area."
+   "caption": "Protecting <2% land reduces extinction by ~30%"
   },
   "wc-bio12-bac-v3-071": {
    "family": "tree",
@@ -4979,6 +5118,427 @@
     }
    ],
    "caption": "Ex situ conservation techniques for plants"
+  },
+  "wc-bio12-bac-v3-097": {
+   "family": "graph",
+   "x": {
+    "label": "Species richness",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Ecosystem variability",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/x",
+     "label": "Stability increases"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 1,
+     "label": "High Diversity"
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "label": "Low Diversity"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-112": {
+   "family": "graph",
+   "x": {
+    "label": "Time (Years)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Biomass (Productivity)",
+    "min": 0,
+    "max": 120
+   },
+   "curves": [
+    {
+     "fn": "100+5*sin(x)",
+     "label": "High Diversity (Stable)"
+    },
+    {
+     "fn": "80+20*sin(x)",
+     "label": "Low Diversity (Variable)"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-116": {
+   "family": "graph",
+   "x": {
+    "label": "Taxon",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Extinctions",
+    "min": 0,
+    "max": 800
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 697,
+     "label": "Animals"
+    },
+    {
+     "x": 2,
+     "y": 87,
+     "label": "Plants"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-083": {
+   "family": "graph",
+   "x": {
+    "label": "Area (%)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Extinction Reduction (%)",
+    "min": 0,
+    "max": 40
+   },
+   "bars": [
+    {
+     "x": 2,
+     "y": 30,
+     "label": "Hotspots"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-090": {
+   "family": "graph",
+   "x": {
+    "label": "log Area (A)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "log Species (S)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "1.15*x + 1",
+     "label": "Z = 1.15"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-107": {
+   "family": "graph",
+   "x": {
+    "label": "Latitude (N)",
+    "min": 0,
+    "max": 80
+   },
+   "y": {
+    "label": "Bird Species",
+    "min": 0,
+    "max": 1500
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 1400,
+     "label": "Colombia (1400)"
+    },
+    {
+     "x": 41,
+     "y": 105,
+     "label": "New York (105)"
+    },
+    {
+     "x": 71,
+     "y": 56,
+     "label": "Greenland (56)"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-109": {
+   "family": "graph",
+   "x": {
+    "label": "log Area",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "log Richness",
+    "min": 0,
+    "max": 3
+   },
+   "curves": [
+    {
+     "fn": "1.15*x + 1",
+     "label": "Z = 1.15"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-110": {
+   "family": "graph",
+   "x": {
+    "label": "log Area",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "log Richness",
+    "min": 0,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "0.1*x + 1.301",
+     "label": "log S = log C + Z log A"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1.301,
+     "label": "log C (A=1)"
+    },
+    {
+     "x": 2,
+     "y": 1.501,
+     "label": "S=31.7 (A=100)"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-114": {
+   "family": "graph",
+   "x": {
+    "label": "Time (yr)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Biomass (tons)",
+    "min": 0,
+    "max": 1000000
+   },
+   "curves": [
+    {
+     "fn": "1000000 - 100000*x",
+     "label": "Population Decline"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-bac-v3-003",
+   "wc-bio12-bac-v3-011",
+   "wc-bio12-bac-v3-016",
+   "wc-bio12-bac-v3-017",
+   "wc-bio12-bac-v3-029",
+   "wc-bio12-bac-v3-030",
+   "wc-bio12-bac-v3-034",
+   "wc-bio12-bac-v3-042",
+   "wc-bio12-bac-v3-058",
+   "wc-bio12-bac-v3-097",
+   "wc-bio12-bac-v3-112",
+   "wc-bio12-bac-v3-116",
+   "wc-bio12-bac-v3-009",
+   "wc-bio12-bac-v3-020",
+   "wc-bio12-bac-v3-023",
+   "wc-bio12-bac-v3-024",
+   "wc-bio12-bac-v3-031",
+   "wc-bio12-bac-v3-039",
+   "wc-bio12-bac-v3-040",
+   "wc-bio12-bac-v3-052",
+   "wc-bio12-bac-v3-054",
+   "wc-bio12-bac-v3-064",
+   "wc-bio12-bac-v3-067",
+   "wc-bio12-bac-v3-070",
+   "wc-bio12-bac-v3-083",
+   "wc-bio12-bac-v3-090",
+   "wc-bio12-bac-v3-107",
+   "wc-bio12-bac-v3-109",
+   "wc-bio12-bac-v3-110",
+   "wc-bio12-bac-v3-114"
+  ],
+  "unresolved": {
+   "wc-bio12-bac-v3-002": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-005": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-006": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-007": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-010": [
+    "judge: Incorrectly depicts an ecological pyramid of numbers instead of IUCN species count statistics."
+   ],
+   "wc-bio12-bac-v3-012": [
+    "label (304.984375, 277.94, 405.015625, 294.06) overlaps label (382.42578125, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio12-bac-v3-013": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-014": [
+    "judge: Diagram shows insects and animals, but card is about plant diversity and India's mega-diversity."
+   ],
+   "wc-bio12-bac-v3-015": [
+    "no spec"
+   ],
+   "wc-bio12-bac-v3-018": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-019": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-025": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-026": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-027": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-033": [
+    "judge: Diagram misattributes Amazon biodiversity numbers to trophic levels (e.g. Hawk: 427, Frog: 1300)."
+   ],
+   "wc-bio12-bac-v3-035": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-036": [
+    "figure shows 3 ('Spec. 3') - not in the card's text",
+    "curve '5*exp(-(x-1)**2/0.05)' uses 0.05 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-bac-v3-037": [
+    "judge: Energy values in pyramid are inverted and incorrect (increasing upwards instead of decreasing)."
+   ],
+   "wc-bio12-bac-v3-038": [
+    "judge: The curve is drawn vertically near the origin, representing the wrong axis behavior for S = CA^Z."
+   ],
+   "wc-bio12-bac-v3-043": [
+    "curve '10/x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-bac-v3-045": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-047": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-050": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-053": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-055": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-056": [
+    "judge: Diagram incorrectly shows ecological pyramid of numbers instead of narrowly utilitarian economic values."
+   ],
+   "wc-bio12-bac-v3-057": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-060": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-063": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-065": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-066": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-068": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-071": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-072": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-074": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-076": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-079": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-080": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-081": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-082": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-085": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-087": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-091": [
+    "curve '5 + 0.1*sin(x)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5 + 0.1*sin(x)' uses 0.1 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-bac-v3-092": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-093": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-094": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-096": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-098": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-099": [
+    "judge: Diagram shows energy flow and 10% law instead of alien species invasion and Nile perch."
+   ],
+   "wc-bio12-bac-v3-102": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-105": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-106": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-108": [
+    "figure: the card's graph is a straight line - the figure's curve is not"
+   ],
+   "wc-bio12-bac-v3-111": [
+    "text family again"
+   ],
+   "wc-bio12-bac-v3-113": [
+    "figure shows 10 ('Hectares (×10³)') - not in the card's text"
+   ]
+  },
+  "stopped": null
  }
 }

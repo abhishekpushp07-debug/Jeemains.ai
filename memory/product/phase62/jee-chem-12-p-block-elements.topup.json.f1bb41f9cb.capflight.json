@@ -1,0 +1,231 @@
+{
+"specs": {
+"Silica reacts with sodium hydroxide: SiO2 + 2NaOH → Na2SiO3 + H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[Na+].[OH-]"
+],
+"products": [
+"[Na+].[Na+].[O-][Si](=O)[O-]",
+"O"
+],
+"conditions": "heat",
+"caption": "Reaction of silica with sodium hydroxide"
+},
+"Silica reacts with hydrofluoric acid: SiO2 + 4HF → SiF4 + 2H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"caption": "Reaction of silica with hydrofluoric acid"
+},
+"Direct oxidation of carbon with heat yields CO2: C(s) + O2(g) → CO2(g).": {
+"family": "scheme",
+"reactants": [
+"[C]",
+"O=O"
+],
+"products": [
+"O=C=O"
+],
+"conditions": "heat",
+"caption": "Direct oxidation of carbon to carbon dioxide"
+},
+"Methane combustion produces CO2 and water: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g).": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "combustion",
+"caption": "Combustion of methane producing CO2 and water"
+},
+"Laboratory preparation of CO2: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": {
+"family": "scheme",
+"reactants": [
+"[Ca++].[O-]C(=O)[O-]",
+"Cl"
+],
+"products": [
+"[Ca++].[Cl-].[Cl-]",
+"O=C=O",
+"O"
+],
+"caption": "Laboratory preparation of CO2 from CaCO3 and HCl"
+},
+"Methyl chloride and silicon react to form MeSiCl3, Me2SiCl2, Me3SiCl, and Me4Si.": {
+"family": "scheme",
+"reactants": [
+"CCl",
+"[Si]"
+],
+"products": [
+"C[Si](Cl)(Cl)Cl",
+"C[Si](C)(Cl)Cl",
+"C[Si](C)(C)Cl",
+"C[Si](C)(C)C"
+],
+"conditions": "Cu, 570K",
+"caption": "Synthesis of methylchlorosilanes and methylsilanes"
+},
+"Borax structure features tetranuclear units of [B4O5(OH)4]2-.": {
+"family": "skeletal",
+"smiles": "O[B-]12OB(O)OB(O)O[B-]1(O)O2",
+"name": "[B4O5(OH)4]2-"
+},
+"Borax hydrolysis reaction: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": {
+"family": "scheme",
+"reactants": [
+"[Na+].[Na+].O[B-]12OB(O)OB(O)O[B-]1(O)O2",
+"O"
+],
+"products": [
+"[Na+].[OH-]",
+"OB(O)O"
+],
+"caption": "Hydrolysis of borax to sodium hydroxide and boric acid"
+},
+"H3BO3 solubility increases significantly from cold to hot water.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 373
+},
+"y": {
+"label": "s (g/100mL)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.0035*(x-273)**2 + 2.5",
+"label": "H3BO3"
+}
+],
+"caption": "Solubility of boric acid in water vs temperature"
+},
+"Boric acid is synthesized by acidifying an aqueous borax solution.": {
+"family": "scheme",
+"reactants": [
+"[Na+].[Na+].O[B-]12OB(O)OB(O)O[B-]1(O)O2",
+"[H+].[Cl-]"
+],
+"products": [
+"OB(O)O",
+"[Na+].[Cl-]"
+],
+"caption": "Synthesis of boric acid by acidifying borax"
+},
+"Boric acid has planar BO3 units linked into layers by hydrogen bonds.": {
+"family": "skeletal",
+"smiles": "OB(O)O",
+"name": "boric acid"
+},
+"Heating H3BO3 above 370K yields metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"OB=O",
+"O"
+],
+"conditions": "370K",
+"caption": "Dehydration of boric acid to metaboric acid"
+},
+"Metaboric acid decomposes into boric oxide (B2O3) upon further heating.": {
+"family": "scheme",
+"reactants": [
+"OB=O"
+],
+"products": [
+"O=BOB=O",
+"O"
+],
+"conditions": "> 370K",
+"caption": "Dehydration of metaboric acid to boric oxide"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 27,
+"code_ok": 13,
+"judged_ok": 13,
+"ideas": 50,
+"template_coverage_after": 0.26
+},
+"why": {},
+"figplan": {
+"Zeolites catalyze hydrocarbon cracking and isomerisation in petrochemical industries.": "photo:zeolite catalyst",
+"ZSM-5 zeolite converts alcohols directly into gasoline.": "photo:gasoline production",
+"Carbon dioxide (CO2) is not poisonous, unlike carbon monoxide (CO).": "concept",
+"Silica reacts with sodium hydroxide: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"Silica reacts with hydrofluoric acid: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Petrochemical industries utilize zeolites as catalysts for cracking and isomerisation.": "photo:industrial reactor",
+"Alcohols are converted into gasoline using the zeolite ZSM-5.": "scheme",
+"Direct oxidation of carbon with heat yields CO2: C(s) + O2(g) → CO2(g).": "scheme",
+"Methane combustion produces CO2 and water: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g).": "scheme",
+"Laboratory preparation of CO2: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "scheme",
+"CO2 lacks the poisonous nature characteristic of carbon monoxide.": "concept",
+"Silica dissolution in alkali: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"Etching of silica by HF: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Cracking and isomerisation of hydrocarbons are catalyzed by zeolites.": "photo:zeolite pores",
+"ZSM-5 is a specific zeolite type for alcohol-to-gasoline conversion.": "concept",
+"Silicon tetrafluoride formation: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Methyl chloride and silicon react to form MeSiCl3, Me2SiCl2, Me3SiCl, and Me4Si.": "scheme",
+"Hydrocarbon isomerisation in petrochemicals is facilitated by zeolite catalysts.": "photo:petrochemical plant",
+"Gasoline synthesis from alcohol utilizes the ZSM-5 zeolite catalyst.": "scheme",
+"Diamond serves as an abrasive for tool sharpening and dye making.": "photo:diamond abrasive",
+"Tungsten filaments for electric bulbs are manufactured using diamond.": "photo:incandescent bulb",
+"Graphite structure consists of planar hexagonal rings in layers.": "skeletal",
+"The inter-layer distance in the graphite crystal structure is 340 pm.": "concept",
+"Graphite acts as a dry lubricant for high-temperature machinery.": "photo:graphite lubricant",
+"Fullerenes comprise C60, C70, and even-numbered clusters up to C350+.": "concept",
+"Every carbon atom in the C60 fullerene undergoes sp2 hybridisation.": "concept",
+"Delocalised molecular orbital electrons provide C60 with aromatic character.": "concept",
+"C60 bond lengths: C-C single (143.5 pm) and double (138.3 pm).": "concept",
+"Carbon black is a pigment in ink and a filler in tyres.": "photo:automobile tyre",
+"Diamond mass is measured in carats (1 carat = 200 mg).": "concept",
+"Borax is a white crystalline solid with formula Na2B4O7·10H2O.": "photo:borax powder",
+"Borax structure features tetranuclear units of [B4O5(OH)4]2-.": "skeletal",
+"The accurate formula for borax is Na2[B4O5(OH)4]·8H2O.": "concept",
+"Aqueous solutions of borax are alkaline due to hydrolysis.": "concept",
+"Borax hydrolysis reaction: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": "scheme",
+"Orthoboric acid (H3BO3) is a white crystalline solid with a soapy feel.": "photo:boric acid crystals",
+"H3BO3 solubility increases significantly from cold to hot water.": "graph",
+"Boric acid is synthesized by acidifying an aqueous borax solution.": "scheme",
+"Hydrolysis of boron halides or hydrides produces boric acid.": "concept",
+"Boric acid has planar BO3 units linked into layers by hydrogen bonds.": "skeletal",
+"Hydrogen bonds in boric acid structure are represented by dotted lines.": "concept",
+"Boric acid acts as a Lewis acid: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": "concept",
+"Heating H3BO3 above 370K yields metaboric acid (HBO2).": "scheme",
+"Metaboric acid decomposes into boric oxide (B2O3) upon further heating.": "scheme",
+"Diborane (B2H6) is the simplest known hydride of boron.": "concept",
+"Diborane synthesis: 4BF3 + 3LiAlH4 → 2B2H6 + 3LiAlF4 (in ether).": "concept",
+"Laboratory preparation: Oxidation of NaBH4 with iodine produces diborane.": "concept",
+"Industrial diborane production: BF3 reacts with NaH at 450K.": "concept",
+"Diborane is a highly toxic, colourless gas boiling at 180 K.": "concept",
+"Diborane combustion in air releases high energy (1976 kJ/mol).": "concept",
+"Reaction with water: Boranes hydrolyse to form boric acid.": "concept",
+"Diborane reacts with Lewis bases (L) to form BH3·L adducts.": "concept",
+"Diborane reaction with trimethylamine: B2H6 + 2NMe3 → 2BH3·NMe3.": "concept",
+"Diborane reacts with carbon monoxide to form the adduct BH3·CO.": "scheme",
+"Initial reaction with ammonia: B2H6 + 2NH3 → [BH2(NH3)2]+[BH4]-.": "concept",
+"Heating the ammonia-diborane adduct synthesizes borazine (B3N3H6).": "concept",
+"Borazine (B3N3H6) is structurally termed 'inorganic benzene'.": "concept",
+"Metal borohydrides (Li, Na) are prepared using B2H6 and metal hydrides.": "concept",
+"Orthoboric acid is commonly applied as a mild antiseptic.": "photo:antiseptic solution",
+"Aluminium is a silvery-white metal with high conductivity and tensile strength.": "photo:aluminium foil"
+}
+}

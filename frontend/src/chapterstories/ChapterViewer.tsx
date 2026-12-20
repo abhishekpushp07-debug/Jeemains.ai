@@ -355,7 +355,7 @@ const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, 
       {mode ? <LinearGradient colors={[...story.chromeScrim]} style={[styles.chromeScrim, { height: insets.top + 150 }]} pointerEvents="none" /> : null}
       <Animated.View pointerEvents="none" onLayout={(e) => { const h = Math.round(e.nativeEvent.layout.height); if (Math.abs(h - chromeH) > 1) setChromeH(h); }} style={[styles.chrome, { paddingTop: insets.top + 8 }, chrome]}>
         <View testID={active ? `${P}-segments` : undefined} style={styles.segs}>
-          {segs.map((s, j) => <View key={s.id} testID={active ? `${P}-seg-${j}` : undefined} style={[styles.seg, { backgroundColor: s.on ? story.seg.done : story.seg.next }]} />)}
+          {segs.map((s, j) => <View key={s.id} testID={active ? `${P}-seg-${j}` : undefined} style={[styles.seg, { backgroundColor: s.on ? story.seg.done : story.seg.next }, s.on ? styles.segLit : null]} />)}
         </View>
         <View style={styles.names}>
           <T testID={active ? `${P}-topic` : undefined} variant="label" style={{ color: story.palette.text }}>{names[0]}</T>
@@ -420,9 +420,12 @@ const styles = StyleSheet.create({
   chrome: { position: "absolute", left: 0, right: 0, top: 0, paddingHorizontal: 12, gap: 10 },
   segs: { flexDirection: "row", gap: 4 },
   seg: { flex: 1, height: 3, borderRadius: 2 },
+  segLit: { boxShadow: "0 0 6px rgba(255,255,255,0.55)" }, // Phase 63b: the filled progress glows like lit glass
   names: { minHeight: 40, justifyContent: "center", paddingRight: 100 },
   buttons: { position: "absolute", right: 6, flexDirection: "row", gap: 2 },
-  btn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  // Phase 63b: the pause / close controls as glossy glass droplets (same 44 pt box, same tap zone)
+  btn: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 22, backgroundColor: "rgba(255,255,255,0.1)", borderWidth: 1, borderColor: "rgba(255,255,255,0.26)",
+    boxShadow: "inset 0 1.5px 0 rgba(255,255,255,0.55), inset 0 -6px 10px -6px rgba(255,255,255,0.25), 0 4px 12px rgba(0,0,0,0.35)" },
   pause: { flexDirection: "row", gap: 4 },
   pauseBar: { width: 4, height: 16, borderRadius: 1.5 },
   fadeWrap: { position: "absolute", left: 0, right: 0, bottom: 0, height: 120, alignItems: "center" },

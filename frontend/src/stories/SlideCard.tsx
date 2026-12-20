@@ -59,6 +59,20 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
           ) : null}
           <T testID="story-slide-title" variant="title" style={[styles.title, compact && styles.titleCompact]}>{slide.title}</T>
           <T testID="story-slide-text" variant="body" tone="secondary">{slide.text}</T>
+          {slide.asked_in || slide.beyond_ncert ? (
+            <View style={styles.tags}>
+              {slide.asked_in ? (
+                <View testID="story-slide-asked" style={[styles.tag, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
+                  <T variant="label" style={{ color: colors.onSurface }}>{slide.asked_in}</T>
+                </View>
+              ) : null}
+              {slide.beyond_ncert ? (
+                <View testID="story-slide-beyond" style={[styles.tag, { backgroundColor: colors.glassTop, borderColor: colors.brand }]}>
+                  <T variant="label" style={{ color: colors.brand }}>Beyond NCERT</T>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
           {slide.note ? (
             <View style={[styles.row, { backgroundColor: colors.glassTop, borderColor: colors.rim }]}>
               <View style={[styles.dot, { backgroundColor: colors.brand }]} />
@@ -87,4 +101,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.md, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.lg, paddingVertical: space.md },
   dot: { width: 8, height: 8, borderRadius: 4 },
   rowText: { flex: 1, minWidth: 0 },
+  tags: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.xs },
+  tag: { borderRadius: radius.pill, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.xs },
 });

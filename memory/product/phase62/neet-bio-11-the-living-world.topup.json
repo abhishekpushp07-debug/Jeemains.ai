@@ -1,32 +1,73 @@
 {
  "plan": {
   "s91": [
-   "In vitro growth of unicellular organisms is observed by counting cells under a microscope.",
-   "A dead organism does not grow.",
-   "A brain-dead patient in a coma has no self-consciousness."
+   "Mangifera, Solanum, and Panthera represent the genus level of taxonomic categories.",
+   "Phylum is the category formed by animal classes like fishes, amphibians, reptiles, birds, and mammals."
+  ],
+  "s02": [
+   "In taxonomic classification, Mangifera, Solanum, and Panthera are examples of the genus category.",
+   "Classes of animals like fishes, amphibians, reptiles, birds, and mammals constitute a Phylum."
+  ],
+  "s01": [
+   "Modern taxonomy uses external/internal structure, cell structure, development processes, and ecological information.",
+   "Systematics, from Latin ‘systema’, denotes the systematic arrangement of living organisms.",
+   "Even with 1.7-1.8 million species known, many plants and animals still remain unknown.",
+   "Taxonomic studies provide essential knowledge utilized in agriculture, forestry, and various industries.",
+   "Understanding bio-resources and their diversity relies heavily on systematic taxonomic studies."
   ]
  },
  "batches": [
   {
    "sub": "s91",
-   "ideas": 3,
-   "cards": 2
+   "ideas": 2,
+   "cards": 0
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 5,
+   "cards": 4
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "title": "Practical Applications of Taxonomy",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "figure shows 3 ('3') - not in the card's text",
+    "figure shows 4 ('4') - not in the card's text",
+    "figure shows 5 ('5') - not in the card's text"
+   ]
+  }
+ ],
  "flags": 0,
  "rewrites": 0,
  "redrafted": 0,
  "field_fixes": 0,
  "lean": true,
- "failed_rules": [],
+ "failed_rules": [
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 5 ('5') - not in the card's text",
+  "figure shows 3 ('Species 3') - not in the card's text",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure shows 5 ('5') - not in the card's text",
+  "figure: venn: only for genuine set / overlap ideas (use a bar or fraction figure)"
+ ],
  "aligned_examples": {
   "fixed": 0,
   "checked": 0
  },
  "verify": {
-  "checked": 2,
-  "agreed": 2,
+  "checked": 5,
+  "agreed": 5,
   "disputed": 0,
   "card_wrong": 0,
   "verifier_wrong": 0,
@@ -42,81 +83,170 @@
   "flags": 1
  },
  "dupes": [
-  "Growth as a Non-Defining Property of Life"
+  "Genus: A Taxon of Related Species",
+  "Magnitude of Global Biodiversity"
  ],
  "retagged": [],
  "dropped_publish": [],
  "vision": [
   {
-   "title": "In Vitro Growth Measurement of Unicellular Organisms",
-   "key": "kit/6b8cd6526d4a27c2.webp",
+   "title": "The Basis of Modern Taxonomic Studies",
+   "key": "kit/4bfbe88eec24adc0.webp",
    "pass": false,
-   "why": "Diagram shows meiosis instead of bacterial cell division and cell number counting.",
+   "why": "The text-box flow is incomplete and fails to list all four key taxonomic criteria.",
+   "round": 1
+  },
+  {
+   "title": "Systematics: The Science of Biological Order",
+   "key": "kit/9ad176ef645b5cde.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents the card's non-visual biological systematics concepts.",
+   "round": 1
+  },
+  {
+   "title": "Taxonomy and Bio-resource Diversity",
+   "key": "kit/8b8130795eefd95f.webp",
+   "pass": false,
+   "why": "Diagram only shows card title instead of taxonomic hierarchy or biological diversity example.",
    "round": 1
   }
  ],
  "first_pass": {
-  "cards": 1,
+  "cards": 3,
   "template_planned": 0,
   "first_pass_ok": 0,
   "rate": 0.0,
-  "photo_planned": 1,
-  "concept_planned": 0
+  "photo_planned": 0,
+  "concept_planned": 3
  },
- "photos": [
-  [
-   "In Vitro Growth Measurement of Unicellular Organisms",
-   "Cells_under_microscope-4.jpg"
-  ]
- ],
+ "photos": [],
  "figure_unresolved": [],
- "concept_figures": 0,
+ "concept_figures": 3,
  "import": {
-  "checked": 1,
-  "imported": 0,
-  "added": 0,
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
   "updated": 0,
-  "failures": [
-   {
-    "id": "wc-bio11-tlw-v3-068",
-    "reasons": [
-     "no PYQ counts or statistics"
-    ]
-   }
-  ]
+  "failures": []
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-bio11-tlw-v3-068",
+   "id": "wc-bio11-tlw-v3-093",
    "exams": [
     "NEET"
    ],
    "chapter_id": "neet-bio-11-the-living-world",
-   "subtopic_id": "neet-bio-11-the-living-world-s91",
-   "title": "In Vitro Growth Measurement of Unicellular Organisms",
-   "gist": "Unicellular growth is measured in lab cultures by counting cell numbers under a microscope, where growth and reproduction are synonymous.",
-   "core": "In biology, growth is defined by two twin parameters: an increase in total mass and an increase in the number of individuals. For unicellular organisms like bacteria or Amoeba, a single cell division results in two new individuals, making the terms 'growth' and 'reproduction' synonymous and mutually inclusive. In a laboratory or in vitro setting, this process is easily quantified. By observing a sample of the culture under a microscope, one can simply count the number of cells present at different time intervals to determine the growth rate. This method works because every cell division adds to the population count. However, this clarity is lost in multicellular organisms where growth involves internal biomass accumulation rather than just population increase.",
-   "example": "A lab technician observes a Petri dish containing 100 bacterial cells. After 20 minutes, the cells divide. Upon counting under a microscope, the number of cells is found to be 200. The growth is recorded as a 100% increase in cell number. Check: 200 cells - 100 cells = 100 cell increase.",
-   "shortcut": "In single-celled life: Growth = Reproduction = Increase in cell count. Count cells to measure growth.",
-   "insight": "Unlike us, where growing tall doesn't mean making a twin, for a bacterium, growing simply means doubling its population.",
-   "trap": "Assuming growth in multicellular organisms always equals population increase; they differ, since growth there is mainly internal biomass accumulation, not new individuals.",
-   "ncert": "NCERT (pre-2023 edition), 1.1 What is 'Living'?",
+   "subtopic_id": "neet-bio-11-the-living-world-s01",
+   "title": "The Basis of Modern Taxonomic Studies",
+   "gist": "Modern taxonomy integrates external-internal anatomy, cellular structure, developmental patterns, and ecological data to classify organisms accurately.",
+   "core": "Taxonomy has evolved from mere external descriptions to a holistic science. To classify an organism today, scientists examine its external morphology and internal anatomy (internal structure). Furthermore, the specific structure of the cell (prokaryotic vs eukaryotic), the developmental process (embryogeny), and the ecological information (habitat and role in nature) are indispensable. These features provide a comprehensive view of an organism's identity. This multidimensional approach ensures that classification reflects true biological complexity rather than superficial resemblance. It is applied when a newly discovered species needs to be placed within the existing hierarchy. Modern studies fail if they rely solely on one parameter like gross morphology.",
+   "example": "Consider two plants with similar red flowers. Modern taxonomy looks at their cell wall composition, how their embryos develop from a zygote, and whether they live in deserts or marshes. If one has 2n=14 chromosomes and the other 2n=28, they are distinct taxa despite the similar flowers. Check: These are 4 distinct criteria.",
+   "shortcut": "Remember C-I-C-N: Characterisation, Identification, Classification, and Nomenclature are the four pillars of taxonomic process.",
+   "insight": "Like identifying a person not just by face, but by their DNA, bone structure, and how they grew up, modern taxonomy looks 'under the hood' of an organism.",
+   "trap": "Thinking that only external morphological characters (like height or color) are used in modern classification.",
+   "ncert": "NCERT Biology XI, 1.1 Diversity in the Living World",
    "figure": {
-    "key": "the-living-w/688a3229e9fe0451.webp",
-    "kind": "free",
-    "source": "Wikimedia Commons",
-    "credit": "Felixwoso",
-    "licence": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Cells_under_microscope-4.jpg",
-    "family": "photo"
+    "key": "kit/4bfbe88eec24adc0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Basis of Modern Taxonomic Studies",
+      "Modern taxonomy integrates external-internal anatomy"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-tlw-v3-094",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-the-living-world",
+   "subtopic_id": "neet-bio-11-the-living-world-s01",
+   "title": "Systematics: The Science of Biological Order",
+   "gist": "Systematics, from 'systema', involves the systematic arrangement and evolutionary relationships of organisms, as pioneered by Linnaeus.",
+   "core": "The term systematics originates from the Latin word 'systema', implying a methodical arrangement of life. Originally focused on naming and grouping, its scope was expanded by Carolus Linnaeus, who titled his famous work 'Systema Naturae'. Unlike basic taxonomy, systematics specifically accounts for evolutionary relationships (phylogeny) between organisms. It seeks to understand how species are related through common ancestry while incorporating identification, nomenclature, and classification. This branch is used to reconstruct the 'Tree of Life'. Systematics is the preferred term when the study aims to map the history of diversification. It is not limited to static categories but views life as a dynamic, evolving lineage.",
+   "example": "In systematics, we don't just group humans and monkeys because they look similar. We analyze fossils and DNA to show they share a common ancestor. This 'evolutionary' link is what makes the study 'Systematics' rather than just 'Taxonomy'. Check: Systema = Systematic arrangement.",
+   "shortcut": "Systematics = Taxonomy + Evolutionary Relationships. Remember 'Systema Naturae' was Linnaeus's publication.",
+   "insight": "Think of taxonomy as a library's filing system and systematics as the family tree of the authors who wrote the books.",
+   "trap": "Students often treat systematics and taxonomy as identical; taxonomy covers identification, naming and classification, while systematics adds evolutionary relationships among",
+   "ncert": "NCERT Biology XI, 1.1 Diversity in the Living World",
+   "figure": {
+    "key": "kit/9ad176ef645b5cde.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Systematics: The Science of Biological Order",
+      "as pioneered by Linnaeus"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-bio11-tlw-v3-095",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-the-living-world",
+   "subtopic_id": "neet-bio-11-the-living-world-s01",
+   "title": "Taxonomy and Bio-resource Diversity",
+   "gist": "Systematic taxonomic studies are essential for understanding the diversity of life and effectively managing Earth's biological wealth.",
+   "core": "Humanity's interest in diversity began with the basic needs for food, clothing, and shelter. Early classifications were based on these 'uses'. However, modern systematic studies go deeper to categorize bio-resources based on their unique characteristics. By organizing organisms into taxa, we can study the vast diversity of 1.7-1.8 million species without getting overwhelmed. This systematic knowledge is the prerequisite for all biodiversity conservation efforts. It helps us track which resources are abundant and which are at risk. In a JEE context, remember that 'taxa' can represent different levels (e.g., Insects, Mammals, Plants). Systematic study is the only way to turn 'nature' into 'data' for conservation.",
+   "example": "To conserve 'Mammals', we must first define the taxon 'Mammalia' (external ears, body hair). If we find 5,000 species in this taxon, we can monitor their population. Without this systematic grouping, we couldn't even count them. Check: Taxa allows counting and management.",
+   "shortcut": "Bio-resources + Diversity Study = Systematic Taxonomy.",
+   "insight": "You can't protect what you haven't named and categorized. Taxonomy is the first step in the 'Save the Earth' manual.",
+   "trap": "Thinking early classifications were scientific; they were actually purely utilitarian (based on 'use').",
+   "ncert": "NCERT Biology XI, 1.1 Diversity in the Living World",
+   "figure": {
+    "key": "kit/8b8130795eefd95f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Taxonomy and Bio-resource Diversity"
+     ]
+    }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-bio11-tlw-v3-068": {
-   "family": "photo"
+  "wc-bio11-tlw-v3-093": {
+   "family": "flow",
+   "steps": [
+    "The Basis of Modern Taxonomic Studies",
+    "Modern taxonomy integrates external-internal anatomy"
+   ]
+  },
+  "wc-bio11-tlw-v3-094": {
+   "family": "flow",
+   "steps": [
+    "Systematics: The Science of Biological Order",
+    "as pioneered by Linnaeus"
+   ]
+  },
+  "wc-bio11-tlw-v3-095": {
+   "family": "flow",
+   "steps": [
+    "Taxonomy and Bio-resource Diversity"
+   ]
   }
  }
 }

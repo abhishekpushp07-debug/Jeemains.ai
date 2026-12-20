@@ -4338,21 +4338,10 @@
    ]
   },
   "wc-phy12-ew-v3-033": {
-   "family": "cycle",
-   "steps": [
-    {
-     "label": "ΔE/Δt"
-    },
-    {
-     "label": "B-field"
-    },
-    {
-     "label": "ΔB/Δt"
-    },
-    {
-     "label": "E-field"
-    }
-   ]
+   "family": "displacement",
+   "surfaces": true,
+   "note": "Field Symmetry and the Ampere-Maxwell Law",
+   "seed": 32
   },
   "wc-phy12-ew-v3-034": {
    "family": "graph",
@@ -4727,10 +4716,22 @@
    ]
   },
   "wc-phy12-ew-v3-070": {
-   "family": "flow",
-   "steps": [
-    "Microwave Applications",
-    "Check: Δf ≪ f (2 kHz ≪ 10 GHz)"
+   "family": "graph",
+   "x": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "Δf (kHz)",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "2*x*10/300",
+     "label": "Δf = 2vf/c"
+    }
    ]
   },
   "wc-phy12-ew-v3-071": {
@@ -4866,6 +4867,37 @@
     "point (5.796, 8.5) is not on its curve"
    ],
    "wc-phy12-ew-v3-073": [
+    "text family again"
+   ]
+  },
+  "stopped": null
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-ew-v3-033",
+   "wc-phy12-ew-v3-070"
+  ],
+  "unresolved": {
+   "wc-phy12-ew-v3-065": [
+    "text family again"
+   ],
+   "wc-phy12-ew-v3-071": [
+    "curve 'exp(-(x-2.45)**2/0.1)' uses 0.1 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-ew-v3-074": [
+    "figure shows 0.5 ('Sun (peak 0.5μm)') - not in the card's text",
+    "curve '(x/0.5)**(-5)/(exp(2.898/0.5/x)-1)*0.00005' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-ew-v3-077": [
+    "text family again"
+   ],
+   "wc-phy12-ew-v3-078": [
+    "curve '(x>400)*0.9' uses 0.9 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-ew-v3-080": [
+    "text family again"
+   ],
+   "wc-phy12-ew-v3-083": [
     "text family again"
    ]
   },

@@ -1,7 +1,7 @@
 // Phase 59 (REQ-1245): the Power sheet: Exam shortcut (green), Insight, Example and Trap in their section colours.
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,12 +9,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/src/icons/Icon";
 
 import { GlassCard } from "@/src/glass/Glass";
-import { type Hue, useTheme } from "@/src/theme";
+import { DropletLens, LiquidMaterial, SpecArc } from "@/src/glass/liquid";
+import { type Hue, liquidOf, useTheme } from "@/src/theme";
 import { useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import type { WitCard } from "./data";
 import { bloodInk } from "./Balloon";
 
+const solidWash = (wash: string) => ((Platform.OS === "web" ? { backgroundImage: `linear-gradient(${wash}, ${wash})` } : { experimental_backgroundImage: `linear-gradient(${wash}, ${wash})` }) as ViewStyle);
 type SectionIcon = "bolt" | "info" | "formula" | "target" | "book";
 /** Phase 62-UI (REQ-1295): one Power section, the Chapter Stories band (WitCardView's Labelled, kept as is there) with
  *  its heading in blood red; the band, icon and body keep their section colours. */
@@ -22,7 +24,8 @@ function Section({ testID, icon, label, text, hue }: { testID: string; icon: Sec
   const { colors, scheme } = useTheme();
   const light = scheme === "light";
   return (
-    <View testID={testID} style={[styles.block, styles.band, { backgroundColor: hue.wash, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }]}>
+    // Phase 63b: each section on a solid, readable inner panel (its section wash over the solid surface)
+    <View testID={testID} style={[styles.block, styles.band, solidWash(hue.wash), { backgroundColor: colors.surface, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }]}>
       <View style={styles.tag}>
         <Icon name={icon} size={13} color={hue.stroke} strokeWidth={icon === "bolt" ? 1.9 : 1.5} filled={icon === "bolt"} />
         <T testID={`${testID}-head`} variant="eyebrow" style={{ color: bloodInk(scheme) }}>{label}</T>
@@ -41,7 +44,7 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
   const y = useSharedValue(0);
   const f = card?.figure;
   // 18 Dec: what the line says per kind; a drawn (kit) figure shows its own credit, and no credit means no line
-  const credit = !f ? "" : f.kind === "ai" ? "AI figure" : f.kind === "owned" ? `Image: ${f.source ?? "web"}` : f.kind === "kit" ? (f.credit ?? "").trim()
+  const credit = !f ? "" : f.kind === "ai" ? "Illustration: AI-generated for Wit Cards" : f.kind === "owned" ? `Image: ${f.source ?? "web"}` : f.kind === "kit" ? (f.credit ?? "").trim()
     : [f.source, f.licence].filter(Boolean).join(" · ") ? `Figure: ${[f.source, f.licence].filter(Boolean).join(" · ")}` : "";
   const { height: winH } = useWindowDimensions();
   // JRN-710: it also closes with a swipe down (past 80 pt or a flick)
@@ -63,10 +66,13 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
     <Pressable testID="power-sheet-backdrop" accessibilityLabel="Close" style={styles.back} onPress={onClose} />
     <Animated.View style={[styles.sheetBox, slide]}>
     <GlassCard testID="power-sheet" style={[styles.sheet, { paddingBottom: insets.bottom + 16, maxHeight: winH * 0.78 }]}>
+      {/* Phase 63b: a frosted Liquid Glass sheet (real blur under a lighter surface veil) with a bright top edge */}
+      <LiquidMaterial radius={28} live kind="sheet" shadow={false} />
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.under, { backgroundColor: colors.surface }]} />
+      <SpecArc radius={28} color={liquidOf(colors).spec} width={2} inset={10} />
       <GestureDetector gesture={drag}>
         <View testID="power-sheet-handle" style={styles.handle}>
-          <View style={[styles.grip, { backgroundColor: colors.borderStrong }]} />
+          <DropletLens radius={4} style={styles.grip} />
           <View style={styles.head}>
             <T variant="headline" numberOfLines={2} style={[styles.flex, { color: colors.text }]}>{card.title}</T>
             <Pressable testID="power-sheet-x" onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={4} style={[styles.x, { borderColor: colors.borderStrong }]}>
@@ -116,14 +122,14 @@ const styles = StyleSheet.create({
     marginVertical: -5 - StyleSheet.hairlineWidth, paddingVertical: 5, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth,
   },
   tag: { flexDirection: "row", alignItems: "center", gap: 6 },
-  under: { opacity: 0.9, borderTopLeftRadius: 28, borderTopRightRadius: 28 }, // legibility: the card must not show through
+  under: { opacity: 0.8, borderTopLeftRadius: 28, borderTopRightRadius: 28 }, // legibility: the card must not show through
   sheetBox: { position: "absolute", left: 0, right: 0, bottom: 0 },
   handle: { gap: 10 },
   head: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
   flex: { flex: 1 },
   x: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   sheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, gap: 12 },
-  grip: { alignSelf: "center", width: 40, height: 4, borderRadius: 2 },
+  grip: { alignSelf: "center", width: 44, height: 7, borderRadius: 4 },
   list: { flexGrow: 0, flexShrink: 1 },
   gap: { gap: 16, paddingHorizontal: 11, paddingVertical: 6 }, // room for the bands' negative margins (Labelled)
   close: { minHeight: 48, borderRadius: 24, borderWidth: 1, alignItems: "center", justifyContent: "center" },

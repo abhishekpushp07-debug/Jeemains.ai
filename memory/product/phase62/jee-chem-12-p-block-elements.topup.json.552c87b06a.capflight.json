@@ -1,0 +1,162 @@
+{
+"specs": {
+"Reaction of silica with hydrofluoric acid: SiO2 + 4HF → SiF4 + 2H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"caption": "Reaction of silica with hydrofluoric acid"
+},
+"Combustion of methane in excess oxygen: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) + Δ.": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "Δ",
+"caption": "Combustion of methane in excess oxygen"
+},
+"Orthoboric acid acting as a Lewis acid in water: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": {
+"family": "scheme",
+"reactants": [
+"OB(O)O",
+"O"
+],
+"products": [
+"O[B-](O)(O)O",
+"[OH3+]"
+],
+"caption": "Orthoboric acid acting as a Lewis acid in water"
+},
+"Thermal decomposition of orthoboric acid (H3BO3) above 370K yields metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"O=BO"
+],
+"conditions": "> 370 K",
+"caption": "Thermal decomposition of H3BO3 to HBO2"
+},
+"Strong heating of metaboric acid (HBO2) results in the formation of boric oxide (B2O3).": {
+"family": "scheme",
+"reactants": [
+"O=BO"
+],
+"products": [
+"O=BOB=O"
+],
+"conditions": "Strong heat",
+"caption": "Conversion of metaboric acid to boric oxide"
+},
+"Borazine (B3N3H6) is referred to as 'inorganic benzene' due to its structural similarity.": {
+"family": "skeletal",
+"smiles": "B1NBNBN1",
+"name": "borazine"
+},
+"Organic synthesis: LiBH4 and NaBH4 are widely used as reducing agents.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)C"
+],
+"products": [
+"CC(O)C"
+],
+"conditions": "NaBH4",
+"caption": "Reduction of propanone to propan-2-ol"
+},
+"Borohydride precursors: LiBH4 and NaBH4 are starting materials for other metal borohydrides.": {
+"family": "scheme",
+"reactants": [
+"[Li+].[BH4-]",
+"Cl[Al](Cl)Cl"
+],
+"products": [
+"[Al+3].[BH4-].[BH4-].[BH4-]",
+"[Li+].[Cl-]"
+],
+"caption": "Synthesis of aluminum borohydride"
+}
+},
+"report": {
+"template_planned": 29,
+"spec_written": 21,
+"code_ok": 10,
+"judged_ok": 8,
+"ideas": 53,
+"template_coverage_after": 0.151
+},
+"why": {},
+"figplan": {
+"Reaction of silica with sodium hydroxide: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"Reaction of silica with hydrofluoric acid: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Combustion of methane in excess oxygen: CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) + Δ.": "scheme",
+"Laboratory preparation of CO2: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "concept",
+"Silica reacts with aqueous sodium hydroxide to form sodium silicate (Na2SiO3) and water.": "scheme",
+"Silica dissolves in hydrofluoric acid (HF) to produce silicon tetrafluoride (SiF4) and water.": "scheme",
+"Chemical reaction of silica with HF: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Synthesis of methyl chlorosilanes from MeCl and Si: MeSiCl3, Me2SiCl2, Me3SiCl, and Me4Si.": "concept",
+"Graphite consists of planar hexagonal rings of carbon atoms arranged in a layered structure.": "skeletal",
+"Aromatic character of C60 Buckminsterfullerene arises from delocalised electrons in its molecular orbitals.": "concept",
+"Carbon black applications: Black pigment in ink and filler in automobile tyres.": "photo:automobile tyre",
+"Measurement of diamond: 1 carat is equivalent to exactly 200 mg.": "photo:diamond stone",
+"Borax: A white crystalline solid with the chemical formula Na2B4O7·10H2O.": "photo:borax crystals",
+"The actual structural formula of borax is Na2[B4O5(OH)4]·8H2O.": "concept",
+"Borax dissolves in water to produce an alkaline solution due to hydrolysis.": "concept",
+"Hydrolysis of borax: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3 (orthoboric acid).": "concept",
+"Orthoboric acid (H3BO3) is a white crystalline solid characterized by a soapy touch.": "photo:boric acid powder",
+"Orthoboric acid acting as a Lewis acid in water: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": "scheme",
+"Thermal decomposition of orthoboric acid (H3BO3) above 370K yields metaboric acid (HBO2).": "scheme",
+"Strong heating of metaboric acid (HBO2) results in the formation of boric oxide (B2O3).": "scheme",
+"Diborane (B2H6) is identified as the simplest known hydride of boron.": "concept",
+"Preparation of diborane: 4BF3 + 3LiAlH4 → 2B2H6 + 3LiAlF4 in diethyl ether.": "concept",
+"Laboratory synthesis of diborane: Oxidation of sodium borohydride (NaBH4) with iodine.": "concept",
+"Industrial diborane production: Reaction of BF3 with sodium hydride (NaH) at 450K.": "concept",
+"Diborane reacts with trimethylamine (NMe3) to form the adduct BH3·NMe3.": "concept",
+"Synthesis of borazine (B3N3H6) by heating the ammonia-diborane adduct.": "concept",
+"Borazine (B3N3H6) is referred to as 'inorganic benzene' due to its structural similarity.": "skeletal",
+"Preparation of LiBH4 and NaBH4: Reaction of metal hydrides with B2H6 in ether.": "concept",
+"Medical application: Orthoboric acid is commonly used as a mild antiseptic.": "photo:antiseptic bottle",
+"Aluminium properties: Silvery-white metal, high tensile strength, and high electrical/thermal conductivity.": "photo:aluminium rod",
+"Electrical conductivity of aluminium is twice that of copper on a weight-to-weight basis.": "concept",
+"Aluminium alloys: Al forms essential alloys with Cu, Mn, Mg, Si, and Zn.": "photo:alloy wheel",
+"Structure of anhydrous AlCl3: Dimerises through halogen bridging to form Al2Cl6.": "concept",
+"Carbon abundance: It is the seventeenth most abundant element by mass in Earth's crust.": "concept",
+"Stable isotopes of carbon: Naturally occurring carbon contains 12C and 13C.": "concept",
+"Radioactive carbon: In addition to stable isotopes, carbon exists as 14C.": "concept",
+"Nature of 14C: It is a radioactive isotope of carbon.": "concept",
+"Half-life of 14C: The radioactive isotope 14C has a half-life of 5770 years.": "concept",
+"Application of 14C: Used for determining the age of organic materials via radiocarbon dating.": "photo:ancient fossil",
+"Silicon abundance: Constitutes 27.7 % by mass of the Earth's crust.": "concept",
+"Organic synthesis: LiBH4 and NaBH4 are widely used as reducing agents.": "scheme",
+"Borohydride precursors: LiBH4 and NaBH4 are starting materials for other metal borohydrides.": "scheme",
+"Aluminium is the most abundant metal found in the Earth's crust.": "concept",
+"Important aluminium minerals: Bauxite (Al2O3·2H2O) and Cryolite (Na3AlF6).": "photo:bauxite ore",
+"Indian deposits: Aluminium is found as mica in MP, Karnataka, Orissa, and Jammu.": "photo:mica sheets",
+"Nihonium: A synthetic element with symbol Nh and atomic number 113.": "concept",
+"Atomic mass of Nihonium: The value is 286 g mol-1.": "concept",
+"Electronic configuration of Nihonium: [Rn] 5f14 6d10 7s2 7p1.": "concept",
+"Stability of Nihonium: The most stable isotope has a half-life of 20 seconds.": "concept",
+"Nihonium origin: It is a synthetically prepared radioactive element of Group 13.": "concept",
+"Atomic radius anomaly: Ga (135 pm) is smaller than Al (143 pm) due to d-screening.": "concept",
+"Successive ionization enthalpies in Group 13: The order is ΔiH1 < ΔiH2 < ΔiH3.": "concept",
+"Electronegativity trend: Decreases from B to Al, then increases marginally to Tl.": "concept",
+"Boron physical state: Extremely hard, black solid existing in multiple allotropic forms.": "photo:boron crystal",
+"Boron melting point: Unusually high due to its very strong crystalline lattice.": "concept",
+"Gallium melting point: Unusually low (303 K), causing it to be liquid in summer.": "concept",
+"Gallium application: High boiling point (2676 K) allows its use in high-temperature thermometry.": "photo:liquid gallium",
+"Group 13 density: The density of elements increases steadily from B to Tl.": "concept",
+"Inert pair effect: Poor shielding by d/f orbitals makes ns electrons unavailable for bonding.": "concept",
+"Stability of +1 oxidation state: Increases down the group in order Al<Ga<In<Tl.": "concept"
+}
+}

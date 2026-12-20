@@ -1,4 +1,5 @@
 // Phase 32: the Colleges screens' small parts, in the Wit Cards premium-glass look (theme tokens only).
+import { GlossOverlay, LiquidMaterial } from "@/src/glass/liquid";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
@@ -88,7 +89,9 @@ export function Chip({ label, on, onPress, testID, caret, icon }: { label: strin
   const { colors } = useTheme();
   const fg = on ? colors.onBrandPrimary : colors.text;
   return <PressScale testID={testID} onPress={() => { tapFeedback(); onPress(); }} accessibilityRole="button" accessibilityState={{ selected: on }}
-    style={[styles.chip, { backgroundColor: on ? colors.brandPrimary : colors.glassTop, borderColor: on ? colors.brandPrimary : colors.border }]}>
+    style={[styles.chip, on ? { backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary } : { borderColor: colors.border }]}>
+    {/* Phase 63c: a clear glass chip; the chosen one a glossy brand droplet */}
+    {on ? <GlossOverlay radius={18} strong /> : <LiquidMaterial radius={18} shadow={false} />}
     {icon ? <Icon name={icon} size={13} color={fg} /> : null}
     <T variant="label" style={{ color: fg }} numberOfLines={1}>{label}</T>
     {caret ? <T variant="caption" style={{ color: fg, opacity: 0.8 }}>▾</T> : null}

@@ -1,0 +1,295 @@
+{
+"specs": {
+"The electronic configuration of the unstable Helium molecule (He2) is (σ1s)2 (σ*1s)2.": {
+"family": "mo",
+"Z": 2,
+"caption": "MO diagram of unstable He2 (Bond Order = 0)"
+},
+"The Beryllium molecule (Be2) electronic configuration is σ1s2 σ*1s2 σ2s2 σ*2s2.": {
+"family": "mo",
+"Z": 4,
+"caption": "MO diagram of Be2 molecule (Bond Order = 0)"
+},
+"For the Li2 molecule, the bond order is calculated as 1/2(4 - 2) = 1.": {
+"family": "mo",
+"Z": 3,
+"caption": "MO diagram of Li2 (Bond Order = 1)"
+},
+"The C2 molecule possesses a bond order of 1/2(8 - 4) = 2.": {
+"family": "mo",
+"Z": 6,
+"caption": "MO diagram of C2 (Bond Order = 2)"
+},
+"The bond order of the Dioxygen molecule (O2) is 1/2(10 - 6) = 2.": {
+"family": "mo",
+"Z": 8,
+"caption": "MO diagram of O2 (Bond Order = 2)"
+},
+"Molecular orbital contours for 1s, 2pz, and 2px show distinct electron energy and density distributions.": {
+"family": "mooverlap",
+"caption": "Molecular orbital energy and density distributions"
+},
+"Due to sp3 hybridisation and lone pairs, the H2O molecule acquires a V-shape geometry.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "O",
+"X": "H",
+"formula": "H2O",
+"caption": "V-shape geometry of water due to two lone pairs"
+},
+"In ethene, the carbon-carbon bond consists of one axial sp2–sp2 sigma bond and one pi bond.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Axial sigma and lateral pi bonds in ethene"
+},
+"Both carbon atoms in ethyne (C2H2) retain two unhybridised orbitals, 2py and 2pz.": {
+"family": "sigmapi",
+"molecule": "C2H2",
+"caption": "Unhybridised 2py and 2pz orbitals in ethyne"
+},
+"In ethyne, one sp hybrid orbital of each carbon overlaps axially with hydrogen's s orbital.": {
+"family": "overlap",
+"kind": "s-p",
+"caption": "Axial overlap of carbon sp and hydrogen 1s orbitals"
+},
+"Square pyramidal molecules utilize sp3d2 hybridisation, mixing one s, three p, and two d orbitals.": {
+"family": "hybrid",
+"kind": "sp3d2",
+"caption": "sp3d2 hybridisation for square pyramidal molecules"
+},
+"Bromine pentafluoride (BrF5) is a standard example of a molecule with square pyramidal geometry.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 1,
+"A": "Br",
+"X": "F",
+"formula": "BrF5",
+"caption": "Square pyramidal geometry of BrF5"
+},
+"The experimental bond dissociation enthalpy for the hydrogen molecule (H2) is 435.8 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 400
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -500,
+"max": 100
+},
+"curves": [
+{
+"fn": "435.8*((1-exp(-0.02*(x-74)))**2 - 1)",
+"label": "H2 Curve"
+}
+],
+"caption": "Bond dissociation enthalpy of H2: 435.8 kJ/mol"
+},
+"The fluorine molecule (F2) possesses a relatively low bond dissociation enthalpy of 155 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 600
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -200,
+"max": 50
+},
+"curves": [
+{
+"fn": "155*((1-exp(-0.015*(x-144)))**2 - 1)",
+"label": "F2 Curve"
+}
+],
+"caption": "Low bond dissociation enthalpy of F2 (155 kJ/mol)"
+},
+"The observed bond length for the F–F bond in the F2 molecule is 144 pm.": {
+"family": "skeletal",
+"smiles": "FF",
+"name": "fluorine",
+"caption": "F2 molecule with 144 pm F-F bond length"
+},
+"Lewis dot structures give no information about the three-dimensional shapes of polyatomic molecules.": {
+"family": "lewis",
+"molecule": "NH3",
+"caption": "Lewis structure of ammonia (shape not represented)"
+},
+"At the minimum energy state, two hydrogen atoms bond with a length of 74 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "Energy",
+"min": -1,
+"max": 0.5
+},
+"points": [
+{
+"x": 74,
+"y": -0.8,
+"label": "74 pm"
+}
+],
+"caption": "Minimum energy state of H2 at 74 pm bond length"
+},
+"The H2 molecule forms through the axial overlap of 1s orbitals from two hydrogen atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Axial 1s-1s overlap in the H2 molecule"
+},
+"Sigma bonds form via s-p overlapping between half-filled s and p orbitals of approaching atoms.": {
+"family": "overlap",
+"kind": "s-p",
+"caption": "Sigma bond formation via s-p orbital overlap"
+},
+"Axial p–p overlapping occurs when half-filled p-orbitals of two atoms approach along the axis.": {
+"family": "overlap",
+"kind": "p-p",
+"caption": "Sigma bond formation via axial p-p overlap"
+},
+"In multiple bonds, pi bonds are formed by lateral overlap in addition to one sigma bond.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Lateral overlap forming a pi bond in multiple bonds"
+},
+"The VSEPR model is applicable to any resonance structure that can represent a molecule.": {
+"family": "lewis",
+"molecule": "CO2",
+"caption": "VSEPR applied to CO2 resonance structure"
+},
+"AB3 molecules with no lone pairs around the central atom always adopt trigonal planar geometry.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 0,
+"A": "B",
+"X": "F",
+"formula": "BF3",
+"caption": "Trigonal planar geometry of AB3 (no lone pairs)"
+},
+"Standard examples for AB3, AB4, and AB5 geometries are BF3, CH4, and PCl5.": {
+"family": "skeletal",
+"smiles": "ClP(Cl)(Cl)(Cl)Cl",
+"name": "PCl5",
+"caption": "PCl5 representing AB5 trigonal bipyramidal geometry"
+},
+"Hydrogen chloride (HCl) is linear and possesses a dipole moment of 1.07 D.": {
+"family": "dipole",
+"molecule": "HCl",
+"caption": "Linear HCl molecule with dipole moment 1.07 D"
+},
+"Hydrogen sulfide (H2S) has a bent geometry and a dipole moment of 0.95 D.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "S",
+"X": "H",
+"formula": "H2S",
+"caption": "Bent geometry of H2S (Dipole = 0.95 D)"
+},
+"CO2 is linear; its bond dipoles cancel out, resulting in a net dipole moment of 0.": {
+"family": "dipole",
+"molecule": "CO2",
+"caption": "Zero net dipole moment in linear CO2"
+},
+"NF3 has a trigonal-pyramidal geometry and a modest dipole moment of 0.23 D.": {
+"family": "dipole",
+"molecule": "NF3",
+"caption": "Trigonal pyramidal NF3 (Dipole = 0.23 D)"
+},
+"BF3 is trigonal-planar; its symmetric geometry results in a dipole moment of zero.": {
+"family": "dipole",
+"molecule": "BF3",
+"caption": "Zero dipole moment in symmetric BF3"
+},
+"Methane (CH4) is tetrahedral and non-polar, with a dipole moment of 0.": {
+"family": "dipole",
+"molecule": "CH4",
+"caption": "Non-polar tetrahedral methane molecule"
+}
+},
+"report": {
+"template_planned": 43,
+"spec_written": 37,
+"code_ok": 36,
+"judged_ok": 30,
+"ideas": 52,
+"template_coverage_after": 0.577
+},
+"why": {
+"The experimental H–C–C bond angle measured in the ethene molecule is 121°.": "Missing molecule drawing, only parallel lines shown.",
+"Square planar geometry is observed in complex ions such as [Ni(CN)4]2– and [Pt(Cl)4]2–.": "Incorrect text listing 4 bond pairs and 2 lone pairs.",
+"In its ground state, the central sulfur atom in SF6 has the configuration 3s2 3p4.": "Sulfur has 16 electrons, but 2p configuration is missing.",
+"During H2 formation, attractive (nucleus-electron) and repulsive (nucleus-nucleus, electron-electron) forces interact.": "Missing energy curve graph showing attractive and repulsive forces.",
+"Using only simple atomic orbital overlap, HNH and HOH bond angles should be 90°.": "Missing orbital diagram illustrating the 90° bond angle prediction.",
+"In AB2E molecules, the bond angle is typically reduced from 120° to 119.5°.": "Incorrect formula written as O2S instead of SO2"
+},
+"figplan": {
+"In molecular diagrams, a hydrogen bond is represented by a dotted line ( . . . ).": "concept",
+"The electronic configuration of the unstable Helium molecule (He2) is (σ1s)2 (σ*1s)2.": "mo",
+"The Beryllium molecule (Be2) electronic configuration is σ1s2 σ*1s2 σ2s2 σ*2s2.": "mo",
+"For the Li2 molecule, the bond order is calculated as 1/2(4 - 2) = 1.": "mo",
+"A carbon atom's ground state electronic configuration is 1s2 2s2 2p2.": "boxes",
+"The C2 molecule possesses a bond order of 1/2(8 - 4) = 2.": "mo",
+"The electronic configuration of an oxygen atom is 1s2 2s2 2p4.": "boxes",
+"The bond order of the Dioxygen molecule (O2) is 1/2(10 - 6) = 2.": "mo",
+"By symmetry, a 2pz orbital can combine with another 2pz but not with 2px/2py.": "mooverlap",
+"Molecular orbital contours for 1s, 2pz, and 2px show distinct electron energy and density distributions.": "mooverlap",
+"Due to sp3 hybridisation and lone pairs, the H2O molecule acquires a V-shape geometry.": "vsepr",
+"In ethene, the carbon-carbon bond consists of one axial sp2–sp2 sigma bond and one pi bond.": "sigmapi",
+"The experimental H–C–C bond angle measured in the ethene molecule is 121°.": "concept",
+"Both carbon atoms in ethyne (C2H2) retain two unhybridised orbitals, 2py and 2pz.": "sigmapi",
+"In ethyne, one sp hybrid orbital of each carbon overlaps axially with hydrogen's s orbital.": "overlap",
+"Hybridisation involving d-orbitals is possible because 3d orbital energies are comparable to 4s and 4p.": "concept",
+"Square planar geometry is observed in complex ions such as [Ni(CN)4]2– and [Pt(Cl)4]2–.": "concept",
+"Square pyramidal molecules utilize sp3d2 hybridisation, mixing one s, three p, and two d orbitals.": "hybrid",
+"Bromine pentafluoride (BrF5) is a standard example of a molecule with square pyramidal geometry.": "vsepr",
+"In its ground state, the central sulfur atom in SF6 has the configuration 3s2 3p4.": "concept",
+"The Lewis approach fails to explain why or how chemical bonds actually form.": "concept",
+"The experimental bond dissociation enthalpy for the hydrogen molecule (H2) is 435.8 kJ mol⁻¹.": "graph",
+"The equilibrium bond length between the two hydrogen nuclei in H2 is 74 pm.": "overlap",
+"The fluorine molecule (F2) possesses a relatively low bond dissociation enthalpy of 155 kJ mol⁻¹.": "graph",
+"The observed bond length for the F–F bond in the F2 molecule is 144 pm.": "skeletal",
+"Lewis dot structures give no information about the three-dimensional shapes of polyatomic molecules.": "lewis",
+"VSEPR theory successfully predicts the geometry of simple molecules but lacks a theoretical explanation.": "concept",
+"Valence Bond (VB) and Molecular Orbital (MO) theories are based on quantum mechanical principles.": "concept",
+"The Valence Bond (VB) theory was initially introduced by Heitler and London in 1947.": "photo:Heitler and London",
+"Linus Pauling and others later developed and refined the Valence Bond theory.": "photo:Linus Pauling",
+"During H2 formation, attractive (nucleus-electron) and repulsive (nucleus-nucleus, electron-electron) forces interact.": "concept",
+"At the minimum energy state, two hydrogen atoms bond with a length of 74 pm.": "graph",
+"The H2 molecule forms through the axial overlap of 1s orbitals from two hydrogen atoms.": "overlap",
+"Carbon's ground state configuration [He] 2s² 2p² has only two unpaired electrons.": "boxes",
+"In the excited state, carbon's configuration [He] 2s¹ 2px¹ 2py¹ 2pz¹ allows tetravalency.": "concept",
+"The 2s orbital is spherically symmetrical, while 2p orbitals possess directional dumbbell shapes.": "photo:s-orbital sphere",
+"Using only simple atomic orbital overlap, HNH and HOH bond angles should be 90°.": "concept",
+"Sigma bonds form via s-p overlapping between half-filled s and p orbitals of approaching atoms.": "overlap",
+"Axial p–p overlapping occurs when half-filled p-orbitals of two atoms approach along the axis.": "overlap",
+"In multiple bonds, pi bonds are formed by lateral overlap in addition to one sigma bond.": "sigmapi",
+"Sidgwick and Powell (1940) proposed that molecular shapes depend on valence shell electron pair repulsions.": "concept",
+"The VSEPR model is applicable to any resonance structure that can represent a molecule.": "lewis",
+"AB3 molecules with no lone pairs around the central atom always adopt trigonal planar geometry.": "vsepr",
+"Standard examples for AB3, AB4, and AB5 geometries are BF3, CH4, and PCl5.": "skeletal",
+"VSEPR theory accurately predicts the molecular geometry for most compounds of p-block elements.": "concept",
+"The formal theoretical basis of electron pair repulsion in VSEPR remains a subject of discussion.": "concept",
+"Hydrogen fluoride (HF) has a linear geometry and a dipole moment of 1.78 D.": "concept",
+"Hydrogen chloride (HCl) is linear and possesses a dipole moment of 1.07 D.": "dipole",
+"HBr has a linear geometry and its dipole moment is 0.79 D.": "dipole",
+"Hydrogen iodide (HI) is linear with the smallest halide dipole moment of 0.38 D.": "concept",
+"The H2 molecule is linear and has a zero dipole moment due to symmetry.": "concept",
+"Hydrogen sulfide (H2S) has a bent geometry and a dipole moment of 0.95 D.": "vsepr",
+"CO2 is linear; its bond dipoles cancel out, resulting in a net dipole moment of 0.": "dipole",
+"NF3 has a trigonal-pyramidal geometry and a modest dipole moment of 0.23 D.": "dipole",
+"BF3 is trigonal-planar; its symmetric geometry results in a dipole moment of zero.": "dipole",
+"Methane (CH4) is tetrahedral and non-polar, with a dipole moment of 0.": "dipole",
+"Chloroform (CHCl3) has a tetrahedral geometry and a dipole moment of 1.04 D.": "concept",
+"Carbon tetrachloride (CCl4) is tetrahedral and has a zero dipole moment due to symmetry.": "dipole",
+"AB2E type molecules are bent because lone pair-bond pair repulsion exceeds bond pair-bond pair repulsion.": "concept",
+"In AB2E molecules, the bond angle is typically reduced from 120° to 119.5°.": "concept"
+}
+}

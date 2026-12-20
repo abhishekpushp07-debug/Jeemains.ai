@@ -20,7 +20,7 @@ from pymongo.errors import DuplicateKeyError
 
 from core.db import get_db
 from features.accounts.merge import register
-from features.accounts.router import current
+from features.accounts.router import client_ip, current
 from features.content.service import card_counts, chapter_index
 from features.rewards.service import award, bot_scores, rival_after, rival_hits, make_bot, merge_rewards, public_profile, weak_chapters, weak_topics
 
@@ -28,6 +28,7 @@ router = APIRouter(prefix="/rf", tags=["rapid"])
 
 CARD_SECONDS = 20
 MS_CAP = 21000
+MIN_MS = 500  # Phase 71 (REQ-7104): below this per question an answer is not counted and the round is flagged
 COUNTS = (30, 50, 100)
 MAX_ROUND = 100
 SEEN_SPRINTS = 40
@@ -306,11 +307,16 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
     chs = chapters_for(s["exam"])
     name = lambda cid: chs.get((s.get("links") or {}).get(cid, ""), {}).get("name") or keys.get(cid, {}).get("chapter", "")  # noqa: E731
     seen, rows = set(), []
+    flags = {"unserved": 0, "too_fast": 0, "wall": False}  # Phase 71 (REQ-7104): answer-integrity checks
     for r in results:
         if r.card_id not in keys or r.card_id not in s["card_ids"] or r.card_id in seen:
+            flags["unserved"] += r.card_id not in s["card_ids"]
             continue  # unknown or duplicate ids are dropped
         seen.add(r.card_id)
         outcome = r.outcome
+        if outcome in ("correct", "incorrect") and r.ms < MIN_MS:
+            flags["too_fast"] += 1
+            outcome = "skipped"  # faster than any human read + tap: not counted
         if outcome in ("correct", "incorrect"):
             outcome = "correct" if r.choice is not None and r.choice == int(keys[r.card_id]["answer"]) else "incorrect"
         rows.append({"card_id": r.card_id, "outcome": outcome, "choice": r.choice if outcome in ("correct", "incorrect") else None,
@@ -319,6 +325,14 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
         if cid not in seen:
             rows.append({"card_id": cid, "outcome": "skipped", "choice": None, "ms": 0, "chapter": name(cid), "topic": ""})
     n = lambda k: sum(x["outcome"] == k for x in rows)  # noqa: E731
+    if not s.get("offline"):  # the server's own clock: the round cannot have been answered faster than MIN_MS a card
+        wall = max(0.0, time.time() - datetime.fromisoformat(s["created_at"]).timestamp())
+        if (n("correct") + n("incorrect")) * MIN_MS / 1000 > wall + 1:
+            flags["wall"] = True
+            for x in rows:
+                if x["outcome"] in ("correct", "incorrect"):
+                    x.update(outcome="skipped", choice=None)
+    flagged = bool(flags["unserved"] or flags["too_fast"] or flags["wall"])
     correct, incorrect = n("correct"), n("incorrect")
     answered = correct + incorrect
     weak: dict = {}
@@ -350,9 +364,16 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
                                                        {"$set": {"status": "completed", "results": rows, "summary": summary, "completed_at": now_iso(), "rival": rival}},
                                                        return_document=ReturnDocument.AFTER)
     if done:  # this call closed the round: it alone pays (REQ-242), once per round id
-        outcomes = [x["outcome"] for x in rows]
+        outcomes = ["skipped" for _ in rows] if flagged else [x["outcome"] for x in rows]  # a flagged round earns no credit / rank
+        if flagged:
+            await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"flagged": True, "integrity": flags}})
+        if s.get("offline") and not flagged:  # Phase 71: an offline round can't be timed by the server - bounded pay
+            why = await offline_unpaid(db, s)
+            if why:
+                outcomes = ["skipped" for _ in rows]
+                await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"unpaid": why}})
         reward = await award(db, s["user_id"], s["id"], "bot" if rival else "solo", outcomes, won=(rival or {}).get("verdict") == "win",
-                             diamonds_ok=s.get("mode") in ("fresh", "rival") and not forfeit, exam=s.get("exam"))
+                             diamonds_ok=s.get("mode") in ("fresh", "rival") and not forfeit and not s.get("offline"), exam=s.get("exam"))
         await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"reward": reward}})
         done["reward"] = reward
         return out(done)
@@ -362,6 +383,35 @@ async def finish(s: dict, results: List[CardResult], forfeit: bool = False, riva
             return out(cur)
         await asyncio.sleep(0.1)
     return out(cur)
+
+
+OFFLINE_PAID_PER_IP = 6  # ... and at most 6 paid offline rounds a day from one network (made-up ids can't multiply it)
+OFFLINE_PAID_PER_DAY = 3  # Phase 71 (REQ-7104): offline rounds are scored on the phone, so at most 3 a day pay (no diamonds)
+
+
+async def offline_unpaid(db, s) -> Optional[str]:
+    """Why this offline round earns nothing (None = it pays): played in the future / over 7 days ago, or the day's paid quota used."""
+    now = time.time()
+    try:
+        played = datetime.fromisoformat((s.get("played_at") or "").replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        played = now
+    if played > now + 300 or played < now - 7 * 86400:
+        return "played_at"
+    if s["user_id"].startswith("g:") and not await db["guests"].find_one({"guest_id": s["user_id"][2:]}, {"_id": 1}):
+        return "unregistered_guest"  # a made-up guest id plays, but only a registered guest (5 a network a day) or an account is paid
+    day = datetime.fromtimestamp(now + 19800, tz=timezone.utc).strftime("%Y-%m-%d")  # IST day
+    if s.get("ip") and await db["rf_sessions"].count_documents({"offline": True, "ip": s["ip"], "paid_day": day}) >= OFFLINE_PAID_PER_IP:
+        return "network_cap"
+    res = await db["rf_offline_pay"].find_one_and_update({"uid": s["user_id"], "day": day, "n": {"$lt": OFFLINE_PAID_PER_DAY}},
+                                                         {"$inc": {"n": 1}}, upsert=False, return_document=ReturnDocument.AFTER)
+    if not res:
+        try:
+            await db["rf_offline_pay"].insert_one({"uid": s["user_id"], "day": day, "n": 1})
+        except DuplicateKeyError:
+            return "daily_cap"
+    await db["rf_sessions"].update_one({"id": s["id"]}, {"$set": {"paid_day": day}})
+    return None
 
 
 @router.post("/sessions/{sid}/complete")
@@ -374,7 +424,7 @@ async def complete(sid: str, body: CompleteIn, authorization: Optional[str] = He
 
 
 @router.post("/sessions/offline")
-async def offline(body: OfflineIn, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+async def offline(body: OfflineIn, request: Request, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     """A sprint dealt and played on the phone, sent up afterwards. The same request id is the same sprint."""
     uid = await player(authorization, x_guest_id)
     db = get_db()
@@ -389,7 +439,7 @@ async def offline(body: OfflineIn, authorization: Optional[str] = Header(None), 
         picks = normalise(body.picks, body.exam) if body.picks else None
         s = {"id": str(uuid.uuid4()), "user_id": uid, "request_id": body.request_id, "exam": body.exam, "mode": "repeat_missed" if body.repeat else "fresh",
              "picks": picks, "label": label_of(picks, body.exam) if picks else "Mixed", "card_ids": ids, "links": {i: links[i] for i in ids},
-             "status": "active", "results": [], "summary": None, "created_at": now_iso(), "completed_at": None, "offline": True, "played_at": body.played_at}
+             "status": "active", "results": [], "summary": None, "created_at": now_iso(), "completed_at": None, "offline": True, "played_at": body.played_at, "ip": client_ip(request)}
         try:
             await db["rf_sessions"].insert_one(dict(s))
         except DuplicateKeyError:  # the same round sent twice at the same moment
@@ -539,6 +589,8 @@ async def ensure_indexes(db) -> None:
     await db["rf_sessions"].create_index([("user_id", 1), ("request_id", 1)], unique=True, name="player_request")
     await db["rf_sessions"].create_index([("user_id", 1), ("exam", 1), ("status", 1), ("completed_at", -1)], name="history")
     await db["rf_sessions"].create_index([("user_id", 1), ("exam", 1), ("created_at", -1)], name="recent")
+    await db["rf_offline_pay"].create_index([("uid", 1), ("day", 1)], unique=True, name="uid_day")
+    await db["rf_sessions"].create_index([("ip", 1), ("paid_day", 1)], name="offline_ip_day", partialFilterExpression={"offline": True})
     await db["rf_sessions"].create_index("id", unique=True, name="sid")
     await db["rf_awards"].create_index([("uid", 1), ("ref", 1)], unique=True, name="pay_once")
     await db["rf_profiles"].create_index("uid", unique=True, name="uid")

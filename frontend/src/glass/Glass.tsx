@@ -1,33 +1,38 @@
 // Glass surface kit (pocket e): card, blurred surface (bar / sheet), pill, segmented control with a lens,
 // round icon button and a press-scale wrapper. Cards never blur: cheap translucent fills, a top highlight,
 // a hairline rim and a soft shadow. Live blur is used only by GlassSurface (tab bar, note sheet).
-import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
+import { usePathname } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-native-svg";
 
 import { Icon, IconName } from "@/src/icons/Icon";
 import { useMotion } from "@/src/motion/MotionProvider";
-import { type Hue, pearl, radius as R, useTheme } from "@/src/theme";
+import { type Hue, liquidOf, liquidRadius, pearl, radius as R, useTheme } from "@/src/theme";
+import { DomeLens, DropletLens, LiquidMaterial, PressGlow, SpecArc, Specular, Sweep, useDroplet, useLiquidFlags, useLiquidPress } from "@/src/glass/liquid";
 import { T } from "@/src/type/Text";
 
 export const tapFeedback = () => { if (Platform.OS !== "web") void Haptics.selectionAsync().catch(() => {}); };
 
-/** Pressable that settles to 0.98 on press (opacity only under Reduce Motion). */
+/** Pressable with the Liquid Glass press response (Phase 63a): a gentle squish and, on rounded glass, a glow under the
+ *  finger, then a spring back (a dim fade only under Reduce Motion). */
 export function PressScale({ children, style, onPressIn, onPressOut, ...rest }: PressableProps & { style?: StyleProp<ViewStyle>; children: React.ReactNode }) {
-  const { animate } = useMotion();
-  const s = useSharedValue(1);
-  const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }], opacity: animate ? 1 : s.value < 1 ? 0.75 : 1 }));
+  // Rank and Rapid Fire keep JEELIVE's fixed look (classic dark palette) and the story viewers stay as built (out of
+  // 63a's scope): their old 0.98 settle, no glass glow
+  const path = usePathname();
+  const classic = useTheme().colors.name === "dark" || path.startsWith("/chapter-stories") || path.startsWith("/stories");
+  const fx = useLiquidPress(classic ? 0.98 : 0.97);
+  const r = classic ? undefined : StyleSheet.flatten(style)?.borderRadius;
   return (
     <Pressable
       {...rest}
-      onPressIn={(e) => { s.set(animate ? withTiming(0.98, { duration: 90 }) : 0.97); onPressIn?.(e); }}
-      onPressOut={(e) => { s.set(animate ? withSpring(1, { damping: 18, stiffness: 320 }) : 1); onPressOut?.(e); }}
+      onPressIn={(e) => { fx.onIn(e); onPressIn?.(e); }}
+      onPressOut={(e) => { fx.onOut(); onPressOut?.(e); }}
     >
-      <Animated.View style={[style, a]}>{children}</Animated.View>
+      <Animated.View style={[style, fx.squish]}>{children}{typeof r === "number" ? <PressGlow style={fx.glow} radius={r} /> : null}</Animated.View>
     </Pressable>
   );
 }
@@ -70,20 +75,26 @@ export function Under({ radius, shadow }: { radius: number; shadow: string }) {
 /** Lucid glass card (Revision 3): see-through fill, frost (live blur on iOS / web; on Android the backdrop is already
  * blurred light), a glossy reflection band near the top, a soft inner shade at the bottom, a gradient rim and a wide
  * soft drop shadow. */
+// Phase 63a: cards are content (REQ-6309): no live blur inside lists (Q-6301), the same lucid fill plus the Liquid Glass
+// specular top edge; Reduce Transparency puts a solid surface under the fill.
 export function GlassCard({ children, style, radius = R.xl, testID, blush, tint }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; blush?: boolean; tint?: Hue }) {
   const { colors, scheme } = useTheme();
-  const { blur } = useMotion();
-  const live = blur && Platform.OS !== "android";
+  const { reduceTransparency, dev } = useLiquidFlags();
+  const solid = reduceTransparency || dev === "solid";
   return (
     <View testID={testID} style={[{ borderRadius: radius }, style]}>
       <Under radius={radius} shadow={`0 22px 44px -18px ${colors.dropShadow}, 0 2px 8px -2px ${colors.shadow}`} />
       <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} pointerEvents="none">
-        {live ? <BlurView intensity={22} tint={colors.blurTint} style={StyleSheet.absoluteFill} /> : null}
+        {solid ? <View style={[StyleSheet.absoluteFill, { backgroundColor: liquidOf(colors).solid }]} /> : null}
+        {/* Phase 63a-WOW: clear-glass refraction band and a bright top arc (no live blur in rows) */}
+        {solid ? null : <LinearGradient colors={["rgba(255,255,255,0)", liquidOf(colors).sheen, "rgba(255,255,255,0)"]} locations={[0.28, 0.44, 0.6]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
+        {solid ? null : <SpecArc radius={radius} color={liquidOf(colors).rimIn} width={1.4} inset={4} />}
         <LinearGradient colors={[colors.glassTop, colors.glassBottom]} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={StyleSheet.absoluteFill} />
         {blush ? <LinearGradient colors={["transparent", hexA(colors.blush, colors.blushFill)]} start={{ x: 0.2, y: 0.1 }} end={{ x: 0.95, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
         <LinearGradient colors={[colors.glassGloss, "transparent"]} locations={[0, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.15, y: 0.42 }} style={StyleSheet.absoluteFill} />
         <View testID={tint ? "glass-tint" : undefined} style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}` },
           tint ? tintStyle(tint, scheme === "light", `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}`) : null]} />
+        <Specular color={liquidOf(colors).spec} inset="12%" />
       </View>
       <GlassRim radius={radius} blush={blush} />
       {children}
@@ -105,40 +116,24 @@ function tintStyle(tint: Hue, light: boolean, base: string): ViewStyle {
   };
 }
 
-/** Large glass surface with real blur (tab bar, sheets). Android and Smooth Mode get still glass. */
-export function GlassSurface({ children, style, radius = R.pill, testID }: { children?: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string }) {
-  const { colors } = useTheme();
-  const { blur } = useMotion();
-  const live = blur && Platform.OS !== "android";
+/** Large Liquid Glass surface with real blur (tab bar, sheets, toasts): the shared material (Phase 63a). `busy`: it
+ *  floats over scrolling content, so the tint and shadow are denser (REQ-6313). */
+export function GlassSurface({ children, style, radius = R.pill, testID, busy, kind = "bar", sweep }: { children?: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; busy?: boolean; kind?: "bar" | "sheet"; sweep?: boolean }) {
   return (
     <View testID={testID} style={[{ borderRadius: radius }, style]}>
-      <Under radius={radius} shadow={`0 12px 32px ${colors.shadow}`} />
-      <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} pointerEvents="none">
-        {live ? <BlurView intensity={40} tint={colors.blurTint} style={StyleSheet.absoluteFill} /> : null}
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: live ? colors.barFill : colors.barFillStill }]} />
-        <LinearGradient colors={[colors.glassHighlight, "transparent"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.6 }} style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: 1, borderColor: colors.rim, boxShadow: `inset 0 1px 0 ${colors.innerLight}` }]} />
-      </View>
+      <LiquidMaterial radius={radius} live busy={busy} kind={kind} sweep={sweep} />
       {children}
     </View>
   );
 }
 
-/** The lens: a brighter glass capsule that sits over the selected item. */
+/** The lens: the water-droplet capsule over the selected item (Phase 63a). */
 export function Lens({ style }: { style?: StyleProp<ViewStyle> }) {
-  const { colors } = useTheme();
-  return (
-    <View pointerEvents="none" style={[{ borderRadius: R.pill }, style]}>
-      <Under radius={R.pill} shadow={`0 3px 10px ${colors.shadow}`} />
-      <View style={[StyleSheet.absoluteFill, { borderRadius: R.pill, overflow: "hidden" }]}>
-        <LinearGradient colors={[colors.lensTop, colors.lensBottom]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, { borderRadius: R.pill, borderWidth: 1, borderColor: colors.lensRim, boxShadow: `inset 0 1px 0 ${colors.innerLight}` }]} />
-      </View>
-    </View>
-  );
+  return <DropletLens style={style} />;
 }
 
-/** Slides a lens to `index` (glide, or jump under Reduce Motion). Returns the animated style. */
+/** Slides a lens to `index` (glide, or jump under Reduce Motion). Returns the animated style. Kept for older callers;
+ *  the droplet stretch is useDroplet. */
 export function useLensSlide(index: number, step: number, pop?: SharedValue<number>) {
   const { animate } = useMotion();
   const x = useSharedValue(index * step);
@@ -157,83 +152,118 @@ export function useLensSlide(index: number, step: number, pop?: SharedValue<numb
 
 type Option<V extends string> = { value: V; label: string; icon?: IconName; testID: string };
 
-/** Glass segmented control with a lens on the selected option (ref 1's tab control). */
+/** Liquid Glass segmented control: a clear-glass track and a water-droplet lens that slides to the selected option
+ *  with a liquid stretch-and-settle; the label under the lens brightens (REQ-6306). */
 export function Segmented<V extends string>({ options, value, onChange, size = "md", testID, accessibilityLabel, accent }: {
   options: Option<V>[]; value: V | null; onChange: (v: V) => void; size?: "sm" | "md"; testID?: string; accessibilityLabel?: string; accent?: string;
 }) {
   const { colors } = useTheme();
+  const t = liquidOf(colors);
   const [w, setW] = useState(0);
   const pad = 3;
   const h = size === "sm" ? 36 : 44;
   const step = w > 0 ? (w - pad * 2) / options.length : 0;
   const index = Math.max(0, options.findIndex((o) => o.value === value));
-  // Phase 27b (n2): the raised pill glides to the tapped segment with a small pop; still under Reduce Motion / Smooth Mode.
-  const { animate, smoothLevel } = useMotion();
-  const pop = useSharedValue(1);
-  const last = useRef(index);
-  useEffect(() => {
-    if (last.current === index) return;
-    last.current = index;
-    if (animate && smoothLevel === 0) pop.value = withSequence(withTiming(0.94, { duration: 90 }), withSpring(1, { damping: 12, stiffness: 320, mass: 0.6 }));
-  }, [index, animate, smoothLevel, pop]);
-  const lensStyle = useLensSlide(index, step, pop);
+  const lensStyle = useDroplet(index, step);
   return (
     <View
       testID={testID}
       accessibilityRole="tablist"
       accessibilityLabel={accessibilityLabel}
       onLayout={(e) => setW(e.nativeEvent.layout.width)}
-      style={{ height: h, borderRadius: R.pill, padding: pad, flexDirection: "row", backgroundColor: colors.track, borderWidth: 1, borderColor: colors.hairline }}
+      style={{ height: h, borderRadius: R.pill, padding: pad, flexDirection: "row" }}
     >
-      <Under radius={R.pill} shadow={`inset 0 1px 2px ${colors.shadow}`} />
-      {step > 0 && value !== null ? <Animated.View style={[{ position: "absolute", top: pad, left: pad, width: step, height: h - pad * 2 - 2 }, lensStyle]}><Lens style={StyleSheet.absoluteFill} />{accent ? <View testID={testID ? `${testID}-accent` : undefined} pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: R.pill, borderWidth: 1, borderColor: accent }]} /> : null}</Animated.View> : null}
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={o.testID}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            aria-selected={on}
-            onPress={() => { if (!on) { tapFeedback(); onChange(o.value); } }}
-            style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: size === "sm" ? 10 : 8, ...(size === "sm" ? { marginVertical: -8, paddingVertical: 8 } : null) }}
-          >
-            {o.icon ? <Icon name={o.icon} size={16} color={on ? colors.onSurface : colors.iconMuted} /> : null}
-            <T variant={size === "sm" ? "caption" : "label"} tone={on ? "primary" : "secondary"} style={size === "sm" ? { fontSize: 13, letterSpacing: 0.3 } : undefined}>{o.label}</T>
-          </Pressable>
-        );
-      })}
+      <Track radius={h / 2} segments={options.length} />
+      {/* the dome bulges a little above and below the track */}
+      {step > 0 && value !== null ? <Animated.View testID={testID ? `${testID}-lens` : undefined} style={[{ position: "absolute", top: -5, left: pad, width: step, height: h + 10 }, lensStyle]}>
+        <DomeLens style={StyleSheet.absoluteFill} />
+        {accent ? <View testID={testID ? `${testID}-accent` : undefined} pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: R.pill, borderWidth: 1, borderColor: accent }]} /> : null}
+      </Animated.View> : null}
+      {options.map((o) => (
+        <SegOption key={o.value} o={o} on={o.value === value} size={size} radius={(h - pad * 2) / 2} ink={t.lensInk} glow={t.lensGlow} onPick={() => onChange(o.value)} iconOn={colors.onSurface} iconOff={colors.iconMuted} />
+      ))}
     </View>
   );
 }
 
-/** Round glass icon button: a 38–40pt circle inside a 44pt touch area. */
+/** The recessed clear-glass track of a segmented control or switch. */
+export const Track = memo(function Track({ radius, segments }: { radius: number; segments?: number }) {
+  const { colors } = useTheme();
+  const t = liquidOf(colors);
+  const light = colors.name === "light";
+  const { reduceTransparency, dev } = useLiquidFlags();
+  const solid = reduceTransparency || dev === "solid";
+  // Phase 63e (owner's tab reference): a raised frosted glass bar made of glass segments: a lighter top face, a darker
+  // bottom bevel, a bright top-edge line, a dark hairline outline and thin bright seams between the segments
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden", backgroundColor: solid ? t.solid : light ? "rgba(255,255,255,0.62)" : "rgba(190,205,255,0.13)", borderWidth: 1, borderColor: light ? "rgba(30,50,110,0.22)" : "rgba(0,0,0,0.55)",
+    boxShadow: light ? "inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(30,50,110,0.12), 0 2px 8px -2px rgba(30,50,110,0.18)" : "inset 0 1px 0 rgba(255,255,255,0.42), inset 0 -2px 0 rgba(0,0,0,0.32), 0 3px 10px -3px rgba(0,0,0,0.45)" }]}>
+    {solid ? null : <LinearGradient colors={[light ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.14)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.55 }} style={StyleSheet.absoluteFill} />}
+    {solid || !segments ? null : Array.from({ length: segments - 1 }, (_, i) => <View key={i} style={[styles.seam, { left: `${((i + 1) / segments) * 100}%`, backgroundColor: light ? "rgba(255,255,255,1)" : "rgba(230,238,255,0.32)", boxShadow: light ? "1px 0 0 rgba(30,50,110,0.12)" : "1px 0 0 rgba(0,0,0,0.35)" }]} />)}
+    {solid ? null : <SpecArc radius={radius} color={light ? "#FFFFFF" : "rgba(235,242,255,0.7)"} width={1.2} inset={3} />}
+    {solid ? null : <Sweep delay={350} />}
+  </View>;
+});
+
+function SegOption<V extends string>({ o, on, size, radius, ink, glow, onPick, iconOn, iconOff }: { o: Option<V>; on: boolean; size: "sm" | "md"; radius: number; ink: string; glow: string; onPick: () => void; iconOn: string; iconOff: string }) {
+  const fx = useLiquidPress();
+  const { scheme } = useTheme();
+  // refraction: the label under the lens brightens (navy / dark: white with a soft glow; light: no text shadow, REQ-651)
+  const lit = on && scheme !== "light" ? { color: ink, textShadowColor: glow, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } } : null;
+  return (
+    <Pressable
+      testID={o.testID}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: on }}
+      aria-selected={on}
+      onPressIn={fx.onIn}
+      onPressOut={fx.onOut}
+      onPress={() => { if (!on) { tapFeedback(); onPick(); } }}
+      style={{ flex: 1, ...(size === "sm" ? { marginVertical: -8, paddingVertical: 8 } : null) }}
+    >
+      <Animated.View style={[{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: size === "sm" ? 10 : 8, borderRadius: radius }, fx.squish]}>
+        {/* the droplet magnifies what sits under it */}
+        <View style={[styles.under, on && styles.magnify]}>
+          {o.icon ? <Icon name={o.icon} size={16} color={on ? iconOn : iconOff} /> : null}
+          <T variant={size === "sm" ? "caption" : "label"} tone={on ? "primary" : "secondary"} style={[size === "sm" ? { fontSize: 13, letterSpacing: 0.3 } : undefined, lit]}>{o.label}</T>
+        </View>
+        <PressGlow style={fx.glow} radius={radius} />
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+/** Round Liquid Glass icon button: a 38–40pt droplet inside a 44pt touch area. */
 export function RoundButton({ icon, onPress, testID, accessibilityLabel, size = 40 }: { icon: IconName; onPress: () => void; testID: string; accessibilityLabel: string; size?: number }) {
   const { colors } = useTheme();
+  const fx = useLiquidPress();
   return (
     <View style={{ margin: -(44 - size) / 2 }}>
-      <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={{ padding: (44 - size) / 2 }}>
-        <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center", backgroundColor: colors.surfaceTertiary, borderWidth: 1, borderColor: colors.hairline, boxShadow: `inset 0 1px 0 ${colors.innerLight}, 0 4px 12px ${colors.shadow}` }}>
+      <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} onPressIn={fx.onIn} onPressOut={fx.onOut} style={{ padding: (44 - size) / 2 }}>
+        <Animated.View style={[{ width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center" }, fx.squish]}>
+          {colors.name === "dark" ? <View style={[StyleSheet.absoluteFill, { borderRadius: size / 2, backgroundColor: colors.surfaceTertiary, borderWidth: 1, borderColor: colors.hairline, boxShadow: `inset 0 1px 0 ${colors.innerLight}, 0 4px 12px ${colors.shadow}` }]} />
+            : <LiquidMaterial radius={size / 2} />}
           <Icon name={icon} size={19} color={colors.onSurface} />
-        </View>
-      </PressScale>
+          {colors.name === "dark" ? null : <PressGlow style={fx.glow} radius={size / 2} />}
+        </Animated.View>
+      </Pressable>
     </View>
   );
 }
 
-/** Small quiet glass pill (notes, tags). */
+/** Small quiet Liquid Glass pill (notes, tags). */
 export function GlassPill({ children, style, testID }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
-  const { colors } = useTheme();
   return (
-    <View testID={testID} style={[{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 7, minHeight: 34, maxWidth: "100%", borderRadius: R.pill, backgroundColor: colors.surfaceSecondary, borderWidth: 1, borderColor: colors.hairline }, style]}>
-      <Under radius={R.pill} shadow={`inset 0 1px 0 ${colors.innerLight}`} />
+    <View testID={testID} style={[{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 7, minHeight: 34, maxWidth: "100%", borderRadius: liquidRadius.control }, style]}>
+      <LiquidMaterial radius={liquidRadius.control} shadow={false} />
       {children}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  under: { flexDirection: "row", alignItems: "center", gap: 6 },
+  magnify: { transform: [{ scale: 1.1 }] },
+  seam: { position: "absolute", top: "22%", bottom: "22%", width: 1 },
   rimBox: { position: "absolute", left: 0.5, top: 0.5, right: 0.5, bottom: 0.5 },
   rimSvg: { overflow: "visible" },
 });

@@ -53,7 +53,8 @@ PRICE.update({"gemini-3.1-pro-preview": (2.0e-6, 12.0e-6), "claude-sonnet-5-5": 
 # rebalanced by the CTO after bake-off round 2 (iteration_85): total stays $100, reserve >= $8
 # root (after iteration_86): p61 4.00 -> 4.50 from reserve; rollout rebalance P 22 / C 16.5 / M 19.6 / B 25.1; reserve = the rest of $100
 BUCKETS = {"pilot": 4.64, "p61": 4.50, "physics": 24.35, "chemistry": 22.84, "maths": 14.26, "biology": 20.90, "reserve": 5.16, "webimg": 6.00, "reserve→physics-kit10": 1.00}  # root (18 Dec): $1.00 of the reserve, hard cap, for the Physics Kit 10 repass  # root (post-batch 2): up to $1.50 reserve -> physics for the 60-card floor; $1.25 + $0.25 (batch 4) = $1.50 moved, the full allowance  # root (CTO, end of Physics): $0.85 biology -> physics for Atoms
-GLOBAL_CAP = 200.00  # owner (18-19 Dec): $100 + $60 (owner-topup-60) + $40 (owner-topup-40)
+GLOBAL_CAP = 500.00  # + $200 (owner-topup-200, iteration 104): quality + visuals, never padding
+_GLOBAL_CAP_300 = 300.00  # owner (18-19 Dec): $100 + $60 (owner-topup-60) + $40 (owner-topup-40) + $100 (owner-topup-100, iteration 104)
 # owner-topup-60: biology +28.0 (20 chapters), maths +19.5 (15 chapters incl. full Integrals XII), chemistry +5.5 (Organic basics,
 # p-Block, Biomolecules, Practical), physics +1.2 (Experimental Skills), repass 3.0 (quality repass), reserve +2.8 ($3 stop rule kept).
 # owner-topup-40: biology-depth 40.0 - only for deepening Biology toward 6,000 cards; no breadth bucket may borrow from it.
@@ -74,6 +75,15 @@ BUCKETS.update({"biology": round(BUCKETS["biology"] - 4.637, 3), "maths": round(
 # root (iteration 104, decision 1): Maths short-chapter fill, $4.30 total = maths 2.146 + chemistry 1.204 + neet-plus 0.95 (ledger 19 Dec)
 BUCKETS.update({"maths": round(BUCKETS["maths"] - 2.146, 3), "chemistry": round(BUCKETS["chemistry"] - 1.204, 3),
                 "neet-plus": round(BUCKETS["neet-plus"] - 0.95, 3), "maths-fill": 4.30})
+# owner (iteration 104, owner-topup-100): JEE fill, ring-fenced - Chemistry to 90 %, Physics + Maths to 80 %, visuals first
+BUCKETS.update({"chem-fill": 46.0, "phy-fill": 13.0, "math-fill2": 34.0, "visual-repass": 4.0, "reserve": round(BUCKETS["reserve"] + 3.0, 3)})
+# owner (iteration 104, owner-topup-200): +$200, ring-fenced
+BUCKETS.update({"chem-fill": BUCKETS["chem-fill"] + 12.0, "phy-fill": BUCKETS["phy-fill"] + 10.0, "math-fill2": BUCKETS["math-fill2"] + 9.0,
+                "visual-repass": BUCKETS["visual-repass"] + 40.0, "ai-illus": 60.0, "final-audit": 35.0, "links": 5.0,
+                "neet-plus": round(BUCKETS["neet-plus"] + 8.0, 3), "reserve": round(BUCKETS["reserve"] + 10.0, 3), "contingency": 11.0})
+# root (iteration 106): the AI micro-pilot accepted 0/10 -> AI rung PARKED; $40 of ai-illus -> chem-fill +15, phy-fill +10, math-fill2 +15;
+# ai-illus keeps the rest (~$14.7) unspent pending root's approval (no approval entry can spend it)
+BUCKETS.update({"ai-illus": 20.0, "chem-fill": BUCKETS["chem-fill"] + 15.0, "phy-fill": BUCKETS["phy-fill"] + 10.0, "math-fill2": BUCKETS["math-fill2"] + 15.0})
 NO_BORROW_FROM = ("biology", "biology-depth", "neet-plus")  # owner: nothing borrows from Biology or from biology-depth
 # root (18 Dec): the last $38.37 split by exam weight from the ledger at that moment: chemistry 16.34 + 6.50, biology 0.90 + 20.00, maths 3.39 + 10.87
 
@@ -172,6 +182,18 @@ def _canary_fault(text: str, tout: int, system: str, prompt: str, params: dict |
     return ""
 
 
+def _disk_wait(who: str):
+    """Below 400 MB free on /app: log DISK-LOW once and wait (checked every 60 s) until it is above 800 MB again."""
+    import shutil
+    free = lambda: shutil.disk_usage("/app").free // (1024 * 1024)  # noqa: E731
+    if free() >= 400:
+        return
+    print(f"DISK-LOW {who}: /app {free()} MB free - paid calls paused until > 800 MB", flush=True)
+    while free() <= 800:
+        time.sleep(60)
+    print(f"DISK-OK {who}: /app {free()} MB free - resuming", flush=True)
+
+
 class CapReached(Exception):
     pass
 
@@ -235,6 +257,7 @@ class Run:
         return sum(d["usd"] for d in db()["wc_spend"].find({}, {"usd": 1}))
 
     def guard(self, kind: str, est: float):
+        _disk_wait(self.chapter)  # root (iteration 106): no paid call while /app is low on space (safe point: before the call)
         if self.bucket != "pilot":
             # root (concurrency): reserve the estimate in the shared ledger FIRST (an atomic insert), then check the bucket with
             # every other process's reservations included - two chapters running at once can never both pass the cap
@@ -376,6 +399,18 @@ class Run:
         self.book(kind, model, tin, tout, usd, prompt[:120])
         if self.ai_calls == 1:  # root (iteration 99): the first real call of every paid pass is the canary
             bad = _canary_fault(text, tout, system, prompt, params)
+            if bad and ("max_tokens" in bad or "does not parse" in bad):  # root (iteration 104): a truncated reply retries ONCE - double max_tokens, low thinking
+                p2 = dict(params or {})
+                p2["max_tokens"] = 2 * int(p2.get("max_tokens") or 8000)
+                if provider == "gemini":
+                    p2["extra_body"] = {**(p2.get("extra_body") or {}), "thinking_config": {"thinking_level": "low"}}
+                print(f"CANARY-RETRY {self.chapter}: {bad} - once more with max_tokens {p2['max_tokens']}, low thinking", flush=True)
+                self.guard(kind, est)
+                text, tin, tout = _chat_backoff(provider, model, system, prompt, images, p2)
+                usd = tin * pin + tout * pout if (tin or tout) else est
+                self.ai_calls += 1
+                self.book(kind, model, tin, tout, usd, "CANARY-RETRY " + prompt[:100])
+                bad = _canary_fault(text, tout, system, prompt, p2)
             if bad:
                 print(f"CANARY-FAILED {self.chapter}: {bad} - stopping before any further paid call", flush=True)
                 raise SystemExit(42)  # BaseException: no 'except Exception' swallows it; the watchdog stops on 42, never loops

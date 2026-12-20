@@ -85,4 +85,19 @@ def apply(ideas: dict, briefs: dict, types: dict, dg: dict, figplan: dict, raw: 
     return preset
 
 
+
+def tally(ideas: dict, figplan: dict):
+    """FULL ladder (JEE fill): the plan's own choices - template (capflight draws + judges it), photo / concept (web lane, >= 8),
+    else card face. Only recorded; nothing is overridden."""
+    from . import kit
+    mix = {"template": 0, "photo": 0, "concept": 0, "cardface": 0}
+    for lst in ideas.values():
+        for idea in lst:
+            f = figplan.get(idea, "concept")
+            k = "photo" if f.startswith("photo:") else "template" if f in kit.FAMILIES and f != "cardface" else "cardface" if f == "cardface" else "concept"
+            mix[k] += 1
+    LAST_MIX.clear()
+    LAST_MIX.update(mix)
+
+
 LAST_MIX: dict = {}

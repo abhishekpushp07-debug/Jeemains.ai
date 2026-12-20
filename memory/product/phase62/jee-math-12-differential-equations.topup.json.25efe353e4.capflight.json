@@ -1,0 +1,45 @@
+{
+"specs": {
+"Bacteria increasing by 10% in 2 hours with initial count 1,00,000 follows exponential growthP": {
+"family": "fplot",
+"f": "100000 * 1.1**(x/2)",
+"x": [
+0,
+10
+],
+"caption": "Exponential growth: 1,00,000 bacteria, 10% increase / 2h"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 9,
+"template_coverage_after": 0.111
+},
+"why": {},
+"figplan": {
+"Curve with slope 2x/y² passing through (-2, 3) has equation y = (3x² + 15)¹/³": "tangent",
+"Bacteria increasing by 10% in 2 hours with initial count 1,00,000 follows exponential growthP": "fplot",
+"Solve (x – y) dy/dx = x + 2y by substituting v = y/x for homogeneous form": "concept",
+"Particular solution for 2y e^(x/y) dx + (y - 2x e^(x/y)) dy = 0 at (0, 1) is 2e^(x/y) + log |y| = 2": "cardface",
+"The general solution for dx/dy + P₁x = Q₁ is given by x(I.F.) = ∫(Q₁ × I.F.) dy + C": "concept",
+"In Example 14 of the text, the Integrating Factor (I.F.) is determined to be e⁻ˣ": "concept",
+"Linear equation x dy/dx + 2y = x² has the general solution y = x²/4 + C x⁻²": "cardface",
+"Express y dx - (x + 2y²) dy = 0 as linear form dx/dy - x/y = 2y": "concept",
+"The general solution for the linear equation dx/dy - x/y = 2y is x = 2y² + Cy": "cardface",
+"In the linear equation dy/dx - xy = x, P equals -x and Q equals x": "concept",
+"The general solution for dy/dx - xy = x is y = -1 + Ce^(x²/2)": "cardface",
+"Equation dy/dx = x + xy through (0, 1) yields particular solution y = 2e^(x²/2) - 1": "concept",
+"Function y = c₁ eᵃˣ cos bx + c₂ eᵃˣ sin bx satisfies d²y/dx² - 2a dy/dx + (a² + b²)y = 0": "cardface",
+"The function y = eˣ (a cos x + b sin x) satisfies (d²y/dx²) – 2(dy/dx) + 2y = 0": "trigplot",
+"The function y = x sin 3x satisfies the differential equation (d²y/dx²) + 9y – 6 cos 3x = 0": "trigplot",
+"General solution of dx/dy + P₁x = Q₁ is x(e^∫P₁dy) = ∫(Q₁ e^∫P₁dy) dy + C": "cardface",
+"The general solution for the equation eˣ dy + (y eˣ + 2x) dx = 0 is y eˣ + x² = C": "cardface",
+"y = x sin x satisfies xy′ = y + x√(x² – y²) for x ≠ 0 and |x| > |y|": "trigplot",
+"xy = log y + C satisfies y′ = y² / (1 – xy) provided that xy ≠ 1": "concept",
+"Section 9.4 outlines three standard methods for solving first order first degree differential equations": "concept",
+"The differential equation (d³y/dx³)² + x(d²y/dx²)³ = 0 is of order 3": "cardface"
+}
+}

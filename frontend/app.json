@@ -12,7 +12,8 @@
       "bundleIdentifier": "com.witcards.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "icon": "./assets/images/icon.png"
     },
     "android": {
       "package": "com.witcards.app",
@@ -27,26 +28,40 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundImage": "./assets/images/adaptive-bg.png",
+        "monochromeImage": "./assets/images/adaptive-mono.png",
+        "backgroundColor": "#0B1036"
       }
     },
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "Wit Cards",
+      "shortName": "Wit Cards",
+      "themeColor": "#0B1036",
+      "backgroundColor": "#0B1036"
     },
     "plugins": [
-      ["expo-router", {"asyncRoutes": {"default": false, "web": "production"}}],
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "default": false,
+            "web": "production"
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 220,
+          "image": "./assets/images/adaptive-icon.png",
+          "imageWidth": 288,
           "resizeMode": "contain",
-          "backgroundColor": "#FFFFFF",
+          "backgroundColor": "#0B1036",
           "dark": {
-            "image": "./assets/images/splash-icon.png",
-            "backgroundColor": "#FFFFFF"
+            "image": "./assets/images/adaptive-icon.png",
+            "backgroundColor": "#0B1036"
           }
         }
       ],
@@ -60,7 +75,8 @@
       ],
       "expo-image",
       "expo-sharing",
-      "@react-native-vector-icons/material-design-icons"
+      "@react-native-vector-icons/material-design-icons",
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true

@@ -197,6 +197,46 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
     These cards carry a "Beyond NCERT" tag and a source line. Bucket `neet-plus` $18, taken from biology-depth after depth's needs. Expected yield is about 700–1,100 genuine cards.
 
     A $0 audit flags live cards on topics the NMC syllabus excludes.
+  - **Owner top-up 3 (20 Dec 2026): +$100, so the hard cap is now $300.** JEE coverage targets: Chemistry 90%, Physics 80%, Maths 80% of NCERT facts. The owner asked for "perfect, aesthetic appealing".
+    - Buckets:
+
+      | Bucket | Amount |
+      |---|---|
+      | chem-fill | $46 |
+      | phy-fill | $13 |
+      | math-fill2 | $34 |
+      | visual-repass | $4 |
+      | reserve | +$3 (final reserve $6) |
+
+    - Fill cards use the full figure ladder: exact kit drawing, then web image scoring ≥8, then key-fact card face; target ≤35% card faces.
+    - A 2-chapter Maths sample refits the estimate first; any spare goes to Chemistry, then Physics.
+    - Independent check after every ~6 filled chapters.
+  - **Owner top-up 4 (20 Dec 2026): +$200, so the hard cap is now $500.** Owner: "perfect, very aesthetic, very appealing". All of it goes on quality and visuals, none on padding:
+
+    | Bucket | Amount | Purpose |
+    |---|---|---|
+    | chem-fill, phy-fill, math-fill2 | +$31 | JEE targets raised to Chemistry 95%, Physics 90%, Maths 90% |
+    | visual-repass | +$40 | Upgrade card faces and text boxes to kit or web figures, in all subjects |
+    | ai-illus | $60 | Label-free premium AI illustrations as the rung between web and card face. 30-card pilot first, capped at $2, then an independent review |
+    | final-audit | $35 | Strong-model second-opinion accuracy audit of every live card, run last |
+    | JEE links | +$5 | "Asked in JEE Main" links |
+    | neet-plus | +$8 | NCERT Exemplar source |
+    | reserve | +$10 | Final reserve becomes $16 |
+    | contingency | $11 | Held for unplanned needs |
+
+  - **Phase 63 Liquid Glass UI: DONE (20 Dec 2026, iteration_104 15/15, iteration_106 17/18 with 1 stale check).** Built by the Expo specialist in pockets 63a–e:
+    - one Liquid Glass material: native iOS 26 GlassView, Android dimezis blur, web backdrop-filter, and a tinted fallback;
+    - droplet selection lens and press glow;
+    - aurora backdrop;
+    - LiquidOrb: the red-liquid Quiz portal and coloured liquid Explore tiles (Physics cyan, Chemistry emerald, Maths violet, Colleges gold);
+    - the Colleges, Me and auth glass;
+    - segmented tabs matched to the owner's reference (a raised glass track, a convex droplet dome, the red gel Important pill).
+
+    Rapid Fire and Rank were left JEELIVE-identical. Still to check on a real phone: the reference likeness, native iOS 26 glass and Android blur.
+  - **Phase 66 Stories rings live: DONE (iteration_107, 11/12).** 14 rings of about 40 slides each, built only from verified Wit Cards at $0, with "Asked in" and Beyond NCERT tags and an Open card button; rebuilt automatically after content changes.
+  - **Phase 73a icon, splash and hand-off: DONE (iteration_108).** New icon: a red-liquid glass orb with a white W on the navy aurora.
+  - **Phase 71 speed, security and launch hygiene:** in progress (docs in phase71/).
+  - **Infrastructure note (20 Dec):** the /app volume was 97% full, with about 6 GB not visible from the container. 271 MB was freed, lane scratch moved to /tmp, and a disk guard now pauses paid lanes below 400 MB free. Support advises emailing support@emergent.sh.
   - **Remaining work after Wit Cards content (CTO plan, 18 Dec 2026; status from code audit):**
     - Phase 66 Stories content: rings still "soon" with 10 sample slides each; fill each JEE/NEET ring with its top formulas selected from the live Wit Cards' checked `formula` fields (no new AI writing; $0), then rings go live.
     - Phase 67 Liquid Glass 38a–c (docs ready in phase38/), UI-only pockets by the Expo specialist, after the content runs finish.

@@ -3846,10 +3846,29 @@
    "caption": "Marine Energy Flow: Diatoms as Chief Producers"
   },
   "wc-bio11-bc-v3-025": {
-   "family": "flow",
-   "steps": [
-    "Dinoflagellates: Marine Photosynthetic Protists",
-    "Their pigmentation is a key taxonomic feature"
+   "family": "graph",
+   "x": {
+    "label": "Chlorophyll : Peridinin",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Reflected Color",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Green (High Chl)"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "Red (High Peridinin)"
+    }
    ]
   },
   "wc-bio11-bc-v3-026": {
@@ -3886,11 +3905,9 @@
    "caption": "Dual Nutritional Modes of Euglenoids"
   },
   "wc-bio11-bc-v3-032": {
-   "family": "venn",
-   "left": "Euglenoids",
-   "right": "Higher Plants",
-   "overlap": "Identical Pigments",
-   "caption": "Biochemical Overlap between Euglenoids and Plants"
+   "family": "chromato",
+   "highlight": "Chlorophyll a",
+   "caption": "Chromatogram showing euglenoid/plant pigments"
   },
   "wc-bio11-bc-v3-033": {
    "family": "photo"
@@ -4205,15 +4222,58 @@
    ]
   },
   "wc-bio11-bc-v3-074": {
-   "family": "flow",
-   "steps": [
-    "Prions: Abnormally Folded Infectious Proteins",
-    "Prions are unique because they contain no DNA or RNA"
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Prion count",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "2**x",
+     "label": "Exponential growth"
+    }
    ]
   },
   "wc-bio11-bc-v3-075": {
    "family": "tree",
    "caption": "Lichen Composition: Phycobiont and Mycobiont"
+  },
+  "wc-bio11-bc-v3-102": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 600
+   },
+   "y": {
+    "label": "x (μm)",
+    "min": 0,
+    "max": 1200
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "v = 2 μm/s"
+    }
+   ],
+   "points": [
+    {
+     "x": 500,
+     "y": 1000,
+     "label": "1 mm reached"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [],
+  "unresolved": {},
+  "stopped": null
  }
 }

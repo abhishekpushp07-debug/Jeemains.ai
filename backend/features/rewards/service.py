@@ -121,6 +121,9 @@ async def award(db, uid: str, ref: str, kind: str, outcomes: list, won: Optional
         xp, coins = 0, 0  # REQ-243: an all-skip round pays nothing
     gems, best_run = phoenix(outcomes)
     gems = gems if diamonds_ok and played else {}
+    held = await reward_hold(db, uid, now)
+    if held and kind == "duel":  # root (Phase 71): 24 h after a PIN reset, battle rewards are held
+        xp, coins, gems, won = 0, 0, {}, False
     used_freeze = False
     if played:
         streak, used_freeze = streak_after(p, now)
@@ -158,12 +161,34 @@ async def award(db, uid: str, ref: str, kind: str, outcomes: list, won: Optional
               "xp_total": p.get("xp", 0), "coins_total": p.get("coins", 0), "level_floor": level_floor(after), "next_level_xp": level_floor(after + 1),
               "played": played, "diamonds": gems, "phoenix_streak": best_run, "won": won, "note": None if played else NO_ANSWER,
               "new_badges": [{"id": b, "title": BADGES[b][0], "body": BADGES[b][1]} for b in new]}
+    if held:
+        reward["note"], reward["held_until"] = HELD_NOTE, held
     await db["rf_awards"].update_one({"uid": uid, "ref": ref}, {"$set": {"reward": reward}})
     await db["rf_day_stats"].update_one({"_id": f"{uid}:{ist_day(now)}"}, {"$inc": {  # daily quests and Diamond Rush (Phase 20), counted once per paid round
         "sprints": int(kind == "solo" and played and not ref.startswith("daily:")), "correct": correct, "wins": int(won is True), "gems": sum(gems.values())}}, upsert=True)
     from features.trophy.trophy import count_round  # Phase 21: the All India XP board and the Friends League week
-    await count_round(db, uid, exam, xp, bool(won), correct, played and kind == "duel")
+    if not held:  # ... and nothing counts on the leaderboards (All India XP board, Friends League)
+        await count_round(db, uid, exam, xp, bool(won), correct, played and kind == "duel")
     return reward
+
+
+HELD_NOTE = "Your PIN was reset in the last 24 h, so leaderboard and battle rewards are on hold until then."
+
+
+async def reward_hold(db, uid: str, now: float) -> Optional[str]:
+    """ISO time the post-reset hold ends, if this account is in one (root, Phase 71: PIN reset = number + new PIN, so a reset
+    by someone else can't cash in on the leaderboards or battles straight away)."""
+    if not uid.startswith("a:"):
+        return None
+    from bson import ObjectId
+    key = uid[2:]
+    acc = await db["accounts"].find_one({"_id": ObjectId(key) if ObjectId.is_valid(key) else key}, {"rewards_hold_until": 1})
+    until = (acc or {}).get("rewards_hold_until")
+    if not until:
+        return None
+    if until.tzinfo is None:
+        until = until.replace(tzinfo=timezone.utc)
+    return until.isoformat() if until.timestamp() > now else None
 
 
 async def merge_rewards(db, account: dict, guest_id: str, payload: dict) -> dict:

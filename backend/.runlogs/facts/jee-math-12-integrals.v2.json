@@ -1,0 +1,2474 @@
+[
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P0 property states integral from a to b of f(x)dx equals integral from a to b of f(t)dt.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P1 property states integral from a to b of f(x)dx equals negative integral from b to a of f(x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P1 implies integral from a to a of f(x)dx equals 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P2 property states integral from a to b of f(x)dx equals integral from a to c plus integral from c to b of f(x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P3 property states integral from a to b of f(x)dx equals integral from a to b of f(a + b - x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P4 property states integral from 0 to a of f(x)dx equals integral from 0 to a of f(a - x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P4 is a particular case of P3.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P5 property states integral from 0 to 2a of f(x)dx equals integral from 0 to a of f(x)dx plus integral from 0 to a of f(2a-x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P6 states integral from 0 to 2a of f(x)dx equals 2 times integral from 0 to a of f(x)dx if f(2a-x) equals f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P6 states integral from 0 to 2a of f(x)dx equals 0 if f(2a-x) equals negative f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P7(i) states integral from -a to a of f(x)dx equals 2 times integral from 0 to a of f(x)dx if f is even.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "An even function satisfies f(-x) equals f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "P7(ii) states integral from -a to a of f(x)dx equals 0 if f is an odd function.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "An odd function satisfies f(-x) equals negative f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P0 follows directly by making the substitution x = t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P1 uses the second fundamental theorem of calculus with F as the anti derivative of f.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P3 uses substitution t = a + b - x, resulting in dt = -dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Proof of P3, when x = a, t = b; when x = b, t = a.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P4 uses substitution t = a - x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P5 involves splitting the integral into 0 to a and a to 2a using P2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Proof of P5 uses substitution t = 2a - x for the second integral part.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 28, x^3 - x is >= 0 on [-1, 0] and [1, 2].",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 28, x^3 - x is <= 0 on [0, 1].",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 29, sin^2 x is identified as an even function.",
+  "type": "example organism"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 30, the integral of sin x / (1 + cos^2 x) from 0 to pi results in pi^2 / 4.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 31, f(x) = sin^5 x cos^4 x is an odd function.",
+  "type": "example organism"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 34, the integral of log sin x from 0 to pi/2 equals -pi/2 log 2.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In Example 34, sin(pi - t) equals sin t, allowing use of P6.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Integration is the inverse process of differentiation.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In integral calculus, the goal is to find a function whose differential is given.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Indefinite integrals or general integrals are written as \u222b f(x) dx = F(x) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In the expression \u222b f(x) dx = F(x) + C, C is called the constant of integration.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "All indefinite integrals of a function differ only by a constant.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Property 1 of indefinite integrals: \u222b [f(x) + g(x)] dx = \u222b f(x) dx + \u222b g(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Property 2 of indefinite integrals: For any real number k, \u222b k f(x) dx = k \u222b f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "If f and g are defined as f(x) = f(a \u2013 x) and g(x) + g(a \u2013 x) = 4, then \u222b\u2080\u1d43 f(x) g(x) dx = 2 \u222b\u2080\u1d43 f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "The value of the integral \u222b_{-\u03c0/2}^{\u03c0/2} (x\u00b3 + x cos x + tan\u2075 x + 1) dx is \u03c0.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "The value of the integral \u222b\u2080^{\u03c0/2} log[(4 + 3 sin x) / (4 + 3 cos x)] dx is 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 35: The integral of (cos 6x) / \u221a(1 + sin 6x) dx is (1/3)\u221a(1 + sin 6x) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 36: To find \u222b (x\u2074 - x)^(1/4) / x\u2075 dx, the substitution used is 1 - x\u207b\u00b3 = t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 36: The value of \u222b (x\u2074 - x)^(1/4) / x\u2075 dx is (4/15)(1 - x\u207b\u00b3)^(5/4) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 37: The partial fraction decomposition of (x\u00b2 + 1) / [(x - 1)(x\u00b2 + 1)] involves constants A=1/2, B=-1/2, C=1/2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 38: The integral of [log(log x) + (log x)\u207b\u00b2] dx is x log(log x) - x/(log x) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 39: The integral of (\u221acot x + \u221atan x) dx equals \u221a2 tan\u207b\u00b9[(tan x - 1) / (\u221a2 tan x)] + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 40: To find \u222b (sin 2x cos 2x) / \u221a(9 - cos\u2074 2x) dx, the substitution cos\u00b2(2x) = t is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 40: The value of \u222b (sin 2x cos 2x) / \u221a(9 - cos\u2074 2x) dx is -(1/4) sin\u207b\u00b9[(cos\u00b2 2x) / 3] + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 41: The function f(x) = |x sin \u03c0x| equals x sin \u03c0x for -1 \u2264 x \u2264 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 41: The function f(x) = |x sin \u03c0x| equals -x sin \u03c0x for 1 \u2264 x \u2264 3/2.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 41: The value of \u222b_{-1}^{3/2} |x sin \u03c0x| dx is 3/\u03c0 + 1/\u03c0\u00b2.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Example 42: The value of \u222b\u2080^\u03c0 (x dx) / (a\u00b2 cos\u00b2 x + b\u00b2 sin\u00b2 x) is \u03c0\u00b2 / (2ab).",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 3: To integrate 1 / [x \u221a(ax - x\u00b2)], the hint suggests putting x = a/t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 5: To integrate 1 / [x^(1/2) + x^(1/3)], the hint suggests putting x = t\u2076.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 33: The integral \u222b\u2080\u00b9 x e\u02e3 dx is proved to be 1.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 34: The integral \u222b_{-1}\u00b9 x\u00b9\u2077 cos\u2074 x dx is proved to be 0.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 35: The integral \u222b\u2080^{\u03c0/2} sin\u00b3 x dx is proved to be 2/3.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 36: The integral \u222b\u2080^{\u03c0/4} 2 tan\u00b3 x dx is proved to be 1 - log 2.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Miscellaneous Exercise 37: The integral \u222b\u2080\u00b9 sin\u207b\u00b9 x dx is proved to be \u03c0/2 - 1.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Exercise 38: The integral of (e\u02e3 + e\u207b\u02e3)\u207b\u00b9 dx is equal to tan\u207b\u00b9(e\u02e3) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Exercise 39: The integral of (cos 2x) / (sin x + cos x)\u00b2 dx is equal to log |sin x + cos x| + C.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Exercise 40: If f(a + b - x) = f(x), then \u222b\u2090\u1d47 x f(x) dx = [(a + b)/2] \u222b\u2090\u1d47 f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Integral of sum of functions [k1 f1(x) + k2 f2(x) + ... + kn fn(x)] equals k1 \u222b f1(x) dx + k2 \u222b f2(x) dx + ... + kn \u222b fn(x) dx.",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b x^n dx equals (x^(n+1))/(n+1) + C, where n is not equal to -1.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx equals x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b cos x dx equals sin x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b sin x dx equals -cos x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b sec^2 x dx equals tan x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b cosec^2 x dx equals -cot x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b sec x tan x dx equals sec x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b cosec x cot x dx equals -cosec x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx/\u221a(1-x^2) equals sin^-1 x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx/\u221a(1-x^2) equals -cos^-1 x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx/(1+x^2) equals tan^-1 x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx/(1+x^2) equals -cot^-1 x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b e^x dx equals e^x + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b a^x dx equals (a^x)/(log a) + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b 1/x dx equals log |x| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "A rational function is the ratio of two polynomials P(x)/Q(x), where Q(x) is not 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "If degree of P(x) is greater than degree of Q(x), the rational function is improper and can be divided.",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "An improper rational function P(x)/Q(x) equals T(x) + P1(x)/Q(x), where degree of P1(x) is less than degree of Q(x).",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "(px + q) / ((x - a)(x - b)) equals A / (x - a) + B / (x - b), provided a is not b.",
+  "type": "partial fraction"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "(px + q) / (x - a)^2 equals A / (x - a) + B / (x - a)^2.",
+  "type": "partial fraction"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "(px^2 + qx + r) / ((x - a)(x - b)(x - c)) equals A / (x - a) + B / (x - b) + C / (x - c).",
+  "type": "partial fraction"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "(px^2 + qx + r) / ((x - a)^2(x - b)) equals A / (x - a) + B / (x - a)^2 + C / (x - b).",
+  "type": "partial fraction"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "(px^2 + qx + r) / ((x - a)(x^2 + bx + c)) equals A / (x - a) + (Bx + C) / (x^2 + bx + c).",
+  "type": "partial fraction"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In partial fraction form 5, the quadratic x^2 + bx + c cannot be factorised further.",
+  "type": "exception"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Integration by substitution is the method of changing the integration variable to another variable to reduce it to a fundamental integral.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b tan x dx equals log |sec x| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b cot x dx equals log |sin x| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b sec x dx equals log |sec x + tan x| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b cosec x dx equals log |cosec x - cot x| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / (x^2 - a^2) equals (1/2a) log |(x - a) / (x + a)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / (a^2 - x^2) equals (1/2a) log |(a + x) / (a - x)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / (x^2 + a^2) equals (1/a) tan^-1(x/a) + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / \u221a(x^2 - a^2) equals log |x + \u221a(x^2 - a^2)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / \u221a(a^2 - x^2) equals sin^-1(x/a) + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b dx / \u221a(x^2 + a^2) equals log |x + \u221a(x^2 + a^2)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Integration by parts: integral of product equals first function times integral of second minus integral of {derivative of first times integral of second}.",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In integration by parts, the second function should be the one whose integral is well known.",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b e^x [f(x) + f'(x)] dx equals e^x f(x) + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b \u221a(x^2 - a^2) dx equals (x/2)\u221a(x^2 - a^2) - (a^2/2) log |x + \u221a(x^2 - a^2)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b \u221a(x^2 + a^2) dx equals (x/2)\u221a(x^2 + a^2) + (a^2/2) log |x + \u221a(x^2 + a^2)| + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "\u222b \u221a(a^2 - x^2) dx equals (x/2)\u221a(a^2 - x^2) + (a^2/2) sin^-1(x/a) + C.",
+  "type": "standard integral"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "ax^2 + bx + c equals a[(x + b/2a)^2 + (c/a - b^2/4a^2)].",
+  "type": "formula"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "To integrate (px + q)/(ax^2 + bx + c), express px + q as A(d/dx(ax^2 + bx + c)) + B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "The area function A(x) equals \u222b from a to x of f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "First fundamental theorem: If f is continuous on [a, b], then A'(x) = f(x) for all x in [a, b].",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "Second fundamental theorem: \u222b from a to b of f(x) dx equals F(b) - F(a), where F'(x) equals f(x).",
+  "type": "rule"
+ },
+ {
+  "k": "s09",
+  "section": "7.10",
+  "fact": "In a definite integral \u222b from a to b of f(x) dx, a is the lower limit and b is the upper limit.",
+  "type": "structure"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Definite integrals can be evaluated by the method of substitution to reduce them to a known form.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Evaluation step 1: Consider the integral without limits and substitute y = f(x) or x = g(y).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Evaluation step 2: Integrate the new integrand with respect to the new variable without the constant of integration.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Evaluation step 3: Resubstitute for the new variable and write the answer in terms of the original variable.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Evaluation step 4: Find the difference of values obtained at the upper and lower limits of the integral.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "To quicken substitution, limits of the integral can be changed to the new variable, eliminating the need for resubstitution.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "In Example 26, the substitution t = x^5 + 1 is used to evaluate the integral of 5x^4 * sqrt(x^5 + 1).",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "In Example 26, when x = -1, t = 0 and when x = 1, t = 2.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "The value of the integral in Example 26 from -1 to 1 is 4 * sqrt(2) / 3.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "In Example 27, the substitution t = tan^-1(x) is used to evaluate the integral of (tan^-1(x)) / (1 + x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "In Example 27, when x = 0, t = 0 and when x = 1, t = pi/4.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "The value of the integral in Example 27 from 0 to 1 is pi^2 / 32.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 1 requires evaluating the integral of x / (x^2 + 1) from 0 to 1 using substitution.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 2 involves evaluating the integral of sqrt(sin phi) * cos^5(phi) from 0 to pi/2.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 3 involves evaluating the integral of sin^-1(2x / (1 + x^2)) from 0 to 1.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 4 suggests the substitution x + 2 = t^2 for the integral of x * sqrt(x + 2).",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 5 involves evaluating the integral of (sin x) / (1 + cos^2(x)) from 0 to pi/2.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 6 involves evaluating the integral of 1 / (x + 4 - x^2) from 0 to 2.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 7 involves evaluating the integral of 1 / (x^2 + 2x + 5) from -1 to 1.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "Exercise 7.9 Question 8 involves evaluating the integral of (1/x - 1/(2x^2)) * e^(2x) from 1 to 2.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "The value of the integral ((x - x^3)^(1/3)) / x^4 from 1/3 to 1 is 6.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "7.9",
+  "fact": "If f(x) = integral of t * sin(t) dt from 0 to x, then f'(x) equals x * sin(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral from a to b of f(x) dx is the area bounded by y=f(x), x=a, x=b, and the x-axis.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "For x in [a, b], the integral from a to x of f(x) dx represents the area of the light shaded region in Fig 7.1.",
+  "type": "structure"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The area function A(x) is defined as the integral from a to x of f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The first fundamental theorem of integral calculus assumes f is a continuous function on the closed interval [a, b].",
+  "type": "condition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "According to Theorem 1, A'(x) = f(x) for all x in [a, b].",
+  "type": "theorem"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The second fundamental theorem of integral calculus enables the evaluation of definite integrals using anti derivatives.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Theorem 2 states if f is continuous on [a, b] and F is its anti derivative, then the integral equals F(b) minus F(a).",
+  "type": "theorem"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral equals the anti derivative value at the upper limit minus its value at the lower limit.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Theorem 2 provides a method to calculate definite integrals without calculating the limit of a sum.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The crucial operation in definite integration is finding a function whose derivative equals the integrand.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Definite integration strengthens the relationship between differentiation and integration.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "In the integral from a to b of f(x) dx, f must be well defined and continuous in [a, b].",
+  "type": "condition"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Integrating 1/(x^2 - 1) from -2 to 3 is erroneous because the function is undefined for -1 < x < 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The first step to calculate a definite integral is finding the indefinite integral F(x).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "There is no need to keep the integration constant C in definite integrals as it disappears during subtraction.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The second step is to evaluate F(b) - F(a), denoted as [F(x)] with limits a and b.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral of x^2 from 2 to 3 equals 19/3.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral of sqrt(x)/(30 - x^(3/2))^2 from 4 to 9 equals 19/99.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral of x/((x+1)(x+2)) from 1 to 2 equals log(32/27).",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "The definite integral of (sin^3 2t)(cos 2t) dt from 0 to pi/4 equals 1/8.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Exercise 7.8 Question 21: The integral of 1/(1+x^2) from 1 to sqrt(3) equals pi/12.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Exercise 7.8 Question 22: The integral of 1/(4+9x^2) from 0 to 2/3 equals pi/24.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "7.8",
+  "fact": "Fig 7.1 shows the area function A(x) as the shaded region under curve y=f(x) from a to x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "The definite integral of a function has a unique value.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "A definite integral is denoted by the symbol \u222b with lower limit a and upper limit b for function f(x)dx.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "In the notation for a definite integral, a is called the lower limit of the integral.",
+  "type": "label"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "In the notation for a definite integral, b is called the upper limit of the integral.",
+  "type": "label"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "The definite integral is introduced as the limit of a sum.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "7.7",
+  "fact": "If a function has an anti derivative F in interval [a, b], the integral value is the difference F(b) \u2013 F(a).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Integration by parts is a method used for integrating products of functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "For differentiable functions u and v, the product rule is d(uv)/dx = u(dv/dx) + v(du/dx).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The formula for integration by parts is \u222b u(dv/dx) dx = uv - \u222b v(du/dx) dx.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of the product of two functions equals (first function) \u00d7 (integral of second) \u2013 Integral of [(derivative of first) \u00d7 (integral of second)].",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 17, finding \u222b x cos x dx results in x sin x + cos x + C.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The proper choice of the first function and the second function is significant for simplifying the integral.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Integration by parts is not applicable to the product of functions in all cases.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The method of integration by parts does not work for \u222b \u221ax sin x dx.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "There does not exist any function whose derivative is \u221ax sin x.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Adding a constant of integration while finding the integral of the second function is superfluous.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "If a function is a power of x or a polynomial in x, it is usually taken as the first function.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Inverse trigonometric or logarithmic functions are taken as the first function when paired with other functions.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 18, log x is integrated by taking log x as the first function and 1 as the second function.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral \u222b log x dx equals x log x - x + C.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 19, \u222b x e^x dx is solved by taking x as the first function and e^x as the second.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 20, the second function integral \u222b [x / \u221a(1 - x\u00b2)] dx is found by putting t = 1 - x\u00b2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Example 20 can be worked out by making the substitution sin\u207b\u00b9 x = \u03b8 and then integrating by parts.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 21, \u222b e^x sin x dx can be solved by taking e^x as the first function and sin x as second.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral \u222b e^x sin x dx equals (e^x / 2) (sin x - cos x) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of the type \u222b e^x [f(x) + f'(x)] dx equals e^x f(x) + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 22(i), f(x) = tan\u207b\u00b9 x and f'(x) = 1 / (1 + x\u00b2).",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 22(ii), the integrand (x\u00b2 + 1) / (x + 1)\u00b2 is rewritten as [ (x\u00b2 - 1) + 2 ] / (x + 1)\u00b2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 23 asks for \u222b x\u00b2 e^(x\u00b3) dx, which equals (1/3) e^(x\u00b3) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 24 asks for \u222b e^x sec x (1 + tan x) dx, which equals e^x sec x + C.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Special types of standard integrals are discussed in section 7.6.2 based on integration by parts.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "To integrate \u221a(x\u00b2 - a\u00b2), the constant function 1 is taken as the second function.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "\u222b \u221a(x\u00b2 - a\u00b2) dx = (x/2)\u221a(x\u00b2 - a\u00b2) - (a\u00b2/2) log |x + \u221a(x\u00b2 - a\u00b2)| + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "\u222b \u221a(x\u00b2 + a\u00b2) dx = (x/2)\u221a(x\u00b2 + a\u00b2) + (a\u00b2/2) log |x + \u221a(x\u00b2 + a\u00b2)| + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Integral (i) can be found by making trigonometric substitution x = a sec\u03b8.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Integral (ii) can be found by making trigonometric substitution x = a tan\u03b8.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Integral (iii) can be found by making trigonometric substitution x = a sin\u03b8.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 23, the expression x^2 + 2x + 5 is rewritten as (x + 1)^2 + 4.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 23, the substitution used is x + 1 = y, so that dx = dy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of sqrt(y^2 + 2^2) dy is (y/2)sqrt(y^2 + 4) + (4/2)log|y + sqrt(y^2 + 4)| + C.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The final answer for Example 23 is (1/2)(x+1)sqrt(x^2+2x+5) + 2 log|x+1 + sqrt(x^2+2x+5)| + C.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 24, the expression 3 - 2x - x^2 is rewritten as 4 - (x + 1)^2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "In Example 24, the substitution used is x + 1 = y, so that dx = dy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of sqrt(4 - y^2) dy is (y/2)sqrt(4 - y^2) + (4/2)sin^-1(y/2) + C.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The final answer for Example 24 is (1/2)(x+1)sqrt(3-2x-x^2) + 2 sin^-1((x+1)/2) + C.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 1 requires integrating the function sqrt(4 - x^2).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 2 requires integrating the function sqrt(1 - 4x^2).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 3 requires integrating the function sqrt(x^2 + 4x + 6).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 4 requires integrating the function sqrt(x^2 + 4x + 1).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 5 requires integrating the function sqrt(1 - 4x - x^2).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 6 requires integrating the function sqrt(x^2 + 4x - 5).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 7 requires integrating the function sqrt(1 + 3x - x^2).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 8 requires integrating the function sqrt(x^2 + 3x).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "Exercise 9 requires integrating the function sqrt(1 + x^2/9).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of sqrt(1 + x^2) dx (Exercise 10) is (x/2)sqrt(1+x^2) + (1/2)log|x + sqrt(1+x^2)| + C.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "7.6",
+  "fact": "The integral of sqrt(x^2 - 8x + 7) dx (Exercise 11) is (1/2)(x-4)sqrt(x^2-8x+7) - (9/2)log|x-4 + sqrt(x^2-8x+7)| + C.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "A rational function is the ratio of two polynomials P(x)/Q(x), where Q(x) is not equal to zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "A rational function is proper if the degree of P(x) is less than the degree of Q(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "A rational function is improper if the degree of P(x) is greater than or equal to the degree of Q(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Improper rational functions are reduced to proper rational functions using the long division process.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "If P(x)/Q(x) is improper, it can be written as T(x) + P1(x)/Q(x), where T(x) is a polynomial and P1(x)/Q(x) is proper.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Partial fraction decomposition is a method to write a proper rational function as a sum of simpler rational functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Table 7.2 Row 1: Form (px + q)/((x - a)(x - b)) where a \u2260 b has partial fraction A/(x - a) + B/(x - b).",
+  "type": "Table 7.2"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Table 7.2 Row 2: Form (px + q)/(x - a)^2 has partial fraction A/(x - a) + B/(x - a)^2.",
+  "type": "Table 7.2"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Table 7.2 Row 3: Form (px^2 + qx + r)/((x - a)(x - b)(x - c)) has partial fraction A/(x - a) + B/(x - b) + C/(x - c).",
+  "type": "Table 7.2"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Table 7.2 Row 4: Form (px^2 + qx + r)/((x - a)^2(x - b)) has partial fraction A/(x - a) + B/(x - a)^2 + C/(x - b).",
+  "type": "Table 7.2"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Table 7.2 Row 5: Form (px^2 + qx + r)/((x - a)(x^2 + bx + c)) has partial fraction A/(x - a) + (Bx + C)/(x^2 + bx + c).",
+  "type": "Table 7.2"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "In partial fraction decomposition, the quadratic factor x^2 + bx + c is used when it cannot be factorised further.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "In partial fraction forms, A, B, and C are real numbers to be determined suitably.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The symbol '\u2261' is used by some authors to indicate an identity, which is true for all permissible values of x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The symbol '=' is used to indicate an equation, which is true only for certain values of x.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Substitution can be made specifically for the partial fraction part rather than the entire integration part, as seen in Example 14.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "In Example 15, the substitution y = sin \u03c6 is used to convert a trigonometric integrand into a rational function.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The expression 2 - sin \u03c6 is noted to be always positive in the solution of Example 15.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 11 requires integrating the function 5x divided by (x + 1)(x^2 \u2013 4).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 12 requires integrating the function (x^3 + x + 1) divided by (x^2 \u2013 1).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 13 requires integrating the function 2 divided by (1 \u2013 x)(1 + x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 14 requires integrating the function (3x \u2013 1) divided by (x \u2013 2)^2.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 15 requires integrating the function 1 divided by (x^4 \u2013 1).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "To integrate 1 / [x(x^n + 1)], multiply numerator and denominator by x^(n \u2013 1) and put x^n = t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "To integrate cos x / [(1 \u2013 sin x)(2 \u2013 sin x)], the suggested step is to put sin x = t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 18 involves the rational function [(x^2 + 1)(x^2 + 2)] / [(x^2 + 3)(x^2 + 4)].",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 19 involves integrating the function 2x divided by (x^2 + 1)(x^2 + 3).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Exercise 20 requires integrating the function 1 divided by x(x^4 \u2013 1).",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "To integrate 1 / (e^x \u2013 1), the suggested substitution is to put e^x = t.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The integral of x dx / [(x \u2013 1)(x \u2013 2)] equals log |(x \u2013 2)^2 / (x \u2013 1)| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Option (B) for Exercise 22 is log |(x \u2013 2)^2 / (x \u2013 1)| + C.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The integral of dx / [x(x^2 + 1)] equals log |x| \u2013 (1/2) log (x^2 + 1) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "Option (A) for Exercise 23 is log |x| \u2013 (1/2) log (x^2 + 1) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "7.5",
+  "fact": "The text is from the chapter INTEGRALS, specifically page 259 of the Reprint 2026-27.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(x^2 - a^2) dx equals (1/2a) log |(x - a)/(x + a)| + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(a^2 - x^2) dx equals (1/2a) log |(a + x)/(a - x)| + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(x^2 + a^2) dx equals (1/a) tan^-1 (x/a) + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/sqrt(x^2 - a^2) dx equals log |x + sqrt(x^2 - a^2)| + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/sqrt(a^2 - x^2) dx equals sin^-1 (x/a) + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/sqrt(x^2 + a^2) dx equals log |x + sqrt(x^2 + a^2)| + C.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To prove integral (1), 1/(x^2 - a^2) is decomposed into (1/2a) [1/(x - a) - 1/(x + a)].",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To prove integral (3), the substitution x = a tan \u03b8 is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To prove integral (4), the substitution x = a sec \u03b8 is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To prove integral (5), the substitution x = a sin \u03b8 is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To prove integral (6), the substitution x = a tan \u03b8 is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "In integral (4) and (6) proofs, the constant C equals C1 - log |a|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To integrate 1/(ax^2 + bx + c), the quadratic is expressed as a[(x + b/2a)^2 + (c/a - b^2/4a^2)].",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "In the substitution for 1/(ax^2 + bx + c), t is set to x + b/2a.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "The constant k^2 in quadratic integration is defined as (4ac - b^2)/4a^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "To integrate (px + q)/(ax^2 + bx + c), express px + q as A d/dx(ax^2 + bx + c) + B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "A and B are determined by equating coefficients of x and constant terms from both sides.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(x^2 - 16) dx is (1/8) log |(x - 4)/(x + 4)| + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/sqrt(2x - x^2) dx is sin^-1 (x - 1) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(x^2 - 6x + 13) dx is (1/2) tan^-1 ((x - 3)/2) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/(3x^2 + 13x - 10) dx is (1/17) log |(3x - 2)/(x + 5)| + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of 1/sqrt(5x^2 - 2x) dx is (1/sqrt(5)) log |x - 1/5 + sqrt(x^2 - 2x/5)| + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "For (x + 2)/(2x^2 + 6x + 5), A is 1/4 and B is 1/2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of (x + 2)/(2x^2 + 6x + 5) dx is (1/4) log |2x^2 + 6x + 5| + (1/2) tan^-1 (2x + 3) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "For (x + 3)/sqrt(5 - 4x - x^2), A is -1/2 and B is 1.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Integral of (x + 3)/sqrt(5 - 4x - x^2) dx is -sqrt(5 - 4x - x^2) + sin^-1 ((x + 2)/3) + C.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 15 requires integrating the expression 1 / \u221a((x - a)(x - b)).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 16 involves the integration of (4x + 1) / \u221a(2x^2 + x - 3).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 17 provides the integrand (x + 2) / \u221a(x^2 - 1).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 18 involves integrating (5x - 2) / (1 + 2x + 3x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 19 presents the integrand (6x + 7) / \u221a((x - 5)(x - 4)).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 20 requires the integration of (x + 2) / \u221a(4x - x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 21 involves the expression (x + 2) / \u221a(x^2 + 2x + 3).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 22 involves integrating (x + 3) / (x^2 - 2x - 5).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 23 presents the integrand (5x + 3) / \u221a(x^2 + 4x + 10).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 24 asks for the value of the integral \u222b dx / (x^2 + 2x + 2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "The correct answer for the integral \u222b dx / (x^2 + 2x + 2) is tan^-1 (x + 1) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "In Exercise 24, Option (B) is tan^-1 (x + 1) + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "Exercise 25 asks for the value of the integral \u222b dx / \u221a(9x - 4x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "The integral \u222b dx / \u221a(9x - 4x^2) equals (1/2) sin^-1 ((8x - 9) / 9) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "7.4",
+  "fact": "In Exercise 25, Option (B) is (1/2) sin^-1 ((8x - 9) / 9) + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Integration by inspection depends on searching for a function F whose derivative is f.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Integration methods include Integration by Substitution, Integration using Partial Fractions, and Integration by Parts.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Integration by substitution transforms the integral of f(x) dx by changing the independent variable x to t using x = g(t).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The change of variable formula for substitution is the integral of f(g(t)) multiplied by g'(t) dt.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "In substitution, a variable is usually replaced for a function whose derivative also occurs in the integrand.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin(mx) dx is equal to -(1/m) cos(mx) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of 2x sin(x^2 + 1) dx results in -cos(x^2 + 1) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of tan^4(\u221ax) sec^2(\u221ax) / \u221ax dx is (2/5) tan^5(\u221ax) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin(tan^-1 x) / (1 + x^2) dx equals -cos(tan^-1 x) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of tan x dx is log |sec x| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of cot x dx is log |sin x| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sec x dx is log |sec x + tan x| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of cosec x dx is log |cosec x - cot x| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin^3 x cos^2 x dx is -(1/3) cos^3 x + (1/5) cos^5 x + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin x / sin(x + a) dx is x cos a - sin a log |sin(x + a)| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of 1 / (1 + tan x) dx is x/2 + (1/2) log |cos x + sin x| + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.2 problem 38: The integral of (10x^9 + 10^x log_e 10) / (x^10 + 10^x) dx equals log(10^x + x^10) + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.2 problem 39: The integral of dx / (sin^2 x cos^2 x) equals tan x - cot x + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Integration using trigonometric identities involves reducing the integrand to a standard form using known identities.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The identity cos^2 x = (1 + cos 2x) / 2 is used to integrate cos^2 x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of cos^2 x dx is x/2 + (sin 2x)/4 + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The identity sin x cos y = 1/2 [sin(x + y) + sin(x - y)] is used for products of sin and cos.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin 2x cos 3x dx is -(1/10) cos 5x + (1/2) cos x + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The identity sin^3 x = (3 sin x - sin 3x) / 4 is used to integrate sin^3 x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin^3 x dx is -(3/4) cos x + (1/12) cos 3x + C.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Alternatively, the integral of sin^3 x dx can be expressed as the integral of sin^2 x sin x dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The expression sin^2 x can be substituted with (1 - cos^2 x) to solve the integral of sin^3 x dx.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "In the integral of (1 - cos^2 x) sin x dx, the substitution cos x = t is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "When cos x = t is substituted, the differential - sin x dx equals dt.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of sin^3 x dx becomes the integral of -(1 - t^2) dt after substitution.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The evaluation of integral (t^2 - 1) dt results in t^3/3 - t + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The final value for integral sin^3 x dx using substitution is 1/3 cos^3 x - cos x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Answers for integrals derived using different trigonometric identities are equivalent.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 1 requires finding the integral of the function sin^2 (2x + 5).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 2 requires finding the integral of the function sin 3x cos 4x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 3 requires finding the integral of the function cos 2x cos 4x cos 6x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 4 requires finding the integral of the function sin^3 (2x + 1).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 5 requires finding the integral of the function sin^3 x cos^3 x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 6 requires finding the integral of the function sin x sin 2x sin 3x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 7 requires finding the integral of the function sin 4x sin 8x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 8 requires finding the integral of (1 - cos x) / (1 + cos x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 9 requires finding the integral of cos x / (1 + cos x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 10 requires finding the integral of the function sin^4 x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 11 requires finding the integral of the function cos^4 2x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 12 requires finding the integral of sin^2 x / (1 + cos x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 13 requires the integral of (cos 2x - cos 2\u03b1) / (cos x - cos \u03b1).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 14 requires the integral of (cos x - sin x) / (1 + sin 2x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 15 requires the integral of tan^3 2x sec 2x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 16 requires the integral of the function tan^4 x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 17 requires the integral of (sin^3 x + cos^3 x) / (sin^2 x cos^2 x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 18 requires the integral of (cos 2x + 2 sin^2 x) / cos^2 x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 19 requires the integral of 1 / (sin x cos^3 x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 20 requires the integral of cos 2x / (cos x + sin x)^2.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 21 requires the integral of the function sin^-1 (cos x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Exercise 7.3 Exercise 22 requires the integral of 1 / [cos (x - a) cos (x - b)].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of (sin^2 x - cos^2 x) / (sin^2 x cos^2 x) dx is equal to tan x + cot x + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Option (A) for Exercise 23 is tan x + cot x + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "The integral of [e^x (1 + x)] / [cos^2 (x e^x)] dx equals tan (x e^x) + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "7.3",
+  "fact": "Option (B) for Exercise 24 is tan (x e^x) + C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Differential Calculus is centered on the concept of the derivative.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The original motivation for the derivative was defining tangent lines to function graphs and calculating their slope.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integral Calculus is motivated by calculating the area of the region bounded by the graph of functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Functions that have a given function as a derivative are called anti derivatives or primitives.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The formula giving all anti derivatives is the indefinite integral; the process of finding them is integration.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integration is required to determine the position of an object if its instantaneous velocity at any instant is known.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integral calculus development arose from finding a function from its derivative and finding area bounded by a function graph.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integral Calculus consists of two forms: indefinite and definite integrals.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "G. W. Leibnitz lived from 1646 to 1716.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The Fundamental Theorem of Calculus connects indefinite integrals and definite integrals.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Definite integrals are used in disciplines including economics, finance, and probability.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integration is the inverse process of differentiation.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The derivative of sin x is cos x.",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The function sin x is an anti derivative (or an integral) of cos x.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The derivative of (x^3)/3 is x^2.",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The derivative of e^x is e^x.",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The derivative of any real number C, treated as a constant function, is zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Anti derivatives of functions are not unique; infinitely many exist by choosing arbitrary real number C.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The symbol C is referred to as the arbitrary constant or constant of integration.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The family {F + C, C \u2208 R} denotes a family of anti derivatives of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Functions with the same derivatives differ by a constant.",
+  "type": "remark"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The symbol \u222b f(x) dx represents the entire class of anti derivatives, read as the indefinite integral of f with respect to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In the notation \u222b f(x) dx, f(x) is the integrand.",
+  "type": "Table 7.1"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In the notation \u222b f(x) dx, x is the variable of integration.",
+  "type": "Table 7.1"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The term 'Integrate' means to find the integral.",
+  "type": "Table 7.1"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "An integral of f is a function F such that F\u2032(x) = f(x).",
+  "type": "Table 7.1"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The process of finding the integral is called Integration.",
+  "type": "Table 7.1"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of x^n dx is (x^(n+1))/(n+1) + C, provided n \u2260 \u20131.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of dx is x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of cos x dx is sin x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of sin x dx is \u2013cos x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of sec^2 x dx is tan x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of cosec^2 x dx is \u2013cot x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of sec x tan x dx is sec x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of cosec x cot x dx is \u2013cosec x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of 1/\u221a(1 \u2013 x^2) dx is sin^-1 x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of \u20131/\u221a(1 \u2013 x^2) dx is cos^-1 x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of 1/(1 + x^2) dx is tan^-1 x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of e^x dx is e^x + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of 1/x dx is log |x| + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of a^x dx is (a^x)/(log a) + C.",
+  "type": "Standard Formula"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The derivative of the integral of f(x) with respect to x is f(x).",
+  "type": "Property"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of the derivative f'(x) with respect to x is f(x) + C.",
+  "type": "Property"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The symbol C in the expression \u222b f'(x) dx = f(x) + C is called the constant of integration.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Two indefinite integrals with the same derivative lead to the same family of curves and are equivalent.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The families of curves {\u222b f(x) dx + C1 : C1 \u2208 R} and {\u222b g(x) dx + C2 : C2 \u2208 R} are identical if their derivatives are equal.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Equivalence of integral families is customarily expressed by writing \u222b f(x) dx = \u222b g(x) dx without mentioning the parameter.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Property III states the integral of the sum of two functions equals the sum of their integrals: \u222b[f(x) + g(x)] dx = \u222bf(x)dx + \u222bg(x)dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Property IV states for any real number k, \u222b k f(x) dx = k \u222b f(x) dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Property V generalizes Properties III and IV to a finite number of functions f1, f2, ..., fn and real numbers k1, k2, ..., kn.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Integration by the method of inspection involves searching intuitively for a function whose derivative is the given function.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The anti-derivative of cos 2x using inspection is 1/2 sin 2x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The anti-derivative of 3x^2 + 4x^3 using inspection is x^3 + x^4.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "For x \u2260 0, the derivative of log |x| is 1/x.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "One of the anti-derivatives of 1/x is log |x|.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of (x^3 - 1)/x^2 is x^2/2 + 1/x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "From Example 2 onwards, only one constant of integration is written in the final answer.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of (x^(2/3) + 1) dx is 3/5 x^(5/3) + x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of (x^(3/2) + 2e^x - 1/x) dx is 2/5 x^(5/2) + 2e^x - log |x| + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of (sin x + cos x) dx is -cos x + sin x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of cosec x (cosec x + cot x) dx is -cot x - cosec x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of (1 - sin x) / cos^2 x dx is tan x - sec x + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "If f(x) = 4x^3 - 6 and F(0) = 3, the unique anti-derivative is F(x) = x^4 - 6x + 3.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "If F is an anti-derivative of f, then F + C (where C is any constant) is also an anti-derivative.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Elementary functions include polynomial, logarithmic, exponential, trigonometric functions and their inverses.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The integral of e^(-x^2) cannot be found by inspection because it is not expressible in terms of elementary functions.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "When the variable of integration changes to y, the formula \u222b y^4 dy = y^5 / 5 + C is used.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Exercise 21: The anti-derivative of (\u221ax + 1/\u221ax) equals 2/3 x^(3/2) + 2x^(1/2) + C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Exercise 22: If d/dx f(x) = 4x^3 - 3/x^4 and f(2) = 0, then f(x) = x^4 + 1/x^3 - 129/8.",
+  "type": "sequence step"
+ }
+]

@@ -1,0 +1,87 @@
+{
+"specs": {
+"Fig 4.2 illustrates the modulus as the distance between P(x, y) and origin O(0, 0).": {
+"family": "argand",
+"a": 4,
+"b": 3,
+"conjugate": false,
+"caption": "Modulus of P(4, 3) as the distance from the origin"
+},
+"Fig 4.3 illustrates the geometric representation of a complex number and its conjugate.": {
+"family": "argand",
+"a": 2,
+"b": 5,
+"conjugate": true,
+"caption": "Geometric representation of z = 2 + 5i and its conjugate"
+},
+"The modulus of 3 + i is sqrt(3^2 + 1^2) = sqrt(10).": {
+"family": "argand",
+"a": 3,
+"b": 1,
+"conjugate": false,
+"caption": "Modulus of z = 3 + i on the Argand plane"
+},
+"The complex number 0 + i0, denoted as 0, is the additive identity or zero complex number.": {
+"family": "argand",
+"a": 0,
+"b": 0,
+"conjugate": false,
+"caption": "The zero complex number 0 + 0i at the origin"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 27,
+"template_coverage_after": 0.148
+},
+"why": {},
+"figplan": {
+"Fig 4.1 represents complex numbers geometrically as points A, B, C, D, E, and F.": "concept",
+"Fig 4.2 illustrates the modulus as the distance between P(x, y) and origin O(0, 0).": "argand",
+"Fig 4.3 illustrates the geometric representation of a complex number and its conjugate.": "argand",
+"For any integer k, the power i to 4k equals 1.": "concept",
+"Mahavira (850) first stated clearly that a negative quantity has no square root in Ganitasara Sangraha.": "photo:ancient manuscript",
+"Bhaskara (1150) wrote in Bijaganita that there is no square root of a negative quantity.": "photo:Bhaskara II",
+"Cardan (1545) discarded solutions 5 ± sqrt(-15) for x+y=10, xy=40, calling them 'useless'.": "concept",
+"Albert Girard (1625) accepted square roots of negative numbers to match the polynomial degree.": "concept",
+"The modulus of 3 + i is sqrt(3^2 + 1^2) = sqrt(10).": "argand",
+"The modulus of 2 - 5i is sqrt(2^2 + (-5)^2) = sqrt(29).": "argand",
+"For any two complex numbers z1 and z2, |z1 z2| = |z1||z2|.": "concept",
+"For any two complex numbers z1 and z2, the conjugate of (z1 z2) equals z̄1 z̄2.": "concept",
+"For any two complex numbers z1 and z2, the conjugate of (z1 ± z2) equals z̄1 ± z̄2.": "concept",
+"For any two complex numbers z1 and z2, the conjugate of (z1 / z2) equals z̄1 / z̄2.": "concept",
+"In Example 5, the multiplicative inverse of 2 – 3i is (2/13) + (3/13)i.": "concept",
+"In Example 5, if z = 2 – 3i, then z̄ = 2 + 3i and |z|^2 = 13.": "concept",
+"The complex number (5 + sqrt(2)i) / (1 - sqrt(2)i) in a + ib form is 1 + 2sqrt(2)i.": "concept",
+"The value of i^-35 expressed in a + ib form is i.": "concept",
+"i^-35 equals 1 / (i^2)^17 * i = 1 / (-1)^17 * i = 1 / -i = i.": "concept",
+"Exercise 11 asks for the multiplicative inverse of 4 – 3i.": "concept",
+"Exercise 12 asks for the multiplicative inverse of sqrt(5) + 3i.": "concept",
+"Exercise 13 asks for the multiplicative inverse of –i.": "concept",
+"The text contains a reference to Fig 4.1 under Complex Numbers and Quadratic Equations.": "concept",
+"If z1 = a + ib and z2 = c + id, their sum z1 + z2 is (a + c) + i (b + d).": "concept",
+"The complex number 0 + i0, denoted as 0, is the additive identity or zero complex number.": "argand",
+"For every complex number z, z + 0 = z.": "concept",
+"Multiplication of complex numbers is associative: (z1z2)z3 = z1(z2z3).": "concept",
+"The distributive law states z1(z2 + z3) = z1z2 + z1z3 and (z1 + z2)z3 = z1z3 + z2z3.": "concept",
+"The power i³ equals -i, i⁴ equals 1, and i⁵ equals i.": "concept",
+"The power i⁶ equals -1 and i⁻¹ equals -i.": "concept",
+"The power i⁻² equals -1 and i⁻³ equals i.": "concept",
+"The power i⁻⁴ equals 1; the symbol √(-1) means i only.": "concept",
+"The identity √a * √b = √(ab) holds if at least one of a or b is non-negative.": "concept",
+"If either a or b is zero, then √a * √b = √(ab) = 0.": "concept",
+"(z1 + z2)² = z1² + 2z1z2 + z2².": "concept",
+"(z1 - z2)² = z1² - 2z1z2 + z2².": "concept",
+"(z1 + z2)³ = z1³ + 3z1²z2 + 3z1z2² + z2³.": "concept",
+"(z1 - z2)³ = z1³ - 3z1²z2 + 3z1z2² - z2³.": "concept",
+"z1² - z2² = (z1 + z2)(z1 - z2).": "concept",
+"2 + i3 is an example of a complex number.": "concept",
+"Solving 4x = 3 and 3x - y = -6 simultaneously results in x = 3/4.": "concept",
+"Solving 4x = 3 and 3x - y = -6 simultaneously results in y = 33/4.": "concept",
+"Linear equations in one and two variables were studied in earlier classes.": "concept",
+"Quadratic equations in one variable were studied in earlier classes.": "concept"
+}
+}

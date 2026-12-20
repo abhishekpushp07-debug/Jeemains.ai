@@ -1,0 +1,329 @@
+{
+ "plan": {
+  "s03": [
+   "Solving the homogeneous equation (x – y) dy/dx = x + 2y requires replacing v by y/x after substitution.",
+   "For linear differential equations dx/dy + P1x = Q1, the general solution is x(I.F.) = ∫(Q1 * I.F.) dy + C.",
+   "The equation y dx - (x + 2y^2) dy = 0 is converted to linear form as dx/dy - x/y = 2y.",
+   "The general solution for dy/dx - xy = x, using I.F. = e^(-x^2/2), is y = -1 + Ce^(x^2/2).",
+   "The function y = e^(ax)(c1 cos bx + c2 sin bx) satisfies the differential equation y'' - 2ay' + (a^2 + b^2)y = 0."
+  ],
+  "s02": [],
+  "s01": [
+   "The order of the differential equation (d3y/dx3)2 + x(d2y/dx2)3 = 0 is 3."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Linear Equations of the Form dx/dy + P₁x = Q₁",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 5,
+  "agreed": 5,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Homogeneous Equation Substitution: y = vx",
+   "key": "kit/6e6b3d77967d2022.webp",
+   "pass": true,
+   "why": "Clean text flow correctly illustrating homogeneous equation substitution steps and formula.",
+   "round": 1
+  },
+  {
+   "title": "Converting to Linear Form: dx/dy - x/y = 2y",
+   "key": "kit/f568e756e690ffcf.webp",
+   "pass": false,
+   "why": "The image only contains a title; it lacks the required steps, formula, and example.",
+   "round": 1
+  },
+  {
+   "title": "Linear Equation Solution: dy/dx - xy = x",
+   "key": "kit/1f67e9fc1c7de2d3.webp",
+   "pass": false,
+   "why": "The plotted curve and extrema do not match the differential equation solution given.",
+   "round": 1
+  },
+  {
+   "title": "Verification of Second Order Solutions",
+   "key": "kit/721af22aa7b3bd52.webp",
+   "pass": false,
+   "why": "Diagram shows undamped sine wave and mismatched text instead of differential equation verification steps.",
+   "round": 1
+  },
+  {
+   "title": "Order and Degree of a Differential Equation",
+   "key": "kit/7bb1a14de5743b6d.webp",
+   "pass": false,
+   "why": "Diagram shows function graphing/derivatives, not order and degree of differential equations.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 5,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 5,
+ "import": {
+  "checked": 5,
+  "imported": 5,
+  "added": 5,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-de-v3-130",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-differential-equations",
+   "subtopic_id": "jee-math-12-differential-equations-s03",
+   "title": "Homogeneous Equation Substitution: y = vx",
+   "gist": "Solve homogeneous equations by substituting y = vx, turning them into variable-separable forms in v and x.",
+   "core": "A differential equation dy/dx = F(x, y) is homogeneous if F(x, y) is a degree-zero function, meaning F(λx, λy) = F(x, y). To solve, we use the substitution y = vx, which implies dy/dx = v + x(dv/dx). Substituting these into the original equation allows variables v and x to be separated. After integrating both sides, we must replace v with y/x to obtain the general solution in terms of original variables. This method is standard for equations where the powers of x and y in every term are equal. It fails if the function cannot be expressed solely as a function of (y/x).",
+   "formula": "v + x \\frac{dv}{dx} = g(v)",
+   "example": "For (x - y) dy/dx = x + 2y, we get dy/dx = (1 + 2y/x)/(1 - y/x). Let y = vx. Then v + x dv/dx = (1 + 2v)/(1 - v). Simplifying, x dv/dx = (1 + v + v²)/(1 - v). Separating and integrating leads to a solution involving log terms and tan⁻¹. Check: Final solution must be a relation between x and y.",
+   "shortcut": "Always check if dy/dx can be written as a function of (y/x). If so, the substitution y = vx is mandatory.",
+   "insight": "Substituting y = vx effectively transforms the coordinate system from Cartesian (x, y) to one based on the slope of the line from the origin.",
+   "trap": "Forgetting to replace v with y/x at the end of the integration process, leaving the answer in terms of v.",
+   "ncert": "NCERT Mathematics XII, 9.4 Methods of Solving First Order, First Degree Differential Equations",
+   "figure": {
+    "key": "kit/6e6b3d77967d2022.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Homogeneous Equation Substitution: y = vx",
+      "v + x dv/dx = g(v)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-de-v3-131",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-differential-equations",
+   "subtopic_id": "jee-math-12-differential-equations-s03",
+   "title": "Converting to Linear Form: dx/dy - x/y = 2y",
+   "gist": "Rearrange equations like y dx - (x + 2y²) dy = 0 into the standard linear form dx/dy + P₁x = Q₁ to use the I.F. method.",
+   "core": "Not all linear equations appear in standard form initially. For y dx - (x + 2y²) dy = 0, we divide by dy and y to isolate dx/dy. This gives dx/dy - x/y = 2y. Here, the dependent variable is x and the independent variable is y. Comparing with the standard form dx/dy + P₁x = Q₁, we identify P₁ = -1/y and Q₁ = 2y. The Integrating Factor is e^∫(-1/y)dy = 1/y. This conversion allows us to solve otherwise complex equations using the systematic I.F. method. It is only applicable if the resulting P₁ and Q₁ are functions of y alone.",
+   "formula": "\\frac{dx}{dy} + P_1 x = Q_1",
+   "example": "In dx/dy - x/y = 2y, I.F. = 1/y. Solution: x(1/y) = ∫(2y * 1/y) dy + C = ∫2 dy + C = 2y + C. Therefore, x = 2y² + Cy. Check: dx/dy = 4y + C. Substituting into y(4y+C) - (2y²+Cy + 2y²) = 4y² + Cy - 4y² - Cy = 0.",
+   "shortcut": "Divide by the coefficient of dx or dy to see if the equation matches a linear form in either x or y.",
+   "insight": "Rearranging variables is like looking at a curve from the y-axis instead of the x-axis to simplify the slope relationship.",
+   "trap": "Mistaking the sign of P₁; if the equation is dx/dy - x/y, then P₁ is -1/y, not 1/y.",
+   "ncert": "NCERT Mathematics XII, 9.4 Methods of Solving First Order, First Degree Differential Equations",
+   "figure": {
+    "key": "kit/f568e756e690ffcf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": "y dx - (x + 2y²) dy = 0",
+     "right": "dx/dy - x/y = 2y",
+     "caption": "Transformation to standard linear form"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-de-v3-132",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-differential-equations",
+   "subtopic_id": "jee-math-12-differential-equations-s03",
+   "title": "Linear Equation Solution: dy/dx - xy = x",
+   "gist": "Using I.F. = e^(-x²/2), the linear equation dy/dx - xy = x is solved to find y = -1 + Ce^(x²/2).",
+   "core": "The equation dy/dx - xy = x is a first-order linear differential equation with P = -x and Q = x. The Integrating Factor is calculated as I.F. = e^∫-x dx = e^(-x²/2). Multiplying the equation by this I.F. gives d/dx [y * e^(-x²/2)] = x * e^(-x²/2). Integrating both sides with respect to x requires a substitution (u = -x²/2) for the right-hand side. The result is y * e^(-x²/2) = -e^(-x²/2) + C. Solving for y gives the general solution y = -1 + C * e^(x²/2). This specific form represents a family of curves defined for all real x.",
+   "formula": "y \\cdot e^{-\\frac{x^2}{2}} = \\int x e^{-\\frac{x^2}{2}} dx + C",
+   "example": "For dy/dx - xy = x, I.F. = e^(-x²/2). ∫x e^(-x²/2) dx: Let u = -x²/2, du = -x dx. Integral becomes -∫e^u du = -e^u = -e^(-x²/2). So, y e^(-x²/2) = -e^(-x²/2) + C. Dividing by e^(-x²/2) gives y = -1 + Ce^(x²/2). Check: y' = C x e^(x²/2). x(y+1) = x(Ce^(x²/2)) = y'.",
+   "shortcut": "For ∫x e^(ax²) dx, the result is always (1/2a)e^(ax²) + C. Use this for quick I.F. integrations.",
+   "insight": "The solution consists of a steady part (-1) and a transient part that grows exponentially with x².",
+   "trap": "Forgetting the negative sign in the exponent during integration, leading to an incorrect exponential term.",
+   "ncert": "NCERT Mathematics XII, 9.4 Methods of Solving First Order, First Degree Differential Equations",
+   "figure": {
+    "key": "kit/f351dc51cd80604a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Linear Equation Solution: dy/dx - xy = x",
+      "Using I.F. = e^(-x²/2)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-de-v3-133",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-differential-equations",
+   "subtopic_id": "jee-math-12-differential-equations-s03",
+   "title": "Verification of Second Order Solutions",
+   "gist": "Verify that y = e^(ax)(c₁ cos bx + c₂ sin bx) satisfies y'' - 2ay' + (a² + b²)y = 0 by finding derivatives.",
+   "core": "A function is a solution to a differential equation if substituting it and its derivatives into the equation results in an identity. For y = e^(ax)(c₁ cos bx + c₂ sin bx), the first derivative y' involves the product rule, combining terms of e^(ax) cos bx and e^(ax) sin bx. Similarly, the second derivative y'' is computed. When these are plugged into y'' - 2ay' + (a² + b²)y, all terms containing c₁ and c₂ cancel out to zero. This specific differential equation is a linear second-order homogeneous equation with constant coefficients. It describes damped harmonic motion in physics. The constants c₁ and c₂ are determined by initial conditions.",
+   "formula": "y'' - 2ay' + (a^2 + b^2)y = 0",
+   "example": "Let a=1, b=1, y = e^x(cos x + sin x). y' = e^x(cos x + sin x) + e^x(-sin x + cos x) = 2e^x cos x. y'' = 2e^x cos x - 2e^x sin x. Substitute: (2e^x cos x - 2e^x sin x) - 2(2e^x cos x) + (1²+1²)e^x(cos x + sin x) = 2e^x cos x - 2e^x sin x - 4e^x cos x + 2e^x cos x + 2e^x sin x = 0. Check: 0 = 0.",
+   "shortcut": "For y = e^(ax) * trig, the DE is always y'' - 2(real part)y' + (magnitude² of complex root)y = 0.",
+   "insight": "The e^(ax) part controls the growth or decay envelope, while the cos/sin part creates the oscillation.",
+   "trap": "Mistakes in the product rule or sign errors when differentiating sin bx and cos bx repeatedly.",
+   "ncert": "NCERT Mathematics XII, 9.4 Methods of Solving First Order, First Degree Differential Equations",
+   "figure": {
+    "key": "kit/e3689e7a4a4f21f6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Verification of Second Order Solutions",
+      "The constants c₁ and c₂ are determined by initial conditions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-de-v3-134",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-differential-equations",
+   "subtopic_id": "jee-math-12-differential-equations-s01",
+   "title": "Order and Degree of a Differential Equation",
+   "gist": "Order is the highest derivative's rank; degree is that derivative's power in a polynomial form. Order is always defined; degree might not be.",
+   "core": "A differential equation (DE) relates a dependent variable, an independent variable, and their derivatives. The 'Order' is the highest derivative present (e.g., d³y/dx³ is order 3). To find the 'Degree', the DE must be a polynomial in derivatives (y', y'', etc.). If it is, the degree is the highest power of the highest-order derivative. It must be free of radicals and fractions on derivatives. If derivatives are inside transcendental functions like sin(y') or e^y', the degree is not defined. Both order and degree, when defined, are positive integers. Order exists for every DE.",
+   "formula": "\\text{Order} = n \\text{ in } \\frac{d^n y}{dx^n}",
+   "example": "Given (d³y/dx³)² + x(d²y/dx²)³ = 0. The highest derivative is d³y/dx³, so Order = 3. This is a polynomial in derivatives. The power of the highest order derivative (d³y/dx³) is 2, so Degree = 2. Check: Both 3 and 2 are positive integers as required.",
+   "shortcut": "Order = 'highest dash'. Degree = 'power of the highest dash' (only if the equation is a polynomial in terms of its derivatives).",
+   "insight": "Think of order as the 'depth' of the change being tracked, and degree as the 'intensity' or nonlinearity of that specific highest-depth change.",
+   "trap": "Mistaking the highest power in the equation for the degree; the degree is specifically the power of the highest-order derivative only.",
+   "ncert": "NCERT Mathematics XII, 9.2 Basic Concepts",
+   "figure": {
+    "key": "kit/b3caf66e101dd456.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Order and Degree of a Differential Equation",
+      "Order = n in (dⁿ y)/dxⁿ",
+      "Order exists for every DE"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-de-v3-130": {
+   "family": "flow",
+   "steps": [
+    "Homogeneous Equation Substitution: y = vx",
+    "v + x dv/dx = g(v)"
+   ]
+  },
+  "wc-math12-de-v3-131": {
+   "family": "compare",
+   "left": "y dx - (x + 2y²) dy = 0",
+   "right": "dx/dy - x/y = 2y",
+   "caption": "Transformation to standard linear form"
+  },
+  "wc-math12-de-v3-132": {
+   "family": "flow",
+   "steps": [
+    "Linear Equation Solution: dy/dx - xy = x",
+    "Using I.F. = e^(-x²/2)"
+   ]
+  },
+  "wc-math12-de-v3-133": {
+   "family": "flow",
+   "steps": [
+    "Verification of Second Order Solutions",
+    "The constants c₁ and c₂ are determined by initial conditions"
+   ]
+  },
+  "wc-math12-de-v3-134": {
+   "family": "flow",
+   "steps": [
+    "Order and Degree of a Differential Equation",
+    "Order = n in (dⁿ y)/dxⁿ",
+    "Order exists for every DE"
+   ]
+  }
+ }
+}

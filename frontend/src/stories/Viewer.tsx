@@ -21,6 +21,7 @@ import { T } from "@/src/type/Text";
 import type { Slide } from "./api";
 import { StoryPage, type PageControls, type Shown } from "./StoryPage";
 import { useInviteBusy } from "@/src/account/invite/Invite";
+import { useRouter } from "expo-router";
 
 export const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
 const noop = () => {};
@@ -53,8 +54,14 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
     x.value = withSpring(target, SPRING);
   }, [n, index, onClose, x]);
   const leave = useCallback((dir: 1 | -1) => go(index + dir), [go, index]);
+  const router = useRouter();
   const act = useCallback(() => { if (slide) onRapid(slide); }, [slide, onRapid]);
   const nextChapter = useCallback(() => { if (shown?.next != null) page.current?.jump(shown.next); }, [shown]);
+  // Phase 66 (REQ-6605): the Wit Card behind the slide, in its chapter's Stories at that card (a retired id opens its keeper)
+  const openCard = useCallback(() => {
+    if (!slide?.card_id) return;
+    router.push({ pathname: "/chapter-stories/[id]", params: { id: slide.card_chapter || slide.chapter_id || "", card: slide.card_id } });
+  }, [slide, router]);
   const stepAt = useCallback((px: number) => { page.current?.step(px < W * 0.3 ? -1 : 1); }, [W]);
 
   const pan = Gesture.Pan()
@@ -139,12 +146,23 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
                 <Icon name="arrowRight" size={20} color={colors.ctaLabel} />
               </PressScale>
             ) : <View style={styles.ctaSpace} />}
-            {slide && shown?.next != null ? (
-              <PressScale testID="story-action-2" onPress={nextChapter} accessibilityRole="button" accessibilityLabel="Agla chapter"
-                style={[styles.cta2, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
-                <T variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>Agla chapter</T>
-                <Icon name="arrowRight" size={18} color={colors.onSurface} />
-              </PressScale>
+            {slide && (slide.card_id || shown?.next != null) ? (
+              <View style={styles.row2}>
+                {slide.card_id ? (
+                  <PressScale testID="story-open-card" onPress={openCard} accessibilityRole="button" accessibilityLabel="Card kholo"
+                    style={[styles.cta2, styles.half, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
+                    <T variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>Open card</T>
+                    <Icon name="arrowRight" size={18} color={colors.onSurface} />
+                  </PressScale>
+                ) : null}
+                {shown?.next != null ? (
+                  <PressScale testID="story-action-2" onPress={nextChapter} accessibilityRole="button" accessibilityLabel="Agla chapter"
+                    style={[styles.cta2, styles.half, { backgroundColor: colors.glassTop, borderColor: colors.rimBright }]}>
+                    <T variant="label" numberOfLines={1} style={{ color: colors.onSurface }}>Agla chapter</T>
+                    <Icon name="arrowRight" size={18} color={colors.onSurface} />
+                  </PressScale>
+                ) : null}
+              </View>
             ) : null}
           </View>
         </Animated.View>
@@ -194,6 +212,8 @@ const styles = StyleSheet.create({
   closeBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   foot: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.lg, zIndex: 5 },
   buttons: { gap: space.sm },
+  row2: { flexDirection: "row", gap: space.sm },
+  half: { flex: 1, paddingHorizontal: space.md },
   cta: { minHeight: 56, borderRadius: radius.pill, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
   cta2: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
   ctaSpace: { minHeight: 56 },

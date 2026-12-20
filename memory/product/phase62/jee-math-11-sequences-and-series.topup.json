@@ -1,0 +1,1629 @@
+{
+ "plan": {
+  "s04": [
+   "If A.M. = 10 and G.M. = 8 for two positive numbers, the numbers are 4 and 16.",
+   "Bacteria in a culture that doubles every hour with an initial count of 30 represents a geometric progression.",
+   "The number of bacteria at the end of the nth hour in a doubling culture starting with 30 is 30 * 2^n.",
+   "A G.P. with a = 729 and 7th term 64 has a sum S7 which can be determined by GP sum formulas.",
+   "The ratio of A.M. to G.M. as m:n implies numbers are in ratio (m + sqrt(m^2-n^2)) : (m - sqrt(m^2-n^2)).",
+   "A letter chain where each person sends to 4 friends is an example of a geometric progression.",
+   "Postage for one letter costs 50 paise.",
+   "A man deposited Rs 10000 in a bank.",
+   "The simple interest rate is 5% annually.",
+   "A machine costs a manufacturer Rs 15625.",
+   "The machine value depreciates each year by 20%.",
+   "Initially, 150 workers were engaged to finish a job.",
+   "4 workers dropped out on the second day and 4 more each subsequent day.",
+   "Work completion took 8 more days due to workers dropping out.",
+   "A sequence is a function whose domain is the set of natural numbers.",
+   "A sequence domain can be subsets of the type {1, 2, 3, ....k}.",
+   "The nth term of a G.P. is an = arn – 1.",
+   "The sequence a, G, b is a G.P. if G is the G.M.",
+   "Babylonians knew of arithmetic and geometric sequences some 4000 years ago.",
+   "Boethius (510) noted early Greek writers knew arithmetic and geometric sequences.",
+   "Aryabhatta (476) gave formulas for sum of squares and cubes of natural numbers.",
+   "Aryabhatiyam was written by Aryabhatta around 499.",
+   "Aryabhatta gave the formula for sum to n terms of an arithmetic sequence starting with pth term.",
+   "Brahmgupta (598), Mahavira (850), and Bhaskara (1114-1185) considered sums of squares and cubes.",
+   "James Gregory (1671) used the term infinite series for infinite sequences."
+  ],
+  "s03": [
+   "The sequence 0.01, 0.0001, 0.000001, ... has a common ratio of 0.01.",
+   "If the common ratio r ≠ 1, the sum Sn = a(1 - r^n) / (1 - r) or a(r^n - 1) / (r - 1).",
+   "In the G.P. 5, 25, 125, ..., the 10th term is 5^10 and the nth term is 5^n.",
+   "In the G.P. 2, 8, 32, ..., the term 131072 is the 9th term.",
+   "The sum of the first 5 terms of the series 1 + 2/3 + 4/9 + ... is 211/81.",
+   "In the G.P. 3, 3/2, 3/4, ..., 10 terms are needed to give a sum of 3069/512.",
+   "A person has 2 parents, 4 grandparents, and 8 great-grandparents; the total ancestors in 10 generations is 2046.",
+   "The geometric mean of 2 and 8 is 4, making 2, 4, 8 a G.P."
+  ],
+  "s02": [
+   "The series a1 + a2 + a3 + ... + an is abbreviated as ∑_{k=1}^{n} ak.",
+   "For the series 1 + 3 + 5 + 7, the sum of the series is 16.",
+   "In Example 1(i), for sequence an = 2n + 5, the first three terms are 7, 9, and 11.",
+   "In Example 2, for sequence an = (n - 1)(2 - n)(3 + n), the 20th term a20 is -7866.",
+   "The corresponding series for Example 3 is 1 + 3 + 5 + 7 + 9 + ...",
+   "Exercise 1 defines the nth term as an = n(n + 2).",
+   "Exercise 7 asks for terms a17 and a24 where an = 4n - 3.",
+   "Exercise 10 asks for term a20 where an = n(n - 2) / (n + 3).",
+   "Exercise 11 sequence: a1 = 3, an = 3an-1 + 2 for all n > 1.",
+   "Exercise 14 asks to find the ratio an+1 / an for n = 1, 2, 3, 4, 5 in the Fibonacci sequence."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 2
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Recovering Numbers from A.M. and G.M.",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.3, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "Bacterial Growth as a Geometric Progression",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "Population at the nth Hour in Doubling Cultures",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "Summing a G.P. with a Fractional Ratio",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.2.2, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "Ratio of Numbers from A.M. : G.M. Ratio",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.3, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "The Letter Chain: A Branching G.P.",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+   ]
+  },
+  {
+   "title": "Time Delay in Work Completion with Variable Labor",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section 8.5 does not exist; AP problems are no longer in NCERT XI."
+   ]
+  },
+  {
+   "title": "Recurrence relations in sequences: aₙ = 3aₙ₋₁ + 2",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: fact: NCERT section 8.3 is AM-GM; sequence/series introduction is section 8.1."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 64 ('Growth of letters: 4, 16, 64..') - not in the card's text",
+  "figure shows 11500 ('Simple Interest A.P.: 10500, 1') - not in the card's text",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "figure shows 0.75 ('Summing 10 terms of 3, 1.5, 0.') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 41,
+  "agreed": 33,
+  "disputed": 8,
+  "card_wrong": 1,
+  "verifier_wrong": 7,
+  "changed": 0,
+  "dropped": 8,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Recovering Numbers from A.M. and G.M.",
+    "issues": [
+     "fact: section 8.5 does not exist in rationalised NCERT; AM-GM relationship is section 8.3."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section cited (8.5) is wrong; AM-GM relationship is section 8.3 in rationalised NCERT.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.3, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Bacterial Growth as a Geometric Progression",
+    "issues": [
+     "other: bacterial growth (GP) belongs to NCERT section 8.2, not 8.3/8.5 (AM-GM relationship).",
+     "fact: section 8.5 does not exist in rationalised NCERT."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Geometric progression belongs to NCERT section 8.2 (GP), not the AM-GM section.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Population at the nth Hour in Doubling Cultures",
+    "issues": [
+     "other: doubling cultures (GP) belong to NCERT section 8.2, not 8.3/8.5 (AM-GM relationship).",
+     "fact: section 8.5 does not exist in rationalised NCERT."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Geometric progression belongs to NCERT section 8.4 (GP), not the AM-GM section.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Summing a G.P. with a Fractional Ratio",
+    "issues": [
+     "other: sum of GP belongs to NCERT section 8.2.2, not 8.3/8.5 (AM-GM relationship).",
+     "fact: section 8.5 does not exist in rationalised NCERT."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Sum of GP is NCERT section 8.2.2 (Sum of GP), not 8.5, which does not exist.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.2.2, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Ratio of Numbers from A.M. : G.M. Ratio",
+    "issues": [
+     "fact: section 8.5 does not exist in rationalised NCERT; AM-GM relationship is section 8.3."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "AM-GM relationship is NCERT section 8.3, not nonexistent section 8.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.3, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Letter Chain: A Branching G.P.",
+    "issues": [
+     "other: letter chain (GP) belongs to NCERT section 8.2, not 8.3/8.5 (AM-GM relationship).",
+     "fact: section 8.5 does not exist in rationalised NCERT."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "GP-based chain letter topic is NCERT section 8.2 (Geometric Progression), not nonexistent 8.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section should be 8.2, section 8.5 does not exist."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Time Delay in Work Completion with Variable Labor",
+    "issues": [
+     "numeric: quadratic equation n²-21n+68=0 is incorrect; simplification of the workforce sum yields n²+15n-544=0.",
+     "other: arithmetic progression word problems belong to section 8.2 (or prior), not section 8.5 (AM-GM relationship)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Quadratic n²-21n+68=0 is wrong; correct is n²+15n-544=0, and the section reference is also wrong.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section 8.5 does not exist; AP problems are no longer in NCERT XI."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Recurrence relations in sequences: aₙ = 3aₙ₋₁ + 2",
+    "issues": [
+     {
+      "field": "fact",
+      "issue": "other: gist wording 'twice more than' implies adding 2x the value, contradicting the formula's addition of 2."
+     }
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Formula, terms and example are correct; gist wording is style only.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: fact: NCERT section 8.3 is AM-GM; sequence/series introduction is section 8.1."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 5,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 21
+ },
+ "dupes": [
+  "Simple interest on bank deposits: A = P(1 + r × t)",
+  "Depreciating Value as a Geometric Progression",
+  "Geometric Progression with Small Common Ratio",
+  "Sum of the First n Terms of a G.P.",
+  "General Term of a Geometric Progression",
+  "The Geometric Mean (G.M.)"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Calculating Total Cost in a G.P. Series",
+   "key": "kit/ba2485e4e382009d.webp",
+   "pass": false,
+   "why": "The text-box flow misses the specific GP worked example details like a=4, r=4, and costs.",
+   "round": 1
+  },
+  {
+   "title": "Investment and Simple Interest Arithmetic",
+   "key": "kit/7486da3db2ff963f.webp",
+   "pass": false,
+   "why": "Non-visual finance concept poorly suited for a text box flow diagram; lacks key worked example values.",
+   "round": 1
+  },
+  {
+   "title": "Asset depreciation as a G.P.: V = P(1 - r)ⁿ",
+   "key": "kit/26aae3c5c9f8588e.webp",
+   "pass": false,
+   "why": "Diagram incorrectly shows an AP with increasing values instead of a GP with decreasing depreciation values.",
+   "round": 1
+  },
+  {
+   "title": "Solving Work Problems: Workers Dropping Out",
+   "key": "kit/9d8819ee99faafaa.webp",
+   "pass": false,
+   "why": "Irrelevant set-theory mapping diagram used instead of work/AP physics visualization.",
+   "round": 1
+  },
+  {
+   "title": "Sequence as a Function of Natural Numbers",
+   "key": "kit/3fd25f05f83e7a0e.webp",
+   "pass": false,
+   "why": "Notation uses plain a1 instead of proper subscript a\\u2081.",
+   "round": 1
+  },
+  {
+   "title": "Finite Sequences and Limited Domains",
+   "key": "kit/4f73137f2c0ca135.webp",
+   "pass": false,
+   "why": "Notation uses 'a1' instead of proper subscripts like 'a_1' or 'a\\u2081'.",
+   "round": 1
+  },
+  {
+   "title": "The nth term of a G.P. is aₙ = arⁿ⁻¹",
+   "key": "kit/0a8fdc995c283fef.webp",
+   "pass": false,
+   "why": "The diagram introduces sum of terms which is not part of this specific card.",
+   "round": 1
+  },
+  {
+   "title": "Geometric Mean G of two numbers: a, G, b in G.P.",
+   "key": "kit/070db19a0df3e3bc.webp",
+   "pass": false,
+   "why": "The text boxes split sentences awkwardly and omit key formulas like G = \\u221a(ab).",
+   "round": 1
+  },
+  {
+   "title": "Ancient Babylonian knowledge of sequences",
+   "key": "kit/c1dfb21b6b7aecd8.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly illustrates the card's historical sequence concept.",
+   "round": 1
+  },
+  {
+   "title": "Greek influence and Boethius's accounts",
+   "key": "kit/90f61ea5e3319cb8.webp",
+   "pass": true,
+   "why": "Non-visual conceptual flow clearly outlines Boethius's historical bridge for Greek progressions.",
+   "round": 1
+  },
+  {
+   "title": "Aryabhatta's sum of squares and cubes",
+   "key": "kit/6ac3e082e3376059.webp",
+   "pass": false,
+   "why": "Diagram fails to show the specific formulas for sum of squares and cubes.",
+   "round": 1
+  },
+  {
+   "title": "The Aryabhatiyam: A Mathematical Landmark",
+   "key": "kit/114e499f0313e6b0.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents the historical treatise and its date.",
+   "round": 1
+  },
+  {
+   "title": "Sum of AP starting from the p-th term",
+   "key": "kit/f5d6f6591ca3b499.webp",
+   "pass": true,
+   "why": "Clean flowchart correctly summarizing the card's non-visual historical concept.",
+   "round": 1
+  },
+  {
+   "title": "Post-Aryabhatta contributions to power series",
+   "key": "kit/92abdd005d4daf7c.webp",
+   "pass": true,
+   "why": "Valid text-box flow outlining post-Aryabhatta contributions accurately.",
+   "round": 1
+  },
+  {
+   "title": "Solving for n in a Geometric Progression",
+   "key": "kit/de0bcf445f2cd166.webp",
+   "pass": false,
+   "why": "The diagram introduces sum of terms (Sn) which is not part of this specific card's example.",
+   "round": 1
+  },
+  {
+   "title": "G.P. Sum with Fractional Common Ratio",
+   "key": "kit/b79d0d25e0865dc0.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates the GP sequence terms decreasing with r=2/3 and shows S5.",
+   "round": 1
+  },
+  {
+   "title": "Determining n from a Given Sum in G.P.",
+   "key": "kit/3f7d3305f99b5f9e.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents the non-visual concept steps from the card.",
+   "round": 1
+  },
+  {
+   "title": "Exponential Growth in Ancestry",
+   "key": "kit/448cb4388086de2a.webp",
+   "pass": false,
+   "why": "Diagram shows a probability tree, not the ancestry geometric progression described in the card.",
+   "round": 1
+  },
+  {
+   "title": "Compact Summation: Sigma Notation Σ",
+   "key": "kit/b815b874d670908c.webp",
+   "pass": true,
+   "why": "Valid text flow for non-visual mathematical concept showing sigma notation definition.",
+   "round": 1
+  },
+  {
+   "title": "Sum of a Series: Numerical Result",
+   "key": "kit/ca9f62ece88006e2.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents the non-visual series concept.",
+   "round": 1
+  },
+  {
+   "title": "Generating Sequence Terms from nth Term",
+   "key": "kit/e636ed272fc64ed7.webp",
+   "pass": true,
+   "why": "Accurately represents sequence terms generation for a_n = 2n + 5 with correct values 7, 9, 11.",
+   "round": 1
+  },
+  {
+   "title": "Finding Specific Terms: The 20th Term Example",
+   "key": "kit/78c6309f39ed024a.webp",
+   "pass": false,
+   "why": "The diagram cuts off the text flow prematurely and lacks the key algebraic steps and example.",
+   "round": 1
+  },
+  {
+   "title": "Recursive Sequences and Corresponding Series",
+   "key": "kit/66b1a0eff95a6e22.webp",
+   "pass": true,
+   "why": "Accurately visualizes the recursive sequence example with bars and values matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Quadratic nth Terms: aₙ = n(n + 2)",
+   "key": "kit/4cd929ea3e17dac0.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents the card's non-visual sequence and conditions.",
+   "round": 1
+  },
+  {
+   "title": "Direct Substitution for Higher Order Terms",
+   "key": "kit/0f67ad4832abe938.webp",
+   "pass": false,
+   "why": "The text in the second box is abruptly cut off at 'a_n = An'.",
+   "round": 1
+  },
+  {
+   "title": "Rational nth Terms: an = n(n - 2) / (n + 3)",
+   "key": "kit/4cb386e3e727a42d.webp",
+   "pass": true,
+   "why": "Clean text boxes show rational nth term sequence and denominator behavior correctly.",
+   "round": 1
+  },
+  {
+   "title": "The Fibonacci sequence and the ratio aₙ₊₁/aₙ",
+   "key": "kit/3201df8d4979a331.webp",
+   "pass": false,
+   "why": "Diagram shows a probability tree instead of the Fibonacci sequence and ratios.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 27,
+  "template_planned": 4,
+  "first_pass_ok": 2,
+  "rate": 0.5,
+  "photo_planned": 8,
+  "concept_planned": 15
+ },
+ "photos": [
+  [
+   "Aryabhatta's sum of squares and cubes",
+   "Aryabhatta_of_Bihar.jpg"
+  ],
+  [
+   "Ancient Babylonian knowledge of sequences",
+   "Babylonian_tablet_of_Hammurabi.jpg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Greek influence and Boethius's accounts",
+   "Boethius_transparent_background.png",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 22,
+ "import": {
+  "checked": 27,
+  "imported": 27,
+  "added": 27,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-sas-v3-067",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Calculating Total Cost in a G.P. Series",
+   "gist": "The total expenditure in a geometric growth process is the sum of the G.P. (Sₙ) multiplied by the unit cost.",
+   "core": "In the letter chain example, finding the total amount spent on postage requires summing the G.P. first. If each letter in the 8th set costs 50 paise (Rs 0.50), we must calculate the number of letters in that specific set, a₈ = a·r⁷. If we need the total cost of the entire chain up to the 8th set, we calculate S₈. This applies to any scenario where a quantity grows geometrically and carries a linear cost per unit. The unit of the final answer depends on the currency used (paise vs rupees). Precision in the number of terms n is critical.",
+   "example": "8th set of letters is mailed. a = 4, r = 4. Letters in 8th set = a₈ = a·r⁷ = 4·4⁷ = 4⁸ = 65536. Cost per letter = 50 paise = Rs 0.50. Total cost for 8th set = 65536 × 0.50 = Rs 32,768. Check: Half of 65536 is 32768. Units are in Rupees.",
+   "shortcut": "Multiplying by 50 paise is the same as dividing the number of items by 2 to get the cost in Rupees.",
+   "insight": "The cost of just the last step in a G.P. is often more than the cost of all previous steps combined (if r > 2).",
+   "trap": "Calculating the sum S₈ when the question asks only for the cost of the '8th set'. Read 'set' vs 'total' carefully.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/ba2485e4e382009d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Calculating Total Cost in a G.P. Series",
+      "Precision in the number of terms n is critical"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-068",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Investment and Simple Interest Arithmetic",
+   "gist": "A fixed deposit earning simple interest forms an Arithmetic Progression (A.P.) where the common difference is the interest earned per year.",
+   "core": "When Rs 10,000 is deposited at 5% simple interest, the interest is calculated only on the principal amount. Annual interest = 10,000 × 0.05 = Rs 500. The amount at the end of year 1 is 10,500, year 2 is 11,000, and so on. This forms an A.P. with a = 10,500 and d = 500. For the amount 'in the 15th year', we find the 15th term of the sequence. For the 'total amount after 20 years', we find the 20th term. Simple interest differs from compound interest, which forms a G.P.",
+   "example": "P = 10,000, r = 5% = 0.05. Annual Interest = 500. Amount after 20 years: A = 10,000 + (20 × 500) = 10,000 + 10,000 = Rs 20,000. Amount in 15th year (after 14 years of interest): 10,000 + 14(500) = 17,000. Check: 20 years doubles the money at 5% simple interest.",
+   "shortcut": "Total Interest = Principal × Rate × Time. Total Amount = Principal + Total Interest.",
+   "insight": "Simple interest grows linearly, making it predictable but generally less profitable than compound interest over long periods.",
+   "trap": "Using the compound interest formula (G.P.) for a simple interest problem. Simple interest is always an A.P.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/7486da3db2ff963f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Investment and Simple Interest Arithmetic",
+      "Simple interest differs from compound interest"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-069",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Asset depreciation as a G.P.: V = P(1 - r)ⁿ",
+   "gist": "Depreciation at a fixed percentage reduces the value of an item annually, forming a geometric progression with common ratio r < 1.",
+   "core": "When a machine or asset loses value by a fixed percentage each year, it is called depreciation. If the initial cost is P and the annual depreciation rate is r, the value after one year is P(1 - r). After n years, the value becomes V = P(1 - r)ⁿ. This sequence of values represents a Geometric Progression (G.P.) where the first term is P(1 - r) and the common ratio is (1 - r). This model is used for tax calculations and business accounting. It assumes the rate of wear and tear or obsolescence remains constant. The value theoretically never reaches zero but becomes negligible over time.",
+   "formula": "V = P(1 - r)^n",
+   "example": "A machine costs Rs 15625 and depreciates by 20% annually. After 5 years, r = 0.2, so V = 15625 × (1 - 0.2)⁵ = 15625 × (0.8)⁵ = 15625 × 0.32768 = Rs 5120.\nCheck: Rs 5120 < 15625, which is correct for depreciation.",
+   "shortcut": "Common ratio is (100 - %Depreciation)/100. Value after n years is Initial × (ratio)ⁿ.",
+   "insight": "Depreciation is the inverse of compound interest; while money grows geometrically in a bank, a car's resale value decays geometrically.",
+   "trap": "Subtracting a fixed amount (like Rs 500) every year. Depreciation is usually a percentage of the diminishing value.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/fa5a5c4f6502562c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Asset depreciation as a G.P.: V = P(1 - r)ⁿ",
+      "V = P(1 - r)ⁿ",
+      "The value theoretically never reaches zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-070",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Solving Work Problems: Workers Dropping Out",
+   "gist": "When workers leave a task daily, the total work done is the sum of an Arithmetic Progression of the number of workers per day.",
+   "core": "In problems where resources change linearly over time, we calculate the total work by summing the terms of a sequence. If 150 workers start and 4 drop out each day, the daily workforce follows an Arithmetic Progression: 150, 146, 142, and so on. The work required is usually constant, measured in 'worker-days'. If the work was supposed to finish in 'n' days with 150 men, the total work is 150n. With dropouts taking (n + 8) days, the sum of this AP must equal 150n. To solve, we set the sum formula of the AP equal to the original worker-days. This approach applies only when the work rate per person is constant.",
+   "formula": "S_n = \\frac{n}{2}[2a + (n-1)d]",
+   "example": "150 workers start a job. 4 drop out daily. If it takes 8 more days, let original days be n. Total work = 150n. New days = n+8. Sum: (n+8)/2 * [2(150) + (n+8-1)(-4)] = 150n. Solving 300(n+8) - 4(n+8)(n+7) = 300n gives n = 17. Total days = 17 + 8 = 25 days. Check: 25/2 * [300 - 96] = 2550; 150*17 = 2550.",
+   "shortcut": "Equate the Original Work (Constant Workers × Original Days) to the AP Sum Calculation (Decreasing Workers × New Days).",
+   "insight": "Think of work as a rectangular area (Men × Days). When men drop out, the area becomes a trapezoid. To keep the area constant, the base (Days) must extend.",
+   "trap": "Mistaking the total days for the original days. Always verify if the question asks for the original time or the actual time taken.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/a56c78446b97d260.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving Work Problems: Workers Dropping Out",
+      "Sₙ = n/2[2a + (n-1)d]"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-071",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Sequence as a Function of Natural Numbers",
+   "gist": "A sequence is formally a function where the domain is the set of natural numbers (N) and the values are the terms of the sequence.",
+   "core": "In mathematics, a sequence is not just a list of numbers; it is a specific type of function. The input (domain) is the position of the term, which must be a natural number (1, 2, 3, ...), and the output (codomain) is the value of the term itself, aₙ. This formal definition allows us to treat sequences as functions f(n) = aₙ. Because the domain is discrete (N), we do not have continuous derivatives like in real functions f(x). An infinite sequence maps the entire set N, whereas a finite sequence maps a specific subset. This definition ensures every term has a unique, ordered place.",
+   "example": "Consider the sequence of odd numbers 1, 3, 5, ... This is a function f(n) = 2n - 1. For the 3rd term, n = 3, f(3) = 2(3) - 1 = 5. Here f(1)=1, f(2)=3, and f(3)=5 are the images of the natural numbers. Check: For n=10, 2(10)-1 = 19, which is the 10th odd number.",
+   "shortcut": "Think of 'n' as the index/address and 'aₙ' as the resident living at that address.",
+   "insight": "By defining a sequence as a mapping from N, order becomes intrinsic. You cannot have a '2.5th' term, just as you cannot have f(2.5) in a discrete domain.",
+   "trap": "Confusing the position 'n' with the value 'aₙ'. 'n' is always 1, 2, 3... but 'aₙ' can be any real number, including fractions or negatives.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/a29b576d76c3bc56.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sequence as a Function of Natural Numbers",
+      "a sequence is not just a list of numbers"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-072",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Finite Sequences and Limited Domains",
+   "gist": "A finite sequence is a function whose domain is restricted to the first 'k' natural numbers: {1, 2, 3, ..., k}.",
+   "core": "While many sequences in calculus are infinite, practical applications often deal with finite sequences. A sequence is called finite if it contains a countably specific number of terms. Mathematically, its domain is the set n ∈ N : 1 ≤ n ≤ k, where k is the total number of terms. For example, the scores of 11 players in a cricket match form a finite sequence. The rule of the sequence still determines the values, but the function's mapping stops after the k-th input. In competition, finite sums (Sₖ) are more common than infinite limits. The sequence ends precisely at term aₖ.",
+   "formula": "Dom(f) = \\{1, 2, 3, ..., k\\}",
+   "example": "A sequence is defined by aₙ = n² for a domain 1, 2, 3, 4. The terms are f(1)=1, f(2)=4, f(3)=9, and f(4)=16. The sequence is simply 1, 4, 9, 16. It does not continue to 25. Check: The number of elements in the domain matches the number of terms (4).",
+   "shortcut": "A finite sequence has a 'last term'. If you cannot find a last term or a boundary for the index, the sequence is infinite.",
+   "insight": "A finite sequence is like a chapter in a book; it has a starting page (n=1) and a final page (n=k), unlike a circle which has no end.",
+   "trap": "Assuming all sequences mentioned are infinite. If the problem specifies n terms, the sequence and its properties are finite.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/e7f14c3708226f13.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finite Sequences and Limited Domains",
+      "The sequence ends precisely at term aₖ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-073",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "The nth term of a G.P. is aₙ = arⁿ⁻¹",
+   "gist": "The general term of a Geometric Progression is the product of the first term and the common ratio raised to the power (n-1).",
+   "core": "In a Geometric Progression (G.P.), every term is obtained by multiplying its preceding term by a fixed constant called the common ratio 'r'. If the first term is 'a', the sequence proceeds as a, ar, ar², and so on. The exponent of 'r' in any term is always one less than its position number in the sequence. For example, the third term involves r² and the fourth term involves r³. This systematic growth means the n-th term is expressed as aₙ = arⁿ⁻¹. This formula allows us to find any term without listing the entire sequence, provided the first term and ratio are known. It applies only when r is non-zero.",
+   "formula": "a_n = a r^{n-1}",
+   "example": "Find the 5th term of a G.P. where the first term a = 2 and common ratio r = 3. Using the formula: a₅ = 2 × 3⁽⁵⁻¹⁾ = 2 × 3⁴ = 2 × 81 = 162. Check: 2, 6, 18, 54, 162. The 5th term is 162.",
+   "shortcut": "To find the n-th term, just multiply the first term by the common ratio (n-1) times.",
+   "insight": "Geometric growth is multiplicative; the 'n-1' exists because the first term doesn't have the common ratio applied to it yet.",
+   "trap": "Writing aₙ = arⁿ instead of ar^(n-1), so the first term comes out as ar rather than a.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/cb64ef5983960c37.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The nth term of a G.P. is aₙ = arⁿ⁻¹",
+      "aₙ = a rⁿ⁻¹"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-074",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Geometric Mean G of two numbers: a, G, b in G.P.",
+   "gist": "A number G is the Geometric Mean (G.M.) of positive numbers a and b if a, G, b forms a Geometric Progression.",
+   "core": "For any two positive real numbers a and b, the Geometric Mean is defined as the square root of their product. This ensures that the ratio G/a is equal to the ratio b/G, which is the defining property of a G.P. Mathematically, G² = ab, leading to G = √(ab). Inserting this G between a and b creates a three-term geometric sequence. This concept is fundamental in comparing quantities that grow proportionally rather than additively. The relationship holds strictly for positive numbers in standard G.M. applications to avoid imaginary results or zero-ratio issues. In a G.P. with three terms, the middle term is always the G.M. of the ends.",
+   "example": "Find the G.M. of 4 and 16. G = √(4 × 16) = √64 = 8. The resulting sequence is 4, 8, 16. Here, the common ratio r = 8/4 = 2 and 16/8 = 2. Check: 4 × 2 = 8, 8 × 2 = 16. Correct.",
+   "shortcut": "The square of the G.M. is always the product of the two outer numbers.",
+   "insight": "The G.M. represents the 'average' side of a square that has the same area as a rectangle with sides a and b.",
+   "trap": "Using (a+b)/2 for G.M. by mistake; that is the Arithmetic Mean, not the Geometric Mean.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/070db19a0df3e3bc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Geometric Mean G of two numbers: a, G, b in G.P",
+      "b forms a Geometric Progression"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-075",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Ancient Babylonian knowledge of sequences",
+   "gist": "Historical evidence suggests Babylonians understood arithmetic and geometric progressions roughly 4000 years ago.",
+   "core": "The study of sequences is not a modern invention but dates back to ancient civilizations. Archeological findings indicate that the Babylonians, around 2000 BCE, were already familiar with the properties of both arithmetic and geometric sequences. They used these mathematical patterns to solve practical problems related to land measurement, interest calculations, and resource distribution. This early grasp of recurring numeric patterns laid the groundwork for algebraic thinking. Their ability to handle geometric growth shows a sophisticated understanding of proportionality long before the formal notation we use today. These sequences were often represented in tables on clay tablets for quick reference in trade.",
+   "example": "A Babylonian scribe might calculate the growth of a grain pile where each layer is a multiple of the previous, essentially calculating terms of a G.P. like 1, 2, 4, 8 units. Check: Constant ratio r = 2.",
+   "shortcut": "Sequences are among the oldest recorded mathematical concepts in human history.",
+   "insight": "History shows that mathematics often evolves from the human need to predict future quantities based on current growth rates.",
+   "trap": "Thinking that complex sequences like G.P. were only discovered during the Renaissance.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "sequences-an/72a81381b615aba1.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Gary Todd · CC0",
+    "licence": "CC0",
+    "author": "Gary Todd",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Babylonian_tablet_of_Hammurabi.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-076",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Greek influence and Boethius's accounts",
+   "gist": "Boethius (510 CE) documented that early Greek mathematicians were well-versed in arithmetic and geometric sequences.",
+   "core": "Boethius, a philosopher and mathematician of the 6th century, served as a bridge between classical Greek knowledge and the Middle Ages. In his writings, he noted that early Greek thinkers, including the Pythagoreans, had a deep understanding of different types of progressions. They viewed these sequences through a geometric lens, often associating numbers with shapes and patterns. This Greek tradition emphasized the harmony and ratios within sequences, which they believed governed the cosmos. Boethius's records ensure that we recognize the continuity of mathematical thought from the Hellenistic period into later eras. His work helped preserve the classification of means, including arithmetic and geometric means.",
+   "example": "If a Greek mathematician considered the sequence 3, 6, 12, they recognized it as a 'geometric' progression because the ratio of lengths remains constant. Check: 6/3 = 2 and 12/6 = 2.",
+   "shortcut": "Greek mathematics focused heavily on ratios, which are the heart of geometric progressions.",
+   "insight": "The term 'Geometric' itself reflects the Greek habit of visualizing numerical ratios as physical lengths or areas.",
+   "trap": "Assuming 'geometric' sequences are named after modern geometry; the name is ancient.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "sequences-an/03f86c5a3ced30f8.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "GuardianH · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "GuardianH",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boethius_transparent_background.png",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-077",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Aryabhatta's sum of squares and cubes",
+   "gist": "Aryabhatta (born 476 CE) gave rules for summing the first n squares and first n cubes of natural numbers.",
+   "core": "Aryabhatta, one of the greatest Indian mathematicians, made significant contributions to the summation of series. He derived the specific formulas for finding the sum of squares (1² + 2² + ... + n²) and the sum of cubes (1³ + 2³ + ... + n³) of the first n natural numbers. These formulas are crucial in modern calculus and statistics for calculating moments and areas. His work in 'Aryabhatiyam' demonstrated a systematic approach to finite series that was ahead of its time. These results allowed for the calculation of complex sums without manual addition. The formula for the sum of cubes is notably the square of the sum of the first n natural numbers.",
+   "example": "For n = 3, sum of cubes = 1³ + 2³ + 3³ = 1 + 8 + 27 = 36. Using formula: [3(4)/2]² = 6² = 36. Check: 1+8+27 = 36. Correct.",
+   "shortcut": "The sum of cubes is simply the square of the sum of the first n numbers.",
+   "insight": "Summing squares is like stacking spheres in a pyramid, while summing cubes has deep links to 4-dimensional geometry.",
+   "trap": "Mistaking the sum of squares formula for the sum of cubes; the exponents in the result differ.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "sequences-an/b8605775e900efe3.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Cpjha13",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aryabhatta_of_Bihar.jpg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-078",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "The Aryabhatiyam: A Mathematical Landmark",
+   "gist": "Written around 499 CE, Aryabhatta's treatise 'Aryabhatiyam' contains the core of ancient Indian mathematical logic.",
+   "core": "The Aryabhatiyam is a Sanskrit astronomical treatise that covers a wide range of mathematical topics. Composed when Aryabhatta was just 23, it includes sections on arithmetic, algebra, plane trigonometry, and spherical trigonometry. In the context of sequences, it provided rules for arithmetic progressions and the sums of power series. This text is one of the earliest to mention the decimal place-value system and a very close approximation of Pi. It served as a standard reference for centuries of Indian mathematicians. The work's concise verse format was designed for memorization, yet it contained rigorous algorithms for extraction of square and cube roots and solving linear equations.",
+   "example": "Aryabhatta calculated Pi as 3.1416 in this text, demonstrating the level of precision used alongside his work on sequences and series. Check: 3.1416 is accurate to 4 decimal places.",
+   "shortcut": "Aryabhatiyam is the primary source for ancient Indian series summation formulas.",
+   "insight": "Mathematical knowledge was often preserved in poetic verses in ancient India to aid oral transmission.",
+   "trap": "Thinking Aryabhatiyam is purely about stars; it is a foundational text for Algebra and Series too.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/114e499f0313e6b0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Aryabhatiyam: A Mathematical Landmark",
+      "Written around 499 CE"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-079",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Sum of AP starting from the p-th term",
+   "gist": "Aryabhatta derived a general formula to find the sum of an arithmetic sequence starting from any arbitrary p-th term.",
+   "core": "While most introductory texts focus on the sum of an Arithmetic Progression (AP) starting from the first term, Aryabhatta provided a more general rule. He formulated the sum for n terms beginning from the p-th term of a sequence. This is mathematically equivalent to taking the p-th term as the 'new' first term of a sub-sequence. To calculate this, one identifies the value of the p-th term (aₚ = a + (p-1)d) and then applies the standard sum formula for n terms. This generalization is useful in finance and physics when observing a process that has already been running for some time. It highlights the flexibility of AP properties regardless of the starting point.",
+   "example": "Sum 3 terms of an AP starting from 4th term. AP: 2, 5, 8, 11, 14, 17... Here p=4, a₄=11, d=3, n=3. Sum = 11+14+17 = 42. Formula: (3/2)[2(11) + (3-1)3] = 1.5[22 + 6] = 1.5(28) = 42. Check: 11+14+17 = 42.",
+   "shortcut": "Treat the p-th term as 'a' and use the standard Sₙ formula for n terms.",
+   "insight": "The property of 'common difference' ensures that any segment of an AP is itself an AP.",
+   "trap": "Using the original first term 'a' instead of the p-th term 'aₚ' when calculating the partial sum.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/f5d6f6591ca3b499.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sum of AP starting from the p-th term",
+      "Aryabhatta provided a more general rule"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-080",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s04",
+   "title": "Post-Aryabhatta contributions to power series",
+   "gist": "Brahmgupta, Mahavira, and Bhaskara expanded on Aryabhatta's work regarding the sums of squares and cubes.",
+   "core": "Following Aryabhatta, several prominent Indian mathematicians continued to refine the study of sequences. Brahmgupta (598 CE) is famous for his work on zero and negative numbers, which allowed sequences to be extended in both directions. Mahavira (850 CE) provided more complex combinatorial rules and deepened the understanding of geometric series. Bhaskara II (1114-1185 CE), in his work Lilavati, provided elegant proofs and expanded applications for the sums of squares and cubes. Collectively, these mathematicians ensured that the theory of series was highly developed in India long before it reached Europe. Their work often combined pure mathematics with practical puzzles to challenge and educate students.",
+   "example": "Bhaskara II might ask to find the total number of items in a pile where the n-th layer has n² items, requiring the sum of squares formula. Check: Total = n(n+1)(2n+1)/6.",
+   "shortcut": "The lineage of Indian mathematicians (A-B-M-B) systematically built the theory of finite series.",
+   "insight": "Progress in series summation was often driven by architectural needs, like calculating the number of bricks in tiered structures.",
+   "trap": "Attributing all early series work to a single person; it was a cumulative effort over 700 years.",
+   "ncert": "NCERT Mathematics XI, 8.5 Relationship Between A.M. and G.M.",
+   "figure": {
+    "key": "kit/92abdd005d4daf7c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Post-Aryabhatta contributions to power series",
+      "Bhaskara II (1114-1185 CE)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-081",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s03",
+   "title": "Solving for n in a Geometric Progression",
+   "gist": "To find which term a specific value represents, set the general term formula equal to that value and solve for n.",
+   "core": "When given a value and asked for its position in a G.P., we use the equation aₓ = arⁿ⁻¹. After substituting the known first term 'a' and common ratio 'r', the problem usually reduces to an exponential equation. This often requires expressing both sides as powers of the same base. Since n must be a positive integer, the resulting value must be a whole number; if it isn't, the given value is not a term of the G.P. This method is used in fields ranging from finance to acoustics to locate specific values in exponential growth.",
+   "formula": "a_n = ar^{n-1}",
+   "example": "In G.P. 2, 8, 32, ..., which term is 131072? Here a = 2, r = 4. Set 131072 = 2(4ⁿ⁻¹). Divide by 2: 65536 = 4ⁿ⁻¹. Since 4⁸ = 65536, we have n-1 = 8, so n = 9. Check: 2 × 4⁸ = 2 × 65536 = 131072.",
+   "shortcut": "Divide the target number by 'a' first to simplify the exponential equation.",
+   "insight": "Finding n is essentially taking a logarithm. We are asking: how many times must we scale 'a' by 'r' to reach the target?",
+   "trap": "Dividing the target by r instead of a, or getting the power of the base wrong when equating exponents.",
+   "ncert": "NCERT Mathematics XI, 8.4 Geometric Progression (G.P.)",
+   "figure": {
+    "key": "kit/3a8b600a170e0680.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving for n in a Geometric Progression",
+      "aₙ = arⁿ⁻¹"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-082",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s03",
+   "title": "G.P. Sum with Fractional Common Ratio",
+   "gist": "When the common ratio r is a fraction, the terms decrease in magnitude, and the sum formula effectively handles the reduction.",
+   "core": "For a geometric series like 1 + 2/3 + 4/9 + ..., the common ratio r is less than 1. In such cases, as n increases, the term rⁿ becomes very small. The sum formula Sₓ = a(1 - rⁿ)/(1 - r) is most convenient here to avoid negative numbers in the numerator and denominator. This formula calculates the total accumulated value of these shrinking terms. If r were to stay between -1 and 1 as n approaches infinity, the sum would converge to a/(1-r). For a finite n, the sum always remains less than this limit.",
+   "formula": "S_n = \\frac{a(1 - r^n)}{1 - r}",
+   "example": "Find sum of first 5 terms of 1 + 2/3 + 4/9 + ... Here a = 1, r = 2/3. S₅ = 1[1 - (2/3)⁵] / [1 - 2/3] = [1 - 32/243] / [1/3] = (211/243) × 3 = 211/81. Check: S₅ ≈ 2.60, while the infinite sum limit is 1/(1 - 2/3) = 3.",
+   "shortcut": "When a=1, the sum is (1 - rⁿ) / (1 - r).",
+   "insight": "Even with infinitely many terms, if |r| < 1, the total sum can be a finite number because the additions become negligible.",
+   "trap": "Calculating (1 - r)ⁿ instead of (1 - rⁿ). The power only applies to r.",
+   "ncert": "NCERT Mathematics XI, 8.4 Geometric Progression (G.P.)",
+   "figure": {
+    "key": "kit/e73b337b9005c317.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "G.P. Sum with Fractional Common Ratio",
+      "Sₙ = a(1 - rⁿ)/(1 - r)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-083",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s03",
+   "title": "Determining n from a Given Sum in G.P.",
+   "gist": "To find the number of terms n required to reach a specific sum, use the Sₓ formula and solve for the exponent n.",
+   "core": "When the sum Sₓ is known, we use Sₓ = a(1 - rⁿ)/(1 - r). By substituting a, r, and Sₓ, we isolate the term rⁿ. This often results in a fraction that can be expressed as a power of r. Solving for the exponent n tells us how many terms are needed. This is common in financial planning, such as determining how long it takes for investments to reach a goal. The value of n must be an integer for the sequence to end exactly at that sum; otherwise, it represents the point where the sum is exceeded.",
+   "example": "In G.P. 3, 3/2, 3/4, ..., how many terms give Sₓ = 3069/512? a = 3, r = 1/2. 3069/512 = 3[1 - (1/2)ⁿ] / [1 - 1/2]. 3069/512 = 6[1 - (1/2)ⁿ]. 3069/3072 = 1 - (1/2)ⁿ. (1/2)ⁿ = 1 - 1023/1024 = 1/1024. Since 2¹⁰ = 1024, n = 10. Check: S₁₀ ≈ 5.99, 3069/512 ≈ 5.99.",
+   "shortcut": "Simplify the fraction Sₓ / a before dealing with the (1-r) term.",
+   "insight": "As r is small (1/2), each term is half the previous. The sum quickly approaches a limit (here, 6).",
+   "trap": "Incorrectly flipping the fraction (1-r) when moving it to the other side of the equation.",
+   "ncert": "NCERT Mathematics XI, 8.4 Geometric Progression (G.P.)",
+   "figure": {
+    "key": "kit/3f7d3305f99b5f9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determining n from a Given Sum in G.P",
+      "use the Sₓ formula and solve for the exponent n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-084",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s03",
+   "title": "Exponential Growth in Ancestry",
+   "gist": "Biological lineages often follow a G.P. with r = 2, representing the doubling of ancestors in each preceding generation.",
+   "core": "Each person has 2 parents, who each have 2 parents (4 grandparents), and so on. This forms a G.P.: 2, 4, 8, 16... where a = 2 and r = 2. To find the total number of ancestors over n generations, we use the sum formula Sₓ. This is a classic example of exponential growth. In just 10 generations, the number of ancestors is surprisingly large. Note that this model assumes no 'pedigree collapse' (where distant relatives marry), which in reality limits the number of unique ancestors in very long timelines.",
+   "formula": "S_n = a(r^n - 1)/(r - 1)",
+   "example": "Find total ancestors in 10 generations. a = 2, r = 2, n = 10. S₁₀ = 2(2¹⁰ - 1) / (2 - 1) = 2(1024 - 1) / 1 = 2 × 1023 = 2046 ancestors. Check: S₁ = 2 (parents), S₂ = 2+4=6. Formula check for n=2: 2(4-1)/1 = 6.",
+   "shortcut": "For positive a and b, the G.M. √(ab) is always less than or equal to the A.M. (a+b)/2.",
+   "insight": "Doubling at every step leads to numbers that exceed intuition very quickly. This is why viral growth or population explosions are so hard to control.",
+   "trap": "Starting with a=1 (the person) instead of a=2 (the parents) when the question asks for ancestors preceding the person.",
+   "ncert": "NCERT Mathematics XI, 8.4 Geometric Progression (G.P.)",
+   "figure": {
+    "key": "kit/2a7104361fb1bdce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Exponential Growth in Ancestry",
+      "Sₙ = a(rⁿ - 1)/(r - 1)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-085",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Compact Summation: Sigma Notation Σ",
+   "gist": "A series is the addition of sequence terms, represented compactly using the Greek letter Σ (sigma) for summation.",
+   "core": "When we add the terms of a sequence a₁, a₂, ..., aₙ, the resulting expression is called a series. The sigma notation Σ indicates the sum of terms where the index k varies from a starting value to an end value. For a finite sequence of n terms, the summation is written with k=1 at the bottom and n at the top of the Σ symbol. If the sequence has infinitely many terms, the series is called an infinite series and the upper limit is infinity. The expression itself, like a₁ + a₂ + ... + aₙ, is the series, distinct from its numerical value. Summation is only defined if the terms follow a specific pattern or rule.",
+   "example": "For a sequence where aₖ = k², the sum of the first 4 terms is Σ k² for k=1 to 4. This equals 1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30. Check: 30 is a dimensionless sum.",
+   "shortcut": "The variable k is a dummy index; Σ aₖ is the same as Σ aᵢ or Σ aⱼ as long as limits match.",
+   "insight": "Sigma notation acts like a loop in computer programming, iterating through a range and accumulating a total.",
+   "trap": "Writing the upper limit as the number of terms without checking: Σ k² for k=1 to 4 has four terms, but students often use k=0 to n, adding an extra term.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/b815b874d670908c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Compact Summation: Sigma Notation Σ",
+      "A series is the addition of sequence terms"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-086",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Sum of a Series: Numerical Result",
+   "gist": "The phrase 'sum of a series' refers to the single number obtained by adding all terms of a finite series.",
+   "core": "While a 'series' refers to the formal expression of adding terms (like 1 + 2 + 3), the 'sum of the series' is the specific numerical value resulting from that addition. In a finite series, this sum is always a finite real number. For infinite series, the sum might not exist or might approach a specific limit, though NCERT Class 11 focuses primarily on finite sums. In arithmetic series, this sum represents the total accumulation of values increasing or decreasing by a constant difference. The sum allows us to quantify the total effect of a sequence of events or quantities over a discrete interval.",
+   "example": "Consider the finite series 1 + 3 + 5 + 7. Here, a₁=1, a₂=3, a₃=5, and a₄=7. The sum of the series is 1 + 3 + 5 + 7 = 16. Check: 16 = 4² (sum of first n odd numbers is n²).",
+   "shortcut": "For a small number of terms, direct addition is safest; for large n, use standard summation formulas.",
+   "insight": "Think of the series as the 'process' of adding and the sum as the 'final result' or total quantity.",
+   "trap": "Mistaking the last term of the sequence (aₙ) for the sum of the series (Sₙ).",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/ca9f62ece88006e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Sum of a Series: Numerical Result",
+      "In a finite series, this sum is always a finite real number"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-087",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Generating Sequence Terms from nth Term",
+   "gist": "A sequence is fully defined if its general term aₙ is given as a function of its position n in the list.",
+   "core": "A sequence is a functional mapping where the domain is the set of natural numbers. By substituting n = 1, 2, 3, etc., into the general formula aₙ, we generate the ordered terms of the sequence. For an arithmetic sequence, aₙ is a linear expression in n, where the coefficient of n represents the common difference. Substituting n=1 gives the first term. This process allows us to find any specific term without calculating all preceding terms, provided the explicit formula is known. In JEE, identifying the pattern to find aₙ is the crucial first step for solving complex series problems.",
+   "formula": "a_n = f(n)",
+   "example": "Given aₙ = 2n + 5. For n=1, a₁ = 2(1)+5 = 7. For n=2, a₂ = 2(2)+5 = 9. For n=3, a₃ = 2(3)+5 = 11. The terms are 7, 9, 11. Check: d = 9 - 7 = 2, and 11 - 9 = 2.",
+   "shortcut": "If aₙ = An + B, the sequence is an AP with common difference A and first term A + B.",
+   "insight": "The nth term is like a rule that tells every member of the sequence exactly where to stand in the line.",
+   "trap": "Using n=0 as the starting index; in NCERT sequences, n starts from 1 unless specified.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/e636ed272fc64ed7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "seq",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "seq",
+     "kind": "AP",
+     "a": 7,
+     "d": 2,
+     "n": 3,
+     "caption": "AP with an = 2n + 5 (a=7, d=2)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-088",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Finding Specific Terms: The 20th Term Example",
+   "gist": "To find a specific term aₖ, substitute the index k directly into the formula for the nth term aₙ.",
+   "core": "Finding a specific high-index term like a₂₀ does not require computing all terms from a₁ to a₁₉. You simply replace the variable n in the general expression with the desired integer. This is particularly useful for complex algebraic expressions where terms do not follow a simple arithmetic or geometric progression. Such sequences are often defined by products of linear factors. When evaluating, follow the order of operations (BODMAS/PEMDAS) carefully, especially when dealing with negative results or large products. In competitive exams, these calculations must be performed with high precision to avoid arithmetic errors.",
+   "example": "For aₙ = (n - 1)(2 - n)(3 + n), to find a₂₀: a₂₀ = (20 - 1)(2 - 20)(3 + 20) = (19)(-18)(23). First, 19 × (-18) = -342. Then, -342 × 23 = -7866. Check: Result is negative as (2-n) is negative for n > 2.",
+   "shortcut": "Check the sign of each factor first to determine if the final term will be positive or negative.",
+   "insight": "Explicit formulas provide a 'teleportation' to any point in the sequence without walking through it.",
+   "trap": "Miscalculating the sign when substituting n into terms like (C - n) where n is large.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/78c6309f39ed024a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding Specific Terms: The 20th Term Example",
+      "To find a specific term aₖ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-089",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Recursive Sequences and Corresponding Series",
+   "gist": "Recursive definitions use previous terms to find the next, and their series is the sum of these generated terms.",
+   "core": "A recursive definition provides one or more initial terms (like a₁) and a rule to find aₙ using its predecessors (like aₙ₋₁). This 'stepping stone' method requires calculating terms in order. Once the sequence terms are found, the corresponding series is written as the sum of these terms separated by plus signs. For a finite sequence, the series terminates; for an infinite rule, the series is written with trailing dots (...). This method is common in modeling populations or financial interests where the next state depends on the current state. The Fibonacci sequence is a famous example of this recursive logic.",
+   "formula": "a_n = a_{n-1} + d \\text{ for } n \\ge 2",
+   "example": "Given a₁ = 1 and aₙ = aₙ₋₁ + 2. Then a₂ = 1+2=3, a₃ = 3+2=5, a₄ = 5+2=7, a₅ = 7+2=9. The first five terms are 1, 3, 5, 7, 9. The series is 1 + 3 + 5 + 7 + 9 + ... Check: Difference is constant 2.",
+   "shortcut": "Identify if the recursion matches a standard form like AP (aₙ = aₙ₋₁ + d) or GP (aₙ = r aₙ₋₁).",
+   "insight": "Recursion is like a staircase where each step is built using the height of the one below it.",
+   "trap": "Forgetting to include the first term (a₁) in the final series expression.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/66b1a0eff95a6e22.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "seq",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "seq",
+     "kind": "AP",
+     "a": 1,
+     "d": 2,
+     "n": 5,
+     "caption": "AP series: 1, 3, 5, 7, 9 (a=1, d=2)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-090",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Quadratic nth Terms: aₙ = n(n + 2)",
+   "gist": "When the nth term is a quadratic expression, the sequence is not an AP, but its second differences are constant.",
+   "core": "If the formula for aₙ involves n², such as n(n + 2) = n² + 2n, the sequence does not have a constant common difference between consecutive terms. Instead, the gap between terms increases linearly. To find the first five terms, substitute n=1 through 5. These types of sequences often appear in problems involving areas, triangular numbers, or sums of APs. In JEE, you might be asked to find the sum of such a sequence using standard Σn and Σn² formulas. Always ensure the value of n is a positive integer, as the nth term is undefined for non-integers in this context.",
+   "example": "For aₙ = n(n + 2): a₁=1(3)=3, a₂=2(4)=8, a₃=3(5)=15, a₄=4(6)=24, a₅=5(7)=35. The terms are 3, 8, 15, 24, 35. Check: Differences are 5, 7, 9, 11 (an AP itself).",
+   "shortcut": "If aₙ is quadratic, the sequence is a 'Second Order AP' where differences of terms form an AP.",
+   "insight": "A linear aₙ represents constant speed (AP), while a quadratic aₙ represents constant acceleration.",
+   "trap": "Assuming all sequences are APs and trying to find a single common difference for a quadratic aₙ.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/4cd929ea3e17dac0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Quadratic nth Terms: aₙ = n(n + 2)",
+      "Always ensure the value of n is a positive integer"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-091",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Direct Substitution for Higher Order Terms",
+   "gist": "Specific terms like a₁₇ or a₂₄ can be found by evaluating the linear nth term at the given index.",
+   "core": "In an AP defined by aₙ = An + B, the term aₖ is simply A(k) + B. This allows for rapid calculation of terms far down the sequence. For example, in a sequence defined by aₙ = 4n - 3, the coefficient 4 represents the common difference. To find the 17th or 24th term, we plug in n=17 and n=24 respectively. This is a fundamental skill in arithmetic progressions where we need to find specific values to calculate sums or to find which term in a sequence equals a given number. This direct approach is the most efficient for linear expressions.",
+   "example": "Given aₙ = 4n - 3. For a₁₇: a₁₇ = 4(17) - 3 = 68 - 3 = 65. For a₂₄: a₂₄ = 4(24) - 3 = 96 - 3 = 93. Check: a₂₄ - a₁₇ = 93 - 65 = 28, which is 7 × d (since 24 - 17 = 7).",
+   "shortcut": "To find aₘ from aₙ, use aₘ = aₙ + (m - n)d. Here, 65 + (24-17)4 = 65 + 28 = 93.",
+   "insight": "The term number n acts as a coordinate on a line; aₙ is the value at that coordinate.",
+   "trap": "Subtracting 1 from n incorrectly when the formula is already given in terms of n.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/0f67ad4832abe938.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Direct Substitution for Higher Order Terms",
+      "In an AP defined by aₙ = An + B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-092",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "Rational nth Terms: an = n(n - 2) / (n + 3)",
+   "gist": "For sequences defined by rational functions, the nth term is found by substituting n into both numerator and denominator.",
+   "core": "A rational nth term involves a fraction where n appears in the numerator, denominator, or both. To find a specific term like a₂₀, substitute n=20 into every instance of n. These sequences are common in limit problems and calculus, where one studies the behavior as n approaches infinity. In this specific case, for n=2, the term a₂ becomes zero because of the (n-2) factor. For n < 2, the terms are negative. Careful calculation of the fraction is required, and often the result is left in fractional form unless it simplifies to an integer. The denominator (n+3) ensures no division by zero for n ≥ 1.",
+   "example": "For aₙ = n(n - 2) / (n + 3), find a₂₀: a₂₀ = 20(20 - 2) / (20 + 3) = 20(18) / 23 = 360 / 23. Check: 360/23 ≈ 15.65. Since 23 is prime, it does not simplify further.",
+   "shortcut": "Check for factors in the numerator that might make specific terms zero or negative.",
+   "insight": "Rational sequences often converge to the ratio of the leading coefficients as n gets very large.",
+   "trap": "Canceling terms in the fraction incorrectly before performing the substitution.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/4cb386e3e727a42d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Rational nth Terms: an = n(n - 2) / (n + 3)",
+      "The denominator (n+3) ensures no division by zero for n ≥ 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-sas-v3-093",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subtopic_id": "jee-math-11-sequences-and-series-s02",
+   "title": "The Fibonacci sequence and the ratio aₙ₊₁/aₙ",
+   "gist": "The Fibonacci sequence sums the two previous terms to find the next. The ratio aₙ₊₁/aₙ approaches the Golden Ratio, about 1.618.",
+   "core": "The Fibonacci sequence is unique because it starts with two identical terms: a₁ = 1 and a₂ = 1. For all n > 2, any term is the sum of its two immediate predecessors: aₙ = aₙ₋₁ + aₙ₋₂. This creates the sequence 1, 1, 2, 3, 5, 8, ... . Mathematicians often study the ratio of successive terms, aₙ₊₁/aₙ. As n increases, this ratio converges toward the 'Golden Ratio'. For small n, the ratios are simple fractions like 1/1, 2/1, 3/2, etc. These ratios represent the growth factor of the sequence at each step. This rule is a second-order recurrence relation because it requires two starting values.",
+   "formula": "a_n = a_{n-1} + a_{n-2}",
+   "example": "Terms: a₁=1, a₂=1, a₃=2, a₄=3, a₅=5, a₆=8. Ratios aₙ₊₁/aₙ: For n=1, 1/1=1. For n=2, 2/1=2. For n=3, 3/2=1.5. For n=4, 5/3≈1.67. For n=5, 8/5=1.6. Results: 1, 2, 1.5, 1.67, 1.6. Check: a₆ = a₅ + a₄ = 5 + 3 = 8.",
+   "shortcut": "Always list the terms first (1, 1, 2, 3, 5, 8, 13...) before calculating the ratios to avoid alignment errors.",
+   "insight": "Fibonacci numbers appear in nature, like the number of petals on flowers or the spiral patterns in pinecones and sunflowers.",
+   "trap": "Students often compute the ratio aₙ₊₁/aₙ using the wrong index, e.g. dividing a₃ by a₁ instead of a₂, so the ratios come out wrong.",
+   "ncert": "NCERT Mathematics XI, 8.3 Series",
+   "figure": {
+    "key": "kit/c96de806e50e5d12.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Fibonacci sequence and the ratio aₙ₊₁/aₙ",
+      "aₙ = aₙ₋₁ + aₙ₋₂"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-sas-v3-067": {
+   "family": "flow",
+   "steps": [
+    "Calculating Total Cost in a G.P. Series",
+    "Precision in the number of terms n is critical"
+   ]
+  },
+  "wc-math11-sas-v3-068": {
+   "family": "flow",
+   "steps": [
+    "Investment and Simple Interest Arithmetic",
+    "Simple interest differs from compound interest"
+   ]
+  },
+  "wc-math11-sas-v3-069": {
+   "family": "flow",
+   "steps": [
+    "Asset depreciation as a G.P.: V = P(1 - r)ⁿ",
+    "V = P(1 - r)ⁿ",
+    "The value theoretically never reaches zero"
+   ]
+  },
+  "wc-math11-sas-v3-070": {
+   "family": "flow",
+   "steps": [
+    "Solving Work Problems: Workers Dropping Out",
+    "Sₙ = n/2[2a + (n-1)d]"
+   ]
+  },
+  "wc-math11-sas-v3-071": {
+   "family": "flow",
+   "steps": [
+    "Sequence as a Function of Natural Numbers",
+    "a sequence is not just a list of numbers"
+   ]
+  },
+  "wc-math11-sas-v3-072": {
+   "family": "flow",
+   "steps": [
+    "Finite Sequences and Limited Domains",
+    "The sequence ends precisely at term aₖ"
+   ]
+  },
+  "wc-math11-sas-v3-073": {
+   "family": "flow",
+   "steps": [
+    "The nth term of a G.P. is aₙ = arⁿ⁻¹",
+    "aₙ = a rⁿ⁻¹"
+   ]
+  },
+  "wc-math11-sas-v3-074": {
+   "family": "flow",
+   "steps": [
+    "Geometric Mean G of two numbers: a, G, b in G.P",
+    "b forms a Geometric Progression"
+   ]
+  },
+  "wc-math11-sas-v3-075": {
+   "family": "photo"
+  },
+  "wc-math11-sas-v3-076": {
+   "family": "photo"
+  },
+  "wc-math11-sas-v3-077": {
+   "family": "photo"
+  },
+  "wc-math11-sas-v3-078": {
+   "family": "flow",
+   "steps": [
+    "The Aryabhatiyam: A Mathematical Landmark",
+    "Written around 499 CE"
+   ]
+  },
+  "wc-math11-sas-v3-079": {
+   "family": "flow",
+   "steps": [
+    "Sum of AP starting from the p-th term",
+    "Aryabhatta provided a more general rule"
+   ]
+  },
+  "wc-math11-sas-v3-080": {
+   "family": "flow",
+   "steps": [
+    "Post-Aryabhatta contributions to power series",
+    "Bhaskara II (1114-1185 CE)"
+   ]
+  },
+  "wc-math11-sas-v3-081": {
+   "family": "flow",
+   "steps": [
+    "Solving for n in a Geometric Progression",
+    "aₙ = arⁿ⁻¹"
+   ]
+  },
+  "wc-math11-sas-v3-082": {
+   "family": "flow",
+   "steps": [
+    "G.P. Sum with Fractional Common Ratio",
+    "Sₙ = a(1 - rⁿ)/(1 - r)"
+   ]
+  },
+  "wc-math11-sas-v3-083": {
+   "family": "flow",
+   "steps": [
+    "Determining n from a Given Sum in G.P",
+    "use the Sₓ formula and solve for the exponent n"
+   ]
+  },
+  "wc-math11-sas-v3-084": {
+   "family": "flow",
+   "steps": [
+    "Exponential Growth in Ancestry",
+    "Sₙ = a(rⁿ - 1)/(r - 1)"
+   ]
+  },
+  "wc-math11-sas-v3-085": {
+   "family": "flow",
+   "steps": [
+    "Compact Summation: Sigma Notation Σ",
+    "A series is the addition of sequence terms"
+   ]
+  },
+  "wc-math11-sas-v3-086": {
+   "family": "flow",
+   "steps": [
+    "Sum of a Series: Numerical Result",
+    "In a finite series, this sum is always a finite real number"
+   ]
+  },
+  "wc-math11-sas-v3-087": {
+   "family": "seq",
+   "kind": "AP",
+   "a": 7,
+   "d": 2,
+   "n": 3,
+   "caption": "AP with an = 2n + 5 (a=7, d=2)"
+  },
+  "wc-math11-sas-v3-088": {
+   "family": "flow",
+   "steps": [
+    "Finding Specific Terms: The 20th Term Example",
+    "To find a specific term aₖ"
+   ]
+  },
+  "wc-math11-sas-v3-089": {
+   "family": "seq",
+   "kind": "AP",
+   "a": 1,
+   "d": 2,
+   "n": 5,
+   "caption": "AP series: 1, 3, 5, 7, 9 (a=1, d=2)"
+  },
+  "wc-math11-sas-v3-090": {
+   "family": "flow",
+   "steps": [
+    "Quadratic nth Terms: aₙ = n(n + 2)",
+    "Always ensure the value of n is a positive integer"
+   ]
+  },
+  "wc-math11-sas-v3-091": {
+   "family": "flow",
+   "steps": [
+    "Direct Substitution for Higher Order Terms",
+    "In an AP defined by aₙ = An + B"
+   ]
+  },
+  "wc-math11-sas-v3-092": {
+   "family": "flow",
+   "steps": [
+    "Rational nth Terms: an = n(n - 2) / (n + 3)",
+    "The denominator (n+3) ensures no division by zero for n ≥ 1"
+   ]
+  },
+  "wc-math11-sas-v3-093": {
+   "family": "flow",
+   "steps": [
+    "The Fibonacci sequence and the ratio aₙ₊₁/aₙ",
+    "aₙ = aₙ₋₁ + aₙ₋₂"
+   ]
+  }
+ }
+}

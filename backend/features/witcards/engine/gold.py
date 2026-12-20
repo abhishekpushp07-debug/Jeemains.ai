@@ -84,6 +84,7 @@ PLAN_GATE_CH = None
 PLAN_DROPPED: list = []
 PLAN_TYPES: dict = {}  # brief -> NCERT fact type (figure ladder b)
 DEPTH_DG: dict = {}  # the chapter's verified kit diagrams + labels (figure ladder a)
+FULL_LADDER = False  # owner (iteration 104): JEE fill cards plan on the FULL ladder (kit template > web >= 8 > card face), not the depth one
 PRESET: dict = {}  # idea -> highlight spec, set at plan time ($0, no pre-flight)
 PLAN_FACTS: dict = {}  # iteration 98: {subtopic key: [uncovered-fact briefs]} for coverage-driven depth
 
@@ -96,18 +97,22 @@ def plan(run, secs: dict, names: dict) -> dict:
                   "(never other ideas):\n" + "\n".join(f"{k}: " + " || ".join(f"{i + 1}) {b}" for i, b in enumerate(v))
                                                        for k, v in PLAN_FACTS.items() if k in ALLOC))
     body = "\n\n".join(f"[{SEC[k]}] {secs.get(SEC[k], '')[:6000]}" for k in ALLOC)
-    prompt = (f"Plan the Wit Cards for {SRC} for JEE Main / Advanced and NEET students. Exactly this many cards per subtopic:\n{heads}\n\n"
+    prompt = (f"Plan the Wit Cards for {SRC} for {'NEET' if CH.startswith('neet-bio') else 'JEE Main / Advanced and NEET'} students. Exactly this many cards per subtopic:\n{heads}\n\n"
               "Each card is ONE distinct idea a top teacher would teach (law, derivation step, standard case, problem method, common "
               "exam situation, limiting case); together they cover every idea of the section in the NCERT text; no two cards overlap; "
               f"never padding. {PLAN_HINT}\n\n"
               f"NCERT text:\n{body}\n\n"
               + ((__import__("features.witcards.engine.figladder", fromlist=["x"]).prompt(DEPTH_DG)
                   + '\nReply as minified JSON {"s01":[{"idea":"idea in <= 16 words","fig":"<diagram>:<label>|photo:<thing>|cardface"}, ...], ...}.')
-                 if PLAN_FACTS else TF_PLAN() if TEMPLATE_FIRST else 'Reply as minified JSON {"s01":["idea in <= 16 words", ...], ...}.'))
+                 if PLAN_FACTS and not FULL_LADDER else TF_PLAN() if TEMPLATE_FIRST else 'Reply as minified JSON {"s01":["idea in <= 16 words", ...], ...}.'))
     r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "You plan revision cards from the NCERT textbook. Reply with JSON only.",
                      prompt, est=0.03, params={"max_tokens": 24000}))  # batch 3: 80 ideas overran 8000 tokens -> truncated JSON, empty plan
     out = {k: _ideas((r or {}).get(k))[: ALLOC[k]] for k in ALLOC}
-    if PLAN_FACTS:  # root (iteration 98): the depth figure ladder - highlight (a, $0) > photo for photo-type facts (b) > card face (c)
+    if PLAN_FACTS and FULL_LADDER:  # owner (iteration 104): keep the planner's template / photo / concept; capflight + web judge them
+        from . import figladder
+        PRESET.clear()
+        figladder.tally(out, FIGPLAN)
+    elif PLAN_FACTS:  # root (iteration 98): the depth figure ladder - highlight (a, $0) > photo for photo-type facts (b) > card face (c)
         from . import figladder
         PRESET.clear()
         PRESET.update(figladder.apply(out, PLAN_FACTS, PLAN_TYPES, DEPTH_DG, FIGPLAN, r or {}))
@@ -115,7 +120,7 @@ def plan(run, secs: dict, names: dict) -> dict:
     miss = [k for k in ALLOC if not out[k]]
     if miss and len(miss) < len(ALLOC) or (miss and len(ALLOC) > 1):  # a truncated / partial reply: plan the missing subtopics alone
         for k in miss:
-            sub = (f"Plan the Wit Cards for {SRC} for JEE Main / Advanced and NEET students. Exactly {ALLOC[k]} cards for "
+            sub = (f"Plan the Wit Cards for {SRC} for {'NEET' if CH.startswith('neet-bio') else 'JEE Main / Advanced and NEET'} students. Exactly {ALLOC[k]} cards for "
                    f"NCERT {SEC[k]} {names[k]}. Each card is ONE distinct idea; together they cover every idea of the section; no "
                    f"overlap; never padding. {PLAN_HINT}\n\nNCERT text:\n[{SEC[k]}] {secs.get(SEC[k], '')[:6000]}\n\n"
                    + (TF_PLAN(k) if TEMPLATE_FIRST else f'Reply as minified JSON {{"{k}":["idea in <= 16 words", ...]}}.'))

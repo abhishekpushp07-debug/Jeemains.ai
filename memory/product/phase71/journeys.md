@@ -1,0 +1,29 @@
+# Phase 71 journeys
+
+- JRN-7101
+  - steps: try a wrong PIN 5 times for one phone, then a 6th time
+  - expected: the 6th try is refused with "try again in 15 min"; the right PIN after the lock works
+- JRN-7102
+  - steps: create guests repeatedly from one IP or device
+  - expected: after 5, the same guest is reused or further creation is rate-limited; normal first-time guests are unaffected
+- JRN-7103
+  - steps: play a Rapid Fire sprint while forging the final score in the request; answer one question in 50 ms; submit an answer for a question not served
+  - expected: the server score ignores the forged value; the impossible-speed and unserved answers aren't counted; the session is kept off leaderboards
+- JRN-7104
+  - steps: from Me and from the sign-in screen, open Terms, Privacy and Delete my account; open their public URLs while logged out
+  - expected: all three pages load and read well in the Liquid Glass style; the public URLs work
+- JRN-7105
+  - steps: as a test user, delete the account and confirm
+  - expected: a clear confirmation; signing in again needs a fresh account; personal data is gone and aggregates are anonymised
+- JRN-7106
+  - steps: in Me, turn on Night revision reminder and pick 9:30 pm; turn it off
+  - expected: a local notification is scheduled (visible via the API or a debug readout on web); turning it off cancels it; tapping the notification opens Wit Cards
+- JRN-7107
+  - steps: open /design-lab and the other dev routes in a production-mode build or with the dev flag off
+  - expected: not found / redirected to Home
+- JRN-7108
+  - steps: measure hot endpoints, the chapter payload and Lighthouse
+  - expected: Q-7101 to Q-7103 meet their Must levels
+- JRN-7109
+  - steps: re-run saved checks for Wit Cards, Stories, Important, Rapid Fire, Rank and Colleges
+  - expected: all previously passing checks still pass

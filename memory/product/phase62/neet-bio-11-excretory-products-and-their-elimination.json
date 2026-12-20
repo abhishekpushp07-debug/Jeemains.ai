@@ -3451,11 +3451,28 @@
    ]
   },
   "wc-bio11-epate-v3-004": {
-   "family": "flow",
-   "steps": [
-    "Average Weight of the Human Kidney",
-    "120 g ≤ Weight ≤ 170 g",
-    "In medical pathology"
+   "family": "graph",
+   "x": {
+    "label": "Kidney",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Mass (g)",
+    "min": 0,
+    "max": 200
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 120,
+     "label": "Min (120g)"
+    },
+    {
+     "x": 2,
+     "y": 170,
+     "label": "Max (170g)"
+    }
    ]
   },
   "wc-bio11-epate-v3-005": {
@@ -3473,11 +3490,10 @@
    ]
   },
   "wc-bio11-epate-v3-007": {
-   "family": "flow",
-   "steps": [
-    "The Renal Capsule",
-    "The renal capsule is a tough"
-   ]
+   "family": "kidney",
+   "highlight": "cortex",
+   "note": "The Renal Capsule: Protective Outer Layer",
+   "seed": 36
   },
   "wc-bio11-epate-v3-008": {
    "family": "flow",
@@ -3555,8 +3571,7 @@
   "wc-bio11-epate-v3-021": {
    "family": "gfr",
    "gfr": 125,
-   "reabsorbed": 99,
-   "caption": "Glomerular Filtration Rate: ~125 ml/minute"
+   "reabsorbed": 99
   },
   "wc-bio11-epate-v3-022": {
    "family": "gfr",
@@ -3696,8 +3711,7 @@
   "wc-bio11-epate-v3-045": {
    "family": "countercurrent",
    "cortex": 300,
-   "inner": 1200,
-   "caption": "NaCl Transport from Ascending Henle"
+   "inner": 1200
   },
   "wc-bio11-epate-v3-046": {
    "family": "raas",
@@ -3785,8 +3799,9 @@
   "wc-bio11-epate-v3-061": {
    "family": "gfr",
    "gfr": 125,
-   "reabsorbed": 99.2,
-   "caption": "Daily Urine Volume: Average 1 to 1.5 Litres"
+   "reabsorbed": 99,
+   "note": "Daily Urine Volume and Filtration Efficiency",
+   "seed": 7
   },
   "wc-bio11-epate-v3-062": {
    "family": "flow",
@@ -3846,5 +3861,98 @@
    "family": "dialysis",
    "caption": "Dialysing Fluid Composition"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-epate-v3-021",
+   "wc-bio11-epate-v3-045",
+   "wc-bio11-epate-v3-061",
+   "wc-bio11-epate-v3-004",
+   "wc-bio11-epate-v3-007"
+  ],
+  "unresolved": {
+   "wc-bio11-epate-v3-002": [
+    "text family again"
+   ],
+   "wc-bio11-epate-v3-003": [
+    "label (301.82096354166663, 277.94, 395.51236979166663, 294.06) overlaps label (343.46875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-epate-v3-006": [
+    "text family again"
+   ],
+   "wc-bio11-epate-v3-014": [
+    "text family again"
+   ],
+   "wc-bio11-epate-v3-016": [
+    "text family again"
+   ],
+   "wc-bio11-epate-v3-017": [
+    "judge: Diagram shows GFR and urine volume instead of Renal Blood Flow and Cardiac Output."
+   ],
+   "wc-bio11-epate-v3-022": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (112.966796875, 11.18, 367.033203125, 24.82)"
+   ],
+   "wc-bio11-epate-v3-025": [
+    "no spec"
+   ],
+   "wc-bio11-epate-v3-027": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (133.048828125, 11.18, 346.951171875, 24.82)"
+   ],
+   "wc-bio11-epate-v3-028": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (122.0, 11.18, 358.0, 24.82)"
+   ],
+   "wc-bio11-epate-v3-035": [
+    "label (69.029296875, 17.18, 410.970703125, 30.82) overlaps label (111.4140625, 11.18, 368.5859375, 24.82)"
+   ],
+   "wc-bio11-epate-v3-036": [
+    "label (69.029296875, 17.18, 410.970703125, 30.82) overlaps label (121.82421875, 11.18, 358.17578125, 24.82)"
+   ],
+   "wc-bio11-epate-v3-037": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (134.578125, 11.18, 345.421875, 24.82)"
+   ],
+   "wc-bio11-epate-v3-047": [
+    "judge: Diagram shows RAAS pathway instead of osmoreceptor activation and ADH mechanism."
+   ],
+   "wc-bio11-epate-v3-057": [
+    "judge: Diagram shows kidney anatomy instead of urine storage and CNS signal for micturition."
+   ],
+   "wc-bio11-epate-v3-059": [
+    "judge: Diagram shows generic reflex arc instead of micturition bladder-sphincter motor messages; title is cut off."
+   ],
+   "wc-bio11-epate-v3-060": [
+    "judge: Diagram shows generic reflex arc instead of specific micturition reflex components and bladder stretch."
+   ],
+   "wc-bio11-epate-v3-062": [
+    "judge: Diagram shows enzyme pH curves instead of urine characteristics."
+   ],
+   "wc-bio11-epate-v3-063": [
+    "judge: Diagram shows kidney fluid volumes instead of daily urea mass excretion."
+   ],
+   "wc-bio11-epate-v3-067": [
+    "judge: Diagram shows general digestive tract enzymes instead of urea elimination via saliva."
+   ],
+   "wc-bio11-epate-pyq-001": [
+    "text family again"
+   ],
+   "wc-bio11-epate-pyq-002": [
+    "text family again"
+   ],
+   "wc-bio11-epate-pyq-003": [
+    "judge: Diagram categorizes nitrogenous wastes with toxicity and water levels, not matching card examples directly."
+   ],
+   "wc-bio11-epate-v3-073": [
+    "label (328.8795572916667, 277.94, 444.4537760416667, 294.06) overlaps label (334.66015625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-epate-v3-076": [
+    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (198.875, 11.18, 281.125, 24.82)"
+   ],
+   "wc-bio11-epate-v3-079": [
+    "text family again"
+   ],
+   "wc-bio11-epate-v3-080": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,0 +1,101 @@
+{
+"specs": {
+"General Exponential: The integral ∫ a^x dx equals (a^x)/(log a) + C.": {
+"family": "fplot",
+"f": [
+"2**x",
+"2**x / log(2)"
+],
+"x": [
+-2,
+3
+],
+"caption": "Plot of 2^x and its antiderivative (2^x)/log(2)"
+},
+"Evaluation: Find ∫₀¹ sin⁻¹(2x / (1 + x²)) dx using substitution x = tan θ.": {
+"family": "invtrig",
+"fn": "atan",
+"x": 1,
+"caption": "Substitution theta = arctan(x) at upper limit x = 1"
+},
+"Calculation: The definite integral of 1/(1+x²) from 1 to √3 is π/12.": {
+"family": "area",
+"f": "1 / (1 + x**2)",
+"g": "0",
+"a": 1,
+"b": 1.732,
+"caption": "Area under 1/(1+x^2) from x=1 to x=sqrt(3)"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 3,
+"ideas": 23,
+"template_coverage_after": 0.13
+},
+"why": {},
+"figplan": {
+"Result: ∫ (cos 6x) / √(1 + sin 6x) dx = (1/3)√(1 + sin 6x) + C.": "fplot",
+"Result: ∫ (x⁴ - x)^(1/4) / x⁵ dx = (4/15)(1 - x⁻³)^(5/4) + C.": "concept",
+"Result: ∫ [log(log x) + (log x)⁻²] dx = x log(log x) - x/(log x) + C.": "concept",
+"Proof: The integral ∫_{-1}¹ x¹⁷ cos⁴ x dx is zero as the integrand is odd.": "concept",
+"Definite Integral Result: ∫₀¹ sin⁻¹ x dx equals π/2 - 1.": "area",
+"Property: If f(a + b - x) = f(x), then ∫ₐᵇ x f(x) dx = [(a + b)/2] ∫ₐᵇ f(x) dx.": "concept",
+"Basic Integration: The integral ∫ dx equals x + C.": "concept",
+"Exponential Integral: The integral ∫ e^x dx equals e^x + C.": "fplot",
+"General Exponential: The integral ∫ a^x dx equals (a^x)/(log a) + C.": "fplot",
+"Reciprocal Integral: The integral ∫ 1/x dx equals log |x| + C.": "concept",
+"Partial Fraction (Distinct): (px + q) / ((x - a)(x - b)) = A/(x - a) + B/(x - b).": "mapping",
+"Partial Fraction (Repeated): (px + q) / (x - a)² = A / (x - a) + B / (x - a)².": "concept",
+"Partial Fraction (3 Factors): (px² + qx + r) / ((x - a)(x - b)(x - c)).": "mapping",
+"Partial Fraction (Repeated + Linear): (px² + qx + r) / ((x - a)²(x - b)).": "mapping",
+"Formula: ∫ dx / (x² - a²) = (1/2a) log |(x - a) / (x + a)| + C.": "concept",
+"Inverse Sine Integral: ∫ dx / √(a² - x²) = sin⁻¹(x/a) + C.": "invtrig",
+"Special Exponential Rule: ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C.": "concept",
+"Result: ∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) log |x + √(x² - a²)| + C.": "fplot",
+"Result: ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) log |x + √(x² + a²)| + C.": "fplot",
+"Result: ∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a) + C.": "area",
+"Quadratic Identity: ax² + bx + c = a[(x + b/2a)² + (c/a - b²/4a²)].": "concept",
+"Evaluation: Find ∫₀¹ sin⁻¹(2x / (1 + x²)) dx using substitution x = tan θ.": "invtrig",
+"Substitution Method: For ∫ x √(x + 2) dx, use x + 2 = t².": "concept",
+"Evaluation: Find ∫₀² 1 / (x + 4 - x²) dx by completing the square.": "fplot",
+"Evaluation: Find ∫₋₁¹ 1 / (x² + 2x + 5) dx using the arctan formula.": "fplot",
+"Calculation: The definite integral of 1/(1+x²) from 1 to √3 is π/12.": "area",
+"Calculation: The definite integral of 1/(4+9x²) from 0 to 2/3 is π/24.": "area",
+"Result: ∫ e^x sin x dx = (e^x / 2) (sin x - cos x) + C.": "fplot",
+"Exercise 23: ∫ x² e^(x³) dx equals (1/3) e^(x³) + C.": "concept",
+"Exercise 24: ∫ e^x sec x (1 + tan x) dx = e^x sec x + C.": "concept",
+"Formula: ∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) log |x + √(x² - a²)| + C.": "concept",
+"Formula: ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) log |x + √(x² + a²)| + C.": "fplot",
+"Method: Case (iii) integrals are found using trigonometric substitution x = a sinθ.": "concept",
+"Example 23 Step: Rewrite x² + 2x + 5 as (x + 1)² + 4.": "concept",
+"Formula: ∫ √(y² + 2²) dy = (y/2)√(y² + 4) + 2 log|y + √(y² + 4)| + C.": "fplot",
+"Ex 23 Result: (1/2)(x+1)√(x²+2x+5) + 2 log|x+1 + √(x²+2x+5)| + C.": "fplot",
+"Example 24 Step: Rewrite 3 - 2x - x² as 4 - (x + 1)².": "conic",
+"Formula: ∫ √(4 - y²) dy = (y/2)√(4 - y²) + 2 sin⁻¹(y/2) + C.": "area",
+"Ex 24 Result: (1/2)(x+1)√(3-2x-x²) + 2 sin⁻¹((x+1)/2) + C.": "concept",
+"Exercise 1: Integrate function √(4 - x²) using standard sine formula.": "concept",
+"Exercise 2: Integrate function √(1 - 4x²) using substitution then formula.": "area",
+"Exercise 3: Integrate √(x² + 4x + 6) by completing the square first.": "concept",
+"Exercise 4: Integrate √(x² + 4x + 1) by completing the square first.": "fplot",
+"Exercise 5: Integrate √(1 - 4x - x²) by completing the square first.": "area",
+"Exercise 6: Integrate √(x² + 4x - 5) by completing the square first.": "fplot",
+"Exercise 7: Integrate √(1 + 3x - x²) by completing the square first.": "area",
+"Exercise 8: Integrate √(x² + 3x) by completing the square first.": "fplot",
+"Exercise 9: Integrate √(1 + x²/9) using the logarithmic growth formula.": "fplot",
+"Exercise 10 Result: ∫ √(1 + x²) dx = (x/2)√(1+x²) + (1/2)log|x + √(1+x²)| + C.": "fplot",
+"Exercise 11 Result: ∫ √(x² - 8x + 7) dx = (1/2)(x-4)√(x²-8x+7) - (9/2)log|x-4 + √(x²-8x+7)| + C.": "fplot",
+"Exercise 11: Integrate 5x / [(x + 1)(x² - 4)] using partial fractions.": "concept",
+"Exercise 12: Integrate (x³ + x + 1) / (x² - 1) after polynomial division.": "concept",
+"Exercise 13: Integrate 2 / [(1 - x)(1 + x²)] using irreducible quadratic factors.": "concept",
+"Exercise 14: Integrate (3x - 1) / (x - 2)² using repeated linear factors.": "mapping",
+"Exercise 15: Integrate 1 / (x⁴ - 1) by factoring into (x-1)(x+1)(x²+1).": "mapping",
+"Exercise 20: Integrate 1 / [x(x⁴ - 1)] by using substitution x⁴ = t.": "concept",
+"Result: ∫ x dx / [(x – 1)(x – 2)] = log |(x – 2)² / (x – 1)| + C.": "fplot",
+"Result: ∫ dx / [x(x² + 1)] = log |x| – (1/2) log (x² + 1) + C.": "fplot",
+"Source: Chapter Integrals, page 259 of the NCERT Reprint 2026-27.": "concept",
+"Formula: ∫ 1/(x² - a²) dx = (1/2a) log |(x - a)/(x + a)| + C.": "fplot"
+}
+}

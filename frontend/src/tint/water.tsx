@@ -2,10 +2,12 @@
 // water, a refraction band, a luminous edge), its Class switch and progress bar, the pearl-aqua page wash and the
 // Wit Card's water-card skin. JEE: deep water-teal; NEET: light baby pink + light teal. Navy: luminous glass, white text.
 import { LinearGradient } from "expo-linear-gradient";
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useState } from "react";
+import Animated from "react-native-reanimated";
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 
 import { PressScale, Under } from "@/src/glass/Glass";
+import { DomeLens, GlossOverlay, SpecArc, Sweep, useDroplet } from "@/src/glass/liquid";
 import { Icon, type IconName } from "@/src/icons/Icon";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { lab, useTheme, water, type WaterInk } from "@/src/theme";
@@ -44,6 +46,9 @@ export function WaterSheet({ children, exam, style, testID, radius = SHEET_R }: 
         <LinearGradient colors={["transparent", water.refraction[pale ? "pale" : "deep"], "transparent"]} locations={[0.25, 0.42, 0.6]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <Caustic pale={pale} />
         <View style={[styles.edge, { backgroundColor: rim }]} />
+        {/* Phase 63a-WOW: the sheet's bright glass arc and one light sweep when it appears */}
+        <SpecArc radius={radius} color={pale ? "rgba(255,255,255,0.95)" : "rgba(235,250,255,0.6)"} width={2} inset={8} />
+        <Sweep delay={200} />
       </View>
       <SheetInk.Provider value={ink}>{children}</SheetInk.Provider>
     </View>
@@ -74,6 +79,7 @@ export function SheetButton({ testID, icon, label, onPress, on }: { testID: stri
   const ink = useSheetInk() ?? water.ink.deep;
   return (
     <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={[styles.chip, { borderColor: ink.faint, backgroundColor: ink.track }]}>
+      <GlossOverlay radius={22} />
       <Icon name={icon} size={20} color={on ? ink.on : ink.soft} strokeWidth={on ? 2 : 1.6} filled={on} />
     </PressScale>
   );
@@ -81,18 +87,33 @@ export function SheetButton({ testID, icon, label, onPress, on }: { testID: stri
 
 /** The two-way Class switch on a water sheet (or the lab's deep fields): a frosted track, the chosen side a pearl pill. */
 export function WaterSwitch({ value, onChange, testID, ids, exam }: { value: Cls; onChange: (v: Cls) => void; testID: string; ids?: [string, string]; exam?: Exam }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const { ex } = useWater(exam);
   const onSheet = useSheetInk();
   const ink = onSheet ?? water.ink.deep;
+  // Phase 63a: the chosen side is a pearl water droplet that slides with the liquid stretch-and-settle
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const cell = box.w > 0 ? (box.w - 2 - 8 - 4) / 2 : 0; // the track's 1 pt rim, 4 pt padding and 4 pt gap
+  const lens = useDroplet(value === "Class 12" ? 1 : 0, cell + 4, cell);
+  const deep = ink.on === water.ink.deep.on; // a deep coloured sheet (white ink)
   return (
-    <View testID={testID} accessibilityRole="tablist" style={[styles.track, { backgroundColor: ink.track, borderColor: ink.faint }]}>
+    <View testID={testID} accessibilityRole="tablist" onLayout={(e) => { const { width: w, height: h } = e.nativeEvent.layout; setBox((b) => (b.w === w && b.h === h ? b : { w, h })); }}
+      style={[styles.track, { backgroundColor: ink.track, borderColor: deep ? "rgba(0,0,0,0.38)" : ink.faint, boxShadow: deep ? "inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(0,0,0,0.28), 0 3px 10px -3px rgba(0,0,0,0.4)" : "inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(31,59,92,0.12)" }]}>
+      {/* Phase 63e (owner's tab reference): a raised frosted glass bar of two segments with a bright seam, and a clear
+          water-droplet dome over the chosen class */}
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.face]}>
+        <LinearGradient colors={[deep ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.7)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.55 }} style={StyleSheet.absoluteFill} />
+        <View style={[styles.seam, { backgroundColor: deep ? "rgba(255,255,255,0.34)" : "#FFFFFF" }]} />
+      </View>
+      {cell > 0 ? <Animated.View testID={`${testID}-lens`} pointerEvents="none" style={[styles.lens, { width: cell, height: box.h + 8 }, lens]}>
+        <DomeLens onDeep={deep} style={StyleSheet.absoluteFill} />
+      </Animated.View> : null}
       {(["Class 11", "Class 12"] as const).map((v, i) => {
         const on = v === value;
         return (
           <View key={v} style={styles.cell}><PressScale testID={ids?.[i] ?? `${testID}-${v.slice(-2)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(v)}
-            style={[styles.seg, on && { backgroundColor: lab.pearl.light, borderColor: lab.pearlRim.light, boxShadow: onSheet ? water.pillGlow[ex] : undefined }]}>
-            <T variant="label" style={{ color: on ? (scheme === "light" ? colors.text : colors.onSurfaceInverse) : ink.on }}>{v}</T>
+            style={[styles.seg, cell > 0 ? null : on && { backgroundColor: lab.pearl.light, borderColor: lab.pearlRim.light, boxShadow: onSheet ? water.pillGlow[ex] : undefined }]}>
+            <T variant="label" style={[{ color: on ? (deep ? "#FFFFFF" : colors.text) : ink.on }, on && styles.magnify, on && deep && styles.lit]}>{v}</T>
           </PressScale></View>
         );
       })}
@@ -159,6 +180,11 @@ const styles = StyleSheet.create({
   chip: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   track: { flexDirection: "row", borderRadius: 999, borderWidth: 1, padding: 4, gap: 4 },
   cell: { flex: 1 },
+  lens: { position: "absolute", left: 4, top: -5 },
+  magnify: { transform: [{ scale: 1.1 }] },
+  lit: { textShadowColor: "rgba(200,225,255,0.6)", textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
+  face: { borderRadius: 999, overflow: "hidden" },
+  seam: { position: "absolute", left: "50%", top: "24%", bottom: "24%", width: 1 },
   seg: { minHeight: 40, borderRadius: 999, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "transparent" },
   bar: { height: 4, borderRadius: 2, overflow: "hidden" },
   barFill: { height: 4, borderRadius: 2 },

@@ -53,17 +53,20 @@ export function CutRow({ r, i, active, first, children }: { r: Row; i: number; a
   </PressScale>;
 }
 
+// Phase 63c: the liquid-glass edge on the story-style viewer panels (inner top light, lower glow, soft drop shadow)
+const GLASS_EDGE = "inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -10px 18px -12px rgba(255,255,255,0.14), 0 8px 24px -14px rgba(0,0,0,0.45)";
+
 const styles = StyleSheet.create({
   list: { gap: 10 },
-  card: { borderRadius: 18, borderWidth: 1, padding: 14, gap: 8 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 14, gap: 8, boxShadow: GLASS_EDGE },
   head: { flexDirection: "row", alignItems: "center", gap: 10 },
   icon: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   flex: { flex: 1, minWidth: 0 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  chip: { minHeight: 28, maxWidth: "100%", paddingHorizontal: 10, justifyContent: "center", borderRadius: 14, borderWidth: 1 },
+  chip: { minHeight: 28, maxWidth: "100%", paddingHorizontal: 10, justifyContent: "center", borderRadius: 14, borderWidth: 1, boxShadow: GLASS_EDGE },
   src: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8, minHeight: 20 },
   srcLink: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "70%" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  tile: { width: "48%", flexGrow: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1 },
+  tile: { width: "48%", flexGrow: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1, boxShadow: GLASS_EDGE },
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 11, minHeight: 48 },
 });

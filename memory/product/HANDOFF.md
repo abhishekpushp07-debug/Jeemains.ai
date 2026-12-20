@@ -253,3 +253,58 @@ LoM gold chapter re-published: 118 cards, VERIFY pass on all (4 corrected), NCER
 - Contrast: white on #8A0B12 9.8:1; #8A0B12 on light surface 8.6:1; #E0303B on navy surface #141B45 ≈ 3.7:1 (passes large-text 3:1 for the card title, below Q-591's 4.5 for the 11 pt Power headings / seg labels; swap BLOOD.navy to #F24B55 for ≈ 4.7:1 if root wants Q-591 strict).
 - Chapter Stories, useMarks, other screens unchanged.
 - Follow-up: BLOOD.navy → #F24B55 (4.65:1 on navy #141B45; light #8A0B12 stays 8.6:1); Important tabs follow the exam (JEE Physics · Chemistry · Maths, NEET Physics · Chemistry · Biology; a ?subject= outside the exam falls back to Physics); Biology count prefix is wc-bio only (wc-bot / wc-zoo guesses dropped, none in code/data).
+
+## Phase 63a (Liquid Glass foundation)
+- New design system `frontend/src/glass/liquid/`: `flags.ts` (iOS 26 native glass check, blur capability, Reduce Transparency store, dev flag `?glass=noblur|solid|auto` on web → localStorage `witcards.dev.glass`, `setLiquidDevFlag()` on phones), `Material.tsx` (`LiquidMaterial`: GlassView on iOS 26+ · expo-blur elsewhere on iOS · Android 12+ expo-blur `dimezisBlurViewSdk31Plus` reading the focused tab screen through `LiquidTarget`/`LiquidTargetProvider` · web `backdrop-filter: blur() saturate(1.8)`; plus tint, sheen, bottom caustic, 1 px inner rim, `Specular` top-edge line, outer hairline, drop shadow; fallback translucent tint; Reduce Transparency solid), `Droplet.tsx` (`useDroplet` lead/trail springs = stretch-and-settle, capped 1.42×; Reduce Motion = jump + 180 ms fade with ReduceMotion.Never; `DropletLens`, `pearl` variant), `Press.tsx` (`useLiquidPress` squish 0.96 + `PressGlow` radial glow under the finger; Reduce Motion = dim fade).
+- Tokens in `src/theme.ts`: `liquid` (light / navy / classic dark), `liquidOf(colors)`, `liquidRadius`, `liquidBlur`.
+- Upgraded (same props + testIDs): `GlassSurface` (live material, `busy` = denser tint/shadow over scrolling content), `Lens` (= DropletLens), `Segmented` (Track + droplet + label refraction glow on dark), `RoundButton`, `GlassPill`, `PressScale` (0.97 squish + glow when its style has a borderRadius), `GlassCard` (no live blur in lists any more, specular edge, solid under Reduce Transparency), `GlassTabBar` (busy glass pill, droplet lens, per-tab press, Phoenix in a glass droplet ring + specular cap, disc unchanged), `WaterSwitch` (pearl droplet slides), `GlossyToggle` (liquid knob), `GlassStepper`, `GlassSearch`, `TagChip`. `app/(tabs)/_layout.tsx` wraps tabs in `LiquidTargetProvider` + `screenLayout` → `LiquidTarget` (no-op off Android).
+- Exempt (unchanged look/press): classic-dark palette screens (Rank, Rapid Fire: JEELIVE look) and story viewers (`/chapter-stories`, `/stories`) keep the old PressScale 0.98 / no glow; RoundButton/TagChip keep the old fill on classic dark. Important blood-red tab untouched.
+- New testIDs: `tab-bar-lens`, `<segmented testID>-lens`, `<WaterSwitch testID>-lens`.
+- Bundle (web export, all JS): 4,184,281 → 4,199,768 B (+0.37 %; gzip +0.43 %). Shots: `memory/product/phase63/shots/63a/{before,after,fallback}`.
+- Not verified on device: iOS 26 GlassView, Android dimezis blur target (web + code paths only).
+
+## Phase 63a-WOW + 63b (Liquid Glass made visible; Wit Cards)
+- Aurora: navy orbs violet #8E5CFF / cyan #1FC8E8 / magenta #E2449E at 0.46; light pastel lilac / aqua / pink at 0.9 (existing Backdrop drift, frozen under Reduce Motion). Classic dark (Rank / Rapid Fire) unchanged.
+- Material: clearer tint (bar 0.24–0.40), brighter rim, refraction band, thick `SpecArc` top arc, one-shot `Sweep` (750 ms, off under RM / RT / Smooth decor off) on the tab bar, segmented tracks and water sheets.
+- DropletLens is convex: thin rainbow edge, top-left caustic, bottom-right inner shadow; `deep` (navy body) for the Important tabs so the red label keeps ~4.5:1. Selected labels/icons magnified 1.07–1.08 (Segmented, tab bar, Class switch).
+- Phoenix = glass marble (cap, highlight dot, rim, lower glow). Story rings on Home = droplets (`RingGloss`). GlassCard rows/tiles: refraction band + top arc (no live blur).
+- 63b: ImportantTab gets a specular arc + lower caustic (ray untouched); Important seg tabs glass + droplet lens (`important-seg-lens`) + red line; Power sheet frosted (live sheet material, 0.8 veil, top arc, droplet grabber, sections on solid panels); Chapter Stories: only pause/close become glass droplets and filled progress bars glow (card pages, layout, taps unchanged); Balloon (stars/save) droplet press.
+- Shots: memory/product/phase63/shots/63b/{before,after}. Bundle all-JS 4,199,768 → 4,206,949 B (+0.17 %; +0.54 % vs pre-63a).
+- Not done: topic chip and power button in Chapter Stories (left as is to keep the tap-reliability layout), tilt specular (skipped).
+
+## Phase 63d (living liquid)
+- `src/glass/liquid/LiquidOrb.tsx` (exported from `@/src/glass/liquid`): glass sphere (radial body, top-left specular arc + glint, rim, bottom inner shadow, coloured light spill) with liquid clipped inside. Two wave layers = static period-S SVG paths (16 pts/period, built once) scrolled by transforms (front left, back right ×2) while the level sloshes ±4 % in opposition; 3–5 rising bubbles (sparks for Physics), a splash droplet every 6–9 s (per-orb offset), `surge` counter → splash up + spring settle (~600 ms). Props: size, tone (ruby/cyan/emerald/violet/gold) or color pair, level, speed, phase, bubbles, sparks, paused, surge. UI thread only; path-`d` animation was dropped because Reanimated does not push `d` to the DOM on web.
+- Pauses: `paused` prop, AppState background (shared store), Reduce Motion (useMotion().animate). Home tiles pass `paused={!useIsFocused()}`, the Quiz orb `paused={!barInView}`. Off-screen pause NOT implemented (tiles sit above the fold).
+- Quiz: the DiamondKey disc is replaced by a ruby portal orb (`tab-quiz-orb`, aura glow) inside the glass ring; press-in bumps `surge`, navigation unchanged. Phoenix glyph not kept.
+- Explore tiles (`ExploreGrid.tsx`): `home-tile-<id>-orb` LiquidOrb (Physics cyan+sparks, Chemistry emerald 5 bubbles, Maths violet, Colleges gold; level 0.56, icon floats low in the liquid with a shade copy). GlassMedallion kept as fallback for unknown ids.
+- Shots `memory/product/phase63/shots/63d/` (home dark/light, 3 frames per orb set, surge). Bundle 4,206,949 → 4,215,904 B (+0.21 %).
+
+## Phase 63c (remaining screens)
+- New `GlossOverlay` (src/glass/liquid/Material.tsx): droplet gloss over an existing surface (sheen, refraction band, bottom caustic, top arc, specular; none under Reduce Transparency).
+- Colleges: search field = LiquidMaterial (fill glassTop), filter/section `Chip` (src/colleges/parts.tsx) = clear glass, selected = glossy brand droplet; CollegePage tiles/pills get a style-only glass edge (`GLOSS` boxShadow, no extra views in rows); viewer panels (TabView.tsx panel/band/endCard/row/tile/rank/cta2, Segments.tsx card/tile/chip) get `GLASS_EDGE`; facts panels and source links unchanged (solid). No images added.
+- Me: header SheetButtons (water.tsx) get GlossOverlay; groups/pickers already 63a/b.
+- Auth/PIN (src/account/ui.tsx, src/kit/PinBoxes.tsx): Field = glass material + stronger focus glow (outer + inner), PrimaryButton = glossy droplet (GlossOverlay strong), Card = LiquidMaterial, PIN boxes glossy. ErrorLine untouched.
+- Home: LiquidOrb `autoPause` (measureInWindow every 500 ms) pauses tile orbs scrolled off screen; Quiz portal aura doubled (inner + wide ruby glow).
+- Rapid Fire / Rank untouched: pixel diff before→after Rank home 0.00 %, RF lobby 0.13 % (same live-header box as the 0.03–0.11 % before-vs-before noise).
+- Bundle 4,215,904 → 4,218,515 B (+0.06 %). Shots: memory/product/phase63/shots/63c/{before,after}.
+
+## Phase 63e (owner's tab reference)
+- `DomeLens` (src/glass/liquid/Droplet.tsx): the clear convex water-droplet dome. It has a shadow beneath it, a rim that brightens towards the edge, cyan and magenta edge fringing, a top-left specular arc and glint, and a blue bottom caustic. `onDeep` keeps it clear on deep sheets; under Reduce Transparency it is solid. It is used by `Segmented` (bulges 5 pt above and below the track) and `WaterSwitch` (subject Class 11/12). Selected labels are magnified 1.1×.
+- `Track(segments)`: a raised frosted bar. Lighter top face, darker bottom bevel, bright top line, dark hairline outline and bright seams between the segments. WaterSwitch draws the same bar on the water sheet.
+- ImportantTab: a red gel top highlight (`importantGel`) and a stronger red glow. The ray and testIDs are untouched.
+- Navy aurora orbOpacity 0.56. GlassCard: crisp specular top edge (`liquid.spec`) and a full-strength refraction band.
+- AI figure credit is now "Illustration: AI-generated for Wit Cards" (CardFace, WitCardView, PowerSheet). The credits page note now reads "AI illustrations made for Wit Cards; labels added by Wit Cards".
+- Bundle 4,218,515 → 4,222,766 B (+0.10 %). Shots: memory/product/phase63/shots/63e (incl. side_by_side_reference_vs_app.jpg).
+
+## Phase 73a (icon, splash, first-open hand-off)
+- Icons:
+  - Generated by memory/product/phase73a/tools/gen_icons.py from the approved master.
+  - icon.png 1024 is opaque. adaptive-icon/bg/mono are wired in app.json. The web favicon, PWA 192/512 (maskable) and manifest live in frontend/public.
+- Splash: expo-splash-screen uses adaptive-icon.png at imageWidth 288 on #0B1036 (light and dark). Web: public/index.html paints the navy body and the #boot-splash orb before any JS.
+- Hand-off: src/boot/BootSplash.tsx (last child of ThemedRoot).
+  - The orb settles into the Quiz portal in ≤ 600 ms. Reduce Motion gives a plain fade.
+  - pointerEvents none; once per launch. On the web it waits for home-screen + tab-quiz-orb (lazy routes).
+  - Keep those testIDs, and keep PORTAL_LIFT = 29 in sync with GlassTabBar.
+- New assets total 398,011 B. Cold start to interactive Home: +5 ms (noise).
+- /app disk is at 97 % (df ≫ du). Watch .metro-cache. Report: memory/product/phase73a/report.md.
+- 73a fix (it107): the hand-off starts on Home's first render (a MutationObserver sets the DOM transitions directly). Settle 460 ms, Reduce Motion 260 ms. Splash gone about 478 ms after Home (277 ms under Reduce Motion).

@@ -3563,11 +3563,8 @@
    ]
   },
   "wc-bio11-baeog-v3-005": {
-   "family": "flow",
-   "steps": [
-    "The Dual Channel for Air and Food",
-    "The pharynx is the common muscular"
-   ]
+   "family": "resptract",
+   "highlight": "Larynx"
   },
   "wc-bio11-baeog-v3-006": {
    "family": "resptract",
@@ -3629,12 +3626,10 @@
    "caption": "Conducting zone from trachea to bronchioles"
   },
   "wc-bio11-baeog-v3-018": {
-   "family": "flow",
-   "steps": [
-    "Functions of the Conducting Part",
-    "Without these functions",
-    "Check: Body temperature is 310 K"
-   ]
+   "family": "resptract",
+   "highlight": "conducting_part",
+   "note": "Functions of the Conducting Part",
+   "seed": 53
   },
   "wc-bio11-baeog-v3-019": {
    "family": "alveolus",
@@ -3664,8 +3659,8 @@
   "wc-bio11-baeog-v3-023": {
    "family": "breathmech",
    "tv": 500,
-   "rate": 14,
-   "caption": "Diaphragm contraction increasing antero-posterior volume"
+   "rate": 12,
+   "caption": "Diaphragm contraction increases A-P volume"
   },
   "wc-bio11-baeog-v3-024": {
    "family": "breathmech",
@@ -3674,10 +3669,30 @@
    "caption": "Rib cage elevation increasing dorso-ventral volume"
   },
   "wc-bio11-baeog-v3-025": {
-   "family": "breathmech",
-   "tv": 500,
-   "rate": 16,
-   "caption": "Coupled expansion of thoracic and pulmonary volumes"
+   "family": "graph",
+   "x": {
+    "label": "Thoracic Volume Change (mL)",
+    "min": 0,
+    "max": 600
+   },
+   "y": {
+    "label": "Pulmonary Volume Change (mL)",
+    "min": 0,
+    "max": 600
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "1:1 Link"
+    }
+   ],
+   "points": [
+    {
+     "x": 500,
+     "y": 500,
+     "label": "TV = 500 mL"
+    }
+   ]
   },
   "wc-bio11-baeog-v3-026": {
    "family": "photo"
@@ -3692,19 +3707,18 @@
    ]
   },
   "wc-bio11-baeog-v3-028": {
-   "family": "flow",
-   "steps": [
-    "Role of Abdominal Muscles",
-    "Check: Total air moved > 500 mL TV"
-   ]
+   "family": "lungvol",
+   "TV": 500,
+   "IRV": 3000,
+   "ERV": 1100,
+   "RV": 1200,
+   "highlight": "ERV",
+   "note": "Forced Expiration (ERV) during Sprint"
   },
   "wc-bio11-baeog-v3-029": {
-   "family": "flow",
-   "steps": [
-    "Healthy Breathing Rate",
-    "for clinical baseline assessment",
-    "Check: 15 is between 12 and 16"
-   ]
+   "family": "breathmech",
+   "tv": 500,
+   "rate": 14
   },
   "wc-bio11-baeog-v3-030": {
    "family": "photo"
@@ -3731,15 +3745,15 @@
    "IRV": 3000,
    "ERV": 1100,
    "RV": 1200,
-   "caption": "IRV measured above the Tidal Volume peak"
+   "highlight": "IRV"
   },
   "wc-bio11-baeog-v3-034": {
    "family": "lungvol",
    "TV": 500,
    "IRV": 2750,
-   "ERV": 1050,
+   "ERV": 1100,
    "RV": 1150,
-   "caption": "Expiratory Reserve Volume (ERV) on a spirogram"
+   "highlight": "ERV"
   },
   "wc-bio11-baeog-v3-035": {
    "family": "lungvol",
@@ -3747,47 +3761,55 @@
    "IRV": 2750,
    "ERV": 1050,
    "RV": 1150,
-   "caption": "Residual Volume (RV) remaining after forced exhale"
+   "highlight": "RV"
   },
   "wc-bio11-baeog-v3-036": {
    "family": "lungvol",
    "TV": 500,
-   "IRV": 2750,
-   "ERV": 1050,
-   "RV": 1150,
-   "caption": "Inspiratory Capacity (IC) = TV + IRV"
+   "IRV": 2500,
+   "ERV": 1000,
+   "RV": 1100,
+   "highlight": "IC",
+   "note": "Inspiratory Capacity (IC): Total Inhalation",
+   "seed": 82
   },
   "wc-bio11-baeog-v3-037": {
    "family": "lungvol",
    "TV": 500,
-   "IRV": 2750,
-   "ERV": 1050,
-   "RV": 1150,
-   "caption": "Expiratory Capacity (EC) = TV + ERV"
+   "IRV": 2500,
+   "ERV": 1000,
+   "RV": 1100,
+   "highlight": "EC",
+   "note": "Expiratory Capacity (EC): Total Exhalation",
+   "seed": 72
   },
   "wc-bio11-baeog-v3-038": {
    "family": "lungvol",
    "TV": 500,
-   "IRV": 2750,
-   "ERV": 1050,
-   "RV": 1150,
-   "caption": "Functional Residual Capacity (FRC) = ERV + RV"
+   "IRV": 2500,
+   "ERV": 1000,
+   "RV": 1100,
+   "highlight": "FRC",
+   "note": "Functional Residual Capacity (FRC): Resting",
+   "seed": 45
   },
   "wc-bio11-baeog-v3-039": {
    "family": "lungvol",
    "TV": 500,
-   "IRV": 2750,
-   "ERV": 1050,
-   "RV": 1150,
-   "caption": "Vital Capacity (VC) = IRV + TV + ERV"
+   "IRV": 2500,
+   "ERV": 1000,
+   "RV": 1100,
+   "highlight": "VC",
+   "note": "Vital Capacity (VC): The Maximum Breathable",
+   "seed": 45
   },
   "wc-bio11-baeog-v3-040": {
    "family": "lungvol",
    "TV": 500,
-   "IRV": 2750,
-   "ERV": 1050,
-   "RV": 1150,
-   "caption": "Total Lung Capacity (TLC) = VC + RV"
+   "IRV": 2500,
+   "ERV": 1100,
+   "RV": 1200,
+   "caption": "TLC = VC + RV"
   },
   "wc-bio11-baeog-v3-041": {
    "family": "alveolus",
@@ -3871,12 +3893,12 @@
   "wc-bio11-baeog-v3-057": {
    "family": "o2curve",
    "p50": 26,
-   "caption": "Hb-O2 Saturation vs Partial Pressure"
+   "caption": "pO2: Primary Driver of Hb-O2 Binding"
   },
   "wc-bio11-baeog-v3-058": {
    "family": "o2curve",
    "p50": 35,
-   "caption": "Right shift due to high pCO2, H+, or Temp"
+   "caption": "Right Shift: High pCO2, H+, and Temp in Tissues"
   },
   "wc-bio11-baeog-v3-059": {
    "family": "o2curve",
@@ -3889,8 +3911,9 @@
   },
   "wc-bio11-baeog-v3-061": {
    "family": "o2curve",
-   "p50": 26,
-   "caption": "Sigmoid Oxygen Dissociation Curve"
+   "p50": 32,
+   "highlight": "Right-Shift",
+   "note": "Tissues: low pO2, high pCO2, H+, Temp"
   },
   "wc-bio11-baeog-v3-062": {
    "family": "flow",
@@ -3908,14 +3931,9 @@
    "caption": "O2 binding facilitates CO2 release in Alveoli"
   },
   "wc-bio11-baeog-v3-065": {
-   "family": "flow",
-   "steps": [
-    "CO2 + H2O",
-    "Carbonic Anhydrase",
-    "H2CO3",
-    "HCO3- + H+"
-   ],
-   "caption": "Carbonic Anhydrase catalyzed reaction"
+   "family": "gastrans",
+   "highlight": "carbonic_anhydrase",
+   "caption": "CO2 + H2O <-> H2CO3 <-> HCO3- + H+"
   },
   "wc-bio11-baeog-v3-066": {
    "family": "photo"
@@ -3982,11 +4000,9 @@
    ]
   },
   "wc-bio11-baeog-v3-076": {
-   "family": "flow",
-   "steps": [
-    "Insignificant in Rhythm Regulation",
-    "Check: R increases about 2.4-fold"
-   ]
+   "family": "brain",
+   "highlight": "medulla",
+   "caption": "Medullary Chemosensitive Area: CO2/H+ Sensitivity"
   },
   "wc-bio11-baeog-v3-077": {
    "family": "photo"
@@ -4000,6 +4016,89 @@
   },
   "wc-bio11-baeog-v3-079": {
    "family": "photo"
+  },
+  "wc-bio11-baeog-v3-082": {
+   "family": "alveolus",
+   "note": "Atmospheric: pO2 159, pCO2 0.3"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-baeog-v3-005",
+   "wc-bio11-baeog-v3-018",
+   "wc-bio11-baeog-v3-023",
+   "wc-bio11-baeog-v3-029",
+   "wc-bio11-baeog-v3-033",
+   "wc-bio11-baeog-v3-034",
+   "wc-bio11-baeog-v3-035",
+   "wc-bio11-baeog-v3-036",
+   "wc-bio11-baeog-v3-037",
+   "wc-bio11-baeog-v3-038",
+   "wc-bio11-baeog-v3-039",
+   "wc-bio11-baeog-v3-040",
+   "wc-bio11-baeog-v3-057",
+   "wc-bio11-baeog-v3-058",
+   "wc-bio11-baeog-v3-065",
+   "wc-bio11-baeog-v3-076",
+   "wc-bio11-baeog-v3-025",
+   "wc-bio11-baeog-v3-028",
+   "wc-bio11-baeog-v3-061",
+   "wc-bio11-baeog-v3-082"
+  ],
+  "unresolved": {
+   "wc-bio11-baeog-v3-001": [
+    "text family again"
+   ],
+   "wc-bio11-baeog-v3-004": [
+    "curve '80' uses 80 - not in the card's text (plot the card's own equation)",
+    "curve '5' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-baeog-v3-021": [
+    "text family again"
+   ],
+   "wc-bio11-baeog-v3-022": [
+    "duplicate figure"
+   ],
+   "wc-bio11-baeog-v3-024": [
+    "judge: Diagram includes unrelated expiration and minute volume calculations not on the card."
+   ],
+   "wc-bio11-baeog-v3-027": [
+    "duplicate figure"
+   ],
+   "wc-bio11-baeog-v3-031": [
+    "judge: Diagram shows full spirometry with IRV and ERV, not just Tidal Volume."
+   ],
+   "wc-bio11-baeog-v3-043": [
+    "label (284.5032552083333, 277.94, 362.1634114583333, 294.06) overlaps label (339.125, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio11-baeog-v3-047": [
+    "figure shows 64 ('CO2 gradient 5mmHg, O2 64mmHg.') - not in the card's text"
+   ],
+   "wc-bio11-baeog-v3-062": [
+    "text family again"
+   ],
+   "wc-bio11-baeog-v3-069": [
+    "text family again"
+   ],
+   "wc-bio11-baeog-pyq-001": [
+    "judge: Diagram shows respiratory tract flow chart instead of specific silicosis and stone-breaking details."
+   ],
+   "wc-bio11-baeog-pyq-002": [
+    "judge: Diagram shows oxygen and carbon dioxide transport, not carboxyhaemoglobin formation from carbon monoxide."
+   ],
+   "wc-bio11-baeog-v3-081": [
+    "judge: Labels overlap and touch parts of the brain diagram, violating neatness rules."
+   ],
+   "wc-bio11-baeog-v3-083": [
+    "text family again"
+   ],
+   "wc-bio11-baeog-v3-085": [
+    "judge: Diagram incorrectly shows human alveolar membrane layers instead of earthworm cuticle and skin layers."
+   ],
+   "wc-bio11-baeog-v3-087": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

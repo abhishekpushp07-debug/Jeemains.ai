@@ -1,0 +1,177 @@
+{
+"specs": {
+"Silica's acidic nature allows it to react with NaOH: SiO2 + 2NaOH → Na2SiO3 + H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"[Na+].[OH-]"
+],
+"products": [
+"[Na+].[Na+].[O-][Si](=O)[O-]",
+"O"
+],
+"conditions": "heat",
+"arrows": [],
+"caption": "Reaction of acidic silica with sodium hydroxide"
+},
+"The balanced chemical equation for silica etching by HF: SiO2 + 4HF → SiF4 + 2H2O.": {
+"family": "scheme",
+"reactants": [
+"O=[Si]=O",
+"F"
+],
+"products": [
+"F[Si](F)(F)F",
+"O"
+],
+"conditions": "etching",
+"arrows": [],
+"caption": "Etching of silica by hydrofluoric acid (HF)"
+},
+"Silicon reacts with methyl chloride to produce MeSiCl3, Me2SiCl2, Me3SiCl, and minor amounts of Me4Si.": {
+"family": "scheme",
+"reactants": [
+"[Si]",
+"CCl"
+],
+"products": [
+"C[Si](Cl)(Cl)Cl",
+"C[Si](C)(Cl)Cl",
+"C[Si](C)(C)Cl",
+"C[Si](C)(C)C"
+],
+"conditions": "Cu catalyst, 570 K",
+"arrows": [],
+"caption": "Synthesis of methylchlorosilanes"
+},
+"Heating orthoboric acid (H3BO3) above 370 K produces metaboric acid (HBO2).": {
+"family": "scheme",
+"reactants": [
+"OB(O)O"
+],
+"products": [
+"O=BO",
+"O"
+],
+"conditions": "> 370 K",
+"arrows": [],
+"caption": "Thermal decomposition of H3BO3 to HBO2"
+},
+"Further intense heating of metaboric acid yields boric oxide (B2O3).": {
+"family": "scheme",
+"reactants": [
+"O=BO"
+],
+"products": [
+"O=BOB=O",
+"O"
+],
+"conditions": "strong heat",
+"arrows": [],
+"caption": "Dehydration of metaboric acid to boric oxide"
+},
+"Diborane reacts with Lewis bases like trimethylamine (NMe3) to form the adduct BH3·NMe3.": {
+"family": "skeletal",
+"smiles": "CN(C)C.[BH3]",
+"name": "BH3·NMe3",
+"caption": "BH3·NMe3 Lewis acid-base adduct"
+},
+"Borazine (B3N3H6) is known as 'inorganic benzene' because its structure resembles benzene.": {
+"family": "skeletal",
+"smiles": "B1NBNBN1",
+"name": "borazine",
+"caption": "Structure of borazine (inorganic benzene)"
+},
+"Group 13 trichlorides hydrolyse in water to form tetrahedral [M(OH)4]⁻ species.": {
+"family": "vsepr",
+"bp": 4,
+"lp": 0,
+"A": "Al",
+"X": "OH",
+"formula": "[Al(OH)4]-",
+"caption": "Tetrahedral tetrahydroxoaluminate(III) ion"
+},
+"In acidified water, aluminium chloride forms the octahedral [Al(H2O)6]³⁺ ion.": {
+"family": "vsepr",
+"bp": 6,
+"lp": 0,
+"A": "Al",
+"X": "H2O",
+"formula": "[Al(H2O)6]3+",
+"caption": "Octahedral hexaaquaaluminium(III) ion"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 21,
+"code_ok": 14,
+"judged_ok": 9,
+"ideas": 52,
+"template_coverage_after": 0.173
+},
+"why": {
+"The correct structural formula for borax is Na2[B4O5(OH)4]·8H2O, containing tetranuclear units.": "Incorrect formula and structure for borax anion unit."
+},
+"figplan": {
+"Silicon dioxide reacts with sodium hydroxide to produce sodium silicate (Na2SiO3) and water.": "photo:sodium silicate",
+"Silica reacts with hydrofluoric acid (HF) to form silicon tetrafluoride (SiF4) and water.": "photo:etched glass",
+"Methane undergoes combustion with oxygen to produce carbon dioxide, water vapour, and heat.": "photo:methane flame",
+"Laboratory preparation of CO2 involves the reaction: CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l).": "concept",
+"Silica's acidic nature allows it to react with NaOH: SiO2 + 2NaOH → Na2SiO3 + H2O.": "scheme",
+"The dissolution of silica in hydrofluoric acid yields the gaseous product silicon tetrafluoride.": "concept",
+"The balanced chemical equation for silica etching by HF: SiO2 + 4HF → SiF4 + 2H2O.": "scheme",
+"Silicon reacts with methyl chloride to produce MeSiCl3, Me2SiCl2, Me3SiCl, and minor amounts of Me4Si.": "scheme",
+"Graphite consists of planar hexagonal carbon rings arranged in layers separated by 340 pm.": "skeletal",
+"Delocalised electrons in C60 molecular orbitals grant the buckminsterfullerene molecule its aromatic character.": "photo:C60 model",
+"Carbon black is used as a pigment in black ink and as a tyre filler.": "photo:automobile tyre",
+"Diamond mass is measured in carats, where one carat equals exactly 200 mg.": "photo:diamond",
+"Borax is a white crystalline solid with the chemical formula Na2B4O7·10H2O.": "photo:borax powder",
+"The correct structural formula for borax is Na2[B4O5(OH)4]·8H2O, containing tetranuclear units.": "concept",
+"Borax dissolves in water to form an alkaline solution due to sodium hydroxide formation.": "concept",
+"Hydrolysis of borax: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": "concept",
+"Orthoboric acid (H3BO3) is a white crystalline solid noted for its soapy touch.": "photo:boric acid",
+"Boric acid acts as a Lewis acid: B(OH)3 + 2HOH → [B(OH)4]⁻ + H3O⁺.": "scheme",
+"Heating orthoboric acid (H3BO3) above 370 K produces metaboric acid (HBO2).": "scheme",
+"Further intense heating of metaboric acid yields boric oxide (B2O3).": "scheme",
+"Diborane preparation: 4BF3 + 3LiAlH4 → 2B2H6 + 3LiF + 3AlF3 in diethyl ether.": "concept",
+"Laboratory synthesis of diborane involves the oxidation of NaBH4 with iodine (I2).": "concept",
+"Industrial production of diborane involves reacting BF3 with sodium hydride (NaH) at 450 K.": "concept",
+"Diborane reacts with Lewis bases like trimethylamine (NMe3) to form the adduct BH3·NMe3.": "skeletal",
+"Heating the ammonia-diborane adduct results in the formation of borazine (B3N3H6).": "concept",
+"Borazine (B3N3H6) is known as 'inorganic benzene' because its structure resembles benzene.": "skeletal",
+"Metal borohydrides like LiBH4 and NaBH4 are prepared by reacting metal hydrides with B2H6.": "concept",
+"Orthoboric acid is widely used as a mild antiseptic in medical applications.": "photo:antiseptic",
+"Aluminium is a silvery-white metal with high tensile strength and excellent electrical conductivity.": "photo:aluminium metal",
+"Aluminium forms important industrial alloys with Cu, Mn, Mg, Si, and Zn.": "concept",
+"Aluminium chloride dimerises into Al2Cl6 via halogen bridges to achieve octet stability.": "concept",
+"Gallium has an unusually low melting point of 303 K, potentially melting in summer.": "photo:liquid gallium",
+"Gallium's high boiling point (2676 K) makes it suitable for high-temperature thermometers.": "photo:thermometer",
+"Density in Group 13 increases down the group from boron to thallium.": "concept",
+"The inert pair effect restricts the participation of ns² electrons in heavier Group 13 elements.": "concept",
+"Relative stability of the +1 oxidation state increases: Al < Ga < In < Tl.": "concept",
+"In thallium (Tl), the +1 oxidation state is more stable and predominant than +3.": "concept",
+"Thallium in the +3 oxidation state acts as a powerful oxidizing agent.": "concept",
+"In aqueous solution, Tl⁺ ions are more stable than Tl³⁺ ions.": "concept",
+"Group 13 electronegativity values: B(2.0), Al(1.5), Ga(1.6), In(1.7), and Tl(1.8).": "concept",
+"Density (g cm⁻³) values: B(2.35), Al(2.70), Ga(5.90), In(7.31), and Tl(11.85).": "ptrend",
+"Group 13 melting points (K): B(2453), Al(933), Ga(303), In(430), and Tl(576).": "concept",
+"Group 13 boiling points (K): B(3923), Al(2740), Ga(2676), In(2353), and Tl(1730).": "concept",
+"Ionic radii of M³⁺ (pm): Al³⁺(53.5), Ga³⁺(62.0), In³⁺(80.0), and Tl³⁺(88.5).": "concept",
+"The standard electrode potential E° for Al³⁺/Al is –1.66 V.": "concept",
+"The standard electrode potential E° for Tl³⁺/Tl is +1.26 V.": "concept",
+"Indium is more electropositive than thallium, which shows strong inert pair effect.": "concept",
+"Boron is chemically unreactive when in its crystalline form.": "photo:boron crystal",
+"Amorphous boron reacts with air upon heating to form boron trioxide (B2O3).": "concept",
+"General Group 13 reaction with oxygen: 2E(s) + 3O2(g) → 2E2O3(s).": "concept",
+"General Group 13 reaction with nitrogen: 2E(s) + N2(g) → 2EN(s).": "concept",
+"Boron does not react with acids or alkalies at moderate temperatures.": "concept",
+"Aluminium dissolves in dilute HCl, liberating dihydrogen gas.": "photo:Al in acid",
+"Reaction of Al with HCl: 2Al(s) + 6HCl(aq) → 2Al³⁺(aq) + 6Cl⁻(aq) + 3H2(g).": "concept",
+"Concentrated nitric acid renders aluminium passive by forming a protective oxide layer.": "concept",
+"Aluminium reacts with aqueous alkali to evolve dihydrogen gas.": "photo:Al in alkali",
+"Reaction of Al with aqueous NaOH produces sodium tetrahydroxoaluminate(III).": "concept",
+"The chemical formula for sodium tetrahydroxoaluminate(III) is Na⁺[Al(OH)4]⁻.": "skeletal",
+"Group 13 trichlorides hydrolyse in water to form tetrahedral [M(OH)4]⁻ species.": "vsepr",
+"In acidified water, aluminium chloride forms the octahedral [Al(H2O)6]³⁺ ion.": "vsepr"
+}
+}

@@ -4266,27 +4266,27 @@
   "wc-bio12-mboi-v3-067": {
    "family": "graph",
    "x": {
-    "label": "Allele Frequency (f)",
+    "label": "Allele Frequency",
     "min": 0,
     "max": 0.05
    },
    "y": {
-    "label": "Status",
+    "label": "Proportion",
     "min": 0,
     "max": 1
    },
    "bars": [
     {
      "x": 0.02,
-     "y": 1,
-     "label": "Polymorphism (f=0.02)"
+     "y": 0.8,
+     "label": "Polymorphism (f>0.01)"
     }
    ],
    "points": [
     {
      "x": 0.01,
      "y": 0,
-     "label": "Threshold (0.01)"
+     "label": "Threshold"
     }
    ]
   },
@@ -4294,14 +4294,24 @@
    "family": "photo"
   },
   "wc-bio12-mboi-v3-069": {
-   "family": "flow",
-   "steps": [
-    "DNA to membrane",
-    "Add VNTR probe",
-    "Hybridization",
-    "Washing"
-   ],
-   "caption": "Detection of repetitive DNA via hybridization"
+   "family": "gel",
+   "lanes": {
+    "Membrane": [
+     5000,
+     4000,
+     3000,
+     2000,
+     1000
+    ],
+    "Probes": [
+     3000,
+     1000
+    ],
+    "Hybridized": [
+     3000,
+     1000
+    ]
+   }
   },
   "wc-bio12-mboi-v3-070": {
    "family": "flow",
@@ -4318,93 +4328,502 @@
     "VNTR analysis"
    ],
    "caption": "Sensitivity of DNA fingerprinting via PCR"
+  },
+  "wc-bio12-mboi-v3-111": {
+   "family": "nucleotide",
+   "highlight": "linkage",
+   "note": "N-glycosidic bond at 1' C"
+  },
+  "wc-bio12-mboi-v3-139": {
+   "family": "graph",
+   "bars": [
+    {
+     "x": 1,
+     "y": 48,
+     "label": "Known"
+    },
+    {
+     "x": 2,
+     "y": 52,
+     "label": "Unknown"
+    }
+   ],
+   "y": {
+    "label": "% Genes",
+    "min": 0,
+    "max": 100
+   },
+   "x": {
+    "label": "Gene Status",
+    "min": 0,
+    "max": 3
+   }
+  },
+  "wc-bio12-mboi-v3-150": {
+   "family": "dogma",
+   "coding": "ATGCCCCCGTAA"
+  },
+  "wc-bio12-mboi-v3-168": {
+   "family": "gel",
+   "lanes": {
+    "Ladder": [
+     1000,
+     500,
+     100
+    ],
+    "Mother": [
+     800,
+     400
+    ],
+    "Child": [
+     800,
+     400,
+     600,
+     200
+    ],
+    "Father": [
+     600,
+     200
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-172": {
+   "family": "lacoperon",
+   "lactose": false
+  },
+  "wc-bio12-mboi-v3-214": {
+   "family": "gel",
+   "lanes": {
+    "Ladder": [
+     10000,
+     5000,
+     1000
+    ],
+    "Sample": [
+     10000
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-242": {
+   "family": "gel",
+   "lanes": {
+    "Allele 1": [
+     800
+    ],
+    "Allele 2": [
+     600,
+     200
+    ]
+   }
+  },
+  "wc-bio12-mboi-pyq-006": {
+   "family": "gel",
+   "lanes": {
+    "Ladder": [
+     1000,
+     500,
+     100
+    ],
+    "Evidence": [
+     800,
+     400
+    ],
+    "Suspect A": [
+     800,
+     400
+    ],
+    "Suspect B": [
+     700,
+     300
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-076": {
+   "family": "gel",
+   "lanes": {
+    "Ladder": [
+     1000,
+     500
+    ],
+    "Blood": [
+     900,
+     600,
+     300
+    ],
+    "Hair": [
+     900,
+     600,
+     300
+    ],
+    "Skin": [
+     900,
+     600,
+     300
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-079": {
+   "family": "lacoperon",
+   "lactose": true,
+   "note": "Metabolic Control: E. coli Beta-galactosidase",
+   "seed": 91
+  },
+  "wc-bio12-mboi-v3-094": {
+   "family": "graph",
+   "x": {
+    "label": "t (min)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "N (cells)",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "100 * 2**(x/20)",
+     "label": "N = N₀·2ⁿ"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 100,
+     "label": "10²"
+    },
+    {
+     "x": 60,
+     "y": 800,
+     "label": "800"
+    }
+   ]
+  },
+  "wc-bio12-mboi-v3-109": {
+   "family": "dnapair",
+   "seq": "ATGC",
+   "note": "T vs U stability"
+  },
+  "wc-bio12-mboi-v3-121": {
+   "family": "gel",
+   "lanes": {
+    "Indiv. A": [
+     3000,
+     6000,
+     9000
+    ],
+    "Indiv. B": [
+     2000,
+     5000,
+     8000
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-123": {
+   "family": "gel",
+   "lanes": {
+    "Allele 1": [
+     1000,
+     1000,
+     1000,
+     1000
+    ],
+    "Allele 2": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "wc-bio12-mboi-v3-136": {
+   "family": "rdna",
+   "highlight": "Ligate",
+   "note": "Genomic Cloning Vectors: BAC and YAC",
+   "seed": 2
+  },
+  "wc-bio12-mboi-v3-140": {
+   "family": "graph",
+   "x": {
+    "label": "Genome %",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Portion",
+    "min": 0,
+    "max": 1
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 0.02,
+     "label": "Coding (<2%)"
+    },
+    {
+     "x": 50,
+     "y": 0.98,
+     "label": "Non-coding (>98%)"
+    }
+   ]
+  },
+  "wc-bio12-mboi-v3-156": {
+   "family": "dogma",
+   "coding": "ATG...GCT...",
+   "note": "1-base Insertion (Frameshift)"
+  },
+  "wc-bio12-mboi-v3-205": {
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Variants",
+    "min": 1,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "2**x",
+     "label": "RNA Virus Mutation"
+    }
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio12-mboi-v3-017",
-   "wc-bio12-mboi-v3-025",
-   "wc-bio12-mboi-v3-055"
+   "wc-bio12-mboi-v3-067",
+   "wc-bio12-mboi-v3-069",
+   "wc-bio12-mboi-v3-111",
+   "wc-bio12-mboi-v3-139",
+   "wc-bio12-mboi-v3-150",
+   "wc-bio12-mboi-v3-168",
+   "wc-bio12-mboi-v3-172",
+   "wc-bio12-mboi-v3-214",
+   "wc-bio12-mboi-v3-242",
+   "wc-bio12-mboi-pyq-006",
+   "wc-bio12-mboi-v3-076",
+   "wc-bio12-mboi-v3-079",
+   "wc-bio12-mboi-v3-094",
+   "wc-bio12-mboi-v3-109",
+   "wc-bio12-mboi-v3-121",
+   "wc-bio12-mboi-v3-123",
+   "wc-bio12-mboi-v3-136",
+   "wc-bio12-mboi-v3-140",
+   "wc-bio12-mboi-v3-156",
+   "wc-bio12-mboi-v3-205"
   ],
   "unresolved": {
-   "wc-bio12-mboi-v3-001": [
+   "wc-bio12-mboi-v3-025": [
+    "judge: Diagram shows agarose gel electrophoresis instead of CsCl density gradient centrifugation."
+   ],
+   "wc-bio12-mboi-v3-070": [
+    "judge: Labels like 'Crime Sce' are truncated and spelling errors present."
+   ],
+   "wc-bio12-mboi-v3-072": [
+    "label (387.29101562500216, 277.94, 436.70898437500216, 294.06) overlaps label (306.41796875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio12-mboi-v3-074": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-007": [
+   "wc-bio12-mboi-v3-077": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-008": [
-    "judge: Diagram shows muscle structure instead of nucleosome and chromatin as required by the card."
-   ],
-   "wc-bio12-mboi-v3-009": [
+   "wc-bio12-mboi-v3-084": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-011": [
+   "wc-bio12-mboi-v3-086": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-012": [
+   "wc-bio12-mboi-v3-090": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-013": [
+   "wc-bio12-mboi-v3-091": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-014": [
+   "wc-bio12-mboi-v3-092": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-016": [
+   "wc-bio12-mboi-v3-093": [
     "text family again"
    ],
-   "wc-bio12-mboi-v3-020": [
+   "wc-bio12-mboi-v3-095": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-100": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-102": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-104": [
+    "judge: Diagram shows base pairing instead of genetic material replication template process."
+   ],
+   "wc-bio12-mboi-v3-105": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-106": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-107": [
+    "judge: Diagram shows general nucleotide structure instead of specific RNA virus genetic material features."
+   ],
+   "wc-bio12-mboi-v3-113": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-114": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-116": [
+    "judge: Diagram incorrectly plots DNA length calculation as a generic graph instead of showing base stacking."
+   ],
+   "wc-bio12-mboi-v3-117": [
+    "judge: The diagram contains overlapping text and messy arrows near the transcription label."
+   ],
+   "wc-bio12-mboi-v3-126": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-128": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-130": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-132": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-135": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-137": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-138": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-141": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-143": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-145": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-151": [
+    "judge: Example uses incorrect mRNA sequence and codons instead of card's AUGGGGUUUUAA worked example."
+   ],
+   "wc-bio12-mboi-v3-153": [
+    "judge: Diagram shows central dogma overview instead of specific tRNA binding and ribosomal translocation steps."
+   ],
+   "wc-bio12-mboi-v3-157": [
+    "judge: Diagram shows protein structure levels and hemoglobin, completely unrelated to tRNA adapter hypothesis."
+   ],
+   "wc-bio12-mboi-v3-159": [
+    "judge: Diagram shows central dogma instead of the tRNA anticodon loop and codon pairing."
+   ],
+   "wc-bio12-mboi-v3-164": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-171": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-177": [
+    "judge: Diagram shows general protein structure folding levels instead of tRNA's specific inverted-L tertiary shape."
+   ],
+   "wc-bio12-mboi-v3-178": [
+    "judge: Diagram shows central dogma instead of regulatory genes and promoter structure."
+   ],
+   "wc-bio12-mboi-v3-179": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-180": [
+    "judge: Diagram shows central dogma and translation instead of the three stages of transcription."
+   ],
+   "wc-bio12-mboi-v3-183": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-185": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-186": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-188": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-189": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-191": [
+    "point (1080, 4.6) is not on its curve",
+    "figure shows 6 ('bp (x10^6)') - not in the card's text"
+   ],
+   "wc-bio12-mboi-v3-194": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-196": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-197": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-202": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-206": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-207": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-212": [
+    "judge: Includes unrequested extraneous data and calculations at the bottom not present in the card."
+   ],
+   "wc-bio12-mboi-v3-213": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-224": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-226": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-232": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-233": [
+    "judge: Includes extraneous eukaryotic cell comparison not required by the specific prokaryotic nucleoid card."
+   ],
+   "wc-bio12-mboi-v3-234": [
+    "judge: Diagram shows general mitosis stages instead of detailed metaphase DNA packaging and NHC proteins."
+   ],
+   "wc-bio12-mboi-v3-237": [
+    "curve 'x*0.00034*1000' uses 0.00034 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-mboi-v3-238": [
+    "judge: Diagram shows DNA base pairing, not histone proteins or nucleosomes as required by the card."
+   ],
+   "wc-bio12-mboi-v3-241": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-v3-243": [
+    "judge: Average gene bar is missing from the chart, only showing the Dystrophin bar."
+   ],
+   "wc-bio12-mboi-pyq-001": [
+    "judge: Diagram shows central dogma and codons, not the nucleoplasm site of mRNA formation."
+   ],
+   "wc-bio12-mboi-pyq-002": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-pyq-003": [
+    "text family again"
+   ],
+   "wc-bio12-mboi-pyq-004": [
+    "duplicate figure"
+   ],
+   "wc-bio12-mboi-pyq-005": [
     "no spec"
-   ],
-   "wc-bio12-mboi-v3-021": [
-    "judge: Diagram shows general nucleotide structure instead of the specific 2'-OH nucleophilic attack mechanism described."
-   ],
-   "wc-bio12-mboi-v3-024": [
-    "judge: Diagram incorrectly shows gel electrophoresis (wells, bp) instead of CsCl density gradient centrifugation."
-   ],
-   "wc-bio12-mboi-v3-026": [
-    "judge: Diagram shows meiosis DNA/chromosome content, completely mismatching the Meselson-Stahl replication card."
-   ],
-   "wc-bio12-mboi-v3-027": [
-    "judge: Diagram shows general mitosis stages instead of Taylor's radioactive thymidine labeling experiment."
-   ],
-   "wc-bio12-mboi-v3-029": [
-    "judge: Diagram shows Central Dogma instead of dNTP dual role (polymerization and energy from cleavage)."
-   ],
-   "wc-bio12-mboi-v3-033": [
-    "judge: Diagram shows base pairing and GC content instead of dual transcription and dsRNA blocking translation."
-   ],
-   "wc-bio12-mboi-v3-034": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-036": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-037": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-038": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-040": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-041": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-044": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-057": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-058": [
-    "text family again"
-   ],
-   "wc-bio12-mboi-v3-066": [
-    "curve 'exp(-(x-7)**2/0.5)' uses 7 - not in the card's text (plot the card's own equation)",
-    "curve 'exp(-(x-7)**2/0.5)' uses 0.5 - not in the card's text (plot the card's own equation)"
    ]
   },
   "stopped": null

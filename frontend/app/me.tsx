@@ -1,7 +1,8 @@
 // Me (pockets n + v, Revision 2: a screen opened from Home's profile button, not a tab): Guest, Look, Exam, back.
 // Phase 3 (pockets r, s): a guest sees "Sign in / Create account"; signed in, the name, the masked number and the account rows.
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Linking, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAccount } from "@/src/account/AccountProvider";
@@ -14,6 +15,7 @@ import { SheetButton, SheetText, useWaterHue, WaterSheet, WaterWash } from "@/sr
 import { Icon, IconName } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { Look, usePrefs } from "@/src/prefs/PrefsProvider";
+import * as N from "@/src/reminder/night";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
@@ -80,8 +82,13 @@ export default function Me() {
           <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} accent={wHue.stroke} />
         </Section>
 
+        {account ? <NightReminder accent={wHue.stroke} /> : null}
+
         <PressScale testID="me-privacy-link" accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>
           <T variant="callout" tone="secondary">Privacy policy & account deletion</T>
+        </PressScale>
+        <PressScale testID="me-terms-link" accessibilityRole="link" accessibilityLabel="Terms of use" onPress={() => router.push("/terms")} style={styles.terms}>
+          <T variant="callout" tone="secondary">Terms of use</T>
         </PressScale>
 
         <View style={styles.footer}>
@@ -105,6 +112,41 @@ function Row({ testID, icon, label, onPress, last }: { testID: string; icon: Ico
   );
 }
 
+// Phase 71 (REQ-7107): opt-in night reminder - a local notification (default 9:30 pm) on this phone (nothing is sent to the server)
+function NightReminder({ accent }: { accent: string }) {
+  const [on, setOn] = useState<"off" | "on">("off");
+  const [perm, setPerm] = useState<N.Perm | null>(null);
+  const [at, setAt] = useState<N.Time>("21:30");
+  useEffect(() => { void N.isOn().then((v) => setOn(v ? "on" : "off")); void N.permission().then(setPerm); void N.time().then(setAt); }, []);
+  const [webNote, setWebNote] = useState(false);
+  const change = async (v: "off" | "on") => {
+    if (v === "off") { await N.turnOff(); setOn("off"); return; }
+    if (Platform.OS === "web") { setWebNote(true); return; } // local notifications exist only in the phone app
+    let p = await N.permission();
+    if (p === "undetermined" || p === "denied") p = await N.ask();
+    setPerm(p);
+    if (p === "granted") { await N.turnOn(at); setOn("on"); } else setOn("off");
+  };
+  const pick = async (t: N.Time) => { setAt(t); if (on === "on") await N.turnOn(t); };
+  const blocked = perm === "blocked" && Platform.OS !== "web";
+  return (
+    <Section title="Night reminder" hint={webNote ? "Reminders work in the Wit Cards phone app (default 9:30 pm), not on the web." : blocked ? "Notifications are off for Wit Cards in your phone settings." : "A gentle nudge to revise today's cards. Only on this phone."}>
+      <Segmented testID="me-night-reminder" accessibilityLabel="Night reminder" options={REMINDER_OPTIONS} value={on} onChange={(v) => void change(v)} accent={accent} />
+      {on === "on" ? (
+        <Segmented testID="me-night-reminder-time" accessibilityLabel="Reminder time" options={TIME_OPTIONS} value={at} onChange={(t) => void pick(t)} accent={accent} size="sm" />
+      ) : null}
+      {blocked ? (
+        <PressScale testID="me-night-reminder-settings" accessibilityRole="button" accessibilityLabel="Open settings" onPress={() => void Linking.openSettings()} style={styles.privacy}>
+          <T variant="callout" style={{ color: accent }}>Open settings</T>
+        </PressScale>
+      ) : null}
+    </Section>
+  );
+}
+
+const TIME_OPTIONS = N.TIMES.map((t) => ({ value: t, label: `${Number(t.slice(0, 2)) - 12}:${t.slice(3)} pm`, testID: `me-night-reminder-${t.replace(":", "")}` }));
+const REMINDER_OPTIONS = [{ value: "off" as const, label: "Off", testID: "me-night-reminder-off" }, { value: "on" as const, label: "On", testID: "me-night-reminder-on" }];
+
 function Section({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
   return (
     <View style={styles.section}>
@@ -127,6 +169,7 @@ const styles = StyleSheet.create({
   guestCta: { marginTop: 14, gap: 8 },
   center: { textAlign: "center" },
   privacy: { marginTop: 18, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  terms: { minHeight: 44, alignItems: "center", justifyContent: "center" },
   avatar: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   profileWords: { flex: 1, gap: 2 },
   section: { marginTop: 28, gap: 12 },

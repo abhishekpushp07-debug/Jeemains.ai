@@ -3459,8 +3459,36 @@
  ],
  "specs": {
   "wc-bio12-e-v3-001": {
-   "family": "timeline",
-   "caption": "Chronology of the Universe and Earth"
+   "family": "graph",
+   "x": {
+    "label": "t (Bya)",
+    "min": 0,
+    "max": 13.8
+   },
+   "y": {
+    "label": "Size",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "sqrt(x)",
+     "label": "Expansion"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Singularity"
+    },
+    {
+     "x": 13.8,
+     "y": 3.7,
+     "label": "Today"
+    }
+   ],
+   "caption": "Big Bang: Expansion from a Singularity"
   },
   "wc-bio12-e-v3-002": {
    "family": "miller",
@@ -3626,11 +3654,7 @@
    "family": "photo"
   },
   "wc-bio12-e-v3-022": {
-   "family": "flow",
-   "steps": [
-    "Divergent Evolution: Branching Out",
-    "Divergent evolution occurs"
-   ]
+   "family": "homology"
   },
   "wc-bio12-e-v3-023": {
    "family": "tree",
@@ -3863,8 +3887,7 @@
   },
   "wc-bio12-e-v3-050": {
    "family": "hardy",
-   "q2": 0.25,
-   "caption": "Hardy-Weinberg Equilibrium: Stable Frequencies"
+   "q2": 0.25
   },
   "wc-bio12-e-v3-051": {
    "family": "hardy",
@@ -4029,6 +4052,288 @@
   },
   "wc-bio12-e-v3-074": {
    "family": "photo"
+  },
+  "wc-bio12-e-v3-075": {
+   "family": "zscheme",
+   "kind": "noncyclic"
+  },
+  "wc-bio12-e-v3-102": {
+   "family": "graph",
+   "x": {
+    "label": "Depth (m)",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Age (ky)",
+    "min": 0,
+    "max": 50
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Age = Depth/Rate"
+    }
+   ],
+   "points": [
+    {
+     "x": 40,
+     "y": 40,
+     "label": "Species A"
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "label": "Species B"
+    }
+   ]
+  },
+  "wc-bio12-e-v3-087": {
+   "family": "graph",
+   "x": {
+    "label": "Species",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Daily Cal (log)",
+    "min": 0,
+    "max": 6
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 5.3,
+     "label": "T. rex (200k cal)"
+    },
+    {
+     "x": 2,
+     "y": 1.3,
+     "label": "Lizard (20 cal)"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-e-v3-022",
+   "wc-bio12-e-v3-050",
+   "wc-bio12-e-v3-075",
+   "wc-bio12-e-v3-102",
+   "wc-bio12-e-v3-001",
+   "wc-bio12-e-v3-087"
+  ],
+  "unresolved": {
+   "wc-bio12-e-v3-004": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-006": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-008": [
+    "curve '5 + 2*sin(x)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-v3-010": [
+    "judge: Diagram covers types of natural selection, not the card's specific topic of inherent variation."
+   ],
+   "wc-bio12-e-v3-012": [
+    "label (297, 125, 363, 139) touches a line"
+   ],
+   "wc-bio12-e-v3-013": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-014": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-015": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-016": [
+    "no spec"
+   ],
+   "wc-bio12-e-v3-017": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-018": [
+    "label (104, 63, 196, 77) touches a line"
+   ],
+   "wc-bio12-e-v3-023": [
+    "label (207.185546875, 17.8, 272.814453125, 30.2) overlaps label (187.822265625, 11.18, 292.177734375, 24.82)"
+   ],
+   "wc-bio12-e-v3-024": [
+    "label (207.185546875, 17.8, 272.814453125, 30.2) overlaps label (195.2578125, 11.18, 284.7421875, 24.82)"
+   ],
+   "wc-bio12-e-v3-025": [
+    "label (207.185546875, 17.8, 272.814453125, 30.2) overlaps label (177.732421875, 11.18, 302.267578125, 24.82)"
+   ],
+   "wc-bio12-e-v3-027": [
+    "label (207.185546875, 17.8, 272.814453125, 30.2) overlaps label (197.275390625, 11.18, 282.724609375, 24.82)"
+   ],
+   "wc-bio12-e-v3-028": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-029": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-030": [
+    "curve '10*exp(0.5*x)' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10*exp(0.5*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-v3-034": [
+    "no spec"
+   ],
+   "wc-bio12-e-v3-036": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-037": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-038": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-039": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-040": [
+    "curve '8/x' uses 8 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-v3-042": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-044": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-045": [
+    "label (104, 63, 196, 77) touches a line"
+   ],
+   "wc-bio12-e-v3-046": [
+    "curve '5+2*sin(5*x)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5+2*sin(5*x)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-v3-048": [
+    "no spec"
+   ],
+   "wc-bio12-e-v3-049": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-053": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-055": [
+    "curve '0.5 + 0.1*sin(x) + 0.05*x' uses 0.05 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-v3-056": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-059": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-060": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-063": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-064": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-066": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-067": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-068": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-069": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-073": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-007": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-076": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-077": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-078": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-080": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-081": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-082": [
+    "no spec"
+   ],
+   "wc-bio12-e-v3-083": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-084": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-085": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-088": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-089": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-090": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-091": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-092": [
+    "judge: Diagram shows dinosaur and human heights, completely unrelated to plant evolution history."
+   ],
+   "wc-bio12-e-v3-093": [
+    "no spec"
+   ],
+   "wc-bio12-e-v3-096": [
+    "judge: Diagram includes stabilizing and directional selection, which are not the focus of this disruptive selection card."
+   ],
+   "wc-bio12-e-v3-099": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-100": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-101": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-103": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-105": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-108": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-109": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-113": [
+    "text family again"
+   ],
+   "wc-bio12-e-v3-115": [
+    "curve '10 + 15*x' uses 15 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-e-pyq-004": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

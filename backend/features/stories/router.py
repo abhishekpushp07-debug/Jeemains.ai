@@ -22,7 +22,7 @@ _svg_cache: dict = {}
 
 
 def _slide(s: dict) -> dict:
-    out = {k: s[k] for k in ("id", "kind", "title", "text", "note", "chapter", "chapter_id", "source", "latex") if s.get(k) is not None}
+    out = {k: s[k] for k in ("id", "kind", "title", "text", "note", "chapter", "chapter_id", "source", "latex", "card_id", "card_chapter", "asked_in", "beyond_ncert") if s.get(k) is not None}
     if s.get("svg"):
         out["svg"] = {look: {"url": SVG_URL + v["name"], "width": svg.ex(v["width"]), "height": svg.ex(v["height"])} for look, v in s["svg"].items()}
     return out
@@ -78,7 +78,16 @@ class SeenIn(BaseModel):
 @router.get("/seen/me")
 async def get_seen(authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     d = await get_db()[SEEN].find_one({"_id": await player(authorization, x_guest_id)}) or {}
-    return {"read": d.get("read") or {}}
+    return {"read": await _via_alias(d.get("read") or {})}
+
+
+async def _via_alias(read: dict) -> dict:
+    """Phase 66 (REQ-6607): a slide is a Wit Card; a read slide whose card was retired counts as its keeper's (alias_of)."""
+    ids = {i for v in read.values() for i in v if i.startswith("wc-")}
+    if not ids:
+        return read
+    amap = {c["id"]: c["alias_of"] async for c in get_db().witcards.find({"id": {"$in": sorted(ids)}, "alias_of": {"$exists": True}}, {"_id": 0, "id": 1, "alias_of": 1})}
+    return {k: sorted({amap.get(i, i) for i in v}) for k, v in read.items()} if amap else read
 
 
 @router.post("/seen/me")
@@ -89,7 +98,7 @@ async def post_seen(body: SeenIn, authorization: Optional[str] = Header(None), x
         raise HTTPException(422, "No slide ids")
     await db[SEEN].update_one({"_id": uid}, {"$addToSet": {f"read.{body.ring}": {"$each": ids}}}, upsert=True)
     d = await db[SEEN].find_one({"_id": uid}) or {}
-    return {"read": d.get("read") or {}}
+    return {"read": await _via_alias(d.get("read") or {})}
 
 
 async def merge_seen(db, account: dict, guest_id: str, payload: dict) -> dict:

@@ -3081,11 +3081,10 @@
    ]
   },
   "wc-bio11-aofp-v3-006": {
-   "family": "flow",
-   "steps": [
-    "Guard Cell Wall Anatomy: Differential Thickening",
-    "Without this differential thickening"
-   ]
+   "family": "stomata",
+   "highlight": "open",
+   "note": "Guard Cell Wall Anatomy: Differential",
+   "seed": 25
   },
   "wc-bio11-aofp-v3-007": {
    "family": "stomata",
@@ -3373,11 +3372,36 @@
    ]
   },
   "wc-bio11-aofp-v3-043": {
-   "family": "flow",
-   "steps": [
-    "Endarch Protoxylem: The Inward Development",
-    "the first-formed xylem (protoxylem) lies toward the pith"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Radius (r)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Vessel Diameter",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Metaxylem (Outer)"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "Protoxylem (Pith side)"
+    }
+   ],
+   "shade": {
+    "fn": "x",
+    "from": 0,
+    "to": 10,
+    "label": "Endarch Development"
+   }
   },
   "wc-bio11-aofp-v3-044": {
    "family": "flow",
@@ -3506,6 +3530,315 @@
     "Leaf Rolling: A Strategy Against Water Stress",
     "is a defining feature of grass leaf anatomy"
    ]
+  },
+  "wc-bio11-aofp-v3-115": {
+   "family": "graph",
+   "x": {
+    "label": "Cell Number",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Total Coverage (μm)",
+    "min": 0,
+    "max": 1200
+   },
+   "curves": [
+    {
+     "fn": "20*x",
+     "label": "Continuous Layer (no spaces)"
+    }
+   ],
+   "shade": {
+    "fn": "20*x",
+    "from": 0,
+    "to": 50,
+    "label": "1 mm shield"
+   }
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-aofp-v3-006",
+   "wc-bio11-aofp-v3-043",
+   "wc-bio11-aofp-v3-115"
+  ],
+  "unresolved": {
+   "wc-bio11-aofp-v3-001": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-002": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-005": [
+    "judge: Guard cells are drawn as bean/kidney shape instead of dumb-bell shape."
+   ],
+   "wc-bio11-aofp-v3-010": [
+    "judge: Diagram shows a generic plant cell with chloroplasts, not a root hair extension."
+   ],
+   "wc-bio11-aofp-v3-011": [
+    "judge: Diagram shows a generic plant cell, not trichomes of the stem."
+   ],
+   "wc-bio11-aofp-v3-013": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-015": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-017": [
+    "judge: Diagram shows a plant cell instead of a vascular bundle cross-section."
+   ],
+   "wc-bio11-aofp-v3-019": [
+    "judge: Diagram shows a generic plant cell, not a dicot root transverse section with epiblema."
+   ],
+   "wc-bio11-aofp-v3-021": [
+    "no spec"
+   ],
+   "wc-bio11-aofp-v3-022": [
+    "judge: Diagram shows stomatal guard cells instead of Casparian strips and endodermal cell walls."
+   ],
+   "wc-bio11-aofp-v3-023": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-024": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-025": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-026": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-027": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-028": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-029": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-030": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-031": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-032": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-033": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-034": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-035": [
+    "judge: Incorrectly models plant stem anatomy as a block-and-spring mechanical system."
+   ],
+   "wc-bio11-aofp-v3-036": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-037": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-038": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-039": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-040": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-041": [
+    "no spec"
+   ],
+   "wc-bio11-aofp-v3-042": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-044": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-046": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-047": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-048": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-049": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-050": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-051": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-052": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-053": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-054": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-055": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-056": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-058": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-059": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-060": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-063": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-064": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-065": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-066": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-067": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-068": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-069": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-070": [
+    "curve 'exp(-5*x)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-aofp-v3-072": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-073": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-074": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-075": [
+    "curve '100*exp(-x)' uses 100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-aofp-v3-076": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-077": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-078": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-079": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-080": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-081": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-082": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-083": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-084": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-087": [
+    "judge: Diagram incorrectly shows a generic physics force diagram instead of gymnosperm xylem tracheid structure."
+   ],
+   "wc-bio11-aofp-v3-088": [
+    "no spec"
+   ],
+   "wc-bio11-aofp-v3-089": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-091": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-092": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-093": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-094": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-095": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-096": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-097": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-098": [
+    "judge: Diagram shows a generic plant cell with nucleus and chloroplasts, violating mature sieve element biology."
+   ],
+   "wc-bio11-aofp-v3-099": [
+    "judge: Diagram labels a nucleus, contradicting the card's theme that mature sieve elements are enucleate."
+   ],
+   "wc-bio11-aofp-v3-100": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-101": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-102": [
+    "judge: Diagram shows a generic plant cell, not the specific phloem parenchyma cell morphology."
+   ],
+   "wc-bio11-aofp-v3-103": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-104": [
+    "judge: Diagram shows muscle/sarcomere structure instead of plant phloem fibres (bast fibres)."
+   ],
+   "wc-bio11-aofp-v3-107": [
+    "judge: Diagram shows skeletal muscle structure instead of plant phloem/bast fibres."
+   ],
+   "wc-bio11-aofp-v3-108": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-109": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-111": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-112": [
+    "text family again"
+   ],
+   "wc-bio11-aofp-v3-114": [
+    "label too long: Stem: Scattered (siz…"
+   ],
+   "wc-bio11-aofp-v3-116": [
+    "bad curve 'x < 15 ? 1 : 0': bad function: x < 15 ? 1 : 0",
+    "bad curve 'x < 15 ? 1 : 0': bad function: x < 15 ? 1 : 0"
+   ]
+  },
+  "stopped": null
  }
 }

@@ -3584,6 +3584,246 @@
     "Nucellar Clones in Large-Scale Orchards",
     "Large-scale fruit production"
    ]
+  },
+  "wc-bio12-srifp-v3-118": {
+   "family": "embryosac",
+   "highlight": "chalaza",
+   "note": "The Chalaza: The Basal Pole of the Ovule",
+   "seed": 0
+  },
+  "wc-bio12-srifp-v3-121": {
+   "family": "embryosac",
+   "highlight": "megaspore",
+   "note": "1 Megaspore -> 2 -> 4 -> 8 nuclei"
+  },
+  "wc-bio12-srifp-v3-124": {
+   "family": "embryosac",
+   "highlight": "egg",
+   "note": "Egg + 2 Synergids = Egg Apparatus"
+  },
+  "wc-bio12-srifp-v3-125": {
+   "family": "embryosac",
+   "highlight": "synergid"
+  },
+  "wc-bio12-srifp-v3-126": {
+   "family": "embryosac",
+   "highlight": "synergid",
+   "note": "Filiform apparatus guides Pollen Tube"
+  },
+  "wc-bio12-srifp-v3-161": {
+   "family": "graph",
+   "x": {
+    "label": "Metric",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Percent (%)",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 0.5,
+     "y": 100,
+     "label": "Nectar Lost"
+    },
+    {
+     "x": 1.5,
+     "y": 0,
+     "label": "Pollination"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-173": {
+   "family": "embryosac",
+   "highlight": "central",
+   "note": "7 cells, 8 nuclei (2 polar nuclei)"
+  },
+  "wc-bio12-srifp-v3-229": {
+   "family": "graph",
+   "x": {
+    "label": "t (h)",
+    "min": 0,
+    "max": 8
+   },
+   "y": {
+    "label": "Distance (mm)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "Growth (2mm/h)"
+    }
+   ],
+   "points": [
+    {
+     "x": 6,
+     "y": 12,
+     "label": "Reaches Ovary"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-230": {
+   "family": "embryosac",
+   "highlight": "synergid",
+   "note": "Pollen Tube Entry into Ovule and Synergid",
+   "seed": 66
+  },
+  "wc-bio12-srifp-pyq-001": {
+   "family": "dblfert"
+  },
+  "wc-bio12-srifp-v3-076": {
+   "family": "divstrip",
+   "division": "meiosis",
+   "n2": 2,
+   "note": "PMC (2n) to 4 Microspores (n)"
+  },
+  "wc-bio12-srifp-v3-157": {
+   "family": "graph",
+   "x": {
+    "label": "Flowers / min",
+    "min": 0,
+    "max": 25
+   },
+   "y": {
+    "label": "Pollen Grains / min",
+    "min": 0,
+    "max": 2500
+   },
+   "points": [
+    {
+     "x": 20,
+     "y": 2000,
+     "label": "Fragrant"
+    },
+    {
+     "x": 5,
+     "y": 500,
+     "label": "Odorless"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-162": {
+   "family": "graph",
+   "x": {
+    "label": "Distance (mm)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Selfing Prob %",
+    "min": 0,
+    "max": 100
+   },
+   "points": [
+    {
+     "x": 2,
+     "y": 100,
+     "label": "Hibiscus (2 mm)"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-185": {
+   "family": "graph",
+   "x": {
+    "label": "t (min)",
+    "min": 0,
+    "max": 40
+   },
+   "y": {
+    "label": "Tube Length",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "(x>15)*(x-15)",
+     "label": "Pollen tube growth"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-210": {
+   "family": "graph",
+   "x": {
+    "label": "Part",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Mass (g)",
+    "min": 0,
+    "max": 200
+   },
+   "bars": [
+    {
+     "x": 0.5,
+     "y": 30,
+     "label": "Epicarp"
+    },
+    {
+     "x": 1.5,
+     "y": 180,
+     "label": "Mesocarp"
+    },
+    {
+     "x": 2.5,
+     "y": 40,
+     "label": "Endocarp"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-222": {
+   "family": "graph",
+   "x": {
+    "label": "Time (hr)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Flies Attracted",
+    "min": 0,
+    "max": 110
+   },
+   "curves": [
+    {
+     "fn": "50*x",
+     "label": "Rate = 50 flies/hr"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 50,
+     "label": "(1, 50)"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-srifp-v3-076",
+   "wc-bio12-srifp-v3-121",
+   "wc-bio12-srifp-v3-124",
+   "wc-bio12-srifp-v3-126",
+   "wc-bio12-srifp-v3-157",
+   "wc-bio12-srifp-v3-173",
+   "wc-bio12-srifp-v3-210",
+   "wc-bio12-srifp-v3-230",
+   "wc-bio12-srifp-v3-185",
+   "wc-bio12-srifp-v3-222",
+   "wc-bio12-srifp-v3-229"
+  ],
+  "unresolved": {
+   "wc-bio12-srifp-v3-161": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-162": [
+    "judge: Diagram shows female gametophyte structure, but card is about hermaphroditism and selfing risk."
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,0 +1,199 @@
+{
+"specs": {
+"The actual structural formula of borax is Na2[B4O5(OH)4]·8H2O, containing tetranuclear units.": {
+"family": "skeletal",
+"smiles": "O[B]1O[B-]2(O)O[B](O)O[B-]1(O)O2",
+"name": "borax tetranuclear unit"
+},
+"Borazine (B3N3H6) is known as 'inorganic benzene' due to its structural similarity to benzene.": {
+"family": "skeletal",
+"smiles": "B1NBNBN1",
+"name": "borazine"
+},
+"Lithium and sodium borohydrides are prepared by reacting metal hydrides with diborane in ether.": {
+"family": "scheme",
+"reactants": [
+"[Li+].[H-]",
+"[BH3].[BH3]"
+],
+"products": [
+"[Li+].[BH4-]"
+],
+"conditions": "Diethyl ether",
+"caption": "Preparation of lithium borohydride in ether"
+},
+"On a weight-to-weight basis, aluminium's electrical conductivity is twice that of copper.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Relative Specific Conductivity",
+"min": 0,
+"max": 16
+},
+"bars": [
+{
+"x": 1,
+"y": 6.7,
+"label": "Cu"
+},
+{
+"x": 2,
+"y": 14.0,
+"label": "Al"
+}
+],
+"caption": "Specific electrical conductivity: Al vs Cu"
+},
+"The radioactive isotope 14C has a half-life of 5770 years.": {
+"family": "graph",
+"x": {
+"label": "t (years)",
+"min": 0,
+"max": 20000
+},
+"y": {
+"label": "Remaining 14C (%)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*0.5**(x/5770)",
+"label": "Decay"
+}
+],
+"points": [
+{
+"x": 5770,
+"y": 50,
+"label": "t1/2"
+}
+],
+"caption": "Radioactive decay of carbon-14"
+},
+"LiBH4 and NaBH4 are widely employed as reducing agents in organic chemical synthesis.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"[Na+].[BH4-]"
+],
+"products": [
+"CCO"
+],
+"caption": "Reduction of acetaldehyde by NaBH4"
+},
+"Borohydrides are useful starting materials for the preparation of various other metal borohydrides.": {
+"family": "scheme",
+"reactants": [
+"Cl[Al](Cl)Cl",
+"[Li+].[BH4-]"
+],
+"products": [
+"[Al+3].[BH4-].[BH4-].[BH4-]"
+],
+"caption": "Synthesis of aluminium borohydride"
+},
+"The most stable isotope of nihonium has a half-life of only 20 seconds.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Remaining 290Nh (%)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*0.5**(x/20)",
+"label": "Decay"
+}
+],
+"points": [
+{
+"x": 20,
+"y": 50,
+"label": "t1/2"
+}
+],
+"caption": "Radioactive decay of nihonium-290"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 19,
+"code_ok": 15,
+"judged_ok": 8,
+"ideas": 50,
+"template_coverage_after": 0.16
+},
+"why": {},
+"figplan": {
+"Silica dissolves in hot concentrated sodium hydroxide to form soluble sodium silicate and water.": "scheme",
+"Reaction of silicon dioxide with hydrofluoric acid produces silicon tetrafluoride gas and water.": "scheme",
+"The combustion of methane in excess oxygen yields carbon dioxide, water vapor, and heat.": "scheme",
+"In the laboratory, carbon dioxide is prepared by reacting calcium carbonate with dilute hydrochloric acid.": "apparatus",
+"Silica reacts with aqueous NaOH to form sodium silicate (Na2SiO3), demonstrating its acidic character.": "scheme",
+"Hydrofluoric acid (HF) is one of the few reagents that reacts with silica (SiO2).": "concept",
+"The chemical equation for silica etching by HF is SiO2 + 4HF → SiF4 + 2H2O.": "photo:etched glass",
+"Heating methyl chloride with silicon and a catalyst produces various methylchlorosilanes like Me2SiCl2.": "concept",
+"Graphite features a layered structure where carbon atoms form planar hexagonal rings via sp2 hybridization.": "photo:graphite structure",
+"Delocalized electrons within the molecular orbitals of C60 provide the molecule with aromatic character.": "concept",
+"Carbon black is used as a pigment in black ink and as filler in tyres.": "photo:automobile tyre",
+"The mass of diamond is measured in carats, defined as 1 carat = 200 mg.": "photo:diamond",
+"Borax is a white crystalline solid represented by the common formula Na2B4O7·10H2O.": "photo:borax crystals",
+"The actual structural formula of borax is Na2[B4O5(OH)4]·8H2O, containing tetranuclear units.": "skeletal",
+"Due to hydrolysis, borax dissolves in water to produce an alkaline solution.": "photo:litmus paper",
+"Hydrolysis of borax: Na2B4O7 + 7H2O → 2NaOH + 4H3BO3.": "concept",
+"Orthoboric acid (H3BO3) is a white crystalline solid that feels soapy to the touch.": "photo:boric acid",
+"Boric acid acts as a Lewis acid by accepting OH- from water: B(OH)3 + 2H2O → [B(OH)4]- + H3O+.": "scheme",
+"Heating orthoboric acid above 370 K leads to the formation of metaboric acid, HBO2.": "concept",
+"On further heating, metaboric acid decomposes to form boric oxide, B2O3.": "concept",
+"Diborane (B2H6) is prepared by the reaction of BF3 with LiAlH4 in diethyl ether.": "concept",
+"Laboratory preparation of diborane involves the oxidation of sodium borohydride with elemental iodine.": "concept",
+"Industrially, diborane is produced by reacting boron trifluoride with sodium hydride at 450 K.": "concept",
+"Diborane reacts with Lewis bases like trimethylamine (NMe3) to form adducts such as BH3·NMe3.": "concept",
+"Heating the adduct formed from ammonia and diborane results in the synthesis of borazine.": "concept",
+"Borazine (B3N3H6) is known as 'inorganic benzene' due to its structural similarity to benzene.": "skeletal",
+"Lithium and sodium borohydrides are prepared by reacting metal hydrides with diborane in ether.": "scheme",
+"Orthoboric acid is commonly used in medicine as a mild antiseptic.": "photo:antiseptic liquid",
+"Aluminium is a bright silvery-white metal with high tensile strength and electrical conductivity.": "photo:aluminium metal",
+"On a weight-to-weight basis, aluminium's electrical conductivity is twice that of copper.": "graph",
+"Aluminium forms industrially significant alloys with elements like Cu, Mn, Mg, Si, and Zn.": "photo:alloy wheel",
+"Aluminium chloride (AlCl3) dimerizes to Al2Cl6 via chlorine atoms forming coordinate covalent bridges.": "skeletal",
+"Carbon is the seventeenth most abundant element by mass in the Earth's crust.": "concept",
+"Naturally occurring carbon contains two stable isotopes, namely 12C and 13C.": "concept",
+"In addition to stable isotopes, carbon has a third, less abundant isotope: 14C.": "concept",
+"The 14C isotope of carbon is radioactive and undergoes beta decay.": "concept",
+"The radioactive isotope 14C has a half-life of 5770 years.": "graph",
+"Radiocarbon dating relies on the 14C isotope to determine the age of organic materials.": "photo:fossil bone",
+"Silicon is the second most abundant element, constituting 27.7% of the Earth's crust.": "ptrend",
+"LiBH4 and NaBH4 are widely employed as reducing agents in organic chemical synthesis.": "scheme",
+"Borohydrides are useful starting materials for the preparation of various other metal borohydrides.": "scheme",
+"Aluminium is the most abundant metal in the Earth's crust.": "concept",
+"Important aluminium minerals include Bauxite (Al2O3·2H2O) and Cryolite (Na3AlF6).": "photo:bauxite ore",
+"In India, aluminium-containing mica is found in MP, Karnataka, Orissa, and Jammu.": "photo:mica sheet",
+"Nihonium is a synthetic element with the symbol Nh and atomic number 113.": "concept",
+"Nihonium has an approximate atomic mass of 286 g mol-1.": "concept",
+"Electronic configuration of Nihonium (Nh): [Rn] 5f14 6d10 7s2 7p1.": "concept",
+"The most stable isotope of nihonium has a half-life of only 20 seconds.": "graph",
+"Nihonium is a radioactive element that must be prepared synthetically in the laboratory.": "concept",
+"For Group 13 elements, the successive ionization enthalpies follow the order ΔiH1 < ΔiH2 < ΔiH3.": "concept",
+"Boron is an extremely hard, black solid existing in multiple allotropic forms.": "photo:boron powder",
+"The strong crystalline lattice of boron results in an unusually high melting point.": "concept",
+"Gallium is unique among metals for having an unusually low melting point of 303 K.": "photo:melting gallium",
+"Gallium's high boiling point (2676 K) allows its use in high-temperature quartz thermometers.": "photo:thermometer",
+"The density of Group 13 elements increases steadily from boron down to thallium.": "concept",
+"The inert pair effect prevents ns2 electrons from participating in bonding in heavier elements.": "concept",
+"The relative stability of the +1 oxidation state increases in the order: Al < Ga < In < Tl.": "concept",
+"In thallium, the +1 oxidation state is the predominant and most stable state.": "concept",
+"Thallium in the +3 oxidation state acts as a strong oxidizing agent.": "concept",
+"Group 13 compounds in the +1 oxidation state are typically more ionic than the +3 state.": "concept"
+}
+}

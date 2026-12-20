@@ -172,10 +172,11 @@ def fact_check(ch: str, since: datetime, cap: float = 0.05, apply: bool = False,
         check(name, bucket, cap)
         run = Run(name, cap, bucket=bucket)
         txt = "\n".join(f"{i}) A: {by[c]['title']}: {by[c]['gist']}\n   B: {by[o]['title']}: {by[o]['gist']}" for i, (c, o, s, sh) in enumerate(cand))
-        r = str(run.ai("text", "gemini", "gemini-3-flash-preview", "Reply with JSON only.",
+        r = str(run.ai("text", "gemini", "gemini-3-flash-preview", "Reply with compact JSON only.",  # iteration 104: new cache key after a truncated reply
                            "Pairs of revision cards from one chapter. For each pair, answer y if card A teaches the SAME idea/fact as card B "
                            "(a restatement a student would see as a repeat), n if A adds a distinct fact.\n" + txt +
-                           '\nReply {"s": "0:y 1:n ..."} for every index.', est=0.004 + 0.0004 * len(cand), params={"max_tokens": 6000}))
+                           '\nReply {"s": "0:y 1:n ..."} for every index.', est=0.004 + 0.0004 * len(cand),
+                           params={"max_tokens": 16000, "extra_body": {"thinking_config": {"thinking_level": "low"}}}))  # iteration 104: 6000 truncated (canary)
         got = dict(re.findall(r"(\d+):([yn])", r))
         for i, (c, o, s, sh) in enumerate(cand):
             if got.get(str(i)) == "y":

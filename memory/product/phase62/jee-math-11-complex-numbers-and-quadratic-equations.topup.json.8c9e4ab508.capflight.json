@@ -1,0 +1,39 @@
+{
+"specs": {
+"The modulus of 3 + i is calculated as |z| = √(3² + 1²) = √10.": {
+"family": "argand",
+"a": 3,
+"b": 1,
+"conjugate": false,
+"caption": "Modulus of z = 3 + i"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 1,
+"ideas": 8,
+"template_coverage_after": 0.125
+},
+"why": {
+"Complex numbers correspond to ordered pairs (x, y) represented geometrically in the XY-plane (Fig 4.1).": "Title says (4, 2) but diagram shows z = 4 + 2i."
+},
+"figplan": {
+"Fig 4.1 represents complex numbers like 2+4i and -2+3i as unique points A and B.": "concept",
+"Modulus |z| = √(x²+y²) is the geometric distance between point P(x, y) and origin O(0, 0).": "argand",
+"The modulus of 3 + i is calculated as |z| = √(3² + 1²) = √10.": "argand",
+"The modulus of 2 - 5i is calculated as |z| = √(2² + (-5)²) = √29.": "argand",
+"The conjugate of a sum or difference equals the sum or difference of the conjugates: z̄₁±z̄₂.": "concept",
+"The conjugate of a quotient equals the quotient of the conjugates: (z₁/z₂) = z̄₁/z̄₂ (z₂≠0).": "concept",
+"Simplifying (5 + √2i) / (1 - √2i) by multiplying by the conjugate yields 1 + 2√2i.": "concept",
+"Complex numbers correspond to ordered pairs (x, y) represented geometrically in the XY-plane (Fig 4.1).": "concept",
+"The negative power i⁻⁴ evaluates to 1, and (z₁ + z₂)² equals z₁² + 2z₁z₂ + z₂².": "concept",
+"The identity for the square of a difference is (z₁ - z₂)² = z₁² - 2z₁z₂ + z₂².": "concept",
+"The binomial expansion for cubes is (z₁ + z₂)³ = z₁³ + 3z₁²z₂ + 3z₁z₂² + z₂³.": "concept",
+"The identity for the cube of a difference is (z₁ - z₂)³ = z₁³ - 3z₁²z₂ + 3z₁z₂² - z₂³.": "concept",
+"The difference of squares identity z₁² - z₂² = (z₁ + z₂)(z₁ - z₂) holds for all complex numbers.": "concept",
+"Equating real parts in 4x + i(3x - y) = 3 - 6i gives 4x = 3, so x = 3/4.": "concept",
+"Equating imaginary parts in 4x + i(3x - y) = 3 - 6i gives 3x - y = -6, so y = 33/4.": "concept"
+}
+}

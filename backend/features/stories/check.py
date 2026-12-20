@@ -60,7 +60,7 @@ def check(d: dict, render=None) -> dict:
             continue
         ch = s["chapter"]
         out.append({"n": n, **{k: s[k] for k in ("id", "kind", "title", "text")}, "chapter": ch, "chapter_id": chs[ch.lower()],
-                    **{k: s[k] for k in ("latex", "note", "source") if s.get(k)}})
+                    **{k: s[k] for k in ("latex", "note", "source", "card_id", "card_chapter", "asked_in", "beyond_ncert") if s.get(k)}})
     if render:
         latex = [s["latex"] for s in out if s.get("latex")]
         errs = dict(zip(latex, render(latex)))
@@ -79,7 +79,7 @@ def _slide_problems(s, chs: dict, cls: int, subject: str, seen_id: set, seen_tex
     if not isinstance(s, dict):
         return ["not an object"]
     bad = []
-    extra = set(s) - {"id", "kind", "title", "latex", "text", "note", "chapter", "source"}
+    extra = set(s) - {"id", "kind", "title", "latex", "text", "note", "chapter", "source", "card_id", "card_chapter", "asked_in", "beyond_ncert"}  # Phase 66: the Wit Card behind a slide
     if extra:
         bad.append(f"unknown fields {sorted(extra)}")
     if not SLUG.match(str(s.get("id", ""))):
