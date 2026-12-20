@@ -1,0 +1,320 @@
+{
+"specs": {
+"The 2pz orbital combines with another 2pz but not with 2px or 2py due to symmetry.": {
+"family": "mooverlap",
+"caption": "Symmetry-allowed 2pz-2pz orbital overlap"
+},
+"The H₂O molecule acquires a V-shape or angular geometry due to hybridisation effects.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "O",
+"X": "H",
+"formula": "H₂O",
+"caption": "V-shaped geometry of H₂O due to lp-lp repulsion"
+},
+"In ethyne, both carbon atoms retain two unhybridised orbitals, 2py and 2pz.": {
+"family": "sigmapi",
+"molecule": "C2H2",
+"caption": "Sigma framework and unhybridised pi lobes in ethyne"
+},
+"Square pyramidal molecules utilize sp³d² hybridisation involving one s, three p, and two d orbitals.": {
+"family": "hybrid",
+"kind": "sp3d2",
+"caption": "sp³d² hybridisation in square pyramidal geometry"
+},
+"BrF₅ is a standard example of a molecule with square pyramidal molecular geometry.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 1,
+"A": "Br",
+"X": "F",
+"formula": "BrF₅",
+"caption": "Square pyramidal molecular geometry of BrF₅"
+},
+"The central sulfur atom in SF₆ has a ground state outer configuration of 3s² 3p⁴.": {
+"family": "boxes",
+"Z": 16,
+"caption": "Ground state orbital box diagram of Sulfur (3s² 3p⁴)"
+},
+"The H₂ molecule forms specifically by the overlap of 1s-orbitals from two hydrogen atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "1s-1s orbital overlap forming the H₂ molecule"
+},
+"s-p overlap involves a half-filled s-orbital and a half-filled p-orbital from different atoms.": {
+"family": "overlap",
+"kind": "s-p",
+"caption": "Overlap between a half-filled s and p orbital"
+},
+"p–p overlapping occurs when half-filled p-orbitals of two approaching atoms merge.": {
+"family": "overlap",
+"kind": "p-p",
+"caption": "p-p orbital overlap along the internuclear axis"
+},
+"The VSEPR model is applicable to any resonance structure that represents a given molecule.": {
+"family": "lewis",
+"molecule": "CO2",
+"caption": "Lewis structure of CO₂ representing resonance stability"
+},
+"AB₃ molecules with no lone pairs on the central atom adopt trigonal planar geometry.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 0,
+"A": "A",
+"X": "B",
+"formula": "AB₃",
+"caption": "Trigonal planar geometry for AB₃ molecules"
+},
+"Common examples for AB₃, AB₄, and AB₅ geometries are BF₃, CH₄, and PCl₅.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal geometry of PCl₅ (AB₅)"
+},
+"CH₄ is a tetrahedral molecule with a net dipole moment of zero.": {
+"family": "dipole",
+"molecule": "CH4",
+"caption": "Net zero dipole moment in tetrahedral CH₄"
+},
+"The average covalent bond length for O–H bonds is 96 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 200
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -600,
+"max": 200
+},
+"curves": [
+{
+"fn": "0.1*(x-96)**2 - 463",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 96,
+"y": -463,
+"label": "O-H bond"
+}
+],
+"caption": "Potential energy curve for O-H bond at 96 pm"
+},
+"The bond length of the hydrogen molecule (H–H) is 74 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 150
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -600,
+"max": 200
+},
+"curves": [
+{
+"fn": "0.1*(x-74)**2 - 436",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 74,
+"y": -436,
+"label": "H-H bond"
+}
+],
+"caption": "Potential energy curve for H-H bond at 74 pm"
+},
+"The bond length of the fluorine molecule (F–F) is 144 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -300,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.1*(x-144)**2 - 158",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 144,
+"y": -158,
+"label": "F-F bond"
+}
+],
+"caption": "Potential energy curve for F-F bond at 144 pm"
+},
+"The bond length of the chlorine molecule (Cl–Cl) is 199 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 400
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -400,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.1*(x-199)**2 - 242",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 199,
+"y": -242,
+"label": "Cl-Cl bond"
+}
+],
+"caption": "Potential energy curve for Cl-Cl bond at 199 pm"
+},
+"The bond length of the bromine molecule (Br–Br) is 228 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -300,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.1*(x-228)**2 - 193",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 228,
+"y": -193,
+"label": "Br-Br bond"
+}
+],
+"caption": "Potential energy curve for Br-Br bond at 228 pm"
+},
+"The bond length of the iodine molecule (I–I) is 267 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 600
+},
+"y": {
+"label": "U (kJ/mol)",
+"min": -300,
+"max": 100
+},
+"curves": [
+{
+"fn": "0.1*(x-267)**2 - 151",
+"label": "U(r)"
+}
+],
+"points": [
+{
+"x": 267,
+"y": -151,
+"label": "I-I bond"
+}
+],
+"caption": "Potential energy curve for I-I bond at 267 pm"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 25,
+"code_ok": 23,
+"judged_ok": 19,
+"ideas": 35,
+"template_coverage_after": 0.543
+},
+"why": {
+"In ethene, the H–C–C bond angle is experimentally determined to be 121°.": "Diagram is completely blank, missing ethene structure.",
+"Square planar geometry is observed in complex ions such as [Ni(CN)₄]²⁻ and [Pt(Cl)₄]²⁻.": "Square planar [Ni(CN)4]2- incorrectly shows 2 lone pairs."
+},
+"figplan": {
+"The electronic configuration of the helium molecule (He₂) is (σ1s)² (σ*1s)².": "mo",
+"The Be₂ molecule electronic configuration is σ1s² σ*1s² σ2s² σ*2s².": "mo",
+"The ground state electronic configuration of a carbon atom is 1s² 2s² 2p².": "boxes",
+"The ground state electronic configuration of an oxygen atom is 1s² 2s² 2p⁴.": "boxes",
+"The 2pz orbital combines with another 2pz but not with 2px or 2py due to symmetry.": "mooverlap",
+"Contour plots illustrate the electron probability distribution for σ and π molecular orbitals.": "photo:MO contour plots",
+"The H₂O molecule acquires a V-shape or angular geometry due to hybridisation effects.": "vsepr",
+"In ethene, the H–C–C bond angle is experimentally determined to be 121°.": "concept",
+"In ethyne, both carbon atoms retain two unhybridised orbitals, 2py and 2pz.": "sigmapi",
+"Ethyne's sigma bonds form via axial overlap of carbon hybrid orbitals with hydrogen 1s orbitals.": "sigmapi",
+"For third-period elements, 3d orbital energy is comparable to 4s and 4p orbital energies.": "concept",
+"Square planar geometry is observed in complex ions such as [Ni(CN)₄]²⁻ and [Pt(Cl)₄]²⁻.": "concept",
+"Square pyramidal molecules utilize sp³d² hybridisation involving one s, three p, and two d orbitals.": "hybrid",
+"BrF₅ is a standard example of a molecule with square pyramidal molecular geometry.": "vsepr",
+"The central sulfur atom in SF₆ has a ground state outer configuration of 3s² 3p⁴.": "boxes",
+"Heitler and London introduced the Valence Bond Theory in 1927.": "photo:Heitler and London",
+"Linus Pauling and colleagues further developed the quantum mechanical principles of Valence Bond Theory.": "photo:Linus Pauling",
+"H₂ formation involves attractive forces (nucleus-electron) and repulsive forces (nucleus-nucleus, electron-electron).": "concept",
+"The H₂ molecule forms specifically by the overlap of 1s-orbitals from two hydrogen atoms.": "overlap",
+"The ground state electronic configuration of carbon is represented as [He] 2s² 2p².": "boxes",
+"In its excited state, carbon's electronic configuration is [He] 2s¹ 2px¹ 2py¹ 2pz¹.": "concept",
+"The 2s orbital of a carbon atom is spherically symmetrical around the nucleus.": "photo:s orbital sphere",
+"Simple atomic orbital overlap without hybridisation predicts HNH and HOH angles of 90°.": "concept",
+"s-p overlap involves a half-filled s-orbital and a half-filled p-orbital from different atoms.": "overlap",
+"p–p overlapping occurs when half-filled p-orbitals of two approaching atoms merge.": "overlap",
+"Sidgwick and Powell (1940) proposed molecular shapes depend on repulsive interactions of valence electron pairs.": "photo:Sidgwick and Powell",
+"The VSEPR model is applicable to any resonance structure that represents a given molecule.": "lewis",
+"AB₃ molecules with no lone pairs on the central atom adopt trigonal planar geometry.": "vsepr",
+"Common examples for AB₃, AB₄, and AB₅ geometries are BF₃, CH₄, and PCl₅.": "vsepr",
+"VSEPR theory accurately predicts the geometry of many p-block element compounds.": "concept",
+"The theoretical basis for electron pair repulsion effects on molecular shapes remains a subject of doubt.": "concept",
+"HF has a dipole moment of 1.78 D and a linear molecular geometry.": "concept",
+"HCl exhibits a dipole moment of 1.07 D and a linear molecular geometry.": "dipole",
+"HBr possesses a dipole moment of 0.79 D and a linear molecular geometry.": "dipole",
+"HI has a lower dipole moment of 0.38 D and a linear molecular geometry.": "dipole",
+"H₂ has a dipole moment of zero and a linear molecular geometry.": "dipole",
+"H₂S has a dipole moment of 0.95 D and a bent molecular geometry.": "dipole",
+"CO₂ has a dipole moment of zero due to its linear molecular geometry.": "dipole",
+"NF₃ has a dipole moment of 0.23 D and trigonal-pyramidal molecular geometry.": "dipole",
+"BF₃ has a dipole moment of zero and a trigonal-planar molecular geometry.": "dipole",
+"CH₄ is a tetrahedral molecule with a net dipole moment of zero.": "dipole",
+"CHCl₃ has a dipole moment of 1.04 D and a tetrahedral molecular geometry.": "dipole",
+"CCl₄ is a tetrahedral molecule with a net dipole moment of zero.": "dipole",
+"AB₂E molecules are bent because lp-bp repulsion exceeds bp-bp repulsion.": "concept",
+"In AB₂E molecules like ozone, the bond angle is reduced from 120° to 119.5°.": "concept",
+"The average covalent bond length for O–H bonds is 96 pm.": "graph",
+"The average covalent bond length for C–H bonds is 107 pm.": "graph",
+"The average covalent bond length for N–O single bonds is 136 pm.": "graph",
+"The average covalent bond length for C–O single bonds is 143 pm.": "graph",
+"The average covalent bond length for C–N single bonds is 143 pm.": "graph",
+"The average covalent bond length for N=O double bonds is 122 pm.": "graph",
+"The average covalent bond length for C=C double bonds is 133 pm.": "graph",
+"The average covalent bond length for C=N double bonds is 128 pm.": "graph",
+"The average covalent bond length for C≡N triple bonds is 116 pm.": "graph",
+"The average covalent bond length for C≡C triple bonds is 120 pm.": "graph",
+"The bond length of the hydrogen molecule (H–H) is 74 pm.": "graph",
+"The bond length of the fluorine molecule (F–F) is 144 pm.": "graph",
+"The bond length of the chlorine molecule (Cl–Cl) is 199 pm.": "graph",
+"The bond length of the bromine molecule (Br–Br) is 228 pm.": "graph",
+"The bond length of the iodine molecule (I–I) is 267 pm.": "graph"
+}
+}

@@ -1,0 +1,397 @@
+{
+"specs": {
+"A 2p_z orbital can combine with another 2p_z but not with 2p_x or 2p_y.": {
+"family": "mooverlap",
+"caption": "Bonding and antibonding 2pz combinations"
+},
+"The H₂ molecule is formed by the overlap of 1s-orbitals of two hydrogen atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Overlap of 1s orbitals in H2 molecule"
+},
+"Typical examples for AB₃, AB₄, and AB₅ types are BF₃, CH₄, and PCl₅ respectively.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal geometry of PCl5"
+},
+"The average covalent bond length of a C–H bond is 107 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 50,
+"max": 200
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -500,
+"max": 100
+},
+"curves": [
+{
+"fn": "413*((107/x)**12 - 2*(107/x)**6)",
+"label": "C-H"
+}
+],
+"points": [
+{
+"x": 107,
+"y": -413,
+"label": "107 pm"
+}
+],
+"caption": "Potential energy vs distance for C-H bond"
+},
+"The average covalent bond length of a C≡N triple bond is 116 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 50,
+"max": 250
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -1000,
+"max": 100
+},
+"curves": [
+{
+"fn": "891*((116/x)**12 - 2*(116/x)**6)",
+"label": "C≡N"
+}
+],
+"points": [
+{
+"x": 116,
+"y": -891,
+"label": "116 pm"
+}
+],
+"caption": "Potential energy vs distance for C-N triple bond"
+},
+"The bond length of the H₂ (H–H) molecule is 74 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 30,
+"max": 150
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -500,
+"max": 100
+},
+"curves": [
+{
+"fn": "436*((74/x)**12 - 2*(74/x)**6)",
+"label": "H-H"
+}
+],
+"points": [
+{
+"x": 74,
+"y": -436,
+"label": "74 pm"
+}
+],
+"caption": "Potential energy curve for H2 molecule"
+},
+"The bond length of the HCl (H–Cl) molecule is 127 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 60,
+"max": 250
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -500,
+"max": 100
+},
+"curves": [
+{
+"fn": "431*((127/x)**12 - 2*(127/x)**6)",
+"label": "H-Cl"
+}
+],
+"points": [
+{
+"x": 127,
+"y": -431,
+"label": "127 pm"
+}
+],
+"caption": "Potential energy curve for HCl molecule"
+},
+"The bond length of the HBr (H–Br) molecule is 141 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 70,
+"max": 300
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -450,
+"max": 100
+},
+"curves": [
+{
+"fn": "366*((141/x)**12 - 2*(141/x)**6)",
+"label": "H-Br"
+}
+],
+"points": [
+{
+"x": 141,
+"y": -366,
+"label": "141 pm"
+}
+],
+"caption": "Potential energy curve for HBr molecule"
+},
+"The O=O bond enthalpy in an O₂ molecule is 498 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 60,
+"max": 250
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -600,
+"max": 100
+},
+"curves": [
+{
+"fn": "498*((121/x)**12 - 2*(121/x)**6)",
+"label": "O=O"
+}
+],
+"points": [
+{
+"x": 121,
+"y": -498,
+"label": "498 kJ/mol"
+}
+],
+"caption": "Potential energy curve for O2 molecule"
+},
+"In H₂O, the first O–H bond enthalpy (∆aH₁) is 502 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 50,
+"max": 200
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -600,
+"max": 100
+},
+"curves": [
+{
+"fn": "502*((96/x)**12 - 2*(96/x)**6)",
+"label": "O-H"
+}
+],
+"points": [
+{
+"x": 96,
+"y": -502,
+"label": "ΔH1 = 502"
+}
+],
+"caption": "Energy to break first O-H bond in H2O"
+},
+"In H₂O, the second O–H bond enthalpy (∆aH₂) is 427 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 50,
+"max": 200
+},
+"y": {
+"label": "E (kJ/mol)",
+"min": -500,
+"max": 100
+},
+"curves": [
+{
+"fn": "427*((96/x)**12 - 2*(96/x)**6)",
+"label": "O-H"
+}
+],
+"points": [
+{
+"x": 96,
+"y": -427,
+"label": "ΔH2 = 427"
+}
+],
+"caption": "Energy to break second O-H bond in H2O"
+},
+"Dipole moment is represented in chemistry by a crossed arrow (⥢) on Lewis structures.": {
+"family": "dipole",
+"molecule": "HCl",
+"caption": "Dipole moment representation in HCl"
+},
+"The crossed arrow for dipole moment points from the positive center to the negative center.": {
+"family": "dipole",
+"molecule": "HCl",
+"caption": "Dipole moment direction in HCl"
+},
+"The chemical crossed arrow direction is opposite to the conventional physics dipole vector direction.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "μ",
+"components": false
+},
+{
+"deg": 180,
+"mag": 10,
+"label": "μ",
+"components": false
+}
+],
+"resultant": null,
+"caption": "Physics vs Chemistry dipole vector directions"
+},
+"The net dipole moment of H₂O is 6.17 × 10⁻³⁰ C m (1.85 D).": {
+"family": "dipole",
+"molecule": "H2O",
+"caption": "Net dipole moment of water molecule"
+},
+"NH₃ has a higher dipole moment than NF₃ despite Fluorine being more electronegative.": {
+"family": "dipole",
+"molecule": "NH3",
+"caption": "Dipole moment of ammonia (NH3)"
+},
+"In NH₃, the lone pair's orbital dipole reinforces the resultant N–H bond moments.": {
+"family": "dipole",
+"molecule": "NH3",
+"caption": "Reinforcement of bond dipoles in NH3"
+},
+"Electron gain enthalpy for Cl(g) + e⁻ → Cl⁻(g) is –348.7 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Species",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔH_eg (kJ/mol)",
+"min": -400,
+"max": 0
+},
+"bars": [
+{
+"x": 1,
+"y": -348.7,
+"label": "Cl"
+}
+],
+"caption": "Electron gain enthalpy of Chlorine"
+},
+"The sum of ionization and electron gain enthalpies for NaCl formation is 147.1 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Process",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Sum ΔH (kJ/mol)",
+"min": 0,
+"max": 200
+},
+"bars": [
+{
+"x": 1,
+"y": 147.1,
+"label": "NaCl"
+}
+],
+"caption": "Net enthalpy change for NaCl formation"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 23,
+"code_ok": 20,
+"judged_ok": 19,
+"ideas": 34,
+"template_coverage_after": 0.559
+},
+"why": {
+"CO₂ bond length (115 pm) lies between values for C=O (121 pm) and C≡O (110 pm).": "X-axis labels have duplicate C=O instead of C≡O, CO₂, C=O."
+},
+"figplan": {
+"The electronic configuration of the He₂ molecule is (σ1s)² (σ*1s)².": "mo",
+"The Be₂ molecule electronic configuration is (σ1s)² (σ*1s)² (σ2s)² (σ*2s)².": "mo",
+"The ground state electronic configuration of an oxygen atom is 1s² 2s² 2p⁴.": "boxes",
+"A 2p_z orbital can combine with another 2p_z but not with 2p_x or 2p_y.": "mooverlap",
+"Examples of square planar molecules or ions are [Ni(CN)₄]²⁻ and [Pt(Cl)₄]²⁻.": "concept",
+"H₂ formation involves attractive forces (nucleus-electron) and repulsive forces (nucleus-nucleus, electron-electron).": "concept",
+"The H₂ molecule is formed by the overlap of 1s-orbitals of two hydrogen atoms.": "overlap",
+"The VSEPR model is applicable to any resonance structure that can represent a molecule.": "concept",
+"Typical examples for AB₃, AB₄, and AB₅ types are BF₃, CH₄, and PCl₅ respectively.": "vsepr",
+"HF has a dipole moment of 1.78 D and a linear geometry.": "concept",
+"HCl has a dipole moment of 1.07 D and a linear geometry.": "dipole",
+"HBr has a dipole moment of 0.79 D and a linear geometry.": "dipole",
+"HI has a dipole moment of 0.38 D and a linear geometry.": "dipole",
+"H₂ has a dipole moment of 0 D and a linear geometry.": "dipole",
+"H₂S has a dipole moment of 0.95 D and a bent geometry.": "vsepr",
+"CO₂ has a net dipole moment of 0 D and a linear geometry.": "dipole",
+"NF₃ has a dipole moment of 0.23 D and trigonal-pyramidal geometry.": "vsepr",
+"CH₄ has a net dipole moment of 0 D and a tetrahedral geometry.": "dipole",
+"CHCl₃ has a dipole moment of 1.04 D and a tetrahedral geometry.": "vsepr",
+"CCl₄ has a net dipole moment of 0 D and a tetrahedral geometry.": "dipole",
+"In AB₂E molecules, the bond angle is reduced from 120° to 119.5°.": "concept",
+"The average covalent bond length of a C–H bond is 107 pm.": "graph",
+"The average covalent bond length of an N–O bond is 136 pm.": "graph",
+"The average covalent bond length of a C–O single bond is 143 pm.": "graph",
+"The average covalent bond length of a C–N single bond is 143 pm.": "graph",
+"The average covalent bond length of an N=O double bond is 122 pm.": "graph",
+"The average covalent bond length of a C=C double bond is 133 pm.": "graph",
+"The average covalent bond length of a C=N double bond is 128 pm.": "graph",
+"The average covalent bond length of a C≡N triple bond is 116 pm.": "graph",
+"The average covalent bond length of a C≡C triple bond is 120 pm.": "graph",
+"The bond length of the H₂ (H–H) molecule is 74 pm.": "graph",
+"The bond length of the N₂ (N≡N) molecule is 109 pm.": "graph",
+"The bond length of the HF (H–F) molecule is 92 pm.": "graph",
+"The bond length of the HCl (H–Cl) molecule is 127 pm.": "graph",
+"The bond length of the HBr (H–Br) molecule is 141 pm.": "graph",
+"The bond length of the HI (H–I) molecule is 160 pm.": "graph",
+"The O=O bond enthalpy in an O₂ molecule is 498 kJ mol⁻¹.": "graph",
+"In H₂O, the first O–H bond enthalpy (∆aH₁) is 502 kJ mol⁻¹.": "graph",
+"In H₂O, the second O–H bond enthalpy (∆aH₂) is 427 kJ mol⁻¹.": "graph",
+"Resonance structures are represented using a double-headed arrow (↔).": "concept",
+"The experimentally determined carbon to oxygen bond length in CO₂ is 115 pm.": "concept",
+"The length of a normal carbon to oxygen triple bond (C≡O) is 110 pm.": "concept",
+"CO₂ bond length (115 pm) lies between values for C=O (121 pm) and C≡O (110 pm).": "concept",
+"Resonance forms do not exist in equilibrium like keto and enol tautomers.": "concept",
+"The conversion factor for Debye is 1 D = 3.33564 × 10⁻³⁰ C m.": "concept",
+"Dipole moment is represented in chemistry by a crossed arrow (⥢) on Lewis structures.": "dipole",
+"The crossed arrow for dipole moment points from the positive center to the negative center.": "dipole",
+"The chemical crossed arrow direction is opposite to the conventional physics dipole vector direction.": "vectors",
+"The net dipole moment of H₂O is 6.17 × 10⁻³⁰ C m (1.85 D).": "dipole",
+"The net dipole moment of NH₃ is 4.90 × 10⁻³⁰ C m.": "dipole",
+"The net dipole moment of NF₃ is 0.8 × 10⁻³⁰ C m.": "dipole",
+"NH₃ has a higher dipole moment than NF₃ despite Fluorine being more electronegative.": "dipole",
+"In NH₃, the lone pair's orbital dipole reinforces the resultant N–H bond moments.": "dipole",
+"In NF₃, the lone pair's orbital dipole opposes the resultant N–F bond moments.": "dipole",
+"Peter Debye won the 1936 Nobel Prize for work on X-ray diffraction and dipole moments.": "photo:Peter Debye",
+"Cations with (n-1)dⁿ ns⁰ configurations are more polarising than those with ns² np⁶ configurations.": "concept",
+"Electron affinity is the negative of the energy change accompanying electron gain.": "concept",
+"The ammonium ion (NH₄⁺) is a cation composed of two non-metallic elements.": "concept",
+"Electron gain enthalpy for Cl(g) + e⁻ → Cl⁻(g) is –348.7 kJ mol⁻¹.": "graph",
+"The sum of ionization and electron gain enthalpies for NaCl formation is 147.1 kJ mol⁻¹.": "graph"
+}
+}

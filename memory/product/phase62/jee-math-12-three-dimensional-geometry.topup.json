@@ -1,0 +1,381 @@
+{
+ "plan": {
+  "s04": [
+   "Fig 11.6 shows the shortest distance PQ between two skew lines l1 and l2",
+   "In Example 9, the shortest distance between lines with b1=(i-j+k) and b2=(3i-5j+2k) is 10/√59",
+   "The shortest distance vector PQ is defined as d multiplied by n-hat"
+  ],
+  "s03": [
+   "Two lines are perpendicular (θ = 90°) if a1a2 + b1b2 + c1c2 = 0",
+   "Example 8 lines: (x+3)/3 = (y-1)/5 = (z+3)/4 and (x+1)/1 = (y-4)/1 = (z-5)/2",
+   "Example 8 result: The required angle is cos⁻¹(8√3 / 15)"
+  ],
+  "s01": [
+   "Vector algebra is used in three dimensional geometry to make the study simple and elegant",
+   "Direction ratios are also called direction numbers by some authors",
+   "If l, m, n are d.c.'s and a, b, c are d.r.'s, then a=λl, b=λm, c=λn",
+   "In Figure 11.2(b), perpendiculars are drawn from P and Q to the XY-plane meeting at R and S"
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s01",
+   "ideas": 4,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Direction Cosines (l, m, n) and Direction Ratios (a, b, c)",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Shortest Distance: Example 9 Step-by-Step",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: gist result 10/√59 contradicts example result 2√14/7 for identical vectors b1 and b2."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 126 words",
+  "core 126 words (90-120)"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 7,
+  "agreed": 6,
+  "disputed": 1,
+  "card_wrong": 1,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Shortest Distance: Example 9 Step-by-Step",
+    "issues": [
+     "numeric: b1xb2 for given b1,b2 is 3i+j-2k, not 3i-j-7k; dot product is 5, not 10; result is 5/√14"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card's cross product, dot product, magnitude and SD value are all wrong; examiner's 5/√14 also miscalculates the dot product.",
+    "changed": [
+     "core",
+     "example",
+     "formula"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: gist result 10/√59 contradicts example result 2√14/7 for identical vectors b1 and b2."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Vector approach to Three Dimensional Geometry",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Distance Between Skew Lines: Vectors a₁, a₂, b₁, b₂",
+   "key": "kit/1871ca7d4a1b60c6.webp",
+   "pass": false,
+   "why": "Diagram shows generic 3D force components, not skew lines and shortest distance vector setup.",
+   "round": 1
+  },
+  {
+   "title": "The Shortest Distance Vector PQ = d n-hat",
+   "key": "kit/283a0365b9d23b01.webp",
+   "pass": false,
+   "why": "Diagram shows position vector and direction cosines instead of the shortest distance vector PQ between skew lines.",
+   "round": 1
+  },
+  {
+   "title": "Two lines are perpendicular (θ = 90°) if a₁a₂+b₁b₂+c₁c₂=0",
+   "key": "kit/6764e4c4e6288ec2.webp",
+   "pass": false,
+   "why": "Diagram shows a single vector and point, not two perpendicular lines with given direction ratios.",
+   "round": 1
+  },
+  {
+   "title": "Direction Ratios from Cartesian Equations",
+   "key": "kit/d44c026c333344f9.webp",
+   "pass": false,
+   "why": "Diagram shows mismatched numbers and points not matching the card's specific example line.",
+   "round": 1
+  },
+  {
+   "title": "Angle Calculation: Example 8 Result cos⁻¹(8√3 / 15)",
+   "key": "kit/2e7d82f324337a04.webp",
+   "pass": false,
+   "why": "Diagram shows vector P(2,3,2) and magnitude, but card requires angle between (3,5,4) and (1,1,2).",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 5,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 5,
+ "import": {
+  "checked": 5,
+  "imported": 5,
+  "added": 5,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-tdg-v3-092",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subtopic_id": "jee-math-12-three-dimensional-geometry-s04",
+   "title": "Distance Between Skew Lines: Vectors a₁, a₂, b₁, b₂",
+   "gist": "Shortest distance is the projection of the segment joining any two points on the lines onto the common perpendicular.",
+   "core": "Skew lines are non-parallel and non-intersecting lines in three-dimensional space that lie in different planes. The shortest distance (SD) between two lines l₁: r = a₁ + λ b₁ and l₂: r = a₂ + μ b₂ is measured along a line segment PQ perpendicular to both b₁ and b₂. This segment PQ represents the projection of the vector joining point a₁ to a₂ onto the unit vector parallel to b₁ × b₂. Since the magnitude is always positive, we use the absolute value. If the resulting distance is zero, the lines intersect at a point.",
+   "formula": "d = \\left| \\frac{(\\vec{b}_1 \\times \\vec{b}_2) \\cdot (\\vec{a}_2 - \\vec{a}_1)}{|\\vec{b}_1 \\times \\vec{b}_2|} \\right|",
+   "example": "Lines r = (i+j) + λ(i-j+k) and r = (2i-j) + μ(i+j-k). Here a₂-a₁ = i-2j. b₁×b₂ = 0i+2j+2k. |b₁×b₂| = √(0²+2²+2²) = √8. Numerator = (0i+2j+2k)⋅(i-2j) = -4. d = |-4|/√8 = 4/(2√2) = √2 units. Check: √2 ≈ 1.414 units.",
+   "shortcut": "SD is the ratio of the volume of the parallelepiped formed by (a₂-a₁), b₁, and b₂ to the area of the base formed by b₁ and b₂.",
+   "insight": "Imagine a line joining one wall's top corner to the opposite bottom corner, and another line across the ceiling; they never meet but aren't parallel.",
+   "trap": "Using dot product b₁ ⋅ b₂ in the denominator instead of the magnitude of the cross product.",
+   "ncert": "NCERT Mathematics XII, 11.5 Shortest Distance between Two Lines",
+   "figure": {
+    "key": "kit/b7a3e6ebd7229fd3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Distance Between Skew Lines: Vectors a₁, a₂, b₁, b₂",
+      "d = | ((b⃗₁ × b⃗₂) · (a⃗₂ - a⃗₁))/(|b⃗₁ × b⃗₂|) |",
+      "the lines intersect at a point"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-tdg-v3-093",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subtopic_id": "jee-math-12-three-dimensional-geometry-s04",
+   "title": "The Shortest Distance Vector PQ = d n-hat",
+   "gist": "The vector PQ along the shortest distance has magnitude d and direction n-hat, where n-hat is the unit common perpendicular.",
+   "core": "The shortest distance between skew lines is not just a scalar; it represents a physical vector PQ. The direction of this vector, denoted by the unit vector n-hat, is unique as it is perpendicular to both directions b₁ and b₂. We find n-hat by normalizing the cross product b₁ × b₂. The vector PQ is then the product of the shortest distance d and this unit vector. This vector formulation is essential when finding the actual coordinates of points P and Q on the lines, rather than just the distance between them. This definition fails only if b₁ and b₂ are collinear (parallel lines).",
+   "formula": "\\vec{PQ} = d \\hat{n} = d \\frac{\\vec{b}_1 \\times \\vec{b}_2}{|\\vec{b}_1 \\times \\vec{b}_2|}",
+   "example": "If SD d = 5 units and b₁×b₂ = 2i+2j+k, then |b₁×b₂| = √9 = 3. The unit vector n-hat = (2/3)i + (2/3)j + (1/3)k. The vector PQ = (10/3)i + (10/3)j + (5/3)k. Check: Magnitude = √(100/9 + 100/9 + 25/9) = √(225/9) = √25 = 5.",
+   "shortcut": "n-hat = ±(b₁ × b₂) / |b₁ × b₂|. The sign is chosen based on the desired direction of the vector PQ.",
+   "insight": "n-hat is like a bridge that connects two non-intersecting roads at the only point where the bridge length is minimum.",
+   "trap": "Forgetting to divide the cross product by its magnitude to get the unit vector n-hat.",
+   "ncert": "NCERT Mathematics XII, 11.5 Shortest Distance between Two Lines",
+   "figure": {
+    "key": "kit/96b45a8df70a6aa0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Shortest Distance Vector PQ = d n-hat",
+      "PQ⃗ = d n̂ = d (b⃗₁ × b⃗₂)/(|b⃗₁ × b⃗₂|)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-tdg-v3-094",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subtopic_id": "jee-math-12-three-dimensional-geometry-s03",
+   "title": "Two lines are perpendicular (θ = 90°) if a₁a₂+b₁b₂+c₁c₂=0",
+   "gist": "Lines are orthogonal if the dot product of their direction vectors vanishes, meaning a₁a₂ + b₁b₂ + c₁c₂ = 0.",
+   "core": "The angle θ between two lines is determined by the directions of their respective vectors. If the direction ratios of the first line are a₁, b₁, c₁ and the second are a₂, b₂, c₂, the cosine of the angle between them is proportional to their dot product. For the lines to be perpendicular, θ = 90°, which implies cos θ = 0. This occurs when the numerator of the cosine formula, a₁a₂ + b₁b₂ + c₁c₂, equals zero. This condition is independent of the lines' positions in space and applies to both intersecting and skew lines that are mutually at right angles. If direction cosines l, m, n are used, the condition is l₁l₂ + m₁m₂ + n₁n₂ = 0.",
+   "formula": "a_1 a_2 + b_1 b_2 + c_1 c_2 = 0",
+   "example": "Line 1 has direction ratios (1, 2, -2) and Line 2 has (2, 1, 2). Check perpendicularity: (1)(2) + (2)(1) + (-2)(2) = 2 + 2 - 4 = 0. Since the sum is zero, the lines are at 90°. Check: cos θ = 0.",
+   "shortcut": "For perpendicularity, the sum of products of corresponding direction ratios must be zero. If parallel, the ratios are proportional.",
+   "insight": "Perpendicularity in 3D is just the extension of the 2D dot product condition; the directions must be 'uncorrelated' in all three spatial dimensions.",
+   "trap": "Confusing the condition for parallel lines (a₁/a₂ = b₁/b₂ = c₁/c₂) with the condition for perpendicular lines.",
+   "ncert": "NCERT Mathematics XII, 11.4 Angle between Two Lines",
+   "figure": {
+    "key": "kit/82896e037919ee52.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Two lines are perpendicular (θ = 90°) if a₁a₂+b₁b₂+c₁c₂=0",
+      "a₁ a₂ + b₁ b₂ + c₁ c₂ = 0",
+      "n are used"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-tdg-v3-095",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subtopic_id": "jee-math-12-three-dimensional-geometry-s03",
+   "title": "Direction Ratios from Cartesian Equations",
+   "gist": "For a line in standard form (x-x₁)/a = (y-y₁)/b = (z-z₁)/c, the denominators a, b, and c are the direction ratios.",
+   "core": "Standard Cartesian form of a line identifies its path using a fixed point (x₁, y₁, z₁) and a direction vector with components a, b, and c. In the example lines (x+3)/3 = (y-1)/5 = (z+3)/4 and (x+1)/1 = (y-4)/1 = (z-5)/2, we extract the denominators directly to find their direction vectors. The first line is parallel to the vector 3i + 5j + 4k, while the second is parallel to i + j + 2k. These direction ratios are crucial for calculating the angle between lines, as the intersection point or specific points on the lines do not affect the orientation. Ensure the coefficients of x, y, and z are all positive unity before reading a, b, and c.",
+   "formula": "\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}",
+   "example": "Line 1: (x+3)/3 = (y-1)/5 = (z+3)/4 gives direction ratios (3, 5, 4). Line 2: (x+1)/1 = (y-4)/1 = (z-5)/2 gives direction ratios (1, 1, 2). Check: x, y, z coefficients are all 1.",
+   "shortcut": "Always check that x, y, and z in the numerator have a coefficient of 1. If it's (2-x)/3, rewrite as (x-2)/-3.",
+   "insight": "The denominators represent how much the point moves in each coordinate direction for every unit step along the parameter λ.",
+   "trap": "Reading direction ratios without checking if x, y, z coefficients are +1. In (1-x)/2, the ratio is -2, not 2.",
+   "ncert": "NCERT Mathematics XII, 11.4 Angle between Two Lines",
+   "figure": {
+    "key": "kit/6b76065a43fa17c5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Direction Ratios from Cartesian Equations",
+      "(x-x₁)/a = (y-y₁)/b = (z-z₁)/c",
+      "Ensure the coefficients of x"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-tdg-v3-096",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subtopic_id": "jee-math-12-three-dimensional-geometry-s03",
+   "title": "Angle Calculation: Example 8 Result cos⁻¹(8√3 / 15)",
+   "gist": "The angle between lines with DRs (3,5,4) and (1,1,2) is found using the dot product formula, yielding θ = cos⁻¹(8√3 / 15).",
+   "core": "To find the acute angle θ, we use the cosine formula involving direction ratios a₁, b₁, c₁ and a₂, b₂, c₂. For the ratios (3, 5, 4) and (1, 1, 2), the numerator is |(3)(1) + (5)(1) + (4)(2)| = |3 + 5 + 8| = 16. The magnitude of the first vector is √(3² + 5² + 4²) = √50 = 5√2. The magnitude of the second is √(1² + 1² + 2²) = √6. Thus, cos θ = 16 / (5√2 × √6) = 16 / (5√12) = 16 / (5 × 2√3) = 8 / (5√3). Multiplying by √3/√3 gives 8√3 / 15. This specific value represents the spatial orientation between the two given lines in 3D.",
+   "formula": "\\cos \\theta = \\frac{|a_1a_2 + b_1b_2 + c_1c_2|}{\\sqrt{a_1^2+b_1^2+c_1^2}\\sqrt{a_2^2+b_2^2+c_2^2}}",
+   "example": "Using DRs (3,5,4) and (1,1,2): Numerator = 16. Denominators = √50 and √6. cos θ = 16 / (√50 × √6) = 16 / √300 = 16 / 10√3 = 8 / 5√3 = 8√3/15. Check: 8√3/15 ≈ 0.923, so θ ≈ 22.5°.",
+   "shortcut": "Rationalize the denominator immediately to match NCERT or exam options (e.g., convert 8/5√3 to 8√3/15).",
+   "insight": "The angle between lines is defined by the cosine of the angle between their direction vectors; magnitudes normalize the vectors.",
+   "trap": "Writing √(3²+5²+4²)=√50 correctly but then simplifying √50·√6 wrongly, e.g. as √(50+6) or 5√2·√6 mishandled, giving the wrong surd before rationalising.",
+   "ncert": "NCERT Mathematics XII, 11.4 Angle between Two Lines",
+   "figure": {
+    "key": "kit/c41a76a7bf21cb00.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Angle Calculation: Example 8 Result cos⁻¹(8√3 / 15)",
+      "yielding θ = cos⁻¹(8√3 / 15)"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-tdg-v3-092": {
+   "family": "flow",
+   "steps": [
+    "Distance Between Skew Lines: Vectors a₁, a₂, b₁, b₂",
+    "d = | ((b⃗₁ × b⃗₂) · (a⃗₂ - a⃗₁))/(|b⃗₁ × b⃗₂|) |",
+    "the lines intersect at a point"
+   ]
+  },
+  "wc-math12-tdg-v3-093": {
+   "family": "flow",
+   "steps": [
+    "The Shortest Distance Vector PQ = d n-hat",
+    "PQ⃗ = d n̂ = d (b⃗₁ × b⃗₂)/(|b⃗₁ × b⃗₂|)"
+   ]
+  },
+  "wc-math12-tdg-v3-094": {
+   "family": "flow",
+   "steps": [
+    "Two lines are perpendicular (θ = 90°) if a₁a₂+b₁b₂+c₁c₂=0",
+    "a₁ a₂ + b₁ b₂ + c₁ c₂ = 0",
+    "n are used"
+   ]
+  },
+  "wc-math12-tdg-v3-095": {
+   "family": "flow",
+   "steps": [
+    "Direction Ratios from Cartesian Equations",
+    "(x-x₁)/a = (y-y₁)/b = (z-z₁)/c",
+    "Ensure the coefficients of x"
+   ]
+  },
+  "wc-math12-tdg-v3-096": {
+   "family": "flow",
+   "steps": [
+    "Angle Calculation: Example 8 Result cos⁻¹(8√3 / 15)",
+    "yielding θ = cos⁻¹(8√3 / 15)"
+   ]
+  }
+ }
+}

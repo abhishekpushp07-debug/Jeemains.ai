@@ -1,0 +1,52 @@
+{
+"specs": {
+"The distance PQ between P(x1, y1, z1) and Q(x2, y2, z2) is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": {
+"family": "dr2pt",
+"P": [
+1,
+-1,
+3
+],
+"Q": [
+2,
+3,
+5
+],
+"caption": "Distance PQ between P(1, -1, 3) and Q(2, 3, 5)"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 1,
+"ideas": 12,
+"template_coverage_after": 0.083
+},
+"why": {
+"The shortest distance vector PQ is defined as the magnitude d multiplied by the unit vector n-hat.": "Text is extremely small and unreadable."
+},
+"figplan": {
+"The shortest distance between lines is the smallest segment length joining a point on each line.": "concept",
+"The unit vector n-hat along the shortest distance PQ is (b1 × b2) / |b1 × b2|.": "vec3d",
+"Shortest distance d between parallel lines r = a1 + λb and r = a2 + μb is |b × (a2 - a1)| / |b|.": "vec3d",
+"Figure 11.5 illustrates skew lines using a rectangular room with dimensions 1, 3, and 2 units.": "photo:rectangular room",
+"Figure 11.6 represents the shortest distance PQ between two non-parallel, non-intersecting skew lines l1 and l2.": "vec3d",
+"Figure 11.7 illustrates the perpendicular distance d between two parallel lines l1 and l2.": "concept",
+"In Figure 11.7, P is the foot of the perpendicular from point T on line l2 to l1.": "vec3d",
+"Example 9: The shortest distance between lines with directions (i-j+k) and (3i-5j+2k) is 10/√59.": "concept",
+"Example 10: The distance between parallel lines sharing direction vector b=(2i+3j+6k) is √293/7.": "concept",
+"The shortest distance vector PQ is defined as the magnitude d multiplied by the unit vector n-hat.": "concept",
+"Shortest distance between lines r = a1 + λb1 and r = a2 + μb2 is |(b1 × b2) · (a2 - a1)| / |b1 × b2|.": "vec3d",
+"Distance d between parallel lines r = a1 + λb and r = a2 + μb is |b × (a2 - a1)| / |b|.": "vec3d",
+"Two lines are perpendicular (θ = 90°) if and only if a1a2 + b1b2 + c1c2 = 0.": "concept",
+"Example 8 setup: Lines are (x+3)/3 = (y-1)/5 = (z+3)/4 and (x+1)/1 = (y-4)/1 = (z-5)/2.": "concept",
+"Example 8 result: The angle θ between the given lines is calculated as cos⁻¹(8√3 / 15).": "vec3d",
+"Vector algebra serves to make the study of three dimensional geometry simple and elegant.": "concept",
+"Direction ratios of a line are also referred to as direction numbers by some authors.": "concept",
+"Direction ratios (a, b, c) relate to direction cosines (l, m, n) by a=λl, b=λm, c=λn.": "concept",
+"In Figure 11.2(b), perpendiculars are dropped from P and Q to the XY-plane, meeting at R and S.": "concept",
+"The distance PQ between P(x1, y1, z1) and Q(x2, y2, z2) is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "dr2pt",
+"Example 5: Points A(2, 3, -4), B(1, -2, 3), and C(3, 8, -11) are proven collinear using proportional ratios.": "dr2pt"
+}
+}

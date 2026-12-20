@@ -1,0 +1,191 @@
+{
+"specs": {
+"Example 9: The shortest distance between lines with b1=(i-j+k) and b2=(3i-5j+2k) is 10/√59.": {
+"family": "vecalg",
+"kind": "magnitude",
+"a": [
+3,
+-1,
+-7
+],
+"caption": "Magnitude of cross product b1 x b2 for shortest distance"
+},
+"The vector ST connecting points on two lines is defined by the difference (a2 - a1).": {
+"family": "vec3d",
+"kind": "skew",
+"p": [
+2,
+2,
+2
+],
+"a1": [
+1,
+2,
+1
+],
+"b1": [
+1,
+0,
+0
+],
+"a2": [
+2,
+4,
+3
+],
+"b2": [
+0,
+1,
+0
+],
+"caption": "Vector ST = a2 - a1 connecting points on two lines"
+},
+"The shortest distance vector PQ is defined as the magnitude d multiplied by unit vector n̂.": {
+"family": "vec3d",
+"kind": "skew",
+"p": [
+2,
+2,
+2
+],
+"a1": [
+1,
+0,
+0
+],
+"b1": [
+0,
+1,
+0
+],
+"a2": [
+0,
+0,
+1
+],
+"b2": [
+1,
+0,
+0
+],
+"caption": "Shortest distance vector PQ = d * n_hat"
+},
+"Direction cosines of line PQ use the denominator PQ = √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": {
+"family": "dr2pt",
+"P": [
+0,
+0,
+0
+],
+"Q": [
+3,
+4,
+12
+],
+"caption": "Direction cosines of line PQ using its length"
+},
+"Ex 7 lines: r = (3i+2j-4k)+λ(i+2j+2k) and r = (5i-2j)+μ(3i+2j+6k) are analyzed for angle.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+1,
+2,
+2
+],
+"b": [
+3,
+2,
+6
+],
+"lambda": 1,
+"caption": "Direction vectors b1 and b2 for angle between lines"
+},
+"Example 6: Point (5, 2, –4) and parallel vector 3i+2j–8k yield r = (5i+2j-4k) + λ(3i+2j-8k).": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+5,
+2,
+-4
+],
+"b": [
+3,
+2,
+-8
+],
+"lambda": 1,
+"caption": "Vector equation r = a + λb from point and vector"
+},
+"Distance PQ between points P and Q is defined as √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": {
+"family": "dr2pt",
+"P": [
+1,
+-1,
+0
+],
+"Q": [
+2,
+1,
+2
+],
+"caption": "Distance PQ between points P(1,-1,0) and Q(2,1,2)"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 9,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 32,
+"template_coverage_after": 0.219
+},
+"why": {},
+"figplan": {
+"The shortest distance between parallel lines is the perpendicular length drawn from one line to the other.": "concept",
+"In a 1x3x2 room, diagonal ceiling line GE and down-wall line DB are skew lines.": "photo:rectangular room",
+"Shortest distance between two lines is the smallest segment length joining points on each line.": "concept",
+"The unit vector n̂ along the shortest distance PQ is calculated as (b1 × b2) / |b1 × b2|.": "vecalg",
+"Distance d between parallel lines r = a1 + λb and r = a2 + μb is |b × (a2 - a1)| / |b|.": "vecalg",
+"NCERT Fig 11.5 illustrates skew lines using a rectangular room of dimensions 1, 3, and 2.": "concept",
+"NCERT Fig 11.6 displays the shortest distance segment PQ between two skew lines l1 and l2.": "concept",
+"NCERT Fig 11.7 shows the perpendicular distance between two coplanar parallel lines l1 and l2.": "axes3d",
+"In Fig 11.7, P represents the foot of the perpendicular from point T on l2 to l1.": "concept",
+"Example 9: The shortest distance between lines with b1=(i-j+k) and b2=(3i-5j+2k) is 10/√59.": "vecalg",
+"Example 10: The distance between parallel lines with direction vector b=(2i+3j+6k) is √293/7.": "vecalg",
+"The vector ST connecting points on two lines is defined by the difference (a2 - a1).": "vec3d",
+"The shortest distance vector PQ is defined as the magnitude d multiplied by unit vector n̂.": "vec3d",
+"Direction cosines of line PQ use the denominator PQ = √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "dr2pt",
+"If a, b, c are direction ratios, the direction cosine l equals a / √(a² + b² + c²).": "concept",
+"If a, b, c are direction ratios, the direction cosine m equals b / √(a² + b² + c²).": "concept",
+"If a, b, c are direction ratios, the direction cosine n equals c / √(a² + b² + c²).": "concept",
+"The angle between skew lines is the angle between intersecting lines drawn parallel to them.": "shiftorigin",
+"Shortest distance between r = a1 + λb1 and r = a2 + μb2 is |(b1 × b2) · (a2 - a1)| / |b1 × b2|.": "vecalg",
+"The distance between parallel lines r = a1 + λb and r = a2 + μb is |b × (a2 - a1)| / |b|.": "vecalg",
+"Lines L1 and L2 through the origin have direction ratios a1, b1, c1 and a2, b2, c2.": "concept",
+"Directed segments OP and OQ represent vectors with components (a1, b1, c1) and (a2, b2, c2).": "concept",
+"Angle θ via sin θ = √[Σ(a1b2 - a2b1)²] / [√(Σa1²) √(Σa2²)] for lines with direction ratios.": "concept",
+"NCERT Fig 11.4 illustrates directed lines OP and OQ through the origin to determine angle θ.": "concept",
+"Given direction cosines l, m, n, the angle θ satisfies cos θ = |l1l2 + m1m2 + n1n2|.": "concept",
+"Given direction cosines, sin θ = √[(l1m2 - l2m1)² + (m1n2 - m2n1)² + (n1l2 - n2l1)²].": "concept",
+"Two lines are perpendicular (θ = 90°) if and only if a1a2 + b1b2 + c1c2 = 0.": "concept",
+"Two lines are parallel (θ = 0°) if and only if a1/a2 = b1/b2 = c1/c2.": "concept",
+"Ex 7 lines: r = (3i+2j-4k)+λ(i+2j+2k) and r = (5i-2j)+μ(3i+2j+6k) are analyzed for angle.": "vecalg",
+"Example 7: The calculated acute angle θ between the given lines is cos⁻¹(19/21).": "concept",
+"Ex 8 lines: (x+3)/3 = (y-1)/5 = (z+3)/4 and (x+1)/1 = (y-4)/1 = (z-5)/2.": "concept",
+"Ex 8: Line 1 has direction ratios 3, 5, 4; Line 2 has ratios 1, 1, 2.": "concept",
+"Example 8 Result: The required angle between the two lines is cos⁻¹(8√3 / 15).": "concept",
+"A line in space is uniquely determined if it passes through two specific given points.": "concept",
+"In vector equations of lines, direction vector b should not be confused with its magnitude |b|.": "concept",
+"Example 6: Point (5, 2, –4) and parallel vector 3i+2j–8k yield r = (5i+2j-4k) + λ(3i+2j-8k).": "vecalg",
+"Example 6: The Cartesian form of the line is (x – 5)/3 = (y – 2)/2 = (z + 4)/–8.": "concept",
+"Vector algebra serves as a tool to make studying three-dimensional geometry simple and elegant.": "concept",
+"Leonhard Euler (1707-1783) is historically associated with the development of these 3D mathematical concepts.": "photo:Leonhard Euler",
+"Direction ratios are sometimes referred to as direction numbers by certain mathematical authors.": "concept",
+"For direction cosines l,m,n and ratios a,b,c, then a=λl, b=λm, c=λn for some non-zero λ.": "concept",
+"Fig 11.2(b): Perpendiculars from points P and Q meet the XY-plane at points R and S.": "concept",
+"Distance PQ between points P and Q is defined as √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "dr2pt",
+"Direction cosines of segment PQ are (x2-x1)/PQ, (y2-y1)/PQ, and (z2-z1)/PQ.": "dr2pt",
+"Example 5: Points A(2, 3, -4), B(1, -2, 3), and C(3, 8, -11) are proven collinear.": "concept",
+"Laboratory reference: 'A Hand Book for designing Mathematics Laboratory in Schools', NCERT, 2005 publication.": "photo:NCERT handbook"
+}
+}

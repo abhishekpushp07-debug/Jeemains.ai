@@ -1,0 +1,160 @@
+{
+"specs": {
+"The inverse of a function f is denoted by the symbol f⁻¹": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+],
+"caption": "Function f: A -> B for which an inverse exists"
+},
+"The inverse of function g is f, such that g⁻¹ = (f ⁻¹)⁻¹ = f": {
+"family": "mapping",
+"A": [
+"a",
+"b",
+"c"
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+"a",
+1
+],
+[
+"b",
+2
+],
+[
+"c",
+3
+]
+],
+"caption": "Inverse mapping f^-1: B -> A where (f^-1)^-1 = f"
+},
+"For inverse functions, the composition (f o f ⁻¹) (y) equals y": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+2,
+3
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+3,
+3
+]
+],
+"caption": "Composite identity mapping (f o f^-1)(y) = y"
+},
+"Notation for principal tangent inverse branch: tan⁻¹ : R → (–π/2, π/2)": {
+"family": "invtrig",
+"fn": "atan",
+"x": 2.0,
+"caption": "Principal branch of tan^-1: R -> (-pi/2, pi/2)"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 4,
+"ideas": 26,
+"template_coverage_after": 0.154
+},
+"why": {
+"To simplify tan⁻¹(cosx / (1 - sinx)), express the denominator 1 - sin x as (cos x/2 - sin x/2)²": "Shows atan graph instead of trigonometric identity simplification.",
+"The inverse sine function is denoted by sin⁻¹ or the arc sine function": "Shows principal value point instead of function name notation.",
+"The dark portion of the y = sin⁻¹ x graph represents its principal value branch": "Shows specific point instead of highlighted principal branch curve.",
+"Graphs of y = tan x and y = tan⁻¹ x are illustrated in Fig 2.5": "Graph of y = tan x is incomplete or truncated incorrectly."
+},
+"figplan": {
+"To simplify tan⁻¹(cosx / (1 - sinx)), express cos x as (cos x/2 - sin x/2)(cos x/2 + sin x/2)": "invtrig",
+"To simplify tan⁻¹(cosx / (1 - sinx)), express the denominator 1 - sin x as (cos x/2 - sin x/2)²": "concept",
+"The expression tan⁻¹(cosx / (1 - sinx)) simplifies to π/4 + x/2 given –3π/2 < x < π/2": "graph",
+"sin–1 x + sin–1 y = tan–1(x√(1-y²) + y√(1-x²) / (√(1-x²)√(1-y²) - xy)) is used in proofs": "concept",
+"The symbol sin⁻¹ x is not (sin x)⁻¹; (sin x)⁻¹ is the reciprocal 1/sin x": "concept",
+"Trigonometry study originated in India with mathematicians Aryabhata (476 A.D.) and Brahmagupta (598 A.D.)": "photo:Aryabhata statue",
+"Bhaskara I (600 A.D.) provided formulae for sine functions of angles greater than 90°": "concept",
+"Yuktibhasa, a sixteenth-century Malayalam work, contains a proof for the expansion of sin(A + B)": "photo:ancient manuscript",
+"Bhaskara II (1114 A.D.) calculated exact expressions for sines and cosines of 18°, 36°, 54°, 72°": "concept",
+"The notation sin⁻¹ x and cos⁻¹ x was suggested by Sir John F.W. Herschel in 1813": "photo:John Herschel",
+"Thales (600 B.C.) determined a pyramid's height in Egypt using shadow ratios (H/S = h/s)": "concept",
+"The sine function was a major contribution of Sanskrit astronomical works called Siddhantas": "concept",
+"Thales calculated ship distances at sea using the proportionality of sides in similar triangles": "concept",
+"Inverse trigonometric functions are essential for defining many integrals in calculus": "photo:calculus textbook",
+"Tangent function: tan : R – { x : x = (2n + 1) π/2, n ∈ Z} → R": "trigplot",
+"Cotangent function: cot : R – { x : x = nπ, n ∈ Z} → R": "trigplot",
+"Secant function: sec : R – { x : x = (2n + 1) π/2, n ∈ Z} → R – (– 1, 1)": "trigplot",
+"Cosecant function: cosec : R – { x : x = nπ, n ∈ Z} → R – (– 1, 1)": "trigplot",
+"The ancient Indian mathematician Aryabhata lived from 476 to 550 A. D.": "concept",
+"The inverse of a function f is denoted by the symbol f⁻¹": "mapping",
+"The inverse of function g is f, such that g⁻¹ = (f ⁻¹)⁻¹ = f": "mapping",
+"For inverse functions, the composition (f o f ⁻¹) (y) equals y": "mapping",
+"Sine is one-one in intervals [–3π/2, –π/2] and [π/2, 3π/2] with range [–1, 1]": "concept",
+"The inverse sine function is denoted by sin⁻¹ or the arc sine function": "concept",
+"The identity sin(sin⁻¹ x) = x holds if –1 ≤ x ≤ 1": "graph",
+"The identity sin⁻¹(sin x) = x holds if –π/2 ≤ x ≤ π/2": "graph",
+"The dark portion of the y = sin⁻¹ x graph represents its principal value branch": "concept",
+"Inverse cosine is denoted by cos⁻¹ or the arc cosine function": "invtrig",
+"The domain of the inverse cosine function cos⁻¹ is [–1, 1]": "invtrig",
+"Domain of cosec x is {x : x ∈ R and x ≠ nπ, n ∈ Z}": "concept",
+"Range of the cosecant function cosec x is R – (–1, 1)": "trigplot",
+"The principal value branch of cosec⁻¹ is [–π/2, π/2] – {0}": "invtrig",
+"The domain of the inverse cosecant function cosec⁻¹ is R – (–1, 1)": "invtrig",
+"Domain of sec x is R – {x : x = (2n + 1) π/2, n ∈ Z}": "concept",
+"Secant is bijective on intervals like [–π, 0] – {–π/2} and [0, π] – {π/2}": "trigplot",
+"Graphs of y = sec x and y = sec⁻¹ x are illustrated in Fig 2.4": "trigplot",
+"Domain of tan x is {x : x ∈ R and x ≠ (2n + 1)π/2, n ∈ Z}": "trigplot",
+"The tangent function is not defined for odd multiples of π/2": "concept",
+"The range of the tangent function is the set of all real numbers R": "trigplot",
+"Tangent is bijective on intervals like (–3π/2, –π/2), (–π/2, π/2), and (π/2, 3π/2)": "trigplot",
+"The domain of the inverse tangent function tan⁻¹ is R": "invtrig",
+"The principal value branch of tan⁻¹ has the range (–π/2, π/2)": "invtrig",
+"Notation for principal tangent inverse branch: tan⁻¹ : R → (–π/2, π/2)": "invtrig",
+"Graphs of y = tan x and y = tan⁻¹ x are illustrated in Fig 2.5": "concept",
+"Domain of cot x is {x : x ∈ R and x ≠ nπ, n ∈ Z}": "concept",
+"The cotangent function is not defined for integral multiples of π": "trigplot",
+"Graphs of y = cot x and y = cot⁻¹ x are illustrated in Fig 2.6": "trigplot",
+"sin⁻¹ x is distinct from (sin x)⁻¹, which represents 1/sin x": "concept",
+"The principal value of sin⁻¹(1/√2) is π/4": "unitcircle",
+"The principal value of cot⁻¹(–1/√3) is 2π/3": "unitcircle"
+}
+}

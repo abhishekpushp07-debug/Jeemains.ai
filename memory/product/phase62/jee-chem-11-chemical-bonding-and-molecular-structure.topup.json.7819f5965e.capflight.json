@@ -1,0 +1,158 @@
+{
+"specs": {
+"Atomic orbitals like 2pz combine only if they share the same symmetry about the molecular axis.": {
+"family": "mooverlap",
+"caption": "Symmetry-matched combination of 2pz orbitals"
+},
+"Square planar geometry is observed in coordination species such as [Ni(CN)4]2– and [Pt(Cl)4]2–.": {
+"family": "skeletal",
+"smiles": "C#N[Ni-2](C#N)(C#N)C#N",
+"name": "tetracyanidonickelate(II) ion"
+},
+"The H2 molecule forms through the overlap of 1s-orbitals from two hydrogen atoms with opposite spins.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "1s-1s orbital overlap in H₂"
+},
+"Standard VSEPR examples for AB3, AB4, and AB5 geometries are BF3, CH4, and PCl5 respectively.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal geometry of PCl₅"
+},
+"H2S possesses a bent geometry and a dipole moment of 0.95 D.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "S",
+"X": "H",
+"formula": "H₂S",
+"caption": "Bent molecular geometry of H₂S"
+},
+"NF3 has a trigonal-pyramidal geometry and a dipole moment of 0.23 D.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 1,
+"A": "N",
+"X": "F",
+"formula": "NF₃",
+"caption": "Trigonal pyramidal geometry of NF₃"
+},
+"In NF3, the lone pair's orbital dipole opposes the resultant N-F bond moments, lowering total polarity.": {
+"family": "dipole",
+"molecule": "NF3",
+"caption": "Opposition of bond and orbital dipoles in NF₃"
+},
+"The Lewis symbol for Nitrogen (Group 15) features the symbol N with five valence dots.": {
+"family": "lewisdot",
+"elements": [
+"N"
+],
+"caption": "Lewis dot symbol for Nitrogen"
+},
+"Fluorine has 7 Lewis dots; Calcium's electronic configuration is [Ar] 4s2.": {
+"family": "lewisdot",
+"elements": [
+"F",
+"Ca"
+],
+"caption": "Lewis dot symbols for Fluorine and Calcium"
+},
+"In Cl2, each Chlorine atom ([Ne] 3s2 3p5) attains an Argon configuration by sharing one pair.": {
+"family": "lewis",
+"molecule": "Cl2",
+"caption": "Lewis electron-dot structure of Cl₂"
+},
+"NCERT Table 4.1 details Lewis structures for molecules including H2, O2, O3, NF3, and C2H4.": {
+"family": "lewis",
+"molecule": "C2H4",
+"caption": "Lewis structure of ethene (C₂H₄)"
+},
+"XeF2 is a specific example of a stable compound formed by a noble gas.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 3,
+"A": "Xe",
+"X": "F",
+"formula": "XeF₂",
+"caption": "Linear geometry of XeF₂"
+}
+},
+"report": {
+"template_planned": 32,
+"spec_written": 17,
+"code_ok": 16,
+"judged_ok": 12,
+"ideas": 44,
+"template_coverage_after": 0.273
+},
+"why": {
+"He2 molecule contains four electrons with the molecular orbital configuration (σ1s)2 (σ*1s)2.": "Missing 1s energy levels; electron count text incorrect.",
+"Be2 molecule has eight electrons with the configuration σ1s2 σ*1s2 σ2s2 σ*2s2; it does not exist.": "Missing 1s energy levels; electron count text incorrect."
+},
+"figplan": {
+"He2 molecule contains four electrons with the molecular orbital configuration (σ1s)2 (σ*1s)2.": "concept",
+"Be2 molecule has eight electrons with the configuration σ1s2 σ*1s2 σ2s2 σ*2s2; it does not exist.": "concept",
+"Atomic orbitals like 2pz combine only if they share the same symmetry about the molecular axis.": "mooverlap",
+"Square planar geometry is observed in coordination species such as [Ni(CN)4]2– and [Pt(Cl)4]2–.": "skeletal",
+"Attractive and repulsive forces balance at a minimum potential energy to form stable H2 at 74pm.": "graph",
+"The H2 molecule forms through the overlap of 1s-orbitals from two hydrogen atoms with opposite spins.": "overlap",
+"Standard VSEPR examples for AB3, AB4, and AB5 geometries are BF3, CH4, and PCl5 respectively.": "vsepr",
+"HF is a linear molecule with a dipole moment of 1.78 D.": "concept",
+"HCl is a linear molecule with a dipole moment of 1.07 D.": "dipole",
+"HBr is a linear molecule with a dipole moment of 0.79 D.": "dipole",
+"HI is a linear molecule with a dipole moment of 0.38 D.": "dipole",
+"H2 is a non-polar linear molecule with a dipole moment of 0.": "dipole",
+"H2S possesses a bent geometry and a dipole moment of 0.95 D.": "vsepr",
+"CO2 is a linear molecule with a zero net dipole moment due to cancelling bond dipoles.": "dipole",
+"NF3 has a trigonal-pyramidal geometry and a dipole moment of 0.23 D.": "vsepr",
+"CH4 is a tetrahedral molecule with a net dipole moment of 0.": "dipole",
+"CHCl3 has a tetrahedral geometry and a net dipole moment of 1.04 D.": "concept",
+"CCl4 is a tetrahedral molecule with a net dipole moment of 0.": "dipole",
+"In AB2E molecules, lone pair-bond pair repulsion reduces the bond angle from 120° to 119.5°.": "concept",
+"The average covalent bond length of the N–O single bond is 136 pm.": "concept",
+"The average covalent bond length of the C–O single bond is 143 pm.": "concept",
+"The average covalent bond length of the C–N single bond is 143 pm.": "concept",
+"The average covalent bond length of the N=O double bond is 122 pm.": "concept",
+"The average covalent bond length of the C=C double bond is 133 pm.": "concept",
+"The average covalent bond length of the C=N double bond is 128 pm.": "concept",
+"The average covalent bond length of the C≡C triple bond is 120 pm.": "concept",
+"The bond length of the N2 (N≡N) molecule is 109 pm.": "concept",
+"The bond length of the HF (H–F) molecule is 92 pm.": "concept",
+"The bond length of the HI (H–I) molecule is 160 pm.": "concept",
+"The net dipole moment of ammonia (NH3) is 4.90 × 10^-30 C m.": "concept",
+"The net dipole moment of nitrogen trifluoride (NF3) is 0.8 × 10^-30 C m.": "concept",
+"In NF3, the lone pair's orbital dipole opposes the resultant N-F bond moments, lowering total polarity.": "dipole",
+"Peter Debye received the 1936 Nobel Prize for contributions to X-ray diffraction and dipole moments.": "photo:Peter Debye",
+"Lattice enthalpy calculations must include crystal geometry factors, not just simple inter-ionic interaction forces.": "concept",
+"Kossel and Lewis (1916) first explained chemical bonding using valence electrons and noble gas stability.": "concept",
+"The Lewis symbol for Boron (Group 13) features the symbol B with three valence dots.": "lewisdot",
+"The Lewis symbol for Nitrogen (Group 15) features the symbol N with five valence dots.": "lewisdot",
+"Fluorine has 7 Lewis dots; Calcium's electronic configuration is [Ar] 4s2.": "lewisdot",
+"In Cl2, each Chlorine atom ([Ne] 3s2 3p5) attains an Argon configuration by sharing one pair.": "lewis",
+"The least electronegative atom generally occupies the central position in a multi-atomic molecule or ion.": "concept",
+"The carbon monoxide (CO) molecule has a total of 10 valence electrons (4 from C, 6 from O).": "concept",
+"A triple bond (C≡O) in carbon monoxide satisfies the octet rule for both Carbon and Oxygen.": "concept",
+"The nitrite ion (NO2-) has a total of 18 valence electrons.": "concept",
+"Formal charge is the difference between valence electrons in free state and those assigned in structures.": "concept",
+"Formal charge equals [valence electrons] minus [non-bonding electrons] minus half of [bonding electrons].": "concept",
+"The most stable Lewis structure is typically the one with the smallest formal charges on atoms.": "concept",
+"In the O3 molecule, the central oxygen atom (atom 1) carries a formal charge of +1.": "concept",
+"In O3, the terminal oxygen atom involved in a single bond carries a formal charge of -1.": "lewis",
+"Formal charges are book-keeping tools and do not represent actual charge separation within a molecule.": "concept",
+"LiCl, BeH2, and BCl3 are examples of molecules where the central atom has an incomplete octet.": "concept",
+"AlCl3 and BF3 are compounds where the central atom is surrounded by fewer than eight electrons.": "concept",
+"Nitric oxide (NO) and nitrogen dioxide (NO2) are stable molecules with an odd number of electrons.": "concept",
+"Elements from the third period onwards can expand their octet using available 3d orbitals.": "concept",
+"An expanded octet occurs when the central atom is surrounded by more than eight valence electrons.": "concept",
+"Molecules like PF5, SF6, and H2SO4 exhibit expanded octets around the central atom.": "concept",
+"Sulphur can follow the octet rule, such as in SCl2 where it has eight valence electrons.": "concept",
+"Noble gases like Xenon and Krypton form compounds (e.g., XeF2, KrF2) despite having full octets.": "concept",
+"NCERT Table 4.1 details Lewis structures for molecules including H2, O2, O3, NF3, and C2H4.": "lewis",
+"Xenon and Krypton can combine with oxygen and fluorine to form various chemical compounds.": "photo:noble gas compounds",
+"XeF2 is a specific example of a stable compound formed by a noble gas.": "vsepr"
+}
+}
